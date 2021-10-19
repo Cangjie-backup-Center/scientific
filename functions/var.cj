@@ -1,0 +1,60 @@
+from stdx import math.*
+
+/**
+* 返回数组 Arr 的 var 方差值
+* 参数 Arr: Float16/Float32/Float64 - 传入一个数组
+* 返回值 Float16/Float32/Float64 - 返回指定数组Arr的方差值
+**/
+func var(Arr: Array<Float16>): Float32 {
+  let len = Arr.size()
+  var avg: Float32 = 0.0
+  var sum: Float32 = 0.0
+  for (i in Arr) {
+    avg += i
+  }
+  avg = avg / Float16(len)
+  for (i in Arr) { 
+    sum += pow(i - avg, Float16(2))
+  }
+  return sum / Float16(len)
+}
+
+func var(Arr: Array<Float32>): Float32 {
+  let len = Arr.size()
+  var avg: Float32 = 0.0
+  var sum: Float32 = 0.0
+  for (i in Arr) {
+    avg += i
+  }
+  avg = avg / Float32(len)
+  for (i in Arr) { 
+    sum += pow(i - avg, Float32(2))
+  }
+  return sum / Float32(len)
+}
+
+func var(Arr: Array<Float64>): Float64 {
+  let len = Arr.size()
+  var avg: Float32 = 0.0
+  var sum: Float32 = 0.0
+  for (i in Arr) {
+    avg += i
+  }
+  avg = avg / Float64(len)
+  for (i in Arr) { 
+    sum += pow(i - avg, Float64(2))
+  }
+  return sum / Float64(len)
+}
+
+
+/**
+*var 接口测试案例
+*参数 Arr: Float32 - 传入一个数组
+*返回值 ans: Float32 - 返回指定数组Arr的方差
+**/
+func main() {
+  let Arr = Array<Float32>(10, { i => Float32(i) })
+  let ans = var(Arr)
+  print("The var of Arr is ${ans}\n")
+}
