@@ -10,7 +10,7 @@ from stdx import math.*
 */
 func middle(Arr: Array<Float32>, beg: Int64, end: Int64, n: Int64): Float32 {
 	if (n == 1){
-			return Arr[0]
+		return Arr[0]
 	}
 	var i: Int64 = beg
 	for (j in (i+1)..(end+1)) {
@@ -32,7 +32,7 @@ func middle(Arr: Array<Float32>, beg: Int64, end: Int64, n: Int64): Float32 {
 	}
 	else {
 		if (n % 2 > 0) {
-				return Arr[i]
+			return Arr[i]
 		}
 		else {
 			var m: Float32 = Arr[0]
