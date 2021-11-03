@@ -1,5 +1,3 @@
-package Random
-
 let RK_STATE_LEN = 624  
 let N = 624 /* Depth of rotation */
 let M = 397
@@ -157,295 +155,300 @@ class mt19937_state {
 }
 
 
-func get_coef(pf: Array<UInt64>, deg: UInt32): UInt64 {
-  if ((pf[Int64(deg >> 5)] & UInt64(LSB << (deg & 0x1f))) != 0) {
-    return (1)
-} else {
-    return (0)
-    }
-}
+class Random {
 
-/* Copy state to target_state */
-func copy_state(target_state: mt19937_state, state: mt19937_state) {
+  static var state: mt19937_state = mt19937_state()
 
-  for(i in 0..N) {
-    target_state.key[i] = state.key[i]
-  }
-
-  target_state.pos = state.pos
-}
-
-
-/* Next state generating function */
-func gen_next(state: mt19937_state) {
-  var num = 0
-  var y: UInt64 = 0
-
-  let mag02: List<Int64> = [0, Int64(MATRIX_A)]
-
-  num = state.pos
-  if (num < N - M) {
-    y = UInt64((state.key[num] & UPPER_MASK) | (state.key[num + 1] & LOWER_MASK))
-    state.key[num] = state.key[num + M] ^ UInt32((y >> 1)) ^ UInt32(mag02[Int64(y) % 2])
-    state.pos++
-  } else if (num < N - 1) {
-    y = UInt64((state.key[num] & UPPER_MASK) | (state.key[num + 1] & LOWER_MASK))
-    state.key[num] = state.key[num + (M - N)] ^ UInt32((y >> 1)) ^ UInt32(mag02[Int64(y) % 2])
-    state.pos++
-  } else if (num == N - 1) {
-    y = UInt64((state.key[N - 1] & UPPER_MASK) | (state.key[0] & LOWER_MASK))
-    state.key[N - 1] = state.key[M - 1] ^ UInt32((y >> 1)) ^ UInt32(mag02[Int64(y) % 2])
-    state.pos = 0
-  }
-}
-
-
-/* Get the sum of tow mt19937_state*/
-func add_state(state1: mt19937_state, state2: mt19937_state) {
-
-  var i = 0
-  var pt1 = state1.pos
-  var pt2 = state2.pos
-
-  if (pt2 - pt1 >= 0) {
-    while(i < N - pt2) {
-      state1.key[i + pt1] ^= state2.key[i + pt2]
-    }
-
-    while(i < N - pt1) {
-      state1.key[i + pt1] ^= state2.key[i + (pt2 - N)]
-      i++
-    }
-    while(i < N) {
-      state1.key[i + (pt1 - N)] ^= state2.key[i + (pt2 - N)]
-      i++
-    }
-      
+  static func get_coef(pf: Array<UInt64>, deg: UInt32): UInt64 {
+    if ((pf[Int64(deg >> 5)] & UInt64(LSB << (deg & 0x1f))) != 0) {
+      return (1)
   } else {
-    while(i < N - pt1) {
-      state1.key[i + pt1] ^= state2.key[i + pt2]
-    }
-    while(i < N - pt2) {
-      state1.key[i + (pt1 - N)] ^= state2.key[i + pt2]
-      i++
-    }
-    while(i < N) {
-      state1.key[i + (pt1 - N)] ^= state2.key[i + (pt2 - N)]
-      i++
-    }
-  }
-}
-
-/* Compute pf(ss) using standard Horner method */
-func horner1(pf: Array<UInt64>, state: mt19937_state) {
-  var i: Int64 = MEXP - 1
-  var temp: mt19937_state = mt19937_state()
-
-  while (get_coef(pf, UInt32(i)) == 0) {
-    i--
+      return (0)
+      }
   }
 
-  if (i > 0) {
-    copy_state(temp, state)
-    gen_next(temp)
-    i--
-    while(i > 0) {
-      if (get_coef(pf, UInt32(i)) != 0) {
+  /* Copy state to target_state */
+  static func copy_state(target_state: mt19937_state, state: mt19937_state) {
+
+    for(i in 0..N) {
+      target_state.key[i] = state.key[i]
+    }
+
+    target_state.pos = state.pos
+  }
+
+
+  /* Next state generating static function */
+  static func gen_next(state: mt19937_state) {
+    var num = 0
+    var y: UInt64 = 0
+
+    let mag02: List<Int64> = [0, Int64(MATRIX_A)]
+
+    num = state.pos
+    if (num < N - M) {
+      y = UInt64((state.key[num] & UPPER_MASK) | (state.key[num + 1] & LOWER_MASK))
+      state.key[num] = state.key[num + M] ^ UInt32((y >> 1)) ^ UInt32(mag02[Int64(y) % 2])
+      state.pos++
+    } else if (num < N - 1) {
+      y = UInt64((state.key[num] & UPPER_MASK) | (state.key[num + 1] & LOWER_MASK))
+      state.key[num] = state.key[num + (M - N)] ^ UInt32((y >> 1)) ^ UInt32(mag02[Int64(y) % 2])
+      state.pos++
+    } else if (num == N - 1) {
+      y = UInt64((state.key[N - 1] & UPPER_MASK) | (state.key[0] & LOWER_MASK))
+      state.key[N - 1] = state.key[M - 1] ^ UInt32((y >> 1)) ^ UInt32(mag02[Int64(y) % 2])
+      state.pos = 0
+    }
+  }
+
+
+  /* Get the sum of tow mt19937_state*/
+  static func add_state(state1: mt19937_state, state2: mt19937_state) {
+
+    var i = 0
+    var pt1 = state1.pos
+    var pt2 = state2.pos
+
+    if (pt2 - pt1 >= 0) {
+      while(i < N - pt2) {
+        state1.key[i + pt1] ^= state2.key[i + pt2]
+      }
+
+      while(i < N - pt1) {
+        state1.key[i + pt1] ^= state2.key[i + (pt2 - N)]
+        i++
+      }
+      while(i < N) {
+        state1.key[i + (pt1 - N)] ^= state2.key[i + (pt2 - N)]
+        i++
+      }
+        
+    } else {
+      while(i < N - pt1) {
+        state1.key[i + pt1] ^= state2.key[i + pt2]
+      }
+      while(i < N - pt2) {
+        state1.key[i + (pt1 - N)] ^= state2.key[i + pt2]
+        i++
+      }
+      while(i < N) {
+        state1.key[i + (pt1 - N)] ^= state2.key[i + (pt2 - N)]
+        i++
+      }
+    }
+  }
+
+  /* Compute pf(ss) using standard Horner method */
+  static func horner1(pf: Array<UInt64>, state: mt19937_state) {
+    var i: Int64 = MEXP - 1
+    var temp: mt19937_state = mt19937_state()
+
+    while (get_coef(pf, UInt32(i)) == 0) {
+      i--
+    }
+
+    if (i > 0) {
+      copy_state(temp, state)
+      gen_next(temp)
+      i--
+      while(i > 0) {
+        if (get_coef(pf, UInt32(i)) != 0) {
+          add_state(temp, state)
+        }
+        gen_next(temp)
+      }
+
+      if (get_coef(pf, 0) != 0) {
         add_state(temp, state)
       }
-      gen_next(temp)
+
+    } else if (i == 0) {
+      copy_state(temp, state)
+      }
+
+    copy_state(state, temp)
+  }
+
+  /* State transition of mt19937_state */
+  static func mt19937_jump_state(state: mt19937_state) {
+    var pf: Array<UInt64> = Array<UInt64>(RK_STATE_LEN, {i => 0})
+    var i: Int64 = 0
+
+    while(i < P_SIZE) {
+      pf[i] = poly_coef[i]
     }
 
-    if (get_coef(pf, 0) != 0) {
-      add_state(temp, state)
+    if (state.pos >= N) {
+      state.pos = 0
     }
 
-  } else if (i == 0) {
-    copy_state(temp, state)
+    horner1(pf, state)
+  }
+
+  static func set_coef(pf: UInt64, deg: UInt32, v: UInt64) {
+    return
+  }
+
+  /* Mt19937_state initialized by seed */
+  static func mt19937_seed(seed_par: UInt32) {
+    var seed: UInt32 = seed_par
+
+    seed &= 0xffffffff
+
+    /* Knuth's PRNG as used in the Mersenne Twister reference implementation */
+    for(pos in 0..RK_STATE_LEN) {
+      state.key[pos] = seed
+      seed = UInt32(1812433253 * Int64(seed ^ (seed >> 30))  + Int64(pos) + 1) & 0xffffffff
     }
 
-  copy_state(state, temp)
-}
-
-/* State transition of mt19937_state */
-func mt19937_jump_state(state: mt19937_state) {
-  var pf: Array<UInt64> = Array<UInt64>(RK_STATE_LEN, {i => 0})
-  var i: Int64 = 0
-
-  while(i < P_SIZE) {
-    pf[i] = poly_coef[i]
-  }
-
-  if (state.pos >= N) {
-    state.pos = 0
-  }
-
-  horner1(pf, state)
-}
-
-func set_coef(pf: UInt64, deg: UInt32, v: UInt64) {
-  return
-}
-
-/* Mt19937_state initialized by seed */
-func mt19937_seed(state: mt19937_state, seed_par: UInt32) {
-  var seed: UInt32 = seed_par
-
-  seed &= 0xffffffff
-
-  /* Knuth's PRNG as used in the Mersenne Twister reference implementation */
-  for(pos in 0..RK_STATE_LEN) {
-    state.key[pos] = seed
-    seed = UInt32(1812433253 * Int64(seed ^ (seed >> 30))  + Int64(pos) + 1) & 0xffffffff
-  }
-
-  state.pos = RK_STATE_LEN
-}
-
-
-func init_genrand(state: mt19937_state, s: UInt32) {
-  var mti: Int64 = 1
-  var mt = state.key
-
-  mt[0] = s & 0xffffffff
-  while(mti < RK_STATE_LEN) {
-    /*
-     * See Knuth TAOCP Vol2. 3rd Ed. P.106 for mtiplier.
-     * In the previous versions, MSBs of the seed affect
-     * only MSBs of the array mt[].
-     * 2002/01/09 modified by Makoto Matsumoto
-     */
-    mt[mti] = UInt32(1812433253 * Int64(mt[mti - 1] ^ (mt[mti - 1] >> 30)) + mti)
-    mt[mti] &= 0xffffffff
-    mti++
-  }
-  state.pos = mti
-  return
-}
-
-/* Mt19937_state initialized by array */
-func mt19937_init_by_array(state: mt19937_state, init_key: Array<UInt32>, key_length: Int64) {
-  var i = 1
-  var j = 0
-  var mt = state.key
-  var k: Int64 = 0
-
-  init_genrand(state, 19650218)
-
-  if(RK_STATE_LEN > key_length) {
-    k = RK_STATE_LEN
-  } else {
-    k = key_length
+    state.pos = RK_STATE_LEN
   }
 
 
-  while(k > 0) {
-    /* non linear */
-    mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * UInt32(1664525))) + init_key[j] + UInt32(j)
-    /* for > 32 bit machines */
-    mt[i] &= 0xffffffff
-    i++
-    j++
-    if (i >= RK_STATE_LEN) {
-      mt[0] = mt[RK_STATE_LEN - 1]
-      i = 1
+  static func init_genrand(state: mt19937_state, s: UInt32) {
+    var mti: Int64 = 1
+    var mt = state.key
+
+    mt[0] = s & 0xffffffff
+    while(mti < RK_STATE_LEN) {
+      /*
+      * See Knuth TAOCP Vol2. 3rd Ed. P.106 for mtiplier.
+      * In the previous versions, MSBs of the seed affect
+      * only MSBs of the array mt[].
+      * 2002/01/09 modified by Makoto Matsumoto
+      */
+      mt[mti] = UInt32(1812433253 * Int64(mt[mti - 1] ^ (mt[mti - 1] >> 30)) + mti)
+      mt[mti] &= 0xffffffff
+      mti++
     }
-    if (j >= key_length) {
-      j = 0
+    state.pos = mti
+    return
+  }
+
+  /* Mt19937_state initialized by array */
+  static func mt19937_init_by_array(state: mt19937_state, init_key: Array<UInt32>, key_length: Int64) {
+    var i = 1
+    var j = 0
+    var mt = state.key
+    var k: Int64 = 0
+
+    init_genrand(state, 19650218)
+
+    if(RK_STATE_LEN > key_length) {
+      k = RK_STATE_LEN
+    } else {
+      k = key_length
     }
-    k--
-  }
 
-  k = RK_STATE_LEN - 1
-  while(k > 0) {
-    mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * UInt32(1566083941))) - UInt32(i)             /* non linear */
-    mt[i] &= 0xffffffff /* for WORDSIZE > 32 machines */
-    i++
-    if (i >= RK_STATE_LEN) {
-      mt[0] = mt[RK_STATE_LEN - 1]
-      i = 1
+
+    while(k > 0) {
+      /* non linear */
+      mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * UInt32(1664525))) + init_key[j] + UInt32(j)
+      /* for > 32 bit machines */
+      mt[i] &= 0xffffffff
+      i++
+      j++
+      if (i >= RK_STATE_LEN) {
+        mt[0] = mt[RK_STATE_LEN - 1]
+        i = 1
+      }
+      if (j >= key_length) {
+        j = 0
+      }
+      k--
     }
-    k--
-  }
 
-  mt[0] = 0x80000000
-}
-
-
-func mt19937_gen(state: mt19937_state) {
-  var y: UInt32 = 0
-  var i: Int64 = 0
-
-  while(i < N - M) {
-    y = (state.key[i] & UPPER_MASK) | (state.key[i + 1] & LOWER_MASK)
-    state.key[i] = state.key[i + M] ^ (y >> 1) ^ (-(y & 1) & MATRIX_A)
-    i++
-  }
-
-
-  while(i < N - 1) {
-    y = (state.key[i] & UPPER_MASK) | (state.key[i + 1] & LOWER_MASK)
-    state.key[i] = state.key[i + (M - N)] ^ (y >> 1) ^ (-(y & 1) & MATRIX_A)
-    i++
-  }
-  y = (state.key[N - 1] & UPPER_MASK) | (state.key[0] & LOWER_MASK)
-  state.key[N - 1] = state.key[M - 1] ^ (y >> 1) ^ (-(y & 1) & MATRIX_A)
-
-  state.pos = 0;
-
-}
-
-/* Slightly optimized reference implementation of the Mersenne Twister */
-func mt19937_next(state: mt19937_state): UInt32 {
-    var  y: UInt32 = 0
-    if (state.pos == RK_STATE_LEN) {
-        // Move to function to help inlining
-        mt19937_gen(state)
+    k = RK_STATE_LEN - 1
+    while(k > 0) {
+      mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * UInt32(1566083941))) - UInt32(i)             /* non linear */
+      mt[i] &= 0xffffffff /* for WORDSIZE > 32 machines */
+      i++
+      if (i >= RK_STATE_LEN) {
+        mt[0] = mt[RK_STATE_LEN - 1]
+        i = 1
+      }
+      k--
     }
-    y = state.key[state.pos]
-    state.pos++
 
-    /* Tempering */
-    y ^= (y >> 11)
-    y ^= (y << 7) & 0x9d2c5680
-    y ^= (y << 15) & 0xefc60000
-    y ^= (y >> 18)
-    
-    return y;
-}
+    mt[0] = 0x80000000
+  }
 
-/* Generates the next uint64 */
-func mt19937_next64(state: mt19937_state): UInt64 { 
-  let a: UInt64 = UInt64((mt19937_next(state)) << 32 | mt19937_next(state))
-  return a
-}
 
-/* Generates the next uint32 */
-func mt19937_next32(state: mt19937_state): UInt32 {
-  return mt19937_next(state)
-}
+  static func mt19937_gen(state: mt19937_state) {
+    var y: UInt32 = 0
+    var i: Int64 = 0
 
-/* Generates the next float64 */
-func mt19937_next_double(state: mt19937_state): Float64 {
-  var a: UInt32 = mt19937_next(state) >> 5
-  var b: UInt32 = mt19937_next(state) >> 6
-  let c: Float64 = (Float64(a) * 67108864.0 + Float64(b)) / 9007199254740992.0
-  return c
-}
+    while(i < N - M) {
+      y = (state.key[i] & UPPER_MASK) | (state.key[i + 1] & LOWER_MASK)
+      state.key[i] = state.key[i + M] ^ (y >> 1) ^ (-(y & 1) & MATRIX_A)
+      i++
+    }
 
-func mt19937_jump(state: mt19937_state) {
-  mt19937_jump_state(state)
+
+    while(i < N - 1) {
+      y = (state.key[i] & UPPER_MASK) | (state.key[i + 1] & LOWER_MASK)
+      state.key[i] = state.key[i + (M - N)] ^ (y >> 1) ^ (-(y & 1) & MATRIX_A)
+      i++
+    }
+    y = (state.key[N - 1] & UPPER_MASK) | (state.key[0] & LOWER_MASK)
+    state.key[N - 1] = state.key[M - 1] ^ (y >> 1) ^ (-(y & 1) & MATRIX_A)
+
+    state.pos = 0;
+
+  }
+
+  /* Slightly optimized reference implementation of the Mersenne Twister */
+  static func mt19937_next(state: mt19937_state): UInt32 {
+      var  y: UInt32 = 0
+      if (state.pos == RK_STATE_LEN) {
+          // Move to static function to help inlining
+          mt19937_gen(state)
+      }
+      y = state.key[state.pos]
+      state.pos++
+
+      /* Tempering */
+      y ^= (y >> 11)
+      y ^= (y << 7) & 0x9d2c5680
+      y ^= (y << 15) & 0xefc60000
+      y ^= (y >> 18)
+      
+      return y;
+  }
+
+  /* Generates the next uint64 */
+  static func mt19937_next64(): UInt64 { 
+    let a: UInt64 = UInt64((mt19937_next(state)) << 32 | mt19937_next(state))
+    return a
+  }
+
+  /* Generates the next uint32 */
+  static func mt19937_next32(): UInt32 {
+    return mt19937_next(state)
+  }
+
+  /* Generates the next float64 */
+  static func mt19937_next_double(): Float64 {
+    var a: UInt32 = mt19937_next(state) >> 5
+    var b: UInt32 = mt19937_next(state) >> 6
+    let c: Float64 = (Float64(a) * 67108864.0 + Float64(b)) / 9007199254740992.0
+    return c
+  }
+
+  static func mt19937_jump(state: mt19937_state) {
+    mt19937_jump_state(state)
+  }
+
 }
 
 
 func main() {
-    let mt = mt19937_state()
     var seed: UInt32 = 10
-    mt19937_seed(mt, seed)
+    Random.mt19937_seed(seed)
 
     /* Test for generate 10 random uint32 */
     for (x in 0..10) {
-      let ans = mt19937_next32(mt)
+      let ans = Random.mt19937_next32()
       print("${ans}\n")
     }
 }
