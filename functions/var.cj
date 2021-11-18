@@ -49,12 +49,20 @@ func var(Arr: Array<Float64>): Float64 {
 
 
 /**
-*var 接口测试案例
-*参数 Arr: Float32 - 传入一个数组
-*返回值 ans: Float32 - 返回指定数组Arr的方差
+*var 方差值 接口测试案例
+*参数 Arr_X: Float32 - 传入一个数组
+*返回值 ans_X: Float32 - 返回指定数组Arr_X的方差
 **/
 func main() {
-  let Arr = Array<Float32>(10, { i => Float32(i) })
-  let ans = var(Arr)
-  print("The var of Arr is ${ans}\n")
+  let Arr_1 = Array<Float32>(10, { i => Float32(i) })
+  let ans_1 = var(Arr_1)
+  print("The var of Arr_1 is ${ans_1}\n")
+
+  let Arr_2 = Array<Float32>(1000, { i => Float32(i) })
+  let ans_2 = var(Arr_2)
+  print("The var of Arr_02 is ${ans_2}\n")
+
+  let Arr_3 = Array<Float32>(100000, { i => Float32(i) })
+  let ans_3 = var(Arr_3)
+  print("The var of Arr_3 is ${ans_3}\n")
 }
