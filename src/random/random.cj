@@ -447,7 +447,7 @@ func main() {
     Random.mt19937_seed(seed)
 
     /* Test for generate 10 random uint32 */
-    for (x in 0..10) {
+    for (x in 0..100000) {
       let ans = Random.mt19937_next32()
       print("${ans}\n")
     }
