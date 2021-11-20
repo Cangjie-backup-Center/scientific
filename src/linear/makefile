@@ -15,4 +15,5 @@ dchdc: linpack_d.o blas1_d.o blas0.o dchdc2.cj dchdc.cj
 
 clear: 
 	rm *.o
+	rm bin/*.cjo
 	
