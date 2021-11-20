@@ -1,4 +1,4 @@
-from stdx import math.*
+from math import math.*
 
 func simpledswap(length: Int64, arr:Array<Float64>, x:Int64, y:Int64): Unit {
   var m = length % 3
