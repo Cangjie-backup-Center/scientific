@@ -1,0 +1,22 @@
+@c
+record FloatComplex {
+  var real: Float64
+  var imag: Float64
+}
+
+foreign func creal(c: FloatComplex): Float64
+foreign func cimag(c: FloatComplex): Float64
+foreign func carg(c: FloatComplex): Float64
+foreign func cabs(c: FloatComplex): Float64
+
+func main() {
+  let c = FloatComplex(real: 1.0, imag: 2.0)
+  let re = unsafe { creal(c) }
+  let im = unsafe { cimag(c) }
+  let arg = unsafe { carg(c) }
+  let abs = unsafe { cabs(c) }
+  print("real part = ${re}\n")
+  print("imaginary part = ${im}\n")
+  print("argument = ${arg}\n")
+  print("absolute value = ${abs}\n")
+}
