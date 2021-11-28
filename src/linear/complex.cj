@@ -1,3 +1,5 @@
+package linear
+
 @c
 record FloatComplex {
   var real: Float64
