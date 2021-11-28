@@ -1,10 +1,10 @@
-
+package linear
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func dchdc(a: CPointer<Float64>, lda: IntNative, p: IntNative,
                    work: CPointer<Float64>, ipvt: CPointer<IntNative>, job: IntNative): IntNative
 
 @c
-record IntVector {
+external record IntVector {
   let size: Int64
   var data: CPointer<IntNative>
 
@@ -29,7 +29,7 @@ record IntVector {
 }
 
 @c
-record FloatVector {
+external record FloatVector {
   let size: Int64
   var data: CPointer<Float64>
 
@@ -54,7 +54,7 @@ record FloatVector {
 }
 
 @c
-record Matrix {
+external record Matrix {
   let row: Int64
   let col: Int64
   var data: CPointer<Float64>
