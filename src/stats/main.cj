@@ -1,5 +1,5 @@
 // import Random.*
-import stats.DiscreteDistributions.poissonSampleUInt64
+import stats.discrete.poissonSampleUInt64
 
 
 func main() {

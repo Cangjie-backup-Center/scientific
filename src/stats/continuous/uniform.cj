@@ -1,0 +1,19 @@
+package stats.continuous
+
+import stats.random.*
+import stats.utils.*
+
+external func uniformSample(): Float64 {
+    return R.uniform()
+}
+
+// func testUniform() {
+//   //Uniform分布的密度函数测试
+//   print("uniformPDF test:\n")
+//   print("rayleigh(1) pdf in python: 0.6065306597126334,    in cangjie: ${rayleighPDF(1.0, 1.0)}\n")
+//   print("rayleigh(2) pdf in python: 0.2706705664732254,    in cangjie: ${rayleighPDF(1.0, 2.0)}\n")
+//   print("rayleigh(3) pdf in python: 0.03332698961472693,   in cangjie: ${rayleighPDF(1.0, 3.0)}\n")
+//   print("rayleigh(4) pdf in python: 0.0013418505116100476, in cangjie: ${rayleighPDF(1.0, 4.0)}\n")
+//   print("rayleigh(5) pdf in python: 1.863326586039334e-05, in cangjie: ${rayleighPDF(1.0, 5.0)}\n")
+// }
+

@@ -1,3 +1,5 @@
+package linear
+
 from math import math.*
 from util import util.*
 

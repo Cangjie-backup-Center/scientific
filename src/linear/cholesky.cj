@@ -1,3 +1,4 @@
+package linear
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func dchdc(a: CPointer<Float64>, lda: IntNative, p: IntNative,
