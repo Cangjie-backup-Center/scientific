@@ -1,5 +1,5 @@
 from math import math.*
-from math import util.*
+from util import util.*
 
 /*
 Reference [1]: The Truncated Normal Distribution
@@ -171,11 +171,11 @@ func testNormal() {
   }
 
   // Test values from Reference [1], page 20
-  let mean = 100.0
-  let std = 25.0
-  let start = 50.0
-  let end = 150.0
-  let xs = [81.63, 137.962, 122.367, 103.704, 94.899]
+  let mean : Float64 = 100.0
+  let std : Float64 = 25.0
+  let start : Float64 = 50.0
+  let end : Float64 = 150.0
+  let xs = Array<Float64>([81.63, 137.962, 122.367, 103.704, 94.899])
   for (x in xs) {
     print("truncNormalPDF(${x}, ${mean}, ${std}, ${start}, ${end}) = ${truncNormalPDF(x, mean, std, start, end)}\n")
   }
