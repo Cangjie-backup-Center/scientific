@@ -50,13 +50,19 @@ external record FloatVector {
     }
   }
 
-  // operator func[](index: Int64) {
-  //   unsafe { this.data.read(index) }
-  // }
+  /*
+   * Access i'th element of the vector.
+   */
+  operator func[](index: Int64) {
+    unsafe { this.data.read(index) }
+  }
 
-  // operator func[](index: Int64, value: Float64) {
-  //   unsafe { this.data.write(index, value) }
-  // }
+  /*
+   * Assign to i'th element of the vector.
+   */
+  operator func[](index: Int64, value: Float64) {
+    unsafe { this.data.write(index, value) }
+  }
 }
 
 @c
@@ -120,14 +126,23 @@ external record Matrix {
     )
   }
 
+  /*
+   * Access (i,j)'th element of the matrix.
+   */
   operator func[](index: Int64*Int64) {
     return unsafe { this.data.read(index[0]*this.col+index[1]) }
   }
 
+  /*
+   * Assign to (i,j)'th element of the matrix.
+   */
   operator func[](index: Int64*Int64, value: Float64) {
     unsafe { this.data.write(index[0]*this.col+index[1], value) }
   }
 
+  /*
+   * Matrix multiplication.
+   */
   operator func *(b: Matrix): Matrix {
     if (this.col != b.row) {
       throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
@@ -145,6 +160,9 @@ external record Matrix {
     return c
   }
 
+  /*
+   * Matrix transpose.
+   */
   func transpose(): Matrix {
     let c = Matrix(this.col, this.row)
     for (i in 0..this.row) {
