@@ -42,13 +42,13 @@ func mean(Arr: Array<Float64>): Float64 {
 func main() {
   let Arr_1 = Array<Float32>(10, { i => Float32(i) })
   let ans_1 = mean(Arr_1)
-  print("The mean of Arr is ${ans_1}\n")
+  print("The mean of Arr is ${ans_1} (expected 4.5)\n")
 
   let Arr_2 = Array<Float32>(1000, { i => Float32(i) })
   let ans_2 = mean(Arr_2)
-  print("The mean of Arr is ${ans_2}\n")
+  print("The mean of Arr is ${ans_2} (expected 499.5)\n")
 
-  let Arr_3 = Array<Float32>(100000, { i => Float32(i) })
+  let Arr_3 = Array<Float64>(100000, { i => Float64(i) })
   let ans_3 = mean(Arr_3)
-  print("The mean of Arr_3 is ${ans_3}\n")
+  print("The mean of Arr_3 is ${ans_3} (expected 49999.5)\n")
 }

@@ -11,9 +11,9 @@ from math import math.*
 */
 func cov(A: Array<Float16>, B: Array<Float16>): Float16 {
   let len = A.size()
-  var EA : Float32 = 0.0
-  var EB : Float32 = 0.0
-  var EAB : Float32 = 0.0
+  var EA : Float16 = 0.0
+  var EB : Float16 = 0.0
+  var EAB : Float16 = 0.0
   for (i in 0..(len)) {
     EA += A[i]
     EB += B[i]
@@ -43,9 +43,9 @@ func cov(A: Array<Float32>, B: Array<Float32>): Float32 {
 
 func cov(A: Array<Float64>, B: Array<Float64>): Float64 {
   let len = A.size()
-  var EA : Float32 = 0.0
-  var EB : Float32 = 0.0
-  var EAB : Float32 = 0.0
+  var EA : Float64 = 0.0
+  var EB : Float64 = 0.0
+  var EAB : Float64 = 0.0
   for (i in 0..(len)) {
     EA += A[i]
     EB += B[i]
@@ -69,15 +69,15 @@ func main() {
   let A_1 = Array<Float32>(10, { i => Float32(i) })
   let B_1 = Array<Float32>(10, { i => Float32(i+2) })
   let ans_1 = cov(A_1, B_1)
-  print("The cov of A_1,B_1 is ${ans_1}\n")
+  print("The cov of A_1,B_1 is ${ans_1} (expected 8.25)\n")
 
-  let A_2 = Array<Float32>(1000, { i => Float32(i) })
-  let B_2 = Array<Float32>(1000, { i => Float32(i+2) })
+  let A_2 = Array<Float64>(1000, { i => Float64(i) })
+  let B_2 = Array<Float64>(1000, { i => Float64(i+2) })
   let ans_2 = cov(A_2, B_2)
-  print("The cov of A_2,B is ${ans_2}\n")
+  print("The cov of A_2,B_2 is ${ans_2} (expected 83333.25)\n")
 
-  let A_3 = Array<Float32>(100000, { i => Float32(i) })
-  let B_3 = Array<Float32>(100000, { i => Float32(i+2) })
+  let A_3 = Array<Float64>(100000, { i => Float64(i) })
+  let B_3 = Array<Float64>(100000, { i => Float64(i+2) })
   let ans_3 = cov(A_3, B_3)
-  print("The cov of A_3,B_3 is ${ans_3}\n")
+  print("The cov of A_3,B_3 is ${ans_3} (expected 833333333.25)\n")
 }

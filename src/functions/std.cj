@@ -36,8 +36,8 @@ func std(Arr: Array<Float32>): Float32 {
 
 func std(Arr: Array<Float64>): Float64 {
   let len = Arr.size()
-  var avg: Float32 = 0.0
-  var sum: Float32 = 0.0
+  var avg: Float64 = 0.0
+  var sum: Float64 = 0.0
   for (i in Arr) {
     avg += i
   }
@@ -57,13 +57,13 @@ func std(Arr: Array<Float64>): Float64 {
 func main() {
   let Arr_1 = Array<Float32>(10, { i => Float32(i) })
   let ans_1 = std(Arr_1)
-  print("The std of Arr is ${ans_1}\n")
+  print("The std of Arr is ${ans_1} (expected 2.872281)\n")
 
-  let Arr_2 = Array<Float32>(1000, { i => Float32(i) })
+  let Arr_2 = Array<Float64>(1000, { i => Float64(i) })
   let ans_2 = std(Arr_2)
-  print("The std of Arr is ${ans_2}\n")
+  print("The std of Arr is ${ans_2} (expected 288.674990)\n")
 
-  let Arr_3 = Array<Float32>(100000, { i => Float32(i) })
+  let Arr_3 = Array<Float64>(100000, { i => Float64(i) })
   let ans_3 = std(Arr_3)
-  print("The std of Arr is ${ans_3}\n")
+  print("The std of Arr is ${ans_3} (expected 28867.513458)\n")
 }
