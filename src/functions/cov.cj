@@ -3,12 +3,12 @@ package functions
 from math import math.*
 
 /**
-* 返回数组 Arr 的 cov 协方差值
-* 参数
-*     A: Float16/Float32/Float64 - 传入一个数组
-*     B: Float16/Float32/Float64 - 传入一个数组
-* 返回值 Float16/Float32/Float64 - 返回指定数组A,B的协方差值
-*/
+ * 返回数组 Arr 的 cov 协方差值
+ * 参数
+ *   A: Float16/Float32/Float64 - 传入一个数组
+ *   B: Float16/Float32/Float64 - 传入一个数组
+ * 返回值 Float16/Float32/Float64 - 返回指定数组A,B的协方差值
+ */
 func cov(A: Array<Float16>, B: Array<Float16>): Float16 {
   let len = A.size()
   var EA : Float16 = 0.0
@@ -58,13 +58,13 @@ func cov(A: Array<Float64>, B: Array<Float64>): Float64 {
 }
 
 /**
-* cov 协方差值 接口测试案例
-* 返回数组 A_X,B_X 的 cov 协方差值
-* 参数
-*     A_X: Float32 - 传入一个数组
-*     B_X: Float32 - 传入一个数组
-* 返回值 Float32 - 返回指定数组A_X,B_X的协方差值
-*/
+ * cov 协方差值 接口测试案例
+ * 返回数组 A_X,B_X 的 cov 协方差值
+ * 参数
+ *   A_X: Float32 - 传入一个数组
+ *   B_X: Float32 - 传入一个数组
+ * 返回值 Float32 - 返回指定数组A_X,B_X的协方差值
+ */
 func main() {
   let A_1 = Array<Float32>(10, { i => Float32(i) })
   let B_1 = Array<Float32>(10, { i => Float32(i+2) })

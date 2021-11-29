@@ -2,10 +2,10 @@ package functions
 from math import math.*
 
 /**
-* 返回数组 Arr 的 mean 平均值
-* 参数 Arr: Float16/Float32/Float64 - 传入一个数组
-* 返回值 Float16/Float32/Float64 - 返回指定数组Arr的平均值
-*/
+ * 返回数组 Arr 的 mean 平均值
+ * 参数 Arr: Float16/Float32/Float64 - 传入一个数组
+ * 返回值 Float16/Float32/Float64 - 返回指定数组Arr的平均值
+ */
 func mean(Arr: Array<Float16>): Float16 {
   let len = Arr.size()
   var sum: Float16 = 0.0
@@ -35,10 +35,10 @@ func mean(Arr: Array<Float64>): Float64 {
 
 
 /**
-*mean 平均值 接口测试案例
-*参数 Arr_X: Float32 - 传入一个数组
-*返回值 ans_X: Float32 - 返回指定数组Arr_X的平均值
-*/
+ * mean 平均值 接口测试案例
+ * 参数 Arr_X: Float32 - 传入一个数组
+ * 返回值 ans_X: Float32 - 返回指定数组Arr_X的平均值
+ */
 func main() {
   let Arr_1 = Array<Float32>(10, { i => Float32(i) })
   let ans_1 = mean(Arr_1)

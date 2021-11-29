@@ -2,10 +2,10 @@ package functions
 from math import math.*
 
 /**
-* 返回数组 Arr 的 var 方差值
-* 参数 Arr: Float16/Float32/Float64 - 传入一个数组
-* 返回值 Float16/Float32/Float64 - 返回指定数组Arr的方差值
-**/
+ * 返回数组 Arr 的 var 方差值
+ * 参数 Arr: Float16/Float32/Float64 - 传入一个数组
+ * 返回值 Float16/Float32/Float64 - 返回指定数组Arr的方差值
+ */
 func va(Arr: Array<Float16>): Float16 {
   let len = Arr.size()
   var avg: Float16 = 0.0
@@ -50,10 +50,10 @@ func va(Arr: Array<Float64>): Float64 {
 
 
 /**
-*var 方差值 接口测试案例
-*参数 Arr_X: Float32 - 传入一个数组
-*返回值 ans_X: Float32 - 返回指定数组Arr_X的方差
-**/
+ * var 方差值 接口测试案例
+ * 参数 Arr_X: Float32 - 传入一个数组
+ * 返回值 ans_X: Float32 - 返回指定数组Arr_X的方差
+ */
 func main() {
   let Arr_1 = Array<Float32>(10, { i => Float32(i) })
   let ans_1 = va(Arr_1)
