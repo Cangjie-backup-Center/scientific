@@ -1,3 +1,4 @@
+package stats.normal
 from math import math.*
 from util import util.*
 

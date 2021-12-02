@@ -1,3 +1,4 @@
+package linear
 foreign func dchdc(a: CPointer<Float64>, lda: IntNative, p: IntNative,
                    work: CPointer<Float64>, ipvt: CPointer<IntNative>, job: IntNative): IntNative
 

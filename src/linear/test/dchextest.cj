@@ -1,3 +1,4 @@
+package linear.test
 func main() {
   let N: Int64 = 5
   let NZ: Int64 = 1

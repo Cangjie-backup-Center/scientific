@@ -1,4 +1,4 @@
-// package test
+package linear.test
 // import linearbase.cj
 
 func main() {

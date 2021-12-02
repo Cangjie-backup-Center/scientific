@@ -1,3 +1,4 @@
+package linear
 // TODO: dchex result is not correct!
 foreign func dchex(a: CPointer<Float64>, ldr: IntNative, p: IntNative, k: IntNative, l: IntNative,
                    z: CPointer<Float64>, ldz: IntNative, nz: IntNative, c: CPointer<Float64>, 

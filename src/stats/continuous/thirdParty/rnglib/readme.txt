@@ -1,1 +1,0 @@
-a C library which implements random number generators (RNG's) which can generate one or more streams of random numbers.

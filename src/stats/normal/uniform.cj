@@ -1,3 +1,4 @@
+package stats.normal
 from math import util.*
 
 func nextUniformFloat16(m: Random, start: Float16, end: Float16) {
