@@ -1,0 +1,14 @@
+{
+    "cjc_version": "0.14",
+    "organization": "cangJie",
+    "name": "scientific",
+    "description": "nothing here",
+    "version": "0.1.0",
+    "requires": {},
+    "PackageRequires": {},
+    "foreign_requires": {
+        
+    },
+    "library_type": "",
+    "command_option": "-ld-options=\"-L./src/stats/continuous/thirdParty/solib -lpdf -lran -lrng\""
+}
