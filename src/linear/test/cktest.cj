@@ -1,5 +1,7 @@
 package linear.test
-// import linearbase.cj
+
+import linear.Matrix
+import linear.cholesky
 
 func cktest() {
   let N: Int64 = 4

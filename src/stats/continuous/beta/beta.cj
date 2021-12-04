@@ -22,7 +22,7 @@ external func betaSample(aa:Float32, bb:Float32): Float32
     return ans
 }
 
-func main() {
+func testBeta() {
   var ans: Float32 = betaSample(1.0, 2.0)
   print("${ans}\n")
 }

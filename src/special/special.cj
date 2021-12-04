@@ -31,7 +31,7 @@ func besselJ(x: Float64, n: Int64): Float64 {
   return b
 }
 
-func main() {
+func testSpecial() {
   /* n = 0 */
   print("besselJ(0.0, 0) = ${besselJ(0.0, 0)}\n")
   print("besselJ(1.0, 0) = ${besselJ(1.0, 0)}\n")

@@ -1,4 +1,8 @@
 package linear.test
+
+import linear.Matrix
+import linear.choleskyex
+
 func dchextest() {
   let N: Int64 = 5
   let NZ: Int64 = 1
