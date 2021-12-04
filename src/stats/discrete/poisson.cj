@@ -2,7 +2,7 @@ package stats.discrete
 
 import stats.continuous.uniformSample
 import stats.utils.*
-from math import math.*
+from std import math.*
 
 /*
  * Probability density function for poisson distribution

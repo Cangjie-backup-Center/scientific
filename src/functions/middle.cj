@@ -1,6 +1,6 @@
 package functions
 
-from math import math.*
+from std import math.*
 
 /**
  * 返回数组 Arr 的 middle 中位数
@@ -59,7 +59,7 @@ func middle(Arr: Array<Float32>, begin: Int64, end: Int64, n: Int64): Float32 {
  *   n: Int64 - 数组个数
  * 返回值 ans_X: Float32 - 返回指定数组Arr的中位数
  */
-func main() {
+func testMiddle() {
   let Arr_1 = Array<Float32>(10, { i => Float32(i) })
   let ans_1 = middle(Arr_1, 0, Arr_1.size()-1, Arr_1.size())
   print("The middle of Arr_1 is ${ans_1}\n")

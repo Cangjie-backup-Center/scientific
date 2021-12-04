@@ -1,7 +1,7 @@
 package stats.continuous
 
 import stats.utils.*
-from math import math.*
+from std import math.*
 
 /*
  * Probability density function for rayleigh distribution

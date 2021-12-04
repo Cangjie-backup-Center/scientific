@@ -1,6 +1,6 @@
 package stats.random
 
-from time import time.*
+from std import time.*
 
 let RK_STATE_LEN = 624  
 let N = 624 /* Depth of rotation */

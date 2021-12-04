@@ -1,7 +1,7 @@
 package linear.test
 // import linearbase.cj
 
-func main() {
+func cktest() {
   let N: Int64 = 4
   let LDA: Int64 = N
   var a = Matrix(LDA, N)

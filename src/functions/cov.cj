@@ -1,6 +1,6 @@
 package functions
 
-from math import math.*
+from std import math.*
 
 /**
  * 返回数组 Arr 的 cov 协方差值
@@ -65,7 +65,7 @@ func cov(A: Array<Float64>, B: Array<Float64>): Float64 {
  *   B_X: Float32 - 传入一个数组
  * 返回值 Float32 - 返回指定数组A_X,B_X的协方差值
  */
-func main() {
+func testCov() {
   let A_1 = Array<Float32>(10, { i => Float32(i) })
   let B_1 = Array<Float32>(10, { i => Float32(i+2) })
   let ans_1 = cov(A_1, B_1)

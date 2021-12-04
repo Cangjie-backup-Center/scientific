@@ -1,5 +1,5 @@
 package stats.normal
-from math import util.*
+from std import util.*
 
 func nextUniformFloat16(m: Random, start: Float16, end: Float16) {
   var r = m.nextFloat16()

@@ -1,5 +1,5 @@
 package functions
-from math import math.*
+from std import math.*
 
 /**
  * 返回数组 Arr 的 std 标准差值
@@ -54,7 +54,7 @@ func std(Arr: Array<Float64>): Float64 {
  * 参数 Arr_X: Float32 - 传入一个数组
  * 返回值 ans_X: Float32 - 返回指定数组Arr_X的标准差
  */
-func main() {
+func testStd() {
   let Arr_1 = Array<Float32>(10, { i => Float32(i) })
   let ans_1 = std(Arr_1)
   print("The std of Arr is ${ans_1} (expected 2.872281)\n")

@@ -11,7 +11,7 @@ foreign func cimag(c: FloatComplex): Float64
 foreign func carg(c: FloatComplex): Float64
 foreign func cabs(c: FloatComplex): Float64
 
-func main() {
+func testComplex() {
   let c = FloatComplex(real: 1.0, imag: 2.0)
   let re = unsafe { creal(c) }
   let im = unsafe { cimag(c) }

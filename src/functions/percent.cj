@@ -1,5 +1,5 @@
 package functions
-from math import math.*
+from std import math.*
 
 /**
  * 返回数组 Arr 的 Percentile 百分位数
@@ -50,7 +50,7 @@ func search(Arr: Array<Float32>, beg: Int64, end: Int64, id: Int64): Float32 {
  *   Percent_X: Float32 -传入指定百分位
  *返回值 Float32 - 返回指定数组Arr_X的百分位数
  */
-func main() {
+func testPercent() {
   var Arr_1 = Array<Float32>([5.0, -2.0, 3.0, 4.0, -10.0])
   let Percent_1 = 39
   let ans_1 = Percentile(Arr_1, Float32(Percent_1)/100.0)

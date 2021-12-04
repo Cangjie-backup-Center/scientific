@@ -1,6 +1,6 @@
 package stats.continuous
 
-from math import math.*
+from std import math.*
 import stats.utils.*
 
 /*
@@ -54,10 +54,10 @@ external func testExponential() {
 
   //指数分布的密度函数测试
   print("exponentialPDF test:\n")
-  print("expon(1) pdf in python: 0.36787944117144233;   in cnagjie: ${exponentialPDF(1.0, 1.0)}\n")
-  print("expon(2) pdf in python: 0.1353352832366127;    in cnagjie: ${exponentialPDF(1.0, 2.0)}\n")
-  print("expon(3) pdf in python: 0.049787068367863944;  in cnagjie: ${exponentialPDF(1.0, 3.0)}\n")
-  print("expon(4) pdf in python: 0.01831563888873418;   in cnagjie: ${exponentialPDF(1.0, 4.0)}\n")
+  print("expon(1) pdf in python: 0.36787944117144233;   in cangjie: ${exponentialPDF(1.0, 1.0)}\n")
+  print("expon(2) pdf in python: 0.1353352832366127;    in cangjie: ${exponentialPDF(1.0, 2.0)}\n")
+  print("expon(3) pdf in python: 0.049787068367863944;  in cangjie: ${exponentialPDF(1.0, 3.0)}\n")
+  print("expon(4) pdf in python: 0.01831563888873418;   in cangjie: ${exponentialPDF(1.0, 4.0)}\n")
 
 
   //指数分布取样测试

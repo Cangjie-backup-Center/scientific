@@ -1,6 +1,6 @@
 package stats.normal
-from math import math.*
-from util import util.*
+from std import math.*
+from std import util.*
 
 /*
 Reference [1]: The Truncated Normal Distribution

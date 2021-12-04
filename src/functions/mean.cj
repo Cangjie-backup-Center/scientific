@@ -1,5 +1,5 @@
 package functions
-from math import math.*
+from std import math.*
 
 /**
  * 返回数组 Arr 的 mean 平均值
@@ -39,7 +39,7 @@ func mean(Arr: Array<Float64>): Float64 {
  * 参数 Arr_X: Float32 - 传入一个数组
  * 返回值 ans_X: Float32 - 返回指定数组Arr_X的平均值
  */
-func main() {
+func testMean() {
   let Arr_1 = Array<Float32>(10, { i => Float32(i) })
   let ans_1 = mean(Arr_1)
   print("The mean of Arr is ${ans_1} (expected 4.5)\n")

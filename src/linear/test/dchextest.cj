@@ -1,5 +1,5 @@
 package linear.test
-func main() {
+func dchextest() {
   let N: Int64 = 5
   let NZ: Int64 = 1
   let LDA: Int64 = N
