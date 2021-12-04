@@ -10,5 +10,5 @@
         
     },
     "library_type": "",
-    "command_option": "-ld-options=\"-L./src/stats/continuous/thirdParty/solib -lpdf -lran -lrng\""
+    "command_option": "-ld-options=\"-L./src/stats/continuous/thirdParty/solib -lpdf -lran -lrng -lbesselj -llinpackd\""
 }
