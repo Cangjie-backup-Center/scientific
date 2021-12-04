@@ -9,7 +9,7 @@ foreign func r8_chi_pdf (df:Float64, rval:Float64): Float64
  * 
  */
 external func chiPDF(df:Float64, rval:Float64): Float64 {
-  var ans: Float64 = unsafe {r8_chi_pdf(alpha, beta, rval)}
+  var ans: Float64 = unsafe {r8_chi_pdf(df, rval)}
   return ans
 }
 

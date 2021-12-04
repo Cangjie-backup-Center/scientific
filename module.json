@@ -10,9 +10,5 @@
         
     },
     "library_type": "",
-<<<<<<< HEAD
     "command_option": "-ld-options=\"-L./src/thirdParty/solib/ -lpdf -lran -lrng -lbesselj -llinpackd -lasa111 -lmt19937\""
-=======
-    "command_option": "-ld-options=\"-L./src/thirdParty/solib -lpdf -lran -lrng -lbesselj -llinpackd -lasa111 -lmt19937\""
->>>>>>> 532ba3f11c3e76878fcf306ea39f46749c5644a1
 }
