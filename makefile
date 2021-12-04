@@ -19,4 +19,4 @@ asa111: src/thirdParty/asa111/asa111.c
 	gcc src/thirdParty/asa111/asa111.c -shared -fPIC -o src/thirdParty/solib/libasa111.so
 
 mt19937: src/thirdParty/mt19937/mt19937.c src/thirdParty/mt19937/mt19937-jump.c
-	gcc src/thirdParty/mt19937/mt19937.c src/thirdParty/mt19937/mt19937-jump.c -shared -fPIC -o src/thirdParty/solib/mt19937.so
+	gcc src/thirdParty/mt19937/mt19937.c src/thirdParty/mt19937/mt19937-jump.c -shared -fPIC -o src/thirdParty/solib/libmt19937.so
