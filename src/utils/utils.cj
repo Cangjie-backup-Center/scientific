@@ -2,6 +2,8 @@ package utils
 
 from std import math.*
 
+import numbers.Float
+
 external class AssertionException <: Exception {
   
 }
@@ -14,16 +16,16 @@ external func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
   }
 }
 
-external func assertApproxEqual(a: Float64, b: Float64): Unit {
-  if (abs(a - b) < 1e-7) {
+external func assertApproxEqual<T>(a:T, b:T): Unit where T <: Float<T> {
+  if (T.abs(a - b) < T.fromFloat(1e-7)) {
     return ()
   } else {
     throw AssertionException()
   }
 }
 
-external func assertApproxEqual(a: Float64, b: Float64, atol: Float64): Unit {
-  if (abs(a - b) < atol) {
+external func assertApproxEqual<T>(a:T, b:T, atol:T): Unit where T <: Float<T> {
+  if (T.abs(a - b) < atol) {
     return ()
   } else {
     throw AssertionException()

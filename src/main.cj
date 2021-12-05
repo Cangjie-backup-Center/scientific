@@ -4,6 +4,8 @@ import stats.normal.testUniform
 import stats.discrete.testBernoulli
 import stats.continuous.testBeta
 import stats.continuous.testCauchy
+import numbers.testNumbers
+import functions.testMean
 
 func main() {
   testNormal()
@@ -11,4 +13,6 @@ func main() {
   testBernoulli()
   testBeta()
   testCauchy()
+  testNumbers()
+  testMean()
 }
