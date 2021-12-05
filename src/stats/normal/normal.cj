@@ -176,6 +176,7 @@ func testNormal() {
   let std : Float64 = 25.0
   let start : Float64 = 50.0
   let end : Float64 = 150.0
+  /*
   let xs = Array<Float64>([81.63, 137.962, 122.367, 103.704, 94.899])
   for (x in xs) {
     print("truncNormalPDF(${x}, ${mean}, ${std}, ${start}, ${end}) = ${truncNormalPDF(x, mean, std, start, end)}\n")
@@ -204,4 +205,5 @@ func testNormal() {
   for (i in 0..5) {
     print("truncNormalSampleFloat64(${mean}, ${std}, ${start}, ${end}) = ${truncNormalSampleFloat64(m, mean, std, start, end)}\n")
   }
+  */
 }

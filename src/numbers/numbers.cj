@@ -1,3 +1,5 @@
+package numbers
+
 interface Integer<T> {
   static func zero(): T
   func add(right: T): T
@@ -31,7 +33,7 @@ func sum<T>(a: Array<T>) where T <: Integer<T> {
   return res
 }
 
-func main() {
+func testNumbers() {
   let a1 = Array<Int32>([1, 2, 3, 4])
   let a2 = Array<Int64>([1, 2, 3, 4])
   let s1 = sum(a1)
