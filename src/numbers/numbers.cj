@@ -105,12 +105,12 @@ func sum<T>(a: Array<T>) where T <: Float<T> {
 external func testNumbers() {
   let a1 = Array<Int32>([1, 2, 3, 4])
   let a2 = Array<Int64>([1, 2, 3, 4])
-//  let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])
-//  let a4 = Array<Float64>([1.0, 2.0, 3.0, 4.0])
+  let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])
+  let a4 = Array<Float64>([1.0, 2.0, 3.0, 4.0])
   let s1 = sum(a1)
   let s2 = sum(a2)
-//  let s3 = sum(a3)
-//  let s4 = sum(a4)
+  let s3 = sum(a3)
+  let s4 = sum(a4)
   print("${s1} ${s2}\n")
-//  print("${s3} ${s4}\n")
+  print("${s3} ${s4}\n")
 }
