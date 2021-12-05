@@ -1,15 +1,14 @@
 // import Random.*
-import stats.discrete.poissonSampleUInt64
-
+import stats.normal.testNormal
+import stats.normal.testUniform
+import stats.discrete.testBernoulli
+import stats.continuous.testBeta
+import stats.continuous.testCauchy
 
 func main() {
-    let a = 1
-    let b = 2
-    // let c = add(a, b)
-
-    // var t: Test = Test()
-    // let c = R.rand_Int(0,10)
-    let c = poissonSampleUInt64(3.0)
-
-    print("${c}\n")
+  testNormal()
+  testUniform()
+  testBernoulli()
+  testBeta()
+  testCauchy()
 }

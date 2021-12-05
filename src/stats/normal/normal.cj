@@ -1,6 +1,8 @@
 package stats.normal
+
 from std import math.*
 from std import util.*
+
 
 /*
 Reference [1]: The Truncated Normal Distribution
@@ -134,7 +136,7 @@ func truncNormalSampleFloat64(m: Random, mean: Float64, std: Float64, start: Flo
   return truncNormalPPF(p, mean, std, start, end)
 }
 
-func testNormal() {
+external func testNormal() {
   print("normalPDF(0.0) = ${normalPDF(0.0)}\n")
   print("normalCDF(0.0) = ${normalCDF(0.0)}\n")
   print("normalCDF(2.0) = ${normalCDF(2.0)}\n")

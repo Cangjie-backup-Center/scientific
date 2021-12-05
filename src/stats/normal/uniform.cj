@@ -1,4 +1,5 @@
 package stats.normal
+
 from std import util.*
 
 func nextUniformFloat16(m: Random, start: Float16, end: Float16) {
@@ -16,7 +17,7 @@ func nextUniformFloat64(m: Random, start: Float64, end: Float64) {
   return start + r * (end - start)
 }
 
-func test() {
+external func testUniform() {
   var m = Random()
   m.setSeed(10)
   for (i in 0..5) {

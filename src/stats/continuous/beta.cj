@@ -6,7 +6,6 @@ foreign func r8_beta_pdf (alpha:Float64, beta:Float64, rval:Float64): Float64
 
 /*
  * Probability density function for beta distribution
- * 
  */
 external func betaPDF(alpha:Float64, beta:Float64, rval:Float64): Float64 {
   var ans: Float64 = unsafe {r8_beta_pdf(alpha, beta, rval)}
@@ -22,7 +21,7 @@ external func betaSample(aa:Float32, bb:Float32): Float32
   return ans
 }
 
-func testBeta() {
+external func testBeta() {
   var ans: Float32 = betaSample(1.0, 2.0)
   print("${ans}\n")
 }
