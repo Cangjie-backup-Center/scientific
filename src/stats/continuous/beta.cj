@@ -1,4 +1,4 @@
-package stats.continuous.beta
+package stats.continuous
 
 foreign func genbet (aa:Float32, bb:Float32): Float32
 foreign func r8_beta_pdf (alpha:Float64, beta:Float64, rval:Float64): Float64
@@ -18,8 +18,8 @@ external func betaPDF(alpha:Float64, beta:Float64, rval:Float64): Float64 {
  */
 external func betaSample(aa:Float32, bb:Float32): Float32
 {
-    var ans: Float32 = unsafe {genbet (aa, bb)}
-    return ans
+  var ans: Float32 = unsafe {genbet (aa, bb)}
+  return ans
 }
 
 func testBeta() {
