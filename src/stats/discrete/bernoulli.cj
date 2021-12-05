@@ -77,6 +77,7 @@ external func bernoulliSample(p: Float64) {
 
 external func testBernoulli() {
   // Test of bernoulli distribution's PDF
+  print("bernoulliPDF test\n")
   print("bernoulliPDF(10, 1, 0.2) = ${bernoulliPDF(10, 1, 0.2)}\n")
   print("bernoulliPDF(10, 2, 0.2) = ${bernoulliPDF(10, 2, 0.2)}\n")
   print("bernoulliPDF(10, 3, 0.2) = ${bernoulliPDF(10, 3, 0.2)}\n")
@@ -84,7 +85,7 @@ external func testBernoulli() {
   print("bernoulliPDF(10, 5, 0.2) = ${bernoulliPDF(10, 5, 0.2)}\n")
 
   // Test of bernoulli distribution's CDF
-  print("bernouliCDF test:\n")
+  print("bernouliCDF test\n")
   print("binom(1, 10, 0.2) cdf in python: 0.3758096384,       in cangjie: ${bernoulliCDF(1, 10, 0.2)}\n")
   print("binom(2, 10, 0.2) cdf in python: 0.6777995264000001, in cangjie: ${bernoulliCDF(2, 10, 0.2)}\n")
   print("binom(3, 10, 0.2) cdf in python: 0.8791261184000001, in cangjie: ${bernoulliCDF(3, 10, 0.2)}\n")
