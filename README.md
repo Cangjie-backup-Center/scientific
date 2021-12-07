@@ -4,9 +4,25 @@
 
 用仓颉语言开发科学计算库，包括画图功能、线性代数、统计学分析等。
 
+## 编译方法
+
+在scientific目录下，首先运行
+
+```make all```
+
+编译所有的C依赖，然后运行
+
+```cpm build```
+
+编译整个模块。如果编译成功，生成的可执行文件在```/bin/main```（运行模块的测试）。
+
 ## 模块说明
 
-### functions
+### src/numbers
+
+数值层次结构的定义
+
+### src/functions
 
 计算数据的统计，例如平均值(mean)、方差(covariance)、百分位(percentile)等。
 
