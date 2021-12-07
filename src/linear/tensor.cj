@@ -1,0 +1,169 @@
+package linear
+
+import numbers.Float
+
+foreign func free(ptr: Int64): Unit
+
+external class Tensor<T> where T <: Float<T> {
+  var ptr: Int64 = 0
+  var dims: List<Int64>
+
+  init(size: Int64) {
+    this.dims = List<Int64>([size])
+    var a = unsafe { malloc(UIntNative(T.getSize() * size)) }
+    this.ptr = a.getAddress()
+  }
+
+  init(row: Int64, col: Int64) {
+    this.dims = List<Int64>([row, col])
+    var a = unsafe { malloc(UIntNative(T.getSize() * row * col)) }
+    this.ptr = a.getAddress()
+  }
+
+  init(dims: List<Int64>) {
+    this.dims = dims
+    var size = T.getSize()
+    for (i in this.dims) {
+      size = size * i
+    }
+    var a = unsafe { malloc(UIntNative(size)) }
+    this.ptr = a.getAddress()
+  }
+
+  /*
+   * Obtain the size of the tensor (in number of bytes).
+   */
+  func getSize() {
+    var res = T.getSize()
+    for (i in this.dims) {
+      res = res * i
+    }
+    return res
+  }
+
+  /*
+   * Obtain the dimensions of the tensor
+   */
+  func getDims() {
+    return this.dims
+  }
+
+  /*
+   * Return a string representing type of elements.
+   */
+  func getType() {
+    return T.getType()
+  }
+
+  /*
+   * Access i'th element of the tensor.
+   */
+  operator func [](index: Int64): T {
+    return T.readFromPtr(this.ptr, index)
+  }
+
+  /*
+   * Access i,j'th element of a matrix.
+   */
+  operator func [](index: Int64*Int64): T {
+    if (this.dims.size() != 2) {
+      throw IllegalArgumentException()
+    }
+    return T.readFromPtr(this.ptr, index[0] * this.dims[0] + index[1])
+  }
+
+  /*
+   * Access element of tensor by list of indices.
+   */
+  operator func [](index: List<Int64>): T {
+    if (this.dims.size() != index.size()) {
+      throw IllegalArgumentException()
+    }
+    var idx = index[0]
+    for (j in 1..index.size()) {
+      idx = idx * this.dims[j-1] + index[j]
+    }
+    return T.readFromPtr(this.ptr, idx)
+  }
+
+  /*
+   * Write i'th element of the tensor.
+   */
+  operator func [](index: Int64, value: T): Unit {
+    T.writeToPtr(this.ptr, value, index)
+  }
+
+  /*
+   * Write i,j'th element of a matrix.
+   */
+  operator func [](index: Int64*Int64, value: T): Unit {
+    if (this.dims.size() != 2) {
+      throw IllegalArgumentException()
+    }
+    T.writeToPtr(this.ptr, value, index[0] * this.dims[0] + index[1])
+  }
+
+  /*
+   * Write to element of tensor by list of indices.
+   */
+  operator func [](index: List<Int64>, value: T): Unit {
+    if (this.dims.size() != index.size()) {
+      throw IllegalArgumentException()
+    }
+    var idx:Int64 = index[0]
+    for (j in 1..index.size()) {
+      idx = idx * this.dims[j-1] + index[j]
+    }
+    T.writeToPtr(this.ptr, value, idx)
+  }
+
+  ~init() {
+    unsafe { free(this.ptr) }
+  }
+}
+
+external func testTensor() {
+  var a1 = Tensor<Float32>(10)
+  var a2 = Tensor<Float64>(5, 5)
+  var a3 = Tensor<Float32>([2, 2, 2])
+  print("${a1.getType()} ${a1.getDims()} ${a1.getSize()}\n")
+  print("${a2.getType()} ${a2.getDims()} ${a2.getSize()}\n")
+  print("${a3.getType()} ${a3.getDims()} ${a3.getSize()}\n")
+  for (i in 0..10) {
+    a1[i] = Float32(i)
+  }
+  for (i in 0..10) {
+    print("${a1[i]} ")
+  }
+  print("\n\n")
+  
+  for (i in 0..5) {
+    for (j in 0..5) {
+      a2[(i,j)] = Float64(i * 10 + j)
+    }
+  }
+  for (i in 0..5) {
+    for (j in 0..5) {
+      print("${a2[(i,j)]} ")
+    }
+    print("\n")
+  }
+  print("\n")
+
+  for (i in 0..2) {
+    for (j in 0..2) {
+      for (k in 0..2) {
+        a3[[i,j,k]] = Float32(i * 100 + j * 10 + k)
+      }
+    }
+  }
+  for (i in 0..2) {
+    for (j in 0..2) {
+      for (k in 0..2) {
+        print("${a3[[i,j,k]]} ")
+      }
+      print("\n")
+    }
+    print("\n")
+  }
+}

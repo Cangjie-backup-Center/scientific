@@ -2,8 +2,31 @@ package numbers
 
 from std import math.abs as mabs
 
+foreign func readInt8(ptr: Int64): Int8
+foreign func readInt16(ptr: Int64): Int16
+foreign func readInt32(ptr: Int64): Int32
+foreign func readInt64(ptr: Int64): Int64
+foreign func readFloat32(ptr: Int64): Float32
+foreign func readFloat64(ptr: Int64): Float64
+
+foreign func writeInt8(ptr: Int64, data: Int8): Unit
+foreign func writeInt16(ptr: Int64, data: Int16): Unit
+foreign func writeInt32(ptr: Int64, data: Int32): Unit
+foreign func writeInt64(ptr: Int64, data: Int64): Unit
+foreign func writeFloat32(ptr: Int64, data: Float32): Unit
+foreign func writeFloat64(ptr: Int64, data: Float64): Unit
+
+foreign func malloc(size: UIntNative): CPointer<Unit>
+foreign func free(ptr: Int64): Unit
+
 external interface Number<T> {
-  static func fromInt(n:Int64): T
+  static func fromInt(n: Int64): T
+  static func getSize(): Int64
+  static func getType(): String
+  static func readFromPtr(ptr: Int64): T
+  static func readFromPtr(ptr: Int64, offset: Int64): T
+  static func writeToPtr(ptr: Int64, data: T): Unit
+  static func writeToPtr(ptr: Int64, data: T, offset: Int64): Unit
 }
 
 external interface Integer<T> <: Number<T> {
@@ -12,8 +35,32 @@ external interface Integer<T> <: Number<T> {
 }
 
 extend Int8 <: Integer<Int8> {
-  static func fromInt(n:Int64): Int8 {
+  static func fromInt(n: Int64): Int8 {
     return Int8(n)
+  }
+
+  static func getSize(): Int64 {
+    return 1
+  }
+
+  static func getType(): String {
+    return "Int8"
+  }
+
+  static func readFromPtr(ptr: Int64): Int8 {
+    return unsafe { readInt8(ptr) }
+  }
+
+  static func readFromPtr(ptr: Int64, offset: Int64): Int8 {
+    return unsafe { readInt8(ptr + offset) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Int8): Unit {
+    return unsafe { writeInt8(ptr, data) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Int8, offset: Int64): Unit {
+    return unsafe { writeInt8(ptr + offset, data) }
   }
 }
 
@@ -21,17 +68,89 @@ extend Int16 <: Integer<Int16> {
   static func fromInt(n:Int64): Int16 {
     return Int16(n)
   }
+
+  static func getSize(): Int64 {
+    return 2
+  }
+
+  static func getType(): String {
+    return "Int16"
+  }
+
+  static func readFromPtr(ptr: Int64): Int16 {
+    return unsafe { readInt16(ptr) }
+  }
+
+  static func readFromPtr(ptr: Int64, offset: Int64): Int16 {
+    return unsafe { readInt16(ptr + 2 * offset) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Int16): Unit {
+    return unsafe { writeInt16(ptr, data) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Int16, offset: Int64): Unit {
+    return unsafe { writeInt16(ptr + 2 * offset, data) }
+  }
 }
 
 extend Int32 <: Integer<Int32> {
   static func fromInt(n:Int64): Int32 {
     return Int32(n)
   }
+
+  static func getSize(): Int64 {
+    return 4
+  }
+
+  static func getType(): String {
+    return "Int32"
+  }
+
+  static func readFromPtr(ptr: Int64): Int32 {
+    return unsafe { readInt32(ptr) }
+  }
+
+  static func readFromPtr(ptr: Int64, offset: Int64): Int32 {
+    return unsafe { readInt32(ptr + 4 * offset) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Int32): Unit {
+    return unsafe { writeInt32(ptr, data) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Int32, offset: Int64): Unit {
+    return unsafe { writeInt32(ptr + 4 * offset, data) }
+  }
 }
 
 extend Int64 <: Integer<Int64> {
   static func fromInt(n:Int64): Int64 {
     return n
+  }
+
+  static func getSize(): Int64 {
+    return 8
+  }
+
+  static func getType(): String {
+    return "Int64"
+  }
+
+  static func readFromPtr(ptr: Int64): Int64 {
+    return unsafe { readInt64(ptr) }
+  }
+
+  static func readFromPtr(ptr: Int64, offset: Int64): Int64 {
+    return unsafe { readInt64(ptr + 8 * offset) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Int64): Unit {
+    return unsafe { writeInt64(ptr, data) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Int64, offset: Int64): Unit {
+    return unsafe { writeInt64(ptr + 8 * offset, data) }
   }
 }
 
@@ -58,6 +177,30 @@ extend Float16 <: Float<Float16> {
   static func abs(n:Float16): Float16 {
     return mabs(n)
   }
+
+  static func getSize(): Int64 {
+    return 2
+  }
+
+  static func getType(): String {
+    return "Float16"
+  }
+
+  static func readFromPtr(ptr: Int64): Float16 {
+    throw IllegalArgumentException()
+  }
+
+  static func readFromPtr(ptr: Int64, offset: Int64): Float16 {
+    throw IllegalArgumentException()
+  }
+
+  static func writeToPtr(ptr: Int64, data: Float16): Unit {
+    throw IllegalArgumentException()
+  }
+
+  static func writeToPtr(ptr: Int64, data: Float16, offset: Int64): Unit {
+    throw IllegalArgumentException()
+  }
 }
 
 extend Float32 <: Float<Float32> {
@@ -71,6 +214,30 @@ extend Float32 <: Float<Float32> {
 
   static func abs(n:Float32): Float32 {
     return mabs(n)
+  }
+
+  static func getSize(): Int64 {
+    return 4
+  }
+
+  static func getType(): String {
+    return "Float32"
+  }
+
+  static func readFromPtr(ptr: Int64): Float32 {
+    return unsafe { readFloat32(ptr) }
+  }
+
+  static func readFromPtr(ptr: Int64, offset: Int64): Float32 {
+    return unsafe { readFloat32(ptr + 4 * offset) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Float32): Unit {
+    return unsafe { writeFloat32(ptr, data) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Float32, offset: Int64): Unit {
+    return unsafe { writeFloat32(ptr + 4 * offset, data) }
   }
 }
 
@@ -86,9 +253,33 @@ extend Float64 <: Float<Float64> {
   static func abs(n:Float64): Float64 {
     return mabs(n)
   }
+
+  static func getSize(): Int64 {
+    return 8
+  }
+
+  static func getType(): String {
+    return "Float64"
+  }
+
+  static func readFromPtr(ptr: Int64): Float64 {
+    return unsafe { readFloat64(ptr) }
+  }
+
+  static func readFromPtr(ptr: Int64, offset: Int64): Float64 {
+    return unsafe { readFloat64(ptr + 8 * offset) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Float64): Unit {
+    return unsafe { writeFloat64(ptr, data) }
+  }
+
+  static func writeToPtr(ptr: Int64, data: Float64, offset: Int64): Unit {
+    return unsafe { writeFloat64(ptr + 8 * offset, data) }
+  }
 }
 
-func sum<T>(a: Array<T>) where T <: Integer<T> {
+external func sum<T>(a: Array<T>) where T <: Integer<T> {
   var res = T.fromInt(0)
   for (val in a) {
     res = res + val
@@ -96,7 +287,7 @@ func sum<T>(a: Array<T>) where T <: Integer<T> {
   return res
 }
 
-func sum<T>(a: Array<T>) where T <: Float<T> {
+external func sum<T>(a: Array<T>) where T <: Float<T> {
   var res = T.fromFloat(0.0)
   for (val in a) {
     res = res + val
@@ -104,7 +295,7 @@ func sum<T>(a: Array<T>) where T <: Float<T> {
   return res
 }
 
-func product<T>(a: Array<T>) where T <: Integer<T> {
+external func product<T>(a: Array<T>) where T <: Integer<T> {
   var res = T.fromInt(1)
   for (val in a) {
     res = res * val
@@ -112,7 +303,7 @@ func product<T>(a: Array<T>) where T <: Integer<T> {
   return res
 }
 
-func product<T>(a: Array<T>) where T <: Float<T> {
+external func product<T>(a: Array<T>) where T <: Float<T> {
   var res = T.fromFloat(1.0)
   for (val in a) {
     res = res * val
@@ -121,6 +312,8 @@ func product<T>(a: Array<T>) where T <: Float<T> {
 }
 
 external func testNumbers() {
+  print("${Int8.getSize()} ${Int16.getSize()} ${Int32.getSize()} ${Int64.getSize()}\n")
+  print("${Float16.getSize()} ${Float32.getSize()} ${Float64.getSize()}\n")
   let a1 = Array<Int32>([1, 2, 3, 4])
   let a2 = Array<Int64>([1, 2, 3, 4])
   let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])
@@ -137,4 +330,46 @@ external func testNumbers() {
   print("${s3} ${s4}\n")
   print("${p1} ${p2}\n")
   print("${p3} ${p4}\n")
+
+  var c1 = unsafe { malloc(1) }
+  var ptr1 = c1.getAddress()
+  Int8.writeToPtr(ptr1, Int8(30))
+  var d1:Int8 = Int8.readFromPtr(ptr1)
+  print("${d1}\n")
+  unsafe { free(ptr1) }
+
+  var c2 = unsafe { malloc(2) }
+  var ptr2 = c2.getAddress()
+  Int16.writeToPtr(ptr2, Int16(3000))
+  var d2:Int16 = Int16.readFromPtr(ptr2)
+  print("${d2}\n")
+  unsafe { free(ptr2) }
+
+  var c3 = unsafe { malloc(4) }
+  var ptr3 = c3.getAddress()
+  Int32.writeToPtr(ptr3, Int32(3000000))
+  var d3:Int32 = Int32.readFromPtr(ptr3)
+  print("${d3}\n")
+  unsafe { free(ptr3) }
+
+  var c4 = unsafe { malloc(8) }
+  var ptr4 = c4.getAddress()
+  Int64.writeToPtr(ptr4, Int64(300000000000))
+  var d4:Int64 = Int64.readFromPtr(ptr4)
+  print("${d4}\n")
+  unsafe { free(ptr4) }
+
+  var c5 = unsafe { malloc(4) }
+  var ptr5 = c5.getAddress()
+  Float32.writeToPtr(ptr5, Float32(1.2345))
+  var d5:Float32 = Float32.readFromPtr(ptr5)
+  print("${d5}\n")
+  unsafe { free(ptr5) }
+
+  var c6 = unsafe { malloc(8) }
+  var ptr6 = c6.getAddress()
+  Float64.writeToPtr(ptr6, Float64(1.23456789))
+  var d6:Float64 = Float64.readFromPtr(ptr6)
+  print("${d6}\n")
+  unsafe { free(ptr6) }
 }

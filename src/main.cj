@@ -6,6 +6,7 @@ import stats.continuous.testBeta
 import stats.continuous.testCauchy
 import numbers.testNumbers
 import functions.testMean
+import linear.testTensor
 
 func main() {
   testNormal()
@@ -15,4 +16,5 @@ func main() {
   testCauchy()
   testNumbers()
   testMean()
+  testTensor()
 }
