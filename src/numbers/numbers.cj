@@ -8,6 +8,7 @@ external interface Number<T> {
 
 external interface Integer<T> <: Number<T> {
   operator func +(right: T): T
+  operator func *(right: T): T
 }
 
 extend Int8 <: Integer<Int8> {
@@ -40,6 +41,7 @@ external interface Float<T> <: Number<T> {
   static func abs(n:T): T
   operator func +(right: T): T
   operator func -(right: T): T
+  operator func *(right: T): T
   operator func /(right: T): T
   operator func <(right: T): Bool
 }
@@ -102,6 +104,22 @@ func sum<T>(a: Array<T>) where T <: Float<T> {
   return res
 }
 
+func product<T>(a: Array<T>) where T <: Integer<T> {
+  var res = T.fromInt(1)
+  for (val in a) {
+    res = res * val
+  }
+  return res
+}
+
+func product<T>(a: Array<T>) where T <: Float<T> {
+  var res = T.fromFloat(1.0)
+  for (val in a) {
+    res = res * val
+  }
+  return res
+}
+
 external func testNumbers() {
   let a1 = Array<Int32>([1, 2, 3, 4])
   let a2 = Array<Int64>([1, 2, 3, 4])
@@ -111,6 +129,12 @@ external func testNumbers() {
   let s2 = sum(a2)
   let s3 = sum(a3)
   let s4 = sum(a4)
+  let p1 = product(a1)
+  let p2 = product(a2)
+  let p3 = product(a3)
+  let p4 = product(a4)
   print("${s1} ${s2}\n")
   print("${s3} ${s4}\n")
+  print("${p1} ${p2}\n")
+  print("${p3} ${p4}\n")
 }
