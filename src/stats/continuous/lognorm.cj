@@ -1,6 +1,7 @@
 package stats.continuous
 
 import stats.utils.*
+import stats.normal.*
 from std import math.*
 
 /*
@@ -16,26 +17,30 @@ func lognormalPDF(sigma: Float64, u: Float64, x: Float64): Float64 {
 
 // external func lognormmalSample(sigma: Float64, u:Float64): Float64{
 
-//   var y: Float64 = norm(u, sigma) //正态分布取样
+//   var m: Random = Random()
+//   m.setSeed(10)
+  
+//   var y: Float64 = normalSampleFloat64(m, u, sigma) //正态分布取样
 
 //   var x: Float64 = pow(E64, y)
 
 // 	return x
 // }
 
-external func testLognormmal() {
+// external func testLognormmal() {
 
-  // //Lognormal分布的密度函数测试
-  // print("LognormalPDF(0.5, 0.0, -2.0) = ${LognormalPDF(0.5, 0.0, -2.0)}\n")
-  // print("LognormalPDF(0.5, 0.0, -1.0) = ${LognormalPDF(0.5, 0.0, -1.0)}\n")
-  // print("LognormalPDF(0.5, 0.0, 0.0) = ${LognormalPDF(0.5, 0.0, 0.0)}\n")
-  // print("LognormalPDF(0.5, 0.0, 1.0) = ${LognormalPDF(0.5, 0.0, 1.0)}\n")
-  // print("LognormalPDF(0.5, 0.0, 2.0) = ${LognormalPDF(0.5, 0.0, 2.0)}\n")
-
-
-  // //Lognormal分布取样测试
-  // for(i in 0..10) {
-  //   print("Lognormal distribution sample: lognormmalSample(0.5, 0.0) = ${lognormmalSample(0.5, 0.0)}")
-  // }
+//   //Lognormal分布的密度函数测试
+//   assertApproxEqual(LognormalPDF(0.5, 0.0, 1.0), 0.7978845608028654,    1e-13)
+//   assertApproxEqual(LognormalPDF(0.5, 0.0, 2.0), 0.15261382604754578,   1e-13)
+//   assertApproxEqual(LognormalPDF(0.5, 0.0, 3.0), 0.023794482261436562,  1e-13)
+//   assertApproxEqual(LognormalPDF(0.5, 0.0, 4.0), 0.004271843443527012,  1e-13)
+//   assertApproxEqual(LognormalPDF(0.5, 0.0, 5.0), 0.0008975784310716646, 1e-13)
   
-}
+// }
+
+// external func testSampleLognormal() {
+//   //Lognormal分布取样测试
+//   for(i in 0..10) {
+//     print("Lognormal distribution sample: lognormmalSample(0.5, 0.0) = ${lognormmalSample(0.5, 0.0)}")
+//   }
+// }

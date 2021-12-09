@@ -34,11 +34,12 @@ external func testErlang() {
   print("erlangPDF(1, 2.0, 3.0) = ${erlangPDF(1, 2.0, 3.0)}\n")
   print("erlangPDF(1, 2.0, 4.0) = ${erlangPDF(1, 2.0, 4.0)}\n")
 
+}
 
+external func testErlangSample() {
   //erlang分布取样测试
   print("erlang sample test:\n")
   for(i in 0..10) {
     print("Erlang distribution sample: erlangSample(1, 2.0) = ${erlangSample(1, 2.0)}")
   }
-
 }

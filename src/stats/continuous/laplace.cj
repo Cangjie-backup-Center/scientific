@@ -52,28 +52,29 @@ external func laplaceSampleFloat64(lambda: Float64, mu: Float64): Float64{
 external func testLaplace() {
 
   //laplace分布的密度函数测试
-  print("exponentialPDF test:\n")
-  print("laplace(-2) pdf in python: 0.06766764161830635, in cangjie: ${laplacePDF(1.0, 0.0, -2.0)}\n")
-  print("laplace(-1) pdf in python: 0.18393972058572117, in cangjie: ${laplacePDF(1.0, 0.0, -1.0)}\n")
-  print("laplace(0)  pdf in python: 0.5,                 in cangjie: ${laplacePDF(1.0, 0.0, 0.0)}\n")
-  print("laplace(1)  pdf in python: 0.18393972058572117, in cangjie: ${laplacePDF(1.0, 0.0, 1.0)}\n")
-  print("laplace(2)  pdf in python: 0.06766764161830635, in cangjie: ${laplacePDF(1.0, 0.0, 2.0)}\n")
+  print("laplacePDF test:\n")
+  assertApproxEqual(laplacePDF(1.0, 0.0, -2.0), 0.06766764161830635, 1e-13)
+  assertApproxEqual(laplacePDF(1.0, 0.0, -1.0), 0.18393972058572117, 1e-13)
+  assertApproxEqual(laplacePDF(1.0, 0.0, 0.0),  0.5,                 1e-13)
+  assertApproxEqual(laplacePDF(1.0, 0.0, 1.0),  0.18393972058572117, 1e-13)
+  assertApproxEqual(laplacePDF(1.0, 0.0, 2.0),  0.06766764161830635, 1e-13)
 
   //laplace分布的累计密度函数测试
-  print("exponentialCDF test:\n")
-  print("laplace(-2) cdf in python: 0.06766764161830635, in cangjie: ${laplacePDF(1.0, 0.0, -2.0)}\n")
-  print("laplace(-1) cdf in python: 0.18393972058572117, in cangjie: ${laplacePDF(1.0, 0.0, -1.0)}\n")
-  print("laplace(0)  cdf in python: 0.5,                 in cangjie: ${laplacePDF(1.0, 0.0, 0.0)}\n")
-  print("laplace(1)  cdf in python: 0.8160602794142788,  in cangjie: ${laplacePDF(1.0, 0.0, 1.0)}\n")
-  print("laplace(2)  cdf in python: 0.9323323583816936,  in cangjie: ${laplacePDF(1.0, 0.0, 2.0)}\n")
+  print("laplaceCDF test:\n")
+  assertApproxEqual(laplaceCDF(1.0, 0.0, -2.0), 0.06766764161830635, 1e-13)
+  assertApproxEqual(laplaceCDF(1.0, 0.0, -1.0), 0.18393972058572117, 1e-13)
+  assertApproxEqual(laplaceCDF(1.0, 0.0, 0.0),  0.5,                 1e-13)
+  assertApproxEqual(laplaceCDF(1.0, 0.0, 1.0),  0.8160602794142788,  1e-13)
+  assertApproxEqual(laplaceCDF(1.0, 0.0, 2.0),  0.9323323583816936,  1e-13)
 
+}
 
-  //laplace分布取样测试
-  print("exponential sample test:\n")
+external func testSampleLaplace() {
+    //laplace分布取样测试
+  print("laplace sample test:\n")
   for(i in 0..10) {
     print("Laplace distribution sample: laplaceSampleFloat64(1.0, 0.0) = ${laplaceSampleFloat64(1.0, 0.0)}")
   }
-  
 }
 
 

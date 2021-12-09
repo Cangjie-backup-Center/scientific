@@ -18,7 +18,7 @@ func nextUniformFloat64(m: Random, start: Float64, end: Float64) {
 }
 
 external func testUniform() {
-  var m = Random()
+  var m: Random = Random()
   m.setSeed(10)
   for (i in 0..5) {
     print("nextUniformFloat16(0.0, 10.0) = ${nextUniformFloat16(m, 0.0, 10.0)}\n")

@@ -12,6 +12,15 @@ external func betaPDF(alpha:Float64, beta:Float64, rval:Float64): Float64 {
   return ans
 }
 
+
+/*
+ * Cumulative probability density function for beta distribution
+ */
+// external func betaCDF() {
+  
+// }
+
+
 /*
  * Sampling from the beta distribution
  */

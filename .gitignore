@@ -2,6 +2,7 @@
 *.cjo
 *.so
 *~
+*.opt.bc
 settings.json
 
 module-resolve.json

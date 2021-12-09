@@ -1,6 +1,7 @@
 package stats.discrete
 
 import stats.continuous.uniformSample
+import utils.assertApproxEqual
 import stats.utils.*
 from std import math.*
 
@@ -78,16 +79,18 @@ external func testPoisson() {
 
   //泊松分布的累积密度函数测试
   print("poissonCDF test:\n")
-  print("poisson(1, 2) cdf in python: 0.40600584970983794;in cangjie: ${poissonCDF(2.0, 1)}\n")
-  print("poisson(2, 2) cdf in python: 0.6766764161830634; in cangjie: ${poissonCDF(2.0, 2)}\n")
-  print("poisson(3, 2) cdf in python: 0.857123460498547;  in cangjie: ${poissonCDF(2.0, 3)}\n")
-  print("poisson(4, 2) cdf in python: 0.9473469826562889; in cangjie: ${poissonCDF(2.0, 4)}\n")
-  print("poisson(5, 2) cdf in python: 0.9834363915193856; in cangjie: ${poissonCDF(2.0, 5)}\n")
+  assertApproxEqual(poissonCDF(2.0, 1), 0.40600584970983794, 1e-13)
+  assertApproxEqual(poissonCDF(2.0, 2), 0.6766764161830634,  1e-13)
+  assertApproxEqual(poissonCDF(2.0, 3), 0.857123460498547,   1e-13)
+  assertApproxEqual(poissonCDF(2.0, 4), 0.9473469826562889,  1e-13)
+  assertApproxEqual(poissonCDF(2.0, 5), 0.9834363915193856,  1e-13)
+}
 
+
+external func testSamplePoisson() {
   //泊松分布取样测试
   print("poisson sample test:\n")
   for(i in 0..10) {
     print("Poissin distribution sample: poissonSampleUInt64(2.0) = ${poissonSampleUInt64(2.0)}\n")
   }
-
 }

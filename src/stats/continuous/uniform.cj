@@ -1,10 +1,17 @@
 package stats.continuous
 
+from std import time.*
 import stats.random.*
 import stats.utils.*
 
+
 external func uniformSample(): Float64 {
-    return R.uniform()
+
+  var r: Random = Random()
+  var seed:UInt32 = UInt32(Time.now().nanosecond())
+  r.setSeed(seed)
+  return Float64(r.next32()) / 4294967295.0
+
 }
 
 // func testUniform() {

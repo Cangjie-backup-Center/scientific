@@ -3,7 +3,6 @@ package stats.continuous
 foreign func genchi (df:Float32): Float32
 foreign func r8_chi_pdf (df:Float64, rval:Float64): Float64
 
-
 /*
  * Probability density function for chi distribution
  * 

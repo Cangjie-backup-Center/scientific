@@ -43,11 +43,12 @@ external func testCauchy() {
   assertApproxEqual(cauchyCDF(0.0, 1.0, 1.0),  0.75,                1e-13)
   assertApproxEqual(cauchyCDF(0.0, 1.0, 2.0),  0.8524163823495667,  1e-13)
 
+}
+
+external func testCauchySample() {
   // Test sampling from cauchy distribution
-  /*
   print("cauchy sample test:\n")
   for(i in 0..10) {
     print("Standard Cauchy distribution sample: cauchySample(0.0, 1.0) = ${cauchySample(0.0, 1.0)}\n")
   }
-  */
 }

@@ -9,6 +9,9 @@ ranlib: rnglib src/thirdParty/ranlib/ranlib.c
 pdflib: rnglib src/thirdParty/pdflib/pdflib.c
 	gcc src/thirdParty/pdflib/pdflib.c -shared -fPIC -Irnglib -lrng -L./src/thirdParty/solib -o src/thirdParty/solib/libpdf.so
 
+cdflib: rnglib src/thirdParty/pdflib/cdflib.c
+	gcc src/thirdParty/pdflib/cdflib.c -shared -fPIC -o src/thirdParty/solib/libcdf.so
+
 besselj: src/thirdParty/besselj/besselj.c
 	gcc src/thirdParty/besselj/besselj.c -shared -fPIC -o src/thirdParty/solib/libbesselj.so
 

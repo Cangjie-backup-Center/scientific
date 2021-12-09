@@ -14,7 +14,7 @@ void mt19937_seed(mt19937_state *state, uint32_t seed) {
 }
 
 /* initializes mt[RK_STATE_LEN] with a seed */
-static void init_genrand(mt19937_state *state, uint32_t s) {
+void init_genrand(mt19937_state *state, uint32_t s) {
   int mti;
   uint32_t *mt = state->key;
 
@@ -97,10 +97,37 @@ void mt19937_gen(mt19937_state *state) {
   state->pos = 0;
 }
 
-extern inline uint64_t mt19937_next64(mt19937_state *state);
+/* Slightly optimized reference implementation of the Mersenne Twister */
+uint32_t mt19937_next(mt19937_state *state) {
+  uint32_t y;
 
-extern inline uint32_t mt19937_next32(mt19937_state *state);
+  if (state->pos == RK_STATE_LEN) {
+    // Move to function to help inlining
+    mt19937_gen(state);
+  }
+  y = state->key[state->pos++];
 
-extern inline double mt19937_next_double(mt19937_state *state);
+  /* Tempering */
+  y ^= (y >> 11);
+  y ^= (y << 7) & 0x9d2c5680UL;
+  y ^= (y << 15) & 0xefc60000UL;
+  y ^= (y >> 18);
+
+  return y;
+}
+
+uint64_t mt19937_next64(mt19937_state *state) {
+  return (uint64_t)mt19937_next(state) << 32 | mt19937_next(state);
+}
+
+
+uint32_t mt19937_next32(mt19937_state *state) {
+  return mt19937_next(state);
+}
+
+double mt19937_next_double(mt19937_state *state) {
+  int32_t a = mt19937_next(state) >> 5, b = mt19937_next(state) >> 6;
+  return (a * 67108864.0 + b) / 9007199254740992.0;
+}
 
 void mt19937_jump(mt19937_state *state) { mt19937_jump_state(state); }

@@ -5,6 +5,7 @@ package stats.discrete
 
 import stats.continuous.uniformSample
 import stats.utils.*
+import utils.assertApproxEqual
 
 
 /*
@@ -51,17 +52,18 @@ external func testGeom() {
 
   //几何分布的累积密度函数测试
   print("geomCDF test:\n")
-  print("geom(1, 0.2) pdf in python: 0.19999999999999998;in cangjie: ${geomCDF(0.2, 1)}\n")
-  print("geom(3, 0.2) pdf in python: 0.488;              in cangjie: ${geomCDF(0.2, 3)}\n")
-  print("geom(5, 0.2) pdf in python: 0.67232;            in cangjie: ${geomCDF(0.2, 5)}\n")
-  print("geom(7, 0.2) pdf in python: 0.7902848;          in cangjie: ${geomCDF(0.2, 7)}\n")
-  print("geom(9, 0.2) pdf in python: 0.865782272;        in cangjie: ${geomCDF(0.2, 9)}\n")
+  assertApproxEqual(geomCDF(0.2, 1), 0.19999999999999998, 1e-13)
+  assertApproxEqual(geomCDF(0.2, 3), 0.488,               1e-13)
+  assertApproxEqual(geomCDF(0.2, 5), 0.67232,             1e-13)
+  assertApproxEqual(geomCDF(0.2, 7), 0.7902848,           1e-13)
+  assertApproxEqual(geomCDF(0.2, 9), 0.865782272,         1e-13)
+}
 
 
+external func testSampleGeom() {
   //几何分布取样测试
   print("geom sample test:\n")
   for(i in 0..10) {
     print("Geom distribution sample: geomSampleUInt64(0.2) = ${geomSampleUInt64(0.2)}\n")
   }
-
 }

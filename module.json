@@ -7,7 +7,7 @@
     "requires": {},
     "PackageRequires": {},
     "foreign_requires": {
-        
+
     },
     "library_type": "",
     "command_option": "-ld-options=\"-L./src/thirdParty/solib/ -lpdf -lran -lrng -lbesselj -llinpackd -lasa111 -lmt19937 -lutils\""
