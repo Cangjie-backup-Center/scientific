@@ -14,6 +14,7 @@ import numbers.testNumbers
 import functions.testMean
 import linear.testTensor
 import linear.testDchdc
+import linear.testDchex
 
 import stats.random.*
 
@@ -33,4 +34,5 @@ func main() {
   testGeom()
   testPoisson()
   testDchdc()
+  testDchex()
 }
