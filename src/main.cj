@@ -13,6 +13,7 @@ import stats.continuous.testRayleigh
 import numbers.testNumbers
 import functions.testMean
 import linear.testTensor
+import linear.testDchdc
 
 import stats.random.*
 
@@ -31,4 +32,5 @@ func main() {
   testRayleigh()
   testGeom()
   testPoisson()
+  testDchdc()
 }
