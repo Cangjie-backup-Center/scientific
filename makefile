@@ -1,4 +1,4 @@
-all: rnglib ranlib pdflib besselj linpackd asa111 mt19937 utils
+all: rnglib ranlib pdflib cdflib besselj linpackd asa111 mt19937 utils
 
 rnglib: src/thirdParty/rnglib/rnglib.c
 	gcc src/thirdParty/rnglib/rnglib.c -shared -fPIC -o src/thirdParty/solib/librng.so
@@ -9,8 +9,8 @@ ranlib: rnglib src/thirdParty/ranlib/ranlib.c
 pdflib: rnglib src/thirdParty/pdflib/pdflib.c
 	gcc src/thirdParty/pdflib/pdflib.c -shared -fPIC -Irnglib -lrng -L./src/thirdParty/solib -o src/thirdParty/solib/libpdf.so
 
-cdflib: rnglib src/thirdParty/pdflib/cdflib.c
-	gcc src/thirdParty/pdflib/cdflib.c -shared -fPIC -o src/thirdParty/solib/libcdf.so
+cdflib: src/thirdParty/cdflib/cdflib.c
+	gcc src/thirdParty/cdflib/cdflib.c -shared -fPIC -o src/thirdParty/solib/libcdf.so
 
 besselj: src/thirdParty/besselj/besselj.c
 	gcc src/thirdParty/besselj/besselj.c -shared -fPIC -o src/thirdParty/solib/libbesselj.so

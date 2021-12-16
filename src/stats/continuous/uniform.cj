@@ -5,6 +5,9 @@ import stats.random.*
 import stats.utils.*
 
 
+/**
+*这个或许直接可以用nextDouble替代？
+*/
 external func uniformSample(): Float64 {
 
   var r: Random = Random()
@@ -12,6 +15,24 @@ external func uniformSample(): Float64 {
   r.setSeed(seed)
   return Float64(r.next32()) / 4294967295.0
 
+}
+
+
+/**
+* Random暂时没有nextFloat16()和nextFloat32()方法
+*/
+// external func nextUniformFloat16(m: Random, start: Float16, end: Float16) {
+//   var r = m.nextFloat16()
+//   return start + r * (end - start)
+// }
+
+// external func nextUniformFloat32(m: Random, start: Float32, end: Float32) {
+//   var r = m.nextFloat32()
+//   return start + r * (end - start)
+// }
+external func nextUniformFloat64(m: Random, start: Float64, end: Float64) {
+  var r = m.nextDouble()
+  return start + r * (end - start)
 }
 
 // func testUniform() {

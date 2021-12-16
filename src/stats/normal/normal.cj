@@ -2,6 +2,7 @@ package stats.normal
 
 from std import math.*
 from std import util.*
+import utils.assertApproxEqual
 
 
 /*
@@ -137,47 +138,65 @@ func truncNormalSampleFloat64(m: Random, mean: Float64, std: Float64, start: Flo
 }
 
 external func testNormal() {
-  print("normalPDF(0.0) = ${normalPDF(0.0)}\n")
-  print("normalCDF(0.0) = ${normalCDF(0.0)}\n")
-  print("normalCDF(2.0) = ${normalCDF(2.0)}\n")
-  print("normalPPF(0.5) = ${normalPPF(0.5)}\n")
-  print("normalPPF(0.977) = ${normalPPF(0.977)}\n")
 
-  try {
-    var res = normalPPF(-1.0)
-  } catch (e : IllegalArgumentException) {
-    print("normalPPF(-1.0) => ")
-    print(e.toString() + "\n")  // Why also print RuntimeException?
-  }
+  print("begin normalPDF test\n")
+  assertApproxEqual(normalPDF(-2.0, 0.0, 1.0), 0.05399096651318806, 1e-13)
+  assertApproxEqual(normalPDF(-1.0, 0.0, 1.0), 0.24197072451914337, 1e-13)
+  assertApproxEqual(normalPDF(0.0,  0.0, 1.0), 0.3989422804014327,  1e-13)
+  assertApproxEqual(normalPDF(1.0,  0.0, 1.0), 0.24197072451914337, 1e-13)
+  assertApproxEqual(normalPDF(2.0,  0.0, 1.0), 0.05399096651318806, 1e-13)
+  print("normalPDF test end\n")
 
-  var m = Random()
-  m.setSeed(10)  // Note: bug when setting seed to 3
-  for (i in 0..5) {
-    print("normalSampleFloat64() = ${normalSampleFloat64(m)}\n")
-  }
 
-  print("normalPDF(3.0, 3.0, 2.0) = ${normalPDF(3.0, 3.0, 2.0)}\n")
-  print("normalCDF(3.0, 3.0, 2.0) = ${normalCDF(3.0, 3.0, 2.0)}\n")
-  print("normalCDF(7.0, 3.0, 2.0) = ${normalCDF(7.0, 3.0, 2.0)}\n")
-  print("normalPPF(0.5, 3.0, 2.0) = ${normalPPF(0.5, 3.0, 2.0)}\n")
-  print("normalPPF(0.977, 3.0, 2.0) = ${normalPPF(0.977, 3.0, 2.0)}\n")
+  print("begin normalCDF test\n")
+  assertApproxEqual(normalCDF(-2.0, 0.0, 1.0), 0.022750131948179195, 1e-13)
+  assertApproxEqual(normalCDF(-1.0, 0.0, 1.0), 0.15865525393145707,  1e-13)
+  assertApproxEqual(normalCDF(0.0,  0.0, 1.0), 0.5,                  1e-13)
+  assertApproxEqual(normalCDF(1.0,  0.0, 1.0), 0.8413447460685429,   1e-13)
+  assertApproxEqual(normalCDF(2.0,  0.0, 1.0), 0.9772498680518208,   1e-13)
+  print("normalCDF test end\n")
 
-  try {
-    var res = normalPPF(2.0, 3.0, 2.0)
-  } catch (e : IllegalArgumentException) {
-    print("normalPPF(2.0, 3.0, 2.0) => ")
-    print(e.toString() + "\n")
-  }
+  print("begin normalPPF test\n")
+  assertApproxEqual(normalPPF(0.2,  0.0, 1.0), -0.8416212335729142,  1e-6)
+  assertApproxEqual(normalPPF(0.4,  0.0, 1.0), -0.2533471031357997,  1e-6)
+  assertApproxEqual(normalPPF(0.6,  0.0, 1.0), 0.2533471031357997,   1e-6)
+  assertApproxEqual(normalPPF(0.8,  0.0, 1.0), 0.8416212335729143,   1e-6)
+  print("normalPPF test end\n")
+  // try {
+  //   var res = normalPPF(-1.0)
+  // } catch (e : IllegalArgumentException) {
+  //   print("normalPPF(-1.0) => ")
+  //   print(e.toString() + "\n")  // Why also print RuntimeException?
+  // }
 
-  for (i in 0..5) {
-    print("normalSampleFloat64(3.0, 2.0) = ${normalSampleFloat64(m, 3.0, 2.0)}\n")
-  }
+  // var m = Random()
+  // m.setSeed(10)  // Note: bug when setting seed to 3
+  // for (i in 0..5) {
+  //   print("normalSampleFloat64() = ${normalSampleFloat64(m)}\n")
+  // }
+
+  // print("normalPDF(3.0, 3.0, 2.0) = ${normalPDF(3.0, 3.0, 2.0)}\n")
+  // print("normalCDF(3.0, 3.0, 2.0) = ${normalCDF(3.0, 3.0, 2.0)}\n")
+  // print("normalCDF(7.0, 3.0, 2.0) = ${normalCDF(7.0, 3.0, 2.0)}\n")
+  // print("normalPPF(0.5, 3.0, 2.0) = ${normalPPF(0.5, 3.0, 2.0)}\n")
+  // print("normalPPF(0.977, 3.0, 2.0) = ${normalPPF(0.977, 3.0, 2.0)}\n")
+
+  // try {
+  //   var res = normalPPF(2.0, 3.0, 2.0)
+  // } catch (e : IllegalArgumentException) {
+  //   print("normalPPF(2.0, 3.0, 2.0) => ")
+  //   print(e.toString() + "\n")
+  // }
+
+  // for (i in 0..5) {
+  //   print("normalSampleFloat64(3.0, 2.0) = ${normalSampleFloat64(m, 3.0, 2.0)}\n")
+  // }
 
   // Test values from Reference [1], page 20
-  let mean : Float64 = 100.0
-  let std : Float64 = 25.0
-  let start : Float64 = 50.0
-  let end : Float64 = 150.0
+  // let mean : Float64 = 100.0
+  // let std : Float64 = 25.0
+  // let start : Float64 = 50.0
+  // let end : Float64 = 150.0
   /*
   let xs = Array<Float64>([81.63, 137.962, 122.367, 103.704, 94.899])
   for (x in xs) {

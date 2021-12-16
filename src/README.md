@@ -46,7 +46,7 @@ module.json:
 2. 在export LD_LIBRARY_PATH=后面加上.so的路径：
 
    ```bash
-   export LD_LIBRARY_PATH=/home/xiongjing/cangjie_0.23.3/cangjie/lib/linux_x86_64_llvm:$LIBRARY_PATH:home/xiongjing/my_scientific/scientific/src/stats/continuous/thirdParty/solib
+   export LD_LIBRARY_PATH=/home/xiongjing/cangjie_0.23.3/cangjie/lib/linux_x86_64_llvm:$LIBRARY_PATH:home/xiongjing/scientific/src/stats/thirdParty/solib
    ```
 
 3. source ~/.bashrc
@@ -86,7 +86,7 @@ ranlib依赖rnglib，pdflib依赖rnglib
    2. 在export LD_LIBRARY_PATH=后面加上.so的路径：
 
       ```bash
-      export LD_LIBRARY_PATH=/home/xiongjing/cangjie_0.23.3/cangjie/lib/linux_x86_64_llvm:$LIBRARY_PATH:home/xiongjing/my_scientific/scientific/src/stats/continuous/thirdParty/solib
+      export LD_LIBRARY_PATH=/home/xiongjing/cangjie_0.23.3/cangjie/lib/linux_x86_64_llvm:$LIBRARY_PATH:home/xiongjing/scientific/src/stats/thirdParty/solib
       ```
 
    3. source ~/.bashrc

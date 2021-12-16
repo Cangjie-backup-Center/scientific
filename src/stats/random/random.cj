@@ -1,5 +1,7 @@
 package stats.random
 
+import utils.assertApproxEqual
+
 let RK_STATE_LEN = 624  
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
@@ -53,7 +55,7 @@ external record Random {
 
     var p2 = unsafe{ malloc(UIntNative(4 * (RK_STATE_LEN + 1))) }
     this.pc = unsafe{ CPointer<mt19937_state>(p2) }
-
+    
   }
 
   func setSeed(s: UInt32) {
@@ -79,6 +81,24 @@ external record Random {
 }
 
 
+external func testRandom() {
+  // Test random
+  print("begin Random test\n")
+  var m: Random = Random()
+  m.setSeed(2)
+  /**
+  * import numpy as np
+  * np.random.seed(2)
+  * print(np.random.rand(10))
+  */
+  let xs = [0.4359949, 0.02592623, 0.54966248, 0.43532239, 0.4203678, 0.33033482, 0.20464863, 0.61927097, 0.29965467, 0.26682728]
+  for (i in 0..10) {
+    let y: Float64 = m.nextDouble()
+    assertApproxEqual(y, xs[i], 1e-6)
+  }
+  print("finish Random test\n")
+
+}
 
 
 
