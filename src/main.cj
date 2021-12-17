@@ -15,6 +15,7 @@ import functions.testMean
 import linear.testTensor
 import linear.testDchdc
 import linear.testDchex
+import linear.testDpbsl
 
 import stats.random.*
 import stats.continuous.betaCDF
@@ -34,7 +35,8 @@ func main() {
   testRayleigh()
   testGeom()
   testPoisson()
+  testRandom()
   testDchdc()
   testDchex()
-  testRandom()
+  testDpbsl()
 }
