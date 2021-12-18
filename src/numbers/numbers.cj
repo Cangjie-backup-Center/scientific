@@ -32,8 +32,6 @@ external interface Number<T> {
 external interface Integer<T> <: Number<T> {
   operator func +(right: T): T
   operator func *(right: T): T
-  operator func ==(right: T): Bool
-  operator func !=(right: T): Bool
 }
 
 extend Int8 <: Integer<Int8> {
@@ -165,8 +163,6 @@ external interface Float<T> <: Number<T> {
   operator func *(right: T): T
   operator func /(right: T): T
   operator func <(right: T): Bool
-  operator func ==(right: T): Bool
-  operator func !=(right: T): Bool
 }
 
 extend Float16 <: Float<Float16> {

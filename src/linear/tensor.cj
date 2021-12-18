@@ -88,19 +88,6 @@ external class Tensor<T> where T <: Float<T> {
     return res
   }
 
-  operator func ==(other: Tensor<T>): Bool {
-    if (this.dims != other.dims) {
-      return false
-    }
-    var size = this.getSize()
-    for (i in 0..size) {
-      if (this[i] != other[i]) {
-        return false
-      }
-    }
-    return true
-  }
-
   /*
    * Access i'th element of the tensor.
    */
@@ -255,23 +242,18 @@ external func testTensor() {
   }
 
   var ls1 = linspace(Float64(0.0), 1.0, 11)
-  for (i in 0..11) {
-    print("${ls1[i]} ")
-  }
-  print("\n")
+  assertApproxEqual(ls1, Tensor.fromList(
+    [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  ))
 
   var ls2 = ls1.apply(sin)
-  for (i in 0..11) {
-    print("${ls2[i]} ")
-  }
-  print("\n")
+  assertApproxEqual(ls2, Tensor.fromList(
+    [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
+     0.564642, 0.644218, 0.717356, 0.783327, 0.841471]
+  ), 1e-6)
 
   var ls3 = ls1.apply({a: Float64 => 2.0 * a})
-  for (i in 0..11) {
-    print("${ls3[i]} ")
-  }
-  print("\n")
   assertApproxEqual(ls3, Tensor.fromList(
-    [0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0]
+    [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
   ))
 }
