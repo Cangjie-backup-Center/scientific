@@ -24,15 +24,7 @@ external func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
   }
 }
 
-external func assertApproxEqual<T>(a:T, b:T): Unit where T <: Float<T> {
-  if (T.abs(a - b) < T.fromFloat(1e-7)) {
-    return ()
-  } else {
-    throw AssertionException()
-  }
-}
-
-external func assertApproxEqual<T>(a:T, b:T, atol:T): Unit where T <: Float<T> {
+external func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
   if (T.abs(a - b) < atol) {
     return ()
   } else {

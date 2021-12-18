@@ -125,18 +125,18 @@ external func testBeta() {
   
 */
   print("begin BetaPDF test\n")
-  assertApproxEqual(betaPDF(0.1, 1.0, 2.0), 1.7999999999999998,  1e-13)
-  assertApproxEqual(betaPDF(0.3, 1.0, 2.0), 1.4000000000000001,  1e-13)
-  assertApproxEqual(betaPDF(0.5, 1.0, 2.0), 1.0               ,  1e-13)
-  assertApproxEqual(betaPDF(0.7, 1.0, 2.0), 0.6000000000000001,  1e-13)
-  assertApproxEqual(betaPDF(0.9, 1.0, 2.0), 0.19999999999999998, 1e-13)
+  assertApproxEqual(betaPDF(0.1, 1.0, 2.0), 1.7999999999999998,  atol:1e-13)
+  assertApproxEqual(betaPDF(0.3, 1.0, 2.0), 1.4000000000000001,  atol:1e-13)
+  assertApproxEqual(betaPDF(0.5, 1.0, 2.0), 1.0               ,  atol:1e-13)
+  assertApproxEqual(betaPDF(0.7, 1.0, 2.0), 0.6000000000000001,  atol:1e-13)
+  assertApproxEqual(betaPDF(0.9, 1.0, 2.0), 0.19999999999999998, atol:1e-13)
   print("BetaPDF test end\n")
 
   print("begin BetaCDF test\n")
-  assertApproxEqual(betaCDF(0.1, 1.0, 2.0), 0.19,                1e-13)
-  assertApproxEqual(betaCDF(0.3, 1.0, 2.0), 0.51,                1e-13)
-  assertApproxEqual(betaCDF(0.5, 1.0, 2.0), 0.75              ,  1e-13)
-  assertApproxEqual(betaCDF(0.7, 1.0, 2.0), 0.9099999999999999,  1e-13)
-  assertApproxEqual(betaCDF(0.9, 1.0, 2.0), 0.99,                1e-13)
+  assertApproxEqual(betaCDF(0.1, 1.0, 2.0), 0.19,                atol:1e-13)
+  assertApproxEqual(betaCDF(0.3, 1.0, 2.0), 0.51,                atol:1e-13)
+  assertApproxEqual(betaCDF(0.5, 1.0, 2.0), 0.75              ,  atol:1e-13)
+  assertApproxEqual(betaCDF(0.7, 1.0, 2.0), 0.9099999999999999,  atol:1e-13)
+  assertApproxEqual(betaCDF(0.9, 1.0, 2.0), 0.99,                atol:1e-13)
   print("BetaCDF test end\n")
 }

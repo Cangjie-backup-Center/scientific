@@ -51,17 +51,16 @@ external func exponentialSampleFloat64(lambda: Float64): Float64{
 }
 
 external func testExponential() {
-
-  //指数分布的密度函数测试
+  // Test for PDF of exponential distribution
   print("exponentialPDF test:\n")
-  assertApproxEqual(exponentialPDF(1.0, 1.0), 0.36787944117144233,  1e-13)
-  assertApproxEqual(exponentialPDF(1.0, 2.0), 0.1353352832366127,   1e-13)
-  assertApproxEqual(exponentialPDF(1.0, 3.0), 0.049787068367863944, 1e-13)
-  assertApproxEqual(exponentialPDF(1.0, 4.0), 0.01831563888873418,  1e-13)
+  assertApproxEqual(exponentialPDF(1.0, 1.0), 0.36787944117144233,  atol:1e-13)
+  assertApproxEqual(exponentialPDF(1.0, 2.0), 0.1353352832366127,   atol:1e-13)
+  assertApproxEqual(exponentialPDF(1.0, 3.0), 0.049787068367863944, atol:1e-13)
+  assertApproxEqual(exponentialPDF(1.0, 4.0), 0.01831563888873418,  atol:1e-13)
 }
 
 external func testSampleExponential() {
-    //指数分布取样测试
+  // Test for sampling from exponential distribution
   print("exponential sample test:\n")
   for(i in 0..10) {
     print("Exponential distribution sample: exponentialSampleFloat64(1.0) = ${exponentialSampleFloat64(1.0)}\n")

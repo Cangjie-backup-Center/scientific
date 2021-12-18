@@ -165,25 +165,14 @@ external class Tensor<T> where T <: Float<T> {
   }
 }
 
-external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>): Unit
+external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFloat(1e-7)): Unit
 	 where T <: Float<T> {
   if (a.dims != b.dims) {
     throw AssertionException("assertApproxEqual: tensor dimension is not same.")
   }
   var size = a.getSize()
   for (i in 0..size) {
-    assertApproxEqual(a[i], b[i])
-  }
-}
-
-external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol:T): Unit
-	 where T <: Float<T> {
-  if (a.dims != b.dims) {
-    throw AssertionException("assertApproxEqual: tensor dimension is not same.")
-  }
-  var size = a.getSize()
-  for (i in 0..size) {
-    assertApproxEqual(a[i], b[i], atol)
+    assertApproxEqual(a[i], b[i], atol:atol)
   }
 }
 
@@ -250,7 +239,7 @@ external func testTensor() {
   assertApproxEqual(ls2, Tensor.fromList(
     [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
      0.564642, 0.644218, 0.717356, 0.783327, 0.841471]
-  ), 1e-6)
+  ), atol:1e-6)
 
   var ls3 = ls1.apply({a: Float64 => 2.0 * a})
   assertApproxEqual(ls3, Tensor.fromList(

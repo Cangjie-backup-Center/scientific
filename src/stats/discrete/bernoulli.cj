@@ -87,16 +87,15 @@ external func testBernoulli() {
 
   // Test of bernoulli distribution's CDF
   print("bernouliCDF test\n")
-  assertApproxEqual(bernoulliCDF(1, 10, 0.2), 0.3758096384,       1e-13)
-  assertApproxEqual(bernoulliCDF(2, 10, 0.2), 0.6777995264000001, 1e-13)
-  assertApproxEqual(bernoulliCDF(3, 10, 0.2), 0.8791261184000001, 1e-13)
-  assertApproxEqual(bernoulliCDF(4, 10, 0.2), 0.9672065024000001, 1e-13)
-  assertApproxEqual(bernoulliCDF(5, 10, 0.2), 0.9936306176,       1e-13)
+  assertApproxEqual(bernoulliCDF(1, 10, 0.2), 0.3758096384,       atol:1e-13)
+  assertApproxEqual(bernoulliCDF(2, 10, 0.2), 0.6777995264000001, atol:1e-13)
+  assertApproxEqual(bernoulliCDF(3, 10, 0.2), 0.8791261184000001, atol:1e-13)
+  assertApproxEqual(bernoulliCDF(4, 10, 0.2), 0.9672065024000001, atol:1e-13)
+  assertApproxEqual(bernoulliCDF(5, 10, 0.2), 0.9936306176,       atol:1e-13)
 
 }
 
 external func testSampleBernoulli() {
-
   // Test of sampling from bernoulli distribution
   print("bernouli sample test:\n")
   for (i in 0..10) {
