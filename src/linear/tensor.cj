@@ -1,5 +1,6 @@
 package linear
 
+from std import math.*
 import numbers.Float
 
 foreign func free(ptr: Int64): Unit
@@ -31,10 +32,10 @@ external class Tensor<T> where T <: Float<T> {
   }
 
   /*
-   * Obtain the size of the tensor (in number of bytes).
+   * Obtain the size of the tensor (in number of elements).
    */
   func getSize() {
-    var res = T.getSize()
+    var res = 1
     for (i in this.dims) {
       res = res * i
     }
@@ -120,6 +121,25 @@ external class Tensor<T> where T <: Float<T> {
   ~init() {
     unsafe { free(this.ptr) }
   }
+
+  func apply(f: (T) -> T): Tensor<T> {
+    var res = Tensor<T>(this.dims)
+    var size = this.getSize()
+    print("size = ${size}\n")
+    for (i in 0..size) {
+      res[i] = f(this[i])
+    }
+    return res
+  }
+}
+
+func linspace<T>(start: T, stop: T, num: Int64) where T <: Float<T> {
+  var res = Tensor<T>(num)
+  var diff = (stop - start) / T.fromInt(num - 1)
+  for (i in 0..num) {
+    res[i] = start + diff * T.fromInt(i)
+  }
+  return res
 }
 
 external func testTensor() {
@@ -166,4 +186,22 @@ external func testTensor() {
     }
     print("\n")
   }
+
+  var ls1 = linspace(Float64(0.0), 1.0, 11)
+  for (i in 0..11) {
+    print("${ls1[i]} ")
+  }
+  print("\n")
+
+  var ls2 = ls1.apply(sin)
+  for (i in 0..11) {
+    print("${ls2[i]} ")
+  }
+  print("\n")
+
+  var ls3 = ls1.apply({a: Float64 => 2.0 * a})
+  for (i in 0..11) {
+    print("${ls3[i]} ")
+  }
+  print("\n")
 }

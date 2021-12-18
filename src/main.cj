@@ -30,7 +30,6 @@ func main() {
   testErlang()
   testNumbers()
   testMean()
-  testTensor()
   testExponential()
   testLaplace()
   testRayleigh()
@@ -41,4 +40,5 @@ func main() {
   testDchex()
   testDpbsl()
   testDpbdi()
+  testTensor()
 }
