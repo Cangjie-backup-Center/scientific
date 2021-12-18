@@ -3,6 +3,7 @@ package linear
 from std import math.*
 
 import numbers.Float
+import utils.assertEqual
 import utils.assertApproxEqual
 import utils.AssertionException
 
@@ -189,29 +190,36 @@ external func testTensor() {
   var a1 = Tensor<Float32>(10)
   var a2 = Tensor<Float64>(5, 5)
   var a3 = Tensor<Float32>([2, 2, 2])
-  print("${a1.getType()} ${a1.getDims()} ${a1.getSize()}\n")
-  print("${a2.getType()} ${a2.getDims()} ${a2.getSize()}\n")
-  print("${a3.getType()} ${a3.getDims()} ${a3.getSize()}\n")
+  
+  assertEqual(a1.getType(), "Float32")
+  assertEqual(a1.getDims(), [10])
+  assertEqual(a1.getSize(), 10)
+  assertEqual(a2.getType(), "Float64")
+  assertEqual(a2.getDims(), [5, 5])
+  assertEqual(a2.getSize(), 25)
+  assertEqual(a3.getType(), "Float32")
+  assertEqual(a3.getDims(), [2, 2, 2])
+  assertEqual(a3.getSize(), 8)
+
   for (i in 0..10) {
     a1[i] = Float32(i)
   }
-  for (i in 0..10) {
-    print("${a1[i]} ")
-  }
-  print("\n\n")
+  assertApproxEqual(a1, Tensor<Float32>.fromList(
+    [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
+  ))
   
   for (i in 0..5) {
     for (j in 0..5) {
       a2[(i,j)] = Float64(i * 10 + j)
     }
   }
-  for (i in 0..5) {
-    for (j in 0..5) {
-      print("${a2[(i,j)]} ")
-    }
-    print("\n")
-  }
-  print("\n")
+  assertApproxEqual(a2, Tensor.fromMatrix(
+    [[ 0.0,  1.0,  2.0,  3.0,  4.0],
+     [10.0, 11.0, 12.0, 13.0, 14.0],
+     [20.0, 21.0, 22.0, 23.0, 24.0],
+     [30.0, 31.0, 32.0, 33.0, 34.0],
+     [40.0, 41.0, 42.0, 43.0, 44.0]]
+  ))
 
   for (i in 0..2) {
     for (j in 0..2) {
