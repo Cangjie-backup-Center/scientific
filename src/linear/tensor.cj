@@ -1,7 +1,10 @@
 package linear
 
 from std import math.*
+
 import numbers.Float
+import utils.assertApproxEqual
+import utils.AssertionException
 
 foreign func free(ptr: Int64): Unit
 
@@ -54,6 +57,48 @@ external class Tensor<T> where T <: Float<T> {
    */
   func getType() {
     return T.getType()
+  }
+
+  static func fromList(a: List<T>): Tensor<T> {
+    var res = Tensor<T>(a.size())
+    for (i in 0..a.size()) {
+      res[i] = a[i]
+    }
+    return res
+  }
+
+  static func fromMatrix(a: List<List<T>>): Tensor<T> {
+    var row = a.size()
+    if (row == 0) {
+      throw IllegalArgumentException("fromMatrix: empty matrix.")
+    }
+    var col = a[0].size()
+    for (i in 1..row) {
+      if (a[i].size() != col) {
+        throw IllegalArgumentException(
+	  "fromMatrix: column size mismatch, ${col} vs ${a[i].size()}.")
+      }
+    }
+    var res = Tensor<T>(row, col)
+    for (i in 0..row) {
+      for (j in 0..col) {
+        res[(i,j)] = a[i][j]
+      }
+    }
+    return res
+  }
+
+  operator func ==(other: Tensor<T>): Bool {
+    if (this.dims != other.dims) {
+      return false
+    }
+    var size = this.getSize()
+    for (i in 0..size) {
+      if (this[i] != other[i]) {
+        return false
+      }
+    }
+    return true
   }
 
   /*
@@ -133,6 +178,28 @@ external class Tensor<T> where T <: Float<T> {
   }
 }
 
+external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>): Unit
+	 where T <: Float<T> {
+  if (a.dims != b.dims) {
+    throw AssertionException("assertApproxEqual: tensor dimension is not same.")
+  }
+  var size = a.getSize()
+  for (i in 0..size) {
+    assertApproxEqual(a[i], b[i])
+  }
+}
+
+external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol:T): Unit
+	 where T <: Float<T> {
+  if (a.dims != b.dims) {
+    throw AssertionException("assertApproxEqual: tensor dimension is not same.")
+  }
+  var size = a.getSize()
+  for (i in 0..size) {
+    assertApproxEqual(a[i], b[i], atol)
+  }
+}
+
 func linspace<T>(start: T, stop: T, num: Int64) where T <: Float<T> {
   var res = Tensor<T>(num)
   var diff = (stop - start) / T.fromInt(num - 1)
@@ -204,4 +271,7 @@ external func testTensor() {
     print("${ls3[i]} ")
   }
   print("\n")
+  assertApproxEqual(ls3, Tensor.fromList(
+    [0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0]
+  ))
 }
