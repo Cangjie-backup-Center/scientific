@@ -45,6 +45,12 @@ external func skew(arr: Array<Float64>): Float64 {
   return pow(n * (n - 1.0) / (n - 2.0), 0.5) * (1.0 / n * s / pow(v, 1.5))
 }
 
+/*
+from scipy import stats
+x = [0,1,2,3,4,5,6,7,8,9]
+print(stats.skew(x))
+print(stats.kurtosis(x))
+*/
 external func testSkew() {
   // var x = Array<Float64>([53.0, 61.0, 49.0, 66.0, 78.0, 47.0])  //会有core dump错误
   var x = Array<Float64>(10, { i => Float64(i) })
