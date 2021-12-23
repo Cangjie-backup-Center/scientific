@@ -94,24 +94,8 @@ external func testRandom() {
   let xs = [0.4359949, 0.02592623, 0.54966248, 0.43532239, 0.4203678, 0.33033482, 0.20464863, 0.61927097, 0.29965467, 0.26682728]
   for (i in 0..10) {
     let y: Float64 = m.nextDouble()
-    assertApproxEqual(y, xs[i], 1e-6)
+    assertApproxEqual(y, xs[i], atol:1e-6)
   }
   print("finish Random test\n")
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

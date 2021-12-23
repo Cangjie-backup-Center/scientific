@@ -50,13 +50,13 @@ external func testGeom() {
   // print("geomPDF(0.2, 10) = ${geomPDF(0.2, 10)}\n")
   // print("geomPDF(0.2, 15) = ${geomPDF(0.2, 15)}\n")
 
-  //几何分布的累积密度函数测试
+  // Test for CDF of geometric distribution
   print("geomCDF test:\n")
-  assertApproxEqual(geomCDF(0.2, 1), 0.19999999999999998, 1e-13)
-  assertApproxEqual(geomCDF(0.2, 3), 0.488,               1e-13)
-  assertApproxEqual(geomCDF(0.2, 5), 0.67232,             1e-13)
-  assertApproxEqual(geomCDF(0.2, 7), 0.7902848,           1e-13)
-  assertApproxEqual(geomCDF(0.2, 9), 0.865782272,         1e-13)
+  assertApproxEqual(geomCDF(0.2, 1), 0.2,         atol:1e-13)
+  assertApproxEqual(geomCDF(0.2, 3), 0.488,       atol:1e-13)
+  assertApproxEqual(geomCDF(0.2, 5), 0.67232,     atol:1e-13)
+  assertApproxEqual(geomCDF(0.2, 7), 0.7902848,   atol:1e-13)
+  assertApproxEqual(geomCDF(0.2, 9), 0.865782272, atol:1e-13)
 }
 
 

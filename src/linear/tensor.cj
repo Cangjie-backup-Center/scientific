@@ -1,6 +1,11 @@
 package linear
 
+from std import math.*
+
 import numbers.Float
+import utils.assertEqual
+import utils.assertApproxEqual
+import utils.AssertionException
 
 foreign func free(ptr: Int64): Unit
 
@@ -31,10 +36,10 @@ external class Tensor<T> where T <: Float<T> {
   }
 
   /*
-   * Obtain the size of the tensor (in number of bytes).
+   * Obtain the size of the tensor (in number of elements).
    */
   func getSize() {
-    var res = T.getSize()
+    var res = 1
     for (i in this.dims) {
       res = res * i
     }
@@ -53,6 +58,35 @@ external class Tensor<T> where T <: Float<T> {
    */
   func getType() {
     return T.getType()
+  }
+
+  static func fromList(a: List<T>): Tensor<T> {
+    var res = Tensor<T>(a.size())
+    for (i in 0..a.size()) {
+      res[i] = a[i]
+    }
+    return res
+  }
+
+  static func fromMatrix(a: List<List<T>>): Tensor<T> {
+    var row = a.size()
+    if (row == 0) {
+      throw IllegalArgumentException("fromMatrix: empty matrix.")
+    }
+    var col = a[0].size()
+    for (i in 1..row) {
+      if (a[i].size() != col) {
+        throw IllegalArgumentException(
+	  "fromMatrix: column size mismatch, ${col} vs ${a[i].size()}.")
+      }
+    }
+    var res = Tensor<T>(row, col)
+    for (i in 0..row) {
+      for (j in 0..col) {
+        res[(i,j)] = a[i][j]
+      }
+    }
+    return res
   }
 
   /*
@@ -120,35 +154,72 @@ external class Tensor<T> where T <: Float<T> {
   ~init() {
     unsafe { free(this.ptr) }
   }
+
+  func apply(f: (T) -> T): Tensor<T> {
+    var res = Tensor<T>(this.dims)
+    var size = this.getSize()
+    print("size = ${size}\n")
+    for (i in 0..size) {
+      res[i] = f(this[i])
+    }
+    return res
+  }
+}
+
+external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFloat(1e-7)): Unit
+	 where T <: Float<T> {
+  if (a.dims != b.dims) {
+    throw AssertionException("assertApproxEqual: tensor dimension is not same.")
+  }
+  var size = a.getSize()
+  for (i in 0..size) {
+    assertApproxEqual(a[i], b[i], atol:atol)
+  }
+}
+
+func linspace<T>(start: T, stop: T, num: Int64) where T <: Float<T> {
+  var res = Tensor<T>(num)
+  var diff = (stop - start) / T.fromInt(num - 1)
+  for (i in 0..num) {
+    res[i] = start + diff * T.fromInt(i)
+  }
+  return res
 }
 
 external func testTensor() {
   var a1 = Tensor<Float32>(10)
   var a2 = Tensor<Float64>(5, 5)
   var a3 = Tensor<Float32>([2, 2, 2])
-  print("${a1.getType()} ${a1.getDims()} ${a1.getSize()}\n")
-  print("${a2.getType()} ${a2.getDims()} ${a2.getSize()}\n")
-  print("${a3.getType()} ${a3.getDims()} ${a3.getSize()}\n")
+  
+  assertEqual(a1.getType(), "Float32")
+  assertEqual(a1.getDims(), [10])
+  assertEqual(a1.getSize(), 10)
+  assertEqual(a2.getType(), "Float64")
+  assertEqual(a2.getDims(), [5, 5])
+  assertEqual(a2.getSize(), 25)
+  assertEqual(a3.getType(), "Float32")
+  assertEqual(a3.getDims(), [2, 2, 2])
+  assertEqual(a3.getSize(), 8)
+
   for (i in 0..10) {
     a1[i] = Float32(i)
   }
-  for (i in 0..10) {
-    print("${a1[i]} ")
-  }
-  print("\n\n")
+  assertApproxEqual(a1, Tensor<Float32>.fromList(
+    [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
+  ))
   
   for (i in 0..5) {
     for (j in 0..5) {
       a2[(i,j)] = Float64(i * 10 + j)
     }
   }
-  for (i in 0..5) {
-    for (j in 0..5) {
-      print("${a2[(i,j)]} ")
-    }
-    print("\n")
-  }
-  print("\n")
+  assertApproxEqual(a2, Tensor.fromMatrix(
+    [[ 0.0,  1.0,  2.0,  3.0,  4.0],
+     [10.0, 11.0, 12.0, 13.0, 14.0],
+     [20.0, 21.0, 22.0, 23.0, 24.0],
+     [30.0, 31.0, 32.0, 33.0, 34.0],
+     [40.0, 41.0, 42.0, 43.0, 44.0]]
+  ))
 
   for (i in 0..2) {
     for (j in 0..2) {
@@ -166,4 +237,20 @@ external func testTensor() {
     }
     print("\n")
   }
+
+  var ls1 = linspace(Float64(0.0), 1.0, 11)
+  assertApproxEqual(ls1, Tensor.fromList(
+    [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  ))
+
+  var ls2 = ls1.apply(sin)
+  assertApproxEqual(ls2, Tensor.fromList(
+    [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
+     0.564642, 0.644218, 0.717356, 0.783327, 0.841471]
+  ), atol:1e-6)
+
+  var ls3 = ls1.apply({a: Float64 => 2.0 * a})
+  assertApproxEqual(ls3, Tensor.fromList(
+    [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
+  ))
 }

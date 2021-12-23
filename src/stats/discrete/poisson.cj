@@ -69,7 +69,6 @@ external func poissonSampleUInt64(k: Float64): Int64{
 // }
 
 external func testPoisson() {
-
   // //泊松分布的密度函数测试
   // print("poissonPDF(2.0, 1) = ${poissonPDF(2.0, 1)}\n")
   // print("poissonPDF(2.0, 2) = ${poissonPDF(2.0, 2)}\n")
@@ -77,18 +76,18 @@ external func testPoisson() {
   // print("poissonPDF(2.0, 4) = ${poissonPDF(2.0, 4)}\n")
   // print("poissonPDF(2.0, 5) = ${poissonPDF(2.0, 5)}\n")
 
-  //泊松分布的累积密度函数测试
+  // Test for CDF of Poisson distribution
   print("poissonCDF test:\n")
-  assertApproxEqual(poissonCDF(2.0, 1), 0.40600584970983794, 1e-13)
-  assertApproxEqual(poissonCDF(2.0, 2), 0.6766764161830634,  1e-13)
-  assertApproxEqual(poissonCDF(2.0, 3), 0.857123460498547,   1e-13)
-  assertApproxEqual(poissonCDF(2.0, 4), 0.9473469826562889,  1e-13)
-  assertApproxEqual(poissonCDF(2.0, 5), 0.9834363915193856,  1e-13)
+  assertApproxEqual(poissonCDF(2.0, 1), 0.40600584970983794, atol:1e-13)
+  assertApproxEqual(poissonCDF(2.0, 2), 0.6766764161830634,  atol:1e-13)
+  assertApproxEqual(poissonCDF(2.0, 3), 0.857123460498547,   atol:1e-13)
+  assertApproxEqual(poissonCDF(2.0, 4), 0.9473469826562889,  atol:1e-13)
+  assertApproxEqual(poissonCDF(2.0, 5), 0.9834363915193856,  atol:1e-13)
 }
 
 
 external func testSamplePoisson() {
-  //泊松分布取样测试
+  // Test for sampling from Poisson distribution
   print("poisson sample test:\n")
   for(i in 0..10) {
     print("Poissin distribution sample: poissonSampleUInt64(2.0) = ${poissonSampleUInt64(2.0)}\n")

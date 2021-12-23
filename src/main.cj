@@ -16,6 +16,8 @@ import functions.testMean
 import linear.testTensor
 import linear.testDchdc
 import linear.testDchex
+import linear.testDpbsl
+import linear.testDpbdi
 
 import stats.random.*
 import stats.continuous.betaCDF
@@ -30,13 +32,15 @@ func main() {
   testErlang()
   testNumbers()
   testMean()
-  testTensor()
   testExponential()
   testLaplace()
   testRayleigh()
   testGeom()
   testPoisson()
+  testRandom()
   testDchdc()
   testDchex()
-  testRandom()
+  testDpbsl()
+  testDpbdi()
+  testTensor()
 }
