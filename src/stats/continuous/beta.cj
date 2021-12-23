@@ -191,10 +191,10 @@ external func testBeta() {
   print("BetaCDF test end\n")
 
   print("begin BetaPPF test\n")
-  assertApproxEqual(betaPPF(0.1, 1.0, 2.0), 0.051316701949486204, 1e-6)
-  assertApproxEqual(betaPPF(0.3, 1.0, 2.0), 0.16333997346592444,  1e-6)
-  assertApproxEqual(betaPPF(0.5, 1.0, 2.0), 0.2928932188134525,   1e-6)
-  assertApproxEqual(betaPPF(0.7, 1.0, 2.0), 0.45227744249483387,  1e-6)
-  assertApproxEqual(betaPPF(0.9, 1.0, 2.0), 0.683772233983162,    1e-6)
+  assertApproxEqual(betaPPF(0.1, 1.0, 2.0), 0.051316701949486204, atol:1e-6)
+  assertApproxEqual(betaPPF(0.3, 1.0, 2.0), 0.16333997346592444,  atol:1e-6)
+  assertApproxEqual(betaPPF(0.5, 1.0, 2.0), 0.2928932188134525,   atol:1e-6)
+  assertApproxEqual(betaPPF(0.7, 1.0, 2.0), 0.45227744249483387,  atol:1e-6)
+  assertApproxEqual(betaPPF(0.9, 1.0, 2.0), 0.683772233983162,    atol:1e-6)
   print("BetaPPF test end\n")
 }

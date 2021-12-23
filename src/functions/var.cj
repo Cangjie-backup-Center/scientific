@@ -6,7 +6,7 @@ from std import math.*
  * 参数 Arr: Float16/Float32/Float64 - 传入一个数组
  * 返回值 Float16/Float32/Float64 - 返回指定数组Arr的方差值
  */
-func va(Arr: Array<Float16>): Float16 {
+external func va(Arr: Array<Float16>): Float16 {
   let len = Arr.size()
   var avg: Float16 = 0.0
   var sum: Float16 = 0.0
@@ -20,7 +20,7 @@ func va(Arr: Array<Float16>): Float16 {
   return sum / Float16(len)
 }
 
-func va(Arr: Array<Float32>): Float32 {
+external func va(Arr: Array<Float32>): Float32 {
   let len = Arr.size()
   var avg: Float32 = 0.0
   var sum: Float32 = 0.0
@@ -34,7 +34,7 @@ func va(Arr: Array<Float32>): Float32 {
   return sum / Float32(len)
 }
 
-func va(Arr: Array<Float64>): Float64 {
+external func va(Arr: Array<Float64>): Float64 {
   let len = Arr.size()
   var avg: Float64 = 0.0
   var sum: Float64 = 0.0
@@ -54,7 +54,7 @@ func va(Arr: Array<Float64>): Float64 {
  * 参数 Arr_X: Float32 - 传入一个数组
  * 返回值 ans_X: Float32 - 返回指定数组Arr_X的方差
  */
-func testVar() {
+external func testVar() {
   let Arr_1 = Array<Float32>(10, { i => Float32(i) })
   let ans_1 = va(Arr_1)
   print("The var of Arr_1 is ${ans_1} (expected 8.25)\n")

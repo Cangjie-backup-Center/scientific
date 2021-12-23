@@ -11,6 +11,8 @@ import stats.continuous.testErlang
 import stats.continuous.testExponential
 import stats.continuous.testLaplace
 import stats.continuous.testRayleigh
+import stats.summary.testSkew
+import stats.summary.testKurtosis
 import numbers.testNumbers
 import functions.testMean
 import linear.testTensor
@@ -19,28 +21,31 @@ import linear.testDchex
 import linear.testDpbsl
 import linear.testDpbdi
 
+
 import stats.random.*
 import stats.continuous.betaCDF
 
 func main() {
-  testNormal()
-  testBernoulli()
-  testBeta()
-  testChi()
-  testGamma()
-  testCauchy()
-  testErlang()
-  testNumbers()
-  testMean()
-  testExponential()
-  testLaplace()
-  testRayleigh()
-  testGeom()
-  testPoisson()
-  testRandom()
-  testDchdc()
-  testDchex()
-  testDpbsl()
-  testDpbdi()
-  testTensor()
+  // testNormal()
+  // testBernoulli()
+  // testBeta()
+  // testChi()
+  // testGamma()
+  // testCauchy()
+  // testErlang()
+  // testNumbers()
+  // testMean()
+  // testExponential()
+  // testLaplace()
+  // testRayleigh()
+  // testGeom()
+  // testPoisson()
+  // testRandom()
+  // testDchdc()
+  // testDchex()
+  // testDpbsl()
+  // testDpbdi()
+  // testTensor()
+  // testSkew()
+  testKurtosis()
 }
