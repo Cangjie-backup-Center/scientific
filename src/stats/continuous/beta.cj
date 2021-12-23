@@ -97,6 +97,49 @@ external func betaCDF(xx:Float64, aa:Float64, bb:Float64): Float64 {
 }
 
 
+external func betaPPF(pp:Float64, aa:Float64, bb:Float64): Float64 {
+
+  var t1 = unsafe {malloc(UIntNative(8))}
+  var x = unsafe { CPointer<Float64>(t1) }
+  unsafe {x.write(0.0)}
+
+  var t2 = unsafe {malloc(UIntNative(8))}
+  var a = unsafe { CPointer<Float64>(t2) }
+  unsafe {a.write(aa)}
+
+  var t3 = unsafe {malloc(UIntNative(8))}
+  var b = unsafe { CPointer<Float64>(t3) }
+  unsafe {b.write(bb)}
+
+  var t4 = unsafe {malloc(UIntNative(8))}
+  var which = unsafe { CPointer<Int32>(t4) }
+  unsafe {which.write(2)}
+
+  var t5 = unsafe {malloc(UIntNative(8))}
+  var p = unsafe { CPointer<Float64>(t5) }
+  unsafe {p.write(pp)}
+
+  var t6 = unsafe {malloc(UIntNative(8))}
+  var q = unsafe { CPointer<Float64>(t6) }
+  unsafe {q.write(1.0 - pp)}
+
+  var t7 = unsafe {malloc(UIntNative(8))}
+  var y = unsafe { CPointer<Float64>(t7) }
+  unsafe {y.write(0.0)}
+
+  var t8 = unsafe {malloc(UIntNative(8))}
+  var status = unsafe { CPointer<Int32>(t8) }
+  unsafe {status.write(0)}
+
+  var t9 = unsafe {malloc(UIntNative(8))}
+  var bound = unsafe { CPointer<Float64>(t9) }
+  unsafe {bound.write(0.0)}
+
+  unsafe {cdfbet (which, p, q, x, y, a, b, status, bound)}
+
+  return unsafe {x.read()}
+}
+
 /*
  * Sampling from the beta distribution
  */
@@ -122,7 +165,14 @@ external func testBeta() {
   print(beta.cdf(0.5, 1, 2))
   print(beta.cdf(0.7, 1, 2))
   print(beta.cdf(0.9, 1, 2))
-  
+
+  print()
+  print(beta.ppf(0.1, 1, 2))
+  print(beta.ppf(0.3, 1, 2))
+  print(beta.ppf(0.5, 1, 2))
+  print(beta.ppf(0.7, 1, 2))
+  print(beta.ppf(0.9, 1, 2))
+
 */
   print("begin BetaPDF test\n")
   assertApproxEqual(betaPDF(0.1, 1.0, 2.0), 1.7999999999999998,  1e-13)
@@ -139,4 +189,12 @@ external func testBeta() {
   assertApproxEqual(betaCDF(0.7, 1.0, 2.0), 0.9099999999999999,  1e-13)
   assertApproxEqual(betaCDF(0.9, 1.0, 2.0), 0.99,                1e-13)
   print("BetaCDF test end\n")
+
+  print("begin BetaPPF test\n")
+  assertApproxEqual(betaPPF(0.1, 1.0, 2.0), 0.051316701949486204, 1e-6)
+  assertApproxEqual(betaPPF(0.3, 1.0, 2.0), 0.16333997346592444,  1e-6)
+  assertApproxEqual(betaPPF(0.5, 1.0, 2.0), 0.2928932188134525,   1e-6)
+  assertApproxEqual(betaPPF(0.7, 1.0, 2.0), 0.45227744249483387,  1e-6)
+  assertApproxEqual(betaPPF(0.9, 1.0, 2.0), 0.683772233983162,    1e-6)
+  print("BetaPPF test end\n")
 }
