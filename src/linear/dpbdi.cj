@@ -3,8 +3,8 @@ package linear
 foreign func dpbdi(abd: CPointer<Float64>, lda: IntNative, n: IntNative, m: IntNative, b: CPointer<Float64>): Unit
 
 external func dpbdi(a: Matrix, m: Int64, det: FloatVector): Unit {
-  let lda = a.col
-  let n = a.row
+  let lda = a.row
+  let n = a.col
   unsafe { dpbdi(a.data, IntNative(lda), IntNative(n), IntNative(m), det.data) }
 }
 
@@ -37,14 +37,14 @@ external func testDpbdi() {
     for ( j in 1..=nnn) {
       a[(1, j-1)] = 2.0
     }
-    let at = a.transpose()
-    let info = cj_dpbfa(at, m)
+    //let at = a.transpose()
+    let info = cj_dpbfa(a, m)
     
     if (info != 0) {
       print("Error! DPBFA returns info = ${info}")
       return
     }
-    dpbdi(at, m, det)
+    dpbdi(a, m, det)
     print("${nnn}  ${det[0]}  ${det[1]}\n")
   }
 

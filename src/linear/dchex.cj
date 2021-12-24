@@ -72,7 +72,7 @@ external func testDchex() {
   */
   for (i in 1..N) {
     for (j in 0..i) {
-      a[(j,i)] = a[(i,j)]
+      //a[(j,i)] = a[(i,j)]
       a[(i,j)] = 0.0
     }
   }
@@ -96,16 +96,16 @@ external func testDchex() {
   print("\n")
   print("Right circular shift columns K = ${k} through L = ${l}\n")
   var job: Int64 = 1
-  let at = a.transpose()
-  dchex(at, k, l, job)
-  
+  //let at = a.transpose()
+  //dchex(at, k, l, job)
+  dchex(a, k, l, job)
   /*
     Left circular shift columns K+1 through L.
   */
   print("\n")
   print("Left circular shift columns K+1 = ${k+1} through L = ${l}\n")
   job = 2
-  dchex(at, k+1, l, job)
+  dchex(a, k+1, l, job)
 
   /*
     Print the factorization.
@@ -113,10 +113,10 @@ external func testDchex() {
   print("\n")
   print("The Shifted Cholesky factor U:\n")
   print("\n")
-  let att = at.transpose()
+  //let att = a.transpose()
   for (i in 0..N) {
     for (j in 0..N) {
-      print(" ${att[(i,j)]}")
+      print(" ${a[(i,j)]}")
     }
     print("\n")
   }
@@ -124,7 +124,16 @@ external func testDchex() {
   /*
     Compute the Cholesky product.
   */
-  let cc = at * at.transpose()
+  let c = a.transpose()
+  print("transpose of a:\n")
+  for (i in 0..N) {
+    for (j in 0..N) {
+      print(" ${c[(i,j)]}")
+    }
+    print("\n")
+  }
+
+  let cc = c * a
   print("\n")
   print("The Shifted product U' * U:\n")
   print("\n")

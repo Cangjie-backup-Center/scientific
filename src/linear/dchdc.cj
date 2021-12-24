@@ -51,12 +51,19 @@ external func testDchdc() {
     print("This means the matrix is not positive definite.\n")
   }
 
+  // for (i in 0..N) {
+  //   for (j in 0..N) {
+  //     print("i=${i},j=${j},a[i,j]=${a[(i,j)]}\n")
+  //   }
+  //   print("\n")
+  // }
+
   /*
     Zero out the lower diagonal.
   */
   for (i in 1..N) {
     for (j in 0..i) {
-      a[(j,i)] = a[(i,j)]
+      //print("i=${i},j=${j},a[i,j]=${a[(i,j)]}\n")
       a[(i,j)] = 0.0
     }
   }
