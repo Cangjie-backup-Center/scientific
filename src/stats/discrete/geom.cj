@@ -11,14 +11,14 @@ import utils.assertApproxEqual
 /*
  * Probability density function for geom distribution
  */
-func geomPDF(p: Float64, x: Int64): Float64 {
+external func geomPDF(p: Float64, x: Int64): Float64 {
   return pow(1.0 - p, Float64(x - 1)) * p
 }
 
 /*
  * Cumulative density function for geom distribution
  */
-func geomCDF(p: Float64, x: Int64) : Float64{
+external func geomCDF(p: Float64, x: Int64) : Float64{
 
   var ans: Float64 = 0.0
   for (i in 1..(x + 1)) {

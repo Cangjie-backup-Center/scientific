@@ -8,14 +8,14 @@ from std import math.*
 /*
  * Probability density function for poisson distribution
  */
-func poissonPDF(lambda: Float64, x: Int64): Float64 {
+external func poissonPDF(lambda: Float64, x: Int64): Float64 {
   return pow(lambda, Float64(x)) * exp(-lambda) / Float64(fac(x))
 }
 
 /*
  * Cumulative density function for poisson distribution
  */
-func poissonCDF(lambda: Float64, x: Int64) : Float64{
+external func poissonCDF(lambda: Float64, x: Int64) : Float64{
 
   var ans: Float64 = 0.0
   for (i in 0..(x + 1)) {

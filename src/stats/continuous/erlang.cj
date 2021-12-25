@@ -6,7 +6,7 @@ from std import math.*
 /*
  * Probability density function for erlang distribution
  */
-func erlangPDF(m: Int64, beta: Float64, x: Float64): Float64 {
+func erlangPDF(x: Float64, m: Int64, beta: Float64): Float64 {
   if (x < 0.0) {
 		return 0.0
 	} else {

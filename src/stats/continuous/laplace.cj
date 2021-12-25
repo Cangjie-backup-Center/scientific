@@ -5,7 +5,7 @@ import stats.utils.*
 /*
  * Probability density function for laplace distribution
  */
-func laplacePDF(lambda: Float64, mu: Float64, x: Float64): Float64 {
+func laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64 {
   return 1.0 / (2.0 * lambda) * pow(E64, -abs(x - mu) / lambda)
 }
 
@@ -13,7 +13,7 @@ func laplacePDF(lambda: Float64, mu: Float64, x: Float64): Float64 {
 /*
  * Cumulative density function for laplace distribution
  */
-func laplaceCDF(lambda: Float64, mu: Float64, x: Float64): Float64{
+func laplaceCDF(x: Float64, lambda: Float64, mu: Float64): Float64{
   if(x < mu) {
     return 0.5 * exp((x - mu) / lambda)
   } else {
@@ -37,7 +37,7 @@ func laplaceCDF(lambda: Float64, mu: Float64, x: Float64): Float64{
 /*
  * Sampling from the laplace distribution
  */
-external func laplaceSampleFloat64(lambda: Float64, mu: Float64): Float64{
+external func laplaceSample(lambda: Float64, mu: Float64): Float64{
   var u1 = uniformSample()
   var u2 = uniformSample()
   var x: Float64 = 0.0

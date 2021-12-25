@@ -9,7 +9,7 @@ foreign func cdfgam (which:CPointer<Int32>, p:CPointer<Float64>, q:CPointer<Floa
  * Probability density function for gamma distribution
  * 
  */
-external func gammaPDF(alpha:Float64, beta:Float64, rval:Float64): Float64 {
+external func gammaPDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
   var ans: Float64 = unsafe {r8_gamma_pdf(beta, alpha, rval)}
   return ans
 }
@@ -18,7 +18,7 @@ external func gammaPDF(alpha:Float64, beta:Float64, rval:Float64): Float64 {
  * Cumulative probability density function for chi distribution
  * 
  */
-external func gammaCDF(alpha:Float64, beta:Float64, rval:Float64): Float64 {
+external func gammaCDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
   var t1 = unsafe {malloc(UIntNative(8))}
   var shape = unsafe { CPointer<Float64>(t1) }
   unsafe {shape.write(alpha)}
@@ -57,7 +57,7 @@ external func gammaCDF(alpha:Float64, beta:Float64, rval:Float64): Float64 {
 }
 
 
-external func gammaPPF(alpha:Float64, beta:Float64, pp:Float64): Float64 {
+external func gammaPPF(pp:Float64, alpha:Float64, beta:Float64): Float64 {
   var t1 = unsafe {malloc(UIntNative(8))}
   var shape = unsafe { CPointer<Float64>(t1) }
   unsafe {shape.write(alpha)}

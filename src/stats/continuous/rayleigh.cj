@@ -6,7 +6,7 @@ from std import math.*
 /*
  * Probability density function for rayleigh distribution
  */
-func rayleighPDF(sigma: Float64, x: Float64): Float64 {
+func rayleighPDF(x: Float64, sigma: Float64): Float64 {
   return x / (sigma * sigma) * exp(- x * x / (2.0 * sigma * sigma))
 }
 

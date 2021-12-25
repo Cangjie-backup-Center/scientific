@@ -6,14 +6,14 @@ import stats.utils.*
 /*
  * Probability density function for exponential distribution
  */
-func exponentialPDF(lambda: Float64, x: Float64): Float64 {
+func exponentialPDF(x: Float64, lambda: Float64): Float64 {
   return lambda * pow(E64, -lambda * x)
 }
 
 /*
  * Cumulative density function for exponential distribution
  */
-func exponentialCDF(lambda: Float64, x: Float64): Float64{
+func exponentialCDF(x: Float64, lambda: Float64): Float64{
   if (x < 0.0) {
     return 0.0
   }
@@ -45,7 +45,7 @@ func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
 /*
  * Sampling from the exponential distribution
  */
-external func exponentialSampleFloat64(lambda: Float64): Float64{
+external func exponentialSample(lambda: Float64): Float64{
   let x: Float64 = uniformSample() //x为0-1之间的随机数
   return - 1.0 / lambda * log(x) 
 }

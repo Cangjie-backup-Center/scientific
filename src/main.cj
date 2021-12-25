@@ -11,8 +11,11 @@ import stats.continuous.testErlang
 import stats.continuous.testExponential
 import stats.continuous.testLaplace
 import stats.continuous.testRayleigh
+import stats.continuous.testLognorm
 import stats.summary.testSkew
 import stats.summary.testKurtosis
+import stats.random.*
+import stats.continuous.betaCDF
 import numbers.testNumbers
 import functions.testMean
 import linear.testTensor
@@ -24,8 +27,6 @@ import linear.testDgesl
 import linear.testDpodi
 
 
-import stats.random.*
-import stats.continuous.betaCDF
 
 func main() {
   testNormal()

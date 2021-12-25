@@ -6,14 +6,14 @@ import utils.assertApproxEqual
 /*
  * Probability density function for cauchy distribution
  */
-external func cauchyPDF(alpha: Float64, beta: Float64, x: Float64): Float64 {
+external func cauchyPDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
   return beta / (PI64 * (pow(beta, Float64(2)) + pow(x - alpha, Float64(2))))
 }
 
 /*
  * Cumulative density function for cauchy distribution
  */
-external func cauchyCDF(alpha: Float64, beta: Float64, x: Float64): Float64 {
+external func cauchyCDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
   return 0.5 + 1.0 / PI64 * atan(x - alpha / beta)
 }
 
