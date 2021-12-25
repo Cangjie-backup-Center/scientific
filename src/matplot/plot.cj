@@ -24,3 +24,14 @@ external func hold(v: Bool): Unit {
 external func show(): Unit {
     unsafe { c_show() }
 }
+
+external func testPlot() {
+    let x = FloatVector(5)
+    let y = FloatVector(5)
+    for (i in 0..5) {
+        x[i] = Float64(i)
+        y[i] = Float64(i * i)
+    }
+    plot(x, y)
+    show()
+}

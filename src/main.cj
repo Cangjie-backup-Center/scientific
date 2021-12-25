@@ -22,6 +22,7 @@ import linear.testDpbsl
 import linear.testDpbdi
 import linear.testDgesl
 import linear.testDpodi
+import matplot.testPlot
 
 
 import stats.random.*
@@ -52,4 +53,5 @@ func main() {
   testTensor()
   testDgesl()
   testDpodi()
+  testPlot()
 }
