@@ -72,6 +72,6 @@ external func testSampleLaplace() {
   // Test for sampling from Laplace distribution
   print("laplace sample test:\n")
   for(i in 0..10) {
-    print("Laplace distribution sample: laplaceSampleFloat64(1.0, 0.0) = ${laplaceSampleFloat64(1.0, 0.0)}")
+    print("Laplace distribution sample: laplaceSample(1.0, 0.0) = ${laplaceSample(1.0, 0.0)}")
   }
 }

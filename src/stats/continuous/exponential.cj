@@ -63,6 +63,6 @@ external func testSampleExponential() {
   // Test for sampling from exponential distribution
   print("exponential sample test:\n")
   for(i in 0..10) {
-    print("Exponential distribution sample: exponentialSampleFloat64(1.0) = ${exponentialSampleFloat64(1.0)}\n")
+    print("Exponential distribution sample: exponentialSample(1.0) = ${exponentialSample(1.0)}\n")
   }
 }
