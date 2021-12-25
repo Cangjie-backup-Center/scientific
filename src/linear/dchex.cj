@@ -61,7 +61,7 @@ external func testDchex() {
     Decompose the matrix.
   */
   print("Decompose the matrix.\n")
-  let info = cholesky(a)
+  let info = dchdc(a)
   if (info != N) {
     print("DCHDC returned INFO = ${info}\n")
     print("This means the matrix is not positive definite.\n")
@@ -96,8 +96,7 @@ external func testDchex() {
   print("\n")
   print("Right circular shift columns K = ${k} through L = ${l}\n")
   var job: Int64 = 1
-  //let at = a.transpose()
-  //dchex(at, k, l, job)
+
   dchex(a, k, l, job)
   /*
     Left circular shift columns K+1 through L.

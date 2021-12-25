@@ -2,7 +2,7 @@ package linear
 foreign func dchdc(a: CPointer<Float64>, lda: IntNative, p: IntNative,
                    work: CPointer<Float64>, ipvt: CPointer<IntNative>, job: IntNative): IntNative
 
-external func cholesky(a: Matrix): Int64 {
+external func dchdc(a: Matrix): Int64 {
   let lda = a.row
   let p = a.col
   let work = FloatVector(p, Array<Float64>(p, { i => Float64(0.0) }))
@@ -45,25 +45,17 @@ external func testDchdc() {
     Decompose the matrix.
   */
   print("Decompose the matrix.\n")
-  let info = cholesky(a)
+  let info = dchdc(a)
   if (info != N) {
     print("DCHDC returned INFO = ${info}\n")
     print("This means the matrix is not positive definite.\n")
   }
-
-  // for (i in 0..N) {
-  //   for (j in 0..N) {
-  //     print("i=${i},j=${j},a[i,j]=${a[(i,j)]}\n")
-  //   }
-  //   print("\n")
-  // }
 
   /*
     Zero out the lower diagonal.
   */
   for (i in 1..N) {
     for (j in 0..i) {
-      //print("i=${i},j=${j},a[i,j]=${a[(i,j)]}\n")
       a[(i,j)] = 0.0
     }
   }

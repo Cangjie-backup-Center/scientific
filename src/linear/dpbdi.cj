@@ -14,8 +14,6 @@ external func testDpbdi() {
 
   let N_MAX: Int64 = 128
   let LDA: Int64 = 2
-  
-  //let a = Matrix(LDA, N_MAX)
   let det = FloatVector(2)
   let m: Int64 = 1
   
@@ -37,8 +35,8 @@ external func testDpbdi() {
     for ( j in 1..=nnn) {
       a[(1, j-1)] = 2.0
     }
-    //let at = a.transpose()
-    let info = cj_dpbfa(a, m)
+
+    let info = dpbfa(a, m)
     
     if (info != 0) {
       print("Error! DPBFA returns info = ${info}")

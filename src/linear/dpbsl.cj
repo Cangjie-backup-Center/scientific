@@ -3,7 +3,7 @@ package linear
 foreign func dpbfa(abd: CPointer<Float64>, lda: IntNative, n: IntNative, m: IntNative): IntNative
 foreign func dpbsl(abd: CPointer<Float64>, lda: IntNative, n: IntNative, m: IntNative, b: CPointer<Float64>): Unit
 
-external func cj_dpbfa(a: Matrix, m: Int64): Int64{
+external func dpbfa(a: Matrix, m: Int64): Int64{
   let lda = a.row
   let n = a.col
   let info = unsafe { dpbfa(a.data, IntNative(lda), IntNative(n),IntNative(m)) }
@@ -15,8 +15,6 @@ external func dpbsl(a: Matrix, m: Int64, b: FloatVector): Unit {
   let n = a.col
   unsafe { dpbsl(a.data, IntNative(lda), IntNative(n), IntNative(m), b.data) }
 }
-
-
 
 external func testDpbsl(){
   print("\n")
@@ -52,8 +50,7 @@ external func testDpbsl(){
   print("\n")
   print("Factor the matrix.\n")
 
-  //let at = a.transpose()
-  let info = cj_dpbfa(a, m)
+  let info = dpbfa(a, m)
   
   if (info != 0) {
     print("Error! DPBFA returns info = ${info}")

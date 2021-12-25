@@ -14,7 +14,6 @@ external func dgefa(a: Matrix, ipvt: IntVector): IntNative {
 external func dgesl(a: Matrix, b: FloatVector, ipvt: IntVector, job: Int64): Unit {
   let lda = a.row
   let n = a.col
-  //let ipvt = IntVector(n, Array<IntNative>(n, { i => IntNative(0) }))
   unsafe { dgesl(a.data, IntNative(lda), IntNative(n), ipvt.data, b.data, IntNative(job)) }
 } 
 
