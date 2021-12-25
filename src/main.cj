@@ -20,6 +20,7 @@ import linear.testDchdc
 import linear.testDchex
 import linear.testDpbsl
 import linear.testDpbdi
+import linear.testDgesl
 
 
 import stats.random.*
@@ -41,11 +42,12 @@ func main() {
   testGeom()
   testPoisson()
   testRandom()
+  testSkew()
+  testKurtosis()
   testDchdc()
   testDchex()
   testDpbsl()
   testDpbdi()
   testTensor()
-  testSkew()
-  testKurtosis()
+  testDgesl()
 }
