@@ -1,7 +1,7 @@
 package matplot
 
-from linear import IntVector
-from linear import FloatVector
+import linear.IntVector
+import linear.FloatVector
 
 //TODO: how to interact with c string
 
