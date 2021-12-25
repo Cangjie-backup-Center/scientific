@@ -10,7 +10,15 @@
 
 ```make all```
 
-编译所有的C依赖，然后运行
+编译所有的C依赖。
+
+在~/.bashrc文件中添加：
+
+```export LD_LIBRARY_PATH={path to scientific}/src/thirdParty/solib:$LD_LIBRARY_PATH```
+
+运行```source ~/.bashrc```更新路径。
+
+然后运行
 
 ```cpm build```
 
