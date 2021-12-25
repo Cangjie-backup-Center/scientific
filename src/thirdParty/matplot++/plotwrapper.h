@@ -8,25 +8,25 @@ typedef unsigned long size_t;
 extern "C" {
 #endif
 
-void _plot(double* _x, size_t x_len, double* _y, size_t y_len, char* _line_spec);
+void c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec);
 
-void _hold(bool _v);
+void c_hold(bool v);
 
-void _show();
+void c_show();
 
-double* _linspace(double _d1, double _d2, size_t _n);
+double* c_linspace(double d1, double d2, size_t n);
 
-void _title(char* _str);
+void c_title(char* str);
 
-void _xlabel(char* _str);
+void c_xlabel(char* str);
 
-void _xticks(double* _ticks, size_t _len);
+void c_xticks(double* ticks, size_t len);
 
-void _xticklabels(char** _ticks, size_t _len);
+void c_xticklabels(char** ticks, size_t len);
 
-double* _transform(double* _x, size_t x_len, double (*_f)(double));
+double* c_transform(double* x, size_t x_len, double (*f)(double));
 
-double _truncate(double _x, double _lower_bound, double _upper_bound);
+double c_truncate(double x, double lower_bound, double upper_bound);
 
 // struct _keyword_equal_type;
 // void _axis(_keyword_equal_type);

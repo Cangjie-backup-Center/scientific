@@ -16,58 +16,58 @@ double* vec_to_arr(std::vector<double>& vec) {
     return arr;
 };
 
-void _plot(double* _x, size_t x_len, double* _y, size_t y_len, char* _line_spec) {
-    std::vector<double> x(_x, _x + x_len);
-    std::vector<double> y(_y, _y + y_len);
-    std::string line_spec(_line_spec);
-    plot(x, y, line_spec);
+void c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
+    std::vector<double> vec_x(x, x + x_len);
+    std::vector<double> vec_y(y, y + y_len);
+    std::string str_line_spec(line_spec);
+    plot(vec_x, vec_y, str_line_spec);
 }
 
 //a hack to deal with no interaction of string between c an cj
-void _plot_1(double* _x, size_t x_len, double* _y, size_t y_len) {
-    _plot(_x, x_len, _y, y_len, "");
+void c_plot_1(double* x, size_t x_len, double* y, size_t y_len) {
+    c_plot(x, x_len, y, y_len, "");
 }
 
-void _hold(bool _v) { hold(_v); }
+void c_hold(bool v) { hold(v); }
 
-void _show() { show(); }
+void c_show() { show(); }
 
-double* _linspace(double _d1, double _d2, size_t _n) {
-    auto res = (linspace(_d1, _d2, _n));
+double* c_linspace(double d1, double d2, size_t n) {
+    auto res = (linspace(d1, d2, n));
     return vec_to_arr(res);
 }
 
-void _title(char* _str) {
-    std::string str(_str);
-    title(str);
+void c_title(char* str) {
+    std::string s_str(str);
+    title(s_str);
 }
 
-void _xlabel(char* _str) {
-    std::string str(_str);
-    xlabel(str);
+void c_xlabel(char* str) {
+    std::string s_str(str);
+    xlabel(s_str);
 }
 
-void _xticks(double* _ticks, size_t _len) {
-    std::vector<double> ticks(_ticks, _ticks + _len);
-    xticks(ticks);
+void c_xticks(double* ticks, size_t len) {
+    std::vector<double> vec_ticks(ticks, ticks + len);
+    xticks(vec_ticks);
 }
 
-void _xticklabels(char** _ticks, size_t _len) {
-    std::vector<std::string> ticks(_len);
-    for (size_t i = 0; i < _len; ++ i) {
-        ticks[i] = std::string(_ticks[i]);
+void c_xticklabels(char** ticks, size_t len) {
+    std::vector<std::string> vec_ticks(len);
+    for (size_t i = 0; i < len; ++i) {
+        vec_ticks[i] = std::string(ticks[i]);
     }
-    xticklabels(ticks);
+    xticklabels(vec_ticks);
 }
 
-double* _transform(double* _x, size_t x_len, double (*_f)(double)) {
-    std::vector<double> x(_x, _x + x_len);
-    auto y = transform(x, _f);
+double* c_transform(double* x, size_t x_len, double (*f)(double)) {
+    std::vector<double> vec_x(x, x + x_len);
+    auto y = transform(vec_x, f);
     return vec_to_arr(y);
 }
 
-double _truncate(double _x, double _lower_bound, double _upper_bound) {
-    return truncate(_x, _lower_bound, _upper_bound);
+double c_truncate(double x, double lower_bound, double upper_bound) {
+    return truncate(x, lower_bound, upper_bound);
 }
 
 #ifdef __cplusplus
