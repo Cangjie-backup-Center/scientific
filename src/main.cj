@@ -21,6 +21,7 @@ import linear.testDchex
 import linear.testDpbsl
 import linear.testDpbdi
 import linear.testDgesl
+import linear.testDpodi
 
 
 import stats.random.*
@@ -50,4 +51,5 @@ func main() {
   testDpbdi()
   testTensor()
   testDgesl()
+  testDpodi()
 }
