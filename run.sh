@@ -2,12 +2,12 @@
 make all
 cd src/thirdParty/matplot++
 if [ ! -d "./build" ]; then
-mkdir build
+    mkdir build
+    cd build
+    cmake ..
+    cd ..
 fi
 cd build
-cmake ..
-sudo cmake --build . -j8
+make -j4
 mv libcjmat.so ../../solib
-cd ..
-rm -rf ./build
-echo -e "\033[32m build success! \033[0m"
+cd ../../../..
