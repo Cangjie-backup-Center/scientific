@@ -19,6 +19,15 @@ external class Tensor<T> where T <: Float<T> {
     this.ptr = a.getAddress()
   }
 
+  init(size: Int64, f: (Int64) -> T) {
+    this.dims = List<Int64>([size])
+    var a = unsafe { malloc(UIntNative(T.getSize() * size)) }
+    this.ptr = a.getAddress()
+    for (i in 0..size) {
+      this[i] = f(i)
+    }
+  }
+
   init(row: Int64, col: Int64) {
     this.dims = List<Int64>([row, col])
     var a = unsafe { malloc(UIntNative(T.getSize() * row * col)) }
@@ -33,6 +42,20 @@ external class Tensor<T> where T <: Float<T> {
     }
     var a = unsafe { malloc(UIntNative(size)) }
     this.ptr = a.getAddress()
+  }
+
+  /*
+   * Returns whether the tensor has dimension 1.
+   */
+  func isVector() {
+    return this.dims.size() == 1
+  }
+
+  /*
+   * Returns whether the tensor has dimension 2.
+   */
+  func isMatrix() {
+    return this.dims.size() == 2
   }
 
   /*
@@ -177,7 +200,7 @@ external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFlo
   }
 }
 
-func linspace<T>(start: T, stop: T, num: Int64) where T <: Float<T> {
+external func linspace<T>(start: T, stop: T, num!:Int64 = 100) where T <: Float<T> {
   var res = Tensor<T>(num)
   var diff = (stop - start) / T.fromInt(num - 1)
   for (i in 0..num) {
@@ -238,7 +261,7 @@ external func testTensor() {
     print("\n")
   }
 
-  var ls1 = linspace(Float64(0.0), 1.0, 11)
+  var ls1 = linspace(Float64(0.0), 1.0, num:11)
   assertApproxEqual(ls1, Tensor.fromList(
     [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
   ))
