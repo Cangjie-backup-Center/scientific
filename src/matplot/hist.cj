@@ -5,6 +5,8 @@ import linear.Tensor
 import linear.randn
 import linear.randn_trunc
 import stats.random.Random
+import stats.normal.truncNormalPDF
+import stats.continuous.*
 
 /* x is a pointer. */
 foreign func c_hist(x: Int64, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
@@ -154,25 +156,94 @@ external func testTruncNormal() {
     m.setSeed(0)
 
     let x1 = randn_trunc(m, 10000, 0.0, 1.0, -1.0, 1.0)
+    let pdfx1 = linspace<Float64>(-1.0, 1.0)
+    let pdfy1 = pdfx1.apply({ x => truncNormalPDF(x, 0.0, 1.0, -1.0, 1.0) })
     subplot(2, 2, 0)
-    hist(x1)
+    hist(x1, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx1, pdfy1).line_width(2.0)
     title("μ = 0, σ = 1, [-1, 1]")
 
     let x2 = randn_trunc(m, 10000, 0.0, 1.0, -2.0, 2.0)
+    let pdfx2 = linspace<Float64>(-2.0, 2.0)
+    let pdfy2 = pdfx2.apply({ x => truncNormalPDF(x, 0.0, 1.0, -2.0, 2.0) })
     subplot(2, 2, 1)
-    hist(x2)
+    hist(x2, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx2, pdfy2).line_width(2.0)
     title("μ = 0, σ = 1, [-2, 2]")
 
     let x3 = randn_trunc(m, 10000, 5.0, 5.0, 0.0, 15.0)
+    let pdfx3 = linspace<Float64>(0.0, 15.0)
+    let pdfy3 = pdfx3.apply({ x => truncNormalPDF(x, 5.0, 5.0, 0.0, 15.0) })
     subplot(2, 2, 2)
-    hist(x3)
+    hist(x3, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx3, pdfy3).line_width(2.0)
     title("μ = 5, σ = 5, [0, 15]")
 
     let x4 = randn_trunc(m, 10000, -5.0, 5.0, -15.0, 0.0)
+    let pdfx4 = linspace<Float64>(-15.0, 0.0)
+    let pdfy4 = pdfx4.apply({ x => truncNormalPDF(x, -5.0, 5.0, -15.0, 0.0) })
     subplot(2, 2, 3)
-    hist(x4)
+    hist(x4, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx4, pdfy4).line_width(2.0)
     title("μ = -5, σ = 5, [-15, 0]")
 
     save("./tests/imgs/histogram/trunc_normal.svg", "svg")
     clear()
+}
+
+external func testDistrib1() {
+    var m: Random = Random()
+    m.setSeed(0)
+
+    let x1 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x1[i] = Float64(betaSample(2.0, 5.0))
+    }
+    let pdfx1 = linspace<Float64>(0.0, 1.0)
+    let pdfy1 = pdfx1.apply({ x => betaPDF(x, 2.0, 5.0) })
+    subplot(2, 3, 0)
+    hist(x1, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx1, pdfy1).line_width(2.0)
+    title("beta: α = 2.0, β = 5.0")
+
+    let x2 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x2[i] = cauchySample(m, 0.0, 1.0)
+        if (x2[i] < -20.0) {
+            x2[i] = -20.0
+        }
+        if (x2[i] > 20.0) {
+            x2[i] = 20.0
+        }
+    }
+    let pdfx2 = linspace<Float64>(-20.0, 20.0)
+    let pdfy2 = pdfx2.apply({ x => cauchyPDF(x, 0.0, 1.0) })
+    subplot(2, 3, 1)
+    hist(x2, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx2, pdfy2).line_width(2.0)
+    title("cauchy: t = 0, s = 1")
+
+    let x3 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x3[i] = Float64(chiSample(5.0))
+        if (x3[i] > 20.0) {
+            x3[i] = 20.0
+        }
+    }
+    let pdfx3 = linspace<Float64>(0.0, 20.0)
+    let pdfy3 = pdfx3.apply({ x => chiPDF(5.0, x) })
+    subplot(2, 3, 2)
+    hist(x3, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx3, pdfy3).line_width(2.0)
+    title("chi: df = 5")
+
+    save("./tests/imgs/histogram/distributions1.svg", "svg")
+    show()
 }

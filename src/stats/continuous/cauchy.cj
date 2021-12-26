@@ -20,8 +20,8 @@ external func cauchyCDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
 /*
  * Sampling from the cauchy distribution
  */
-external func cauchySample(alpha: Float64, beta: Float64): Float64 {
-  var u: Float64 = uniformSample()
+external func cauchySample(m: Random, alpha: Float64, beta: Float64): Float64 {
+  var u: Float64 = m.nextDouble()
   var x = (alpha - beta) / tan(PI64 * u)
   return x
 }
@@ -43,12 +43,4 @@ external func testCauchy() {
   assertApproxEqual(cauchyCDF(1.0, 0.0, 1.0),  0.75,                atol:1e-13)
   assertApproxEqual(cauchyCDF(2.0, 0.0, 1.0),  0.8524163823495667,  atol:1e-13)
 
-}
-
-external func testCauchySample() {
-  // Test sampling from cauchy distribution
-  print("cauchy sample test:\n")
-  for(i in 0..10) {
-    print("Standard Cauchy distribution sample: cauchySample(0.0, 1.0) = ${cauchySample(0.0, 1.0)}\n")
-  }
 }
