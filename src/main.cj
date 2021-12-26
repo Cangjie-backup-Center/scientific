@@ -25,8 +25,8 @@ import linear.testDpbsl
 import linear.testDpbdi
 import linear.testDgesl
 import linear.testDpodi
-import matplot.testPlot
-
+import matplot.testPlot1
+import matplot.testPlot5
 
 
 func main() {
@@ -54,5 +54,6 @@ func main() {
   testTensor()
   testDgesl()
   testDpodi()
-  testPlot()
+  testPlot1()
+  testPlot5()
 }

@@ -2,6 +2,8 @@ package linear
 
 from std import math.*
 
+import numbers.Number
+import numbers.Integer
 import numbers.Float
 import utils.assertEqual
 import utils.assertApproxEqual
@@ -9,7 +11,7 @@ import utils.AssertionException
 
 foreign func free(ptr: Int64): Unit
 
-external class Tensor<T> where T <: Float<T> {
+external class Tensor<T> where T <: Number<T> {
   var ptr: Int64 = 0
   var dims: List<Int64>
 
