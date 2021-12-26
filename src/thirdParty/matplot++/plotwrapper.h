@@ -42,6 +42,8 @@ class matplot::line* c_color_rgb(class matplot::line* line_handle, float r, floa
 
 class matplot::line* c_line_width(class matplot::line* line_handle, float line_width);
 
+class matplot::line* c_marker_str(class matplot::line* line_handle, char* marker);
+
 class matplot::line* c_marker_size(class matplot::line* line_handle, float marker_size);
 
 class matplot::line* c_marker_color_str(class matplot::line* line_handle, char* c);

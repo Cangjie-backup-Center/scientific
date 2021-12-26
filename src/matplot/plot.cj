@@ -20,6 +20,7 @@ foreign func c_marker_indices(line: Int64, indices: Int64, indices_len: Int64): 
 foreign func c_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_line_width(line: Int64, line_width: Float32): CPointer<Unit>
+foreign func c_marker_str(line: Int64, marker: CString): CPointer<Unit>
 foreign func c_marker_size(line: Int64, marker_size: Float32): CPointer<Unit>
 foreign func c_marker_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_marker_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
@@ -47,6 +48,42 @@ foreign func c_axes_title(axes: Int64, str: CString): Unit
 foreign func c_axes_xlabel(axes: Int64, str: CString): Unit
 foreign func c_axes_ylabel(axes: Int64, str: CString): Unit
 
+
+external enum MarkerStyle {
+    | None
+    | PlusSign
+    | Circle
+    | Asterisk
+    | Point
+    | Cross
+    | Square
+    | Diamond
+    | UpwardPointingTriangle
+    | DownwardPointingTriangle
+    | RightPointingTriangle
+    | LeftPointingTriangle
+    | Pentagram
+    | Hexagram
+
+    func toString(): String {
+        return match (this) {
+            case $None => "none"
+            case $PlusSign => "plus_sign"
+            case $Circle => "circle"
+            case $Asterisk => "asterisk"
+            case $Point => "point"
+            case $Cross => "cross"
+            case $Square => "square"
+            case $Diamond => "diamond"
+            case $UpwardPointingTriangle => "upward_pointing_triangle"
+            case $DownwardPointingTriangle => "downward_pointing_triangle"
+            case $RightPointingTriangle => "right_pointing_triangle"
+            case $LeftPointingTriangle => "left_pointing_triangle"
+            case $Pentagram => "pentagram"
+            case $Hexagram => "hexagram"
+        }
+    }
+}
 
 external class AxesType {
     var ptr: Int64 = 0
@@ -89,6 +126,15 @@ external class Line {
         return this
     }
 
+    func marker(c: String) {
+        this.ptr = unsafe { c_marker_str(this.ptr, CString(c)).getAddress() }
+        return this
+    }
+    
+    func marker(style: MarkerStyle) {
+        return this.marker(style.toString())
+    }
+    
     func marker_size(marker_size: Float32) {
         this.ptr = unsafe { c_marker_size(this.ptr, marker_size).getAddress() }
         return this
@@ -147,7 +193,9 @@ external func show(): Unit {
 
 external func clear(): Unit {
     unsafe { c_clear() }
-    // Additionally clear the title, xlabel and ylabel
+    // Additionally clear tiled layout, title, xlabel and ylabel
+    tiledlayout(1, 1)
+    nexttile()
     title("")
     xlabel("")
     ylabel("")
@@ -301,5 +349,20 @@ external func testPlot9() {
     title(ax2, "Bottom Plot")
     ylabel(ax2, "sin(15x)")
     save("./tests/imgs/line_plot/plot_9.svg", "svg")
+    clear()
+}
+
+external func testPlot10() {
+    let x = linspace<Float64>(-2.0 * PI64, 3.0)
+    let y1 = x.apply(sin)
+    let y2 = x.apply(cos)
+
+    let line1 = plot(x, y1)
+    hold(true)
+    let line2 = plot(x, y2)
+    line1.line_width(2.0)
+    line2.marker(MarkerStyle.Asterisk)
+    hold(false)
+    save("./tests/imgs/line_plot/plot_10.svg", "svg")
     clear()
 }

@@ -10,6 +10,8 @@ using namespace std;
 extern "C" {
 #endif
 
+vector<line_handle> line_handles;
+
 vector<axes_handle> axes_handles;
 axes_handle find_handle(class matplot::axes_type* axes) {
     for (auto it = axes_handles.begin(); it != axes_handles.end(); it++) {
@@ -25,7 +27,9 @@ class matplot::line* c_plot(double* x, size_t x_len, double* y, size_t y_len, ch
     vector<double> vec_x(x, x + x_len);
     vector<double> vec_y(y, y + y_len);
     string_view str_line_spec(line_spec);
-    return plot(vec_x, vec_y, str_line_spec).get();
+    auto handle = plot(vec_x, vec_y, str_line_spec);
+    line_handles.push_back(handle);
+    return handle.get();
 }
 
 void c_hold(bool v) { hold(v); }
@@ -101,6 +105,40 @@ class matplot::line* c_line_width(class matplot::line* line_handle, float line_w
     return &line_handle->line_width(line_width);
 }
 
+class matplot::line* c_marker_str(class matplot::line* line_handle, char* c) {
+    string_view str_c(c);
+    if (str_c == "none")
+        return &line_handle->marker(line_spec::marker_style::none);
+    else if (str_c == "plus_sign")
+        return &line_handle->marker(line_spec::marker_style::plus_sign);
+    else if (str_c == "circle")
+        return &line_handle->marker(line_spec::marker_style::circle);
+    else if (str_c == "asterisk")
+        return &line_handle->marker(line_spec::marker_style::asterisk);
+    else if (str_c == "point")
+        return &line_handle->marker(line_spec::marker_style::point);
+    else if (str_c == "cross")
+        return &line_handle->marker(line_spec::marker_style::cross);
+    else if (str_c == "square")
+        return &line_handle->marker(line_spec::marker_style::square);
+    else if (str_c == "diamond")
+        return &line_handle->marker(line_spec::marker_style::diamond);
+    else if (str_c == "upward_pointing_triangle")
+        return &line_handle->marker(line_spec::marker_style::upward_pointing_triangle);
+    else if (str_c == "downward_pointing_triangle")
+        return &line_handle->marker(line_spec::marker_style::downward_pointing_triangle);
+    else if (str_c == "right_pointing_triangle")
+        return &line_handle->marker(line_spec::marker_style::right_pointing_triangle);
+    else if (str_c == "left_pointing_triangle")
+        return &line_handle->marker(line_spec::marker_style::left_pointing_triangle);
+    else if (str_c == "pentagram")
+        return &line_handle->marker(line_spec::marker_style::pentagram);
+    else if (str_c == "hexagram")
+        return &line_handle->marker(line_spec::marker_style::hexagram);
+    else
+        return &line_handle->marker(str_c);
+}
+
 class matplot::line* c_marker_size(class matplot::line* line_handle, float marker_size) {
     return &line_handle->marker_size(marker_size);
 }
@@ -132,16 +170,18 @@ void c_tiledlayout(size_t rows, size_t cols) {
 }
 
 class matplot::axes_type* c_nexttile() {
-    auto res = nexttile();
-    axes_handles.push_back(res);
-    return res.get();
+    auto handle = nexttile();
+    axes_handles.push_back(handle);
+    return handle.get();
 }
 
 class matplot::line* c_axes_plot(matplot::axes_type* axes, double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
     vector<double> vec_x(x, x + x_len);
     vector<double> vec_y(y, y + y_len);
     string_view str_line_spec(line_spec);
-    return plot(find_handle(axes), vec_x, vec_y, str_line_spec).get();
+    auto handle = plot(find_handle(axes), vec_x, vec_y, str_line_spec);
+    line_handles.push_back(handle);
+    return handle.get();
 }
 
 void c_axes_title(matplot::axes_type* axes, char* str) {
