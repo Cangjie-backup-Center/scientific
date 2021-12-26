@@ -5,6 +5,8 @@ from std import math.*
 import numbers.Number
 import numbers.Integer
 import numbers.Float
+import stats.random.Random
+import stats.normal.normalSampleFloat64
 import utils.assertEqual
 import utils.assertApproxEqual
 import utils.AssertionException
@@ -218,6 +220,14 @@ external func linspace<T>(start: T, stop: T, num!:Int64 = 100) where T <: Float<
     res[i] = start + diff * T.fromInt(i)
   }
   return res
+}
+
+external func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor<Float64> {
+    let x = Tensor<Float64>(size)
+    for (i in 0..size) {
+        x[i] = normalSampleFloat64(m, mean, std)
+    }
+    return x
 }
 
 external func testTensor() {

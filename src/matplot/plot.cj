@@ -91,6 +91,14 @@ external enum AxisStyle {
     | Equal
     | Tight
     | Square
+
+    func toString(): String {
+        return match (this) {
+            case $Equal => "equal"
+            case $Tight => "tight"
+            case $Square => "square"
+        }
+    }
 }
 
 external class AxesType {
@@ -278,12 +286,7 @@ external func yticklabels(ticks: Array<String>): Unit {
 }
 
 external func axis(style: AxisStyle): Unit {
-    let str = match (style) {
-        case $Equal => "equal"
-        case $Tight => "tight"
-        case $Square => "square"
-    }
-    unsafe { c_axis(CString(str)) }
+    unsafe { c_axis(CString(style.toString())) }
 }
 
 external func tiledlayout(rows: Int64, cols: Int64) {

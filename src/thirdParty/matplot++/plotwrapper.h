@@ -70,8 +70,6 @@ void c_axes_xlabel(matplot::axes_type* axes, char* str);
 
 void c_axes_ylabel(matplot::axes_type* axes, char* str);
 
-// struct _keyword_equal_type;
-// void _axis(_keyword_equal_type);
 
 #ifdef __cplusplus
 };

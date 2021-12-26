@@ -18,6 +18,8 @@ endif()
 add_library(cjmat SHARED
     plotwrapper.cpp
     plotwrapper.h
+    histwrapper.cpp
+    histwrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)

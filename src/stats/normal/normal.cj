@@ -1,7 +1,7 @@
 package stats.normal
 
 from std import math.*
-from std import util.*
+import stats.random.Random
 import utils.assertApproxEqual
 
 
@@ -46,7 +46,7 @@ external func normalPPF(x: Float64): Float64 {
  * Sampling from the normal distribution
  */
 external func normalSampleFloat64(m: Random): Float64 {
-  let p = m.nextFloat64()
+  let p = m.nextDouble()
   return normalPPF(p)
 }
 
@@ -78,7 +78,7 @@ external func normalPPF(x: Float64, mean: Float64, std: Float64): Float64 {
  * Sampling from the general normal distribution
  */
 external func normalSampleFloat64(m: Random, mean: Float64, std: Float64): Float64 {
-  let p = m.nextFloat64()
+  let p = m.nextDouble()
   return normalPPF(p, mean, std)
 }
 
@@ -133,7 +133,7 @@ external func truncNormalPPF(x: Float64, mean: Float64, std: Float64, start: Flo
  * Sampling from the truncated normal distribution
  */
 external func truncNormalSampleFloat64(m: Random, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
-  let p = m.nextFloat64()
+  let p = m.nextDouble()
   return truncNormalPPF(p, mean, std, start, end)
 }
 
