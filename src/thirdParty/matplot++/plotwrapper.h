@@ -24,6 +24,19 @@ void c_xticklabels(char** ticks, size_t len);
 
 void* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len);
 
+void* c_line_width(class matplot::line* line_handle, float line_width);
+
+void* c_marker_size(class matplot::line* line_handle, float marker_size);
+
+void* c_marker_color_str(class matplot::line* line_handle, char* c);
+
+void* c_marker_color_rgb(class matplot::line* line_handle, float r, float g, float b);
+
+void* c_marker_face_color_str(class matplot::line* line_handle, char* c);
+
+void* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b);
+
+
 // struct _keyword_equal_type;
 // void _axis(_keyword_equal_type);
 

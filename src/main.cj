@@ -27,6 +27,7 @@ import linear.testDgesl
 import linear.testDpodi
 import matplot.testPlot1
 import matplot.testPlot5
+import matplot.testPlot6
 
 
 func main() {
@@ -56,4 +57,5 @@ func main() {
   testDpodi()
   testPlot1()
   testPlot5()
+  testPlot6()
 }

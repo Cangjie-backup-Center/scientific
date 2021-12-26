@@ -11,6 +11,14 @@ foreign func c_hold(v: Bool): Unit
 foreign func c_show(): Unit
 /* line, indices are pointers. Return pointer to matplot::line. */
 foreign func c_marker_indices(line: Int64, indices: Int64, indices_len: Int64): CPointer<Unit>
+/* line is a pointer. */
+foreign func c_line_width(line: Int64, line_width: Float32): CPointer<Unit>
+foreign func c_marker_size(line: Int64, marker_size: Float32): CPointer<Unit>
+foreign func c_marker_color_str(line: Int64, c: CString): CPointer<Unit>
+foreign func c_marker_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_marker_face_color_str(line: Int64, c: CString): CPointer<Unit>
+foreign func c_marker_face_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+
 
 external class Line {
     var ptr: Int64 = 0
@@ -25,8 +33,38 @@ external class Line {
             throw IllegalArgumentException("marker_indices: input must be a vector.")
         }
         let size = indices.getSize()
-        let handle = unsafe { c_marker_indices(this.ptr, indices.ptr, size) }
-        this.ptr = handle.getAddress()
+        this.ptr = unsafe { c_marker_indices(this.ptr, indices.ptr, size).getAddress() }
+        return this
+    }
+
+    func line_width(line_width: Float32) {
+        this.ptr = unsafe { c_line_width(this.ptr, line_width).getAddress() }
+        return this
+    }
+
+    func marker_size(marker_size: Float32) {
+        this.ptr = unsafe { c_marker_size(this.ptr, marker_size).getAddress() }
+        return this
+    }
+
+    func marker_color(c: String) {
+        this.ptr = unsafe { c_marker_color_str(this.ptr, CString(c)).getAddress() }
+        return this
+    }
+
+    func marker_color(r: Float32, g: Float32, b: Float32) {
+        this.ptr = unsafe { c_marker_color_rgb(this.ptr, r, g, b).getAddress() }
+        return this
+    }
+
+    func marker_face_color(c: String) {
+        this.ptr = unsafe { c_marker_face_color_str(this.ptr, CString(c)).getAddress() }
+        return this
+    }
+
+    func marker_face_color(r: Float32, g: Float32, b: Float32) {
+        this.ptr = unsafe { c_marker_face_color_rgb(this.ptr, r, g, b).getAddress() }
+        return this
     }
 }
 
@@ -74,5 +112,12 @@ external func testPlot5() {
     plot(x, y, line_spec:"-o").marker_indices(Tensor<Int64>.fromList(
         [0, 5, 10, 15, 20, 25, 30, 35, 40, 45,
          50, 55, 60, 65, 70, 75, 80, 85, 90, 95]))
+    show()
+}
+
+external func testPlot6() {
+    let x = linspace<Float64>(-PI64, PI64, num:20)
+    let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
+    var line = plot(x, y, line_spec:"--gs").line_width(2.0).marker_size(10.0).marker_color("b").marker_face_color(0.5, 0.5, 0.5)
     show()
 }

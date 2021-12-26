@@ -49,6 +49,33 @@ void* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices,
     return (void*) (&line_handle->marker_indices(vec_marker_indices));
 }
 
+void* c_line_width(class matplot::line* line_handle, float line_width) {
+    return (void*) (&line_handle->line_width(line_width));
+}
+
+void* c_marker_size(class matplot::line* line_handle, float marker_size) {
+    return (void*) (&line_handle->marker_size(marker_size));
+}
+
+void* c_marker_color_str(class matplot::line* line_handle, char* c) {
+    string_view str_c(c);
+    return (void*) (&line_handle->marker_color(str_c));
+}
+
+void* c_marker_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
+    return (void*) (&line_handle->marker_color({r, g, b}));
+}
+
+void* c_marker_face_color_str(class matplot::line* line_handle, char* c) {
+    string_view str_c(c);
+    return (void*) (&line_handle->marker_face_color(str_c));
+}
+
+void* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
+    return (void*) (&line_handle->marker_face_color({r, g, b}));
+}
+
+
 #ifdef __cplusplus
 };
 #endif
