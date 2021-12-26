@@ -38,6 +38,7 @@ foreign func c_xticklabels(ticks: CPointer<CString>, len: Int64): Unit
 /* ticks is a pointer to doubles. */
 foreign func c_yticks(ticks: Int64, len: Int64): Unit
 foreign func c_yticklabels(ticks: CPointer<CString>, len: Int64): Unit
+foreign func c_axis(str: CString): Unit
 
 foreign func c_tiledlayout(rows: Int64, cols: Int64): Unit
 /* Return pointer to matplot::axes_type. */
@@ -83,6 +84,12 @@ external enum MarkerStyle {
             case $Hexagram => "hexagram"
         }
     }
+}
+
+external enum AxisStyle {
+    | Equal
+    | Tight
+    | Square
 }
 
 external class AxesType {
@@ -239,6 +246,33 @@ external func xticklabels(ticks: Array<String>): Unit {
     unsafe { c_xticklabels(ptr, size) }
 }
 
+external func yticks(ticks: Tensor<Float64>): Unit {
+    if (!ticks.isVector()) {
+        throw IllegalArgumentException("yticks: input must be a vector.")
+    }
+    let size = ticks.getSize()
+    unsafe { c_yticks(ticks.ptr, size) }
+}
+
+external func yticklabels(ticks: Array<String>): Unit {
+    let size = ticks.size()
+    var a = unsafe { malloc(UIntNative(8 * size)) }
+    var ptr = CPointer<CString>(a)
+    for (i in 0..size) {
+        unsafe { ptr.write(i, CString(ticks[i])) }
+    }
+    unsafe { c_yticklabels(ptr, size) }
+}
+
+external func axis(style: AxisStyle): Unit {
+    let str = match (style) {
+        case $Equal => "equal"
+        case $Tight => "tight"
+        case $Square => "square"
+    }
+    unsafe { c_axis(CString(str)) }
+}
+
 external func tiledlayout(rows: Int64, cols: Int64) {
     unsafe { c_tiledlayout(rows, cols) }
 }
@@ -364,5 +398,18 @@ external func testPlot10() {
     line2.marker(MarkerStyle.Asterisk)
     hold(false)
     save("./tests/imgs/line_plot/plot_10.svg", "svg")
+    clear()
+}
+
+external func testPlot11() {
+    let r: Float64 = 2.0
+    let xc: Float64 = 4.0
+    let yc: Float64 = 3.0
+    let theta = linspace<Float64>(0.0, 2.0 * PI64)
+    let x = theta.apply({theta => r * cos(theta) + xc})
+    let y = theta.apply({theta => r * sin(theta) + yc})
+    plot(x, y)
+    axis(Equal)
+    save("./tests/imgs/line_plot/plot_11.svg", "svg")
     clear()
 }

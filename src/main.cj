@@ -32,6 +32,7 @@ import matplot.testPlot7
 import matplot.testPlot8
 import matplot.testPlot9
 import matplot.testPlot10
+import matplot.testPlot11
 
 
 func main() {
@@ -66,6 +67,7 @@ func main() {
   testPlot8()
   testPlot9()
   testPlot10()
+  testPlot11()
 
   return
 }

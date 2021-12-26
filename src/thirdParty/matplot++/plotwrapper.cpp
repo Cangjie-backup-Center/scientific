@@ -87,6 +87,19 @@ void c_yticklabels(char** ticks, size_t len) {
     yticklabels(vec_ticks);
 }
 
+void c_axis(char* str) {
+    string_view s_str(str);
+    if (s_str == "equal")
+        axis(matplot::equal);
+    else if (s_str == "tight")
+        axis(matplot::tight);
+    else if (s_str == "square")
+        axis(matplot::square);
+    else {
+        printf("Error in c_axis: unknown axis type.\n");
+    }
+}
+
 class matplot::line* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len) {
     vector<size_t> vec_marker_indices(marker_indices, marker_indices + m_len);
     return &line_handle->marker_indices(vec_marker_indices);
