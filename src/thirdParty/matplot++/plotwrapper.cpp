@@ -21,6 +21,8 @@ void c_hold(bool v) { hold(v); }
 
 void c_show() { show(); }
 
+void c_clear() { cla(); }
+
 void c_title(char* str) {
     string_view s_str(str);
     title(s_str);
@@ -36,6 +38,14 @@ void c_ylabel(char* str) {
     ylabel(s_str);
 }
 
+void c_xrange(double start, double end) {
+    xrange({start, end});
+}
+
+void c_yrange(double start, double end) {
+    yrange({start, end});
+}
+
 void c_xticks(double* ticks, size_t len) {
     vector<double> vec_ticks(ticks, ticks + len);
     xticks(vec_ticks);
@@ -47,6 +57,19 @@ void c_xticklabels(char** ticks, size_t len) {
         vec_ticks[i] = string(ticks[i]);
     }
     xticklabels(vec_ticks);
+}
+
+void c_yticks(double* ticks, size_t len) {
+    vector<double> vec_ticks(ticks, ticks + len);
+    yticks(vec_ticks);
+}
+
+void c_yticklabels(char** ticks, size_t len) {
+    vector<string> vec_ticks(len);
+    for (size_t i = 0; i < len; ++i) {
+        vec_ticks[i] = string(ticks[i]);
+    }
+    yticklabels(vec_ticks);
 }
 
 void* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len) {

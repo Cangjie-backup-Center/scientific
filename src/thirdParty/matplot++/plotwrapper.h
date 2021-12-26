@@ -14,15 +14,25 @@ void c_hold(bool v);
 
 void c_show();
 
+void c_clear();
+
 void c_title(char* str);
 
 void c_xlabel(char* str);
 
 void c_ylabel(char* str);
 
+void c_xrange(double start, double end);
+
+void c_yrange(double start, double end);
+
 void c_xticks(double* ticks, size_t len);
 
 void c_xticklabels(char** ticks, size_t len);
+
+void c_yticks(double* ticks, size_t len);
+
+void c_yticklabels(char** ticks, size_t len);
 
 void* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len);
 

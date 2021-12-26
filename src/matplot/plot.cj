@@ -5,13 +5,15 @@ from std import math.*
 import linear.Tensor
 import linear.linspace
 
-/* The following are already available in matplot. */
+foreign func malloc(size: UIntNative): CPointer<Unit>
+
 foreign func c_save(filename: CString, format: CString): Bool
 
 /* x and y are pointers. Return pointer to matplot::line. */
 foreign func c_plot(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_hold(v: Bool): Unit
 foreign func c_show(): Unit
+foreign func c_clear(): Unit
 /* line, indices are pointers. Return pointer to matplot::line. */
 foreign func c_marker_indices(line: Int64, indices: Int64, indices_len: Int64): CPointer<Unit>
 /* line is a pointer. */
@@ -23,10 +25,18 @@ foreign func c_marker_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_marker_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_marker_face_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_marker_face_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
-foreign func c_title(str: CString)
-foreign func c_xlabel(str: CString)
-foreign func c_ylabel(str: CString)
 
+foreign func c_title(str: CString): Unit
+foreign func c_xlabel(str: CString): Unit
+foreign func c_ylabel(str: CString): Unit
+foreign func c_xrange(start: Float64, end: Float64): Unit
+foreign func c_yrange(start: Float64, end: Float64): Unit
+/* ticks is a pointer to doubles. */
+foreign func c_xticks(ticks: Int64, len: Int64): Unit
+foreign func c_xticklabels(ticks: CPointer<CString>, len: Int64): Unit
+/* ticks is a pointer to doubles. */
+foreign func c_yticks(ticks: Int64, len: Int64): Unit
+foreign func c_yticklabels(ticks: CPointer<CString>, len: Int64): Unit
 
 external class Line {
     var ptr: Int64 = 0
@@ -116,6 +126,14 @@ external func show(): Unit {
     unsafe { c_show() }
 }
 
+external func clear(): Unit {
+    unsafe { c_clear() }
+    // Additionally clear the title, xlabel and ylabel
+    title("")
+    xlabel("")
+    ylabel("")
+}
+
 external func title(str: String) {
     unsafe { c_title(CString(str)) }
 }
@@ -128,6 +146,32 @@ external func ylabel(str: String) {
     unsafe { c_ylabel(CString(str)) }
 }
 
+external func xrange(start: Float64, end: Float64) {
+    unsafe { c_xrange(start, end) }
+}
+
+external func yrange(start: Float64, end: Float64) {
+    unsafe { c_yrange(start, end) }
+}
+
+external func xticks(ticks: Tensor<Float64>) {
+    if (!ticks.isVector()) {
+        throw IllegalArgumentException("xticks: input must be a vector.")
+    }
+    let size = ticks.getSize()
+    unsafe { c_xticks(ticks.ptr, size) }
+}
+
+external func xticklabels(ticks: Array<String>) {
+    let size = ticks.size()
+    var a = unsafe { malloc(UIntNative(8 * size)) }
+    var ptr = CPointer<CString>(a)
+    for (i in 0..size) {
+        unsafe { ptr.write(i, CString(ticks[i])) }
+    }
+    unsafe { c_xticklabels(ptr, size) }
+}
+
 external func testPlot1() {
     let x = linspace<Float64>(0.0, 2.0 * PI64)
     let y = x.apply(sin)
@@ -138,6 +182,7 @@ external func testPlot1() {
     plot(Tensor<Float64>.fromList([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
     hold(false)
     save("./tests/imgs/line_plot/plot_1.svg", "svg")
+    clear()
 }
 
 external func testPlot5() {
@@ -147,6 +192,7 @@ external func testPlot5() {
         [0, 5, 10, 15, 20, 25, 30, 35, 40, 45,
          50, 55, 60, 65, 70, 75, 80, 85, 90, 95]))
     save("./tests/imgs/line_plot/plot_5.svg", "svg")
+    clear()
 }
 
 external func testPlot6() {
@@ -154,6 +200,7 @@ external func testPlot6() {
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
     var line = plot(x, y, line_spec:"--gs").line_width(2.0).marker_size(10.0).marker_color("b").marker_face_color(0.5, 0.5, 0.5)
     save("./tests/imgs/line_plot/plot_6.svg", "svg")
+    clear()
 }
 
 external func testPlot7() {
@@ -164,4 +211,18 @@ external func testPlot7() {
     xlabel("x")
     ylabel("cos(5x)")
     save("./tests/imgs/line_plot/plot_7.svg", "svg")
+    clear()
+}
+
+external func testPlot8() {
+    let x = linspace<Float64>(0.0, 180.0, num:7)
+    let y = Tensor<Float64>.fromList([0.8, 0.9, 0.1, 0.9, 0.6, 0.1, 0.3])
+    plot(x, y)
+    title("Time Plot")
+    xlabel("Time")
+    yrange(0.0, 1.0)
+    xticks(Tensor<Float64>.fromList([0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]))
+    xticklabels(Array<String>(["00:00s", "30:00", "01:00", "01:30", "02:00", "02:30", "03:00"]))
+    save("./tests/imgs/line_plot/plot_8.svg", "svg")
+    clear()
 }
