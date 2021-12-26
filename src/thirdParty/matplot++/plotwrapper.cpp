@@ -4,6 +4,7 @@
 #include "plotwrapper.h"
 
 using namespace matplot;
+using namespace std;
 
 #ifdef __cplusplus
 extern "C" {
@@ -12,14 +13,14 @@ extern "C" {
 // where to free the memory
 double* vec_to_arr(std::vector<double>& vec) {
     double* arr = new double[vec.size()];
-    std::copy(vec.begin(), vec.end(), arr);
+    copy(vec.begin(), vec.end(), arr);
     return arr;
 };
 
 void c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
-    std::vector<double> vec_x(x, x + x_len);
-    std::vector<double> vec_y(y, y + y_len);
-    std::string str_line_spec(line_spec);
+    vector<double> vec_x(x, x + x_len);
+    vector<double> vec_y(y, y + y_len);
+    string_view str_line_spec(line_spec);
     plot(vec_x, vec_y, str_line_spec);
 }
 
@@ -38,30 +39,30 @@ double* c_linspace(double d1, double d2, size_t n) {
 }
 
 void c_title(char* str) {
-    std::string s_str(str);
+    string_view s_str(str);
     title(s_str);
 }
 
 void c_xlabel(char* str) {
-    std::string s_str(str);
+    string_view s_str(str);
     xlabel(s_str);
 }
 
 void c_xticks(double* ticks, size_t len) {
-    std::vector<double> vec_ticks(ticks, ticks + len);
+    vector<double> vec_ticks(ticks, ticks + len);
     xticks(vec_ticks);
 }
 
 void c_xticklabels(char** ticks, size_t len) {
-    std::vector<std::string> vec_ticks(len);
+    vector<string> vec_ticks(len);
     for (size_t i = 0; i < len; ++i) {
-        vec_ticks[i] = std::string(ticks[i]);
+        vec_ticks[i] = string(ticks[i]);
     }
     xticklabels(vec_ticks);
 }
 
 double* c_transform(double* x, size_t x_len, double (*f)(double)) {
-    std::vector<double> vec_x(x, x + x_len);
+    vector<double> vec_x(x, x + x_len);
     auto y = transform(vec_x, f);
     return vec_to_arr(y);
 }
