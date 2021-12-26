@@ -21,6 +21,7 @@ foreign func free(ptr: Int64): Unit
 
 external interface Number<T> {
   static func fromInt(n: Int64): T
+  func toFloat64(): Float64
   static func getSize(): Int64
   static func getType(): String
   static func readFromPtr(ptr: Int64): T
@@ -37,6 +38,10 @@ external interface Integer<T> <: Number<T> {
 extend Int8 <: Integer<Int8> {
   static func fromInt(n: Int64): Int8 {
     return Int8(n)
+  }
+
+  func toFloat64(): Float64 {
+    return Float64(this)
   }
 
   static func getSize(): Int64 {
@@ -69,6 +74,10 @@ extend Int16 <: Integer<Int16> {
     return Int16(n)
   }
 
+  func toFloat64(): Float64 {
+    return Float64(this)
+  }
+
   static func getSize(): Int64 {
     return 2
   }
@@ -99,6 +108,10 @@ extend Int32 <: Integer<Int32> {
     return Int32(n)
   }
 
+  func toFloat64(): Float64 {
+    return Float64(this)
+  }
+
   static func getSize(): Int64 {
     return 4
   }
@@ -127,6 +140,10 @@ extend Int32 <: Integer<Int32> {
 extend Int64 <: Integer<Int64> {
   static func fromInt(n:Int64): Int64 {
     return n
+  }
+
+  func toFloat64(): Float64 {
+    return Float64(this)
   }
 
   static func getSize(): Int64 {
@@ -170,6 +187,10 @@ extend Float16 <: Float<Float16> {
     return Float16(n)
   }
 
+  func toFloat64(): Float64 {
+    return Float64(this)
+  }
+
   static func fromFloat(n:Float64): Float16 {
     return Float16(n)
   }
@@ -208,6 +229,10 @@ extend Float32 <: Float<Float32> {
     return Float32(n)
   }
 
+  func toFloat64(): Float64 {
+    return Float64(this)
+  }
+
   static func fromFloat(n:Float64): Float32 {
     return Float32(n)
   }
@@ -244,6 +269,10 @@ extend Float32 <: Float<Float32> {
 extend Float64 <: Float<Float64> {
   static func fromInt(n:Int64): Float64 {
     return Float64(n)
+  }
+
+  func toFloat64(): Float64 {
+    return Float64(this)
   }
 
   static func fromFloat(n:Float64): Float64 {

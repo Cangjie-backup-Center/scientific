@@ -2,6 +2,7 @@ package matplot
 
 from ffi import c.*
 from std import math.*
+import numbers.Number
 import linear.Tensor
 import linear.linspace
 
@@ -190,6 +191,17 @@ external func plot(y: Tensor<Float64>, line_spec!:String = ""): Line {
     return plot(x, y, line_spec:line_spec)
 }
 
+external func plot<T>(x: Tensor<T>, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
+    let x2 = x.toFloat64()
+    let y2 = y.toFloat64()
+    return plot(x2, y2, line_spec:line_spec)
+}
+
+external func plot<T>(y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
+    let y2 = y.toFloat64()
+    return plot(y2, line_spec:line_spec)
+}
+
 external func hold(v: Bool): Unit {
     unsafe { c_hold(v) }
 }
@@ -298,6 +310,17 @@ external func plot(axes: AxesType, y: Tensor<Float64>, line_spec!:String = ""): 
     let size = y.getSize()
     let x = Tensor<Float64>(size, {i => Float64(i+1)})
     return plot(axes, x, y, line_spec:line_spec)
+}
+
+external func plot<T>(axes: AxesType, x: Tensor<T>, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
+    let x2 = x.toFloat64()
+    let y2 = y.toFloat64()
+    return plot(axes, x2, y2, line_spec:line_spec)
+}
+
+external func plot<T>(axes: AxesType, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
+    let y2 = y.toFloat64()
+    return plot(axes, y2, line_spec:line_spec)
 }
 
 external func title(axes: AxesType, str: String): Unit {
@@ -411,5 +434,12 @@ external func testPlot11() {
     plot(x, y)
     axis(Equal)
     save("./tests/imgs/line_plot/plot_11.svg", "svg")
+    clear()
+}
+
+external func testPlot12() {
+    let y = Tensor<Int32>.fromList([2, 4, 7, 7, 6, 3, 9, 7, 3, 5])
+    plot(y)
+    save("./tests/imgs/line_plot/plot_12.svg", "svg")
     clear()
 }

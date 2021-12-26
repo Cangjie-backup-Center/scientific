@@ -85,6 +85,15 @@ external class Tensor<T> where T <: Number<T> {
     return T.getType()
   }
 
+  func toFloat64(): Tensor<Float64> {
+    var res = Tensor<Float64>(this.dims)
+    let size = this.getSize()
+    for (i in 0..size) {
+      res[i] = this[i].toFloat64()
+    }
+    return res
+  }
+
   static func fromList(a: List<T>): Tensor<T> {
     var res = Tensor<T>(a.size())
     for (i in 0..a.size()) {
