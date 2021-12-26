@@ -296,7 +296,7 @@ external func axis(style: AxisStyle): Unit {
     unsafe { c_axis(CString(style.toString())) }
 }
 
-external func tiledlayout(rows: Int64, cols: Int64) {
+external func tiledlayout(rows: Int64, cols: Int64): Unit {
     unsafe { c_tiledlayout(rows, cols) }
 }
 
@@ -437,7 +437,7 @@ external func testPlot8() {
     xlabel("Time")
     yrange(0.0, 1.0)
     xticks(Tensor<Float64>.fromList([0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]))
-    xticklabels(Array<String>(["00:00s", "30:00", "01:00", "01:30", "02:00", "02:30", "03:00"]))
+    xticklabels(Array<String>(["00:00s", "00:30", "01:00", "01:30", "02:00", "02:30", "03:00"]))
     save("./tests/imgs/line_plot/plot_8.svg", "svg")
     clear()
 }
