@@ -8,7 +8,7 @@ typedef unsigned long size_t;
 extern "C" {
 #endif
 
-void* c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec);
+class matplot::line* c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec);
 
 void c_hold(bool v);
 
@@ -34,25 +34,37 @@ void c_yticks(double* ticks, size_t len);
 
 void c_yticklabels(char** ticks, size_t len);
 
-void* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len);
+class matplot::line* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len);
 
-void* c_color_str(class matplot::line* line_handle, char* c);
+class matplot::line* c_color_str(class matplot::line* line_handle, char* c);
 
-void* c_color_rgb(class matplot::line* line_handle, float r, float g, float b);
+class matplot::line* c_color_rgb(class matplot::line* line_handle, float r, float g, float b);
 
-void* c_line_width(class matplot::line* line_handle, float line_width);
+class matplot::line* c_line_width(class matplot::line* line_handle, float line_width);
 
-void* c_marker_size(class matplot::line* line_handle, float marker_size);
+class matplot::line* c_marker_size(class matplot::line* line_handle, float marker_size);
 
-void* c_marker_color_str(class matplot::line* line_handle, char* c);
+class matplot::line* c_marker_color_str(class matplot::line* line_handle, char* c);
 
-void* c_marker_color_rgb(class matplot::line* line_handle, float r, float g, float b);
+class matplot::line* c_marker_color_rgb(class matplot::line* line_handle, float r, float g, float b);
 
-void* c_marker_face_color_str(class matplot::line* line_handle, char* c);
+class matplot::line* c_marker_face_color_str(class matplot::line* line_handle, char* c);
 
-void* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b);
+class matplot::line* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b);
 
 bool c_save(char* filename, char* format);
+
+void c_tiledlayout(size_t rows, size_t cols);
+
+class matplot::axes_type* c_nexttile();
+
+class matplot::line* c_axes_plot(matplot::axes_type* axes, double* x, size_t x_len, double* y, size_t y_len, char* line_spec);
+
+void c_axes_title(matplot::axes_type* axes, char* str);
+
+void c_axes_xlabel(matplot::axes_type* axes, char* str);
+
+void c_axes_ylabel(matplot::axes_type* axes, char* str);
 
 // struct _keyword_equal_type;
 // void _axis(_keyword_equal_type);

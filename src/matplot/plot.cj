@@ -16,7 +16,7 @@ foreign func c_show(): Unit
 foreign func c_clear(): Unit
 /* line, indices are pointers. Return pointer to matplot::line. */
 foreign func c_marker_indices(line: Int64, indices: Int64, indices_len: Int64): CPointer<Unit>
-/* line is a pointer. */
+/* line is a pointer. Return pointer to matplot::line. */
 foreign func c_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_line_width(line: Int64, line_width: Float32): CPointer<Unit>
@@ -37,6 +37,25 @@ foreign func c_xticklabels(ticks: CPointer<CString>, len: Int64): Unit
 /* ticks is a pointer to doubles. */
 foreign func c_yticks(ticks: Int64, len: Int64): Unit
 foreign func c_yticklabels(ticks: CPointer<CString>, len: Int64): Unit
+
+foreign func c_tiledlayout(rows: Int64, cols: Int64): Unit
+/* Return pointer to matplot::axes_type. */
+foreign func c_nexttile(): CPointer<Unit>
+/* axes is a pointer to matplot::axes_type. x and y are pointers. Return pointer to matplot::line. */
+foreign func c_axes_plot(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_axes_title(axes: Int64, str: CString): Unit
+foreign func c_axes_xlabel(axes: Int64, str: CString): Unit
+foreign func c_axes_ylabel(axes: Int64, str: CString): Unit
+
+
+external class AxesType {
+    var ptr: Int64 = 0
+
+    /* Input is a pointer to matplot::axes_type. */
+    init(ptr: CPointer<Unit>) {
+        this.ptr = ptr.getAddress()
+    }
+}
 
 external class Line {
     var ptr: Int64 = 0
@@ -109,7 +128,7 @@ external func plot(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = "
     return Line(handle)
 }
 
-external func plot(y: Tensor<Float64>, line_spec!:String = "") {
+external func plot(y: Tensor<Float64>, line_spec!:String = ""): Line {
     if (!y.isVector()) {
         throw IllegalArgumentException("plot: input must be a vector.")
     }
@@ -134,27 +153,27 @@ external func clear(): Unit {
     ylabel("")
 }
 
-external func title(str: String) {
+external func title(str: String): Unit {
     unsafe { c_title(CString(str)) }
 }
 
-external func xlabel(str: String) {
+external func xlabel(str: String): Unit {
     unsafe { c_xlabel(CString(str)) }
 }
 
-external func ylabel(str: String) {
+external func ylabel(str: String): Unit {
     unsafe { c_ylabel(CString(str)) }
 }
 
-external func xrange(start: Float64, end: Float64) {
+external func xrange(start: Float64, end: Float64): Unit {
     unsafe { c_xrange(start, end) }
 }
 
-external func yrange(start: Float64, end: Float64) {
+external func yrange(start: Float64, end: Float64): Unit {
     unsafe { c_yrange(start, end) }
 }
 
-external func xticks(ticks: Tensor<Float64>) {
+external func xticks(ticks: Tensor<Float64>): Unit {
     if (!ticks.isVector()) {
         throw IllegalArgumentException("xticks: input must be a vector.")
     }
@@ -162,7 +181,7 @@ external func xticks(ticks: Tensor<Float64>) {
     unsafe { c_xticks(ticks.ptr, size) }
 }
 
-external func xticklabels(ticks: Array<String>) {
+external func xticklabels(ticks: Array<String>): Unit {
     let size = ticks.size()
     var a = unsafe { malloc(UIntNative(8 * size)) }
     var ptr = CPointer<CString>(a)
@@ -170,6 +189,45 @@ external func xticklabels(ticks: Array<String>) {
         unsafe { ptr.write(i, CString(ticks[i])) }
     }
     unsafe { c_xticklabels(ptr, size) }
+}
+
+external func tiledlayout(rows: Int64, cols: Int64) {
+    unsafe { c_tiledlayout(rows, cols) }
+}
+
+external func nexttile(): AxesType {
+    let handle = unsafe { c_nexttile() }
+    return AxesType(handle)
+}
+
+external func plot(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+    if (!(x.isVector() && y.isVector() && x.getSize() == y.getSize())) {
+        throw IllegalArgumentException("plot: input are not vectors of the same size.")
+    }
+    let size = x.getSize()
+    let handle = unsafe { c_axes_plot(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
+    return Line(handle)
+}
+
+external func plot(axes: AxesType, y: Tensor<Float64>, line_spec!:String = ""): Line {
+    if (!y.isVector()) {
+        throw IllegalArgumentException("plot: input must be a vector.")
+    }
+    let size = y.getSize()
+    let x = Tensor<Float64>(size, {i => Float64(i+1)})
+    return plot(axes, x, y, line_spec:line_spec)
+}
+
+external func title(axes: AxesType, str: String): Unit {
+    unsafe { c_axes_title(axes.ptr, CString(str)) }
+}
+
+external func xlabel(axes: AxesType, str: String): Unit {
+    unsafe { c_axes_xlabel(axes.ptr, CString(str)) }
+}
+
+external func ylabel(axes: AxesType, str: String): Unit {
+    unsafe { c_axes_ylabel(axes.ptr, CString(str)) }
 }
 
 external func testPlot1() {
@@ -224,5 +282,24 @@ external func testPlot8() {
     xticks(Tensor<Float64>.fromList([0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]))
     xticklabels(Array<String>(["00:00s", "30:00", "01:00", "01:30", "02:00", "02:30", "03:00"]))
     save("./tests/imgs/line_plot/plot_8.svg", "svg")
+    clear()
+}
+
+external func testPlot9() {
+    let x = linspace<Float64>(0.0, 3.0)
+    let y1 = x.apply({x => sin(5.0 * x)})
+    let y2 = x.apply({x => sin(15.0 * x)})
+
+    tiledlayout(2, 1)
+    let ax1 = nexttile()
+    plot(ax1, x, y1)
+    title(ax1, "Top Plot")
+    ylabel(ax1, "sin(5x)")
+
+    let ax2 = nexttile()
+    plot(ax2, x, y2)
+    title(ax2, "Bottom Plot")
+    ylabel(ax2, "sin(15x)")
+    save("./tests/imgs/line_plot/plot_9.svg", "svg")
     clear()
 }

@@ -10,11 +10,22 @@ using namespace std;
 extern "C" {
 #endif
 
-void* c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
+vector<axes_handle> axes_handles;
+axes_handle find_handle(class matplot::axes_type* axes) {
+    for (auto it = axes_handles.begin(); it != axes_handles.end(); it++) {
+        if (it->get() == axes) {
+            return *it;
+        }
+    }
+    printf("Error in find_handle: handle not found\n");
+    return NULL;
+}
+
+class matplot::line* c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
     vector<double> vec_x(x, x + x_len);
     vector<double> vec_y(y, y + y_len);
     string_view str_line_spec(line_spec);
-    return (void*) plot(vec_x, vec_y, str_line_spec).get();
+    return plot(vec_x, vec_y, str_line_spec).get();
 }
 
 void c_hold(bool v) { hold(v); }
@@ -72,49 +83,82 @@ void c_yticklabels(char** ticks, size_t len) {
     yticklabels(vec_ticks);
 }
 
-void* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len) {
+class matplot::line* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len) {
     vector<size_t> vec_marker_indices(marker_indices, marker_indices + m_len);
-    return (void*) (&line_handle->marker_indices(vec_marker_indices));
+    return &line_handle->marker_indices(vec_marker_indices);
 }
 
-void* c_color_str(class matplot::line* line_handle, char* c) {
+class matplot::line* c_color_str(class matplot::line* line_handle, char* c) {
     string_view str_c(c);
-    return (void*) (&line_handle->color(str_c));
+    return &line_handle->color(str_c);
 }
 
-void* c_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
-    return (void*) (&line_handle->color({r, g, b}));
+class matplot::line* c_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
+    return &line_handle->color({r, g, b});
 }
 
-void* c_line_width(class matplot::line* line_handle, float line_width) {
-    return (void*) (&line_handle->line_width(line_width));
+class matplot::line* c_line_width(class matplot::line* line_handle, float line_width) {
+    return &line_handle->line_width(line_width);
 }
 
-void* c_marker_size(class matplot::line* line_handle, float marker_size) {
-    return (void*) (&line_handle->marker_size(marker_size));
+class matplot::line* c_marker_size(class matplot::line* line_handle, float marker_size) {
+    return &line_handle->marker_size(marker_size);
 }
 
-void* c_marker_color_str(class matplot::line* line_handle, char* c) {
+class matplot::line* c_marker_color_str(class matplot::line* line_handle, char* c) {
     string_view str_c(c);
-    return (void*) (&line_handle->marker_color(str_c));
+    return &line_handle->marker_color(str_c);
 }
 
-void* c_marker_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
-    return (void*) (&line_handle->marker_color({r, g, b}));
+class matplot::line* c_marker_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
+    return &line_handle->marker_color({r, g, b});
 }
 
-void* c_marker_face_color_str(class matplot::line* line_handle, char* c) {
+class matplot::line* c_marker_face_color_str(class matplot::line* line_handle, char* c) {
     string_view str_c(c);
-    return (void*) (&line_handle->marker_face_color(str_c));
+    return &line_handle->marker_face_color(str_c);
 }
 
-void* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
-    return (void*) (&line_handle->marker_face_color({r, g, b}));
+class matplot::line* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
+    return &line_handle->marker_face_color({r, g, b});
 }
 
 bool c_save(char* filename, char* format) {
     return save(string(filename), string(format));
 }
+
+void c_tiledlayout(size_t rows, size_t cols) {
+    tiledlayout(rows, cols);
+}
+
+class matplot::axes_type* c_nexttile() {
+    auto res = nexttile();
+    axes_handles.push_back(res);
+    return res.get();
+}
+
+class matplot::line* c_axes_plot(matplot::axes_type* axes, double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
+    vector<double> vec_x(x, x + x_len);
+    vector<double> vec_y(y, y + y_len);
+    string_view str_line_spec(line_spec);
+    return plot(find_handle(axes), vec_x, vec_y, str_line_spec).get();
+}
+
+void c_axes_title(matplot::axes_type* axes, char* str) {
+    string_view s_str(str);
+    title(find_handle(axes), s_str);
+}
+
+void c_axes_xlabel(matplot::axes_type* axes, char* str) {
+    string_view s_str(str);
+    xlabel(find_handle(axes), s_str);
+}
+
+void c_axes_ylabel(matplot::axes_type* axes, char* str) {
+    string_view s_str(str);
+    ylabel(find_handle(axes), s_str);
+}
+
 
 #ifdef __cplusplus
 };
