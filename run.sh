@@ -1,5 +1,4 @@
 #！/bin/bash
-make all
 cd src/thirdParty/matplot++
 if [ ! -d "./build" ]; then
     mkdir build

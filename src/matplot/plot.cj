@@ -12,12 +12,17 @@ foreign func c_show(): Unit
 /* line, indices are pointers. Return pointer to matplot::line. */
 foreign func c_marker_indices(line: Int64, indices: Int64, indices_len: Int64): CPointer<Unit>
 /* line is a pointer. */
+foreign func c_color_str(line: Int64, c: CString): CPointer<Unit>
+foreign func c_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_line_width(line: Int64, line_width: Float32): CPointer<Unit>
 foreign func c_marker_size(line: Int64, marker_size: Float32): CPointer<Unit>
 foreign func c_marker_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_marker_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_marker_face_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_marker_face_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_title(str: CString)
+foreign func c_xlabel(str: CString)
+foreign func c_ylabel(str: CString)
 
 
 external class Line {
@@ -37,6 +42,16 @@ external class Line {
         return this
     }
 
+    func color(c: String) {
+        this.ptr = unsafe { c_color_str(this.ptr, CString(c)).getAddress() }
+        return this
+    }
+
+    func color(r: Float32, g: Float32, b: Float32) {
+        this.ptr = unsafe { c_color_rgb(this.ptr, r, g, b).getAddress() }
+        return this
+    }
+    
     func line_width(line_width: Float32) {
         this.ptr = unsafe { c_line_width(this.ptr, line_width).getAddress() }
         return this
@@ -94,6 +109,18 @@ external func show(): Unit {
     unsafe { c_show() }
 }
 
+external func title(str: String) {
+    unsafe { c_title(CString(str)) }
+}
+
+external func xlabel(str: String) {
+    unsafe { c_xlabel(CString(str)) }
+}
+
+external func ylabel(str: String) {
+    unsafe { c_ylabel(CString(str)) }
+}
+
 external func testPlot1() {
     let x = linspace<Float64>(0.0, 2.0 * PI64)
     let y = x.apply(sin)
@@ -119,5 +146,15 @@ external func testPlot6() {
     let x = linspace<Float64>(-PI64, PI64, num:20)
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
     var line = plot(x, y, line_spec:"--gs").line_width(2.0).marker_size(10.0).marker_color("b").marker_face_color(0.5, 0.5, 0.5)
+    show()
+}
+
+external func testPlot7() {
+    let x = linspace<Float64>(0.0, 10.0, num:150)
+    let y = x.apply({x => cos(5.0 * x)})
+    plot(x, y).color(0.0, 0.7, 0.9)
+    title("2-D Line Plot")
+    xlabel("x")
+    ylabel("cos(5x)")
     show()
 }

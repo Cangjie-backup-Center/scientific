@@ -18,11 +18,17 @@ void c_title(char* str);
 
 void c_xlabel(char* str);
 
+void c_ylabel(char* str);
+
 void c_xticks(double* ticks, size_t len);
 
 void c_xticklabels(char** ticks, size_t len);
 
 void* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len);
+
+void* c_color_str(class matplot::line* line_handle, char* c);
+
+void* c_color_rgb(class matplot::line* line_handle, float r, float g, float b);
 
 void* c_line_width(class matplot::line* line_handle, float line_width);
 

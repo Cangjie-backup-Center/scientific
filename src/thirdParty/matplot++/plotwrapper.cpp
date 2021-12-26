@@ -31,6 +31,11 @@ void c_xlabel(char* str) {
     xlabel(s_str);
 }
 
+void c_ylabel(char* str) {
+    string_view s_str(str);
+    ylabel(s_str);
+}
+
 void c_xticks(double* ticks, size_t len) {
     vector<double> vec_ticks(ticks, ticks + len);
     xticks(vec_ticks);
@@ -47,6 +52,15 @@ void c_xticklabels(char** ticks, size_t len) {
 void* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len) {
     vector<size_t> vec_marker_indices(marker_indices, marker_indices + m_len);
     return (void*) (&line_handle->marker_indices(vec_marker_indices));
+}
+
+void* c_color_str(class matplot::line* line_handle, char* c) {
+    string_view str_c(c);
+    return (void*) (&line_handle->color(str_c));
+}
+
+void* c_color_rgb(class matplot::line* line_handle, float r, float g, float b) {
+    return (void*) (&line_handle->color({r, g, b}));
 }
 
 void* c_line_width(class matplot::line* line_handle, float line_width) {
