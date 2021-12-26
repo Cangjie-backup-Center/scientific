@@ -52,19 +52,19 @@ external func laplaceSample(lambda: Float64, mu: Float64): Float64{
 external func testLaplace() {
   // Test for PDF of Laplace distribution
   print("laplacePDF test:\n")
-  assertApproxEqual(laplacePDF(1.0, 0.0, -2.0), 0.06766764161830635, atol:1e-13)
-  assertApproxEqual(laplacePDF(1.0, 0.0, -1.0), 0.18393972058572117, atol:1e-13)
-  assertApproxEqual(laplacePDF(1.0, 0.0, 0.0),  0.5,                 atol:1e-13)
-  assertApproxEqual(laplacePDF(1.0, 0.0, 1.0),  0.18393972058572117, atol:1e-13)
-  assertApproxEqual(laplacePDF(1.0, 0.0, 2.0),  0.06766764161830635, atol:1e-13)
+  assertApproxEqual(laplacePDF(-2.0, 1.0, 0.0), 0.06766764161830635, atol:1e-13)
+  assertApproxEqual(laplacePDF(-1.0, 1.0, 0.0), 0.18393972058572117, atol:1e-13)
+  assertApproxEqual(laplacePDF(0.0, 1.0, 0.0),  0.5,                 atol:1e-13)
+  assertApproxEqual(laplacePDF(1.0, 1.0, 0.0),  0.18393972058572117, atol:1e-13)
+  assertApproxEqual(laplacePDF(2.0, 1.0, 0.0),  0.06766764161830635, atol:1e-13)
 
   // Test for CDF of Laplace distribution
   print("laplaceCDF test:\n")
-  assertApproxEqual(laplaceCDF(1.0, 0.0, -2.0), 0.06766764161830635, atol:1e-13)
-  assertApproxEqual(laplaceCDF(1.0, 0.0, -1.0), 0.18393972058572117, atol:1e-13)
-  assertApproxEqual(laplaceCDF(1.0, 0.0, 0.0),  0.5,                 atol:1e-13)
-  assertApproxEqual(laplaceCDF(1.0, 0.0, 1.0),  0.8160602794142788,  atol:1e-13)
-  assertApproxEqual(laplaceCDF(1.0, 0.0, 2.0),  0.9323323583816936,  atol:1e-13)
+  assertApproxEqual(laplaceCDF(-2.0, 1.0, 0.0), 0.06766764161830635, atol:1e-13)
+  assertApproxEqual(laplaceCDF(-1.0, 1.0, 0.0), 0.18393972058572117, atol:1e-13)
+  assertApproxEqual(laplaceCDF(0.0, 1.0, 0.0),  0.5,                 atol:1e-13)
+  assertApproxEqual(laplaceCDF(1.0, 1.0, 0.0),  0.8160602794142788,  atol:1e-13)
+  assertApproxEqual(laplaceCDF(2.0, 1.0, 0.0),  0.9323323583816936,  atol:1e-13)
 
 }
 

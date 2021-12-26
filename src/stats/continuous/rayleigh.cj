@@ -21,10 +21,10 @@ external func testRayleigh() {
   // Test for PDF of Rayleigh distribution
   print("rayleighPDF test:\n")
   assertApproxEqual(rayleighPDF(1.0, 1.0), 0.6065306597126334,    atol:1e-13)
-  assertApproxEqual(rayleighPDF(1.0, 2.0), 0.2706705664732254,    atol:1e-13)
-  assertApproxEqual(rayleighPDF(1.0, 3.0), 0.03332698961472693,   atol:1e-13)
-  assertApproxEqual(rayleighPDF(1.0, 4.0), 0.0013418505116100476, atol:1e-13)
-  assertApproxEqual(rayleighPDF(1.0, 5.0), 1.863326586039334e-05, atol:1e-13)
+  assertApproxEqual(rayleighPDF(2.0, 1.0), 0.2706705664732254,    atol:1e-13)
+  assertApproxEqual(rayleighPDF(3.0, 1.0), 0.03332698961472693,   atol:1e-13)
+  assertApproxEqual(rayleighPDF(4.0, 1.0), 0.0013418505116100476, atol:1e-13)
+  assertApproxEqual(rayleighPDF(5.0, 1.0), 1.863326586039334e-05, atol:1e-13)
 }
 
 external func testSampleRayleigh() {

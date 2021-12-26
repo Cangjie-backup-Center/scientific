@@ -25,9 +25,8 @@ func exponentialCDF(x: Float64, lambda: Float64): Float64{
  * Compute cumulative density between x1, x2
  */
 func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
-
   if (x1 >= x2) {
-    return 0.0  //要求输入的x1 < x2
+    return 0.0  // Require input to satisfy x1 < x2
   }
 
   if (x2 <= 0.0) {
@@ -39,14 +38,13 @@ func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
   }
 
   return exponentialCDF(lambda, x2) - exponentialCDF(lambda, x1)
-
 }
 
 /*
  * Sampling from the exponential distribution
  */
 external func exponentialSample(lambda: Float64): Float64{
-  let x: Float64 = uniformSample() //x为0-1之间的随机数
+  let x: Float64 = uniformSample()
   return - 1.0 / lambda * log(x) 
 }
 
@@ -54,9 +52,9 @@ external func testExponential() {
   // Test for PDF of exponential distribution
   print("exponentialPDF test:\n")
   assertApproxEqual(exponentialPDF(1.0, 1.0), 0.36787944117144233,  atol:1e-13)
-  assertApproxEqual(exponentialPDF(1.0, 2.0), 0.1353352832366127,   atol:1e-13)
-  assertApproxEqual(exponentialPDF(1.0, 3.0), 0.049787068367863944, atol:1e-13)
-  assertApproxEqual(exponentialPDF(1.0, 4.0), 0.01831563888873418,  atol:1e-13)
+  assertApproxEqual(exponentialPDF(2.0, 1.0), 0.1353352832366127,   atol:1e-13)
+  assertApproxEqual(exponentialPDF(3.0, 1.0), 0.049787068367863944, atol:1e-13)
+  assertApproxEqual(exponentialPDF(4.0, 1.0), 0.01831563888873418,  atol:1e-13)
 }
 
 external func testSampleExponential() {
