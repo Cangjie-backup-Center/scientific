@@ -212,7 +212,8 @@ external func show(): Unit {
 
 external func clear(): Unit {
     unsafe { c_clear() }
-    // Additionally clear tiled layout, title, xlabel and ylabel
+    // Additionally clear hold, tiled layout, title, xlabel and ylabel
+    hold(false)
     tiledlayout(1, 1)
     nexttile()
     title("")
@@ -343,8 +344,49 @@ external func testPlot1() {
     plot(x, y.apply({y => -y}), line_spec:"--xr")
     plot(x, x.apply({x => x / PI64 - 1.0}), line_spec:"-:gs")
     plot(Tensor<Float64>.fromList([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
-    hold(false)
     save("./tests/imgs/line_plot/plot_1.svg", "svg")
+    clear()
+}
+
+external func testPlot2() {
+    let y = [
+        Tensor<Float64>.fromList([16.0, 5.0, 9.0, 4.0]),
+        Tensor<Float64>.fromList([2.0, 11.0, 7.0, 14.0]),
+        Tensor<Float64>.fromList([3.0, 10.0, 6.0, 15.0]),
+        Tensor<Float64>.fromList([13.0, 8.0, 12.0, 1.0])
+    ]
+    plot(y[0])
+    hold(true)
+    plot(y[1])
+    plot(y[2])
+    plot(y[3])
+    save("./tests/imgs/line_plot/plot_2.svg", "svg")
+    clear()
+}
+
+external func testPlot3() {
+    let x = linspace<Float64>(0.0, 2.0 * PI64)
+    let y1 = x.apply(sin)
+    let y2 = x.apply({x => sin(x - 0.25)})
+    let y3 = x.apply({x => sin(x - 0.5)})
+    plot(x, y1)
+    hold(true)
+    plot(x, y2, line_spec:"--")
+    plot(x, y3, line_spec:":")
+    save("./tests/imgs/line_plot/plot_3.svg", "svg")
+    clear()
+}
+
+external func testPlot4() {
+    let x = linspace<Float64>(0.0, 2.0 * PI64)
+    let y1 = x.apply(sin)
+    let y2 = x.apply({x => sin(x - 0.25)})
+    let y3 = x.apply({x => sin(x - 0.5)})
+    plot(x, y1, line_spec:"g")
+    hold(true)
+    plot(x, y2, line_spec:"b--o")
+    plot(x, y3, line_spec:"c*")
+    save("./tests/imgs/line_plot/plot_4.svg", "svg")
     clear()
 }
 
@@ -419,7 +461,6 @@ external func testPlot10() {
     let line2 = plot(x, y2)
     line1.line_width(2.0)
     line2.marker(MarkerStyle.Asterisk)
-    hold(false)
     save("./tests/imgs/line_plot/plot_10.svg", "svg")
     clear()
 }
