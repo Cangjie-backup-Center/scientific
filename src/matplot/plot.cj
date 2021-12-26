@@ -5,6 +5,9 @@ from std import math.*
 import linear.Tensor
 import linear.linspace
 
+/* The following are already available in matplot. */
+foreign func c_save(filename: CString, format: CString): Bool
+
 /* x and y are pointers. Return pointer to matplot::line. */
 foreign func c_plot(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_hold(v: Bool): Unit
@@ -83,6 +86,10 @@ external class Line {
     }
 }
 
+external func save(filename: String, format: String): Bool {
+    return unsafe { c_save(CString(filename), CString(format)) }
+}
+
 external func plot(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
     if (!(x.isVector() && y.isVector() && x.getSize() == y.getSize())) {
         throw IllegalArgumentException("plot: input are not vectors of the same size.")
@@ -130,7 +137,7 @@ external func testPlot1() {
     plot(x, x.apply({x => x / PI64 - 1.0}), line_spec:"-:gs")
     plot(Tensor<Float64>.fromList([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
     hold(false)
-    show()
+    save("./tests/imgs/line_plot/plot_1.svg", "svg")
 }
 
 external func testPlot5() {
@@ -139,14 +146,14 @@ external func testPlot5() {
     plot(x, y, line_spec:"-o").marker_indices(Tensor<Int64>.fromList(
         [0, 5, 10, 15, 20, 25, 30, 35, 40, 45,
          50, 55, 60, 65, 70, 75, 80, 85, 90, 95]))
-    show()
+    save("./tests/imgs/line_plot/plot_5.svg", "svg")
 }
 
 external func testPlot6() {
     let x = linspace<Float64>(-PI64, PI64, num:20)
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
     var line = plot(x, y, line_spec:"--gs").line_width(2.0).marker_size(10.0).marker_color("b").marker_face_color(0.5, 0.5, 0.5)
-    show()
+    save("./tests/imgs/line_plot/plot_6.svg", "svg")
 }
 
 external func testPlot7() {
@@ -156,5 +163,5 @@ external func testPlot7() {
     title("2-D Line Plot")
     xlabel("x")
     ylabel("cos(5x)")
-    show()
+    save("./tests/imgs/line_plot/plot_7.svg", "svg")
 }

@@ -56,8 +56,10 @@ func main() {
   testTensor()
   testDgesl()
   testDpodi()
-  // testPlot1()
-  // testPlot5()
-  // testPlot6()
+  testPlot1()
+  testPlot5()
+  testPlot6()
   testPlot7()
+
+  return
 }

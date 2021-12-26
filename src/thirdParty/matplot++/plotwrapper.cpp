@@ -89,6 +89,9 @@ void* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g
     return (void*) (&line_handle->marker_face_color({r, g, b}));
 }
 
+bool c_save(char* filename, char* format) {
+    return save(string(filename), string(format));
+}
 
 #ifdef __cplusplus
 };

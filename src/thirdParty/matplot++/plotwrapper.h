@@ -42,6 +42,7 @@ void* c_marker_face_color_str(class matplot::line* line_handle, char* c);
 
 void* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b);
 
+bool c_save(char* filename, char* format);
 
 // struct _keyword_equal_type;
 // void _axis(_keyword_equal_type);
