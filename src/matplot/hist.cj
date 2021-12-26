@@ -79,3 +79,71 @@ external func testHist1() {
     save("./tests/imgs/histogram/histogram_1.svg", "svg")
     clear()
 }
+
+external func testHist2() {
+    var m: Random = Random()
+    m.setSeed(0)
+
+    let x = randn(m, 10000, 0.0, 1.0)
+    
+    subplot(2, 3, 0)
+    hist(x, algorithm:Automatic)
+    title("Automatic binning")
+
+    subplot(2, 3, 1)
+    hist(x, algorithm:Scott)
+    title("Scott's rule")
+
+    subplot(2, 3, 2)
+    hist(x, algorithm:FD)
+    title("Freedman-Diaconis rule")
+
+    subplot(2, 3, 3)
+    hist(x, algorithm:Integers)
+    title("Integers rule")
+
+    subplot(2, 3, 4)
+    hist(x, algorithm:Sturges)
+    title("Sturges' rule")
+
+    subplot(2, 3, 5)
+    hist(x, algorithm:Sqrt)
+    title("Square root rule")
+
+    save("./tests/imgs/histogram/histogram_2.svg", "svg")
+    clear()
+}
+
+external func testHist3() {
+    var m: Random = Random()
+    m.setSeed(0)
+
+    let x = randn(m, 10000, 0.0, 1.0)
+    
+    subplot(2, 3, 0)
+    hist(x, normalization_alg:Count)
+    title("Count (c_i)")
+
+    subplot(2, 3, 1)
+    hist(x, normalization_alg:Probability)
+    title("Probability (c_i/N)")
+
+    subplot(2, 3, 2)
+    hist(x, normalization_alg:CumulativeCount)
+    title("Cummulative count (∑_{j=1}^i c_j)")
+
+    subplot(2, 3, 3)
+    hist(x, normalization_alg:CountDensity)
+    title("Count density (c_i/w_i)")
+
+    subplot(2, 3, 4)
+    hist(x, normalization_alg:Pdf)
+    title("PDF (c_i/(N w_i))")
+
+    subplot(2, 3, 5)
+    hist(x, normalization_alg:Cdf)
+    title("CDF (∑_{j=1}^i c_j/N)")
+
+    save("./tests/imgs/histogram/histogram_3.svg", "svg")
+    clear()
+}

@@ -38,6 +38,8 @@ import matplot.testPlot10
 import matplot.testPlot11
 import matplot.testPlot12
 import matplot.testHist1
+import matplot.testHist2
+import matplot.testHist3
 
 
 func main() {
@@ -78,6 +80,8 @@ func main() {
   testPlot11()
   testPlot12()
   testHist1()
+  testHist2()
+  testHist3()
 
   return
 }

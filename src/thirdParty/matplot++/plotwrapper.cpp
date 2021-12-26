@@ -38,6 +38,12 @@ void c_show() { show(); }
 
 void c_clear() { cla(); }
 
+class matplot::axes_type* c_subplot(size_t rows, size_t cols, size_t plot_id) {
+    auto handle = subplot(rows, cols, plot_id);
+    axes_handles.push_back(handle);
+    return handle.get();
+}
+
 void c_title(char* str) {
     string_view s_str(str);
     title(s_str);

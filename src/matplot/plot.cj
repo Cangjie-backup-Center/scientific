@@ -15,6 +15,8 @@ foreign func c_plot(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: C
 foreign func c_hold(v: Bool): Unit
 foreign func c_show(): Unit
 foreign func c_clear(): Unit
+/* Return pointer to matplot::axes_type. */
+foreign func c_subplot(rows: Int64, cols: Int64, plot_id: Int64): CPointer<Unit>
 /* line, indices are pointers. Return pointer to matplot::line. */
 foreign func c_marker_indices(line: Int64, indices: Int64, indices_len: Int64): CPointer<Unit>
 /* line is a pointer. Return pointer to matplot::line. */
@@ -227,6 +229,11 @@ external func clear(): Unit {
     title("")
     xlabel("")
     ylabel("")
+}
+
+external func subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType {
+    let handle = unsafe { c_subplot(rows, cols, plot_id) }
+    return AxesType(handle)
 }
 
 external func title(str: String): Unit {

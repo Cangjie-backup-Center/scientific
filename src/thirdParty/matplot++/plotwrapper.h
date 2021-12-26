@@ -16,6 +16,8 @@ void c_show();
 
 void c_clear();
 
+class matplot::axes_type* c_subplot(size_t rows, size_t cols, size_t plot_id);
+
 void c_title(char* str);
 
 void c_xlabel(char* str);
