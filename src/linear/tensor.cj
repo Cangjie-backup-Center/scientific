@@ -7,6 +7,7 @@ import numbers.Integer
 import numbers.Float
 import stats.random.Random
 import stats.normal.normalSampleFloat64
+import stats.normal.truncNormalSampleFloat64
 import utils.assertEqual
 import utils.assertApproxEqual
 import utils.AssertionException
@@ -223,11 +224,19 @@ external func linspace<T>(start: T, stop: T, num!:Int64 = 100) where T <: Float<
 }
 
 external func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor<Float64> {
-    let x = Tensor<Float64>(size)
-    for (i in 0..size) {
-        x[i] = normalSampleFloat64(m, mean, std)
-    }
-    return x
+  let x = Tensor<Float64>(size)
+  for (i in 0..size) {
+    x[i] = normalSampleFloat64(m, mean, std)
+  }
+  return x
+}
+
+external func randn_trunc(m: Random, size: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
+  let x = Tensor<Float64>(size)
+  for (i in 0..size) {
+    x[i] = truncNormalSampleFloat64(m, mean, std, start, end)
+  }
+  return x
 }
 
 external func testTensor() {

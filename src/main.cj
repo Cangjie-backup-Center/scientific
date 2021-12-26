@@ -40,6 +40,7 @@ import matplot.testPlot12
 import matplot.testHist1
 import matplot.testHist2
 import matplot.testHist3
+import matplot.testTruncNormal
 
 
 func main() {
@@ -82,6 +83,7 @@ func main() {
   testHist1()
   testHist2()
   testHist3()
+  testTruncNormal()
 
   return
 }

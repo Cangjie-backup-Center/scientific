@@ -3,6 +3,7 @@ package matplot
 import numbers.Number
 import linear.Tensor
 import linear.randn
+import linear.randn_trunc
 import stats.random.Random
 
 /* x is a pointer. */
@@ -145,5 +146,33 @@ external func testHist3() {
     title("CDF (∑_{j=1}^i c_j/N)")
 
     save("./tests/imgs/histogram/histogram_3.svg", "svg")
+    clear()
+}
+
+external func testTruncNormal() {
+    var m: Random = Random()
+    m.setSeed(0)
+
+    let x1 = randn_trunc(m, 10000, 0.0, 1.0, -1.0, 1.0)
+    subplot(2, 2, 0)
+    hist(x1)
+    title("μ = 0, σ = 1, [-1, 1]")
+
+    let x2 = randn_trunc(m, 10000, 0.0, 1.0, -2.0, 2.0)
+    subplot(2, 2, 1)
+    hist(x2)
+    title("μ = 0, σ = 1, [-2, 2]")
+
+    let x3 = randn_trunc(m, 10000, 5.0, 5.0, 0.0, 15.0)
+    subplot(2, 2, 2)
+    hist(x3)
+    title("μ = 5, σ = 5, [0, 15]")
+
+    let x4 = randn_trunc(m, 10000, -5.0, 5.0, -15.0, 0.0)
+    subplot(2, 2, 3)
+    hist(x4)
+    title("μ = -5, σ = 5, [-15, 0]")
+
+    save("./tests/imgs/histogram/trunc_normal.svg", "svg")
     clear()
 }
