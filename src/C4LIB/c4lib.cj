@@ -40,11 +40,11 @@ class FloatComplex {
 }
 
 func creal(c: FloatComplex): Float64 {
-   return c.real
+  return c.real
 }
 
 func cimag(c: FloatComplex): Float64 {
-   return c.imag
+  return c.imag
 }
 
 func c4_abs(c: FloatComplex): Float64 {
@@ -92,17 +92,17 @@ func c4_acos(c1: FloatComplex): FloatComplex {
 */
 
   var c2: FloatComplex
-	var c3_imag: Float64
-	var c3_real: Float64
-	var pi_half: Float64 = 1.5707963
+  var c3_imag: Float64
+  var c3_real: Float64
+  var pi_half: Float64 = 1.5707963
 
-	c2 = c4_asin ( c1 )
+  c2 = c4_asin ( c1 )
 
-	c3_real = pi_half - creal ( c2 )
-	c3_imag = - cimag ( c2 )
+  c3_real = pi_half - creal ( c2 )
+  c3_imag = - cimag ( c2 )
 
   var c3 = FloatComplex(c3_real, c3_imag)
-	return c3
+  return c3
 }
 
 func c4_acosh(c1: FloatComplex): FloatComplex {
@@ -127,9 +127,9 @@ func c4_acosh(c1: FloatComplex): FloatComplex {
     Output, float complex C4_ACOSH, the function value.
 */
   var c2: FloatComplex
-	c2 = c4_I ( ) * c4_acos ( c1 )
+  c2 = c4_I ( ) * c4_acos ( c1 )
 
-	return c2
+  return c2
 }
 
 func c4_asin(c1: FloatComplex): FloatComplex {
@@ -156,16 +156,16 @@ func c4_asin(c1: FloatComplex): FloatComplex {
 */
 
   var c2: FloatComplex
-	var c3: FloatComplex
-	var c4: FloatComplex
-	var ce: FloatComplex
+  var c3: FloatComplex
+  var c4: FloatComplex
+  var ce: FloatComplex
 
-	c2 = c4_I()
-	c3 = c4_sqrt ( c4_one() - c1 * c1 )
-	c4 = c4_log ( c3 + c2 * c1 )
-	ce = - c2 * c4
+  c2 = c4_I()
+  c3 = c4_sqrt ( c4_one() - c1 * c1 )
+  c4 = c4_log ( c3 + c2 * c1 )
+  ce = - c2 * c4
 
-	return ce
+  return ce
 }
 
 func c4_asinh(c1: FloatComplex): FloatComplex {
@@ -190,18 +190,18 @@ func c4_asinh(c1: FloatComplex): FloatComplex {
 */
 
   var c2: FloatComplex
-	var c3: FloatComplex
-	var c4: FloatComplex
-	var c5: FloatComplex
-	var c6: FloatComplex
+  var c3: FloatComplex
+  var c4: FloatComplex
+  var c5: FloatComplex
+  var c6: FloatComplex
 
-	c2 = c4_I ( )
-	c3 = c2 * c1
-	c4 = c4_asin ( c3 )
-	c5 = c2 * c4
-	c6 = - c5
+  c2 = c4_I ( )
+  c3 = c2 * c1
+  c4 = c4_asin ( c3 )
+  c5 = c2 * c4
+  c6 = - c5
 
-	return c6
+  return c6
 }
 
 func c4_atan(c1: FloatComplex): FloatComplex {
@@ -226,8 +226,8 @@ func c4_atan(c1: FloatComplex): FloatComplex {
     Output, float complex C4_ATAN, the function value.
 */
 
-	var c2: FloatComplex
-	var c3: FloatComplex
+  var c2: FloatComplex
+  var c3: FloatComplex
   var c4: FloatComplex
   var c5: FloatComplex
   var c6: FloatComplex
@@ -235,18 +235,18 @@ func c4_atan(c1: FloatComplex): FloatComplex {
   var c8: FloatComplex
   var c9: FloatComplex
   var cx: FloatComplex
-	c2 = c4_I ( )
-	c3 = c4_one ( )
-	c4 = c2 * c1
-	c5 = c3 - c4 
-	c6 = c3 + c4 
-	c7 = c5 / c6 
+  c2 = c4_I ( )
+  c3 = c4_one ( )
+  c4 = c2 * c1
+  c5 = c3 - c4 
+  c6 = c3 + c4 
+  c7 = c5 / c6 
 
-	c8 = c4_log ( c7 )
-	c9 =  c2 * c8
-	cx = c9 / 2.0
+  c8 = c4_log ( c7 )
+  c9 =  c2 * c8
+  cx = c9 / 2.0
 
-	return cx
+  return cx
 }
 
 func c4_atanh(c1: FloatComplex): FloatComplex {
@@ -272,19 +272,19 @@ func c4_atanh(c1: FloatComplex): FloatComplex {
 */
 
   var c2: FloatComplex
-	var c3: FloatComplex
+  var c3: FloatComplex
   var c4: FloatComplex
   var c5: FloatComplex
   var c6: FloatComplex
 
-	c2 = c4_I ( )
+  c2 = c4_I ( )
 
-	c3 = c2 * c1
-	c4 = c4_atan ( c3 )
-	c5 = c2 * c4
-	c6 = - c5
+  c3 = c2 * c1
+  c4 = c4_atan ( c3 )
+  c5 = c2 * c4
+  c6 = - c5
 
-	return c6;
+  return c6;
 }
 func c4_I(): FloatComplex {
 
@@ -299,8 +299,8 @@ func c4_I(): FloatComplex {
     Output, float complex C4_I, the value of I.
 */
 
-   var c_I = FloatComplex(0.0, 1.0)
-   return c_I
+  var c_I = FloatComplex(0.0, 1.0)
+  return c_I
 }
 
 func c4_one(): FloatComplex {
@@ -316,8 +316,8 @@ func c4_one(): FloatComplex {
     Output, float complex C4_ONE, the value of 1.
 */
 
-   var c_one = FloatComplex(1.0, 0.0)
-   return c_one
+  var c_one = FloatComplex(1.0, 0.0)
+  return c_one
 }
 
 func polar_to_c4(r: Float64, theta:Float64): FloatComplex {
@@ -336,7 +336,7 @@ func polar_to_c4(r: Float64, theta:Float64): FloatComplex {
 */
 
   var c = FloatComplex(r * cos ( theta ), r * sin ( theta ))
-	return c
+  return c
 }
 
 func c4_log(c1: FloatComplex): FloatComplex {
@@ -361,14 +361,14 @@ func c4_log(c1: FloatComplex): FloatComplex {
 */
 
   var arg: Float64
-	var mag: Float64
+  var mag: Float64
 
-	arg = c4_arg ( c1 )
-	mag = c4_mag ( c1 )
+  arg = c4_arg ( c1 )
+  mag = c4_mag ( c1 )
 
-	var c2 = FloatComplex(log ( mag ),  arg)
+  var c2 = FloatComplex(log ( mag ),  arg)
 
-	return c2
+  return c2
 }
 
 func c4_mag(c: FloatComplex): Float64 {
@@ -410,15 +410,15 @@ func c4_sqrt(c: FloatComplex): FloatComplex {
 */
 
   var c2: FloatComplex
-	var r: Float64 = c4_abs( c )
-	var t: Float64 = c4_arg( c )
+  var r: Float64 = c4_abs( c )
+  var t: Float64 = c4_arg( c )
 
-	r = sqrt ( r )
-	t = t / 2.0
+  r = sqrt ( r )
+  t = t / 2.0
   
-	c2 = polar_to_c4 ( r, t )
+  c2 = polar_to_c4 ( r, t )
 
-	return c2
+  return c2
 }
 
 func c4_arg(c: FloatComplex): Float64 {
@@ -439,12 +439,12 @@ func c4_arg(c: FloatComplex): Float64 {
 
   var value: Float64
 
-	if ( cimag ( c ) == 0.0 && creal ( c ) == 0.0 ) {
-		value = 0.0
-	} else {
-		value = unsafe{ atan2 ( cimag ( c ), creal ( c ) ) }
-	}
-	return value
+  if ( cimag ( c ) == 0.0 && creal ( c ) == 0.0 ) {
+    value = 0.0
+  } else {
+    value = unsafe{ atan2 ( cimag ( c ), creal ( c ) ) }
+  }
+  return value
 }
 
 
