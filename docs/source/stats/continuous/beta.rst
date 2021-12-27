@@ -7,7 +7,7 @@ A beta continuous random variable.
 Notes
 -----
 
-The probability density function for ``beta`` is:
+The probability density function for `beta distribution` is:
 
 .. math::
 

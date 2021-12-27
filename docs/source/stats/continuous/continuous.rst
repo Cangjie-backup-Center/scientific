@@ -2,7 +2,16 @@ Continuous distributions
 ========================
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: Contents:
 
    beta
+   cauchy
+   chi
+   erlang
+   exponential
+   gamma
+   laplace
+   lognormal
+   rayleigh
+   uniform
