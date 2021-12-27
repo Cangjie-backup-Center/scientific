@@ -15,6 +15,7 @@
 | **func hold(v: Bool): Unit** | |
 | **func show(): Unit** | Display all open figures. |
 | **func clear(): Unit** | |
+| **func subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType** | Get a handle of subplot. |
 | **func title(str: String): Unit** | Set a title for a figure. |
 | **func xlabel(str: String): Unit** | Set the label for the x-axis. |
 | **func ylabel(str: String): Unit** | Set the label for the y-axis.|
