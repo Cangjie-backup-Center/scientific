@@ -18,3 +18,4 @@ and plotting. See the page :doc:`usage` for how to build the library.
 
    usage
    stats/stats
+   matplot/matplot

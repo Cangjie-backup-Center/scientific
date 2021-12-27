@@ -12,3 +12,4 @@ generation, probability distributions, and summary statistics.
    summstat
    normal
    continuous/continuous
+   discrete/discrete
