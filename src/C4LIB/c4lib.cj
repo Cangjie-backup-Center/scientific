@@ -1,3 +1,4 @@
+package C4LIB
 
 from std import math.*
 from std import util.*
@@ -448,7 +449,7 @@ func c4_arg(c: FloatComplex): Float64 {
 }
 
 
-func main() {
+func testC4lib() {
   let c1 = FloatComplex(1.0, 2.0)
   let c2 = FloatComplex(2.0, -1.0)
 
