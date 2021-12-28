@@ -12,6 +12,7 @@ import stats.continuous.testExponential
 import stats.continuous.testLaplace
 import stats.continuous.testRayleigh
 import stats.continuous.testLognorm
+import stats.continuous.lognormSample
 import stats.summary.testSkew
 import stats.summary.testKurtosis
 import stats.random.*
@@ -42,6 +43,7 @@ import matplot.testHist2
 import matplot.testHist3
 import matplot.testTruncNormal
 import matplot.testDistrib1
+import matplot.testDistrib2
 
 
 func main() {
@@ -56,6 +58,7 @@ func main() {
   testMean()
   testExponential()
   testLaplace()
+  testLognorm()
   testRayleigh()
   testGeom()
   testPoisson()
@@ -69,23 +72,26 @@ func main() {
   testTensor()
   testDgesl()
   testDpodi()
-  // testPlot1()
-  // testPlot2()
-  // testPlot3()
-  // testPlot4()
-  // testPlot5()
-  // testPlot6()
-  // testPlot7()
-  // testPlot8()
-  // testPlot9()
-  // testPlot10()
-  // testPlot11()
-  // testPlot12()
-  // testHist1()
-  // testHist2()
-  // testHist3()
-  // testTruncNormal()
+
+  testPlot1()
+  testPlot2()
+  testPlot3()
+  testPlot4()
+  testPlot5()
+  testPlot6()
+  testPlot7()
+  testPlot8()
+  testPlot9()
+  testPlot10()
+  testPlot11()
+  testPlot12()
+  testHist1()
+  testHist2()
+  testHist3()
+  testTruncNormal()
+
   testDistrib1()
+  testDistrib2()
 
   return
 }

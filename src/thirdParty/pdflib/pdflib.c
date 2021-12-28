@@ -1044,10 +1044,8 @@ double r8_chi_pdf ( double df, double rval )
   {
     temp2 = df * 0.5;
 
-    // temp1 = ( temp2 - 1.0 ) * log ( rval ) - 0.5 * rval 
-    //   - temp2 * log ( 2.0 ) - r8_gamma_log ( temp2 );
-    temp1 = ( temp2 - 0.5 ) * log ( rval ) - 0.5 * rval 
-      - (temp2 - 1.0) * log ( 2.0 ) - r8_gamma_log ( temp2 );
+    temp1 = ( temp2 - 1.0 ) * log ( rval ) - 0.5 * rval 
+      - temp2 * log ( 2.0 ) - r8_gamma_log ( temp2 );
 
     value = exp ( temp1 );
   }

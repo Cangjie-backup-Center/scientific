@@ -2,7 +2,9 @@ package stats.discrete
 
 import stats.continuous.uniformSample
 import stats.utils.*
+import stats.random.*
 import utils.assertApproxEqual
+
 
 /*
  * Probability density function for binom distribution
@@ -36,10 +38,10 @@ external func binomCDF(x: Int64, n: Int64, p: Float64): Float64{
 /**
  * Sample the binom distribution n times, return the sum
  */
-external func binomSample(p: Float64, n: Int64) {
+external func binomSample(m: Random, p: Float64, n: Int64) {
   var ans = 0
   for (i in 0..n) {
-    let u:Float64 = uniformSample()
+    let u:Float64 = uniformSample(m)
     if (u < p) {
       ans++
     }
@@ -50,8 +52,8 @@ external func binomSample(p: Float64, n: Int64) {
 /**
  * Sample the binom distribution once
  */
-external func binomSample(p: Float64) {
-  return binomSample(p, 1)
+external func binomSample(m: Random, p: Float64) {
+  return binomSample(m, p, 1)
 }
 
 
@@ -95,11 +97,11 @@ external func testBinom() {
 
 }
 
-external func testSampleBinom() {
-  // Test of sampling from binom distribution
-  print("binom sample test:\n")
-  for (i in 0..10) {
-    print("Binom distribution sample: binomSample(0.2, 10) = ${binomSample(0.2, 10)}\n")
-  }
+// external func testSampleBinom() {
+//   // Test of sampling from binom distribution
+//   print("binom sample test:\n")
+//   for (i in 0..10) {
+//     print("Binom distribution sample: binomSample(0.2, 10) = ${binomSample(0.2, 10)}\n")
+//   }
 
-}
+// }

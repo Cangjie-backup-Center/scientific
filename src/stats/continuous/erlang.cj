@@ -6,7 +6,7 @@ from std import math.*
 /*
  * Probability density function for erlang distribution
  */
-func erlangPDF(x: Float64, m: Int64, beta: Float64): Float64 {
+external func erlangPDF(x: Float64, m: Int64, beta: Float64): Float64 {
   if (x < 0.0) {
 		return 0.0
 	} else {
@@ -14,11 +14,11 @@ func erlangPDF(x: Float64, m: Int64, beta: Float64): Float64 {
 	}
 }
 
-external func erlangSample(m: Int64, beta: Float64): Float64{
+external func erlangSample(r: Random, m: Int64, beta: Float64): Float64{
     var u:Float64 = 1.0
     var x:Float64 = 0.0
     for(i in 0..UInt32(m)) {
-			u *= uniformSample()
+			u *= uniformSample(r)
 		}
 		x = -beta * log(u)
 		return x
@@ -36,10 +36,10 @@ external func testErlang() {
 
 }
 
-external func testErlangSample() {
-  //erlang分布取样测试
-  print("erlang sample test:\n")
-  for(i in 0..10) {
-    print("Erlang distribution sample: erlangSample(1, 2.0) = ${erlangSample(1, 2.0)}")
-  }
-}
+// external func testErlangSample() {
+//   //erlang分布取样测试
+//   print("erlang sample test:\n")
+//   for(i in 0..10) {
+//     print("Erlang distribution sample: erlangSample(1, 2.0) = ${erlangSample(1, 2.0)}")
+//   }
+// }

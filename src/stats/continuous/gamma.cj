@@ -99,10 +99,11 @@ external func gammaPPF(pp:Float64, alpha:Float64, beta:Float64): Float64 {
 /*
  * Sampling from the gamma distribution
  * GengamSample(a:Float32, r:Float32): (A^R)/Gamma(R) * X^(R-1) * Exp(-A*X)
+ * a => beta, r => alpha 
  */
-external func gamSample(aa:Float32, bb:Float32): Float32
+external func gamSample(alpha:Float32, beta:Float32): Float32
 {
-    var ans: Float32 = unsafe {gengam (aa, bb)}
+    var ans: Float32 = unsafe {gengam (beta, alpha)}
     return ans
 }
 

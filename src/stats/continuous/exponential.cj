@@ -6,14 +6,14 @@ import stats.utils.*
 /*
  * Probability density function for exponential distribution
  */
-func exponentialPDF(x: Float64, lambda: Float64): Float64 {
+external func exponentialPDF(x: Float64, lambda: Float64): Float64 {
   return lambda * pow(E64, -lambda * x)
 }
 
 /*
  * Cumulative density function for exponential distribution
  */
-func exponentialCDF(x: Float64, lambda: Float64): Float64{
+external func exponentialCDF(x: Float64, lambda: Float64): Float64{
   if (x < 0.0) {
     return 0.0
   }
@@ -24,7 +24,7 @@ func exponentialCDF(x: Float64, lambda: Float64): Float64{
 /*
  * Compute cumulative density between x1, x2
  */
-func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
+external func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
   if (x1 >= x2) {
     return 0.0  // Require input to satisfy x1 < x2
   }
@@ -43,8 +43,8 @@ func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
 /*
  * Sampling from the exponential distribution
  */
-external func exponentialSample(lambda: Float64): Float64{
-  let x: Float64 = uniformSample()
+external func exponentialSample(m: Random, lambda: Float64): Float64{
+  let x: Float64 = uniformSample(m)
   return - 1.0 / lambda * log(x) 
 }
 
@@ -57,10 +57,10 @@ external func testExponential() {
   assertApproxEqual(exponentialPDF(4.0, 1.0), 0.01831563888873418,  atol:1e-13)
 }
 
-external func testSampleExponential() {
-  // Test for sampling from exponential distribution
-  print("exponential sample test:\n")
-  for(i in 0..10) {
-    print("Exponential distribution sample: exponentialSample(1.0) = ${exponentialSample(1.0)}\n")
-  }
-}
+// external func testSampleExponential() {
+//   // Test for sampling from exponential distribution
+//   print("exponential sample test:\n")
+//   for(i in 0..10) {
+//     print("Exponential distribution sample: exponentialSample(1.0) = ${exponentialSample(1.0)}\n")
+//   }
+// }
