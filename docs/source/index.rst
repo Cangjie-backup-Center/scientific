@@ -17,5 +17,6 @@ and plotting. See the page :doc:`usage` for how to build the library.
    :caption: Contents:
 
    usage
+   numbers
    stats/stats
    matplot/matplot
