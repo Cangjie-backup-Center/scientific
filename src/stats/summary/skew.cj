@@ -1,7 +1,7 @@
 package stats.summary
 
 from std import math.*
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 import functions.*
 
 external func skew(arr: Array<Float16>): Float16 {

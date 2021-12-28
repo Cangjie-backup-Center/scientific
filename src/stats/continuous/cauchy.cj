@@ -1,7 +1,7 @@
 package stats.continuous
 
 import stats.utils.*
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 
 /*
  * Probability density function for cauchy distribution

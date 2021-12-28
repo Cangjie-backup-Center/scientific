@@ -9,7 +9,7 @@ import stats.random.Random
 import stats.normal.normalSampleFloat64
 import stats.normal.truncNormalSampleFloat64
 import utils.assertEqual
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 import utils.AssertionException
 
 foreign func free(ptr: Int64): Unit

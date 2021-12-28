@@ -1,6 +1,7 @@
 package numbers
 
 from std import math.abs as mabs
+import utils.AssertionException
 
 foreign func readInt8(ptr: Int64): Int8
 foreign func readInt16(ptr: Int64): Int16
@@ -31,6 +32,7 @@ external interface Number<T> {
 }
 
 external interface Integer<T> <: Number<T> {
+  static func abs(n: T): T
   operator func +(right: T): T
   operator func -(right: T): T
   operator func *(right: T): T
@@ -68,6 +70,10 @@ extend Int8 <: Integer<Int8> {
   static func writeToPtr(ptr: Int64, data: Int8, offset: Int64): Unit {
     return unsafe { writeInt8(ptr + offset, data) }
   }
+
+  static func abs(n: Int8): Int8 {
+    return mabs(n)
+  }
 }
 
 extend Int16 <: Integer<Int16> {
@@ -101,6 +107,10 @@ extend Int16 <: Integer<Int16> {
 
   static func writeToPtr(ptr: Int64, data: Int16, offset: Int64): Unit {
     return unsafe { writeInt16(ptr + 2 * offset, data) }
+  }
+
+  static func abs(n: Int16): Int16 {
+    return mabs(n)
   }
 }
 
@@ -136,6 +146,10 @@ extend Int32 <: Integer<Int32> {
   static func writeToPtr(ptr: Int64, data: Int32, offset: Int64): Unit {
     return unsafe { writeInt32(ptr + 4 * offset, data) }
   }
+
+  static func abs(n: Int32): Int32 {
+    return mabs(n)
+  }
 }
 
 extend Int64 <: Integer<Int64> {
@@ -170,12 +184,15 @@ extend Int64 <: Integer<Int64> {
   static func writeToPtr(ptr: Int64, data: Int64, offset: Int64): Unit {
     return unsafe { writeInt64(ptr + 8 * offset, data) }
   }
+
+  static func abs(n: Int64): Int64 {
+    return mabs(n)
+  }
 }
 
 external interface Float<T> <: Number<T> {
-  static func fromInt(n:Int64): T
-  static func fromFloat(n:Float64): T
-  static func abs(n:T): T
+  static func fromFloat(n: Float64): T
+  static func abs(n: T): T
   operator func +(right: T): T
   operator func -(right: T): T
   operator func *(right: T): T
@@ -306,6 +323,14 @@ extend Float64 <: Float<Float64> {
 
   static func writeToPtr(ptr: Int64, data: Float64, offset: Int64): Unit {
     return unsafe { writeFloat64(ptr + 8 * offset, data) }
+  }
+}
+
+external func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
+  if (T.abs(a - b) < atol) {
+    return ()
+  } else {
+    throw AssertionException()
   }
 }
 

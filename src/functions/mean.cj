@@ -3,7 +3,7 @@ package functions
 from std import math.*
 
 import numbers.Float
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 
 /**
  * 返回数组 a 的 mean 平均值

@@ -1,7 +1,7 @@
 package stats.discrete
 
 import stats.continuous.uniformSample
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 import stats.utils.*
 from std import math.*
 

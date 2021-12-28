@@ -2,7 +2,7 @@ package stats.normal
 
 from std import math.*
 import stats.random.Random
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 
 
 /*

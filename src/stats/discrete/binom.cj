@@ -2,7 +2,7 @@ package stats.discrete
 
 import stats.continuous.uniformSample
 import stats.utils.*
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 
 /*
  * Probability density function for binom distribution
