@@ -19,23 +19,32 @@ external class Tensor<T> where T <: Number<T> {
   var dims: List<Int64>
 
   init(size: Int64) {
+    if (size <= 0) {
+      throw IllegalArgumentException("init: size must be positive.")
+    }
     this.dims = List<Int64>([size])
-    var a = unsafe { malloc(UIntNative(T.getSize() * size)) }
+    var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
     this.ptr = a.getAddress()
   }
 
   init(size: Int64, f: (Int64) -> T) {
+    if (size <= 0) {
+      throw IllegalArgumentException("init: size must be positive.")
+    }
     this.dims = List<Int64>([size])
-    var a = unsafe { malloc(UIntNative(T.getSize() * size)) }
+    var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
     this.ptr = a.getAddress()
     for (i in 0..size) {
       this[i] = f(i)
     }
   }
 
-  init(row: Int64, col: Int64) {
-    this.dims = List<Int64>([row, col])
-    var a = unsafe { malloc(UIntNative(T.getSize() * row * col)) }
+  init(rows: Int64, cols: Int64) {
+    if (rows <= 0 || cols <= 0) {
+      throw IllegalArgumentException("init: rows and cols must be positive.")
+    }
+    this.dims = List<Int64>([rows, cols])
+    var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
     this.ptr = a.getAddress()
   }
 
@@ -43,7 +52,10 @@ external class Tensor<T> where T <: Number<T> {
     this.dims = dims
     var size = T.getSize()
     for (i in this.dims) {
-      size = size * i
+      if (i <= 0) {
+        throw IllegalArgumentException("init: each dimension must be positive.")
+      }
+      size = size * UInt64(i)
     }
     var a = unsafe { malloc(UIntNative(size)) }
     this.ptr = a.getAddress()
@@ -52,21 +64,21 @@ external class Tensor<T> where T <: Number<T> {
   /*
    * Returns whether the tensor has dimension 1.
    */
-  func isVector() {
+  func isVector(): Bool {
     return this.dims.size() == 1
   }
 
   /*
    * Returns whether the tensor has dimension 2.
    */
-  func isMatrix() {
+  func isMatrix(): Bool {
     return this.dims.size() == 2
   }
 
   /*
    * Obtain the size of the tensor (in number of elements).
    */
-  func getSize() {
+  func getSize(): Int64 {
     var res = 1
     for (i in this.dims) {
       res = res * i
@@ -77,14 +89,14 @@ external class Tensor<T> where T <: Number<T> {
   /*
    * Obtain the dimensions of the tensor
    */
-  func getDims() {
+  func getDims(): List<Int64> {
     return this.dims
   }
 
   /*
    * Return a string representing type of elements.
    */
-  func getType() {
+  func getType(): String {
     return T.getType()
   }
 
@@ -114,7 +126,7 @@ external class Tensor<T> where T <: Number<T> {
     for (i in 1..row) {
       if (a[i].size() != col) {
         throw IllegalArgumentException(
-	  "fromMatrix: column size mismatch, ${col} vs ${a[i].size()}.")
+      	  "fromMatrix: column size mismatch, ${col} vs ${a[i].size()}.")
       }
     }
     var res = Tensor<T>(row, col)
@@ -214,7 +226,7 @@ external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFlo
   }
 }
 
-external func linspace<T>(start: T, stop: T, num!:Int64 = 100) where T <: Float<T> {
+external func linspace<T>(start: T, stop: T, num!:Int64 = 100): Tensor<T> where T <: Float<T> {
   var res = Tensor<T>(num)
   var diff = (stop - start) / T.fromInt(num - 1)
   for (i in 0..num) {

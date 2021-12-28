@@ -22,7 +22,7 @@ foreign func free(ptr: Int64): Unit
 external interface Number<T> {
   static func fromInt(n: Int64): T
   func toFloat64(): Float64
-  static func getSize(): Int64
+  static func getSize(): UInt64
   static func getType(): String
   static func readFromPtr(ptr: Int64): T
   static func readFromPtr(ptr: Int64, offset: Int64): T
@@ -32,6 +32,7 @@ external interface Number<T> {
 
 external interface Integer<T> <: Number<T> {
   operator func +(right: T): T
+  operator func -(right: T): T
   operator func *(right: T): T
 }
 
@@ -44,7 +45,7 @@ extend Int8 <: Integer<Int8> {
     return Float64(this)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 1
   }
 
@@ -78,7 +79,7 @@ extend Int16 <: Integer<Int16> {
     return Float64(this)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 2
   }
 
@@ -112,7 +113,7 @@ extend Int32 <: Integer<Int32> {
     return Float64(this)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 4
   }
 
@@ -146,7 +147,7 @@ extend Int64 <: Integer<Int64> {
     return Float64(this)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 8
   }
 
@@ -199,7 +200,7 @@ extend Float16 <: Float<Float16> {
     return mabs(n)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 2
   }
 
@@ -241,7 +242,7 @@ extend Float32 <: Float<Float32> {
     return mabs(n)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 4
   }
 
@@ -283,7 +284,7 @@ extend Float64 <: Float<Float64> {
     return mabs(n)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 8
   }
 
@@ -308,7 +309,11 @@ extend Float64 <: Float<Float64> {
   }
 }
 
-external func sum<T>(a: Array<T>) where T <: Integer<T> {
+/*
+ * Testing functions.
+ * The tensor library will provide better versions of sum and product.
+ */
+func sum<T>(a: Array<T>): T where T <: Integer<T> {
   var res = T.fromInt(0)
   for (val in a) {
     res = res + val
@@ -316,7 +321,7 @@ external func sum<T>(a: Array<T>) where T <: Integer<T> {
   return res
 }
 
-external func sum<T>(a: Array<T>) where T <: Float<T> {
+func sum<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(0.0)
   for (val in a) {
     res = res + val
@@ -324,7 +329,7 @@ external func sum<T>(a: Array<T>) where T <: Float<T> {
   return res
 }
 
-external func product<T>(a: Array<T>) where T <: Integer<T> {
+func product<T>(a: Array<T>): T where T <: Integer<T> {
   var res = T.fromInt(1)
   for (val in a) {
     res = res * val
@@ -332,7 +337,7 @@ external func product<T>(a: Array<T>) where T <: Integer<T> {
   return res
 }
 
-external func product<T>(a: Array<T>) where T <: Float<T> {
+func product<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(1.0)
   for (val in a) {
     res = res * val
