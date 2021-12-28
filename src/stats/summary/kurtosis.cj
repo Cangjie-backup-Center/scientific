@@ -1,7 +1,7 @@
 package stats.summary
 
 from std import math.*
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 import functions.*
 
 external func kurtosis(arr: Array<Float64>): Float64 {

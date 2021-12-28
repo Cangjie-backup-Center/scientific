@@ -1,6 +1,8 @@
 package numbers
 
 from std import math.abs as mabs
+import utils.AssertionException
+import utils.assertEqual
 
 foreign func readInt8(ptr: Int64): Int8
 foreign func readInt16(ptr: Int64): Int16
@@ -22,7 +24,7 @@ foreign func free(ptr: Int64): Unit
 external interface Number<T> {
   static func fromInt(n: Int64): T
   func toFloat64(): Float64
-  static func getSize(): Int64
+  static func getSize(): UInt64
   static func getType(): String
   static func readFromPtr(ptr: Int64): T
   static func readFromPtr(ptr: Int64, offset: Int64): T
@@ -31,7 +33,9 @@ external interface Number<T> {
 }
 
 external interface Integer<T> <: Number<T> {
+  static func abs(n: T): T
   operator func +(right: T): T
+  operator func -(right: T): T
   operator func *(right: T): T
 }
 
@@ -44,7 +48,7 @@ extend Int8 <: Integer<Int8> {
     return Float64(this)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 1
   }
 
@@ -67,6 +71,10 @@ extend Int8 <: Integer<Int8> {
   static func writeToPtr(ptr: Int64, data: Int8, offset: Int64): Unit {
     return unsafe { writeInt8(ptr + offset, data) }
   }
+
+  static func abs(n: Int8): Int8 {
+    return mabs(n)
+  }
 }
 
 extend Int16 <: Integer<Int16> {
@@ -78,7 +86,7 @@ extend Int16 <: Integer<Int16> {
     return Float64(this)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 2
   }
 
@@ -101,6 +109,10 @@ extend Int16 <: Integer<Int16> {
   static func writeToPtr(ptr: Int64, data: Int16, offset: Int64): Unit {
     return unsafe { writeInt16(ptr + 2 * offset, data) }
   }
+
+  static func abs(n: Int16): Int16 {
+    return mabs(n)
+  }
 }
 
 extend Int32 <: Integer<Int32> {
@@ -112,7 +124,7 @@ extend Int32 <: Integer<Int32> {
     return Float64(this)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 4
   }
 
@@ -135,6 +147,10 @@ extend Int32 <: Integer<Int32> {
   static func writeToPtr(ptr: Int64, data: Int32, offset: Int64): Unit {
     return unsafe { writeInt32(ptr + 4 * offset, data) }
   }
+
+  static func abs(n: Int32): Int32 {
+    return mabs(n)
+  }
 }
 
 extend Int64 <: Integer<Int64> {
@@ -146,7 +162,7 @@ extend Int64 <: Integer<Int64> {
     return Float64(this)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 8
   }
 
@@ -169,12 +185,15 @@ extend Int64 <: Integer<Int64> {
   static func writeToPtr(ptr: Int64, data: Int64, offset: Int64): Unit {
     return unsafe { writeInt64(ptr + 8 * offset, data) }
   }
+
+  static func abs(n: Int64): Int64 {
+    return mabs(n)
+  }
 }
 
 external interface Float<T> <: Number<T> {
-  static func fromInt(n:Int64): T
-  static func fromFloat(n:Float64): T
-  static func abs(n:T): T
+  static func fromFloat(n: Float64): T
+  static func abs(n: T): T
   operator func +(right: T): T
   operator func -(right: T): T
   operator func *(right: T): T
@@ -199,7 +218,7 @@ extend Float16 <: Float<Float16> {
     return mabs(n)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 2
   }
 
@@ -241,7 +260,7 @@ extend Float32 <: Float<Float32> {
     return mabs(n)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 4
   }
 
@@ -283,7 +302,7 @@ extend Float64 <: Float<Float64> {
     return mabs(n)
   }
 
-  static func getSize(): Int64 {
+  static func getSize(): UInt64 {
     return 8
   }
 
@@ -308,7 +327,19 @@ extend Float64 <: Float<Float64> {
   }
 }
 
-external func sum<T>(a: Array<T>) where T <: Integer<T> {
+external func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
+  if (T.abs(a - b) < atol) {
+    return ()
+  } else {
+    throw AssertionException()
+  }
+}
+
+/*
+ * Testing functions.
+ * The tensor library will provide better versions of sum and product.
+ */
+func sum<T>(a: Array<T>): T where T <: Integer<T> {
   var res = T.fromInt(0)
   for (val in a) {
     res = res + val
@@ -316,7 +347,7 @@ external func sum<T>(a: Array<T>) where T <: Integer<T> {
   return res
 }
 
-external func sum<T>(a: Array<T>) where T <: Float<T> {
+func sum<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(0.0)
   for (val in a) {
     res = res + val
@@ -324,7 +355,7 @@ external func sum<T>(a: Array<T>) where T <: Float<T> {
   return res
 }
 
-external func product<T>(a: Array<T>) where T <: Integer<T> {
+func product<T>(a: Array<T>): T where T <: Integer<T> {
   var res = T.fromInt(1)
   for (val in a) {
     res = res * val
@@ -332,7 +363,7 @@ external func product<T>(a: Array<T>) where T <: Integer<T> {
   return res
 }
 
-external func product<T>(a: Array<T>) where T <: Float<T> {
+func product<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(1.0)
   for (val in a) {
     res = res * val
@@ -347,58 +378,54 @@ external func testNumbers() {
   let a2 = Array<Int64>([1, 2, 3, 4])
   let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])
   let a4 = Array<Float64>([1.0, 2.0, 3.0, 4.0])
-  let s1 = sum(a1)
-  let s2 = sum(a2)
-  let s3 = sum(a3)
-  let s4 = sum(a4)
-  let p1 = product(a1)
-  let p2 = product(a2)
-  let p3 = product(a3)
-  let p4 = product(a4)
-  print("${s1} ${s2}\n")
-  print("${s3} ${s4}\n")
-  print("${p1} ${p2}\n")
-  print("${p3} ${p4}\n")
+  assertEqual(sum(a1), Int32(10))
+  assertEqual(sum(a2), Int64(10))
+  assertApproxEqual(sum(a3), Float32(10.0))
+  assertApproxEqual(sum(a4), Float64(10.0))
+  assertEqual(product(a1), Int32(24))
+  assertEqual(product(a2), Int64(24))
+  assertApproxEqual(product(a3), Float32(24.0))
+  assertApproxEqual(product(a4), Float64(24.0))
 
   var c1 = unsafe { malloc(1) }
   var ptr1 = c1.getAddress()
   Int8.writeToPtr(ptr1, Int8(30))
   var d1:Int8 = Int8.readFromPtr(ptr1)
-  print("${d1}\n")
+  assertEqual(d1, Int8(30))
   unsafe { free(ptr1) }
 
   var c2 = unsafe { malloc(2) }
   var ptr2 = c2.getAddress()
   Int16.writeToPtr(ptr2, Int16(3000))
   var d2:Int16 = Int16.readFromPtr(ptr2)
-  print("${d2}\n")
+  assertEqual(d2, Int16(3000))
   unsafe { free(ptr2) }
 
   var c3 = unsafe { malloc(4) }
   var ptr3 = c3.getAddress()
   Int32.writeToPtr(ptr3, Int32(3000000))
   var d3:Int32 = Int32.readFromPtr(ptr3)
-  print("${d3}\n")
+  assertEqual(d3, Int32(3000000))
   unsafe { free(ptr3) }
 
   var c4 = unsafe { malloc(8) }
   var ptr4 = c4.getAddress()
   Int64.writeToPtr(ptr4, Int64(300000000000))
   var d4:Int64 = Int64.readFromPtr(ptr4)
-  print("${d4}\n")
+  assertEqual(d4, Int64(300000000000))
   unsafe { free(ptr4) }
 
   var c5 = unsafe { malloc(4) }
   var ptr5 = c5.getAddress()
   Float32.writeToPtr(ptr5, Float32(1.2345))
   var d5:Float32 = Float32.readFromPtr(ptr5)
-  print("${d5}\n")
+  assertEqual(d5, Float32(1.2345))
   unsafe { free(ptr5) }
 
   var c6 = unsafe { malloc(8) }
   var ptr6 = c6.getAddress()
   Float64.writeToPtr(ptr6, Float64(1.23456789))
   var d6:Float64 = Float64.readFromPtr(ptr6)
-  print("${d6}\n")
+  assertEqual(d6, Float64(1.23456789))
   unsafe { free(ptr6) }
 }

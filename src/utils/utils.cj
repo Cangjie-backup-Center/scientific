@@ -1,9 +1,5 @@
 package utils
 
-from std import math.*
-
-import numbers.Float
-
 external class AssertionException <: Exception {
   var message: String
 
@@ -18,14 +14,6 @@ external class AssertionException <: Exception {
 
 external func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
   if (a == b) {
-    return ()
-  } else {
-    throw AssertionException()
-  }
-}
-
-external func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
-  if (T.abs(a - b) < atol) {
     return ()
   } else {
     throw AssertionException()

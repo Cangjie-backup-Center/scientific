@@ -1,6 +1,6 @@
 package stats.random
 
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 
 let RK_STATE_LEN = 624  
 foreign func malloc(size: UIntNative): CPointer<Unit>

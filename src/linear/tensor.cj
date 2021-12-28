@@ -9,7 +9,7 @@ import stats.random.Random
 import stats.normal.normalSampleFloat64
 import stats.normal.truncNormalSampleFloat64
 import utils.assertEqual
-import utils.assertApproxEqual
+import numbers.assertApproxEqual
 import utils.AssertionException
 
 foreign func free(ptr: Int64): Unit
@@ -19,23 +19,32 @@ external class Tensor<T> where T <: Number<T> {
   var dims: List<Int64>
 
   init(size: Int64) {
+    if (size <= 0) {
+      throw IllegalArgumentException("init: size must be positive.")
+    }
     this.dims = List<Int64>([size])
-    var a = unsafe { malloc(UIntNative(T.getSize() * size)) }
+    var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
     this.ptr = a.getAddress()
   }
 
   init(size: Int64, f: (Int64) -> T) {
+    if (size <= 0) {
+      throw IllegalArgumentException("init: size must be positive.")
+    }
     this.dims = List<Int64>([size])
-    var a = unsafe { malloc(UIntNative(T.getSize() * size)) }
+    var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
     this.ptr = a.getAddress()
     for (i in 0..size) {
-      this[i] = f(i)
+      this.set(i, f(i))
     }
   }
 
-  init(row: Int64, col: Int64) {
-    this.dims = List<Int64>([row, col])
-    var a = unsafe { malloc(UIntNative(T.getSize() * row * col)) }
+  init(rows: Int64, cols: Int64) {
+    if (rows <= 0 || cols <= 0) {
+      throw IllegalArgumentException("init: rows and cols must be positive.")
+    }
+    this.dims = List<Int64>([rows, cols])
+    var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
     this.ptr = a.getAddress()
   }
 
@@ -43,7 +52,10 @@ external class Tensor<T> where T <: Number<T> {
     this.dims = dims
     var size = T.getSize()
     for (i in this.dims) {
-      size = size * i
+      if (i <= 0) {
+        throw IllegalArgumentException("init: each dimension must be positive.")
+      }
+      size = size * UInt64(i)
     }
     var a = unsafe { malloc(UIntNative(size)) }
     this.ptr = a.getAddress()
@@ -52,21 +64,21 @@ external class Tensor<T> where T <: Number<T> {
   /*
    * Returns whether the tensor has dimension 1.
    */
-  func isVector() {
+  func isVector(): Bool {
     return this.dims.size() == 1
   }
 
   /*
    * Returns whether the tensor has dimension 2.
    */
-  func isMatrix() {
+  func isMatrix(): Bool {
     return this.dims.size() == 2
   }
 
   /*
    * Obtain the size of the tensor (in number of elements).
    */
-  func getSize() {
+  func getSize(): Int64 {
     var res = 1
     for (i in this.dims) {
       res = res * i
@@ -77,14 +89,14 @@ external class Tensor<T> where T <: Number<T> {
   /*
    * Obtain the dimensions of the tensor
    */
-  func getDims() {
+  func getDims(): List<Int64> {
     return this.dims
   }
 
   /*
    * Return a string representing type of elements.
    */
-  func getType() {
+  func getType(): String {
     return T.getType()
   }
 
@@ -92,7 +104,7 @@ external class Tensor<T> where T <: Number<T> {
     var res = Tensor<Float64>(this.dims)
     let size = this.getSize()
     for (i in 0..size) {
-      res[i] = this[i].toFloat64()
+      res.set(i, this.get(i).toFloat64())
     }
     return res
   }
@@ -114,7 +126,7 @@ external class Tensor<T> where T <: Number<T> {
     for (i in 1..row) {
       if (a[i].size() != col) {
         throw IllegalArgumentException(
-	  "fromMatrix: column size mismatch, ${col} vs ${a[i].size()}.")
+      	  "fromMatrix: column size mismatch, ${col} vs ${a[i].size()}.")
       }
     }
     var res = Tensor<T>(row, col)
@@ -126,10 +138,17 @@ external class Tensor<T> where T <: Number<T> {
     return res
   }
 
+  func get(index: Int64): T {
+    return T.readFromPtr(this.ptr, index)
+  }
+  
   /*
-   * Access i'th element of the tensor.
+   * Access i'th element of a vector.
    */
   operator func [](index: Int64): T {
+    if (this.dims.size() != 1) {
+      throw IllegalArgumentException()
+    }
     return T.readFromPtr(this.ptr, index)
   }
 
@@ -157,10 +176,17 @@ external class Tensor<T> where T <: Number<T> {
     return T.readFromPtr(this.ptr, idx)
   }
 
+  func set(index: Int64, value: T): Unit {
+    T.writeToPtr(this.ptr, value, index)
+  }
+  
   /*
-   * Write i'th element of the tensor.
+   * Write i'th element of the vector.
    */
   operator func [](index: Int64, value: T): Unit {
+    if (this.dims.size() != 1) {
+      throw IllegalArgumentException()
+    }
     T.writeToPtr(this.ptr, value, index)
   }
 
@@ -188,6 +214,21 @@ external class Tensor<T> where T <: Number<T> {
     T.writeToPtr(this.ptr, value, idx)
   }
 
+  /*
+   * Obtain the i'th subtensor.
+   */
+  func subtensor(index: Int64): Tensor<T> {
+    if (this.dims.size() == 1) {
+      throw IllegalArgumentException("Calling subtensor on a tensor of dimension 1.")
+    }
+    var res = Tensor<T>(this.dims[1..])
+    let size = res.getSize()
+    for (i in 0..size) {
+      res.set(i, this.get(index*size + i))
+    }
+    return res
+  }
+
   ~init() {
     unsafe { free(this.ptr) }
   }
@@ -195,9 +236,8 @@ external class Tensor<T> where T <: Number<T> {
   func apply(f: (T) -> T): Tensor<T> {
     var res = Tensor<T>(this.dims)
     var size = this.getSize()
-    print("size = ${size}\n")
     for (i in 0..size) {
-      res[i] = f(this[i])
+      res.set(i, f(this.get(i)))
     }
     return res
   }
@@ -210,11 +250,11 @@ external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFlo
   }
   var size = a.getSize()
   for (i in 0..size) {
-    assertApproxEqual(a[i], b[i], atol:atol)
+    assertApproxEqual(a.get(i), b.get(i), atol:atol)
   }
 }
 
-external func linspace<T>(start: T, stop: T, num!:Int64 = 100) where T <: Float<T> {
+external func linspace<T>(start: T, stop: T, num!:Int64 = 100): Tensor<T> where T <: Float<T> {
   var res = Tensor<T>(num)
   var diff = (stop - start) / T.fromInt(num - 1)
   for (i in 0..num) {
@@ -281,15 +321,16 @@ external func testTensor() {
       }
     }
   }
-  for (i in 0..2) {
-    for (j in 0..2) {
-      for (k in 0..2) {
-        print("${a3[[i,j,k]]} ")
-      }
-      print("\n")
-    }
-    print("\n")
-  }
+  let a3_0 = a3.subtensor(0)
+  let a3_1 = a3.subtensor(1)
+  assertApproxEqual(a3_0, Tensor<Float32>.fromMatrix(
+    [[ 0.0,  1.0],
+     [10.0, 11.0]]
+  ))
+  assertApproxEqual(a3_1, Tensor<Float32>.fromMatrix(
+    [[100.0, 101.0],
+     [110.0, 111.0]]
+  ))
 
   var ls1 = linspace(Float64(0.0), 1.0, num:11)
   assertApproxEqual(ls1, Tensor.fromList(
