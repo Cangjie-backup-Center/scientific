@@ -22,3 +22,4 @@ and plotting. See the page :doc:`usage` for how to build the library.
    linear/linear
    stats/stats
    matplot/matplot
+   utils/utils
