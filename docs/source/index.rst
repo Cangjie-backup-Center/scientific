@@ -18,6 +18,7 @@ and plotting. See the page :doc:`usage` for how to build the library.
 
    usage
    numbers
+   special/special
    linear/linear
    stats/stats
    matplot/matplot
