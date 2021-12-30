@@ -7,7 +7,7 @@ Continuous distributions
 
    beta
    cauchy
-   chi2
+   chisq
    erlang
    exponential
    gamma
