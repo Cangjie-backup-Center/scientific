@@ -6,7 +6,7 @@ import linear.Tensor
 
 external func skew<T>(a: Tensor<T>): T where T <: Float<T> {
     if (!a.isVector()) {
-        throw IllegalArgumentException("mean: currently only support vectors.")
+        throw IllegalArgumentException("skew: currently only support vectors.")
     }
     let len = a.getSize()
     let m = mean(a)
