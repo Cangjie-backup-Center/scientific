@@ -1,74 +1,71 @@
 package linear
 
-foreign func dpofa(a: CPointer<Float64>, lda: IntNative, n: IntNative): IntNative
-foreign func dpodi(a: CPointer<Float64>, lda: IntNative, n: IntNative, det: CPointer<Float64>, job: IntNative): Unit
+import utils.assertEqual
 
-external func dpofa(a: Matrix): IntNative {
-  let lda = a.row
-  let n = a.col
-  let info = unsafe { dpofa(a.data, IntNative(lda), IntNative(n)) }
-  return info
+/* a is a pointer to Float64. */
+foreign func dpofa(a: Int64, lda: IntNative, n: IntNative): Int64
+
+/* a and det are pointers to Float64. */
+foreign func dpodi(a: Int64, lda: IntNative, n: IntNative, det: Int64, job: IntNative): Unit
+
+external func dpofa(a: Tensor<Float64>): Int64 {
+    if (!a.isMatrix()) {
+        throw IllegalArgumentException("dpofa: input should be a matrix.")
+    }
+
+    let lda = a.getRows()
+    let n = a.getCols()
+    let info = unsafe { dpofa(a.ptr, IntNative(lda), IntNative(n)) }
+    return info
 }
 
-external func dpodi(a:Matrix, det: FloatVector, job: Int64): Unit {
-  let lda = a.row
-  let n = a.col
-  unsafe { dpodi(a.data, IntNative(lda), IntNative(n), det.data, IntNative(job)) }
+external func dpodi(a: Tensor<Float64>, det: Tensor<Float64>, job: Int64): Unit {
+    if (!a.isMatrix()) {
+        throw IllegalArgumentException("dpofa: input should be a matrix.")
+    }
+
+    let lda = a.getRows()
+    let n = a.getCols()
+    unsafe { dpodi(a.ptr, IntNative(lda), IntNative(n), det.ptr, IntNative(job)) }
 }
 
 
 external func testDpodi() {
-  print("\n")
-  print("----DPODI test start----\n")
-  
-  let N: Int64 = 5
-  let LDA: Int64 = N
+    print("testDpodi\n")
+    
+    let N: Int64 = 5
+    let LDA: Int64 = N
 
-  var a = Matrix(LDA, N)
-  var det = FloatVector(N, Array<Float64>(N, { i => Float64(0.0) }))
+    var a = Tensor<Float64>(LDA, N)
+    var det = Tensor<Float64>(N, { i => Float64(0.0) })
 
-  /*
-    Set the matrix A.
-  */
-  for (i in 0..N) {
-    a[(i,i)] = 2.0
-    if(1 < i) {
-      a[(i,i-1)] = -1.0
+    /* Set the matrix A. */
+    for (i in 0..N) {
+        a[(i,i)] = 2.0
+        if (1 < i) {
+            a[(i,i-1)] = -1.0
+        }
+        if (i < N) {
+            a[(i,i+1)] = -1.0
+        }
     }
-    if(i < N) {
-      a[(i,i+1)] = -1.0
+
+    /* Factor the matrix. */
+    let info = dpofa(a)
+    assertEqual(info, 0)
+
+    /* Invert the matrix. */
+    let job: Int64 = 11
+    dpodi(a, det, job)
+
+    /* Compare the results. */
+    assertApproxEqual(det[0], 6.0)
+    assertApproxEqual(det[1], 0.0)
+    
+    var expected_first_row = Tensor<Float64>.fromList(
+        [0.833333, 0.666667, 0.500000, 0.333333, 0.166667]
+    )
+    for (i in 0..N) {
+        assertApproxEqual(a[(0,i)], expected_first_row[i], atol:1e-6)
     }
-  }
-
-  print("\n")
-  print("Factor the matrix.\n")
-
-  let info = dpofa(a)
-  
-  if(info != 0) {
-    print("Error, DPOFA returns INFO = ${info}\n")
-  }
-
-  /*
-    Invert the matrix.
-  */
-  print("\n")
-  print("Get the determinant and inverse\n")
-  let job: Int64 = 11
-  dpodi(a, det, job)
-
-  /*
-    Print the results.
-  */
-  print("\n")
-  print("Determinant = ${det[0]} *10^${det[1]}\n")
-  
-  print("\n")
-  print("First row of inverse:\n")
-  for (j in 0..N) {
-    print("  ${a[(0,j)]}")
-  }
-
-  print("\n")
-  print("----DPODI test end----\n")
 }

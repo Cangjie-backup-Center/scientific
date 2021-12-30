@@ -192,8 +192,9 @@ external class Tensor<T> where T <: Number<T> {
     if (this.dims.size() != index.size()) {
       throw IllegalArgumentException()
     }
-    var idx = index[0]
-    for (j in 1..index.size()) {
+    let d = index.size()
+    var idx:Int64 = index[d-1]
+    for (j in d-2..=0:-1) {
       idx = idx * this.dims[j] + index[j]
     }
     return T.readFromPtr(this.ptr, idx)
@@ -230,8 +231,9 @@ external class Tensor<T> where T <: Number<T> {
     if (this.dims.size() != index.size()) {
       throw IllegalArgumentException()
     }
-    var idx:Int64 = index[0]
-    for (j in 1..index.size()) {
+    let d = index.size()
+    var idx:Int64 = index[d-1]
+    for (j in d-2..=0:-1) {
       idx = idx * this.dims[j] + index[j]
     }
     T.writeToPtr(this.ptr, value, idx)
@@ -247,7 +249,7 @@ external class Tensor<T> where T <: Number<T> {
     var res = Tensor<T>(this.dims[1..])
     let size = res.getSize()
     for (i in 0..size) {
-      res.set(i, this.get(index*size + i))
+      res.set(i, this.get(i * this.dims[0] + index))
     }
     return res
   }
