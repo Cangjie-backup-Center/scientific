@@ -17,7 +17,7 @@ import stats.summary.testKurtosis
 import stats.random.*
 import stats.continuous.betaCDF
 import numbers.testNumbers
-import functions.testMean
+import stats.summary.testMean
 import linear.testTensor
 import linear.testDchdc
 import linear.testDchex
