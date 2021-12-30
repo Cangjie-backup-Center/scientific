@@ -194,6 +194,7 @@ extend Int64 <: Integer<Int64> {
 external interface Float<T> <: Number<T> {
   static func fromFloat(n: Float64): T
   static func abs(n: T): T
+  static func power(base: T, exponent: T): T
   operator func +(right: T): T
   operator func -(right: T): T
   operator func *(right: T): T
@@ -216,6 +217,10 @@ extend Float16 <: Float<Float16> {
 
   static func abs(n:Float16): Float16 {
     return mabs(n)
+  }
+
+  static func power(base: Float16, exponent: Float16): Float16 {
+    return pow(base, exponent)
   }
 
   static func getSize(): UInt64 {
@@ -260,6 +265,10 @@ extend Float32 <: Float<Float32> {
     return mabs(n)
   }
 
+  static func power(base: Float32, exponent: Float32): Float32 {
+    return pow(base, exponent)
+  }
+
   static func getSize(): UInt64 {
     return 4
   }
@@ -300,6 +309,10 @@ extend Float64 <: Float<Float64> {
 
   static func abs(n:Float64): Float64 {
     return mabs(n)
+  }
+
+  static func power(base: Float64, exponent: Float64): Float64 {
+    return pow(base, exponent)
   }
 
   static func getSize(): UInt64 {
@@ -371,6 +384,14 @@ func product<T>(a: Array<T>): T where T <: Float<T> {
   return res
 }
 
+func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
+  var res = T.fromFloat(0.0)
+  for (val in a) {
+    res = res + T.power(val, T.fromFloat(0.5))
+  }
+  return res
+}
+
 external func testNumbers() {
   print("${Int8.getSize()} ${Int16.getSize()} ${Int32.getSize()} ${Int64.getSize()}\n")
   print("${Float16.getSize()} ${Float32.getSize()} ${Float64.getSize()}\n")
@@ -386,6 +407,8 @@ external func testNumbers() {
   assertEqual(product(a2), Int64(24))
   assertApproxEqual(product(a3), Float32(24.0))
   assertApproxEqual(product(a4), Float64(24.0))
+  assertApproxEqual(sqrtsum(a3), Float32(6.14626), atol:Float32(1e-5))
+  assertApproxEqual(sqrtsum(a4), Float64(6.14626), atol:1e-5)
 
   var c1 = unsafe { malloc(1) }
   var ptr1 = c1.getAddress()
