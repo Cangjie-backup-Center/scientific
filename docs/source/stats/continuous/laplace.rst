@@ -25,10 +25,10 @@ Examples
 Methods
 -------
 
-============================================================== =================================
-Method                                                         Description
-============================================================== =================================
-laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64  Probability density function.
-laplaceCDF(x: Float64, lambda: Float64, mu: Float64): Float64  Cumulative distribution function.
-laplaceSample(lambda: Float64, mu: Float64): Float64           Random variates.
-============================================================== =================================
+=============================================================== =================================
+Method                                                          Description
+=============================================================== =================================
+laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64   Probability density function.
+laplaceCDF(x: Float64, lambda: Float64, mu: Float64): Float64   Cumulative distribution function.
+laplaceSample(r: Random, lambda: Float64, mu: Float64): Float64 Random variates.
+=============================================================== =================================

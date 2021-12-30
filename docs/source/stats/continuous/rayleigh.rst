@@ -24,9 +24,9 @@ Examples
 Methods
 -------
 
-================================================ =================================
-Method                                           Description
-================================================ =================================
-rayleighPDF(x: Float64, sigma: Float64): Float64 Probability density function.
-rayleighSample(sigma: Float64): Float64          Random variates.
-================================================ =================================
+================================================== =================================
+Method                                             Description
+================================================== =================================
+rayleighPDF(x: Float64, sigma: Float64): Float64   Probability density function.
+rayleighSample(r: Random, sigma: Float64): Float64 Random variates.
+================================================== =================================

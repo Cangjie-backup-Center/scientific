@@ -24,10 +24,10 @@ Examples
 Methods
 -------
 
-====================================== =================================
-Method                                 Description
-====================================== =================================
-geomPDF(p: Float64, x: Int64): Float64 Probability density function.
-geomCDF(p: Float64, x: Int64): Float64 Cumulative distribution function.
-geomSample(p: Float64): Int64          Random variates.
-====================================== =================================
+======================================== =================================
+Method                                   Description
+======================================== =================================
+geomPDF(p: Float64, x: Int64): Float64   Probability density function.
+geomCDF(p: Float64, x: Int64): Float64   Cumulative distribution function.
+geomSample(m: Random, p: Float64): Int64 Random variates.
+======================================== =================================

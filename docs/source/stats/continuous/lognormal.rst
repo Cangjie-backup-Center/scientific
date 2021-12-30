@@ -26,9 +26,9 @@ Examples
 Methods
 -------
 
-============================================================== =================================
-Method                                                         Description
-============================================================== =================================
-lognormalPDF(x: Float64, sigma: Float64, mu: Float64): Float64 Probability density function.
-lognormmalSample(sigma: Float64, mu: Float64): Float64         Random variates.
-============================================================== =================================
+================================================================= =================================
+Method                                                            Description
+================================================================= =================================
+lognormalPDF(x: Float64, sigma: Float64, mu: Float64): Float64    Probability density function.
+lognormmalSample(m: Random, sigma: Float64, mu: Float64): Float64 Random variates.
+================================================================= =================================
