@@ -1,73 +1,61 @@
 package linear
 
-foreign func dgefa(a: CPointer<Float64>, lda: IntNative, n: IntNative, ipvt: CPointer<IntNative>): IntNative
-foreign func dgesl(a: CPointer<Float64>, lda: IntNative, n: IntNative, ipvt: CPointer<IntNative>, b: CPointer<Float64>, job: IntNative): Unit
+import utils.assertEqual
 
-external func dgefa(a: Matrix, ipvt: IntVector): IntNative {
-  let lda = a.row
-  let n = a.col
-  
-  let info = unsafe { dgefa(a.data, IntNative(lda), IntNative(n), ipvt.data) }
-  return info
+/* a and ipvt are pointers to Float64 and Int64, respectively. */
+foreign func dgefa(a: Int64, lda: IntNative, n: IntNative, ipvt: Int64): Int64
+
+/* a and b are pointers to Float64, ipvt is a pointer to Int64. */
+foreign func dgesl(a: Int64, lda: IntNative, n: IntNative, ipvt: Int64, b: Int64, job: IntNative): Unit
+
+external func dgefa(a: Tensor<Float64>, ipvt: Tensor<Int64>): Int64 {
+    if (!a.isMatrix()) {
+        throw IllegalArgumentException("dgefa: input should be a matrix.")
+    }
+    let lda = a.getRows()
+    let n = a.getCols()
+    
+    let info = unsafe { dgefa(a.ptr, IntNative(lda), IntNative(n), ipvt.ptr) }
+    return info
 }
 
-external func dgesl(a: Matrix, b: FloatVector, ipvt: IntVector, job: Int64): Unit {
-  let lda = a.row
-  let n = a.col
-  unsafe { dgesl(a.data, IntNative(lda), IntNative(n), ipvt.data, b.data, IntNative(job)) }
+external func dgesl(a: Tensor<Float64>, b: Tensor<Float64>, ipvt: Tensor<Int64>, job: Int64): Unit {
+    if (!a.isMatrix()) {
+        throw IllegalArgumentException("dgesl: input a should be a matrix.")
+    }
+    if (!b.isVector()) {
+        throw IllegalArgumentException("dgesl: input b should be a vector.")
+    }
+    let lda = a.getRows()
+    let n = a.getCols()
+
+    unsafe { dgesl(a.ptr, IntNative(lda), IntNative(n), ipvt.ptr, b.ptr, IntNative(job)) }
 } 
 
 external func testDgesl() {
-  print("\n")
-  print("----DGESL test start----\n")
-  
-  let N: Int64 = 3
-  let LDA: Int64 = N
-  var arra = Array<Float64>([1.0, 4.0, 7.0, 2.0, 5.0, 8.0, 3.0, 6.0, 0.0])
-  var arrb = Array<Float64>([6.0, 15.0, 15.0])
-  var a = Matrix(LDA, N, arra)
-  var b = FloatVector(N, arrb)
-  var ipvt = IntVector(N, Array<IntNative>(N, { i => IntNative(0) }))
-  print("The matrix A:\n")
-  for (i in 0..N) {
-    for (j in 0..N) {
-      print(" ${a[(i,j)]}")
-    }
-    print("\n")
-  }
+    print("testDgesl\n")
+    
+    let N: Int64 = 3
+    var a: Tensor<Float64> = Tensor.fromMatrix(
+        [[1.0, 2.0, 3.0],
+         [4.0, 5.0, 6.0],
+         [7.0, 8.0, 0.0]]
+    )
 
-  print("The right hand side B:\n")
-  for (i in 0..N) {
-    print(" ${b[i]}")
-  }
+    var b: Tensor<Float64> = Tensor.fromList(
+        [6.0, 15.0, 15.0]
+    )
 
-  print("\n")
-  print("Factor the matrix.\n")
-  
-  let info = dgefa(a, ipvt)
-  
-  if(info != 0) {
-    print("DGEFA returned an error flag INFO = ${info}\n")
-  }
+    var ipvt = Tensor<Int64>(N, { i => Int64(0) })
 
-  /*
-    Solve the system.
-  */
-  let job: Int64 = 0
-  dgesl(a, b, ipvt, job)
+    /* Factor the matrix. */
+    let info = dgefa(a, ipvt)
+    assertEqual(info, 0)
 
-  print("\n")
-  print("DGESL returns the solution\n")
-  print("should be (1,1,1)\n")
-  print("\n")
+    /* Solve the system. */
+    let job: Int64 = 0
+    dgesl(a, b, ipvt, job)
 
-  for (i in 0..N) {
-    print(" ${b[i]}")
-  }
-
-
-  print("\n")
-  print("----DGESL test end----\n")
-
+    var expected: Tensor<Float64> = Tensor.fromList([1.0, 1.0, 1.0])
+    assertApproxEqual(b, expected)
 }
-

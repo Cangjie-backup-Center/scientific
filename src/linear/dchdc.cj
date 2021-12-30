@@ -35,8 +35,6 @@ external func testDchdc() {
     let info = dchdc(a)
     assertEqual(info, N)
 
-    a = a.transpose()
-
     /* Zero out the lower diagonal. */
     for (i in 1..N) {
         for (j in 0..i) {

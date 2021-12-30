@@ -9,7 +9,7 @@ foreign func dchex(a: Int64, ldr: IntNative, p: IntNative, k: IntNative, l: IntN
 
 external func dchex(a: Tensor<Float64>, k: Int64, l: Int64, job: Int64): Unit {
     if (!a.isMatrix()) {
-        throw IllegalArgumentException("dchdc: input should be a matrix.")
+        throw IllegalArgumentException("dchex: input should be a matrix.")
     }
     let ldr = a.getRows()
     let p = a.getCols()
@@ -42,8 +42,6 @@ external func testDchex() {
     let info = dchdc(a)
     assertEqual(info, N)
 
-    a = a.transpose()
-
     /* Zero out the lower diagonal. */
     for (i in 1..N) {
         for (j in 0..i) {
@@ -60,7 +58,6 @@ external func testDchex() {
     )
     assertApproxEqual(a, expected_factor, atol:1e-6)
 
-    a = a.transpose()
     /* Right circular shift columns L through K. */
     var job: Int64 = 1
     dchex(a, k, l, job)
@@ -68,7 +65,6 @@ external func testDchex() {
     /* Left circular shift columns K+1 through L. */
     job = 2
     dchex(a, k+1, l, job)
-    a = a.transpose()
 
     let expected_shift: Tensor<Float64> = Tensor.fromMatrix(
         [[1.414214, -0.707107, 0.000000, -0.707107, 0.000000],
