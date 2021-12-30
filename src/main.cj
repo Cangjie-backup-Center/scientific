@@ -4,7 +4,7 @@ import stats.discrete.testBinom
 import stats.discrete.testGeom
 import stats.discrete.testPoisson
 import stats.continuous.testBeta
-import stats.continuous.testChi
+import stats.continuous.testChisq
 import stats.continuous.testGamma
 import stats.continuous.testCauchy
 import stats.continuous.testErlang
@@ -50,7 +50,7 @@ func main() {
   testNormal()
   testBinom()
   testBeta()
-  testChi()
+  testChisq()
   testGamma()
   testCauchy()
   testErlang()
