@@ -4,7 +4,7 @@ import stats.discrete.testBinom
 import stats.discrete.testGeom
 import stats.discrete.testPoisson
 import stats.continuous.testBeta
-import stats.continuous.testChi
+import stats.continuous.testChisq
 import stats.continuous.testGamma
 import stats.continuous.testCauchy
 import stats.continuous.testErlang
@@ -19,6 +19,7 @@ import stats.random.*
 import stats.continuous.betaCDF
 import numbers.testNumbers
 import stats.summary.testMean
+import stats.summary.testVariance
 import linear.testTensor
 import linear.testDchdc
 import linear.testDchex
@@ -50,12 +51,13 @@ func main() {
   testNormal()
   testBinom()
   testBeta()
-  testChi()
+  testChisq()
   testGamma()
   testCauchy()
   testErlang()
   testNumbers()
   testMean()
+  testVariance()
   testExponential()
   testLaplace()
   testLognorm()

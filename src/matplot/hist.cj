@@ -235,13 +235,13 @@ external func testDistrib1() {
 
     let x3 = Tensor<Float64>(10000)
     for (i in 0..10000) {
-        x3[i] = Float64(chiSample(5.0))
+        x3[i] = Float64(chisqSample(5.0))
         if (x3[i] > 20.0) {
             x3[i] = 20.0
         }
     }
     let pdfx3 = linspace<Float64>(0.0, 20.0)
-    let pdfy3 = pdfx3.apply({ x => chiPDF(5.0, x) })
+    let pdfy3 = pdfx3.apply({ x => chisqPDF(5.0, x) })
     subplot(2, 3, 2)
     hist(x3, normalization_alg:Pdf)
     hold(true)
