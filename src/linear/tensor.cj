@@ -94,10 +94,33 @@ external class Tensor<T> where T <: Number<T> {
   }
 
   /*
+   * Obtain number of rows in a matrix.
+   */
+  func getRows(): Int64 {
+    return this.dims[0]
+  }
+
+  /*
+   * Obtain number of columns in a matrix.
+   */
+  func getCols(): Int64 {
+    return this.dims[1]
+  }
+
+  /*
    * Return a string representing type of elements.
    */
   func getType(): String {
     return T.getType()
+  }
+
+  func copy(): Tensor<T> {
+    var res = Tensor<T>(this.dims)
+    let size = this.getSize()
+    for (i in 0..size) {
+      res.set(i, this.get(i))
+    }
+    return res
   }
 
   func toFloat64(): Tensor<Float64> {
@@ -241,6 +264,22 @@ external class Tensor<T> where T <: Number<T> {
     }
     return res
   }
+
+  func transpose(): Tensor<T> {
+    if (!this.isMatrix()) {
+      throw IllegalArgumentException("transpose: input must be a matrix.")
+    }
+
+    let r = this.getRows()
+    let c = this.getCols()
+    var res = Tensor<T>(r, c)
+    for (i in 0..r) {
+      for (j in 0..c) {
+        res[(j,i)] = this[(i,j)]
+      }
+    }
+    return res
+  }
 }
 
 external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFloat(1e-7)): Unit
@@ -277,6 +316,26 @@ external func randn_trunc(m: Random, size: Int64, mean: Float64, std: Float64, s
     x[i] = truncNormalSampleFloat64(m, mean, std, start, end)
   }
   return x
+}
+
+func matprod<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+  if (a.getCols() != b.getRows()) {
+    throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
+  }
+
+  let r = a.getRows()
+  let c = b.getCols()
+  let n = a.getCols()
+  let res = Tensor<T>(r, c)
+  for (i in 0..r) {
+    for (j in 0..c) {
+      res[(i,j)] = T.fromInt(0)
+      for (k in 0..n) {
+        res[(i,j)] = res[(i,j)] + a[(i,k)] * b[(k,j)]
+      }
+    }
+  }
+  return res
 }
 
 external func testTensor() {

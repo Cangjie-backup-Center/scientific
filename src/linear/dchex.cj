@@ -1,148 +1,94 @@
 package linear
 
-foreign func dchex(a: CPointer<Float64>, ldr: IntNative, p: IntNative, k: IntNative, l: IntNative,
-                   z: CPointer<Float64>, ldz: IntNative, nz: IntNative, c: CPointer<Float64>, 
-                   s: CPointer<Float64>, job: IntNative): IntNative
+import utils.assertEqual
 
-external func dchex(a: Matrix, k: Int64, l: Int64, job: Int64): Unit {
-  let ldr = a.row
-  let p = a.col
-  let ldz = p
-  let nz = 1
-  var z = FloatVector(p)
+/* a, z, c, s are pointers to Float64. */
+foreign func dchex(a: Int64, ldr: IntNative, p: IntNative, k: IntNative, l: IntNative,
+                   z: Int64, ldz: IntNative, nz: IntNative, c: Int64, 
+                   s: Int64, job: IntNative): IntNative
 
-  for (i in 1..=p) {
-     z[i-1] = Float64(i)
-  }
-  let c = FloatVector(p, Array<Float64>(p, { i => Float64(0.0) }))
-  let s = FloatVector(p, Array<Float64>(p, { i => Float64(0.0) }))
-  unsafe { dchex(a.data, IntNative(ldr), IntNative(p), IntNative(k), IntNative(l), z.data, IntNative(ldz),
-                 IntNative(nz), c.data, s.data, IntNative(job)) }
+external func dchex(a: Tensor<Float64>, k: Int64, l: Int64, job: Int64): Unit {
+    if (!a.isMatrix()) {
+        throw IllegalArgumentException("dchdc: input should be a matrix.")
+    }
+    let ldr = a.getRows()
+    let p = a.getCols()
+    let ldz = p
+    let nz = 1
+    var z = Tensor<Float64>(p, { i => Float64(i+1) })
+    let c = Tensor<Float64>(p, { i => Float64(0.0) })
+    let s = Tensor<Float64>(p, { i => Float64(0.0) })
+    unsafe { dchex(a.ptr, IntNative(ldr), IntNative(p), IntNative(k), IntNative(l), z.ptr,
+                   IntNative(ldz), IntNative(nz), c.ptr, s.ptr, IntNative(job)) }
 }
 
 external func testDchex() {
-  print("\n")
-  print("----DCHEX test start----\n")
-  let N: Int64 = 5
-  let NZ: Int64 = 1
-  let LDA: Int64 = N
-  var a = Matrix(LDA, N)
+    print("testDchex\n")
+    let N: Int64 = 5
+    let NZ: Int64 = 1
+    var a: Tensor<Float64> = Tensor.fromMatrix(
+        [[ 2.0, -1.0,  0.0,  0.0,  0.0],
+        [-1.0,  2.0, -1.0,  0.0,  0.0],
+        [ 0.0, -1.0,  2.0, -1.0,  0.0],
+        [ 0.0,  0.0, -1.0,  2.0, -1.0],
+        [ 0.0,  0.0,  0.0, -1.0,  2.0]]
+    )
 
-  let k: Int64 = 1
-  let l: Int64 = 3
-  var z = FloatVector(N)
-  
-  /*
-    Set the values of the matrix A.
-  */
-  for (j in 0..N) {
-    for (i in 0..N) {
-      if (i == j-1) {
-        a[(i,j)] = -1.0
-      } else if (i == j) {
-        a[(i,j)] = 2.0
-      } else if (i == j+1) {
-        a[(i,j)] = -1.0
-      } else {
-        a[(i,j)] = 0.0
-      }
+    let k: Int64 = 1
+    let l: Int64 = 3
+    var z = FloatVector(N)
+
+    /* Decompose the matrix. */
+    let info = dchdc(a)
+    assertEqual(info, N)
+
+    a = a.transpose()
+
+    /* Zero out the lower diagonal. */
+    for (i in 1..N) {
+        for (j in 0..i) {
+            a[(i,j)] = 0.0
+        }
     }
-  }
-  
-  print("The matrix A:\n")
-  for (i in 0..N) {
-    for (j in 0..N) {
-      print(" ${a[(i,j)]}")
-    }
-    print("\n")
-  }
 
-  /*
-    Decompose the matrix.
-  */
-  print("Decompose the matrix.\n")
-  let info = dchdc(a)
-  if (info != N) {
-    print("DCHDC returned INFO = ${info}\n")
-    print("This means the matrix is not positive definite.\n")
-  }
+    let expected_factor: Tensor<Float64> = Tensor.fromMatrix(
+        [[1.414214, -0.707107, 0.000000, 0.000000, 0.000000],
+         [0.000000, 1.224745, -0.816497, 0.000000, 0.000000],
+         [0.000000, 0.000000, 1.154701, -0.866025, 0.000000],
+         [0.000000, 0.000000, 0.000000, 1.118034, -0.894427],
+         [0.000000, 0.000000, 0.000000, 0.000000, 1.095445]]
+    )
+    assertApproxEqual(a, expected_factor, atol:1e-6)
 
-  /*
-    Zero out the lower diagonal.
-  */
-  for (i in 1..N) {
-    for (j in 0..i) {
-      //a[(j,i)] = a[(i,j)]
-      a[(i,j)] = 0.0
-    }
-  }
+    a = a.transpose()
+    /* Right circular shift columns L through K. */
+    var job: Int64 = 1
+    dchex(a, k, l, job)
 
-  /*
-    Print the factorization.
-  */
-  print("\n")
-  print("The Cholesky factor U:\n")
-  print("\n")
-  for (i in 0..N) {
-    for (j in 0..N) {
-      print(" ${a[(i,j)]}")
-    }
-    print("\n")
-  }
+    /* Left circular shift columns K+1 through L. */
+    job = 2
+    dchex(a, k+1, l, job)
+    a = a.transpose()
 
-  /*
-    Right circular shift columns L through K.
-  */
-  print("\n")
-  print("Right circular shift columns K = ${k} through L = ${l}\n")
-  var job: Int64 = 1
+    let expected_shift: Tensor<Float64> = Tensor.fromMatrix(
+        [[1.414214, -0.707107, 0.000000, -0.707107, 0.000000],
+         [0.000000, -1.224745, 0.816497, 0.408248, -0.000000],
+         [0.000000, 0.000000, 1.154701, -0.288675, 0.000000],
+         [0.000000, 0.000000, 0.000000, 1.118034, -0.894427],
+         [0.000000, 0.000000, 0.000000, 0.000000, 1.095445]]
+    )
+    assertApproxEqual(a, expected_shift, atol:1e-6)
 
-  dchex(a, k, l, job)
-  /*
-    Left circular shift columns K+1 through L.
-  */
-  print("\n")
-  print("Left circular shift columns K+1 = ${k+1} through L = ${l}\n")
-  job = 2
-  dchex(a, k+1, l, job)
+    let b = a.transpose()
+    let c = matprod(b, a)
 
-  /*
-    Print the factorization.
-  */
-  print("\n")
-  print("The Shifted Cholesky factor U:\n")
-  print("\n")
-  //let att = a.transpose()
-  for (i in 0..N) {
-    for (j in 0..N) {
-      print(" ${a[(i,j)]}")
-    }
-    print("\n")
-  }
+    var expected_prod: Tensor<Float64> = Tensor.fromMatrix(
+        [[ 2.0, -1.0,  0.0, -1.0,  0.0],
+         [-1.0,  2.0, -1.0,  0.0,  0.0],
+         [ 0.0, -1.0,  2.0,  0.0,  0.0],
+         [-1.0,  0.0,  0.0,  2.0, -1.0],
+         [ 0.0,  0.0,  0.0, -1.0,  2.0]]
+    )
 
-  /*
-    Compute the Cholesky product.
-  */
-  let c = a.transpose()
-  print("transpose of a:\n")
-  for (i in 0..N) {
-    for (j in 0..N) {
-      print(" ${c[(i,j)]}")
-    }
-    print("\n")
-  }
-
-  let cc = c * a
-  print("\n")
-  print("The Shifted product U' * U:\n")
-  print("\n")
-  for (i in 0..N) {
-    for (j in 0..N) {
-      print(" ${cc[(i,j)]}")
-    }
-    print("\n")
-  }
-
-  print("\n")
-  print("----DCHEX test end----\n")
+    assertApproxEqual(c, expected_prod, atol:1e-6)
 }
