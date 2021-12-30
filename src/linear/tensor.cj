@@ -12,6 +12,7 @@ import utils.assertEqual
 import numbers.assertApproxEqual
 import utils.AssertionException
 
+foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: Int64): Unit
 
 external class Tensor<T> where T <: Number<T> {

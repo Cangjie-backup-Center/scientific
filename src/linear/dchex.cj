@@ -36,7 +36,6 @@ external func testDchex() {
 
     let k: Int64 = 1
     let l: Int64 = 3
-    var z = FloatVector(N)
 
     /* Decompose the matrix. */
     let info = dchdc(a)
