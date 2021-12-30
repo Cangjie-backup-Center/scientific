@@ -28,7 +28,7 @@ external func poissonCDF(lambda: Float64, x: Int64) : Float64{
 /*
  * Sampling from the poisson distribution
  */
-external func poissonSampleUInt64(k: Float64): Int64{
+external func poissonSample(m: Random, k: Float64): Int64{
 
   var a: Float64 = exp(-k)
   var b: Float64 = 1.0
@@ -37,7 +37,7 @@ external func poissonSampleUInt64(k: Float64): Int64{
   var i: Int64 = 0
 
   do {
-    u = uniformSample() //u为0-1之间的随机数
+    u = uniformSample(m) //u为0-1之间的随机数
     b *= u
     i++
   } while (b >= a)
@@ -86,10 +86,10 @@ external func testPoisson() {
 }
 
 
-external func testSamplePoisson() {
-  // Test for sampling from Poisson distribution
-  print("poisson sample test:\n")
-  for(i in 0..10) {
-    print("Poissin distribution sample: poissonSampleUInt64(2.0) = ${poissonSampleUInt64(2.0)}\n")
-  }
-}
+// external func testSamplePoisson() {
+//   // Test for sampling from Poisson distribution
+//   print("poisson sample test:\n")
+//   for(i in 0..10) {
+//     print("Poissin distribution sample: poissonSample(2.0) = ${poissonSample(2.0)}\n")
+//   }
+// }

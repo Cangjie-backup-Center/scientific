@@ -7,6 +7,7 @@ import linear.randn_trunc
 import stats.random.Random
 import stats.normal.truncNormalPDF
 import stats.continuous.*
+import stats.discrete.*
 
 /* x is a pointer. */
 foreign func c_hist(x: Int64, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
@@ -198,7 +199,8 @@ external func testTruncNormal() {
 external func testDistrib1() {
     var m: Random = Random()
     m.setSeed(0)
-
+    clear()
+    
     let x1 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x1[i] = Float64(betaSample(2.0, 5.0))
@@ -210,6 +212,7 @@ external func testDistrib1() {
     hold(true)
     plot(pdfx1, pdfy1).line_width(2.0)
     title("beta: α = 2.0, β = 5.0")
+
 
     let x2 = Tensor<Float64>(10000)
     for (i in 0..10000) {
@@ -229,6 +232,7 @@ external func testDistrib1() {
     plot(pdfx2, pdfy2).line_width(2.0)
     title("cauchy: t = 0, s = 1")
 
+
     let x3 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x3[i] = Float64(chiSample(5.0))
@@ -242,8 +246,167 @@ external func testDistrib1() {
     hist(x3, normalization_alg:Pdf)
     hold(true)
     plot(pdfx3, pdfy3).line_width(2.0)
-    title("chi: df = 5")
+    title("chi: df = 5.0")
+
+
+    let x4 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x4[i] = Float64(erlangSample(m, 7, 0.5))
+        // if (x3[i] > 20.0) {
+        //     x3[i] = 20.0
+        // }
+    }
+    let pdfx4 = linspace<Float64>(0.0, 8.0)
+    let pdfy4 = pdfx4.apply({ x => erlangPDF(x, 7, 0.5) })
+    subplot(2, 3, 3)
+    hist(x4, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx4, pdfy4).line_width(2.0)
+    title("erlang: m = 7, beta = 0.5")
+
+
+    
+    let x5 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x5[i] = Float64(exponentialSample(m, 2.0))
+        // if (x3[i] > 20.0) {
+        //     x3[i] = 20.0
+        // }
+    }
+    let pdfx5 = linspace<Float64>(0.0, 4.0)
+    let pdfy5 = pdfx5.apply({ x => exponentialPDF(x, 2.0) })
+    subplot(2, 3, 4)
+    hist(x5, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx5, pdfy5).line_width(2.0)
+    title("exponential: lambda = 2.0")
+
+
+
+    let x6 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x6[i] = Float64(gamSample(7.5, 1.0))
+        // if (x3[i] > 20.0) {
+        //     x3[i] = 20.0
+        // }
+    }
+    let pdfx6 = linspace<Float64>(0.0, 20.0)
+    let pdfy6 = pdfx6.apply({ x => gammaPDF(x, 7.5, 1.0) })
+    subplot(2, 3, 5)
+    hist(x6, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx6, pdfy6).line_width(2.0)
+    title("gamma: alpha = 7.5, thita = 1.0")
+
 
     save("./tests/imgs/histogram/distributions1.svg", "svg")
     show()
-}
+} 
+
+external func testDistrib2() {
+    var m: Random = Random()
+    m.setSeed(0)
+    clear()
+  
+    let x1 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x1[i] = Float64(laplaceSample(m, 4.0, 0.0))
+        if (x1[i] > 20.0) {
+            x1[i] = 20.0
+        }
+        if (x1[i] < -20.0) {
+            x1[i] = -20.0
+        }
+    }
+
+    let pdfx1 = linspace<Float64>(-20.0, 20.0)
+    let pdfy1 = pdfx1.apply({ x => laplacePDF(x, 4.0, 0.0) })
+    subplot(2, 3, 0)
+    hist(x1, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx1, pdfy1).line_width(2.0)
+    title("laplace: lambda = 4.0, mu = 0.0")
+
+
+    let x2 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x2[i] = lognormSample(m, 0.0, 1.0)
+        if (x2[i] > 15.0) {
+            x2[i] = 15.0
+        }
+    }
+    let pdfx2 = linspace<Float64>(0.0, 5.0)
+    let pdfy2 = pdfx2.apply({ x => lognormPDF(x, 0.0, 1.0) })
+    subplot(2, 3, 1)
+    hist(x2, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx2, pdfy2).line_width(2.0)
+    title("lognorm: mu = 0.0, sigma = 1.0")
+
+
+    let x3 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x3[i] = Float64(rayleighSample(m, 0.5))
+        // if (x3[i] > 20.0) {
+        //     x3[i] = 20.0
+        // }
+    }
+    let pdfx3 = linspace<Float64>(0.0, 3.0)
+    let pdfy3 = pdfx3.apply({ x => rayleighPDF(x, 0.5) })
+    subplot(2, 3, 2)
+    hist(x3, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx3, pdfy3).line_width(2.0)
+    title("rayleigh: sigma = 0.5")
+
+
+    let x4 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x4[i] = Float64(binomSample(m, 0.2, 40))
+    }
+    let pdfx4 = linspace<Float64>(0.0, 40.0, num: 40)
+    let pdfy4 = pdfx4.apply({ x => binomPDF(Int64(x), 40, 0.2) })
+    subplot(2, 3, 3)
+    hist(x4, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx4, pdfy4).line_width(2.0)
+    title("binom: n = 40, p = 0.2")
+
+
+    
+    let x5 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x5[i] = Float64(geomSample(m, 0.2))
+        if (x5[i] > 25.0) {
+            x5[i] = 25.0
+        }
+    }
+    let pdfx5 = linspace<Float64>(0.0, 20.0, num: 20)
+    let pdfy5 = pdfx5.apply({ x => geomPDF(0.2, Int64(x)) })
+    subplot(2, 3, 4)
+    hist(x5, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx5, pdfy5).line_width(2.0)
+    title("geom: p = 0.2")
+
+
+
+    let x6 = Tensor<Float64>(10000)
+    for (i in 0..10000) {
+        x6[i] = Float64(poissonSample(m, 5.0))
+        // if (x3[i] > 20.0) {
+        //     x3[i] = 20.0
+        // }
+    }
+    let pdfx6 = linspace<Float64>(0.0, 20.0, num: 20)
+    let pdfy6 = pdfx6.apply({ x => poissonPDF(5.0, Int64(x)) })
+    subplot(2, 3, 5)
+    hist(x6, normalization_alg:Pdf)
+    hold(true)
+    plot(pdfx6, pdfy6).line_width(2.0)
+    title("poisson: lambda = 5.0")
+
+
+    save("./tests/imgs/histogram/distributions2.svg", "svg")
+    show()
+} 

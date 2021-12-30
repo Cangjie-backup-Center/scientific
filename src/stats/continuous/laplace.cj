@@ -5,7 +5,7 @@ import stats.utils.*
 /*
  * Probability density function for laplace distribution
  */
-func laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64 {
+external func laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64 {
   return 1.0 / (2.0 * lambda) * pow(E64, -abs(x - mu) / lambda)
 }
 
@@ -13,7 +13,7 @@ func laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64 {
 /*
  * Cumulative density function for laplace distribution
  */
-func laplaceCDF(x: Float64, lambda: Float64, mu: Float64): Float64{
+external func laplaceCDF(x: Float64, lambda: Float64, mu: Float64): Float64{
   if(x < mu) {
     return 0.5 * exp((x - mu) / lambda)
   } else {
@@ -37,9 +37,9 @@ func laplaceCDF(x: Float64, lambda: Float64, mu: Float64): Float64{
 /*
  * Sampling from the laplace distribution
  */
-external func laplaceSample(lambda: Float64, mu: Float64): Float64{
-  var u1 = uniformSample()
-  var u2 = uniformSample()
+external func laplaceSample(m: Random, lambda: Float64, mu: Float64): Float64{
+  var u1 = uniformSample(m)
+  var u2 = uniformSample(m)
   var x: Float64 = 0.0
   if (u1 <= 0.5) {
     x = -lambda * log(1.0 - u2)
@@ -68,10 +68,12 @@ external func testLaplace() {
 
 }
 
-external func testSampleLaplace() {
-  // Test for sampling from Laplace distribution
-  print("laplace sample test:\n")
-  for(i in 0..10) {
-    print("Laplace distribution sample: laplaceSample(1.0, 0.0) = ${laplaceSample(1.0, 0.0)}")
-  }
-}
+// external func testSampleLaplace() {
+//   // Test for sampling from Laplace distribution
+//   print("laplace sample test:\n")
+//   var r: Random = Random()
+//   r.setSeed(2)
+//   for(i in 0..10) {
+//     print("Laplace distribution sample: laplaceSample(1.0, 0.0) = ${laplaceSample(r, 1.0, 0.0)}")
+//   }
+// }

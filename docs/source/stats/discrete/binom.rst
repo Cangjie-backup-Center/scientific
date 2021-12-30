@@ -25,10 +25,10 @@ Examples
 Methods
 -------
 
-================================================= =================================
-Method                                            Description
-================================================= =================================
-binomPDF(k: Int64, n: Int64, p: Float64): Float64 Probability density function.
-binomCDF(x: Int64, n: Int64, p: Float64): Float64 Cumulative distribution function.
-binomSample(p: Float64, n: Int64): Int64          Random variates.
-================================================= =================================
+=================================================== =================================
+Method                                              Description
+=================================================== =================================
+binomPDF(k: Int64, n: Int64, p: Float64): Float64   Probability density function.
+binomCDF(x: Int64, n: Int64, p: Float64): Float64   Cumulative distribution function.
+binomSample(m: Random, p: Float64, n: Int64): Int64 Random variates.
+=================================================== =================================

@@ -53,3 +53,17 @@ html_theme = 'alabaster'
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
+
+# For building pdf.
+latex_engine = 'xelatex'
+latex_use_xindy = False
+latex_elements = {
+   'preamble': '\\usepackage[UTF8]{ctex}\n',
+   'papersize': 'a4paper',
+   'pointsize': '10pt',
+}
+extensions = ['sphinx.ext.autodoc','sphinx.ext.imgmath']
+latex_toplevel_sectioning = None
+latex_domain_indices = True
+latex_show_pagerefs = False
+master_doc = 'index'

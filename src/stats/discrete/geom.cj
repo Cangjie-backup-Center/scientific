@@ -30,13 +30,13 @@ external func geomCDF(p: Float64, x: Int64) : Float64{
 /*
  * Sampling from the geom distribution
  */
-external func geomSampleUInt64(p: Float64): Int64{
+external func geomSample(m: Random, p: Float64): Int64{
   var ans = 0
   var u:Float64 = 0.0
   do {
-    u = uniformSample()  //0-1之间随机数
+    u = uniformSample(m)  //0-1之间随机数
     ans++
-  } while (u < p)
+  } while (u > p)
 
   return ans
 }
@@ -60,10 +60,10 @@ external func testGeom() {
 }
 
 
-external func testSampleGeom() {
-  //几何分布取样测试
-  print("geom sample test:\n")
-  for(i in 0..10) {
-    print("Geom distribution sample: geomSampleUInt64(0.2) = ${geomSampleUInt64(0.2)}\n")
-  }
-}
+// external func testSampleGeom() {
+//   //几何分布取样测试
+//   print("geom sample test:\n")
+//   for(i in 0..10) {
+//     print("Geom distribution sample: geomSample(0.2) = ${geomSample(0.2)}\n")
+//   }
+// }

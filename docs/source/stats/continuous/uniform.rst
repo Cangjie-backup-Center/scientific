@@ -28,6 +28,6 @@ Methods
 ==================================================================== =================================
 Method                                                               Description
 ==================================================================== =================================
-uniformSample(): Float64                                             Random variates.
+uniformSample(m: Random): Float64                                             Random variates.
 nextUniformFloat64(m: Random, start: Float64, end: Float64): Float64 Random variates between start, end.
 ==================================================================== =================================

@@ -28,5 +28,5 @@ Method                                         Description
 ============================================== =================================
 poissonPDF(lambda: Float64, x: Int64): Float64 Probability density function.
 poissonCDF(lambda: Float64, x: Int64): Float64 Cumulative distribution function.
-poissonSample(k: Float64): Int64               Random variates.
+poissonSample(m: Random, k: Float64): Int64    Random variates.
 ============================================== =================================

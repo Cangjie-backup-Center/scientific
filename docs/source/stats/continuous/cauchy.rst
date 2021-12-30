@@ -22,10 +22,10 @@ Examples
 Methods
 -------
 
-======================================================= =================================
-Method                                                  Description
-======================================================= =================================
-cauchyPDF(x: Float64, a: Float64, b: Float64): Float64  Probability density function.
-cauchyCDF(x: Float64, a: Float64, b: Float64): Float64  Cumulative distribution function.
-cauchySample(a: Float64, b: Float64): Float64           Random variates.
-======================================================= =================================
+========================================================  =================================
+Method                                                    Description
+========================================================  =================================
+cauchyPDF(x: Float64, a: Float64, b: Float64): Float64    Probability density function.
+cauchyCDF(x: Float64, a: Float64, b: Float64): Float64    Cumulative distribution function.
+cauchySample(r: Random, a: Float64, b: Float64): Float64  Random variates.
+========================================================  =================================

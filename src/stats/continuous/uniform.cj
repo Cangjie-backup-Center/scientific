@@ -8,13 +8,8 @@ import stats.utils.*
 /**
 *这个或许直接可以用nextDouble替代？
 */
-external func uniformSample(): Float64 {
-
-  var r: Random = Random()
-  var seed:UInt32 = UInt32(Time.now().nanosecond())
-  r.setSeed(seed)
-  return Float64(r.next32()) / 4294967295.0
-
+external func uniformSample(m: Random): Float64 {
+  return Float64(m.next32()) / 4294967295.0
 }
 
 

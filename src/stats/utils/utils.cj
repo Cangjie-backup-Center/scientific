@@ -10,6 +10,11 @@ external func fac(n: Int64) {
 }
 
 //Calculating combination number
+/* 很可能溢出，需要优化 */
 external func comb(n: Int64, m: Int64) {
-  return fac(n) / fac(n - m) / fac(m)
+  var ans = 1
+  for(i in 1..(m + 1)) {
+    ans = ans * (n - m + i) / i
+  }
+  return ans
 }
