@@ -443,7 +443,7 @@ external func testTensorLarge() {
     let start = Time.now()
     let c = matprod(a, b)
     let exectime = Time.since(start)
-    let ms = Float64(exectime.microseconds()) / 1000000.0
-    print("Dimension ${dim}, time taken: ${ms}\n")
+    let ms = Float64(exectime.microseconds()) / 1000.0
+    print("Dimension ${dim}, time taken: ${ms} ms\n")
   }
 }

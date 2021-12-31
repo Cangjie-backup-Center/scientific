@@ -23,28 +23,34 @@ Cangjie code:
         let start = Time.now()
         let c = matprod(a, b)
         let exectime = Time.since(start)
-        let ms = Float64(exectime.microseconds()) / 1000000.0
-        print("Dimension ${dim}, time taken: ${ms}\n")
+        let ms = Float64(exectime.microseconds()) / 1000.0
+        print("Dimension ${dim}, time taken: ${ms} ms\n")
     }
 
 Numpy code:
 
 ::
 
+    print("Multiplication of two matrices")
     dims = [100, 200, 300, 400, 500]
     for dim in dims:
-        a = np.random.randn(dim, dim)
-        b = np.random.randn(dim, dim)
-        %timeit c = a * b
+        total_ms = 0.0
+        repeat = 1000 if dim <= 200 else 100
+        for _ in range(repeat):
+            a = np.random.randn(dim, dim)
+            b = np.random.randn(dim, dim)
+            total_ms += timeit(lambda: np.dot(a, b), number=1) * 1000
+        avg_ms = total_ms / repeat
+        print("dim = %d: %.3f ms" % (dim, avg_ms))
 
 ==============  =============  ===========
 Size of matrix  Cangjie (ms)   Numpy (ms)
 ==============  =============  ===========
-100             110            0.004
-200             924            0.018
-300             4130           0.038
-400             9582           0.389
-500             18414          0.613
+100             175            1.472
+200             1428           9.372
+300             4717           25.093
+400             9886           59.589
+500             18178          122.820
 ==============  =============  ===========
 
 It can be seen that the Cangjie version is much slower.
@@ -60,33 +66,39 @@ Cangjie code:
 
 ::
 
-    let m = Random()
-    m.setSeed(2)
-
     print("Solution of linear systems\n")
     let dims = [100, 200, 300, 400, 500]
     let job: Int64 = 0
+    let repeat = 100
+    var total_ms = 0.0
     for (dim in dims) {
-        let a = randn(m, dim, dim, 0.0, 1.0)
-        let b = randn(m, dim, 0.0, 1.0)
-        var ipvt = Tensor<Int64>(dim, { i => Int64(0) })
-
-        let start = Time.now()
-        dgesl(a, b, ipvt, job)
-        let exectime = Time.since(start)
-        let ms = Float64(exectime.microseconds()) / 1000000.0
-        print("Dimension ${dim}, time taken: ${ms}\n")
+        for (i in 0..repeat) {
+            let a = randn(m, dim, dim, 0.0, 1.0)
+            let b = randn(m, dim, 0.0, 1.0)
+            var ipvt = Tensor<Int64>(dim, { i => Int64(0) })
+            let start = Time.now()
+            dgesl(a, b, ipvt, job)
+            let exectime = Time.since(start)
+            total_ms += Float64(exectime.microseconds()) / 1000.0
+        }
+        let avg_ms = total_ms / Float64(repeat)
+        print("Dimension ${dim}, time taken: ${avg_ms} ms\n")
     }
 
 Numpy code:
 
 ::
 
-    dims = [100, 200, 300, 400, 500]
+    print("Solution of a linear system")
     for dim in dims:
-        a = np.random.randn(dim, dim)
-        b = np.random.randn(dim, dim)
-        %timeit c = np.linalg.solve(a, b)
+        total_ms = 0.0
+        repeat = 100
+        for _ in range(repeat):
+            a = np.random.randn(dim, dim)
+            b = np.random.randn(dim)
+            total_ms += timeit(lambda: np.linalg.solve(a, b), number=1) * 1000
+        avg_ms = total_ms / repeat
+        print("dim = %d: %.3f ms" % (dim, avg_ms))
 
 ==============  =============  ==========
 Size of matrix  Cangjie (ms)   Numpy (ms)
