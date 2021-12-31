@@ -20,6 +20,7 @@ import stats.continuous.betaCDF
 import numbers.testNumbers
 import stats.summary.testMean
 import stats.summary.testVariance
+import stats.summary.testCovariance
 import linear.testTensor
 import linear.testDchdc
 import linear.testDchex
@@ -58,6 +59,7 @@ func main() {
   testNumbers()
   testMean()
   testVariance()
+  testCovariance()
   testExponential()
   testLaplace()
   testLognorm()

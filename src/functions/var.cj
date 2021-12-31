@@ -2,7 +2,6 @@ package functions
 from std import math.*
 
 import numbers.Float
-import utils.assertApproxEqual
 
 /**
  * 返回数组 Arr 的 var 方差值
