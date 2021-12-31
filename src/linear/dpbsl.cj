@@ -29,7 +29,7 @@ external func dpbsl(a: Tensor<Float64>, m: Int64, b: Tensor<Float64>): Unit {
 }
 
 external func testDpbsl(){
-    print("testDpbsl\n")
+    print("    - testDpbsl\n")
     
     let N: Int64 = 10
     let LDA: Int64 = 2

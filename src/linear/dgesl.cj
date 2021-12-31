@@ -33,7 +33,7 @@ external func dgesl(a: Tensor<Float64>, b: Tensor<Float64>, ipvt: Tensor<Int64>,
 } 
 
 external func testDgesl() {
-    print("testDgesl\n")
+    print("    - testDgesl\n")
     
     let N: Int64 = 3
     var a: Tensor<Float64> = Tensor.fromMatrix(

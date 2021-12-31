@@ -77,19 +77,10 @@ external func testPoisson() {
   // print("poissonPDF(2.0, 5) = ${poissonPDF(2.0, 5)}\n")
 
   // Test for CDF of Poisson distribution
-  print("poissonCDF test:\n")
+  print("    - testPoisson\n")
   assertApproxEqual(poissonCDF(2.0, 1), 0.40600584970983794, atol:1e-13)
   assertApproxEqual(poissonCDF(2.0, 2), 0.6766764161830634,  atol:1e-13)
   assertApproxEqual(poissonCDF(2.0, 3), 0.857123460498547,   atol:1e-13)
   assertApproxEqual(poissonCDF(2.0, 4), 0.9473469826562889,  atol:1e-13)
   assertApproxEqual(poissonCDF(2.0, 5), 0.9834363915193856,  atol:1e-13)
 }
-
-
-// external func testSamplePoisson() {
-//   // Test for sampling from Poisson distribution
-//   print("poisson sample test:\n")
-//   for(i in 0..10) {
-//     print("Poissin distribution sample: poissonSample(2.0) = ${poissonSample(2.0)}\n")
-//   }
-// }

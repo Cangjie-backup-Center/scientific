@@ -58,7 +58,7 @@ external record Random {
 
 external func testRandom() {
   // Test random
-  print("begin Random test\n")
+  print("  + testRandom\n")
   /**
   * import numpy as np
   * np.random.seed(2)
@@ -73,5 +73,4 @@ external func testRandom() {
     let y: Float64 = m.nextDouble()
     assertApproxEqual(y, xs[i], atol:1e-6)
   }
-  print("finish Random test\n")
 }

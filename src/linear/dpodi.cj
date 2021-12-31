@@ -31,7 +31,7 @@ external func dpodi(a: Tensor<Float64>, det: Tensor<Float64>, job: Int64): Unit 
 
 
 external func testDpodi() {
-    print("testDpodi\n")
+    print("    - testDpodi\n")
     
     let N: Int64 = 5
     let LDA: Int64 = N

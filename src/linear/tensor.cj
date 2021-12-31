@@ -342,6 +342,8 @@ func matprod<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
 }
 
 external func testTensor() {
+  print("  + testTensor\n")
+
   var a1 = Tensor<Float32>(10)
   var a2 = Tensor<Float64>(5, 5)
   var a3 = Tensor<Float32>([2, 2, 2])

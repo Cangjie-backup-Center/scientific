@@ -13,7 +13,7 @@ external func dpbdi(a: Tensor<Float64>, m: Int64, det: Tensor<Float64>): Unit {
 }
 
 external func testDpbdi() {
-    print("testDpbdi\n")
+    print("    - testDpbdi\n")
 
     let N_MAX: Int64 = 128
     let LDA: Int64 = 2

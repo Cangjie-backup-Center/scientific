@@ -410,8 +410,8 @@ func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
 }
 
 external func testNumbers() {
-  print("${Int8.getSize()} ${Int16.getSize()} ${Int32.getSize()} ${Int64.getSize()}\n")
-  print("${Float16.getSize()} ${Float32.getSize()} ${Float64.getSize()}\n")
+  print("  + testNumbers\n")
+
   let a1 = Array<Int32>([1, 2, 3, 4])
   let a2 = Array<Int64>([1, 2, 3, 4])
   let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])

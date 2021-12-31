@@ -1,4 +1,3 @@
-// import Random.*
 import stats.normal.testNormal
 import stats.discrete.testBinom
 import stats.discrete.testGeom
@@ -33,32 +32,42 @@ import matplot.testDistrib
 
 
 func main() {
+  print("* Test foundations\n")
+  testNumbers()
+  testTensor()
+
+  print("* Test distributions\n")
+  testRandom()
+
+  print("  + Test continuous distributions\n")
   testNormal()
-  testBinom()
   testBeta()
   testChisq()
   testGamma()
   testCauchy()
   testErlang()
-  testNumbers()
+  testExponential()
+  testLaplace()
+  testLognorm()
+  testRayleigh()
+
+  print("  + Test discrete distributions\n")
+  testBinom()
+  testGeom()
+  testPoisson()
 
   print("* Test summary statistics\n")
   testSummaryBasic()
   testSummaryOrder()
   testSkew()
   testKurtosis()
-  testExponential()
-  testLaplace()
-  testLognorm()
-  testRayleigh()
-  testGeom()
-  testPoisson()
-  testRandom()
+
+  print("* Test linear algebra\n")
+  print("  + Test LAPACK functions\n")
   testDchdc()
   testDchex()
   testDpbsl()
   testDpbdi()
-  testTensor()
   testDgesl()
   testDpodi()
 

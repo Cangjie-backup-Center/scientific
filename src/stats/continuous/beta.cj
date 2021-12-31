@@ -174,27 +174,22 @@ external func testBeta() {
   print(beta.ppf(0.9, 1, 2))
 
 */
-  print("begin BetaPDF test\n")
+  print("    - testBeta\n")
   assertApproxEqual(betaPDF(0.1, 1.0, 2.0), 1.7999999999999998,  atol:1e-13)
   assertApproxEqual(betaPDF(0.3, 1.0, 2.0), 1.4000000000000001,  atol:1e-13)
   assertApproxEqual(betaPDF(0.5, 1.0, 2.0), 1.0               ,  atol:1e-13)
   assertApproxEqual(betaPDF(0.7, 1.0, 2.0), 0.6000000000000001,  atol:1e-13)
   assertApproxEqual(betaPDF(0.9, 1.0, 2.0), 0.19999999999999998, atol:1e-13)
-  print("BetaPDF test end\n")
 
-  print("begin BetaCDF test\n")
   assertApproxEqual(betaCDF(0.1, 1.0, 2.0), 0.19,                atol:1e-13)
   assertApproxEqual(betaCDF(0.3, 1.0, 2.0), 0.51,                atol:1e-13)
   assertApproxEqual(betaCDF(0.5, 1.0, 2.0), 0.75              ,  atol:1e-13)
   assertApproxEqual(betaCDF(0.7, 1.0, 2.0), 0.9099999999999999,  atol:1e-13)
   assertApproxEqual(betaCDF(0.9, 1.0, 2.0), 0.99,                atol:1e-13)
-  print("BetaCDF test end\n")
 
-  print("begin BetaPPF test\n")
   assertApproxEqual(betaPPF(0.1, 1.0, 2.0), 0.051316701949486204, atol:1e-6)
   assertApproxEqual(betaPPF(0.3, 1.0, 2.0), 0.16333997346592444,  atol:1e-6)
   assertApproxEqual(betaPPF(0.5, 1.0, 2.0), 0.2928932188134525,   atol:1e-6)
   assertApproxEqual(betaPPF(0.7, 1.0, 2.0), 0.45227744249483387,  atol:1e-6)
   assertApproxEqual(betaPPF(0.9, 1.0, 2.0), 0.683772233983162,    atol:1e-6)
-  print("BetaPPF test end\n")
 }

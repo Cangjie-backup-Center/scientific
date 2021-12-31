@@ -23,7 +23,7 @@ external func dchex(a: Tensor<Float64>, k: Int64, l: Int64, job: Int64): Unit {
 }
 
 external func testDchex() {
-    print("testDchex\n")
+    print("    - testDchex\n")
     let N: Int64 = 5
     let NZ: Int64 = 1
     var a: Tensor<Float64> = Tensor.fromMatrix(

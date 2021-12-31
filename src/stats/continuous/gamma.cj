@@ -108,28 +108,22 @@ external func gamSample(alpha:Float32, beta:Float32): Float32
 }
 
 external func testGamma() {
-  print("begin gammaPDF test\n")
+  print("    - testGamma\n")
   assertApproxEqual(gammaPDF(1.0, 4.0, 1.0), 0.06131324019524039,  atol:1e-13)
   assertApproxEqual(gammaPDF(3.0, 4.0, 1.0), 0.22404180765538775,  atol:1e-13)
   assertApproxEqual(gammaPDF(5.0, 4.0, 1.0), 0.1403738958142805,   atol:1e-13)
   assertApproxEqual(gammaPDF(7.0, 4.0, 1.0), 0.052129252364199824, atol:1e-13)
   assertApproxEqual(gammaPDF(9.0, 4.0, 1.0), 0.014994291196531574, atol:1e-13)
-  print("gammaPDF test end\n")
 
-  print("begin gammaCDF test\n")
   assertApproxEqual(gammaCDF(1.0, 4.0, 1.0), 0.01898815687615381,  atol:1e-13)
   assertApproxEqual(gammaCDF(3.0, 4.0, 1.0), 0.35276811121776874,  atol:1e-13)
   assertApproxEqual(gammaCDF(5.0, 4.0, 1.0), 0.7349740847026385,   atol:1e-13)
   assertApproxEqual(gammaCDF(7.0, 4.0, 1.0), 0.9182345837552784,   atol:1e-13)
   assertApproxEqual(gammaCDF(9.0, 4.0, 1.0), 0.9787735136970911,   atol:1e-13)
-  print("gammaCDF test end\n")
 
-
-  print("begin gammaPPF test\n")
   assertApproxEqual(gammaPPF(0.1, 4.0, 1.0), 1.7447695628249114,   atol:1e-13)
   assertApproxEqual(gammaPPF(0.3, 4.0, 1.0), 2.7637110426126483,   atol:1e-13)
   assertApproxEqual(gammaPPF(0.5, 4.0, 1.0), 3.672060748850897,    atol:1e-13)
   assertApproxEqual(gammaPPF(0.7, 4.0, 1.0), 4.762229096535917,    atol:1e-13)
   assertApproxEqual(gammaPPF(0.9, 4.0, 1.0), 6.680783068255865,    atol:1e-13)
-  print("gammaPPF test end\n")
 }

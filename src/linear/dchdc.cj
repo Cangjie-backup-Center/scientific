@@ -21,7 +21,7 @@ external func dchdc(a: Tensor<Float64>): Int64 {
 
 
 external func testDchdc() {
-    print("testDchdc\n")
+    print("    - testDchdc\n")
     let N: Int64 = 4
     var a: Tensor<Float64> = Tensor.fromMatrix(
         [[ 2.0, -1.0,  0.0,  0.0],
