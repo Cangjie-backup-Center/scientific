@@ -69,9 +69,11 @@ void advance_state ( int k )
 */
   if ( ! initialized_get ( ) )
   {
+#ifdef RNGLIB_PRINT_INITIALIZE
     printf ( "\n" );
     printf ( "ADVANCE_STATE - Note:\n" );
     printf ( "  Initializing RNGLIB package.\n" );
+#endif
     initialize ( );
   }
 /*
@@ -549,9 +551,11 @@ void get_state ( int *cg1, int *cg2 )
 */
   if ( ! initialized_get ( ) )
   {
+#ifdef RNGLIB_PRINT_INITIALIZE
     printf ( "\n" );
-    printf ( "GET_STATE - Note:\n" );
+    printf ( "ADVANCE_STATE - Note:\n" );
     printf ( "  Initializing RNGLIB package.\n" );
+#endif
     initialize ( );
   }
 /*
@@ -623,9 +627,11 @@ int i4_uni ( )
 */
   if ( ! initialized_get ( ) )
   {
+#ifdef RNGLIB_PRINT_INITIALIZE
     printf ( "\n" );
-    printf ( "I4_UNI - Note:\n" );
+    printf ( "ADVANCE_STATE - Note:\n" );
     printf ( "  Initializing RNGLIB package.\n" );
+#endif
     initialize ( );
   }
 /*
@@ -881,9 +887,11 @@ void init_generator ( int t )
 */
   if ( ! initialized_get ( ) )
   {
+#ifdef RNGLIB_PRINT_INITIALIZE
     printf ( "\n" );
-    printf ( "INIT_GENERATOR - Note:\n" );
+    printf ( "ADVANCE_STATE - Note:\n" );
     printf ( "  Initializing RNGLIB package.\n" );
+#endif
     initialize ( );
   }
 /*
@@ -998,9 +1006,11 @@ void initialize ( )
   g = 0;
   cgn_set ( g );
 
+#ifdef RNGLIB_PRINT_INITIALIZE
   printf ( "\n" );
   printf ( "INITIALIZE - Note:\n" );
   printf ( "  The RNGLIB package has been initialized.\n" );
+#endif
 
   return;
 }
@@ -1484,9 +1494,11 @@ float r4_uni_01 ( )
 */
   if ( ! initialized_get ( ) )
   {
+#ifdef RNGLIB_PRINT_INITIALIZE
     printf ( "\n" );
-    printf ( "R4_UNI_01 - Note:\n" );
+    printf ( "ADVANCE_STATE - Note:\n" );
     printf ( "  Initializing RNGLIB package.\n" );
+#endif
     initialize ( );
   }
 /*
@@ -1548,9 +1560,11 @@ double r8_uni_01 ( )
 */
   if ( ! initialized_get ( ) )
   {
+#ifdef RNGLIB_PRINT_INITIALIZE
     printf ( "\n" );
-    printf ( "R8_UNI_01 - Note:\n" );
+    printf ( "ADVANCE_STATE - Note:\n" );
     printf ( "  Initializing RNGLIB package.\n" );
+#endif
     initialize ( );
   }
 /*
@@ -1728,9 +1742,11 @@ void set_seed ( int cg1, int cg2 )
 */
   if ( ! initialized_get ( ) )
   {
+#ifdef RNGLIB_PRINT_INITIALIZE
     printf ( "\n" );
-    printf ( "SET_SEED - Note:\n" );
+    printf ( "ADVANCE_STATE - Note:\n" );
     printf ( "  Initializing RNGLIB package.\n" );
+#endif
     initialize ( );
   }
 /*
