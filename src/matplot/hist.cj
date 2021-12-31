@@ -204,8 +204,7 @@ external func testDistrib1() {
     print("    - testDistrib1\n")
     var m: Random = Random()
     m.setSeed(0)
-    clear()
-    
+
     let x1 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x1[i] = Float64(betaSample(2.0, 5.0))
@@ -257,9 +256,6 @@ external func testDistrib1() {
     let x4 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x4[i] = Float64(erlangSample(m, 7, 0.5))
-        // if (x3[i] > 20.0) {
-        //     x3[i] = 20.0
-        // }
     }
     let pdfx4 = linspace<Float64>(0.0, 8.0)
     let pdfy4 = pdfx4.apply({ x => erlangPDF(x, 7, 0.5) })
@@ -269,14 +265,10 @@ external func testDistrib1() {
     plot(pdfx4, pdfy4).line_width(2.0)
     title("erlang: m = 7, beta = 0.5")
 
-
     
     let x5 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x5[i] = Float64(exponentialSample(m, 2.0))
-        // if (x3[i] > 20.0) {
-        //     x3[i] = 20.0
-        // }
     }
     let pdfx5 = linspace<Float64>(0.0, 4.0)
     let pdfy5 = pdfx5.apply({ x => exponentialPDF(x, 2.0) })
@@ -287,13 +279,9 @@ external func testDistrib1() {
     title("exponential: lambda = 2.0")
 
 
-
     let x6 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x6[i] = Float64(gamSample(7.5, 1.0))
-        // if (x3[i] > 20.0) {
-        //     x3[i] = 20.0
-        // }
     }
     let pdfx6 = linspace<Float64>(0.0, 20.0)
     let pdfy6 = pdfx6.apply({ x => gammaPDF(x, 7.5, 1.0) })
@@ -303,16 +291,14 @@ external func testDistrib1() {
     plot(pdfx6, pdfy6).line_width(2.0)
     title("gamma: alpha = 7.5, thita = 1.0")
 
-
     save("./tests/imgs/histogram/distributions1.svg", "svg")
-    show()
+    clear()
 } 
 
 external func testDistrib2() {
     print("    - testDistrib2\n")
     var m: Random = Random()
     m.setSeed(0)
-    clear()
   
     let x1 = Tensor<Float64>(10000)
     for (i in 0..10000) {
@@ -353,9 +339,6 @@ external func testDistrib2() {
     let x3 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x3[i] = Float64(rayleighSample(m, 0.5))
-        // if (x3[i] > 20.0) {
-        //     x3[i] = 20.0
-        // }
     }
     let pdfx3 = linspace<Float64>(0.0, 3.0)
     let pdfy3 = pdfx3.apply({ x => rayleighPDF(x, 0.5) })
@@ -398,9 +381,6 @@ external func testDistrib2() {
     let x6 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x6[i] = Float64(poissonSample(m, 5.0))
-        // if (x3[i] > 20.0) {
-        //     x3[i] = 20.0
-        // }
     }
     let pdfx6 = linspace<Float64>(0.0, 20.0, num: 20)
     let pdfy6 = pdfx6.apply({ x => poissonPDF(5.0, Int64(x)) })
@@ -411,7 +391,7 @@ external func testDistrib2() {
     title("poisson: lambda = 5.0")
 
     save("./tests/imgs/histogram/distributions2.svg", "svg")
-    show()
+    clear()
 }
 
 external func testHist() {
