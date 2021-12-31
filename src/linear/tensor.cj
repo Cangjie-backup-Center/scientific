@@ -1,6 +1,7 @@
 package linear
 
 from std import math.*
+from std import time.*
 
 import numbers.Number
 import numbers.Integer
@@ -308,7 +309,15 @@ external func linspace<T>(start: T, stop: T, num!:Int64 = 100): Tensor<T> where 
 external func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(size)
   for (i in 0..size) {
-    x[i] = normalSampleFloat64(m, mean, std)
+    x.set(i, normalSampleFloat64(m, mean, std))
+  }
+  return x
+}
+
+external func randn(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64): Tensor<Float64> {
+  let x = Tensor<Float64>(rows, cols)
+  for (i in 0..rows*cols) {
+    x.set(i, normalSampleFloat64(m, mean, std))
   }
   return x
 }
@@ -316,7 +325,15 @@ external func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor
 external func randn_trunc(m: Random, size: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(size)
   for (i in 0..size) {
-    x[i] = truncNormalSampleFloat64(m, mean, std, start, end)
+    x.set(i, truncNormalSampleFloat64(m, mean, std, start, end))
+  }
+  return x
+}
+
+external func randn_trunc(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
+  let x = Tensor<Float64>(rows, cols)
+  for (i in 0..rows*cols) {
+    x.set(i, truncNormalSampleFloat64(m, mean, std, start, end))
   }
   return x
 }
@@ -411,4 +428,22 @@ external func testTensor() {
   assertApproxEqual(ls3, Tensor.fromList(
     [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
   ))
+}
+
+external func testTensorLarge() {
+  let m = Random()
+  m.setSeed(2)
+
+  print("Multiplication of two random matrices\n")
+  let dims = [100, 200, 300, 400, 500]
+  for (dim in dims) {
+    let a = randn(m, dim, dim, 0.0, 1.0)
+    let b = randn(m, dim, dim, 0.0, 1.0)
+
+    let start = Time.now()
+    let c = matprod(a, b)
+    let exectime = Time.since(start)
+    let ms = Float64(exectime.microseconds()) / 1000000.0
+    print("Dimension ${dim}, time taken: ${ms}\n")
+  }
 }

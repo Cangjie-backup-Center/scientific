@@ -59,3 +59,23 @@ external func testDgesl() {
     var expected: Tensor<Float64> = Tensor.fromList([1.0, 1.0, 1.0])
     assertApproxEqual(b, expected)
 }
+
+external func testDgeslLarge() {
+    let m = Random()
+    m.setSeed(2)
+
+    print("Solution of linear systems\n")
+    let dims = [100, 200, 300, 400, 500]
+    let job: Int64 = 0
+    for (dim in dims) {
+        let a = randn(m, dim, dim, 0.0, 1.0)
+        let b = randn(m, dim, 0.0, 1.0)
+        var ipvt = Tensor<Int64>(dim, { i => Int64(0) })
+
+        let start = Time.now()
+        dgesl(a, b, ipvt, job)
+        let exectime = Time.since(start)
+        let ms = Float64(exectime.microseconds()) / 1000000.0
+        print("Dimension ${dim}, time taken: ${ms}\n")
+    }
+}

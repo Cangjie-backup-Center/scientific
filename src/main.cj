@@ -20,11 +20,13 @@ import numbers.testNumbers
 import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
 import linear.testTensor
+import linear.testTensorLarge
 import linear.testDchdc
 import linear.testDchex
 import linear.testDpbsl
 import linear.testDpbdi
 import linear.testDgesl
+import linear.testDgeslLarge
 import linear.testDpodi
 import matplot.testPlot
 import matplot.testHist
@@ -75,6 +77,9 @@ func main() {
   testPlot()
   testHist()
   testDistrib()
+
+  // testTensorLarge()
+  // testDgeslLarge()
 
   return
 }
