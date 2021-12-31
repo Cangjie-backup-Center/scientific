@@ -19,6 +19,7 @@ import stats.random.*
 import stats.continuous.betaCDF
 import numbers.testNumbers
 import stats.summary.testSummaryBasic
+import stats.summary.testSummaryOrder
 import linear.testTensor
 import linear.testDchdc
 import linear.testDchex
@@ -56,6 +57,7 @@ func main() {
   testErlang()
   testNumbers()
   testSummaryBasic()
+  testSummaryOrder()
   testExponential()
   testLaplace()
   testLognorm()
