@@ -1,5 +1,5 @@
 Chisq distribution
-================
+==================
 
 A chisq continuous random variable.
 

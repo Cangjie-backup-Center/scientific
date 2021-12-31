@@ -10,3 +10,4 @@ matrices.
    :caption: Contents:
 
    tensor
+   benchmarks
