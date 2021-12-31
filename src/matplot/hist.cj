@@ -75,6 +75,7 @@ external func hist(x: Tensor<Float64>, algorithm!:BinningAlgorithm = Automatic,
 }
 
 external func testHist1() {
+    print("    - testHist1\n")
     var m: Random = Random()
     m.setSeed(0)
 
@@ -85,6 +86,7 @@ external func testHist1() {
 }
 
 external func testHist2() {
+    print("    - testHist2\n")
     var m: Random = Random()
     m.setSeed(0)
 
@@ -119,6 +121,7 @@ external func testHist2() {
 }
 
 external func testHist3() {
+    print("    - testHist3\n")
     var m: Random = Random()
     m.setSeed(0)
 
@@ -153,6 +156,7 @@ external func testHist3() {
 }
 
 external func testTruncNormal() {
+    print("    - testTruncNormal\n")
     var m: Random = Random()
     m.setSeed(0)
 
@@ -197,6 +201,7 @@ external func testTruncNormal() {
 }
 
 external func testDistrib1() {
+    print("    - testDistrib1\n")
     var m: Random = Random()
     m.setSeed(0)
     clear()
@@ -304,6 +309,7 @@ external func testDistrib1() {
 } 
 
 external func testDistrib2() {
+    print("    - testDistrib2\n")
     var m: Random = Random()
     m.setSeed(0)
     clear()
@@ -372,7 +378,6 @@ external func testDistrib2() {
     plot(pdfx4, pdfy4).line_width(2.0)
     title("binom: n = 40, p = 0.2")
 
-
     
     let x5 = Tensor<Float64>(10000)
     for (i in 0..10000) {
@@ -390,7 +395,6 @@ external func testDistrib2() {
     title("geom: p = 0.2")
 
 
-
     let x6 = Tensor<Float64>(10000)
     for (i in 0..10000) {
         x6[i] = Float64(poissonSample(m, 5.0))
@@ -406,7 +410,20 @@ external func testDistrib2() {
     plot(pdfx6, pdfy6).line_width(2.0)
     title("poisson: lambda = 5.0")
 
-
     save("./tests/imgs/histogram/distributions2.svg", "svg")
     show()
-} 
+}
+
+external func testHist() {
+    print("  + testHist\n")
+    testHist1()
+    testHist2()
+    testHist3()
+}
+
+external func testDistrib() {
+    print("  + testDistrib\n")
+    testTruncNormal()
+    testDistrib1()
+    testDistrib2()
+}

@@ -27,24 +27,9 @@ import linear.testDpbsl
 import linear.testDpbdi
 import linear.testDgesl
 import linear.testDpodi
-import matplot.testPlot1
-import matplot.testPlot2
-import matplot.testPlot3
-import matplot.testPlot4
-import matplot.testPlot5
-import matplot.testPlot6
-import matplot.testPlot7
-import matplot.testPlot8
-import matplot.testPlot9
-import matplot.testPlot10
-import matplot.testPlot11
-import matplot.testPlot12
-import matplot.testHist1
-import matplot.testHist2
-import matplot.testHist3
-import matplot.testTruncNormal
-import matplot.testDistrib1
-import matplot.testDistrib2
+import matplot.testPlot
+import matplot.testHist
+import matplot.testDistrib
 
 
 func main() {
@@ -56,8 +41,12 @@ func main() {
   testCauchy()
   testErlang()
   testNumbers()
+
+  print("* Test summary statistics\n")
   testSummaryBasic()
   testSummaryOrder()
+  testSkew()
+  testKurtosis()
   testExponential()
   testLaplace()
   testLognorm()
@@ -65,8 +54,6 @@ func main() {
   testGeom()
   testPoisson()
   testRandom()
-  testSkew()
-  testKurtosis()
   testDchdc()
   testDchex()
   testDpbsl()
@@ -75,25 +62,10 @@ func main() {
   testDgesl()
   testDpodi()
 
-  testPlot1()
-  testPlot2()
-  testPlot3()
-  testPlot4()
-  testPlot5()
-  testPlot6()
-  testPlot7()
-  testPlot8()
-  testPlot9()
-  testPlot10()
-  testPlot11()
-  testPlot12()
-  testHist1()
-  testHist2()
-  testHist3()
-  testTruncNormal()
-
-  testDistrib1()
-  testDistrib2()
+  print("* Test plotting functions\n")
+  testPlot()
+  testHist()
+  testDistrib()
 
   return
 }
