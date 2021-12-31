@@ -100,6 +100,19 @@ func middle<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> {
     }
 }
 
+func percentile<T>(a: Tensor<T>, percent: T): T where T <: Float<T> {
+    let len = a.getSize()
+    let n = T.fromInt(len)
+    var id: Int64 = 1
+    for (i in 1..len+1) {
+        if (T.abs(T.fromInt(i) / n - percent) < T.abs(T.fromInt(id) / n - percent)) {
+            id = i
+        }
+    }
+    return BFPRT(a, 0, len, id - 1)
+}
+
+
 external func testMiddle() {
     print("    - testMiddle\n")
     let a1 = Tensor<Float32>(100, { i => Float32(i) })
@@ -113,6 +126,20 @@ external func testMiddle() {
 }
 
 external func testPercentile() {
+    print("    - testPercentile\n")
+    let a1 = Tensor<Float32>.fromList([5.0, -2.0, 3.0, 4.0, -10.0])
+    assertApproxEqual(percentile(a1, Float32(0.39)), Float32(-2.0))
+
+    let a2 = Tensor<Float32>.fromList(
+        [10.1, 79.2, 48.8, -20.9, -88.4, -32.7, -8.5, -1.4, 34.2, 31.1]
+    )
+    assertApproxEqual(percentile(a2, Float32(0.5)), Float32(-1.4))
+
+    let a3 = Tensor<Float32>.fromList(
+        [2.9, 0.1, -0.1, -0.2, 0.3, 22.1, -0.5, 3.2, 3.1, 62.3,
+         -12.8, -7.7, 7.7, 77.7, -77.7]
+    )
+    assertApproxEqual(percentile(a3, Float32(0.7)), Float32(2.9))
 }
 
 external func testSummaryOrder() {
