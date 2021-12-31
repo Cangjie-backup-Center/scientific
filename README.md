@@ -24,32 +24,36 @@
 
 编译整个模块。如果编译成功，生成的可执行文件在```/bin/main```（运行模块的测试）。
 
-## 模块说明
+## 文件夹结构说明
+
+### docs/
+
+基于sphinx的文档
 
 ### src/numbers
 
 数值层次结构的定义
 
-### src/functions
-
-计算数据的统计，例如平均值(mean)、方差(covariance)、百分位(percentile)等。
-
 ### src/linear
 
-线性代数库，例如Cholesky分解等。
+Tensor的定义和线性代数库，封装LAPACK函数。
 
-### src/random
+### src/stats
 
-随机数生成库，实现了Mersenne Twister等算法。
+统计分析库，包含随机数生成、概率分布的采样、统计摘要等
 
 ### src/special
 
 特殊函数的计算，例如Bessel函数等。
 
-### src/stats
-
-统计分布的计算，例如正态分布、截断正态分布等。
-
 ### src/matplot
 
 画图库，提供多种数据可视化的功能。
+
+### src/thirdParty
+
+第三方依赖库
+
+### tests/imgs
+
+画图库产生的案例
