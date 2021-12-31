@@ -51,7 +51,12 @@ external func covariance<T>(a: Tensor<T>, b: Tensor<T>): T where T <: Float<T> {
     return sab / n - (sa / n) * (sb / n)
 }
 
+external func std<T>(a: Tensor<T>): T where T <: Float<T> {
+    return T.sqrt(variance(a))
+}
+
 external func testMean(): Unit {
+    print("    - testMean\n")
   let a1 = Tensor<Float32>(10, { i => Float32(i) })
   assertApproxEqual(mean(a1), Float32(4.5))
 
@@ -63,19 +68,19 @@ external func testMean(): Unit {
 }
 
 external func testVariance() {
+    print("    - testVariance\n")
     let a1 = Tensor<Float32>(10, { i => Float32(i) })
     assertApproxEqual(variance(a1), Float32(8.25))
 
     let a2 = Tensor<Float64>(1000, { i => Float64(i) })
-    print("${variance(a2)}")
     assertApproxEqual(variance(a2), Float64(83333.25), atol:1e-2)
 
     let a3 = Tensor<Float64>(100000, { i => Float64(i) })
-    print("${variance(a3)}")
     assertApproxEqual(variance(a3), Float64(833333333.25), atol:1e-2)
 }
 
 external func testCovariance() {
+    print("    - testCovariance\n")
     let a1 = Tensor<Float32>(10, { i => Float32(i) })
     let b1 = Tensor<Float32>(10, { i => Float32(i+2) })
     assertApproxEqual(covariance(a1, b1), Float32(8.25))
@@ -87,4 +92,24 @@ external func testCovariance() {
     let a3 = Tensor<Float64>(100000, { i => Float64(i) })
     let b3 = Tensor<Float64>(100000, { i => Float64(i+2) })
     assertApproxEqual(covariance(a3, b3), Float64(833333333.25), atol:1e-2)
+}
+
+external func testStd() {
+    print("    - testStd\n")
+    let a1 = Tensor<Float32>(10, { i => Float32(i) })
+    assertApproxEqual(std(a1), Float32(2.872281), atol:Float32(1e-5))
+
+    let a2 = Tensor<Float64>(1000, { i => Float64(i) })
+    assertApproxEqual(std(a2), Float64(288.674990), atol:1e-6)
+
+    let a3 = Tensor<Float64>(100000, { i => Float64(i) })
+    assertApproxEqual(std(a3), Float64(28867.513458), atol:1e-6)
+}
+
+external func testSummaryBasic() {
+    print("  + testSummaryBasic\n")
+    testMean()
+    testVariance()
+    testCovariance()
+    testStd()
 }

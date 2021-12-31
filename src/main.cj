@@ -18,9 +18,7 @@ import stats.summary.testKurtosis
 import stats.random.*
 import stats.continuous.betaCDF
 import numbers.testNumbers
-import stats.summary.testMean
-import stats.summary.testVariance
-import stats.summary.testCovariance
+import stats.summary.testSummaryBasic
 import linear.testTensor
 import linear.testDchdc
 import linear.testDchex
@@ -57,9 +55,7 @@ func main() {
   testCauchy()
   testErlang()
   testNumbers()
-  testMean()
-  testVariance()
-  testCovariance()
+  testSummaryBasic()
   testExponential()
   testLaplace()
   testLognorm()
