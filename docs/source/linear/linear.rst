@@ -10,4 +10,5 @@ matrices.
    :caption: Contents:
 
    tensor
+   lapack
    benchmarks
