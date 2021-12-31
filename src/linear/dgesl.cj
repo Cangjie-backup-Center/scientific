@@ -75,6 +75,8 @@ external func testDgeslLarge() {
             let b = randn(m, dim, 0.0, 1.0)
             var ipvt = Tensor<Int64>(dim, { i => Int64(0) })
             let start = Time.now()
+            let info = dgefa(a, ipvt)
+            assertEqual(info, 0)
             dgesl(a, b, ipvt, job)
             let exectime = Time.since(start)
             total_ms += Float64(exectime.microseconds()) / 1000.0
