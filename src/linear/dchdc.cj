@@ -6,14 +6,11 @@ import utils.assertEqual
 foreign func dchdc(a: Int64, lda: IntNative, p: IntNative,
                    work: Int64, ipvt: Int64, job: IntNative): Int64
 
-external func dchdc(a: Tensor<Float64>): Int64 {
-    if (!a.isMatrix()) {
-        throw IllegalArgumentException("dchdc: input should be a matrix.")
-    }
+external func dchdc(a: Matrix<Float64>): Int64 {
     let lda = a.getRows()
     let p = a.getCols()
-    let work = Tensor<Float64>(p, { i => Float64(0.0) })
-    let ipvt = Tensor<Int64>(p, { i => Int64(0) })
+    let work = Vector<Float64>(p, { i => Float64(0.0) })
+    let ipvt = Vector<Int64>(p, { i => Int64(0) })
     let job: Int64 = 0
     let info = unsafe { dchdc(a.ptr, IntNative(lda), IntNative(p), work.ptr, ipvt.ptr, IntNative(job)) }
     return info
@@ -23,7 +20,7 @@ external func dchdc(a: Tensor<Float64>): Int64 {
 external func testDchdc() {
     print("    - testDchdc\n")
     let N: Int64 = 4
-    var a: Tensor<Float64> = Tensor.fromMatrix(
+    var a = Matrix<Float64>.fromMatrix(
         [[ 2.0, -1.0,  0.0,  0.0],
          [-1.0,  2.0, -1.0,  0.0],
          [ 0.0, -1.0,  2.0, -1.0],
@@ -43,7 +40,7 @@ external func testDchdc() {
     }
 
     /* Check the factorization. */
-    let expected_factor: Tensor<Float64> = Tensor.fromMatrix(
+    let expected_factor = Matrix<Float64>.fromMatrix(
         [[1.414214, -0.707107,       0.0,       0.0],
          [     0.0,  1.224745, -0.816497,       0.0],
          [     0.0,       0.0,  1.154701, -0.866025],

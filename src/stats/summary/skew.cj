@@ -2,12 +2,9 @@ package stats.summary
 
 import numbers.Float
 import numbers.assertApproxEqual
-import linear.Tensor
+import linear.Vector
 
-external func skew<T>(a: Tensor<T>): T where T <: Float<T> {
-    if (!a.isVector()) {
-        throw IllegalArgumentException("skew: currently only support vectors.")
-    }
+external func skew<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.getSize()
     let m = mean(a)
     let v = variance(a)
@@ -31,6 +28,6 @@ print(stats.kurtosis(x))
 */
 external func testSkew() {
     print("  + testSkew\n")
-    var a1 = Tensor<Float64>(10, { i => Float64(i) })
+    var a1 = Vector<Float64>(10, { i => Float64(i) })
     assertApproxEqual(skew(a1), 0.0, atol:1e-13)
 }

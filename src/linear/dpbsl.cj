@@ -6,23 +6,14 @@ foreign func dpbfa(abd: Int64, lda: IntNative, n: IntNative, m: IntNative): Int6
 /* abd and b are pointers to Float64. */
 foreign func dpbsl(abd: Int64, lda: IntNative, n: IntNative, m: IntNative, b: Int64): Unit
 
-external func dpbfa(a: Tensor<Float64>, m: Int64): Int64 {
-    if (!a.isMatrix()) {
-        throw IllegalArgumentException("dpbfa: input should be a matrix (spec of symmetric banded matrix).")
-    }
+external func dpbfa(a: Matrix<Float64>, m: Int64): Int64 {
     let lda = a.getRows()
     let n = a.getCols()
     let info = unsafe { dpbfa(a.ptr, IntNative(lda), IntNative(n), IntNative(m)) }
     return info
 }
 
-external func dpbsl(a: Tensor<Float64>, m: Int64, b: Tensor<Float64>): Unit {
-    if (!a.isMatrix()) {
-        throw IllegalArgumentException("dpbsl: input a should be a matrix (spec of symmetric banded matrix).")
-    }
-    if (!b.isVector()) {
-        throw IllegalArgumentException("dpbsl: input b should be a vector.")
-    }
+external func dpbsl(a: Matrix<Float64>, m: Int64, b: Vector<Float64>): Unit {
     let lda = a.getRows()
     let n = a.getCols()
     unsafe { dpbsl(a.ptr, IntNative(lda), IntNative(n), IntNative(m), b.ptr) }
@@ -34,8 +25,8 @@ external func testDpbsl(){
     let N: Int64 = 10
     let LDA: Int64 = 2
     
-    var a = Tensor<Float64>(LDA, N)
-    var b = Tensor<Float64>(N)
+    var a = Matrix<Float64>(LDA, N)
+    var b = Vector<Float64>(N)
     
     b[0] = 1.0
     for (i in 1..N-1) {
@@ -60,6 +51,6 @@ external func testDpbsl(){
     dpbsl(a, m, b)
 
     /* Compare the results. */
-    var expected = Tensor<Float64>(N, { i => Float64(1.0) })
+    var expected = Vector<Float64>(N, { i => Float64(1.0) })
     assertApproxEqual(b, expected)
 }

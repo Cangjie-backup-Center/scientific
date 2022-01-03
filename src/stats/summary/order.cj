@@ -2,15 +2,15 @@ package stats.summary
 
 import numbers.Float
 import numbers.assertApproxEqual
-import linear.Tensor
+import linear.Vector
 
-func swap<T>(a: Tensor<T>, i: Int64, j: Int64): Unit where T <: Float<T> {
+func swap<T>(a: Vector<T>, i: Int64, j: Int64): Unit where T <: Float<T> {
     let tmp = a[i]
     a[i] = a[j]
     a[j] = tmp
 }
 
-func insertionSort<T>(a: Tensor<T>, begin: Int64, end: Int64): Unit where T <: Float<T>{
+func insertionSort<T>(a: Vector<T>, begin: Int64, end: Int64): Unit where T <: Float<T>{
     if (begin >= end) {
         return
     }
@@ -29,7 +29,7 @@ func insertionSort<T>(a: Tensor<T>, begin: Int64, end: Int64): Unit where T <: F
     }
 }
 
-func partition<T>(a: Tensor<T>, begin: Int64, end: Int64, pivot: T): Int64*Int64 where T <: Float<T> {
+func partition<T>(a: Vector<T>, begin: Int64, end: Int64, pivot: T): Int64*Int64 where T <: Float<T> {
     var L = begin - 1
     var R = end + 1
     var cur = begin
@@ -49,14 +49,14 @@ func partition<T>(a: Tensor<T>, begin: Int64, end: Int64, pivot: T): Int64*Int64
     return (L+1, R-1)
 }
 
-func getMedian<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+func getMedian<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> {
     insertionSort(a, begin, end);
     let sum = end + begin
     let mid = (sum / 2) + (sum % 2)
     return a[mid]
 }
 
-func medianOfMedians<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+func medianOfMedians<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> {
     let num: Int64 = end - begin + 1
     let offset: Int64
     if (num % 5 == 0) {
@@ -65,7 +65,7 @@ func medianOfMedians<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Fl
         offset = 1
     }
     let medians_length: Int64 = num / 5 + offset
-    var medians = Tensor<T>(medians_length)
+    var medians = Vector<T>(medians_length)
     for (i in 0..medians_length) {
         let beginI = begin + i * 5
         let endI = beginI + 4
@@ -74,7 +74,7 @@ func medianOfMedians<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Fl
     return BFPRT(medians, 0, medians_length - 1, medians_length / 2)
 }
 
-func BFPRT<T>(a: Tensor<T>, begin: Int64, end: Int64, i: Int64): T where T <: Float<T> {
+func BFPRT<T>(a: Vector<T>, begin: Int64, end: Int64, i: Int64): T where T <: Float<T> {
     if (begin == end) {
         return a[begin]
     }
@@ -89,7 +89,7 @@ func BFPRT<T>(a: Tensor<T>, begin: Int64, end: Int64, i: Int64): T where T <: Fl
     }
 } 
 
-func middle<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+func middle<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> {
     let num = end - begin + 1
     if (num % 2 == 1){
         return BFPRT(a, begin, end, (begin + end) / 2)
@@ -100,7 +100,7 @@ func middle<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> {
     }
 }
 
-func percentile<T>(a: Tensor<T>, percent: T): T where T <: Float<T> {
+func percentile<T>(a: Vector<T>, percent: T): T where T <: Float<T> {
     let len = a.getSize()
     let n = T.fromInt(len)
     var id: Int64 = 1
@@ -115,27 +115,27 @@ func percentile<T>(a: Tensor<T>, percent: T): T where T <: Float<T> {
 
 external func testMiddle() {
     print("    - testMiddle\n")
-    let a1 = Tensor<Float32>(100, { i => Float32(i) })
+    let a1 = Vector<Float32>(100, { i => Float32(i) })
     assertApproxEqual(middle(a1, 0, 99), Float32(49.5))
 
-    let a2 = Tensor<Float32>(10000, { i => Float32(i) })
+    let a2 = Vector<Float32>(10000, { i => Float32(i) })
     assertApproxEqual(middle(a2, 0, 9999), Float32(4999.5))
 
-    let a3 = Tensor<Float32>(100000, { i => Float32(i) })
+    let a3 = Vector<Float32>(100000, { i => Float32(i) })
     assertApproxEqual(middle(a3, 0, 99999), Float32(49999.5))
 }
 
 external func testPercentile() {
     print("    - testPercentile\n")
-    let a1 = Tensor<Float32>.fromList([5.0, -2.0, 3.0, 4.0, -10.0])
+    let a1 = Vector<Float32>.fromList([5.0, -2.0, 3.0, 4.0, -10.0])
     assertApproxEqual(percentile(a1, Float32(0.39)), Float32(-2.0))
 
-    let a2 = Tensor<Float32>.fromList(
+    let a2 = Vector<Float32>.fromList(
         [10.1, 79.2, 48.8, -20.9, -88.4, -32.7, -8.5, -1.4, 34.2, 31.1]
     )
     assertApproxEqual(percentile(a2, Float32(0.5)), Float32(-1.4))
 
-    let a3 = Tensor<Float32>.fromList(
+    let a3 = Vector<Float32>.fromList(
         [2.9, 0.1, -0.1, -0.2, 0.3, 22.1, -0.5, 3.2, 3.1, 62.3,
          -12.8, -7.7, 7.7, 77.7, -77.7]
     )

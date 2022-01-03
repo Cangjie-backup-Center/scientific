@@ -1,7 +1,7 @@
 package matplot
 
 import numbers.Number
-import linear.Tensor
+import linear.Vector
 import linear.randn
 import linear.randn_trunc
 import stats.random.Random
@@ -63,11 +63,8 @@ external enum Normalization {
     }
 }
 
-external func hist(x: Tensor<Float64>, algorithm!:BinningAlgorithm = Automatic,
+external func hist(x: Vector<Float64>, algorithm!:BinningAlgorithm = Automatic,
                    normalization_alg!:Normalization = Count) {
-    if (!x.isVector()) {
-        throw IllegalArgumentException("hist: input must be a vector.")
-    }
     let size = x.getSize()
     let handle = unsafe { c_hist(x.ptr, size, CString(algorithm.toString()),
                                  CString(normalization_alg.toString())) }
@@ -205,7 +202,7 @@ external func testDistrib1() {
     var m: Random = Random()
     m.setSeed(0)
 
-    let x1 = Tensor<Float64>(10000)
+    let x1 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x1[i] = Float64(betaSample(2.0, 5.0))
     }
@@ -218,7 +215,7 @@ external func testDistrib1() {
     title("beta: α = 2.0, β = 5.0")
 
 
-    let x2 = Tensor<Float64>(10000)
+    let x2 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x2[i] = cauchySample(m, 0.0, 1.0)
         if (x2[i] < -20.0) {
@@ -237,7 +234,7 @@ external func testDistrib1() {
     title("cauchy: t = 0, s = 1")
 
 
-    let x3 = Tensor<Float64>(10000)
+    let x3 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x3[i] = Float64(chisqSample(5.0))
         if (x3[i] > 20.0) {
@@ -253,7 +250,7 @@ external func testDistrib1() {
     title("chi: df = 5.0")
 
 
-    let x4 = Tensor<Float64>(10000)
+    let x4 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x4[i] = Float64(erlangSample(m, 7, 0.5))
     }
@@ -266,7 +263,7 @@ external func testDistrib1() {
     title("erlang: m = 7, beta = 0.5")
 
     
-    let x5 = Tensor<Float64>(10000)
+    let x5 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x5[i] = Float64(exponentialSample(m, 2.0))
     }
@@ -279,7 +276,7 @@ external func testDistrib1() {
     title("exponential: lambda = 2.0")
 
 
-    let x6 = Tensor<Float64>(10000)
+    let x6 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x6[i] = Float64(gamSample(7.5, 1.0))
     }
@@ -300,7 +297,7 @@ external func testDistrib2() {
     var m: Random = Random()
     m.setSeed(0)
   
-    let x1 = Tensor<Float64>(10000)
+    let x1 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x1[i] = Float64(laplaceSample(m, 4.0, 0.0))
         if (x1[i] > 20.0) {
@@ -320,7 +317,7 @@ external func testDistrib2() {
     title("laplace: lambda = 4.0, mu = 0.0")
 
 
-    let x2 = Tensor<Float64>(10000)
+    let x2 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x2[i] = lognormSample(m, 0.0, 1.0)
         if (x2[i] > 15.0) {
@@ -336,7 +333,7 @@ external func testDistrib2() {
     title("lognorm: mu = 0.0, sigma = 1.0")
 
 
-    let x3 = Tensor<Float64>(10000)
+    let x3 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x3[i] = Float64(rayleighSample(m, 0.5))
     }
@@ -349,7 +346,7 @@ external func testDistrib2() {
     title("rayleigh: sigma = 0.5")
 
 
-    let x4 = Tensor<Float64>(10000)
+    let x4 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x4[i] = Float64(binomSample(m, 0.2, 40))
     }
@@ -362,7 +359,7 @@ external func testDistrib2() {
     title("binom: n = 40, p = 0.2")
 
     
-    let x5 = Tensor<Float64>(10000)
+    let x5 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x5[i] = Float64(geomSample(m, 0.2))
         if (x5[i] > 25.0) {
@@ -378,7 +375,7 @@ external func testDistrib2() {
     title("geom: p = 0.2")
 
 
-    let x6 = Tensor<Float64>(10000)
+    let x6 = Vector<Float64>(10000)
     for (i in 0..10000) {
         x6[i] = Float64(poissonSample(m, 5.0))
     }

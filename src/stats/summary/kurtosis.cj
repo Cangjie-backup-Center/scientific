@@ -2,12 +2,9 @@ package stats.summary
 
 import numbers.Float
 import numbers.assertApproxEqual
-import linear.Tensor
+import linear.Vector
 
-external func kurtosis<T>(a: Tensor<T>): T where T <: Float<T> {
-    if (!a.isVector()) {
-        throw IllegalArgumentException("kurtosis: currently only support vectors.")
-    }
+external func kurtosis<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.getSize()
     let m = mean(a)
     let v = variance(a)
@@ -29,6 +26,6 @@ external func kurtosis<T>(a: Tensor<T>): T where T <: Float<T> {
 // 要修改为无偏估计的话，var()函数也需要修改。
 external func testKurtosis() {
     print("  + testKurtosis\n")
-    var a1 = Tensor<Float64>(10, { i => Float64(i) })
+    var a1 = Vector<Float64>(10, { i => Float64(i) })
     assertApproxEqual(kurtosis(a1), -1.2242424242424244, atol:1e-13)
 }
