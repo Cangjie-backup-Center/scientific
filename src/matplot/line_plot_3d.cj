@@ -26,7 +26,7 @@ external func testPlot3d1() {
 }
 
 external func testPlot3d2() {
-    print("    - testPlot3d1\n")
+    print("    - testPlot3d2\n")
     let t = linspace<Float64>(0.0, PI64, num: 500)
     let xt1 = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     let yt1 = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
@@ -41,7 +41,31 @@ external func testPlot3d2() {
     clear()   
 }
 
+//TODO: how to deal with vector<vector<>>
+external func testPlot3d3() {
+    print("    - testPlot3d3\n")
+    let t = linspace<Float64>(0.0, PI64, num: 500)
+    let x = [
+        t.apply({x: Float64 => sin(x) * cos(10.0 * x)}),
+        t.apply({x: Float64 => sin(x) * cos(12.0 * x)}),
+        t.apply({x: Float64 => sin(x) * cos(20.0 * x)})
+    ]
+    let y = [
+        t.apply({x: Float64 => sin(x) * sin(10.0 * x)}),
+        t.apply({x: Float64 => sin(x) * sin(12.0 * x)}),
+        t.apply({x: Float64 => sin(x) * sin(20.0 * x)})
+    ]
+    let z = t.apply(cos)
+    plot3(x[0], y[0], z)
+    hold(true)
+    plot3(x[1], y[1], z)
+    plot3(x[2], y[2], z)
+    save("./tests/imgs/line_plot_3d/plot3d_3.svg", "svg")
+    clear()      
+}
+
 external func testPlot3d() {
     testPlot3d1()
     testPlot3d2()
+    testPlot3d3()
 }
