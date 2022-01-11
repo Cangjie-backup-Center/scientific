@@ -1,7 +1,7 @@
 #include <iostream>
 #include <matplot/matplot.h>
 #include <cmath>
-#include "plotwrapper.h"
+#include "lineplotwrapper.h"
 
 using namespace matplot;
 using namespace std;
@@ -10,9 +10,10 @@ using namespace std;
 extern "C" {
 #endif
 
-vector<line_handle> line_handles;
+std::vector<matplot::line_handle> line_handles;
 
-vector<axes_handle> axes_handles;
+std::vector<matplot::axes_handle> axes_handles;
+
 axes_handle find_handle(class matplot::axes_type* axes) {
     for (auto it = axes_handles.begin(); it != axes_handles.end(); it++) {
         if (it->get() == axes) {

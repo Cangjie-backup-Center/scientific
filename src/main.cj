@@ -31,7 +31,7 @@ import linear.testDpodi
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
-
+import matplot.testPlot3d
 
 func main() {
   print("* Test foundations\n")
@@ -77,7 +77,7 @@ func main() {
   testPlot()
   testHist()
   testDistrib()
-
+  testPlot3d()
   // testTensorLarge()
   // testDgeslLarge()
 

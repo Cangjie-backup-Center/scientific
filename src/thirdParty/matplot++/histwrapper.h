@@ -1,4 +1,4 @@
-#ifndef _HIST_WRAPPER_H__
+#ifndef _HIST_WRAPPER_H_
 #define _HIST_WRAPPER_H_
 
 #include <stdbool.h>
