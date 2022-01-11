@@ -25,6 +25,23 @@ external func testPlot3d1() {
     clear()
 }
 
+external func testPlot3d2() {
+    print("    - testPlot3d1\n")
+    let t = linspace<Float64>(0.0, PI64, num: 500)
+    let xt1 = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
+    let yt1 = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
+    let zt1 = t.apply(cos)
+    plot3(xt1, yt1, zt1)
+    hold(true)
+    let xt2 = t.apply({x: Float64 => sin(x) * cos(12.0 * x)})
+    let yt2 = t.apply({x: Float64 => sin(x) * sin(12.0 * x)})
+    let zt2 = t.apply(cos)
+    plot3(xt2, yt2, zt2)
+    save("./tests/imgs/line_plot_3d/plot3d_2.svg", "svg")
+    clear()   
+}
+
 external func testPlot3d() {
     testPlot3d1()
+    testPlot3d2()
 }
