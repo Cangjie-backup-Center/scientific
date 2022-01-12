@@ -24,7 +24,7 @@ external func plot3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, 
 external func plot3(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, 
                     line_spec!:String = ""): Line {
     let size = x.getSize()
-    let handle = unsafe { c_axes_plot(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
+    let handle = unsafe { c_axes_plot3(axes.ptr, x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
@@ -120,28 +120,28 @@ external func testPlot3d6() {
     let yt = t.apply({x: Float64 => exp(-x / 10.0) * cos(5.0 * x)})
     plot3(xt, yt, t).line_width(3.0)
     save("./tests/imgs/line_plot_3d/plot3d_6.svg", "svg")
-    clear()    
+    clear()
 }
 
 external func testPlot3d7() {
-    // tiledlayout(1, 2)
-    // let ax1 = nexttile()
+    tiledlayout(1, 2)
+    let ax1 = nexttile()
 
-    // let t1 = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
-    // let xt1 = t1.apply(sin)
-    // let yt1 = t1.apply(cos)
-    // plot3(ax1, xt1, yt1, t1)
-    // title(ax1, "Helix with 5 Turns")
+    let t1 = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
+    let xt1 = t1.apply(sin)
+    let yt1 = t1.apply(cos)
+    plot3(ax1, xt1, yt1, t1)
+    title(ax1, "Helix with 5 Turns")
 
-    // let ax2 = nexttile();
-    // let t2 = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
-    // let xt2 = t2.apply({x: Float64 => sin(2.0 * x)})
-    // let yt2 = t2.apply({x: Float64 => cos(2.0 * x)})
-    // plot3(ax2, xt2, yt2, t2);
-    // // ax2->box(false);
-    // title(ax2, "Helix with 10 Turns");
-    // save("./tests/imgs/line_plot_3d/plot3d_7.svg", "svg")
-    // clear()
+    let ax2 = nexttile();
+    let t2 = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
+    let xt2 = t2.apply({x: Float64 => sin(2.0 * x)})
+    let yt2 = t2.apply({x: Float64 => cos(2.0 * x)})
+    plot3(ax2, xt2, yt2, t2);
+    // ax2->box(false);
+    title(ax2, "Helix with 10 Turns");
+    save("./tests/imgs/line_plot_3d/plot3d_7.svg", "svg")
+    clear()
 }
 
 external func testPlot3d() {
