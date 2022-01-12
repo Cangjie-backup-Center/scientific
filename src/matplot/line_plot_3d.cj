@@ -64,8 +64,24 @@ external func testPlot3d3() {
     clear()      
 }
 
+external func testPlot3d4() {
+    print("    - testPlot3d4\n")
+    let t = linspace<Float64>(0.0, 40.0 * PI64, num: 20000)
+    let xt = t.apply({x: Float64 => (3.0 + cos(sqrt(32.0) * x)) * cos(x)})
+    let yt = t.apply({x: Float64 => sin(sqrt(32.0) * x)})
+    let zt = t.apply({x: Float64 => (3.0 + cos(sqrt(32.0) * x)) * sin(x)})
+    plot3(xt, yt, zt)
+    axis(Equal)
+    xlabel("x(t)")
+    ylabel("y(t)")
+    // zlabel("z(t)")
+    save("./tests/imgs/line_plot_3d/plot3d_4.svg", "svg")
+    clear() 
+}
+
 external func testPlot3d() {
     testPlot3d1()
     testPlot3d2()
     testPlot3d3()
+    testPlot3d4()
 }
