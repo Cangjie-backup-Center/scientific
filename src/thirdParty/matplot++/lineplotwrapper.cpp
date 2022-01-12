@@ -14,7 +14,7 @@ std::vector<matplot::line_handle> line_handles;
 
 std::vector<matplot::axes_handle> axes_handles;
 
-axes_handle find_handle(class matplot::axes_type* axes) {
+matplot::axes_handle find_handle(matplot::axes_type* axes) {
     for (auto it = axes_handles.begin(); it != axes_handles.end(); it++) {
         if (it->get() == axes) {
             return *it;

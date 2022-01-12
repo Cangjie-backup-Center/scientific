@@ -9,10 +9,21 @@ import linear.linspace
 foreign func c_plot3(x: Int64, x_len: Int64, y: Int64, y_len: Int64,
                         z: Int64, z_len: Int64, line_spec: CString): CPointer<Unit>
 
+foreign func c_zlabel(str: CString): Unit
+foreign func c_axes_zlabel(axes: Int64, str: CString): Unit
+
 external func plot3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_plot3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
+}
+
+external func zlabel(str: String): Unit {
+    unsafe { c_zlabel(CString(str)) }
+}
+
+external func zlabel(axes: AxesType, str: String): Unit {
+    unsafe { c_axes_zlabel(axes.ptr, CString(str)) }
 }
 
 external func testPlot3d1() {
@@ -74,7 +85,7 @@ external func testPlot3d4() {
     axis(Equal)
     xlabel("x(t)")
     ylabel("y(t)")
-    // zlabel("z(t)")
+    zlabel("z(t)")
     save("./tests/imgs/line_plot_3d/plot3d_4.svg", "svg")
     clear() 
 }

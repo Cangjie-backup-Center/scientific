@@ -2810,6 +2810,9 @@
 	<g transform="translate(98.9,370.8)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >y(t)</tspan></text>
 	</g>
+	<g transform="translate(25.3,191.4) rotate(-90)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >z(t)</tspan></text>
+	</g>
 </g>
 </g>
 </svg>

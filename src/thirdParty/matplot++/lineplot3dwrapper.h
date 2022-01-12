@@ -8,6 +8,10 @@ extern "C" {
 class matplot::line* c_plot3(double* x, size_t x_len, double* y, size_t y_len,
                             double* z, size_t z_len, char* line_spec);
 
+void c_zlabel(char* str);
+
+void c_axes_zlabel(matplot::axes_type* axes, char* str);
+
 #ifdef __cplusplus
 };
 #endif

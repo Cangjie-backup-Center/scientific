@@ -21,6 +21,16 @@ class matplot::line* c_plot3(double* x, size_t x_len, double* y, size_t y_len,
     return handle.get();
 }
 
+void c_zlabel(char* str) {
+    string_view s_str(str);
+    zlabel(s_str);
+}
+
+void c_axes_zlabel(matplot::axes_type* axes, char* str) {
+    string_view s_str(str);
+    zlabel(find_handle(axes), s_str);
+}
+
 #ifdef __cplusplus
 };
 #endif
