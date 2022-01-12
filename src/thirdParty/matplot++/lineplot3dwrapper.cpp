@@ -31,6 +31,17 @@ void c_axes_zlabel(matplot::axes_type* axes, char* str) {
     zlabel(find_handle(axes), s_str);
 }
 
+class matplot::line* c_axes_plot3(matplot::axes_type* axes, double* x, size_t x_len, double* y,
+                                size_t y_len, double* z, size_t z_len, char* line_spec) {
+    vector<double> vec_x(x, x + x_len);
+    vector<double> vec_y(y, y + y_len);
+    vector<double> vec_z(z, z + z_len);
+    string_view str_line_spec(line_spec);
+    auto handle = plot3(find_handle(axes), vec_x, vec_y, vec_z, str_line_spec);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
 #ifdef __cplusplus
 };
 #endif
