@@ -110,6 +110,10 @@ external class AxesType {
     init(ptr: CPointer<Unit>) {
         this.ptr = ptr.getAddress()
     }
+
+    func box(box_ctrl: Bool) {
+        unsafe { c_axes_box(this.ptr, box_ctrl) }
+    }
 }
 
 external class Line {

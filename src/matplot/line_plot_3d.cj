@@ -14,6 +14,7 @@ foreign func c_axes_plot3(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len: 
 
 foreign func c_zlabel(str: CString): Unit
 foreign func c_axes_zlabel(axes: Int64, str: CString): Unit
+foreign func c_axes_box(axes: Int64, c_box: Bool)
 
 external func plot3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
@@ -138,7 +139,7 @@ external func testPlot3d7() {
     let xt2 = t2.apply({x: Float64 => sin(2.0 * x)})
     let yt2 = t2.apply({x: Float64 => cos(2.0 * x)})
     plot3(ax2, xt2, yt2, t2);
-    // ax2->box(false);
+    ax2.box(false);
     title(ax2, "Helix with 10 Turns");
     save("./tests/imgs/line_plot_3d/plot3d_7.svg", "svg")
     clear()
