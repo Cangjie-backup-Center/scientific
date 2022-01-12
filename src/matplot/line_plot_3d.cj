@@ -165,6 +165,17 @@ external func testPlot3d8() {
     clear()
 }
 
+external func testPlot3d9() {
+    let t = linspace<Float64>(0.0, PI64, num: 500)
+    let xt = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
+    let yt = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
+    let zt = t.apply(cos)
+    let p = plot3(xt, yt, zt, line_spec: "-o")
+    p.marker_indices(Tensor<Int64>.fromList([200]))
+    save("./tests/imgs/line_plot_3d/plot3d_9.svg", "svg")
+    clear()
+}
+
 external func testPlot3d() {
     testPlot3d1()
     testPlot3d2()
@@ -174,4 +185,5 @@ external func testPlot3d() {
     testPlot3d6()
     testPlot3d7()
     testPlot3d8()
+    testPlot3d9()
 }
