@@ -47,6 +47,15 @@ void c_axes_box(matplot::axes_type* axes, bool c_box) {
     ax->box(c_box);
 }
 
+void c_grid(bool v) {
+    grid(v);
+}
+
+void c_axes_grid(matplot::axes_type* axes, bool v) {
+    auto ax = find_handle(axes);
+    grid(ax, v);
+}
+
 #ifdef __cplusplus
 };
 #endif

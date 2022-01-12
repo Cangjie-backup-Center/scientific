@@ -14,7 +14,9 @@ foreign func c_axes_plot3(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len: 
 
 foreign func c_zlabel(str: CString): Unit
 foreign func c_axes_zlabel(axes: Int64, str: CString): Unit
-foreign func c_axes_box(axes: Int64, c_box: Bool)
+foreign func c_axes_box(axes: Int64, c_box: Bool): Unit
+foreign func c_grid(v: Bool): Unit
+foreign func c_axes_grid(axes: Int64, v: Bool): Unit
 
 external func plot3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
@@ -35,6 +37,10 @@ external func zlabel(str: String): Unit {
 
 external func zlabel(axes: AxesType, str: String): Unit {
     unsafe { c_axes_zlabel(axes.ptr, CString(str)) }
+}
+
+external func grid(v: Bool) {
+    unsafe { c_grid(v) }
 }
 
 external func testPlot3d1() {
@@ -145,6 +151,20 @@ external func testPlot3d7() {
     clear()
 }
 
+external func testPlot3d8() {
+    let xt = linspace<Float64>(0.0, 10.0, num: 10)
+    let yt = xt
+    let zt = xt
+    plot3(xt, yt, zt, line_spec: "o")
+
+    xlabel("X")
+    ylabel("Y")
+    zlabel("Duration")
+    grid(true)
+    save("./tests/imgs/line_plot_3d/plot3d_8.svg", "svg")
+    clear()
+}
+
 external func testPlot3d() {
     testPlot3d1()
     testPlot3d2()
@@ -153,4 +173,5 @@ external func testPlot3d() {
     testPlot3d5()
     testPlot3d6()
     testPlot3d7()
+    testPlot3d8()
 }

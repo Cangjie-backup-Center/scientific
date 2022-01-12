@@ -114,6 +114,10 @@ external class AxesType {
     func box(box_ctrl: Bool) {
         unsafe { c_axes_box(this.ptr, box_ctrl) }
     }
+
+    func grid(v: Bool) {
+        unsafe { c_axes_grid(this.ptr, v) }
+    }
 }
 
 external class Line {
