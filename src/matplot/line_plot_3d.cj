@@ -90,9 +90,23 @@ external func testPlot3d4() {
     clear() 
 }
 
+external func testPlot3d5() {
+    print("    - testPlot3d5\n")
+    let t = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
+    let xt = t.apply(sin)
+    let yt = t.apply(cos)
+    plot3(xt, yt, t, line_spec: "-ob").marker_size(10.0).marker_face_color("#D9FFFF")
+    xlabel("x(t)")
+    ylabel("y(t)")
+    zlabel("t")
+    save("./tests/imgs/line_plot_3d/plot3d_5.svg", "svg")
+    clear()    
+}
+
 external func testPlot3d() {
     testPlot3d1()
     testPlot3d2()
     testPlot3d3()
     testPlot3d4()
+    testPlot3d5()
 }
