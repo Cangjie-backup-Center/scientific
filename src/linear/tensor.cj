@@ -358,6 +358,52 @@ func matprod<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
   return res
 }
 
+func scaprod(a: Float64, b: Tensor<Float64>): Tensor<Float64> {
+
+
+  let r = b.getRows()
+  let c = b.getCols()
+  //let n = a.getCols()
+  let res = Tensor<Float64>(r, c)
+  for (i in 0..r) {
+    for (j in 0..c) {
+      res[(i,j)] = a * b[(i,j)]
+    }
+  }
+  return res
+}
+
+
+func matadd<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+  if(a.getDims() != b.getDims()) {
+    throw IllegalArgumentException("Matrix add: dimension mismatch")
+  }
+
+  let r = a.getRows()
+  let c = a.getCols()
+  let res = Tensor<T>(r, c)
+  for (i in 0..r) {
+    for (j in 0..c) {
+      res[(i,j)] = a[(i,j)] + b[(i,j)]
+    }
+  }
+  return res
+}
+
+func eye(size: Int64): Tensor<Float64> {
+  let res = Tensor<Float64>(size, size)
+  for (i in 0..size) {
+    for (j in 0..size) {
+      if(i==j) {
+        res[(i,j)] = 1.0 
+      } else {
+        res[(i,j)] = 0.0
+      }
+    }
+  }
+  return res
+}
+
 external func testTensor() {
   print("  + testTensor\n")
 

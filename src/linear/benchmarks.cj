@@ -1,0 +1,56 @@
+package linear
+
+external func dgeslPerformance() {
+
+    let m = Random()
+    m.setSeed(2)
+
+    print("Testing performance of dgesl:\n")
+    let dims = [100, 200, 300, 400, 500]
+    let job: Int64 = 0
+    let repeat = 5
+    var total_ms = 0.0
+    for (dim in dims) {
+        for (i in 0..repeat) {
+            let a = randn(m, dim, dim, 0.0, 1.0)
+            let b = randn(m, dim, 0.0, 1.0)
+            var ipvt = Tensor<Int64>(dim, { i => Int64(0) })
+            let start = Time.now()
+            let info = dgefa(a, ipvt)
+            assertEqual(info, 0)
+            dgesl(a, b, ipvt, job)
+            let exectime = Time.since(start)
+            total_ms += Float64(exectime.microseconds()) / 1000.0
+        }
+        let avg_ms = total_ms / Float64(repeat)
+        print("Dimension ${dim}, time taken: ${avg_ms} ms\n")
+    }
+}
+
+external func dchdcPerformance() {
+
+    let m = Random()
+    m.setSeed(29)
+    
+    print("Testing performance of dchdc:\n")
+    let dims = [100, 200, 300, 400, 500]
+    let repeat = 5
+    var total_ms = 0.0
+    for (dim in dims) {
+        for (i in 0..repeat) {
+            let a = randn(m, dim, dim, 0.0, 1.0)
+            let at = a.transpose()
+            let b = matadd(a, at)
+            let neyen = scaprod(Float64(dim), eye(dim))
+            let c = matadd(neyen, b)
+            let start = Time.now()
+            let info = dchdc(c)
+            assertEqual(info, dim)
+            let exectime = Time.since(start)
+            total_ms += Float64(exectime.microseconds()) / 1000.0
+        }
+        let avg_ms = total_ms / Float64(repeat)
+        print("Dimension ${dim}, time taken: ${avg_ms} ms\n")
+    }
+
+}
