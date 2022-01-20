@@ -1,5 +1,5 @@
 package linear
-
+from std import format.*
 external func dgeslPerformance() {
 
     let m = Random()
@@ -8,7 +8,7 @@ external func dgeslPerformance() {
     print("Testing performance of dgesl:\n")
     let dims = [100, 200, 300, 400, 500]
     let job: Int64 = 0
-    let repeat = 5
+    let repeat = 10
     var total_ms = 0.0
     for (dim in dims) {
         for (i in 0..repeat) {
@@ -23,7 +23,7 @@ external func dgeslPerformance() {
             total_ms += Float64(exectime.microseconds()) / 1000.0
         }
         let avg_ms = total_ms / Float64(repeat)
-        print("Dimension ${dim}, time taken: ${avg_ms} ms\n")
+        print("Dimension ${dim}, time taken: ${avg_ms.format("3.3")} ms\n")
     }
 }
 
@@ -34,7 +34,7 @@ external func dchdcPerformance() {
     
     print("Testing performance of dchdc:\n")
     let dims = [100, 200, 300, 400, 500]
-    let repeat = 5
+    let repeat = 10
     var total_ms = 0.0
     for (dim in dims) {
         for (i in 0..repeat) {
@@ -50,7 +50,7 @@ external func dchdcPerformance() {
             total_ms += Float64(exectime.microseconds()) / 1000.0
         }
         let avg_ms = total_ms / Float64(repeat)
-        print("Dimension ${dim}, time taken: ${avg_ms} ms\n")
+        print("Dimension ${dim}, time taken: ${avg_ms.format("3.3")} ms\n")
     }
 
 }
