@@ -25,19 +25,10 @@ external func lognormSample(m: Random, u:Float64, sigma: Float64): Float64{
 }
 
 external func testLognorm() {
-
-  //Lognormal分布的密度函数测试
+  print("    - testLognorm\n")
   assertApproxEqual(lognormPDF(1.0, 0.0, 0.5), 0.7978845608028654,    atol:1e-13)
   assertApproxEqual(lognormPDF(2.0, 0.0, 0.5), 0.15261382604754578,   atol:1e-13)
   assertApproxEqual(lognormPDF(3.0, 0.0, 0.5), 0.023794482261436562,  atol:1e-13)
   assertApproxEqual(lognormPDF(4.0, 0.0, 0.5), 0.004271843443527012,  atol:1e-13)
-  assertApproxEqual(lognormPDF(5.0, 0.0, 0.5), 0.0008975784310716646, atol:1e-13)
-  
+  assertApproxEqual(lognormPDF(5.0, 0.0, 0.5), 0.0008975784310716646, atol:1e-13)  
 }
-
-// external func testSampleLognorm() {
-//   //Lognormal分布取样测试
-//   for(i in 0..10) {
-//     print("Lognormal distribution sample: lognormSample(0.5, 0.0) = ${lognormSample(0.5, 0.0)}")
-//   }
-// }

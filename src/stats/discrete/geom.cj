@@ -51,19 +51,10 @@ external func testGeom() {
   // print("geomPDF(0.2, 15) = ${geomPDF(0.2, 15)}\n")
 
   // Test for CDF of geometric distribution
-  print("geomCDF test:\n")
+  print("    - testGeom\n")
   assertApproxEqual(geomCDF(0.2, 1), 0.2,         atol:1e-13)
   assertApproxEqual(geomCDF(0.2, 3), 0.488,       atol:1e-13)
   assertApproxEqual(geomCDF(0.2, 5), 0.67232,     atol:1e-13)
   assertApproxEqual(geomCDF(0.2, 7), 0.7902848,   atol:1e-13)
   assertApproxEqual(geomCDF(0.2, 9), 0.865782272, atol:1e-13)
 }
-
-
-// external func testSampleGeom() {
-//   //几何分布取样测试
-//   print("geom sample test:\n")
-//   for(i in 0..10) {
-//     print("Geom distribution sample: geomSample(0.2) = ${geomSample(0.2)}\n")
-//   }
-// }

@@ -3,7 +3,7 @@ project(CJ_MATPLOT CXX C)
 
 include(FetchContent)
 FetchContent_Declare(matplotplusplus
-        GIT_REPOSITORY https://github.com/alandefreitas/matplotplusplus
+        GIT_REPOSITORY https://github.com.cnpmjs.org/alandefreitas/matplotplusplus
         GIT_TAG origin/master)
 
 set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
@@ -16,10 +16,12 @@ if(NOT matplotplusplus_POPULATED)
 endif()
 
 add_library(cjmat SHARED
-    plotwrapper.cpp
-    plotwrapper.h
+    lineplotwrapper.cpp
+    lineplotwrapper.h
     histwrapper.cpp
     histwrapper.h
+    lineplot3dwrapper.cpp
+    lineplot3dwrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)

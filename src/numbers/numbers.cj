@@ -1,6 +1,7 @@
 package numbers
 
 from std import math.abs as mabs
+from std import math.sqrt as msqrt
 import utils.AssertionException
 import utils.assertEqual
 
@@ -194,12 +195,16 @@ extend Int64 <: Integer<Int64> {
 external interface Float<T> <: Number<T> {
   static func fromFloat(n: Float64): T
   static func abs(n: T): T
+  static func sqrt(n: T): T
   static func power(base: T, exponent: T): T
   operator func +(right: T): T
   operator func -(right: T): T
   operator func *(right: T): T
   operator func /(right: T): T
   operator func <(right: T): Bool
+  operator func <=(right: T): Bool
+  operator func >(right: T): Bool
+  operator func >=(right: T): Bool
 }
 
 extend Float16 <: Float<Float16> {
@@ -217,6 +222,10 @@ extend Float16 <: Float<Float16> {
 
   static func abs(n:Float16): Float16 {
     return mabs(n)
+  }
+
+  static func sqrt(n:Float16): Float16 {
+    return msqrt(n)
   }
 
   static func power(base: Float16, exponent: Float16): Float16 {
@@ -265,6 +274,10 @@ extend Float32 <: Float<Float32> {
     return mabs(n)
   }
 
+  static func sqrt(n:Float32): Float32 {
+    return msqrt(n)
+  }
+
   static func power(base: Float32, exponent: Float32): Float32 {
     return pow(base, exponent)
   }
@@ -309,6 +322,10 @@ extend Float64 <: Float<Float64> {
 
   static func abs(n:Float64): Float64 {
     return mabs(n)
+  }
+
+  static func sqrt(n:Float64): Float64 {
+    return msqrt(n)
   }
 
   static func power(base: Float64, exponent: Float64): Float64 {
@@ -393,8 +410,8 @@ func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
 }
 
 external func testNumbers() {
-  print("${Int8.getSize()} ${Int16.getSize()} ${Int32.getSize()} ${Int64.getSize()}\n")
-  print("${Float16.getSize()} ${Float32.getSize()} ${Float64.getSize()}\n")
+  print("  + testNumbers\n")
+
   let a1 = Array<Int32>([1, 2, 3, 4])
   let a2 = Array<Int64>([1, 2, 3, 4])
   let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])

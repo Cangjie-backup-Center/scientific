@@ -1,6 +1,7 @@
 package linear
 
 from std import math.*
+from std import time.*
 
 import numbers.Number
 import numbers.Integer
@@ -12,6 +13,7 @@ import utils.assertEqual
 import numbers.assertApproxEqual
 import utils.AssertionException
 
+foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: Int64): Unit
 
 external class Tensor<T> where T <: Number<T> {
@@ -94,10 +96,33 @@ external class Tensor<T> where T <: Number<T> {
   }
 
   /*
+   * Obtain number of rows in a matrix.
+   */
+  func getRows(): Int64 {
+    return this.dims[0]
+  }
+
+  /*
+   * Obtain number of columns in a matrix.
+   */
+  func getCols(): Int64 {
+    return this.dims[1]
+  }
+
+  /*
    * Return a string representing type of elements.
    */
   func getType(): String {
     return T.getType()
+  }
+
+  func copy(): Tensor<T> {
+    var res = Tensor<T>(this.dims)
+    let size = this.getSize()
+    for (i in 0..size) {
+      res.set(i, this.get(i))
+    }
+    return res
   }
 
   func toFloat64(): Tensor<Float64> {
@@ -159,7 +184,7 @@ external class Tensor<T> where T <: Number<T> {
     if (this.dims.size() != 2) {
       throw IllegalArgumentException()
     }
-    return T.readFromPtr(this.ptr, index[0] * this.dims[0] + index[1])
+    return T.readFromPtr(this.ptr, index[0] + index[1] * this.dims[0])
   }
 
   /*
@@ -169,9 +194,10 @@ external class Tensor<T> where T <: Number<T> {
     if (this.dims.size() != index.size()) {
       throw IllegalArgumentException()
     }
-    var idx = index[0]
-    for (j in 1..index.size()) {
-      idx = idx * this.dims[j-1] + index[j]
+    let d = index.size()
+    var idx:Int64 = index[d-1]
+    for (j in d-2..=0:-1) {
+      idx = idx * this.dims[j] + index[j]
     }
     return T.readFromPtr(this.ptr, idx)
   }
@@ -197,7 +223,7 @@ external class Tensor<T> where T <: Number<T> {
     if (this.dims.size() != 2) {
       throw IllegalArgumentException()
     }
-    T.writeToPtr(this.ptr, value, index[0] * this.dims[0] + index[1])
+    T.writeToPtr(this.ptr, value, index[0] + index[1] * this.dims[0])
   }
 
   /*
@@ -207,9 +233,10 @@ external class Tensor<T> where T <: Number<T> {
     if (this.dims.size() != index.size()) {
       throw IllegalArgumentException()
     }
-    var idx:Int64 = index[0]
-    for (j in 1..index.size()) {
-      idx = idx * this.dims[j-1] + index[j]
+    let d = index.size()
+    var idx:Int64 = index[d-1]
+    for (j in d-2..=0:-1) {
+      idx = idx * this.dims[j] + index[j]
     }
     T.writeToPtr(this.ptr, value, idx)
   }
@@ -224,7 +251,7 @@ external class Tensor<T> where T <: Number<T> {
     var res = Tensor<T>(this.dims[1..])
     let size = res.getSize()
     for (i in 0..size) {
-      res.set(i, this.get(index*size + i))
+      res.set(i, this.get(i * this.dims[0] + index))
     }
     return res
   }
@@ -238,6 +265,22 @@ external class Tensor<T> where T <: Number<T> {
     var size = this.getSize()
     for (i in 0..size) {
       res.set(i, f(this.get(i)))
+    }
+    return res
+  }
+
+  func transpose(): Tensor<T> {
+    if (!this.isMatrix()) {
+      throw IllegalArgumentException("transpose: input must be a matrix.")
+    }
+
+    let r = this.getRows()
+    let c = this.getCols()
+    var res = Tensor<T>(r, c)
+    for (i in 0..r) {
+      for (j in 0..c) {
+        res[(j,i)] = this[(i,j)]
+      }
     }
     return res
   }
@@ -266,7 +309,15 @@ external func linspace<T>(start: T, stop: T, num!:Int64 = 100): Tensor<T> where 
 external func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(size)
   for (i in 0..size) {
-    x[i] = normalSampleFloat64(m, mean, std)
+    x.set(i, normalSampleFloat64(m, mean, std))
+  }
+  return x
+}
+
+external func randn(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64): Tensor<Float64> {
+  let x = Tensor<Float64>(rows, cols)
+  for (i in 0..rows*cols) {
+    x.set(i, normalSampleFloat64(m, mean, std))
   }
   return x
 }
@@ -274,12 +325,88 @@ external func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor
 external func randn_trunc(m: Random, size: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(size)
   for (i in 0..size) {
-    x[i] = truncNormalSampleFloat64(m, mean, std, start, end)
+    x.set(i, truncNormalSampleFloat64(m, mean, std, start, end))
   }
   return x
 }
 
+external func randn_trunc(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
+  let x = Tensor<Float64>(rows, cols)
+  for (i in 0..rows*cols) {
+    x.set(i, truncNormalSampleFloat64(m, mean, std, start, end))
+  }
+  return x
+}
+
+func matprod<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+  if (a.getCols() != b.getRows()) {
+    throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
+  }
+
+  let r = a.getRows()
+  let c = b.getCols()
+  let n = a.getCols()
+  let res = Tensor<T>(r, c)
+  for (i in 0..r) {
+    for (j in 0..c) {
+      res[(i,j)] = T.fromInt(0)
+      for (k in 0..n) {
+        res[(i,j)] = res[(i,j)] + a[(i,k)] * b[(k,j)]
+      }
+    }
+  }
+  return res
+}
+
+func scaprod(a: Float64, b: Tensor<Float64>): Tensor<Float64> {
+
+
+  let r = b.getRows()
+  let c = b.getCols()
+  //let n = a.getCols()
+  let res = Tensor<Float64>(r, c)
+  for (i in 0..r) {
+    for (j in 0..c) {
+      res[(i,j)] = a * b[(i,j)]
+    }
+  }
+  return res
+}
+
+
+func matadd<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+  if(a.getDims() != b.getDims()) {
+    throw IllegalArgumentException("Matrix add: dimension mismatch")
+  }
+
+  let r = a.getRows()
+  let c = a.getCols()
+  let res = Tensor<T>(r, c)
+  for (i in 0..r) {
+    for (j in 0..c) {
+      res[(i,j)] = a[(i,j)] + b[(i,j)]
+    }
+  }
+  return res
+}
+
+func eye(size: Int64): Tensor<Float64> {
+  let res = Tensor<Float64>(size, size)
+  for (i in 0..size) {
+    for (j in 0..size) {
+      if(i==j) {
+        res[(i,j)] = 1.0 
+      } else {
+        res[(i,j)] = 0.0
+      }
+    }
+  }
+  return res
+}
+
 external func testTensor() {
+  print("  + testTensor\n")
+
   var a1 = Tensor<Float32>(10)
   var a2 = Tensor<Float64>(5, 5)
   var a3 = Tensor<Float32>([2, 2, 2])
@@ -347,4 +474,22 @@ external func testTensor() {
   assertApproxEqual(ls3, Tensor.fromList(
     [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
   ))
+}
+
+external func testTensorLarge() {
+  let m = Random()
+  m.setSeed(2)
+
+  print("Multiplication of two random matrices\n")
+  let dims = [100, 200, 300, 400, 500]
+  for (dim in dims) {
+    let a = randn(m, dim, dim, 0.0, 1.0)
+    let b = randn(m, dim, dim, 0.0, 1.0)
+
+    let start = Time.now()
+    let c = matprod(a, b)
+    let exectime = Time.since(start)
+    let ms = Float64(exectime.microseconds()) / 1000.0
+    print("Dimension ${dim}, time taken: ${ms} ms\n")
+  }
 }

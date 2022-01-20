@@ -110,6 +110,14 @@ external class AxesType {
     init(ptr: CPointer<Unit>) {
         this.ptr = ptr.getAddress()
     }
+
+    func box(box_ctrl: Bool) {
+        unsafe { c_axes_box(this.ptr, box_ctrl) }
+    }
+
+    func grid(v: Bool) {
+        unsafe { c_axes_grid(this.ptr, v) }
+    }
 }
 
 external class Line {
@@ -347,6 +355,7 @@ external func ylabel(axes: AxesType, str: String): Unit {
 }
 
 external func testPlot1() {
+    print("    - testPlot1\n")
     let x = linspace<Float64>(0.0, 2.0 * PI64)
     let y = x.apply(sin)
     plot(x, y, line_spec:"-o")
@@ -359,6 +368,7 @@ external func testPlot1() {
 }
 
 external func testPlot2() {
+    print("    - testPlot2\n")
     let y = [
         Tensor<Float64>.fromList([16.0, 5.0, 9.0, 4.0]),
         Tensor<Float64>.fromList([2.0, 11.0, 7.0, 14.0]),
@@ -375,6 +385,7 @@ external func testPlot2() {
 }
 
 external func testPlot3() {
+    print("    - testPlot3\n")
     let x = linspace<Float64>(0.0, 2.0 * PI64)
     let y1 = x.apply(sin)
     let y2 = x.apply({x => sin(x - 0.25)})
@@ -388,6 +399,7 @@ external func testPlot3() {
 }
 
 external func testPlot4() {
+    print("    - testPlot4\n")
     let x = linspace<Float64>(0.0, 2.0 * PI64)
     let y1 = x.apply(sin)
     let y2 = x.apply({x => sin(x - 0.25)})
@@ -401,6 +413,7 @@ external func testPlot4() {
 }
 
 external func testPlot5() {
+    print("    - testPlot5\n")
     let x = linspace<Float64>(0.0, 10.0)
     let y = x.apply(sin)
     plot(x, y, line_spec:"-o").marker_indices(Tensor<Int64>.fromList(
@@ -411,6 +424,7 @@ external func testPlot5() {
 }
 
 external func testPlot6() {
+    print("    - testPlot6\n")
     let x = linspace<Float64>(-PI64, PI64, num:20)
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
     var line = plot(x, y, line_spec:"--gs").line_width(2.0).marker_size(10.0).marker_color("b").marker_face_color(0.5, 0.5, 0.5)
@@ -419,6 +433,7 @@ external func testPlot6() {
 }
 
 external func testPlot7() {
+    print("    - testPlot7\n")
     let x = linspace<Float64>(0.0, 10.0, num:150)
     let y = x.apply({x => cos(5.0 * x)})
     plot(x, y).color(0.0, 0.7, 0.9)
@@ -430,6 +445,7 @@ external func testPlot7() {
 }
 
 external func testPlot8() {
+    print("    - testPlot8\n")
     let x = linspace<Float64>(0.0, 180.0, num:7)
     let y = Tensor<Float64>.fromList([0.8, 0.9, 0.1, 0.9, 0.6, 0.1, 0.3])
     plot(x, y)
@@ -443,6 +459,7 @@ external func testPlot8() {
 }
 
 external func testPlot9() {
+    print("    - testPlot9\n")
     let x = linspace<Float64>(0.0, 3.0)
     let y1 = x.apply({x => sin(5.0 * x)})
     let y2 = x.apply({x => sin(15.0 * x)})
@@ -462,6 +479,7 @@ external func testPlot9() {
 }
 
 external func testPlot10() {
+    print("    - testPlot10\n")
     let x = linspace<Float64>(-2.0 * PI64, 3.0)
     let y1 = x.apply(sin)
     let y2 = x.apply(cos)
@@ -476,6 +494,7 @@ external func testPlot10() {
 }
 
 external func testPlot11() {
+    print("    - testPlot11\n")
     let r: Float64 = 2.0
     let xc: Float64 = 4.0
     let yc: Float64 = 3.0
@@ -489,8 +508,25 @@ external func testPlot11() {
 }
 
 external func testPlot12() {
+    print("    - testPlot12\n")
     let y = Tensor<Int32>.fromList([2, 4, 7, 7, 6, 3, 9, 7, 3, 5])
     plot(y)
     save("./tests/imgs/line_plot/plot_12.svg", "svg")
     clear()
+}
+
+external func testPlot() {
+    print("  + testPlot\n")
+    testPlot1()
+    testPlot2()
+    testPlot3()
+    testPlot4()
+    testPlot5()
+    testPlot6()
+    testPlot7()
+    testPlot8()
+    testPlot9()
+    testPlot10()
+    testPlot11()
+    testPlot12()
 }

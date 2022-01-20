@@ -30,6 +30,7 @@ print(stats.skew(x))
 print(stats.kurtosis(x))
 */
 external func testSkew() {
-  var a1 = Tensor<Float64>(10, { i => Float64(i) })
-  assertApproxEqual(skew(a1), 0.0, atol:1e-13)
+    print("  + testSkew\n")
+    var a1 = Tensor<Float64>(10, { i => Float64(i) })
+    assertApproxEqual(skew(a1), 0.0, atol:1e-13)
 }

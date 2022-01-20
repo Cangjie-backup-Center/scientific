@@ -87,20 +87,10 @@ external func testBinom() {
   // print("binomPDF(10, 5, 0.2) = ${binomPDF(10, 5, 0.2)}\n")
 
   // Test of binom distribution's CDF
-  print("binomCDF test\n")
+  print("    - testBinom\n")
   assertApproxEqual(binomCDF(1, 10, 0.2), 0.3758096384,       atol:1e-13)
   assertApproxEqual(binomCDF(2, 10, 0.2), 0.6777995264000001, atol:1e-13)
   assertApproxEqual(binomCDF(3, 10, 0.2), 0.8791261184000001, atol:1e-13)
   assertApproxEqual(binomCDF(4, 10, 0.2), 0.9672065024000001, atol:1e-13)
   assertApproxEqual(binomCDF(5, 10, 0.2), 0.9936306176,       atol:1e-13)
-
 }
-
-// external func testSampleBinom() {
-//   // Test of sampling from binom distribution
-//   print("binom sample test:\n")
-//   for (i in 0..10) {
-//     print("Binom distribution sample: binomSample(0.2, 10) = ${binomSample(0.2, 10)}\n")
-//   }
-
-// }

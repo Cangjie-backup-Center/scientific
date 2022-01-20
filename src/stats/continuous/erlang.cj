@@ -25,9 +25,7 @@ external func erlangSample(r: Random, m: Int64, beta: Float64): Float64{
 }
 
 external func testErlang() {
-
-  //erlang分布的密度函数测试
-  print("erlangPDF test:\n")
+  print("    - testErlang\n")
   // print("erlangPDF(1, 2.0, 0.0) = ${erlangPDF(1, 2.0, 0.0)}\n")
   // print("erlangPDF(1, 2.0, 1.0) = ${erlangPDF(1, 2.0, 1.0)}\n")
   // print("erlangPDF(1, 2.0, 2.0) = ${erlangPDF(1, 2.0, 2.0)}\n")

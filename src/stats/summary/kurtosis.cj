@@ -28,6 +28,7 @@ external func kurtosis<T>(a: Tensor<T>): T where T <: Float<T> {
 // stats库使用的样本有偏估计，我们采用的stats有偏估计
 // 要修改为无偏估计的话，var()函数也需要修改。
 external func testKurtosis() {
-  var a1 = Tensor<Float64>(10, { i => Float64(i) })
-  assertApproxEqual(kurtosis(a1), -1.2242424242424244, atol:1e-13)
+    print("  + testKurtosis\n")
+    var a1 = Tensor<Float64>(10, { i => Float64(i) })
+    assertApproxEqual(kurtosis(a1), -1.2242424242424244, atol:1e-13)
 }

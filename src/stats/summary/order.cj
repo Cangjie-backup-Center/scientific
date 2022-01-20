@@ -1,0 +1,149 @@
+package stats.summary
+
+import numbers.Float
+import numbers.assertApproxEqual
+import linear.Tensor
+
+func swap<T>(a: Tensor<T>, i: Int64, j: Int64): Unit where T <: Float<T> {
+    let tmp = a[i]
+    a[i] = a[j]
+    a[j] = tmp
+}
+
+func insertionSort<T>(a: Tensor<T>, begin: Int64, end: Int64): Unit where T <: Float<T>{
+    if (begin >= end) {
+        return
+    }
+    for (i in (begin + 1)..(end + 1)) {
+        var j = i
+        while (j > begin) {
+            let num_x = a[j]
+            let num_y = a[j-1]
+            if (num_x < num_y) {
+                swap(a, j , j-1)
+            } else {
+                break
+            }
+            j--
+        }
+    }
+}
+
+func partition<T>(a: Tensor<T>, begin: Int64, end: Int64, pivot: T): Int64*Int64 where T <: Float<T> {
+    var L = begin - 1
+    var R = end + 1
+    var cur = begin
+    while (cur != R) {
+        let b = a[cur]
+        if (b > pivot){
+            R--
+            swap(a, cur, R)
+        } else if (b < pivot) {
+            L++
+            swap(a, cur, L)
+            cur++
+        } else {
+            cur++
+        }
+    }
+    return (L+1, R-1)
+}
+
+func getMedian<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+    insertionSort(a, begin, end);
+    let sum = end + begin
+    let mid = (sum / 2) + (sum % 2)
+    return a[mid]
+}
+
+func medianOfMedians<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+    let num: Int64 = end - begin + 1
+    let offset: Int64
+    if (num % 5 == 0) {
+        offset = 0
+    } else {
+        offset = 1
+    }
+    let medians_length: Int64 = num / 5 + offset
+    var medians = Tensor<T>(medians_length)
+    for (i in 0..medians_length) {
+        let beginI = begin + i * 5
+        let endI = beginI + 4
+        medians[i] = getMedian(a, beginI, min(endI, end))
+    }
+    return BFPRT(medians, 0, medians_length - 1, medians_length / 2)
+}
+
+func BFPRT<T>(a: Tensor<T>, begin: Int64, end: Int64, i: Int64): T where T <: Float<T> {
+    if (begin == end) {
+        return a[begin]
+    }
+    let pivot = medianOfMedians(a, begin, end)
+    let (l, r) = partition(a, begin, end, pivot)
+    if (i >= l && i <= r) {
+        return a[i]
+    } else if (i < l) {
+        return BFPRT(a, begin, l-1, i);
+    } else {
+        return BFPRT(a, r+1, end, i);
+    }
+} 
+
+func middle<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+    let num = end - begin + 1
+    if (num % 2 == 1){
+        return BFPRT(a, begin, end, (begin + end) / 2)
+    } else {
+        let i = (begin + end) / 2
+        let j = (begin + end + 1) / 2
+        return (BFPRT(a, begin, end, i) + BFPRT(a, begin, end, j)) / T.fromInt(2)
+    }
+}
+
+func percentile<T>(a: Tensor<T>, percent: T): T where T <: Float<T> {
+    let len = a.getSize()
+    let n = T.fromInt(len)
+    var id: Int64 = 1
+    for (i in 1..len+1) {
+        if (T.abs(T.fromInt(i) / n - percent) < T.abs(T.fromInt(id) / n - percent)) {
+            id = i
+        }
+    }
+    return BFPRT(a, 0, len, id - 1)
+}
+
+
+external func testMiddle() {
+    print("    - testMiddle\n")
+    let a1 = Tensor<Float32>(100, { i => Float32(i) })
+    assertApproxEqual(middle(a1, 0, 99), Float32(49.5))
+
+    let a2 = Tensor<Float32>(10000, { i => Float32(i) })
+    assertApproxEqual(middle(a2, 0, 9999), Float32(4999.5))
+
+    let a3 = Tensor<Float32>(100000, { i => Float32(i) })
+    assertApproxEqual(middle(a3, 0, 99999), Float32(49999.5))
+}
+
+external func testPercentile() {
+    print("    - testPercentile\n")
+    let a1 = Tensor<Float32>.fromList([5.0, -2.0, 3.0, 4.0, -10.0])
+    assertApproxEqual(percentile(a1, Float32(0.39)), Float32(-2.0))
+
+    let a2 = Tensor<Float32>.fromList(
+        [10.1, 79.2, 48.8, -20.9, -88.4, -32.7, -8.5, -1.4, 34.2, 31.1]
+    )
+    assertApproxEqual(percentile(a2, Float32(0.5)), Float32(-1.4))
+
+    let a3 = Tensor<Float32>.fromList(
+        [2.9, 0.1, -0.1, -0.2, 0.3, 22.1, -0.5, 3.2, 3.1, 62.3,
+         -12.8, -7.7, 7.7, 77.7, -77.7]
+    )
+    assertApproxEqual(percentile(a3, Float32(0.7)), Float32(2.9))
+}
+
+external func testSummaryOrder() {
+    print("  + testSummaryOrder\n")
+    testMiddle()
+    testPercentile()
+}

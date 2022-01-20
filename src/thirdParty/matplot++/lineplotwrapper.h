@@ -1,12 +1,19 @@
-#ifndef _PLOT_WRAPPER_H__
+#ifndef _PLOT_WRAPPER_H_
 #define _PLOT_WRAPPER_H_
 
+#include <vector>
 #include <stdbool.h>
 typedef unsigned long size_t;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern std::vector<matplot::line_handle> line_handles;
+
+extern std::vector<matplot::axes_handle> axes_handles;
+
+matplot::axes_handle find_handle(matplot::axes_type* axes);
 
 class matplot::line* c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec);
 
