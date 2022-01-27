@@ -6,9 +6,9 @@ external func dgeslPerformance() {
     m.setSeed(2)
 
     print("Testing performance of dgesl:\n")
-    let dims = [100, 200, 300, 400, 500]
+    let dims = [1000, 2000, 3000, 4000, 5000]
     let job: Int64 = 0
-    let repeat = 10
+    let repeat = 1
     var total_ms = 0.0
     for (dim in dims) {
         for (i in 0..repeat) {
@@ -33,8 +33,8 @@ external func dchdcPerformance() {
     m.setSeed(29)
     
     print("Testing performance of dchdc:\n")
-    let dims = [100, 200, 300, 400, 500]
-    let repeat = 10
+    let dims = [1000, 2000, 3000, 4000, 5000]
+    let repeat = 1
     var total_ms = 0.0
     for (dim in dims) {
         for (i in 0..repeat) {

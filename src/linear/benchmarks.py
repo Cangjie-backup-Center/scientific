@@ -2,7 +2,7 @@ import numpy as np
 from timeit import timeit
 
 # print("Multiplication of two matrices")
-dims = [100, 200, 300, 400, 500]
+dims = [1000, 2000, 3000, 4000, 5000]
 # for dim in dims:
 #     total_ms = 0.0
 #     repeat = 1000 if dim <= 200 else 100
@@ -16,7 +16,7 @@ dims = [100, 200, 300, 400, 500]
 print("Solution of a linear system")
 for dim in dims:
     total_ms = 0.0
-    repeat = 10
+    repeat = 1
     for _ in range(repeat):
         a = np.random.randn(dim, dim)
         b = np.random.randn(dim)
@@ -24,10 +24,10 @@ for dim in dims:
     avg_ms = total_ms / repeat
     print("dim = %d: %.3f ms" % (dim, avg_ms))
 
-print("Test chelosky")
+print("Test cholesky")
 for dim in dims:
     total_ms = 0.0
-    repeat = 10
+    repeat = 1
     for _ in range(repeat):
         a = np.random.randn(dim, dim)
         at = a.transpose()
