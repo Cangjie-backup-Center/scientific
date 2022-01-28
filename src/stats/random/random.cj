@@ -41,7 +41,7 @@ external record Random {
 
   func setSeed() {
     var t = Time.now()
-    unsafe { mt19937_seed(pc, UInt32(t.nanosecond() / 100000)) }
+    unsafe { mt19937_seed(pc, UInt32(t.nanosecond() % 10000)) }
   }
 
   func gen() {
