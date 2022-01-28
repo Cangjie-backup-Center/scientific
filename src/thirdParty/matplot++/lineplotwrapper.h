@@ -61,6 +61,8 @@ class matplot::line* c_marker_color_str(class matplot::line* line_handle, char* 
 
 class matplot::line* c_marker_color_rgb(class matplot::line* line_handle, float r, float g, float b);
 
+class matplot::line* c_marker_face(class matplot::line* line_handle, bool v);
+
 class matplot::line* c_marker_face_color_str(class matplot::line* line_handle, char* c);
 
 class matplot::line* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b);

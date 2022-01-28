@@ -27,6 +27,7 @@ foreign func c_marker_str(line: Int64, marker: CString): CPointer<Unit>
 foreign func c_marker_size(line: Int64, marker_size: Float32): CPointer<Unit>
 foreign func c_marker_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_marker_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_marker_face(line: Int64, v: Bool): CPointer<Unit>
 foreign func c_marker_face_color_str(line: Int64, c: CString): CPointer<Unit>
 foreign func c_marker_face_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 
@@ -174,6 +175,10 @@ external class Line {
     func marker_color(r: Float32, g: Float32, b: Float32) {
         this.ptr = unsafe { c_marker_color_rgb(this.ptr, r, g, b).getAddress() }
         return this
+    }
+
+    func marker_face(v: Bool) {
+        this.ptr = unsafe { c_marker_face(this.ptr, v).getAddress() }
     }
 
     func marker_face_color(c: String) {

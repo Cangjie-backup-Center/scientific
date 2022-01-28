@@ -11,6 +11,12 @@ class matplot::line* c_scatter(double* x, size_t x_len, double* y, size_t y_len)
 
 class matplot::line* c_scatter_with_size(double* x, size_t x_len, double* y, size_t y_len, double* sz, size_t sz_len);
 
+class matplot::line* c_scatter_with_size_and_color(double* x, double* y, double* sz, double* color, size_t len);
+
+class matplot::line* c_scatter_with_Size_and_color(double* x, double* y, int sz, double* color, size_t len);
+
+class matplot::line* c_scatter_with_Size(double* x, double* y, int sz, size_t len);
+
 #ifdef __cplusplus
 }
 #endif

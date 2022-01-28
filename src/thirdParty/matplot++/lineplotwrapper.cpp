@@ -181,6 +181,10 @@ class matplot::line* c_marker_face_color_rgb(class matplot::line* line_handle, f
     return &line_handle->marker_face_color({r, g, b});
 }
 
+class matplot::line* c_marker_face(class matplot::line* line_handle, bool v) {
+    return &line_handle->marker_face(v);
+}
+
 bool c_save(char* filename, char* format) {
     return save(string(filename), string(format));
 }

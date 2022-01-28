@@ -27,6 +27,33 @@ class matplot::line* c_scatter_with_size(double* x, size_t x_len, double* y, siz
     return handle.get();
 }
 
+class matplot::line* c_scatter_with_size_and_color(double* x, double* y, double* sz, double* color, size_t len) {
+    vector<double> vec_x(x, x + len);
+    vector<double> vec_y(y, y + len);
+    vector<double> vec_sz(sz, sz + len);
+    vector<double> vec_color(color, color + len);
+    auto handle = scatter(vec_x, vec_y, vec_sz, vec_color);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::line* c_scatter_with_Size_and_color(double* x, double* y, int sz, double* color, size_t len) {
+    vector<double> vec_x(x, x + len);
+    vector<double> vec_y(y, y + len);
+    vector<double> vec_color(color, color + len);
+    auto handle = scatter(vec_x, vec_y, sz, vec_color);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::line* c_scatter_with_Size(double* x, double* y, int sz, size_t len) {
+    vector<double> vec_x(x, x + len);
+    vector<double> vec_y(y, y + len);
+    auto handle = scatter(vec_x, vec_y, sz);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
 #ifdef __cplusplus
 };
 #endif
