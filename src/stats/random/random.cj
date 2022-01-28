@@ -1,6 +1,7 @@
 package stats.random
 
 import numbers.assertApproxEqual
+from std import time.*
 
 let RK_STATE_LEN = 624  
 foreign func malloc(size: UIntNative): CPointer<Unit>
@@ -36,6 +37,11 @@ external record Random {
 
   func setSeed(s: UInt32) {
     unsafe { mt19937_seed(pc, s) }
+  }
+
+  func setSeed() {
+    var t = Time.now()
+    unsafe { mt19937_seed(pc, t.nanosecond()) }
   }
 
   func gen() {

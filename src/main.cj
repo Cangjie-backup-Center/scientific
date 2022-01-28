@@ -34,6 +34,8 @@ import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
 import matplot.testPlot3d
+import stats.mcmc.linear.testLinear
+import stats.mcmc.density.testDensity
 
 func main() {
   print("* Test foundations\n")
@@ -85,5 +87,8 @@ func main() {
   // testTensorLarge()
   // testDgeslLarge()
 
+  print("* Test mcmc\n")
+  testLinear()
+  testDensity()
   return
 }
