@@ -201,12 +201,12 @@ external func testScatterPlot8() {
 
 external func testScatterPlot() {
     print("  + testScatterPlot\n")
-    testScatterPlot1()
-    testScatterPlot2()
-    testScatterPlot3()
-    testScatterPlot4()
-    testScatterPlot5()
-    testScatterPlot6()
-    testScatterPlot7()
-    testScatterPlot8()
+    // testScatterPlot1()
+    // testScatterPlot2()
+    // testScatterPlot3()
+    // testScatterPlot4()
+    // testScatterPlot5()
+    // testScatterPlot6()
+    // testScatterPlot7()
+    // testScatterPlot8()
 }
