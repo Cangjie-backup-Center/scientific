@@ -22,6 +22,8 @@ add_library(cjmat SHARED
     histwrapper.h
     lineplot3dwrapper.cpp
     lineplot3dwrapper.h
+    scatterwrapper.cpp
+    scatterwrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)
