@@ -13,7 +13,7 @@ unsigned int c_get_figure_width(matplot::figure_type* f);
 
 void c_figure_width(matplot::figure_type* f, unsigned int w);
 
-void c_area(double* y, size_t row, size_t col);
+void c_area(double* y, size_t row, size_t col, double base, bool stacked);
 
 #ifdef __cplusplus
 }

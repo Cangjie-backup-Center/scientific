@@ -45,9 +45,9 @@ void c_figure_width(matplot::figure_type* f, unsigned int w) {
     f->width(w);
 }
 
-void c_area(double* y, size_t row, size_t col) {
+void c_area(double* y, size_t row, size_t col, double base, bool stacked) {
     auto vec_y = p_tensor_to_vec(y, row, col);
-    area(vec_y);
+    area(vec_y, base, stacked);
 }
 
 #ifdef __cplusplus
