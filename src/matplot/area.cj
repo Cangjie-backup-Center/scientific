@@ -47,6 +47,7 @@ external func testArea1() {
     f.width(f.width() * 2)
     area(Y)
     save("./tests/imgs/area/area_1.svg", "svg")
+    f.width(f.width() / 2)
     clear()
 }
 
