@@ -1,5 +1,4 @@
 #include <matplot/matplot.h>
-#include <cmath>
 #include "scatterwrapper.h"
 #include "lineplotwrapper.h"
 

@@ -35,6 +35,7 @@ import matplot.testHist
 import matplot.testDistrib
 import matplot.testPlot3d
 import matplot.testScatterPlot
+import matplot.testArea
 import stats.mcmc.linear.testLinear
 import stats.mcmc.density.testDensity
 
@@ -86,6 +87,7 @@ func main() {
   testDistrib()
   testPlot3d()
   testScatterPlot()
+  testArea()
   // testTensorLarge()
   // testDgeslLarge()
 
