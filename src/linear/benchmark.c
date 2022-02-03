@@ -2,12 +2,9 @@
 # include <stdio.h>
 # include <math.h>
 # include <time.h>
-# include <complex.h>
-# include <sys/time.h>
+
 int main ( );
 double cpu_time ( );
-void dswap ( int n, double x[], int incx, double y[], int incy );
-int dchdc ( double a[], int lda, int p, double work[], int ipvt[], int job );
 void daxpy ( int n, double da, double dx[], int incx, double dy[], int incy );
 double ddot ( int n, double dx[], int incx, double dy[], int incy );
 int dgefa ( double a[], int lda, int n, int ipvt[] );
@@ -21,9 +18,6 @@ double *r8mat_gen ( int lda, int n );
 void timestamp ( );
 
 /******************************************************************************/
-
-
-
 
 int main ( )
 
@@ -46,7 +40,7 @@ int main ( )
     N is the problem size.
 */
 {
-# define N 5000
+# define N 2000
 # define LDA ( N + 1 )
 
   double *a;
@@ -67,7 +61,7 @@ int main ( )
   double *rhs;
   double t1;
   double t2;
-  //double time[6];
+  double time[6];
   double total;
   double *x;
 
@@ -82,7 +76,7 @@ int main ( )
   printf ( "  Matrix order N               = %d\n", N );
   printf ( "  Leading matrix dimension LDA = %d\n", LDA );
 
- // ops = ( double ) ( 2 * N * N * N ) / 3.0 + 2.0 * ( double ) ( N * N );
+  ops = ( double ) ( 2 * N * N * N ) / 3.0 + 2.0 * ( double ) ( N * N );
 /*
   Allocate space for arrays.
 */
@@ -115,42 +109,105 @@ int main ( )
       b[i] = b[i] + a[i+j*LDA] * x[j];
     }
   }
-  clock_t t11,t22;
-  struct timeval start,end;
-  gettimeofday(&start, NULL);
+  t1 = cpu_time ( );
 
+  info = dgefa ( a, LDA, N, ipvt );
 
-  //t11 = clock();
-  //t1 = cpu_time ( );
+  if ( info != 0 )
+  {
+    printf ( "\n" );
+    printf ( "LINPACK_BENCH - Fatal error!\n" );
+    printf ( "  The matrix A is apparently singular.\n" );
+    printf ( "  Abnormal end of execution.\n" );
+    return 1;
+  }
 
-  //t2 = cpu_time ( );
-  //time[0] = t2 - t1;
+  t2 = cpu_time ( );
+  time[0] = t2 - t1;
 
-  
-  //t1 = cpu_time ( );
+  t1 = cpu_time ( );
 
   job = 0;
   dgesl ( a, LDA, N, ipvt, b, job );
-  gettimeofday(&end, NULL);
-  long timeuse = 1000000*(end.tv_sec-start.tv_sec)+end.tv_usec-start.tv_usec;
-  //t22 = clock();
-  //t2 = cpu_time ( );
-  //time[1] = t2 - t1;
-  
 
-  //total = time[0] + time[1];
+  t2 = cpu_time ( );
+  time[1] = t2 - t1;
 
-  //free ( a );
+  total = time[0] + time[1];
 
-  printf ( "dgesl costs %9f\n", timeuse/1000000.0);
-  //printf ( "dgesl costs %9f\n", (double)(t22-t11)/CLOCKS_PER_SEC );
+  free ( a );
+/*
+  Compute a residual to verify results.
+*/
+  a = r8mat_gen ( LDA, N );
 
-  // free ( a );
-  // free ( b );
-  // free ( ipvt );
-  // free ( resid );
-  // free ( rhs );
-  // free ( x );
+  for ( i = 0; i < N; i++ )
+  {
+    x[i] = 1.0;
+  }
+
+  for ( i = 0; i < N; i++ )
+  {
+    rhs[i] = 0.0;
+    for ( j = 0; j < N; j++ )
+    {
+      rhs[i] = rhs[i] + a[i+j*LDA] * x[j];
+    }
+  }
+
+  for ( i = 0; i < N; i++ )
+  {
+    resid[i] = -rhs[i];
+    for ( j = 0; j < N; j++ )
+    {
+      resid[i] = resid[i] + a[i+j*LDA] * b[j];
+    }
+  }
+
+  resid_max = 0.0;
+  for ( i = 0; i < N; i++ )
+  {
+    resid_max = r8_max ( resid_max, fabs ( resid[i] ) );
+  }
+
+  b_max = 0.0;
+  for ( i = 0; i < N; i++ )
+  {
+    b_max = r8_max ( b_max, fabs ( b[i] ) );
+  }
+
+  eps = r8_epsilon ( );
+
+  residn = resid_max / ( double ) N / a_max / b_max / eps;
+
+  time[2] = total;
+  if ( 0.0 < total )
+  {
+    time[3] = ops / ( 1.0E+06 * total );
+  }
+  else
+  {
+    time[3] = -1.0;
+  }
+  time[4] = 2.0 / time[3];
+  time[5] = total / cray;
+
+  printf ( "\n" );
+  printf ( "     Norm. Resid      Resid           MACHEP         X[1]          X[N]\n" );
+  printf ( "\n" );
+  printf ( "  %14f  %14f  %14e  %14f  %14f\n", residn, resid_max, eps, b[0], b[N-1] );
+  printf ( "\n" );
+  printf ( "      Factor     Solve      Total     MFLOPS       Unit      Cray-Ratio\n" );
+  printf ( "\n" );
+  printf ( "  %9f  %9f  %9f  %9f  %9f  %9f\n", 
+    time[0], time[1], time[2], time[3], time[4], time[5] );
+
+  free ( a );
+  free ( b );
+  free ( ipvt );
+  free ( resid );
+  free ( rhs );
+  free ( x );
 /*
   Terminate.
 */
@@ -205,396 +262,6 @@ double cpu_time ( void )
 
   return value;
 }
-
-void dswap ( int n, double x[], int incx, double y[], int incy )
-
-/******************************************************************************/
-/*
-  Purpose:
-
-    DSWAP interchanges two vectors.
-
-  Licensing:
-
-    This code is distributed under the GNU LGPL license. 
-
-  Modified:
-
-    30 March 2007
-
-  Author:
-
-    Original FORTRAN77 version by Charles Lawson, Richard Hanson, 
-    David Kincaid, Fred Krogh.
-    C version by John Burkardt.
-
-  Reference:
-
-    Jack Dongarra, Cleve Moler, Jim Bunch, Pete Stewart,
-    LINPACK User's Guide,
-    SIAM, 1979.
-
-    Charles Lawson, Richard Hanson, David Kincaid, Fred Krogh,
-    Basic Linear Algebra Subprograms for Fortran Usage,
-    Algorithm 539, 
-    ACM Transactions on Mathematical Software, 
-    Volume 5, Number 3, September 1979, pages 308-323.
-
-  Parameters:
-
-    Input, int N, the number of entries in the vectors.
-
-    Input/output, double X[*], one of the vectors to swap.
-
-    Input, int INCX, the increment between successive entries of X.
-
-    Input/output, double Y[*], one of the vectors to swap.
-
-    Input, int INCY, the increment between successive elements of Y.
-*/
-{
-  int i;
-  int ix;
-  int iy;
-  int m;
-  double temp;
-
-  if ( n <= 0 )
-  {
-  }
-  else if ( incx == 1 && incy == 1 )
-  {
-    m = n % 3;
-
-    for ( i = 0; i < m; i++ )
-    {
-      temp = x[i];
-      x[i] = y[i];
-      y[i] = temp;
-    }
-
-    for ( i = m; i < n; i = i + 3 )
-    {
-      temp = x[i];
-      x[i] = y[i];
-      y[i] = temp;
-
-      temp = x[i+1];
-      x[i+1] = y[i+1];
-      y[i+1] = temp;
-
-      temp = x[i+2];
-      x[i+2] = y[i+2];
-      y[i+2] = temp;
-    }
-  }
-  else
-  {
-    if ( 0 <= incx )
-    {
-      ix = 0;
-    }
-    else
-    {
-      ix = ( - n + 1 ) * incx;
-    }
-
-    if ( 0 <= incy )
-    {
-      iy = 0;
-    }
-    else
-    {
-      iy = ( - n + 1 ) * incy;
-    }
-
-    for ( i = 0; i < n; i++ )
-    {
-      temp = x[ix];
-      x[ix] = y[iy];
-      y[iy] = temp;
-      ix = ix + incx;
-      iy = iy + incy;
-    }
-
-  }
-
-  return;
-}
-int dchdc ( double a[], int lda, int p, double work[], int ipvt[], int job )
-
-/******************************************************************************/
-/*
-  Purpose:
-
-    DCHDC computes the Cholesky decomposition of a positive definite matrix.
-
-  Discussion:
-
-    A pivoting option allows the user to estimate the condition of a
-    positive definite matrix or determine the rank of a positive
-    semidefinite matrix.
-
-    For positive definite matrices, INFO = P is the normal return.
-
-    For pivoting with positive semidefinite matrices, INFO will
-    in general be less than P.  However, INFO may be greater than
-    the rank of A, since rounding error can cause an otherwise zero
-    element to be positive.  Indefinite systems will always cause
-    INFO to be less than P.
-
-  Licensing:
-
-    This code is distributed under the GNU LGPL license. 
-
-  Modified:
-
-    24 May 2005
-
-  Author:
-
-    Original FORTRAN77 version by Jack Dongarra, Cleve Moler, Jim Bunch, 
-    Pete Stewart,
-    C version by John Burkardt.
-
-  Reference:
-
-    Jack Dongarra, Cleve Moler, Jim Bunch and Pete Stewart,
-    LINPACK User's Guide,
-    SIAM, (Society for Industrial and Applied Mathematics),
-    3600 University City Science Center,
-    Philadelphia, PA, 19104-2688.
-    ISBN 0-89871-172-X
-
-  Parameters:
-
-    Input/output, double A[LDA*P].
-    On input, A contains the matrix whose decomposition is to
-    be computed.  Only the upper half of A need be stored.
-    The lower part of the array a is not referenced.
-    On output, A contains in its upper half the Cholesky factor
-    of the input matrix, as it has been permuted by pivoting.
-
-    Input, int LDA, the leading dimension of the array A.
-
-    Input, int P, the order of the matrix.
-
-    Input, double WORK[P] is a work array.
-
-    Input/output, int IPVT[P].
-    On input, IPVT contains integers that control the selection
-    of the pivot elements, if pivoting has been requested.
-    Each diagonal element A(K,K) is placed in one of three classes
-    according to the value of IPVT(K).
-
-      > 0, then X(K) is an initial element.
-      = 0, then X(K) is a free element.
-      < 0, then X(K) is a final element.
-
-    Before the decomposition is computed, initial elements are moved by
-    symmetric row and column interchanges to the beginning of the array A
-    and final elements to the end.  Both initial and final elements are
-    frozen in place during the computation and only free elements are moved.
-    At the K-th stage of the reduction, if A(K,K) is occupied by a free
-    element, it is interchanged with the largest free element A(L,L) with
-    K <= L.  IPVT is not referenced if JOB is 0.
-
-    On output, IPVT(J) contains the index of the diagonal element
-    of A that was moved into the J-th position, if pivoting was requested.
-
-    Input, int JOB, initiates column pivoting.
-    0, no pivoting is done.
-    nonzero, pivoting is done.
-
-    Output, int DCHDC, contains the index of the last positive diagonal
-    element of the Cholesky factor.
-*/
-{
-  int info;
-  int j;
-  int jp;
-  int jt;
-  int k;
-  int l;
-  double maxdia;
-  int maxl;
-  int negk;
-  int pl;
-  int pu;
-  int swapk;
-  double temp;
-
-  pl = 1;
-  pu = 0;
-  info = p;
-/*
-  Pivoting has been requested.
-  Rearrange the the elements according to IPVT.
-*/
-  if ( job != 0 )
-  {
-    for ( k = 1; k <= p; k++ )
-    {
-      swapk = ( 0 < ipvt[k-1] );
-      negk = ( ipvt[k-1] < 0 );
-
-      if ( negk )
-      {
-        ipvt[k-1] = -k;
-      }
-      else
-      {
-        ipvt[k-1] = k;
-      }
-
-      if ( swapk )
-      {
-        if ( k != pl )
-        {
-          dswap ( pl-1, a+0+(k-1)*lda, 1, a+0+(pl-1)*lda, 1 );
-
-          temp = a[k-1+(k-1)*lda];
-          a[k-1+(k-1)*lda] = a[pl-1+(pl-1)*lda];
-          a[pl-1+(pl-1)*lda] = temp;
-
-          for ( j = pl+1; j <= p; j++ )
-          {
-            if ( j < k )
-            {
-              temp = a[pl-1+(j-1)*lda];
-              a[pl-1+(j-1)*lda] = a[j-1+(k-1)*lda];
-              a[j-1+(k-1)*lda] = temp;
-            }
-            else if ( k < j )
-            {
-              temp = a[k-1+(j-1)*lda];
-              a[k-1+(j-1)*lda] = a[pl-1+(j-1)*lda];
-              a[pl-1+(j-1)*lda] = temp;
-            }
-          }
-          ipvt[k-1] = ipvt[pl-1];
-          ipvt[pl-1] = k;
-        }
-        pl = pl + 1;
-      }
-    }
-    pu = p;
-
-    for ( k = p; pl <= k; k-- )
-    {
-      if ( ipvt[k-1] < 0 )
-      {
-        ipvt[k-1] = -ipvt[k-1];
-
-        if ( pu != k )
-        {
-          dswap ( k-1, a+0+(k-1)*lda, 1, a+0+(pu-1)*lda, 1 );
-
-          temp = a[k-1+(k-1)*lda];
-          a[k-1+(k-1)*lda] = a[pu-1+(pu-1)*lda];
-          a[pu-1+(pu-1)*lda] = temp;
-
-          for ( j = k+1; j <= p; j++ )
-          {
-            if ( j < pu )
-            {
-              temp = a[k-1+(j-1)*lda];
-              a[k-1+(j-1)*lda] = a[j-1+(pu-1)*lda];
-              a[j-1+(pu-1)*lda] = temp;
-            }
-            else if ( pu < j )
-            {
-              temp = a[k-1+(j-1)*lda];
-              a[k-1+(j-1)*lda] = a[pu-1+(j-1)*lda];
-              a[pu-1+(j-1)*lda] = temp;
-            }
-          }
-          jt = ipvt[k-1];
-          ipvt[k-1] = ipvt[pu-1];
-          ipvt[pu-1] = jt;
-        }
-        pu = pu - 1;
-      }
-    }
-  }
-
-  for ( k = 1; k <= p; k++ )
-  {
-/*
-  Reduction loop.
-*/
-    maxdia = a[k-1+(k-1)*lda];
-    maxl = k;
-/*
-  Determine the pivot element.
-*/
-    if ( pl <= k && k < pu )
-    {
-      for ( l = k+1; l <= pu; l++ )
-      {
-        if ( maxdia < a[l-1+(l-1)*lda] )
-        {
-          maxdia = a[l-1+(l-1)*lda];
-          maxl = l;
-        }
-      }
-    }
-/*
-  Quit if the pivot element is not positive.
-*/
-    if ( maxdia <= 0.0 )
-    {
-      info = k - 1;
-      return info;
-    }
-/*
-  Start the pivoting and update IPVT.
-*/
-    if ( k != maxl )
-    {
-      dswap ( k-1, a+0+(k-1)*lda, 1, a+0+(maxl-1)*lda, 1 );
-      a[maxl-1+(maxl-1)*lda] = a[k-1+(k-1)*lda];
-      a[k-1+(k-1)*lda] = maxdia;
-      jp = ipvt[maxl-1];
-      ipvt[maxl-1] = ipvt[k-1];
-      ipvt[k-1] = jp;
-    }
-/*
-  Reduction step.
-  Pivoting is contained across the rows.
-*/
-    work[k-1] = sqrt ( a[k-1+(k-1)*lda] );
-    a[k-1+(k-1)*lda] = work[k-1];
-
-    for ( j = k+1; j <= p; j++ )
-    {
-      if ( k != maxl )
-      {
-        if ( j < maxl )
-        {
-          temp = a[k-1+(j-1)*lda];
-          a[k-1+(j-1)*lda] = a[j-1+(maxl-1)*lda];
-          a[j-1+(maxl-1)*lda] = temp;
-        }
-        else if ( maxl < j )
-        {
-          temp = a[k-1+(j-1)*lda];
-          a[k-1+(j-1)*lda] = a[maxl-1+(j-1)*lda];
-          a[maxl-1+(j-1)*lda] = temp;
-        }
-      }
-      a[k-1+(j-1)*lda] = a[k-1+(j-1)*lda] / work[k-1];
-      work[j-1] = a[k-1+(j-1)*lda];
-      temp = -a[k-1+(j-1)*lda];
-      daxpy ( j-k, temp, work+k, 1, a+k+(j-1)*lda, 1 );
-    }
-  }
-
-  return info;
-}
-
-
-
 /******************************************************************************/
 
 void daxpy ( int n, double da, double dx[], int incx, double dy[], int incy )
