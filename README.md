@@ -20,7 +20,7 @@
 
 然后运行
 
-```./run.sh```
+```./run.sh```编译matplot库相关依赖。
 
 ```cpm build```
 
