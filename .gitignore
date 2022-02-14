@@ -3,6 +3,7 @@
 *.so
 *~
 *.opt.bc
+*.a
 settings.json
 
 module-resolve.json
