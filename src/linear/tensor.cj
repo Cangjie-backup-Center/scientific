@@ -241,6 +241,17 @@ external class Tensor<T> where T <: Number<T> {
     T.writeToPtr(this.ptr, value, idx)
   }
 
+  operator func [](index: Int64, value: Tensor<T>): Unit {
+    if(this.dims.size() != 2 || value.dims.size() != 1) {
+      throw IllegalArgumentException()
+    }
+    let sz = value.getSize()
+    let rows = this.getRows()
+    for(j in 0..sz) {
+      T.writeToPtr(this.ptr, value[j], rows * j + index)
+    }
+  }
+
   /*
    * Obtain the i'th subtensor.
    */
