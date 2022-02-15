@@ -1,5 +1,5 @@
-#ifndef _SCATTER_WRAPPER_H
-#define _SCATTER_WRAPPER_H
+#ifndef _SCATTER_WRAPPER_H_
+#define _SCATTER_WRAPPER_H_
 
 typedef unsigned long size_t;
 

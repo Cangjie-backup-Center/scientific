@@ -15,6 +15,8 @@ void c_figure_width(matplot::figure_type* f, unsigned int w);
 
 void c_area(double* y, size_t row, size_t col, double base, bool stacked);
 
+std::vector<std::vector<double>> p_tensor_to_vec(double* p, int row, int col);
+
 #ifdef __cplusplus
 }
 #endif

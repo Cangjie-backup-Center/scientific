@@ -35,7 +35,7 @@ external func gcf(): FigureType {
 
 external func area(x: Tensor<Float64>, base!: Float64 = 0.0, stacked!: Bool = true) {
     if (!x.isMatrix()) {
-        throw IllegalArgumentException("x must be a matrix.")
+        throw IllegalArgumentException("input must be a matrix.")
     }
     let row = x.getRows()
     let col = x.getCols()

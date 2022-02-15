@@ -45,6 +45,7 @@ void c_figure_width(matplot::figure_type* f, unsigned int w) {
     f->width(w);
 }
 
+//TODO: how to get a array of handles in cangjie
 void c_area(double* y, size_t row, size_t col, double base, bool stacked) {
     auto vec_y = p_tensor_to_vec(y, row, col);
     area(vec_y, base, stacked);

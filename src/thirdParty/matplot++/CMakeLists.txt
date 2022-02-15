@@ -26,6 +26,8 @@ add_library(cjmat SHARED
     scatterwrapper.h
     areawrapper.cpp
     areawrapper.h
+    stairswrapper.cpp
+    stairswrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)
