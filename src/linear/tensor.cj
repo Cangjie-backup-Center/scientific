@@ -166,7 +166,7 @@ external class Tensor<T> where T <: Number<T> {
   func get(index: Int64): T {
     return T.readFromPtr(this.ptr, index)
   }
-  
+
   /*
    * Access i'th element of a vector.
    */
@@ -242,13 +242,13 @@ external class Tensor<T> where T <: Number<T> {
   }
 
   operator func [](index: Int64, value: Tensor<T>): Unit {
-    if(this.dims.size() != 2 || value.dims.size() != 1) {
+    if((this.dims.size() != value.dims.size() + 1) || (this.dims[1..] != value.dims)){
       throw IllegalArgumentException()
     }
     let sz = value.getSize()
-    let rows = this.getRows()
+    let rows = this.dims[0]
     for(j in 0..sz) {
-      T.writeToPtr(this.ptr, value[j], rows * j + index)
+      T.writeToPtr(this.ptr, value.get(j), rows * j + index)
     }
   }
 
