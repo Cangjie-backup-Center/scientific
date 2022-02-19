@@ -13,7 +13,7 @@ void c_stairs_x_ys(double* x, size_t x_len, double* y, size_t row, size_t col, c
 
 void c_stairs_ys(double* y, size_t row, size_t col, char* line_spec);
 
-void c_stairs_xs_ys(double* x, size_t x_row, size_t x_col, double* y, size_t y_row, size_t y_col, char* line_spec);
+void c_stairs_xs_ys(double* x, double* y, size_t row, size_t col, char* line_spec);
 
 void c_figure();
 
