@@ -80,8 +80,27 @@ external func testStairs3() {
     save("./tests/imgs/stairs/stairs_3.svg", "svg")
 }
 
+
+external func testStairs4() {
+    let x0 = linspace(0.0, 2.0 * PI64)
+    let x1 = linspace(0.0, PI64)
+    let X = Tensor<Float64>(2, 100)
+    X[0] = x0
+    X[1] = x1
+
+    let y0 = x0.apply({x: Float64 => sin(5.0 * x)})
+    let y1 = x1.apply({x: Float64 => exp(x) * sin(5.0 * x)})
+    let Y = Tensor<Float64>(2,100)
+    Y[0] = y0
+    Y[1] = y1
+
+    figure()
+    stairs(X, Y)
+    save("./tests/imgs/stairs/stairs_4.svg", "svg")
+}
 external func testStairs() {
     testStairs1()
     testStairs2()
     testStairs3()
+    testStairs4()
 }
