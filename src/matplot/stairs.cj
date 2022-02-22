@@ -98,9 +98,20 @@ external func testStairs4() {
     stairs(X, Y)
     save("./tests/imgs/stairs/stairs_4.svg", "svg")
 }
+
+external func testStairs5() {
+    let x = linspace(0.0, 4.0 * PI64, num: 20)
+    let y = x.apply(sin)
+
+    figure()
+    stairs(x, y, line_spec: "-.or")
+    save("./tests/imgs/stairs/stairs_5.svg", "svg")
+}
+
 external func testStairs() {
     testStairs1()
     testStairs2()
     testStairs3()
     testStairs4()
+    testStairs5()
 }
