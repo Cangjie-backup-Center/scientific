@@ -30,6 +30,7 @@ import linear.testDgeslLarge
 import linear.testDpodi
 import linear.dgeslPerformance
 import linear.dchdcPerformance
+import linear.testDgesv
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
@@ -79,6 +80,7 @@ func main() {
   testDpbdi()
   testDgesl()
   testDpodi()
+  testDgesv()
   //dgeslPerformance()
   //dchdcPerformance()
 
