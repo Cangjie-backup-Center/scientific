@@ -51,7 +51,7 @@ int main(int argc, char **argv) {
         double t0,t1,t2;
 
         /* Default Value */
-	    n = 5000; nrhs = 1;
+	    n = 4000; nrhs = 1;
 
         /* Arguments */
 	    for( i = 1; i < argc; i++ ) {

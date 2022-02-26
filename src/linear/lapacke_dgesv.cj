@@ -17,6 +17,7 @@ external func LAPACKE_dgesv(matrix_layout: Int64, n: Int64, nrhs: Int64, a: Int6
 
 
 external func testDgesv() {
+    print("    - testDgesv\n")
     let LAPACK_COL_MAJOR: Int64 = 102
     let N: Int64 = 3
     let lda = N
@@ -27,21 +28,15 @@ external func testDgesv() {
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 0.0]]
     )
-    //var ptrA = A.getAddress()
-
     var B: Tensor<Float64> = Tensor.fromList(
         [6.0, 15.0, 15.0]
     )
-    //var ptrB = B.getAddress()
-
     var IPIV = Tensor<Int64>(N, { i => Int64(0) })
-    //var ptrIPIV = IPIV.getAddress() 
-
     let info = LAPACKE_dgesv(LAPACK_COL_MAJOR, N, nrhs, A.ptr, lda, IPIV.ptr, B.ptr, ldb)
-
-
-    print("info = ${info}\n")
-
+    assertEqual(info, 0)
+    
+    var expected: Tensor<Float64> = Tensor.fromList([1.0, 1.0, 1.0])
+    assertApproxEqual(B, expected)
 
 
 
