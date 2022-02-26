@@ -10,5 +10,5 @@
 
     },
     "library_type": "",
-    "command_option": "-ld-options=\"-L./src/thirdParty/solib/ -lpdf -lcdf -lran -lrng -lbesselj -lcjmat -llinpackd -lasa111 -lmt19937 -lutils -llapacke -lblas -llapack371\""
+    "command_option": "-ld-options=\"-L./src/thirdParty/solib/ -lpdf -lcdf -lran -lrng -lbesselj -lcjmat -llinpackd -lasa111 -lmt19937 -lutils -llapacke -lblas -llapack\""
 }
