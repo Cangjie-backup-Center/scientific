@@ -8,7 +8,7 @@ import numbers.assertApproxEqual
 /*
  * Probability density function for binom distribution
  */
-external func binomPDF(k: Int64, n: Int64, p: Float64): Float64 {
+public func binomPDF(k: Int64, n: Int64, p: Float64): Float64 {
   if (k >= 0 && n >= k) {
     return Float64(comb(n, k)) * pow(p, Float64(k)) * pow(1.0 - p, Float64(n - k))
   } else {
@@ -19,7 +19,7 @@ external func binomPDF(k: Int64, n: Int64, p: Float64): Float64 {
 /*
  * Cumulative density function for binom distribution
  */
-external func binomCDF(x: Int64, n: Int64, p: Float64): Float64{
+public func binomCDF(x: Int64, n: Int64, p: Float64): Float64{
   if (x < 0) {
     return 0.0
   }
@@ -37,7 +37,7 @@ external func binomCDF(x: Int64, n: Int64, p: Float64): Float64{
 /**
  * Sample the binom distribution n times, return the sum
  */
-external func binomSample(m: Random, p: Float64, n: Int64) {
+public func binomSample(m: Random, p: Float64, n: Int64) {
   var ans = 0
   for (i in 0..n) {
     let u:Float64 = uniformSample(m)
@@ -51,7 +51,7 @@ external func binomSample(m: Random, p: Float64, n: Int64) {
 /**
  * Sample the binom distribution once
  */
-external func binomSample(m: Random, p: Float64) {
+public func binomSample(m: Random, p: Float64) {
   return binomSample(m, p, 1)
 }
 
@@ -77,7 +77,7 @@ external func binomSample(m: Random, p: Float64) {
 // }
 
 
-external func testBinom() {
+public func testBinom() {
   // Test of binom distribution's PDF
   // print("binomPDF test\n")
   // print("binomPDF(10, 1, 0.2) = ${binomPDF(10, 1, 0.2)}\n")

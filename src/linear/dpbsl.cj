@@ -6,7 +6,7 @@ foreign func dpbfa(abd: Int64, lda: IntNative, n: IntNative, m: IntNative): Int6
 /* abd and b are pointers to Float64. */
 foreign func dpbsl(abd: Int64, lda: IntNative, n: IntNative, m: IntNative, b: Int64): Unit
 
-external func dpbfa(a: Tensor<Float64>, m: Int64): Int64 {
+public func dpbfa(a: Tensor<Float64>, m: Int64): Int64 {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dpbfa: input should be a matrix (spec of symmetric banded matrix).")
     }
@@ -16,7 +16,7 @@ external func dpbfa(a: Tensor<Float64>, m: Int64): Int64 {
     return info
 }
 
-external func dpbsl(a: Tensor<Float64>, m: Int64, b: Tensor<Float64>): Unit {
+public func dpbsl(a: Tensor<Float64>, m: Int64, b: Tensor<Float64>): Unit {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dpbsl: input a should be a matrix (spec of symmetric banded matrix).")
     }
@@ -28,7 +28,7 @@ external func dpbsl(a: Tensor<Float64>, m: Int64, b: Tensor<Float64>): Unit {
     unsafe { dpbsl(a.ptr, IntNative(lda), IntNative(n), IntNative(m), b.ptr) }
 }
 
-external func testDpbsl(){
+public func testDpbsl(){
     print("    - testDpbsl\n")
     
     let N: Int64 = 10

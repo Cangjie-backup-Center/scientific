@@ -2,7 +2,7 @@ package linear
 from std import format.*
 
 
-external func dgesvPerformance() {
+public func dgesvPerformance() {
 
     let m = Random()
     m.setSeed(2)

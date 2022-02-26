@@ -16,7 +16,7 @@ import utils.AssertionException
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: Int64): Unit
 
-external class Tensor<T> where T <: Number<T> {
+public class Tensor<T> where T <: Number<T> {
   var ptr: Int64 = 0
   var dims: List<Int64>
 
@@ -297,7 +297,7 @@ external class Tensor<T> where T <: Number<T> {
   }
 }
 
-external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFloat(1e-7)): Unit
+public func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFloat(1e-7)): Unit
 	 where T <: Float<T> {
   if (a.dims != b.dims) {
     throw AssertionException("assertApproxEqual: tensor dimension is not same.")
@@ -308,7 +308,7 @@ external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFlo
   }
 }
 
-external func linspace<T>(start: T, stop: T, num!:Int64 = 100): Tensor<T> where T <: Float<T> {
+public func linspace<T>(start: T, stop: T, num!:Int64 = 100): Tensor<T> where T <: Float<T> {
   var res = Tensor<T>(num)
   var diff = (stop - start) / T.fromInt(num - 1)
   for (i in 0..num) {
@@ -317,7 +317,7 @@ external func linspace<T>(start: T, stop: T, num!:Int64 = 100): Tensor<T> where 
   return res
 }
 
-external func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor<Float64> {
+public func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(size)
   for (i in 0..size) {
     x.set(i, normalSampleFloat64(m, mean, std))
@@ -325,7 +325,7 @@ external func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor
   return x
 }
 
-external func randn(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64): Tensor<Float64> {
+public func randn(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(rows, cols)
   for (i in 0..rows*cols) {
     x.set(i, normalSampleFloat64(m, mean, std))
@@ -333,7 +333,7 @@ external func randn(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Flo
   return x
 }
 
-external func randn_trunc(m: Random, size: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
+public func randn_trunc(m: Random, size: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(size)
   for (i in 0..size) {
     x.set(i, truncNormalSampleFloat64(m, mean, std, start, end))
@@ -341,7 +341,7 @@ external func randn_trunc(m: Random, size: Int64, mean: Float64, std: Float64, s
   return x
 }
 
-external func randn_trunc(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
+public func randn_trunc(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64, start: Float64, end: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(rows, cols)
   for (i in 0..rows*cols) {
     x.set(i, truncNormalSampleFloat64(m, mean, std, start, end))
@@ -415,7 +415,7 @@ func eye(size: Int64): Tensor<Float64> {
   return res
 }
 
-external func testTensor() {
+public func testTensor() {
   print("  + testTensor\n")
 
   var a1 = Tensor<Float32>(10)
@@ -487,7 +487,7 @@ external func testTensor() {
   ))
 }
 
-external func testTensorLarge() {
+public func testTensorLarge() {
   let m = Random()
   m.setSeed(2)
 

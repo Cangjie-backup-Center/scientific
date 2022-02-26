@@ -7,7 +7,7 @@ let RK_STATE_LEN = 624
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
 @c
-external record mt19937_state {
+public record mt19937_state {
   var key: CPointer<UInt32>
   var pos: Int32
 
@@ -27,7 +27,7 @@ foreign func mt19937_next_double(state: CPointer<mt19937_state>): Float64
 
 
 @c
-external record Random {
+public record Random {
   var pc: CPointer<mt19937_state>
 
   init() {
@@ -62,7 +62,7 @@ external record Random {
 }
 
 
-external func testRandom() {
+public func testRandom() {
   // Test random
   print("  + testRandom\n")
   /**

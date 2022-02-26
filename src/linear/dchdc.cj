@@ -6,7 +6,7 @@ import utils.assertEqual
 foreign func dchdc(a: Int64, lda: IntNative, p: IntNative,
                    work: Int64, ipvt: Int64, job: IntNative): Int64
 
-external func dchdc(a: Tensor<Float64>): Int64 {
+public func dchdc(a: Tensor<Float64>): Int64 {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dchdc: input should be a matrix.")
     }
@@ -20,7 +20,7 @@ external func dchdc(a: Tensor<Float64>): Int64 {
 }
 
 
-external func testDchdc() {
+public func testDchdc() {
     print("    - testDchdc\n")
     let N: Int64 = 4
     var a: Tensor<Float64> = Tensor.fromMatrix(

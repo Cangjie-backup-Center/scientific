@@ -54,7 +54,7 @@ foreign func c_axes_xlabel(axes: Int64, str: CString): Unit
 foreign func c_axes_ylabel(axes: Int64, str: CString): Unit
 
 
-external enum MarkerStyle {
+public enum MarkerStyle {
     | None
     | PlusSign
     | Circle
@@ -90,7 +90,7 @@ external enum MarkerStyle {
     }
 }
 
-external enum AxisStyle {
+public enum AxisStyle {
     | Equal
     | Tight
     | Square
@@ -104,7 +104,7 @@ external enum AxisStyle {
     }
 }
 
-external class AxesType {
+public class AxesType {
     var ptr: Int64 = 0
 
     /* Input is a pointer to matplot::axes_type. */
@@ -121,7 +121,7 @@ external class AxesType {
     }
 }
 
-external class Line {
+public class Line {
     var ptr: Int64 = 0
 
     /* Input is a pointer to matplot::line. */
@@ -192,11 +192,11 @@ external class Line {
     }
 }
 
-external func save(filename: String, format: String): Bool {
+public func save(filename: String, format: String): Bool {
     return unsafe { c_save(CString(filename), CString(format)) }
 }
 
-external func plot(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+public func plot(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
     if (!(x.isVector() && y.isVector() && x.getSize() == y.getSize())) {
         throw IllegalArgumentException("plot: input are not vectors of the same size.")
     }
@@ -205,7 +205,7 @@ external func plot(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = "
     return Line(handle)
 }
 
-external func plot(y: Tensor<Float64>, line_spec!:String = ""): Line {
+public func plot(y: Tensor<Float64>, line_spec!:String = ""): Line {
     if (!y.isVector()) {
         throw IllegalArgumentException("plot: input must be a vector.")
     }
@@ -214,26 +214,26 @@ external func plot(y: Tensor<Float64>, line_spec!:String = ""): Line {
     return plot(x, y, line_spec:line_spec)
 }
 
-external func plot<T>(x: Tensor<T>, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
+public func plot<T>(x: Tensor<T>, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
     let x2 = x.toFloat64()
     let y2 = y.toFloat64()
     return plot(x2, y2, line_spec:line_spec)
 }
 
-external func plot<T>(y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
+public func plot<T>(y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
     let y2 = y.toFloat64()
     return plot(y2, line_spec:line_spec)
 }
 
-external func hold(v: Bool): Unit {
+public func hold(v: Bool): Unit {
     unsafe { c_hold(v) }
 }
 
-external func show(): Unit {
+public func show(): Unit {
     unsafe { c_show() }
 }
 
-external func clear(): Unit {
+public func clear(): Unit {
     unsafe { c_clear() }
     // Additionally clear hold, tiled layout, title, xlabel and ylabel
     hold(false)
@@ -244,32 +244,32 @@ external func clear(): Unit {
     ylabel("")
 }
 
-external func subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType {
+public func subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType {
     let handle = unsafe { c_subplot(rows, cols, plot_id) }
     return AxesType(handle)
 }
 
-external func title(str: String): Unit {
+public func title(str: String): Unit {
     unsafe { c_title(CString(str)) }
 }
 
-external func xlabel(str: String): Unit {
+public func xlabel(str: String): Unit {
     unsafe { c_xlabel(CString(str)) }
 }
 
-external func ylabel(str: String): Unit {
+public func ylabel(str: String): Unit {
     unsafe { c_ylabel(CString(str)) }
 }
 
-external func xrange(start: Float64, end: Float64): Unit {
+public func xrange(start: Float64, end: Float64): Unit {
     unsafe { c_xrange(start, end) }
 }
 
-external func yrange(start: Float64, end: Float64): Unit {
+public func yrange(start: Float64, end: Float64): Unit {
     unsafe { c_yrange(start, end) }
 }
 
-external func xticks(ticks: Tensor<Float64>): Unit {
+public func xticks(ticks: Tensor<Float64>): Unit {
     if (!ticks.isVector()) {
         throw IllegalArgumentException("xticks: input must be a vector.")
     }
@@ -277,7 +277,7 @@ external func xticks(ticks: Tensor<Float64>): Unit {
     unsafe { c_xticks(ticks.ptr, size) }
 }
 
-external func xticklabels(ticks: Array<String>): Unit {
+public func xticklabels(ticks: Array<String>): Unit {
     let size = ticks.size()
     var a = unsafe { malloc(UIntNative(8 * size)) }
     var ptr = CPointer<CString>(a)
@@ -287,7 +287,7 @@ external func xticklabels(ticks: Array<String>): Unit {
     unsafe { c_xticklabels(ptr, size) }
 }
 
-external func yticks(ticks: Tensor<Float64>): Unit {
+public func yticks(ticks: Tensor<Float64>): Unit {
     if (!ticks.isVector()) {
         throw IllegalArgumentException("yticks: input must be a vector.")
     }
@@ -295,7 +295,7 @@ external func yticks(ticks: Tensor<Float64>): Unit {
     unsafe { c_yticks(ticks.ptr, size) }
 }
 
-external func yticklabels(ticks: Array<String>): Unit {
+public func yticklabels(ticks: Array<String>): Unit {
     let size = ticks.size()
     var a = unsafe { malloc(UIntNative(8 * size)) }
     var ptr = CPointer<CString>(a)
@@ -305,20 +305,20 @@ external func yticklabels(ticks: Array<String>): Unit {
     unsafe { c_yticklabels(ptr, size) }
 }
 
-external func axis(style: AxisStyle): Unit {
+public func axis(style: AxisStyle): Unit {
     unsafe { c_axis(CString(style.toString())) }
 }
 
-external func tiledlayout(rows: Int64, cols: Int64): Unit {
+public func tiledlayout(rows: Int64, cols: Int64): Unit {
     unsafe { c_tiledlayout(rows, cols) }
 }
 
-external func nexttile(): AxesType {
+public func nexttile(): AxesType {
     let handle = unsafe { c_nexttile() }
     return AxesType(handle)
 }
 
-external func plot(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+public func plot(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
     if (!(x.isVector() && y.isVector() && x.getSize() == y.getSize())) {
         throw IllegalArgumentException("plot: input are not vectors of the same size.")
     }
@@ -327,7 +327,7 @@ external func plot(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, line_
     return Line(handle)
 }
 
-external func plot(axes: AxesType, y: Tensor<Float64>, line_spec!:String = ""): Line {
+public func plot(axes: AxesType, y: Tensor<Float64>, line_spec!:String = ""): Line {
     if (!y.isVector()) {
         throw IllegalArgumentException("plot: input must be a vector.")
     }
@@ -336,30 +336,30 @@ external func plot(axes: AxesType, y: Tensor<Float64>, line_spec!:String = ""): 
     return plot(axes, x, y, line_spec:line_spec)
 }
 
-external func plot<T>(axes: AxesType, x: Tensor<T>, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
+public func plot<T>(axes: AxesType, x: Tensor<T>, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
     let x2 = x.toFloat64()
     let y2 = y.toFloat64()
     return plot(axes, x2, y2, line_spec:line_spec)
 }
 
-external func plot<T>(axes: AxesType, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
+public func plot<T>(axes: AxesType, y: Tensor<T>, line_spec!:String = ""): Line where T <: Number<T> {
     let y2 = y.toFloat64()
     return plot(axes, y2, line_spec:line_spec)
 }
 
-external func title(axes: AxesType, str: String): Unit {
+public func title(axes: AxesType, str: String): Unit {
     unsafe { c_axes_title(axes.ptr, CString(str)) }
 }
 
-external func xlabel(axes: AxesType, str: String): Unit {
+public func xlabel(axes: AxesType, str: String): Unit {
     unsafe { c_axes_xlabel(axes.ptr, CString(str)) }
 }
 
-external func ylabel(axes: AxesType, str: String): Unit {
+public func ylabel(axes: AxesType, str: String): Unit {
     unsafe { c_axes_ylabel(axes.ptr, CString(str)) }
 }
 
-external func testPlot1() {
+public func testPlot1() {
     print("    - testPlot1\n")
     let x = linspace<Float64>(0.0, 2.0 * PI64)
     let y = x.apply(sin)
@@ -372,7 +372,7 @@ external func testPlot1() {
     clear()
 }
 
-external func testPlot2() {
+public func testPlot2() {
     print("    - testPlot2\n")
     let y = [
         Tensor<Float64>.fromList([16.0, 5.0, 9.0, 4.0]),
@@ -389,7 +389,7 @@ external func testPlot2() {
     clear()
 }
 
-external func testPlot3() {
+public func testPlot3() {
     print("    - testPlot3\n")
     let x = linspace<Float64>(0.0, 2.0 * PI64)
     let y1 = x.apply(sin)
@@ -403,7 +403,7 @@ external func testPlot3() {
     clear()
 }
 
-external func testPlot4() {
+public func testPlot4() {
     print("    - testPlot4\n")
     let x = linspace<Float64>(0.0, 2.0 * PI64)
     let y1 = x.apply(sin)
@@ -417,7 +417,7 @@ external func testPlot4() {
     clear()
 }
 
-external func testPlot5() {
+public func testPlot5() {
     print("    - testPlot5\n")
     let x = linspace<Float64>(0.0, 10.0)
     let y = x.apply(sin)
@@ -428,7 +428,7 @@ external func testPlot5() {
     clear()
 }
 
-external func testPlot6() {
+public func testPlot6() {
     print("    - testPlot6\n")
     let x = linspace<Float64>(-PI64, PI64, num:20)
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
@@ -437,7 +437,7 @@ external func testPlot6() {
     clear()
 }
 
-external func testPlot7() {
+public func testPlot7() {
     print("    - testPlot7\n")
     let x = linspace<Float64>(0.0, 10.0, num:150)
     let y = x.apply({x => cos(5.0 * x)})
@@ -449,7 +449,7 @@ external func testPlot7() {
     clear()
 }
 
-external func testPlot8() {
+public func testPlot8() {
     print("    - testPlot8\n")
     let x = linspace<Float64>(0.0, 180.0, num:7)
     let y = Tensor<Float64>.fromList([0.8, 0.9, 0.1, 0.9, 0.6, 0.1, 0.3])
@@ -463,7 +463,7 @@ external func testPlot8() {
     clear()
 }
 
-external func testPlot9() {
+public func testPlot9() {
     print("    - testPlot9\n")
     let x = linspace<Float64>(0.0, 3.0)
     let y1 = x.apply({x => sin(5.0 * x)})
@@ -483,7 +483,7 @@ external func testPlot9() {
     clear()
 }
 
-external func testPlot10() {
+public func testPlot10() {
     print("    - testPlot10\n")
     let x = linspace<Float64>(-2.0 * PI64, 3.0)
     let y1 = x.apply(sin)
@@ -498,7 +498,7 @@ external func testPlot10() {
     clear()
 }
 
-external func testPlot11() {
+public func testPlot11() {
     print("    - testPlot11\n")
     let r: Float64 = 2.0
     let xc: Float64 = 4.0
@@ -512,7 +512,7 @@ external func testPlot11() {
     clear()
 }
 
-external func testPlot12() {
+public func testPlot12() {
     print("    - testPlot12\n")
     let y = Tensor<Int32>.fromList([2, 4, 7, 7, 6, 3, 9, 7, 3, 5])
     plot(y)
@@ -520,7 +520,7 @@ external func testPlot12() {
     clear()
 }
 
-external func testPlot() {
+public func testPlot() {
     print("  + testPlot\n")
     testPlot1()
     testPlot2()

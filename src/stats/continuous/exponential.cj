@@ -6,14 +6,14 @@ import stats.utils.*
 /*
  * Probability density function for exponential distribution
  */
-external func exponentialPDF(x: Float64, lambda: Float64): Float64 {
+public func exponentialPDF(x: Float64, lambda: Float64): Float64 {
   return lambda * pow(E64, -lambda * x)
 }
 
 /*
  * Cumulative density function for exponential distribution
  */
-external func exponentialCDF(x: Float64, lambda: Float64): Float64{
+public func exponentialCDF(x: Float64, lambda: Float64): Float64{
   if (x < 0.0) {
     return 0.0
   }
@@ -24,7 +24,7 @@ external func exponentialCDF(x: Float64, lambda: Float64): Float64{
 /*
  * Compute cumulative density between x1, x2
  */
-external func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
+public func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
   if (x1 >= x2) {
     return 0.0  // Require input to satisfy x1 < x2
   }
@@ -43,12 +43,12 @@ external func exponentialCDF(lambda: Float64, x1: Float64, x2: Float64): Float64
 /*
  * Sampling from the exponential distribution
  */
-external func exponentialSample(m: Random, lambda: Float64): Float64{
+public func exponentialSample(m: Random, lambda: Float64): Float64{
   let x: Float64 = uniformSample(m)
   return - 1.0 / lambda * log(x) 
 }
 
-external func testExponential() {
+public func testExponential() {
   // Test for PDF of exponential distribution
   print("    - testExponential\n")
   assertApproxEqual(exponentialPDF(1.0, 1.0), 0.36787944117144233,  atol:1e-13)

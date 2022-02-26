@@ -14,43 +14,43 @@ foreign func c_scatter_with_Size_and_color(x: Int64, y: Int64, sz: Float64, colo
 foreign func c_scatter_with_Size(x: Int64, y: Int64, sz: Float64, len: Int64): CPointer<Unit>
 foreign func c_axes_scatter(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len: Int64): CPointer<Unit>
 
-external func scatter(x: Tensor<Float64>, y: Tensor<Float64>): Line {
+public func scatter(x: Tensor<Float64>, y: Tensor<Float64>): Line {
     let size = x.getSize()
     let handle = unsafe { c_scatter(x.ptr, size, y.ptr, size) }
     return Line(handle)
 }
 
-external func scatter(x: Tensor<Float64>, y: Tensor<Float64>, sz: Tensor<Float64>): Line {
+public func scatter(x: Tensor<Float64>, y: Tensor<Float64>, sz: Tensor<Float64>): Line {
     let size = x.getSize()
     let handle = unsafe { c_scatter_with_size(x.ptr, size, y.ptr, size, sz.ptr, size) }
     return Line(handle)
 }
 
-external func scatter(x: Tensor<Float64>, y: Tensor<Float64>, sz: Tensor<Float64>, color: Tensor<Float64>): Line {
+public func scatter(x: Tensor<Float64>, y: Tensor<Float64>, sz: Tensor<Float64>, color: Tensor<Float64>): Line {
     let size = x.getSize()
     let handle = unsafe { c_scatter_with_size_and_color(x.ptr, y.ptr, sz.ptr, color.ptr, size) }
     return Line(handle)
 }
 
-external func scatter(x: Tensor<Float64>, y: Tensor<Float64>, sz: Float64) {
+public func scatter(x: Tensor<Float64>, y: Tensor<Float64>, sz: Float64) {
     let size = x.getSize()
     let handle = unsafe { c_scatter_with_Size(x.ptr, y.ptr, sz, size) }
     return Line(handle)
 }
 
-external func scatter(x: Tensor<Float64>, y: Tensor<Float64>, sz: Float64, color: Tensor<Float64>) {
+public func scatter(x: Tensor<Float64>, y: Tensor<Float64>, sz: Float64, color: Tensor<Float64>) {
     let size = x.getSize()
     let handle = unsafe { c_scatter_with_Size_and_color(x.ptr, y.ptr, sz, color.ptr, size) }
     return Line(handle)
 }
 
-external func scatter(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>): Line {
+public func scatter(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>): Line {
     let size = x.getSize()
     let handle = unsafe { c_axes_scatter(axes.ptr, x.ptr, size, y.ptr, size) }
     return Line(handle)
 }
 
-external func testScatterPlot1() {
+public func testScatterPlot1() {
     print("    - testScatterPlot1\n")
     func cosPlusRandom(x: Float64) {
         var r : Random = Random()
@@ -64,7 +64,7 @@ external func testScatterPlot1() {
     clear()
 }
 
-external func testScatterPlot2() {
+public func testScatterPlot2() {
     print("    - testScatterPlot2\n")
     func cosPlusRandom(x: Float64) {
         var r : Random = Random()
@@ -79,7 +79,7 @@ external func testScatterPlot2() {
     clear()
 }
 
-external func testScatterPlot3() {
+public func testScatterPlot3() {
     print("    - testScatterPlot3\n")
     func cosPlusRandom(x: Float64) {
         var r : Random = Random()
@@ -94,7 +94,7 @@ external func testScatterPlot3() {
     clear()
 }
 
-external func testScatterPlot4() {
+public func testScatterPlot4() {
     print("    - testScatterPlot4\n")
     func cosPlusRandom(x: Float64) {
         var r : Random = Random()
@@ -111,7 +111,7 @@ external func testScatterPlot4() {
     clear()
 }
 
-external func testScatterPlot5() {
+public func testScatterPlot5() {
     print("    - testScatterPlot5\n")
     func cosPlusRandom(x: Float64) {
         var r : Random = Random()
@@ -134,7 +134,7 @@ external func testScatterPlot5() {
     clear()    
 }
 
-external func testScatterPlot6() {
+public func testScatterPlot6() {
     print("    - testScatterPlot6\n")
     func cosPlusRandom(x: Float64) {
         var r : Random = Random()
@@ -158,7 +158,7 @@ external func testScatterPlot6() {
     clear()    
 }
 
-external func testScatterPlot7() {
+public func testScatterPlot7() {
     print("    - testScatterPlot7\n")
     func cosPlusRandom(x: Float64) {
         var r : Random = Random()
@@ -183,7 +183,7 @@ external func testScatterPlot7() {
     clear()    
 }
 
-external func testScatterPlot8() {
+public func testScatterPlot8() {
     print("    - testScatterPlot8\n")
 
     let theta = linspace<Float64>(0.0, 1.0, num: 500)
@@ -199,7 +199,7 @@ external func testScatterPlot8() {
     clear()    
 }
 
-external func testScatterPlot() {
+public func testScatterPlot() {
     print("  + testScatterPlot\n")
     // testScatterPlot1()
     // testScatterPlot2()

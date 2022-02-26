@@ -8,14 +8,14 @@ from std import math.*
 /*
  * Probability density function for poisson distribution
  */
-external func poissonPDF(lambda: Float64, x: Int64): Float64 {
+public func poissonPDF(lambda: Float64, x: Int64): Float64 {
   return pow(lambda, Float64(x)) * exp(-lambda) / Float64(fac(x))
 }
 
 /*
  * Cumulative density function for poisson distribution
  */
-external func poissonCDF(lambda: Float64, x: Int64) : Float64{
+public func poissonCDF(lambda: Float64, x: Int64) : Float64{
 
   var ans: Float64 = 0.0
   for (i in 0..(x + 1)) {
@@ -28,7 +28,7 @@ external func poissonCDF(lambda: Float64, x: Int64) : Float64{
 /*
  * Sampling from the poisson distribution
  */
-external func poissonSample(m: Random, k: Float64): Int64{
+public func poissonSample(m: Random, k: Float64): Int64{
 
   var a: Float64 = exp(-k)
   var b: Float64 = 1.0
@@ -68,7 +68,7 @@ external func poissonSample(m: Random, k: Float64): Int64{
     
 // }
 
-external func testPoisson() {
+public func testPoisson() {
   // //泊松分布的密度函数测试
   // print("poissonPDF(2.0, 1) = ${poissonPDF(2.0, 1)}\n")
   // print("poissonPDF(2.0, 2) = ${poissonPDF(2.0, 2)}\n")

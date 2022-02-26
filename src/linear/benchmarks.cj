@@ -1,6 +1,6 @@
 package linear
 from std import format.*
-external func dgeslPerformance() {
+public func dgeslPerformance() {
 
     let m = Random()
     m.setSeed(2)
@@ -27,7 +27,7 @@ external func dgeslPerformance() {
     }
 }
 
-external func dchdcPerformance() {
+public func dchdcPerformance() {
 
     let m = Random()
     m.setSeed(29)
