@@ -1,4 +1,4 @@
-all: rnglib ranlib pdflib cdflib besselj linpackd asa111 mt19937 utils
+all: rnglib ranlib pdflib cdflib besselj linpackd asa111 mt19937 utils lapack
 
 rnglib: src/thirdParty/rnglib/rnglib.c
 	gcc -O3 src/thirdParty/rnglib/rnglib.c -shared -fPIC -o src/thirdParty/solib/librng.so
@@ -26,3 +26,7 @@ mt19937: src/thirdParty/mt19937/mt19937.c src/thirdParty/mt19937/mt19937-jump.c
 
 utils: src/utils/utils.c
 	gcc -O3 src/utils/utils.c -shared -fPIC -o src/thirdParty/solib/libutils.so
+
+lapack: src/thirdParty/lapack
+	cd src/thirdParty/lapack; mkdir -p build; cd build; cmake .. -DLAPACKE=ON -DBUILD_SHARED_LIBS=ON; make -j4;
+	cd src/thirdParty/lapack/build/lib; cp liblapack.so.3.10.0 ../../../solib/; cp liblapacke.so.3.10.0 ../../../solib; cp libblas.so.3.10.0 ../../../solib 
