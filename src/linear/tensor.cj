@@ -470,7 +470,7 @@ public func testTensor() {
      [110.0, 111.0]]
   ))
 
-  var ls1 = linspace(Float64(0.0), 1.0, num:11)
+  var ls1 = linspace(Float64(0.0), Float64(1.0), num:11)
   assertApproxEqual(ls1, Tensor.fromList(
     [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
   ))
