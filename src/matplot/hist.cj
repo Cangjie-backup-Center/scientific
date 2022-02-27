@@ -13,7 +13,7 @@ import stats.discrete.*
 foreign func c_hist(x: Int64, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
 
 
-public class Histogram {
+external class Histogram {
     var ptr: Int64 = 0
 
     /* Input is a pointer to matplot::histogram. */
@@ -23,7 +23,7 @@ public class Histogram {
 }
 
 
-public enum BinningAlgorithm {
+external enum BinningAlgorithm {
     | Automatic
     | Scott
     | FD
@@ -43,7 +43,7 @@ public enum BinningAlgorithm {
     }
 }
 
-public enum Normalization {
+external enum Normalization {
     | Count
     | CountDensity
     | CumulativeCount
@@ -63,7 +63,7 @@ public enum Normalization {
     }
 }
 
-public func hist(x: Tensor<Float64>, algorithm!:BinningAlgorithm = Automatic,
+external func hist(x: Tensor<Float64>, algorithm!:BinningAlgorithm = Automatic,
                    normalization_alg!:Normalization = Count) {
     if (!x.isVector()) {
         throw IllegalArgumentException("hist: input must be a vector.")
@@ -74,7 +74,7 @@ public func hist(x: Tensor<Float64>, algorithm!:BinningAlgorithm = Automatic,
     return Histogram(handle)
 }
 
-public func testHist1() {
+external func testHist1() {
     print("    - testHist1\n")
     var m: Random = Random()
     m.setSeed(0)
@@ -85,7 +85,7 @@ public func testHist1() {
     clear()
 }
 
-public func testHist2() {
+external func testHist2() {
     print("    - testHist2\n")
     var m: Random = Random()
     m.setSeed(0)
@@ -120,7 +120,7 @@ public func testHist2() {
     clear()
 }
 
-public func testHist3() {
+external func testHist3() {
     print("    - testHist3\n")
     var m: Random = Random()
     m.setSeed(0)
@@ -155,7 +155,7 @@ public func testHist3() {
     clear()
 }
 
-public func testTruncNormal() {
+external func testTruncNormal() {
     print("    - testTruncNormal\n")
     var m: Random = Random()
     m.setSeed(0)
@@ -200,7 +200,7 @@ public func testTruncNormal() {
     clear()
 }
 
-public func testDistrib1() {
+external func testDistrib1() {
     print("    - testDistrib1\n")
     var m: Random = Random()
     m.setSeed(0)
@@ -295,7 +295,7 @@ public func testDistrib1() {
     clear()
 } 
 
-public func testDistrib2() {
+external func testDistrib2() {
     print("    - testDistrib2\n")
     var m: Random = Random()
     m.setSeed(0)
@@ -394,14 +394,14 @@ public func testDistrib2() {
     clear()
 }
 
-public func testHist() {
+external func testHist() {
     print("  + testHist\n")
     testHist1()
     testHist2()
     testHist3()
 }
 
-public func testDistrib() {
+external func testDistrib() {
     print("  + testDistrib\n")
     testTruncNormal()
     testDistrib1()

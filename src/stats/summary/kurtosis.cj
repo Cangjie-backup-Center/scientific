@@ -4,7 +4,7 @@ import numbers.Float
 import numbers.assertApproxEqual
 import linear.Tensor
 
-public func kurtosis<T>(a: Tensor<T>): T where T <: Float<T> {
+external func kurtosis<T>(a: Tensor<T>): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("kurtosis: currently only support vectors.")
     }
@@ -27,7 +27,7 @@ public func kurtosis<T>(a: Tensor<T>): T where T <: Float<T> {
 // python的pandas库和stats库计算偏度与峰度的公式不同，pandas使用的样本无偏估计，
 // stats库使用的样本有偏估计，我们采用的stats有偏估计
 // 要修改为无偏估计的话，var()函数也需要修改。
-public func testKurtosis() {
+external func testKurtosis() {
     print("  + testKurtosis\n")
     var a1 = Tensor<Float64>(10, { i => Float64(i) })
     assertApproxEqual(kurtosis(a1), -1.2242424242424244, atol:1e-13)

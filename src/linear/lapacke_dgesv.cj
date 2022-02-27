@@ -5,7 +5,7 @@ foreign func LAPACKE_dgesv(matrix_layout: IntNative, n: IntNative, nrhs: IntNati
                     ipiv: Int64, b: Int64, ldb: IntNative): Int64
 
 
-public func LAPACKE_dgesv(matrix_layout: Int64, n: Int64, nrhs: Int64, a: Int64, lda: Int64,
+external func LAPACKE_dgesv(matrix_layout: Int64, n: Int64, nrhs: Int64, a: Int64, lda: Int64,
                     ipiv: Int64, b: Int64, ldb: Int64): Int64 {
     
     
@@ -16,7 +16,7 @@ public func LAPACKE_dgesv(matrix_layout: Int64, n: Int64, nrhs: Int64, a: Int64,
 }
 
 
-public func testDgesv() {
+external func testDgesv() {
     print("    - testDgesv\n")
     let LAPACK_COL_MAJOR: Int64 = 102
     let N: Int64 = 3

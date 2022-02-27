@@ -7,7 +7,7 @@ foreign func dchex(a: Int64, ldr: IntNative, p: IntNative, k: IntNative, l: IntN
                    z: Int64, ldz: IntNative, nz: IntNative, c: Int64, 
                    s: Int64, job: IntNative): IntNative
 
-public func dchex(a: Tensor<Float64>, k: Int64, l: Int64, job: Int64): Unit {
+external func dchex(a: Tensor<Float64>, k: Int64, l: Int64, job: Int64): Unit {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dchex: input should be a matrix.")
     }
@@ -22,7 +22,7 @@ public func dchex(a: Tensor<Float64>, k: Int64, l: Int64, job: Int64): Unit {
                    IntNative(ldz), IntNative(nz), c.ptr, s.ptr, IntNative(job)) }
 }
 
-public func testDchex() {
+external func testDchex() {
     print("    - testDchex\n")
     let N: Int64 = 5
     let NZ: Int64 = 1

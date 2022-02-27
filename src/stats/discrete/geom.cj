@@ -11,14 +11,14 @@ import numbers.assertApproxEqual
 /*
  * Probability density function for geom distribution
  */
-public func geomPDF(p: Float64, x: Int64): Float64 {
+external func geomPDF(p: Float64, x: Int64): Float64 {
   return pow(1.0 - p, Float64(x - 1)) * p
 }
 
 /*
  * Cumulative density function for geom distribution
  */
-public func geomCDF(p: Float64, x: Int64) : Float64{
+external func geomCDF(p: Float64, x: Int64) : Float64{
 
   var ans: Float64 = 0.0
   for (i in 1..(x + 1)) {
@@ -30,7 +30,7 @@ public func geomCDF(p: Float64, x: Int64) : Float64{
 /*
  * Sampling from the geom distribution
  */
-public func geomSample(m: Random, p: Float64): Int64{
+external func geomSample(m: Random, p: Float64): Int64{
   var ans = 0
   var u:Float64 = 0.0
   do {
@@ -41,7 +41,7 @@ public func geomSample(m: Random, p: Float64): Int64{
   return ans
 }
 
-public func testGeom() {
+external func testGeom() {
 
   // //几何分布的密度函数测试
   // print("geomPDF(0.2, 1) = ${geomPDF(0.2, 1)}\n")

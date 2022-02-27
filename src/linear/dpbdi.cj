@@ -3,7 +3,7 @@ package linear
 /* abd and b are pointers to Float64. */
 foreign func dpbdi(abd: Int64, lda: IntNative, n: IntNative, m: IntNative, b: Int64): Unit
 
-public func dpbdi(a: Tensor<Float64>, m: Int64, det: Tensor<Float64>): Unit {
+external func dpbdi(a: Tensor<Float64>, m: Int64, det: Tensor<Float64>): Unit {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dpbdi: input should be a matrix (spec of symmetric banded matrix).")
     }
@@ -12,7 +12,7 @@ public func dpbdi(a: Tensor<Float64>, m: Int64, det: Tensor<Float64>): Unit {
     unsafe { dpbdi(a.ptr, IntNative(lda), IntNative(n), IntNative(m), det.ptr) }
 }
 
-public func testDpbdi() {
+external func testDpbdi() {
     print("    - testDpbdi\n")
 
     let N_MAX: Int64 = 128

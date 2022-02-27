@@ -10,7 +10,7 @@ foreign func cdfbet (which:CPointer<Int32>, p:CPointer<Float64>, q:CPointer<Floa
 /*
  * Probability density function for beta distribution
  */
-public func betaPDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
+external func betaPDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
   var ans: Float64 = unsafe {r8_beta_pdf(alpha, beta, rval)}
   return ans
 }
@@ -53,7 +53,7 @@ public func betaPDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
 //    Output, int *STATUS
 //
 //    Output, double *BOUND
-public func betaCDF(xx:Float64, aa:Float64, bb:Float64): Float64 {
+external func betaCDF(xx:Float64, aa:Float64, bb:Float64): Float64 {
 
   var t1 = unsafe {malloc(UIntNative(8))}
   var x = unsafe { CPointer<Float64>(t1) }
@@ -97,7 +97,7 @@ public func betaCDF(xx:Float64, aa:Float64, bb:Float64): Float64 {
 }
 
 
-public func betaPPF(pp:Float64, aa:Float64, bb:Float64): Float64 {
+external func betaPPF(pp:Float64, aa:Float64, bb:Float64): Float64 {
 
   var t1 = unsafe {malloc(UIntNative(8))}
   var x = unsafe { CPointer<Float64>(t1) }
@@ -143,13 +143,13 @@ public func betaPPF(pp:Float64, aa:Float64, bb:Float64): Float64 {
 /*
  * Sampling from the beta distribution
  */
-public func betaSample(aa:Float32, bb:Float32): Float32
+external func betaSample(aa:Float32, bb:Float32): Float32
 {
   var ans: Float32 = unsafe {genbet (aa, bb)}
   return ans
 }
 
-public func testBeta() {
+external func testBeta() {
 
 /*
   from scipy.stats import beta

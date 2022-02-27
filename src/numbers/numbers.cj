@@ -22,7 +22,7 @@ foreign func writeFloat64(ptr: Int64, data: Float64): Unit
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: Int64): Unit
 
-public interface Number<T> {
+external interface Number<T> {
   static func fromInt(n: Int64): T
   func toFloat64(): Float64
   static func getSize(): UInt64
@@ -33,7 +33,7 @@ public interface Number<T> {
   static func writeToPtr(ptr: Int64, data: T, offset: Int64): Unit
 }
 
-public interface Integer<T> <: Number<T> {
+external interface Integer<T> <: Number<T> {
   static func abs(n: T): T
   operator func +(right: T): T
   operator func -(right: T): T
@@ -192,7 +192,7 @@ extend Int64 <: Integer<Int64> {
   }
 }
 
-public interface Float<T> <: Number<T> {
+external interface Float<T> <: Number<T> {
   static func fromFloat(n: Float64): T
   static func abs(n: T): T
   static func sqrt(n: T): T
@@ -357,7 +357,7 @@ extend Float64 <: Float<Float64> {
   }
 }
 
-public func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
+external func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
   if (T.abs(a - b) < atol) {
     return ()
   } else {
@@ -409,7 +409,7 @@ func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
   return res
 }
 
-public func testNumbers() {
+external func testNumbers() {
   print("  + testNumbers\n")
 
   let a1 = Array<Int32>([1, 2, 3, 4])

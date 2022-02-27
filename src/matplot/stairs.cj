@@ -12,7 +12,7 @@ foreign func c_stairs_x_ys(x: Int64, x_len: Int64, y: Int64, row: Int64, col: In
 foreign func c_stairs_xs_ys(x: Int64, y: Int64, row: Int64, col: Int64, line_spec: CString): Unit
 foreign func c_figure(): Unit
 
-public func stairs(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = "") {
+external func stairs(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = "") {
     if (x.isVector() && y.isVector()) {
         let size = x.getSize()
         unsafe { c_stairs(x.ptr, size, y.ptr, size, CString(line_spec))}
@@ -30,7 +30,7 @@ public func stairs(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = "
     }
 }
 
-public func stairs(y: Tensor<Float64>, line_spec!:String = "") {
+external func stairs(y: Tensor<Float64>, line_spec!:String = "") {
     if (!y.isMatrix()) {
         throw IllegalArgumentException("input must be a matrix.")
     }
@@ -39,11 +39,11 @@ public func stairs(y: Tensor<Float64>, line_spec!:String = "") {
     unsafe { c_stairs_ys(y.ptr, row, col, CString(line_spec)) }
 }
 
-public func figure() {
+external func figure() {
     unsafe { c_figure() }
 }
 
-public func testStairs1() {
+external func testStairs1() {
     let x = linspace(Float64(0.0), Float64(4.0) * PI64, num: 40)
     let y0 = x.apply({x: Float64 => 0.5 * cos(x)})
     let y1 = x.apply({x: Float64 => 2.0 * cos(x)})
@@ -57,7 +57,7 @@ public func testStairs1() {
     clear()
 }
 
-public func testStairs2() {
+external func testStairs2() {
     let x = linspace(Float64(0.0), Float64(4.0) * PI64, num: 40)
     let y = x.apply(sin)
 
@@ -67,7 +67,7 @@ public func testStairs2() {
     clear()
 }
 
-public func testStairs3() {
+external func testStairs3() {
     let x = linspace(Float64(0.0), Float64(4.0) * PI64, num: 50)
     let y = Tensor<Float64>(2, 50)
     let y0 = x.apply({x: Float64 => 0.5 * cos(x)})
@@ -81,7 +81,7 @@ public func testStairs3() {
 }
 
 
-public func testStairs4() {
+external func testStairs4() {
     let x0 = linspace(0.0, 2.0 * PI64)
     let x1 = linspace(0.0, PI64)
     let X = Tensor<Float64>(2, 100)
@@ -99,7 +99,7 @@ public func testStairs4() {
     save("./tests/imgs/stairs/stairs_4.svg", "svg")
 }
 
-public func testStairs5() {
+external func testStairs5() {
     let x = linspace(Float64(0.0), Float64(4.0) * PI64, num: 20)
     let y = x.apply(sin)
 
@@ -108,7 +108,7 @@ public func testStairs5() {
     save("./tests/imgs/stairs/stairs_5.svg", "svg")
 }
 
-public func testStairs() {
+external func testStairs() {
     testStairs1()
     testStairs2()
     testStairs3()

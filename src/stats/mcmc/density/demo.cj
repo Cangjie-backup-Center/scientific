@@ -13,7 +13,7 @@ func pi(x:Float64): Float64 {
 	return laplacePDF(x, 2.0, 1.0)
 }
 
-public func testDensity() {
+external func testDensity() {
 
 	let m = 10000
 	let N = 100000

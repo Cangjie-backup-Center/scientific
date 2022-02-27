@@ -6,18 +6,18 @@ from std import math.*
 /*
  * Probability density function for rayleigh distribution
  */
-public func rayleighPDF(x: Float64, sigma: Float64): Float64 {
+external func rayleighPDF(x: Float64, sigma: Float64): Float64 {
   return x / (sigma * sigma) * exp(- x * x / (2.0 * sigma * sigma))
 }
 
-public func rayleighSample(m: Random, sigma: Float64): Float64{
+external func rayleighSample(m: Random, sigma: Float64): Float64{
     var u:Float64 = uniformSample(m)
     var x:Float64 = - 2.0 * log(u)
     x = sigma * sqrt(x)
     return x
 }
 
-public func testRayleigh() {
+external func testRayleigh() {
   print("    - testRayleigh\n")
 
   // Test for PDF of Rayleigh distribution

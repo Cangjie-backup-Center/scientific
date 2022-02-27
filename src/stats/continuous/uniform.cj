@@ -8,7 +8,7 @@ import stats.utils.*
 /**
 *这个或许直接可以用nextDouble替代？
 */
-public func uniformSample(m: Random): Float64 {
+external func uniformSample(m: Random): Float64 {
   return Float64(m.next32()) / 4294967295.0
 }
 
@@ -16,16 +16,16 @@ public func uniformSample(m: Random): Float64 {
 /**
 * Random暂时没有nextFloat16()和nextFloat32()方法
 */
-// public func nextUniformFloat16(m: Random, start: Float16, end: Float16) {
+// external func nextUniformFloat16(m: Random, start: Float16, end: Float16) {
 //   var r = m.nextFloat16()
 //   return start + r * (end - start)
 // }
 
-// public func nextUniformFloat32(m: Random, start: Float32, end: Float32) {
+// external func nextUniformFloat32(m: Random, start: Float32, end: Float32) {
 //   var r = m.nextFloat32()
 //   return start + r * (end - start)
 // }
-public func nextUniformFloat64(m: Random, start: Float64, end: Float64) {
+external func nextUniformFloat64(m: Random, start: Float64, end: Float64) {
   var r = m.nextDouble()
   return start + r * (end - start)
 }

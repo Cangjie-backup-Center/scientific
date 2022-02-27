@@ -13,14 +13,14 @@ https://people.sc.fsu.edu/~jburkardt/presentations/truncated_normal.pdf
 /*
  * Probability density function for normal distribution
  */
-public func normalPDF(x: Float64): Float64 {
+external func normalPDF(x: Float64): Float64 {
   return 1.0/sqrt(2.0*PI64) * exp(-x*x/2.0)
 }
 
 /*
  * Cumulative density function for normal distribution
  */
-public func normalCDF(x: Float64): Float64 {
+external func normalCDF(x: Float64): Float64 {
   return (1.0 + erf(x/sqrt(2.0))) / 2.0
 }
 
@@ -30,7 +30,7 @@ foreign func ppnd(p: Float64, ifault: CPointer<IntNative>): Float64
 /*
  * Percent point function (inverse of cdf) for normal distribution
  */
-public func normalPPF(x: Float64): Float64 {
+external func normalPPF(x: Float64): Float64 {
   var p1 = unsafe { malloc(4) }
   var ifault = unsafe { CPointer<IntNative>(p1) }
   
@@ -45,7 +45,7 @@ public func normalPPF(x: Float64): Float64 {
 /*
  * Sampling from the normal distribution
  */
-public func normalSampleFloat64(m: Random): Float64 {
+external func normalSampleFloat64(m: Random): Float64 {
   let p = m.nextDouble()
   return normalPPF(p)
 }
@@ -53,7 +53,7 @@ public func normalSampleFloat64(m: Random): Float64 {
 /*
  * Probability density function for general normal distribution
  */
-public func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
+external func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
   let x2 = (x - mean) / std
   return normalPDF(x2) / std
 }
@@ -61,7 +61,7 @@ public func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
 /*
  * Cumulative density function for general normal distribution
  */
-public func normalCDF(x: Float64, mean: Float64, std: Float64): Float64 {
+external func normalCDF(x: Float64, mean: Float64, std: Float64): Float64 {
   let x2 = (x - mean) / std
   return normalCDF(x2)
 }
@@ -69,7 +69,7 @@ public func normalCDF(x: Float64, mean: Float64, std: Float64): Float64 {
 /*
  * Percent point function (inverse of cdf) for general normal distribution
  */
-public func normalPPF(x: Float64, mean: Float64, std: Float64): Float64 {
+external func normalPPF(x: Float64, mean: Float64, std: Float64): Float64 {
   let v = normalPPF(x)
   return mean + std * v
 }
@@ -77,7 +77,7 @@ public func normalPPF(x: Float64, mean: Float64, std: Float64): Float64 {
 /*
  * Sampling from the general normal distribution
  */
-public func normalSampleFloat64(m: Random, mean: Float64, std: Float64): Float64 {
+external func normalSampleFloat64(m: Random, mean: Float64, std: Float64): Float64 {
   let p = m.nextDouble()
   return normalPPF(p, mean, std)
 }
@@ -85,7 +85,7 @@ public func normalSampleFloat64(m: Random, mean: Float64, std: Float64): Float64
 /*
  * Probability density function for truncated normal distribution
  */
-public func truncNormalPDF(x: Float64, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
+external func truncNormalPDF(x: Float64, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
   if (x <= start) {
     return 0.0
   }
@@ -102,7 +102,7 @@ public func truncNormalPDF(x: Float64, mean: Float64, std: Float64, start: Float
 /*
  * Cumulative density function for truncated normal distribution
  */
-public func truncNormalCDF(x: Float64, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
+external func truncNormalCDF(x: Float64, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
   if (x <= start) {
     return 0.0
   }
@@ -119,7 +119,7 @@ public func truncNormalCDF(x: Float64, mean: Float64, std: Float64, start: Float
 /*
  * Percentage point function (inverse of cdf) for truncated normal distribution
  */
-public func truncNormalPPF(x: Float64, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
+external func truncNormalPPF(x: Float64, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
   if (x < 0.0 || x > 1.0) {
     throw IllegalArgumentException("truncNormalPPF: input not between 0 and 1")
   }
@@ -132,12 +132,12 @@ public func truncNormalPPF(x: Float64, mean: Float64, std: Float64, start: Float
 /*
  * Sampling from the truncated normal distribution
  */
-public func truncNormalSampleFloat64(m: Random, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
+external func truncNormalSampleFloat64(m: Random, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
   let p = m.nextDouble()
   return truncNormalPPF(p, mean, std, start, end)
 }
 
-public func testNormal() {
+external func testNormal() {
   print("    - testNormal\n")
   assertApproxEqual(normalPDF(-2.0, 0.0, 1.0), 0.05399096651318806, atol:1e-13)
   assertApproxEqual(normalPDF(-1.0, 0.0, 1.0), 0.24197072451914337, atol:1e-13)

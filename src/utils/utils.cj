@@ -1,6 +1,6 @@
 package utils
 
-public class AssertionException <: Exception {
+external class AssertionException <: Exception {
   var message: String
 
   init() {
@@ -12,7 +12,7 @@ public class AssertionException <: Exception {
   }
 }
 
-public func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
+external func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
   if (a == b) {
     return ()
   } else {
@@ -20,7 +20,7 @@ public func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
   }
 }
 
-public func assertTrue(b:Bool): Unit {
+external func assertTrue(b:Bool): Unit {
   if (b) {
     return ()
   } else {

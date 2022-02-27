@@ -6,27 +6,27 @@ import numbers.assertApproxEqual
 /*
  * Probability density function for cauchy distribution
  */
-public func cauchyPDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
+external func cauchyPDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
   return beta / (PI64 * (pow(beta, Float64(2)) + pow(x - alpha, Float64(2))))
 }
 
 /*
  * Cumulative density function for cauchy distribution
  */
-public func cauchyCDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
+external func cauchyCDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
   return 0.5 + 1.0 / PI64 * atan(x - alpha / beta)
 }
 
 /*
  * Sampling from the cauchy distribution
  */
-public func cauchySample(m: Random, alpha: Float64, beta: Float64): Float64 {
+external func cauchySample(m: Random, alpha: Float64, beta: Float64): Float64 {
   var u: Float64 = m.nextDouble()
   var x = (alpha - beta) / tan(PI64 * u)
   return x
 }
 
-public func testCauchy() {
+external func testCauchy() {
   print("    - testCauchy\n")
 
   // Test cauchy distribution's PDF

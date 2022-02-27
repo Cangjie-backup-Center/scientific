@@ -10,7 +10,7 @@ foreign func cdfchi (which:CPointer<Int32>, p:CPointer<Float64>, q:CPointer<Floa
 /*
  * Probability density function for chi distribution
  */
-public func chisqPDF(df:Float64, rval:Float64): Float64 {
+external func chisqPDF(df:Float64, rval:Float64): Float64 {
   var ans: Float64 = unsafe {r8_chi_pdf(df, rval)}
   return ans
 }
@@ -19,7 +19,7 @@ public func chisqPDF(df:Float64, rval:Float64): Float64 {
  * Cumulative probability density function for chi distribution
  * 
  */
-public func chisqCDF(dff:Float64, rval:Float64): Float64 {
+external func chisqCDF(dff:Float64, rval:Float64): Float64 {
   var t1 = unsafe {malloc(UIntNative(8))}
   var df = unsafe { CPointer<Float64>(t1) }
   unsafe {df.write(dff)}
@@ -54,7 +54,7 @@ public func chisqCDF(dff:Float64, rval:Float64): Float64 {
 }
 
 
-public func chisqPPF(dff:Float64, pp:Float64): Float64 {
+external func chisqPPF(dff:Float64, pp:Float64): Float64 {
 
   var t1 = unsafe {malloc(UIntNative(8))}
   var df = unsafe { CPointer<Float64>(t1) }
@@ -93,7 +93,7 @@ public func chisqPPF(dff:Float64, pp:Float64): Float64 {
 /*
  * Sampling from the chi distribution
  */
-public func chisqSample(df:Float32): Float32
+external func chisqSample(df:Float32): Float32
 {
     var ans: Float32 = unsafe {genchi (df)}
     return ans
@@ -121,7 +121,7 @@ public func chisqSample(df:Float32): Float32
   print(chi2.ppf(0.7, 2))
   print(chi2.ppf(0.9, 2))
 */
-public func testChisq() {
+external func testChisq() {
 
   // print("begin ChisqPDF test\n")
   // assertApproxEqual(chisqPDF(2.0, 1.0), 0.3032653298563167,      atol:1e-15)

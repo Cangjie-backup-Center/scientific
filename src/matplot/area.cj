@@ -11,7 +11,7 @@ foreign func c_get_figure_width(figure: Int64): UInt32
 foreign func c_figure_width(figure: Int64, w: UInt32): Unit
 foreign func c_area(y: Int64, row: Int64, col: Int64, base: Float64, stacked: Bool): Unit
 
-public class FigureType {
+external class FigureType {
     var ptr: Int64 = 0
 
     /* Input is a pointer to matplot::figure_type. */
@@ -28,12 +28,12 @@ public class FigureType {
     }
 }
 
-public func gcf(): FigureType {
+external func gcf(): FigureType {
     let f = unsafe { c_gcf() }
     return FigureType(f)
 }
 
-public func area(x: Tensor<Float64>, base!: Float64 = 0.0, stacked!: Bool = true) {
+external func area(x: Tensor<Float64>, base!: Float64 = 0.0, stacked!: Bool = true) {
     if (!x.isMatrix()) {
         throw IllegalArgumentException("input must be a matrix.")
     }
@@ -42,7 +42,7 @@ public func area(x: Tensor<Float64>, base!: Float64 = 0.0, stacked!: Bool = true
     unsafe { c_area(x.ptr, row, col, base, stacked) }
 }
 
-public func testArea1() {
+external func testArea1() {
     print("    - testArea1\n")
     let y_list = [[1.0, 3.0, 1.0, 2.0], [5.0, 2.0, 5.0, 6.0], [3.0, 7.0, 3.0, 1.0]]
     let Y = Tensor<Float64>.fromMatrix(y_list)
@@ -61,7 +61,7 @@ public func testArea1() {
     clear()
 }
 
-public func testArea2() {
+external func testArea2() {
     print("    - testArea2\n")
     let y_list = [[1.0, 3.0, 1.0, 2.0], [5.0, 2.0, 5.0, 6.0], [3.0, 7.0, 3.0, 1.0]]
     let Y = Tensor<Float64>.fromMatrix(y_list)
@@ -80,7 +80,7 @@ public func testArea2() {
     clear()
 }
 
-public func testArea() {
+external func testArea() {
     print("  + testArea\n")
     testArea1()
     testArea2()

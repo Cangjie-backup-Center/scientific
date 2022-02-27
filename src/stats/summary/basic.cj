@@ -4,7 +4,7 @@ import numbers.Float
 import numbers.assertApproxEqual
 import linear.Tensor
 
-public func mean<T>(a: Tensor<T>): T where T <: Float<T> {
+external func mean<T>(a: Tensor<T>): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("mean: currently only support vectors.")
     }
@@ -17,7 +17,7 @@ public func mean<T>(a: Tensor<T>): T where T <: Float<T> {
     return sum / T.fromInt(len)
 }
 
-public func variance<T>(a: Tensor<T>): T where T <: Float<T> {
+external func variance<T>(a: Tensor<T>): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("variance: currently only support vectors.")
     }
@@ -32,7 +32,7 @@ public func variance<T>(a: Tensor<T>): T where T <: Float<T> {
     return sum / T.fromInt(len)
 }
 
-public func covariance<T>(a: Tensor<T>, b: Tensor<T>): T where T <: Float<T> {
+external func covariance<T>(a: Tensor<T>, b: Tensor<T>): T where T <: Float<T> {
     if (!(a.isVector() && b.isVector() && a.getSize() == b.getSize())) {
         throw IllegalArgumentException("covariance: input must be vectors of same size.")
     }
@@ -51,11 +51,11 @@ public func covariance<T>(a: Tensor<T>, b: Tensor<T>): T where T <: Float<T> {
     return sab / n - (sa / n) * (sb / n)
 }
 
-public func std<T>(a: Tensor<T>): T where T <: Float<T> {
+external func std<T>(a: Tensor<T>): T where T <: Float<T> {
     return T.sqrt(variance(a))
 }
 
-public func testMean(): Unit {
+external func testMean(): Unit {
     print("    - testMean\n")
   let a1 = Tensor<Float32>(10, { i => Float32(i) })
   assertApproxEqual(mean(a1), Float32(4.5))
@@ -67,7 +67,7 @@ public func testMean(): Unit {
   assertApproxEqual(mean(a3), Float64(49999.5))
 }
 
-public func testVariance() {
+external func testVariance() {
     print("    - testVariance\n")
     let a1 = Tensor<Float32>(10, { i => Float32(i) })
     assertApproxEqual(variance(a1), Float32(8.25))
@@ -79,7 +79,7 @@ public func testVariance() {
     assertApproxEqual(variance(a3), Float64(833333333.25), atol:1e-2)
 }
 
-public func testCovariance() {
+external func testCovariance() {
     print("    - testCovariance\n")
     let a1 = Tensor<Float32>(10, { i => Float32(i) })
     let b1 = Tensor<Float32>(10, { i => Float32(i+2) })
@@ -94,7 +94,7 @@ public func testCovariance() {
     assertApproxEqual(covariance(a3, b3), Float64(833333333.25), atol:1e-2)
 }
 
-public func testStd() {
+external func testStd() {
     print("    - testStd\n")
     let a1 = Tensor<Float32>(10, { i => Float32(i) })
     assertApproxEqual(std(a1), Float32(2.872281), atol:Float32(1e-5))
@@ -106,7 +106,7 @@ public func testStd() {
     assertApproxEqual(std(a3), Float64(28867.513458), atol:1e-6)
 }
 
-public func testSummaryBasic() {
+external func testSummaryBasic() {
     print("  + testSummaryBasic\n")
     testMean()
     testVariance()

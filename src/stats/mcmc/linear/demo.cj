@@ -12,7 +12,7 @@ import matplot.*
 from std import collection.*
 from std import math.*
 
-public func testLinear() {
+external func testLinear() {
 
 	// //生成样本集
 	// var N = 100
