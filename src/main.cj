@@ -28,6 +28,8 @@ import linear.testDpbdi
 import linear.testDgesl
 import linear.testDgeslLarge
 import linear.testDpodi
+import linear.testDgemm
+import linear.testOriginalDgemm
 import linear.dgeslPerformance
 import linear.dchdcPerformance
 import linear.dgesvPerformance
@@ -81,6 +83,7 @@ func main() {
   testDpbdi()
   testDgesl()
   testDpodi()
+  testDgemm()
   testDgesv()
   //dgesvPerformance()
   //dgeslPerformance()
