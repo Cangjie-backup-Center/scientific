@@ -44,7 +44,7 @@ external func figure() {
 }
 
 external func testStairs1() {
-    let x = linspace(0.0, 4.0 * PI64, num: 40)
+    let x = linspace(Float64(0.0), Float64(4.0) * PI64, num: 40)
     let y0 = x.apply({x: Float64 => 0.5 * cos(x)})
     let y1 = x.apply({x: Float64 => 2.0 * cos(x)})
     let y = Tensor<Float64>(2, 40)
@@ -58,7 +58,7 @@ external func testStairs1() {
 }
 
 external func testStairs2() {
-    let x = linspace(0.0, 4.0 * PI64, num: 40)
+    let x = linspace(Float64(0.0), Float64(4.0) * PI64, num: 40)
     let y = x.apply(sin)
 
     figure()
@@ -68,7 +68,7 @@ external func testStairs2() {
 }
 
 external func testStairs3() {
-    let x = linspace(0.0, 4.0 * PI64, num: 50)
+    let x = linspace(Float64(0.0), Float64(4.0) * PI64, num: 50)
     let y = Tensor<Float64>(2, 50)
     let y0 = x.apply({x: Float64 => 0.5 * cos(x)})
     let y1 = x.apply({x: Float64 => 2.0 * cos(x)})
@@ -100,7 +100,7 @@ external func testStairs4() {
 }
 
 external func testStairs5() {
-    let x = linspace(0.0, 4.0 * PI64, num: 20)
+    let x = linspace(Float64(0.0), Float64(4.0) * PI64, num: 20)
     let y = x.apply(sin)
 
     figure()

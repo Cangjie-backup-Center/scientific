@@ -1,13 +1,12 @@
 {
-    "cjc_version": "0.14",
+    "cjc_version": "0.26.2",
     "organization": "cangJie",
     "name": "scientific",
     "description": "nothing here",
     "version": "0.1.0",
     "requires": {},
-    "PackageRequires": {},
+    "packageRequires": {},
     "foreign_requires": {
-
     },
     "library_type": "",
     "command_option": "-ld-options=\"-L./src/thirdParty/solib/ -lpdf -lcdf -lran -lrng -lbesselj -lcjmat -llinpackd -lasa111 -lmt19937 -lutils -llapacke -lblas -llapack\""

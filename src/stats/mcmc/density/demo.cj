@@ -38,7 +38,7 @@ external func testDensity() {
 
 	}
 
-	let x = linspace(-20.0,20.0, num:1001)
+	let x = linspace(Float64(-20.0), Float64(20.0), num:1001)
 	let y = x.apply({ x => pi ( x )})
 
 	plot(x, y).color("red").line_width(2.0)
