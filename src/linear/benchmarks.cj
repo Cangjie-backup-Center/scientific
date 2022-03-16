@@ -54,3 +54,29 @@ external func dchdcPerformance() {
     }
 
 }
+
+external func dgemmPerformance() {
+
+    let m = Random()
+    m.setSeed(29)
+    
+    print("Testing performance of dgemm:\n")
+    let dim = 2000
+    let repeat = 1
+    var total_ms = 0.0
+    
+        for (i in 0..repeat) {
+            let a = randn(m, dim, dim, 0.0, 1.0)
+            
+            let b = randn(m, dim, dim, 0.0, 1.0)
+            let start = Time.now()
+            //let c = cj_dgemm(a,b)
+            let c = matprod(a,b)
+            let exectime = Time.since(start)
+            total_ms += Float64(exectime.microseconds()) / 1000.0
+        }
+        let avg_ms = total_ms / Float64(repeat)
+        print("Dimension ${dim}, time taken: ${avg_ms.format("3.3")} ms\n")
+
+
+}

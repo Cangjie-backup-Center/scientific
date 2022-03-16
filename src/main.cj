@@ -33,6 +33,7 @@ import linear.testOriginalDgemm
 import linear.dgeslPerformance
 import linear.dchdcPerformance
 import linear.dgesvPerformance
+import linear.dgemmPerformance
 import linear.testDgesv
 import matplot.testPlot
 import matplot.testHist
@@ -88,6 +89,7 @@ func main() {
   //dgesvPerformance()
   //dgeslPerformance()
   //dchdcPerformance()
+  //dgemmPerformance()
 
   print("* Test plotting functions\n")
   testPlot()
