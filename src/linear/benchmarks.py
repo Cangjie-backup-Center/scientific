@@ -17,25 +17,25 @@ dim =5000
 #     avg_ms = total_ms / repeat
 #     print("dim = %d: %.3f ms" % (dim, avg_ms))
 
-print("Solution of a linear system")
-total_ms = 0.0
-repeat = 1
-a = np.random.randn(dim, dim)
-b = np.random.randn(dim)
+# print("Solution of a linear system")
+# total_ms = 0.0
+# repeat = 1
+# a = np.random.randn(dim, dim)
+# b = np.random.randn(dim)
 
-t0 = time.clock()
-la.lu(a)
+# t0 = time.clock()
+# la.lu(a)
 
-t1 = time.clock()
+# t1 = time.clock()
 
 
-np.linalg.solve(a,b)
-t2 = time.clock()
+# np.linalg.solve(a,b)
+# t2 = time.clock()
 
-print("dim = %d" % dim)
-print("lu factorization...costs = %.3f ms" % ( (t1-t0)*1000))
-print("linear solve...costs = %.3f ms" % ( (t2-t1)*1000))
-print("total costs = %.3f ms" % ((t2-t0)*1000))
+# print("dim = %d" % dim)
+# print("lu factorization...costs = %.3f ms" % ( (t1-t0)*1000))
+# print("linear solve...costs = %.3f ms" % ( (t2-t1)*1000))
+# print("total costs = %.3f ms" % ((t2-t0)*1000))
 
 # print("Test cholesky")
 # for dim in dims:
@@ -51,3 +51,12 @@ print("total costs = %.3f ms" % ((t2-t0)*1000))
 #         total_ms += timeit(lambda: np.linalg.cholesky(c), number=1) * 1000
 #     avg_ms = total_ms / repeat
 #     print("dim = %d: %.3f ms" % (dim, avg_ms))
+
+a= np.array([[1,0,0],[1,1,1],[0,0,1]])
+q,r = np.linalg.qr(a)
+pp = np.dot(q,r)
+print(r)
+
+print(q)
+
+print(pp)

@@ -30,6 +30,9 @@ import linear.testDgeslLarge
 import linear.testDpodi
 import linear.testDgemm
 import linear.testOriginalDgemm
+import linear.testDgeqrf
+import linear.testDormqr
+import linear.testQr
 import linear.dgeslPerformance
 import linear.dchdcPerformance
 import linear.dgesvPerformance
@@ -86,6 +89,9 @@ func main() {
   testDpodi()
   testDgemm()
   testDgesv()
+  testDgeqrf()
+  testDormqr()
+  testQr()
   //dgesvPerformance()
   //dgeslPerformance()
   //dchdcPerformance()
