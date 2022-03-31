@@ -53,10 +53,23 @@ external func normalSampleFloat64(m: Random): Float64 {
 /*
  * Probability density function for general normal distribution
  */
+@differentiable [except: [x]]
 external func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
-  let x2 = (x - mean) / std
-  return normalPDF(x2) / std
+  let temp = 1.0 / sqrt(2.0 * PI64) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
+  return temp
 }
+
+@adjoint [primal: normalPDF]
+external func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64)*((Float64) -> Float64*Float64) {
+  let temp = 1.0 / sqrt(2.0 * PI64) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
+  return (
+  temp, 
+    { dy: Float64 =>
+      return (temp * (-(mean - x) / pow(std, 2.0)),  temp * (- 1.0 / std + pow(x - mean, 2.0) / pow(std, 3.0)))
+    }
+  )
+}
+
 
 /*
  * Cumulative density function for general normal distribution

@@ -295,6 +295,30 @@ external class Tensor<T> where T <: Number<T> {
     }
     return res
   }
+
+  func toMatrix(): Tensor<T> {
+    if(this.getDims().size() != 1) {
+      throw AssertionException("toMatrix: tensor dimension is not 1.")
+    }
+    let size = this.getSize()
+    var res = Tensor<T>(size, 1)
+    for(i in 0..size) {
+      res[(i, 0)] = this.get(i)
+    }
+    return res
+  }
+
+  func toTensor(): Tensor<T> {
+    if(this.getDims().size() != 2 || this.getDims()[1] != 1) {
+      throw AssertionException("toMatrix: tensor dimension is not n*1.")
+    }
+    let size = this.getSize()
+    var res = Tensor<T>(size)
+    for(i in 0..size) {
+      res[i] = this.get(i)
+    }
+    return res
+  }
 }
 
 external func assertApproxEqual<T>(a:Tensor<T>, b:Tensor<T>, atol!:T = T.fromFloat(1e-7)): Unit
@@ -349,7 +373,7 @@ external func randn_trunc(m: Random, rows: Int64, cols: Int64, mean: Float64, st
   return x
 }
 
-func matprod<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+external func matprod<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
   if (a.getCols() != b.getRows()) {
     throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
   }
@@ -369,7 +393,7 @@ func matprod<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
   return res
 }
 
-func scaprod(a: Float64, b: Tensor<Float64>): Tensor<Float64> {
+external func scaprod(a: Float64, b: Tensor<Float64>): Tensor<Float64> {
 
 
   let r = b.getRows()
@@ -385,7 +409,7 @@ func scaprod(a: Float64, b: Tensor<Float64>): Tensor<Float64> {
 }
 
 
-func matadd<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+external func matadd<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
   if(a.getDims() != b.getDims()) {
     throw IllegalArgumentException("Matrix add: dimension mismatch")
   }
@@ -401,7 +425,9 @@ func matadd<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
   return res
 }
 
-func eye(size: Int64): Tensor<Float64> {
+
+
+external func eye(size: Int64): Tensor<Float64> {
   let res = Tensor<Float64>(size, size)
   for (i in 0..size) {
     for (j in 0..size) {
@@ -414,6 +440,20 @@ func eye(size: Int64): Tensor<Float64> {
   }
   return res
 }
+
+
+external func matDotProd(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
+  if(a.getDims() != b.getDims()) {
+    throw IllegalArgumentException("Matrix matDotProd: dimension mismatch")
+  }
+  var res = 0.0
+  for(i in 0..a.getSize()) {
+    res += a.get(i)*b.get(i)
+  }
+  return res
+}
+
+
 
 external func testTensor() {
   print("  + testTensor\n")

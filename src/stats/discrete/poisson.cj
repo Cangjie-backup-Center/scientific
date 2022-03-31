@@ -8,18 +8,18 @@ from std import math.*
 /*
  * Probability density function for poisson distribution
  */
-external func poissonPDF(lambda: Float64, x: Int64): Float64 {
+external func poissonPDF(x: Int64, lambda: Float64): Float64 {
   return pow(lambda, Float64(x)) * exp(-lambda) / Float64(fac(x))
 }
 
 /*
  * Cumulative density function for poisson distribution
  */
-external func poissonCDF(lambda: Float64, x: Int64) : Float64{
+external func poissonCDF(x: Int64, lambda: Float64) : Float64{
 
   var ans: Float64 = 0.0
   for (i in 0..(x + 1)) {
-    ans += poissonPDF(lambda, i)
+    ans += poissonPDF(i, lambda)
   }
   return ans
 }
@@ -78,9 +78,9 @@ external func testPoisson() {
 
   // Test for CDF of Poisson distribution
   print("    - testPoisson\n")
-  assertApproxEqual(poissonCDF(2.0, 1), 0.40600584970983794, atol:1e-13)
-  assertApproxEqual(poissonCDF(2.0, 2), 0.6766764161830634,  atol:1e-13)
-  assertApproxEqual(poissonCDF(2.0, 3), 0.857123460498547,   atol:1e-13)
-  assertApproxEqual(poissonCDF(2.0, 4), 0.9473469826562889,  atol:1e-13)
-  assertApproxEqual(poissonCDF(2.0, 5), 0.9834363915193856,  atol:1e-13)
+  assertApproxEqual(poissonCDF(1, 2.0), 0.40600584970983794, atol:1e-13)
+  assertApproxEqual(poissonCDF(2, 2.0), 0.6766764161830634,  atol:1e-13)
+  assertApproxEqual(poissonCDF(3, 2.0), 0.857123460498547,   atol:1e-13)
+  assertApproxEqual(poissonCDF(4, 2.0), 0.9473469826562889,  atol:1e-13)
+  assertApproxEqual(poissonCDF(5, 2.0), 0.9834363915193856,  atol:1e-13)
 }

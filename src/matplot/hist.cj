@@ -383,7 +383,7 @@ external func testDistrib2() {
         x6[i] = Float64(poissonSample(m, 5.0))
     }
     let pdfx6 = linspace<Float64>(0.0, 20.0, num: 20)
-    let pdfy6 = pdfx6.apply({ x => poissonPDF(5.0, Int64(x)) })
+    let pdfy6 = pdfx6.apply({ x => poissonPDF(Int64(x), 5.0) })
     subplot(2, 3, 5)
     hist(x6, normalization_alg:Pdf)
     hold(true)

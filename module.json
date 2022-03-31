@@ -1,13 +1,13 @@
 {
-    "cjc_version": "0.26.2",
+    "cjc_version": "0.27.4",
     "organization": "cangJie",
     "name": "scientific",
     "description": "nothing here",
     "version": "0.1.0",
     "requires": {},
-    "packageRequires": {},
+    "package_requires": {},
     "foreign_requires": {
     },
-    "library_type": "",
-    "command_option": "-ld-options=\"-L./src/thirdParty/solib/ -lpdf -lcdf -lran -lrng -lbesselj -lcjmat -llinpackd -lasa111 -lmt19937 -lutils -llapacke -lblas -llapack\""
+    "output_type": "",
+    "command_option": "-enable-ad -ld-options=\" -L./src/thirdParty/solib/ -lpdf -lcdf -lran -lrng -lbesselj -lcjmat -llinpackd -lasa111 -lmt19937 -lutils -llapacke -lblas -llapack\""
 }
