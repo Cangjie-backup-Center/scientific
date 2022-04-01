@@ -22,7 +22,7 @@ foreign func writeFloat64(ptr: Int64, data: Float64): Unit
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: Int64): Unit
 
-external interface Number<T> {
+public interface Number<T> {
   static func fromInt(n: Int64): T
   func toFloat64(): Float64
   static func getSize(): UInt64
@@ -33,7 +33,7 @@ external interface Number<T> {
   static func writeToPtr(ptr: Int64, data: T, offset: Int64): Unit
 }
 
-external interface Integer<T> <: Number<T> {
+public interface Integer<T> <: Number<T> {
   static func abs(n: T): T
   operator func +(right: T): T
   operator func -(right: T): T
@@ -41,158 +41,158 @@ external interface Integer<T> <: Number<T> {
 }
 
 extend Int8 <: Integer<Int8> {
-  static func fromInt(n: Int64): Int8 {
+  public static func fromInt(n: Int64): Int8 {
     return Int8(n)
   }
 
-  func toFloat64(): Float64 {
+  public func toFloat64(): Float64 {
     return Float64(this)
   }
 
-  static func getSize(): UInt64 {
+  public static func getSize(): UInt64 {
     return 1
   }
 
-  static func getType(): String {
+  public static func getType(): String {
     return "Int8"
   }
 
-  static func readFromPtr(ptr: Int64): Int8 {
+  public static func readFromPtr(ptr: Int64): Int8 {
     return unsafe { readInt8(ptr) }
   }
 
-  static func readFromPtr(ptr: Int64, offset: Int64): Int8 {
+  public static func readFromPtr(ptr: Int64, offset: Int64): Int8 {
     return unsafe { readInt8(ptr + offset) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Int8): Unit {
+  public static func writeToPtr(ptr: Int64, data: Int8): Unit {
     return unsafe { writeInt8(ptr, data) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Int8, offset: Int64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Int8, offset: Int64): Unit {
     return unsafe { writeInt8(ptr + offset, data) }
   }
 
-  static func abs(n: Int8): Int8 {
+  public static func abs(n: Int8): Int8 {
     return mabs(n)
   }
 }
 
 extend Int16 <: Integer<Int16> {
-  static func fromInt(n:Int64): Int16 {
+  public static func fromInt(n:Int64): Int16 {
     return Int16(n)
   }
 
-  func toFloat64(): Float64 {
+  public func toFloat64(): Float64 {
     return Float64(this)
   }
 
-  static func getSize(): UInt64 {
+  public static func getSize(): UInt64 {
     return 2
   }
 
-  static func getType(): String {
+  public static func getType(): String {
     return "Int16"
   }
 
-  static func readFromPtr(ptr: Int64): Int16 {
+  public static func readFromPtr(ptr: Int64): Int16 {
     return unsafe { readInt16(ptr) }
   }
 
-  static func readFromPtr(ptr: Int64, offset: Int64): Int16 {
+  public static func readFromPtr(ptr: Int64, offset: Int64): Int16 {
     return unsafe { readInt16(ptr + 2 * offset) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Int16): Unit {
+  public static func writeToPtr(ptr: Int64, data: Int16): Unit {
     return unsafe { writeInt16(ptr, data) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Int16, offset: Int64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Int16, offset: Int64): Unit {
     return unsafe { writeInt16(ptr + 2 * offset, data) }
   }
 
-  static func abs(n: Int16): Int16 {
+  public static func abs(n: Int16): Int16 {
     return mabs(n)
   }
 }
 
 extend Int32 <: Integer<Int32> {
-  static func fromInt(n:Int64): Int32 {
+  public static func fromInt(n:Int64): Int32 {
     return Int32(n)
   }
 
-  func toFloat64(): Float64 {
+  public func toFloat64(): Float64 {
     return Float64(this)
   }
 
-  static func getSize(): UInt64 {
+  public static func getSize(): UInt64 {
     return 4
   }
 
-  static func getType(): String {
+  public static func getType(): String {
     return "Int32"
   }
 
-  static func readFromPtr(ptr: Int64): Int32 {
+  public static func readFromPtr(ptr: Int64): Int32 {
     return unsafe { readInt32(ptr) }
   }
 
-  static func readFromPtr(ptr: Int64, offset: Int64): Int32 {
+  public static func readFromPtr(ptr: Int64, offset: Int64): Int32 {
     return unsafe { readInt32(ptr + 4 * offset) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Int32): Unit {
+  public static func writeToPtr(ptr: Int64, data: Int32): Unit {
     return unsafe { writeInt32(ptr, data) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Int32, offset: Int64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Int32, offset: Int64): Unit {
     return unsafe { writeInt32(ptr + 4 * offset, data) }
   }
 
-  static func abs(n: Int32): Int32 {
+  public static func abs(n: Int32): Int32 {
     return mabs(n)
   }
 }
 
 extend Int64 <: Integer<Int64> {
-  static func fromInt(n:Int64): Int64 {
+  public static func fromInt(n:Int64): Int64 {
     return n
   }
 
-  func toFloat64(): Float64 {
+  public func toFloat64(): Float64 {
     return Float64(this)
   }
 
-  static func getSize(): UInt64 {
+  public static func getSize(): UInt64 {
     return 8
   }
 
-  static func getType(): String {
+  public static func getType(): String {
     return "Int64"
   }
 
-  static func readFromPtr(ptr: Int64): Int64 {
+  public static func readFromPtr(ptr: Int64): Int64 {
     return unsafe { readInt64(ptr) }
   }
 
-  static func readFromPtr(ptr: Int64, offset: Int64): Int64 {
+  public static func readFromPtr(ptr: Int64, offset: Int64): Int64 {
     return unsafe { readInt64(ptr + 8 * offset) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Int64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Int64): Unit {
     return unsafe { writeInt64(ptr, data) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Int64, offset: Int64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Int64, offset: Int64): Unit {
     return unsafe { writeInt64(ptr + 8 * offset, data) }
   }
 
-  static func abs(n: Int64): Int64 {
+  public static func abs(n: Int64): Int64 {
     return mabs(n)
   }
 }
 
-external interface Float<T> <: Number<T> {
+public interface Float<T> <: Number<T> {
   static func fromFloat(n: Float64): T
   static func abs(n: T): T
   static func sqrt(n: T): T
@@ -208,156 +208,156 @@ external interface Float<T> <: Number<T> {
 }
 
 extend Float16 <: Float<Float16> {
-  static func fromInt(n:Int64): Float16 {
+  public static func fromInt(n:Int64): Float16 {
     return Float16(n)
   }
 
-  func toFloat64(): Float64 {
+  public func toFloat64(): Float64 {
     return Float64(this)
   }
 
-  static func fromFloat(n:Float64): Float16 {
+  public static func fromFloat(n:Float64): Float16 {
     return Float16(n)
   }
 
-  static func abs(n:Float16): Float16 {
+  public static func abs(n:Float16): Float16 {
     return mabs(n)
   }
 
-  static func sqrt(n:Float16): Float16 {
+  public static func sqrt(n:Float16): Float16 {
     return msqrt(n)
   }
 
-  static func power(base: Float16, exponent: Float16): Float16 {
+  public static func power(base: Float16, exponent: Float16): Float16 {
     return pow(base, exponent)
   }
 
-  static func getSize(): UInt64 {
+  public static func getSize(): UInt64 {
     return 2
   }
 
-  static func getType(): String {
+  public static func getType(): String {
     return "Float16"
   }
 
-  static func readFromPtr(ptr: Int64): Float16 {
+  public static func readFromPtr(ptr: Int64): Float16 {
     throw IllegalArgumentException()
   }
 
-  static func readFromPtr(ptr: Int64, offset: Int64): Float16 {
+  public static func readFromPtr(ptr: Int64, offset: Int64): Float16 {
     throw IllegalArgumentException()
   }
 
-  static func writeToPtr(ptr: Int64, data: Float16): Unit {
+  public static func writeToPtr(ptr: Int64, data: Float16): Unit {
     throw IllegalArgumentException()
   }
 
-  static func writeToPtr(ptr: Int64, data: Float16, offset: Int64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Float16, offset: Int64): Unit {
     throw IllegalArgumentException()
   }
 }
 
 extend Float32 <: Float<Float32> {
-  static func fromInt(n:Int64): Float32 {
+  public static func fromInt(n:Int64): Float32 {
     return Float32(n)
   }
 
-  func toFloat64(): Float64 {
+  public func toFloat64(): Float64 {
     return Float64(this)
   }
 
-  static func fromFloat(n:Float64): Float32 {
+  public static func fromFloat(n:Float64): Float32 {
     return Float32(n)
   }
 
-  static func abs(n:Float32): Float32 {
+  public static func abs(n:Float32): Float32 {
     return mabs(n)
   }
 
-  static func sqrt(n:Float32): Float32 {
+  public static func sqrt(n:Float32): Float32 {
     return msqrt(n)
   }
 
-  static func power(base: Float32, exponent: Float32): Float32 {
+  public static func power(base: Float32, exponent: Float32): Float32 {
     return pow(base, exponent)
   }
 
-  static func getSize(): UInt64 {
+  public static func getSize(): UInt64 {
     return 4
   }
 
-  static func getType(): String {
+  public static func getType(): String {
     return "Float32"
   }
 
-  static func readFromPtr(ptr: Int64): Float32 {
+  public static func readFromPtr(ptr: Int64): Float32 {
     return unsafe { readFloat32(ptr) }
   }
 
-  static func readFromPtr(ptr: Int64, offset: Int64): Float32 {
+  public static func readFromPtr(ptr: Int64, offset: Int64): Float32 {
     return unsafe { readFloat32(ptr + 4 * offset) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Float32): Unit {
+  public static func writeToPtr(ptr: Int64, data: Float32): Unit {
     return unsafe { writeFloat32(ptr, data) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Float32, offset: Int64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Float32, offset: Int64): Unit {
     return unsafe { writeFloat32(ptr + 4 * offset, data) }
   }
 }
 
 extend Float64 <: Float<Float64> {
-  static func fromInt(n:Int64): Float64 {
+  public static func fromInt(n:Int64): Float64 {
     return Float64(n)
   }
 
-  func toFloat64(): Float64 {
+  public func toFloat64(): Float64 {
     return Float64(this)
   }
 
-  static func fromFloat(n:Float64): Float64 {
+  public static func fromFloat(n:Float64): Float64 {
     return n
   }
 
-  static func abs(n:Float64): Float64 {
+  public static func abs(n:Float64): Float64 {
     return mabs(n)
   }
 
-  static func sqrt(n:Float64): Float64 {
+  public static func sqrt(n:Float64): Float64 {
     return msqrt(n)
   }
 
-  static func power(base: Float64, exponent: Float64): Float64 {
+  public static func power(base: Float64, exponent: Float64): Float64 {
     return pow(base, exponent)
   }
 
-  static func getSize(): UInt64 {
+  public static func getSize(): UInt64 {
     return 8
   }
 
-  static func getType(): String {
+  public static func getType(): String {
     return "Float64"
   }
 
-  static func readFromPtr(ptr: Int64): Float64 {
+  public static func readFromPtr(ptr: Int64): Float64 {
     return unsafe { readFloat64(ptr) }
   }
 
-  static func readFromPtr(ptr: Int64, offset: Int64): Float64 {
+  public static func readFromPtr(ptr: Int64, offset: Int64): Float64 {
     return unsafe { readFloat64(ptr + 8 * offset) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Float64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Float64): Unit {
     return unsafe { writeFloat64(ptr, data) }
   }
 
-  static func writeToPtr(ptr: Int64, data: Float64, offset: Int64): Unit {
+  public static func writeToPtr(ptr: Int64, data: Float64, offset: Int64): Unit {
     return unsafe { writeFloat64(ptr + 8 * offset, data) }
   }
 }
 
-external func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
+public func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
   if (T.abs(a - b) < atol) {
     return ()
   } else {
@@ -369,7 +369,7 @@ external func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit 
  * Testing functions.
  * The tensor library will provide better versions of sum and product.
  */
-func sum<T>(a: Array<T>): T where T <: Integer<T> {
+public func sum<T>(a: Array<T>): T where T <: Integer<T> {
   var res = T.fromInt(0)
   for (val in a) {
     res = res + val
@@ -377,7 +377,7 @@ func sum<T>(a: Array<T>): T where T <: Integer<T> {
   return res
 }
 
-func sum<T>(a: Array<T>): T where T <: Float<T> {
+public func sum<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(0.0)
   for (val in a) {
     res = res + val
@@ -385,7 +385,7 @@ func sum<T>(a: Array<T>): T where T <: Float<T> {
   return res
 }
 
-func product<T>(a: Array<T>): T where T <: Integer<T> {
+public func product<T>(a: Array<T>): T where T <: Integer<T> {
   var res = T.fromInt(1)
   for (val in a) {
     res = res * val
@@ -393,7 +393,7 @@ func product<T>(a: Array<T>): T where T <: Integer<T> {
   return res
 }
 
-func product<T>(a: Array<T>): T where T <: Float<T> {
+public func product<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(1.0)
   for (val in a) {
     res = res * val
@@ -401,7 +401,7 @@ func product<T>(a: Array<T>): T where T <: Float<T> {
   return res
 }
 
-func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
+public func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(0.0)
   for (val in a) {
     res = res + T.power(val, T.fromFloat(0.5))
@@ -409,7 +409,7 @@ func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
   return res
 }
 
-external func testNumbers() {
+public func testNumbers() {
   print("  + testNumbers\n")
 
   let a1 = Array<Int32>([1, 2, 3, 4])

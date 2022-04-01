@@ -7,7 +7,7 @@ let RK_STATE_LEN = 624
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
 @c
-external record mt19937_state {
+public record mt19937_state {
   var key: CPointer<UInt32>
   var pos: Int32
 
@@ -27,42 +27,42 @@ foreign func mt19937_next_double(state: CPointer<mt19937_state>): Float64
 
 
 @c
-external record Random {
+public record Random {
   var pc: CPointer<mt19937_state>
 
-  init() {
+  public init() {
     var p2 = unsafe{ malloc(UIntNative(4 * (RK_STATE_LEN + 1))) }
     this.pc = unsafe{ CPointer<mt19937_state>(p2) }
   }
 
-  func setSeed(s: UInt32) {
+  public func setSeed(s: UInt32) {
     unsafe { mt19937_seed(pc, s) }
   }
 
-  func setSeed() {
+  public func setSeed() {
     var t = Time.now()
     unsafe { mt19937_seed(pc, UInt32(t.nanosecond() % 10000)) }
   }
 
-  func gen() {
+  public func gen() {
     unsafe { mt19937_gen(pc) }
   }
 
-  func next64(): UInt64 {
+  public func next64(): UInt64 {
     return unsafe { mt19937_next64(pc) }
   }
 
-  func next32(): UInt32 {
+  public func next32(): UInt32 {
     return unsafe { mt19937_next32(pc) }
   }
 
-  func nextDouble(): Float64 {
+  public func nextDouble(): Float64 {
     return unsafe { mt19937_next_double(pc) }
   }
 }
 
 
-external func testRandom() {
+public func testRandom() {
   // Test random
   print("  + testRandom\n")
   /**

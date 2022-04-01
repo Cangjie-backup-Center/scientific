@@ -1,6 +1,6 @@
 package matplot
 
-from ffi import c.*
+from std import ffi.c.*
 from std import math.*
 import numbers.Number
 import linear.Tensor
@@ -18,32 +18,32 @@ foreign func c_axes_box(axes: Int64, c_box: Bool): Unit
 foreign func c_grid(v: Bool): Unit
 foreign func c_axes_grid(axes: Int64, v: Bool): Unit
 
-external func plot3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, line_spec!:String = ""): Line {
+public func plot3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_plot3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
-external func plot3(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, 
+public func plot3(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, 
                     line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_axes_plot3(axes.ptr, x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
-external func zlabel(str: String): Unit {
+public func zlabel(str: String): Unit {
     unsafe { c_zlabel(CString(str)) }
 }
 
-external func zlabel(axes: AxesType, str: String): Unit {
+public func zlabel(axes: AxesType, str: String): Unit {
     unsafe { c_axes_zlabel(axes.ptr, CString(str)) }
 }
 
-external func grid(v: Bool) {
+public func grid(v: Bool) {
     unsafe { c_grid(v) }
 }
 
-external func testPlot3d1() {
+public func testPlot3d1() {
     print("    - testPlot3d1\n")
     let t = linspace<Float64>(0.0, 10.0 * PI64, num: 500)
     let st = t.apply(sin)
@@ -53,7 +53,7 @@ external func testPlot3d1() {
     clear()
 }
 
-external func testPlot3d2() {
+public func testPlot3d2() {
     print("    - testPlot3d2\n")
     let t = linspace<Float64>(0.0, PI64, num: 500)
     let xt1 = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
@@ -70,7 +70,7 @@ external func testPlot3d2() {
 }
 
 //TODO: how to deal with vector<vector<>>
-external func testPlot3d3() {
+public func testPlot3d3() {
     print("    - testPlot3d3\n")
     let t = linspace<Float64>(0.0, PI64, num: 500)
     let x = [
@@ -92,7 +92,7 @@ external func testPlot3d3() {
     clear()      
 }
 
-external func testPlot3d4() {
+public func testPlot3d4() {
     print("    - testPlot3d4\n")
     let t = linspace<Float64>(0.0, 40.0 * PI64, num: 20000)
     let xt = t.apply({x: Float64 => (3.0 + cos(sqrt(32.0) * x)) * cos(x)})
@@ -107,7 +107,7 @@ external func testPlot3d4() {
     clear() 
 }
 
-external func testPlot3d5() {
+public func testPlot3d5() {
     print("    - testPlot3d5\n")
     let t = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
     let xt = t.apply(sin)
@@ -120,7 +120,7 @@ external func testPlot3d5() {
     clear()    
 }
 
-external func testPlot3d6() {
+public func testPlot3d6() {
     print("    - testPlot3d6\n")
     let t = linspace<Float64>(-10.0, 10.0, num: 1000)
     let xt = t.apply({x: Float64 => exp(-x / 10.0) * sin(5.0 * x)})
@@ -130,7 +130,7 @@ external func testPlot3d6() {
     clear()
 }
 
-external func testPlot3d7() {
+public func testPlot3d7() {
     tiledlayout(1, 2)
     let ax1 = nexttile()
 
@@ -151,7 +151,7 @@ external func testPlot3d7() {
     clear()
 }
 
-external func testPlot3d8() {
+public func testPlot3d8() {
     let xt = linspace<Float64>(0.0, 10.0, num: 10)
     let yt = xt
     let zt = xt
@@ -165,7 +165,7 @@ external func testPlot3d8() {
     clear()
 }
 
-external func testPlot3d9() {
+public func testPlot3d9() {
     let t = linspace<Float64>(0.0, PI64, num: 500)
     let xt = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     let yt = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
@@ -176,7 +176,7 @@ external func testPlot3d9() {
     clear()
 }
 
-external func testPlot3d() {
+public func testPlot3d() {
     testPlot3d1()
     testPlot3d2()
     testPlot3d3()

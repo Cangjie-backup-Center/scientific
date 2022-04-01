@@ -5,7 +5,7 @@ foreign func LAPACKE_dgesv(matrix_layout: IntNative, n: IntNative, nrhs: IntNati
                     ipiv: Int64, b: Int64, ldb: IntNative): Int64
 
 
-external func LAPACKE_dgesv(matrix_layout: Int64, n: Int64, nrhs: Int64, a: Int64, lda: Int64,
+public func LAPACKE_dgesv(matrix_layout: Int64, n: Int64, nrhs: Int64, a: Int64, lda: Int64,
                     ipiv: Int64, b: Int64, ldb: Int64): Int64 {
     
     
@@ -16,19 +16,19 @@ external func LAPACKE_dgesv(matrix_layout: Int64, n: Int64, nrhs: Int64, a: Int6
 }
 
 
-external func testDgesv() {
+public func testDgesv() {
     print("    - testDgesv\n")
     let LAPACK_COL_MAJOR: Int64 = 102
     let N: Int64 = 3
     let lda = N
     let ldb = N
     let nrhs: Int64 = 1
-    var A: Tensor<Float64> = Tensor.fromMatrix(
+    var A: Tensor<Float64> = Tensor<Float64>.fromMatrix(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 0.0]]
     )
-    var B: Tensor<Float64> = Tensor.fromList(
+    var B: Tensor<Float64> = Tensor<Float64>.fromList(
         [6.0, 15.0, 15.0]
     )
     var IPIV = Tensor<Int64>(N, { i => Int64(0) })

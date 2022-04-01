@@ -1,7 +1,7 @@
 package C4LIB
 
 from std import math.*
-from std import util.*
+// from std import util.*
 
 @c
 foreign func atan2(y: Float64, x: Float64): Float64
@@ -449,7 +449,7 @@ func c4_arg(c: FloatComplex): Float64 {
 }
 
 
-external func testC4lib() {
+public func testC4lib() {
   let c1 = FloatComplex(1.0, 2.0)
   let c2 = FloatComplex(2.0, -1.0)
 

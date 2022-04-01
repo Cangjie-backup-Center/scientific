@@ -4,13 +4,13 @@ from std import math.*
 from std import util.*
 foreign func malloc(size: UIntNative) : CPointer<Unit>
 
-external func fun(x: Float64): Float64 {
+public func fun(x: Float64): Float64 {
   var y: Float64
   y = sqrt(4.0 - x * x)
   return y
 }
 
-external func Trape(fun: (Float64) -> Float64, down: Float64, up: Float64, n: Int32): Float64 {
+public func Trape(fun: (Float64) -> Float64, down: Float64, up: Float64, n: Int32): Float64 {
   var h: Float64
   var s: Float64
   h = (up - down) / Float64(n)
@@ -22,7 +22,7 @@ external func Trape(fun: (Float64) -> Float64, down: Float64, up: Float64, n: In
   return s
 }
 
-external class Trapzd {
+public class Trapzd {
   var a: Float64
   var b: Float64
   var s: Float64
@@ -64,7 +64,7 @@ external class Trapzd {
   }
 }
 
-external func qtrap(fun: (Float64) -> Float64, a: Float64, b: Float64, eps: Float64): Float64 {
+public func qtrap(fun: (Float64) -> Float64, a: Float64, b: Float64, eps: Float64): Float64 {
   let JMAX: Int32 = 20
   var s: Float64 = 0.0
   var old: Float64 = 0.0
@@ -81,7 +81,7 @@ external func qtrap(fun: (Float64) -> Float64, a: Float64, b: Float64, eps: Floa
   throw IllegalArgumentException("Too many steps in routine qtrap")
 }
 
-external func qsimp(fun: (Float64) -> Float64, a: Float64, b: Float64, eps: Float64): Float64 {
+public func qsimp(fun: (Float64) -> Float64, a: Float64, b: Float64, eps: Float64): Float64 {
   let JMAX: Int32 = 20
   var s: Float64
   var st: Float64
@@ -119,7 +119,7 @@ func qgaus(fun: (Float64) -> Float64, a: Float64, b: Float64): Float64 {
   return s * xr
 }
 
-external func testIntegral()  {
+public func testIntegral()  {
   print("被积函数为： y = sqrt(4 - x ^ 2)\n\n")
 
 

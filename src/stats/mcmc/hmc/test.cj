@@ -8,11 +8,11 @@ import matplot.*
 
 class McmcModule {
 
-    var pre: List<McmcDist>
+    var pre: Array<McmcDist>
     // var ll: (Tensor<Float64>, Float64, Float64) -> Float64
     var ll: (Tensor<Float64>, Float64, Float64, Float64) -> Float64
 
-    init(a: List<McmcDist>, b: (Tensor<Float64>, Float64, Float64, Float64) -> Float64) {
+    init(a: Array<McmcDist>, b: (Tensor<Float64>, Float64, Float64, Float64) -> Float64) {
         this.pre = a
         this.ll = b
     }
@@ -101,7 +101,7 @@ func likelihood_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: Mcm
 //计算先验密度函数
 func prior_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModule): Float64 {
 
-    let pre: List<McmcDist> = module.pre
+    let pre: Array<McmcDist> = module.pre
     var res: Float64 = 0.0
     let num = pre.size()
     if(num != params.getSize()) {
@@ -291,7 +291,7 @@ func plotTrace(draws: Tensor<Float64>, path: String) {
     }
 }
 
-external func testHmcNorm() {
+public func testHmcNorm() {
 
     var r: Random = Random()
     r.setSeed(10)
@@ -328,7 +328,7 @@ external func testHmcNorm() {
     print("save end 2...\n")
 }
 
-external func testHmcLinear() {
+public func testHmcLinear() {
 
     //生成样本集
 	var N = 300
@@ -382,7 +382,7 @@ external func testHmcLinear() {
 
 }
 
-// external func testMcmcPoisson() {
+// public func testMcmcPoisson() {
 //     //生成样本集
 // 	let N = 500
 //     let true_lambda: Float64 = 5.0

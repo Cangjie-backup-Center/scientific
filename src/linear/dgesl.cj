@@ -8,7 +8,7 @@ foreign func dgefa(a: Int64, lda: IntNative, n: IntNative, ipvt: Int64): Int64
 /* a and b are pointers to Float64, ipvt is a pointer to Int64. */
 foreign func dgesl(a: Int64, lda: IntNative, n: IntNative, ipvt: Int64, b: Int64, job: IntNative): Unit
 
-external func dgefa(a: Tensor<Float64>, ipvt: Tensor<Int64>): Int64 {
+public func dgefa(a: Tensor<Float64>, ipvt: Tensor<Int64>): Int64 {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dgefa: input should be a matrix.")
     }
@@ -19,7 +19,7 @@ external func dgefa(a: Tensor<Float64>, ipvt: Tensor<Int64>): Int64 {
     return info
 }
 
-external func dgesl(a: Tensor<Float64>, b: Tensor<Float64>, ipvt: Tensor<Int64>, job: Int64): Unit {
+public func dgesl(a: Tensor<Float64>, b: Tensor<Float64>, ipvt: Tensor<Int64>, job: Int64): Unit {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dgesl: input a should be a matrix.")
     }
@@ -32,7 +32,7 @@ external func dgesl(a: Tensor<Float64>, b: Tensor<Float64>, ipvt: Tensor<Int64>,
     unsafe { dgesl(a.ptr, IntNative(lda), IntNative(n), ipvt.ptr, b.ptr, IntNative(job)) }
 } 
 
-external func testDgesl() {
+public func testDgesl() {
     print("    - testDgesl\n")
     
     let N: Int64 = 3
@@ -60,7 +60,7 @@ external func testDgesl() {
     assertApproxEqual(b, expected)
 }
 
-external func testDgeslLarge() {
+public func testDgeslLarge() {
     let m = Random()
     m.setSeed(2)
 

@@ -5,12 +5,12 @@
 //                    rho: CPointer<Float64>, c: CPointer<Float64>, s: CPointer<Float64>): IntNative
 
 // foreign func r8mat_uniform_01(m: IntNative, n: IntNative, seed:): Unit
-// external func cheloskyud():Unit{
+// public func cheloskyud():Unit{
   
 // }
 
 
-// external func testDchud() {
+// public func testDchud() {
 //   print("\n")
 //   print("----DCHUD test start----\n")
   

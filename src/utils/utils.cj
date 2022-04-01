@@ -1,18 +1,18 @@
 package utils
 
-external class AssertionException <: Exception {
+public class AssertionException <: Exception {
   var message: String
 
-  init() {
+  public init() {
     this.message = ""
   }
 
-  init(message: String) {
+  public init(message: String) {
     this.message = message
   }
 }
 
-external func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
+public func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
   if (a == b) {
     return ()
   } else {
@@ -20,7 +20,7 @@ external func assertEqual<T>(a:T, b:T): Unit where T <: Equatable<T> {
   }
 }
 
-external func assertTrue(b:Bool): Unit {
+public func assertTrue(b:Bool): Unit {
   if (b) {
     return ()
   } else {

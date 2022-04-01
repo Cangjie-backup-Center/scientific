@@ -9,7 +9,7 @@ foreign func cdfgam (which:CPointer<Int32>, p:CPointer<Float64>, q:CPointer<Floa
  * Probability density function for gamma distribution
  * 
  */
-external func gammaPDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
+public func gammaPDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
   var ans: Float64 = unsafe {r8_gamma_pdf(beta, alpha, rval)}
   return ans
 }
@@ -18,7 +18,7 @@ external func gammaPDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
  * Cumulative probability density function for chi distribution
  * 
  */
-external func gammaCDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
+public func gammaCDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
   var t1 = unsafe {malloc(UIntNative(8))}
   var shape = unsafe { CPointer<Float64>(t1) }
   unsafe {shape.write(alpha)}
@@ -57,7 +57,7 @@ external func gammaCDF(rval:Float64, alpha:Float64, beta:Float64): Float64 {
 }
 
 
-external func gammaPPF(pp:Float64, alpha:Float64, beta:Float64): Float64 {
+public func gammaPPF(pp:Float64, alpha:Float64, beta:Float64): Float64 {
   var t1 = unsafe {malloc(UIntNative(8))}
   var shape = unsafe { CPointer<Float64>(t1) }
   unsafe {shape.write(alpha)}
@@ -101,13 +101,13 @@ external func gammaPPF(pp:Float64, alpha:Float64, beta:Float64): Float64 {
  * GengamSample(a:Float32, r:Float32): (A^R)/Gamma(R) * X^(R-1) * Exp(-A*X)
  * a => beta, r => alpha 
  */
-external func gamSample(alpha:Float32, beta:Float32): Float32
+public func gamSample(alpha:Float32, beta:Float32): Float32
 {
     var ans: Float32 = unsafe {gengam (beta, alpha)}
     return ans
 }
 
-external func testGamma() {
+public func testGamma() {
   print("    - testGamma\n")
   assertApproxEqual(gammaPDF(1.0, 4.0, 1.0), 0.06131324019524039,  atol:1e-13)
   assertApproxEqual(gammaPDF(3.0, 4.0, 1.0), 0.22404180765538775,  atol:1e-13)

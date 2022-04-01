@@ -8,11 +8,11 @@ import matplot.*
 
 class McmcModule {
 
-    var pre: List<McmcDist>
+    var pre: Array<McmcDist>
     // var ll: (Tensor<Float64>, Float64, Float64) -> Float64
     var ll: (Tensor<Float64>, Tensor<Float64>) -> Float64
 
-    init(a: List<McmcDist>, b: (Tensor<Float64>, Tensor<Float64>) -> Float64) {
+    init(a: Array<McmcDist>, b: (Tensor<Float64>, Tensor<Float64>) -> Float64) {
         this.pre = a
         this.ll = b
     }
@@ -40,7 +40,7 @@ class ModuleParams {
         this.draws = draws
         this.warmup = warmup
         this.scale = scale
-        this.cov_mat = cov_mat: Tensor<Float64>
+        this.cov_mat = cov_mat
     }
 
 }
@@ -111,7 +111,7 @@ func likelihood_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: Mcm
 //计算先验密度函数
 func prior_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModule): Float64 {
 
-    let pre: List<McmcDist> = module.pre
+    let pre: Array<McmcDist> = module.pre
     var res: Float64 = 0.0
     let num = pre.size()
     if(num != params.getSize()) {
@@ -215,7 +215,7 @@ class McmcSample {
         let n_warmup = mcmc_params.warmup
         // print("scale: ${scale}\n")
 
-        var current_llv = target_prob(current_draw, data)   
+        var current_llv = target_prob(current_draw, data, module)   
         var new_llv = current_llv
 
         let cov_mat: Tensor<Float64> = scaprod(mcmc_params.scale, mcmc_params.cov_mat)
@@ -223,8 +223,8 @@ class McmcSample {
 
         for(i in 0..(n_draws + n_warmup)) {
 
-            new_draw = matadd(current_draw.toMatrix(), matprod(cov_mat, Tensor.randn(n_params))).toTensor()
-            new_llv = target_prob(new_draw, data)
+            new_draw = matadd(current_draw.toMatrix(), matprod(cov_mat, randn(r, n_params, 0.0, 1.0))).toTensor()
+            new_llv = target_prob(new_draw, data, module)
 
             var alpha:Float64 = uniformSample(r)
             var comp_val = min(0.0, new_llv - current_llv)
@@ -271,7 +271,7 @@ func plotTrace(draws: Tensor<Float64>, path: String) {
     }
 }
 
-external func testRwmcNorm() {
+public func testRwmcNorm() {
 
     var r: Random = Random()
     r.setSeed(10)
@@ -292,7 +292,7 @@ external func testRwmcNorm() {
     var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([2.0, 1.0]))
     var pre_2: McmcDist = GammaMcmcDist(Tensor.fromList([2.0, 1.0]))
     //似然变量还需要再修改
-    var ll = { x: Tensor<Float64>, param1: Float64, param2: Float64, param3: Float64 => return NormalMcmcDist.staticDensity(x[1], param1 + param2 * x[0], param3) }
+    var ll = { x: Tensor<Float64>, params: Tensor<Float64> => return NormalMcmcDist.staticDensity(x[0], params[0], params[1]) }
 
     var module: McmcModule = McmcModule( [pre_1, pre_2], ll)
 
@@ -308,7 +308,7 @@ external func testRwmcNorm() {
     // print("save end 2...\n")
 }
 
-external func testRwmcLinear() {
+public func testRwmcLinear() {
 
     //生成样本集
 	var N = 300
@@ -339,8 +339,8 @@ external func testRwmcLinear() {
 
     // var y_likelihood: McmcDist = mcmc.normal("y", var1 + var2 * x, tao)
 
-    // var ll: (Tensor<Float64>, Tensor<Float64>) -> Float64 = { x: Tensor<Float64> , params: Tensor<Float64> => return NormalMcmcDist.staticDensity(x[1], Tensor.fromList([params[0] + params[1] * x[0], params[2]])) }
-    var ll = { x: Tensor<Float64>, param1: Float64, param2: Float64, param3: Float64 => return NormalMcmcDist.staticDensity(x[1], param1 + param2 * x[0], param3) }
+    var ll: (Tensor<Float64>, Tensor<Float64>) -> Float64 = { x: Tensor<Float64> , params: Tensor<Float64> => return NormalMcmcDist.staticDensity(x[1], Tensor.fromList([params[0] + params[1] * x[0], params[2]])) }
+    // var ll = { x: Tensor<Float64>, param1: Float64, param2: Float64, param3: Float64 => return NormalMcmcDist.staticDensity(x[1], param1 + param2 * x[0], param3) }
    
     // var ll: McmcDist = NormalMcmcDist([pre_1 + pre_2 * x, pre_3])
 
@@ -362,7 +362,7 @@ external func testRwmcLinear() {
 
 }
 
-external func testMcmcPoisson() {
+public func testMcmcPoisson() {
     //生成样本集
 	let N = 500
     let true_lambda: Float64 = 5.0
@@ -384,7 +384,7 @@ external func testMcmcPoisson() {
 
     //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
     var init_val: Tensor<Float64> = Tensor.fromList([1.0])
-    var mcmc_params: ModuleParams = ModuleParams(1, 10000, 100, 0.5)
+    var mcmc_params: ModuleParams = ModuleParams(1, 10000, 0.1, 1)
 
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, data, mcmc_params).run(r)
 

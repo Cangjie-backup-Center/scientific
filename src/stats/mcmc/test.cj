@@ -1,6 +1,20 @@
 package stats.mcmc
 from std import math.*
 
+
+record Pair<T, U> {
+    let x: T
+    let y: U
+    public init(a: T, b: U) { 
+        x = a 
+        y = b 
+    }
+
+    public func first(): T { return x }
+    public func second(): U { return y } 
+
+}
+
 @differentiable
 func f(x: Float64, y: Float64) : Float64 {
     return x * x * y
@@ -19,13 +33,13 @@ func g(x: Float64, y: Float64): (Float64)*((Float64) -> Float64 * Float64) {
 
 
 // @differentiable [except: [x]]
-// external func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
+// public func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
 //   let temp = 1.0 / sqrt(2.0 * PI64) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
 //   return temp
 // }
 
 // @adjoint [primal: normalPDF]
-// external func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64)*((Float64) -> Float64 * Float64) {
+// public func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64)*((Float64) -> Float64 * Float64) {
 //   let temp = 1.0 / sqrt(2.0 * PI64) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
 //   return (
 //   temp,
@@ -38,14 +52,19 @@ func g(x: Float64, y: Float64): (Float64)*((Float64) -> Float64 * Float64) {
 
 
 // func main() {
-external func testMCMC() {
+public func testMCMC() {
 
     // let product_grad = grad(normalPDF, (0.0, 3.0, 2.0))
     // print(product_grad[0].toString() + "\n") 
     // print(product_grad[1].toString() + "\n")
 
-    let product_grad = grad(f, (2.0, 3.0))
-    print(product_grad[0].toString()) 
-    print(product_grad[1].toString()) 
+    // let product_grad = grad(f, (2.0, 3.0))
+    // print(product_grad[0].toString() + "\n") 
+    // print(product_grad[1].toString() + "\n") 
+
+    // var a: Pair<String, Int64> = Pair<String, Int64>("hello", 0)
+    // println(a.first())
+    // println(a.second())
+
 }
 

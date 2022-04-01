@@ -8,7 +8,7 @@ foreign func dpofa(a: Int64, lda: IntNative, n: IntNative): Int64
 /* a and det are pointers to Float64. */
 foreign func dpodi(a: Int64, lda: IntNative, n: IntNative, det: Int64, job: IntNative): Unit
 
-external func dpofa(a: Tensor<Float64>): Int64 {
+public func dpofa(a: Tensor<Float64>): Int64 {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dpofa: input should be a matrix.")
     }
@@ -19,7 +19,7 @@ external func dpofa(a: Tensor<Float64>): Int64 {
     return info
 }
 
-external func dpodi(a: Tensor<Float64>, det: Tensor<Float64>, job: Int64): Unit {
+public func dpodi(a: Tensor<Float64>, det: Tensor<Float64>, job: Int64): Unit {
     if (!a.isMatrix()) {
         throw IllegalArgumentException("dpofa: input should be a matrix.")
     }
@@ -30,7 +30,7 @@ external func dpodi(a: Tensor<Float64>, det: Tensor<Float64>, job: Int64): Unit 
 }
 
 
-external func testDpodi() {
+public func testDpodi() {
     print("    - testDpodi\n")
     
     let N: Int64 = 5

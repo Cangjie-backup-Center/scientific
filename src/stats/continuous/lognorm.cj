@@ -7,7 +7,7 @@ from std import math.*
 /*
  * Probability density function for log-normaml distribution
  */
-external func lognormPDF(x: Float64, u: Float64, sigma: Float64): Float64 {
+public func lognormPDF(x: Float64, u: Float64, sigma: Float64): Float64 {
   if(x <= 0.0) {
     return 0.0
   } else {
@@ -15,7 +15,7 @@ external func lognormPDF(x: Float64, u: Float64, sigma: Float64): Float64 {
   }
 }
 
-external func lognormSample(m: Random, u:Float64, sigma: Float64): Float64{
+public func lognormSample(m: Random, u:Float64, sigma: Float64): Float64{
   
   var y: Float64 = normalSampleFloat64(m, u, sigma) //正态分布取样
 
@@ -24,7 +24,7 @@ external func lognormSample(m: Random, u:Float64, sigma: Float64): Float64{
 	return x
 }
 
-external func testLognorm() {
+public func testLognorm() {
   print("    - testLognorm\n")
   assertApproxEqual(lognormPDF(1.0, 0.0, 0.5), 0.7978845608028654,    atol:1e-13)
   assertApproxEqual(lognormPDF(2.0, 0.0, 0.5), 0.15261382604754578,   atol:1e-13)

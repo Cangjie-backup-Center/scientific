@@ -6,7 +6,7 @@ foreign func cblas_dgemm(matrix_layout: Int64, transpose_a: Int64, transpose_b: 
                         lda: Int64, b: Int64, ldb: Int64, beta: Float64, c: Int64, ldc: Int64): Unit
 
 
-external func cj_dgemm(a: Tensor<Float64>, b: Tensor<Float64>): Tensor<Float64> {
+public func cj_dgemm(a: Tensor<Float64>, b: Tensor<Float64>): Tensor<Float64> {
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
     let transb: Int64 = 111
@@ -23,7 +23,7 @@ external func cj_dgemm(a: Tensor<Float64>, b: Tensor<Float64>): Tensor<Float64> 
     return c
 }
 
-external func testOriginalDgemm() {
+public func testOriginalDgemm() {
     print("test Dgemm\n")
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
@@ -64,7 +64,7 @@ external func testOriginalDgemm() {
     }
 }
 
-external func testDgemm() {
+public func testDgemm() {
     print("    - testDgemm\n")
     var a: Tensor<Float64> = Tensor.fromMatrix(
         [[1.0, 2.0, 4.0, 6.0],

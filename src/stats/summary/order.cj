@@ -113,7 +113,7 @@ func percentile<T>(a: Tensor<T>, percent: T): T where T <: Float<T> {
 }
 
 
-external func testMiddle() {
+public func testMiddle() {
     print("    - testMiddle\n")
     let a1 = Tensor<Float32>(100, { i => Float32(i) })
     assertApproxEqual(middle(a1, 0, 99), Float32(49.5))
@@ -125,7 +125,7 @@ external func testMiddle() {
     assertApproxEqual(middle(a3, 0, 99999), Float32(49999.5))
 }
 
-external func testPercentile() {
+public func testPercentile() {
     print("    - testPercentile\n")
     let a1 = Tensor<Float32>.fromList([5.0, -2.0, 3.0, 4.0, -10.0])
     assertApproxEqual(percentile(a1, Float32(0.39)), Float32(-2.0))
@@ -142,7 +142,7 @@ external func testPercentile() {
     assertApproxEqual(percentile(a3, Float32(0.7)), Float32(2.9))
 }
 
-external func testSummaryOrder() {
+public func testSummaryOrder() {
     print("  + testSummaryOrder\n")
     testMiddle()
     testPercentile()

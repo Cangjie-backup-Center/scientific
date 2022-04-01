@@ -6,7 +6,7 @@ foreign func LAPACKE_dgeqrf(matrix_layout: IntNative, m: IntNative, n: IntNative
 foreign func LAPACKE_dormqr(matrix_layout: IntNative, side: UInt8, trans: UInt8, m: IntNative, n: IntNative, k: IntNative,
                            a: Int64, lda: IntNative, tau: Int64, c: Int64, ldc: IntNative ): Int64
 
-external func cj_dgeqrf(matrix_layout: Int64, m: Int64, n: Int64, a: Int64, lda: Int64, tau: Int64): Int64 {
+public func cj_dgeqrf(matrix_layout: Int64, m: Int64, n: Int64, a: Int64, lda: Int64, tau: Int64): Int64 {
 
 
     let info = unsafe { LAPACKE_dgeqrf(IntNative(matrix_layout), IntNative(m), IntNative(n), a, IntNative(lda), tau) }
@@ -14,7 +14,7 @@ external func cj_dgeqrf(matrix_layout: Int64, m: Int64, n: Int64, a: Int64, lda:
 }
 
 
-external func cj_dgeqrf2(a: Tensor<Float64>): Tensor<Float64> {
+public func cj_dgeqrf2(a: Tensor<Float64>): Tensor<Float64> {
 
     let LAPACK_COL_MAJOR: Int64 = 102
     let m = a.getRows()
@@ -26,7 +26,7 @@ external func cj_dgeqrf2(a: Tensor<Float64>): Tensor<Float64> {
     return tau      
 }
 
-external func cj_dormqr(matrix_layout: Int64, side: UInt8, trans: UInt8, m: Int64, n: Int64, k: Int64, a: Int64,
+public func cj_dormqr(matrix_layout: Int64, side: UInt8, trans: UInt8, m: Int64, n: Int64, k: Int64, a: Int64,
                         lda: Int64, tau: Int64, c: Int64, ldc: Int64): Int64 {
     let info = unsafe { LAPACKE_dormqr(IntNative(matrix_layout), side, trans, IntNative(m), IntNative(n), IntNative(k),
                         a, IntNative(lda), tau, c, IntNative(ldc)) }
@@ -34,7 +34,7 @@ external func cj_dormqr(matrix_layout: Int64, side: UInt8, trans: UInt8, m: Int6
 }
 
 
-external func cj_dormqr2(a: Tensor<Float64>, tau: Tensor<Float64>): Tensor<Float64> {
+public func cj_dormqr2(a: Tensor<Float64>, tau: Tensor<Float64>): Tensor<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
     let side: Char = 'l'
     let trans: Char = 'n'
@@ -51,7 +51,7 @@ external func cj_dormqr2(a: Tensor<Float64>, tau: Tensor<Float64>): Tensor<Float
     return c
 }
 
-external func cj_qr(a: Tensor<Float64>): Tensor<Float64> {
+public func cj_qr(a: Tensor<Float64>): Tensor<Float64> {
     let tau = cj_dgeqrf2(a)
     let m = a.getRows()
     let n = a.getCols()
@@ -74,7 +74,7 @@ external func cj_qr(a: Tensor<Float64>): Tensor<Float64> {
 }
 
 
-external func testDgeqrf() {
+public func testDgeqrf() {
     print("    - testDgeqrf\n")
     // var a: Tensor<Float64> = Tensor.fromMatrix(
     //     [[1.0, 1.0, -1.0],
@@ -110,7 +110,7 @@ external func testDgeqrf() {
 
 }
 
-external func testDormqr() {
+public func testDormqr() {
     print("    - testDormqr\n")
     // var a: Tensor<Float64> = Tensor.fromMatrix(
     //     [[0.0, 3.0, 1.0],
@@ -187,7 +187,7 @@ external func testDormqr() {
 }
 
 
-external func testQr() {
+public func testQr() {
     print("    - testQr\n")
 
     var a: Tensor<Float64> = Tensor.fromMatrix(

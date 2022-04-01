@@ -46,6 +46,10 @@ class NormalMcmcDist <: McmcDist {
         return normalPDF(x, mu, std)
     }
 
+    static func staticDensity(x: Float64, params: Tensor<Float64>): Float64 {
+        return normalPDF(x, params[0], params[1])
+    }
+
 
     // //prior(normal) * likelihood(nromal) 正态分布的均值μ的共轭先验分布为正态分布
     // operator func *(likelihood: NormalMcmcDist): NormalMcmcDist {

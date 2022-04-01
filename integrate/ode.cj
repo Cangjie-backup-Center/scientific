@@ -3,7 +3,7 @@ package ode
 from std import util.*
 from std import math.*
 
-external func fun1(x: Float64, y: Array<Float64>, j: Int64): Float64 {
+public func fun1(x: Float64, y: Array<Float64>, j: Int64): Float64 {
   if (j == 1) {
     return 2.0 * y[1] - y[0]
   } else {
@@ -11,7 +11,7 @@ external func fun1(x: Float64, y: Array<Float64>, j: Int64): Float64 {
   }
 }
 
-external func fun2(x: Float64, y: Array<Float64>, j: Int64): Float64 {
+public func fun2(x: Float64, y: Array<Float64>, j: Int64): Float64 {
   if (j == 2) {
     return 2.0 * y[2] - y[1] + 2.0 * y[0]
   }
@@ -22,7 +22,7 @@ external func fun2(x: Float64, y: Array<Float64>, j: Int64): Float64 {
   }
 }
 
-external func rungekutta(fun: (Float64, Array<Float64>, Int64) -> Float64, x: Float64, y: Array<Float64>, step: Int32, n: Int64): Float64 {
+public func rungekutta(fun: (Float64, Array<Float64>, Int64) -> Float64, x: Float64, y: Array<Float64>, step: Int32, n: Int64): Float64 {
   var ywork = Array<Float64>(n, {i => Float64(0)})
   var k0 = Array<Float64>(n, {i => Float64(0)})
   var k1 = Array<Float64>(n, {i => Float64(0)})
@@ -60,7 +60,7 @@ external func rungekutta(fun: (Float64, Array<Float64>, Int64) -> Float64, x: Fl
   return y[0]
 }
 
-external func testOde() {
+public func testOde() {
   print("微分方程为(y'' - 2y' + y = 0), y0 = 1, y1 = 1 \n")
   var n: Int64 = 2
   var step: Int32 = 20

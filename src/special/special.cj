@@ -1,7 +1,7 @@
 package special
 
 from std import math.*
-from std import util.*
+// from std import util.*
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func rjbesl(x: Float64, alpha: Float64, nb: IntNative, b: CPointer<Float64>,
