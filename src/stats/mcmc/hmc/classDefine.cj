@@ -1,5 +1,7 @@
 package stats.mcmc.hmc
 
+import utils.*
+import numbers.*
 import stats.normal.*
 import stats.continuous.*
 import stats.discrete.*

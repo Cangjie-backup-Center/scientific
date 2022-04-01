@@ -46,8 +46,8 @@ import matplot.testScatterPlot
 import matplot.testArea
 import matplot.testStairs
 
-// import stats.mcmc.hmc.testHmcNorm
-// import stats.mcmc.hmc.testHmcLinear
+import stats.mcmc.hmc.testHmcNorm
+import stats.mcmc.hmc.testHmcLinear
 
 func main() {
   print("* Test foundations\n")
@@ -106,11 +106,11 @@ func main() {
   testScatterPlot()
   testArea()
   testStairs()
-  // testTensorLarge()
-  // testDgeslLarge()
+  testTensorLarge()
+  testDgeslLarge()
 
   print("* Test mcmc\n")
-  // testHmcNorm()
-  // testHmcLinear()
+  testHmcNorm()
+  testHmcLinear()
   return
 }

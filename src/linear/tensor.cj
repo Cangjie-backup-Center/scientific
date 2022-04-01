@@ -287,7 +287,7 @@ public class Tensor<T> where T <: Number<T> {
 
     let r = this.getRows()
     let c = this.getCols()
-    var res = Tensor<T>(r, c)
+    var res = Tensor<T>(c, r)
     for (i in 0..r) {
       for (j in 0..c) {
         res[(j,i)] = this[(i,j)]
@@ -426,6 +426,18 @@ public func matadd<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T>
 }
 
 
+public func tensorAdd<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+  if(a.getDims() != b.getDims()) {
+    throw IllegalArgumentException("tensor add: dimension mismatch")
+  }
+
+
+  let res = Tensor<T>(a.dims)
+  for (i in 0..a.getSize()) {
+    res.set(i, a.get(i) + b.get(i))
+  }
+  return res
+}
 
 public func eye(size: Int64): Tensor<Float64> {
   let res = Tensor<Float64>(size, size)

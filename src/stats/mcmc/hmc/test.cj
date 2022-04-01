@@ -150,7 +150,7 @@ func mntm_update_fn(params: Tensor<Float64>, mntm: Tensor<Float64>, data: Tensor
         grad_out[2] = product_grad[2]
     }
 
-    return matadd(mntm, scaprod(step_size / 2.0, grad_out.toMatrix()).toTensor())
+    return tensorAdd(mntm, scaprod(step_size / 2.0, grad_out.toMatrix()).toTensor())
 
 }
 
@@ -227,7 +227,7 @@ class McmcSample {
                 new_mntm = mntm_update_fn(new_draw, new_mntm, data, scale, module)  // half-step
 
                 // new_draw += scaprod(scale, matprod(inv_pre_matrix, new_mntm)).toTensor()
-                new_draw = matadd(new_draw, scaprod(scale, matprod(inv_pre_matrix, new_mntm)).toTensor()).toTensor()
+                new_draw = tensorAdd(new_draw, scaprod(scale, matprod(inv_pre_matrix, new_mntm.toMatrix())).toTensor())
 
                 new_mntm = mntm_update_fn(new_draw, new_mntm, data, scale, module)  // half-step
             }
@@ -235,7 +235,7 @@ class McmcSample {
             // prop_U = -likelihood_dens(new_draw[0], new_draw[1], data, module) //求prop势能U
             prop_U = -likelihood_dens(new_draw, data, module) //求prop势能U
 
-            prop_K = matDotProd(new_mntm, matprod(inv_pre_matrix, new_mntm)) / 2.0
+            prop_K =  matDotProd(new_mntm.toMatrix(), matprod(inv_pre_matrix, new_mntm.toMatrix())) / 2.0
 
             
             // if(i % 100 == 0) {
@@ -281,9 +281,9 @@ func plotTrace(draws: Tensor<Float64>, path: String) {
     let n = trace.getRows()
     for(i in 0..n) {
         let res = trace.subtensor(i)
-        for(j in 0..res.getSize()) {
-            print("res: ${res[j]}\n")
-        }
+        // for(j in 0..res.getSize()) {
+        //     print("res: ${res[j]}\n")
+        // }
         // hist(res)
         plot(res)
         save("./tests/imgs/mcmc/hmc/${path}/histogram_${i}.svg", "svg")
