@@ -29,4 +29,4 @@ utils: src/utils/utils.c
 
 lapack: src/thirdParty/lapack
 	cd src/thirdParty/lapack; mkdir -p build; cd build; cmake .. -DLAPACKE=ON -DCBLAS=ON -DBUILD_SHARED_LIBS=ON; make -j4;
-	cd src/thirdParty/lapack/build/lib; cp liblapack.so.3.10.0 ../../../solib/liblapack.so; cp liblapacke.so.3.10.0 ../../../solib/liblapacke.so; cp libblas.so.3.10.0 ../../../solib/libblas.so; cp libcblas.so.3.10.0 ../../../solib/libcblas.so;
+	cd src/thirdParty/lapack/build/lib; cp liblapack.so.3.10.0 ../../../solib/liblapack.so; cp liblapacke.so.3.10.0 ../../../solib/liblapacke.so; cp libblas.so.3.10.0 ../../../solib/libblas.so; cp libcblas.so.3.10.0 ../../../solib/libcblas.so; cp libcblas.so.3.10.0 ../../../solib/libcblas.so.3;
