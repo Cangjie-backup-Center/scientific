@@ -55,15 +55,15 @@ func likelihood_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: Mcm
 
     // let params = Tensor.fromList([mu, std])
     let x: Tensor<Float64> = data
-    let n = Float64(x.getRows())
+    let n = x.getRows()
     var res: Float64 = 0.0
     // print("ll- rows: ${n}\n")
     
-    var i = 0.0
-    while(stopGradient<Float64>(i) < n) {
-        i = i + 1.0
+    var i: Int64 = 0
+    while(i < n) {
+        i += 1
         // var temp = NormalMcmcDist.staticDensity(x.subtensor(Int64(i))[1], stopGradient<Float64>(param1) + stopGradient<Float64>(param2) * x.subtensor(Int64(i))[0], stopGradient<Float64>(param3))
-        var temp = module.ll(x.subtensor(Int64(i)), params)
+        var temp = module.ll(x.subtensor(i), params)
         // print("ll-temp: ${temp}\n")
         if(temp < 0.000001) {
             temp = 0.000001
@@ -202,38 +202,27 @@ func plotTrace(draws: Tensor<Float64>, path: String) {
     let trace: Tensor<Float64> = draws.transpose()
     let n = trace.getRows()
     for(i in 0..n) {
-        let res = trace.subtensor(i)
-        // for(j in 0..res.getSize()) {
-        //     print("res: ${res[j]}\n")
-        // }
-        // hist(res)
-        plot(res)
+        plot(trace.subtensor(i))
         save("./tests/imgs/mcmc/rwmc/${path}/histogram_${i}.svg", "svg")
         clear()
     }
 }
 
 public func testRwmcNorm() {
-
     var r: Random = Random()
     r.setSeed(10)
 
     let n_data = 500
-    let mu: Float64 = 2.0   //true mean
+    let mu: Float64 = 2.0
     let sigma: Float64 = 1.0
 
-    // print("param......\n")
-    let input_data: Tensor<Float64> = randn(r, n_data, mu, sigma).toMatrix()    //500 * 1
-    // print("${input_data.dims}\n")
+    // Generate input data: normal distribution with mean 2.0 and std 1.0.
+    let input_data: Tensor<Float64> = randn(r, n_data, mu, sigma).toMatrix()
 
+    // Plot input data.
     hist(input_data.transpose().subtensor(0))
-    // print("begin save 1...\n")
     save("./tests/imgs/mcmc/rwmc/norm/data.svg", "svg")
     clear()
-    // print("save end 1...\n")
-
-    // print("input_data......\n")
-    //构建module，设置先验，似然
 
     // Prior for mean: normal distribution with mean 2.0 and std 1.0
     var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([2.0, 1.0]))
@@ -259,26 +248,23 @@ public func testRwmcNorm() {
     // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
-    // print("${draws_out.dims}\n")
-    // print("begin save 2...\n")
     plotTrace(draws_out, "norm")
-    // print("save end 2...\n")
 }
 
 public func testRwmcLinear() {
+    let r = Random()
+    r.setSeed(1)
 
-    //生成样本集
 	var N = 300
     let beta_0_true = -2.0
     let beta_1_true = 3.0
     let tau_true = 0.5
-    let r = Random()
-    r.setSeed(1)
 
+    // Generate input data: y = -2.0 * x + 3.0 + err
     var input_data: Tensor<Float64> = Tensor<Float64>(N, 2)
     for (i in 0..N) {
-        input_data[(i, 0)] =  nextUniformFloat64(r, 0.0, 4.0)
-        input_data[(i, 1)] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[(i, 0)], tau_true)
+        input_data[(i, 0)] = nextUniformFloat64(r, 0.0, 4.0)
+        input_data[(i, 1)] = normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[(i, 0)], tau_true)
     }
 
     var x: Tensor<Float64> = input_data.transpose().subtensor(0)
@@ -286,9 +272,6 @@ public func testRwmcLinear() {
     plot(x, y)
     save("./tests/imgs/mcmc/rwmc/linear/data.svg", "svg")
     clear()
-
-    // var X: Tensor<Float64>(n) = x  //样本x值
-    // var Y: Tensor<Float64>(n) = y  //样本y值
 
     // Intercept is a normal distribution with mean 0.0 and std 1.0
     var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))
@@ -312,22 +295,24 @@ public func testRwmcLinear() {
     // Initial value of the random walk.
     var init_val: Tensor<Float64> = Tensor.fromList([-2.0, 1.0, 1.0])
 
+    // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 3)
 
+    // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
     plotTrace(draws_out, "linear")
 }
 
 public func testRwmcPoisson() {
-    //生成样本集
-	let N = 500
-    let true_lambda: Float64 = 5.0
     let r = Random()
     r.setSeed(10)
 
+    // Generate input data: Poisson distribution with lambda 5.0
+	let N = 500
+    let true_lambda: Float64 = 5.0
     let data: Tensor<Float64> = Tensor<Float64>(N, 1)
-    for(i in 0..N) {
+    for (i in 0..N) {
         data[(i, 0)] = Float64(poissonSample(r, true_lambda))
     }
     hist(data.transpose().subtensor(0))
@@ -343,12 +328,16 @@ public func testRwmcPoisson() {
     var ll = { x: Tensor<Float64> , params: Tensor<Float64> =>
                   return PoissonMcmcDist.staticDensity(x[0], params)}
 
+    // Construct module from priors and likelihood function.
     var module: McmcModule = McmcModule( [pre_1], ll)
 
-    //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
+    // Initial value of the random walk.
     var init_val: Tensor<Float64> = Tensor.fromList([1.0])
+
+    // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 1)
 
+    // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, data, mcmc_params).run(r)
 
     plotTrace(draws_out, "poisson")
