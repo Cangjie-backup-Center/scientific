@@ -97,6 +97,8 @@ func main() {
   //dgeslPerformance()
   //dchdcPerformance()
   //dgemmPerformance()
+  //testTensorLarge()
+  //testDgeslLarge()
 
   print("* Test plotting functions\n")
   testPlot()
@@ -106,8 +108,7 @@ func main() {
   testScatterPlot()
   testArea()
   testStairs()
-  testTensorLarge()
-  testDgeslLarge()
+
 
   print("* Test mcmc\n")
   testHmcNorm()
