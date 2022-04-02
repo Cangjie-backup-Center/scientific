@@ -48,6 +48,9 @@ import matplot.testStairs
 
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
+import stats.mcmc.rwmc.testRwmcNorm
+import stats.mcmc.rwmc.testRwmcLinear
+import stats.mcmc.rwmc.testRwmcPoisson
 
 func main() {
   print("* Test foundations\n")
@@ -111,7 +114,12 @@ func main() {
 
 
   print("* Test mcmc\n")
+  print("  + Test HMC\n")
   testHmcNorm()
   testHmcLinear()
+  print("  + Test RWMC\n")
+  testRwmcNorm()
+  testRwmcLinear()
+  testRwmcPoisson()
   return
 }
