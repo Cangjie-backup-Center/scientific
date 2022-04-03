@@ -22,7 +22,14 @@ open class McmcDist {
     open func density(x: Float64, params: Tensor<Float64>): Float64 {
         return 0.0
     }
-    
+
+    open func logDensity(x: Float64): Float64 {
+        return 0.0
+    }
+
+    open func logDensity(x: Float64, params: Tensor<Float64>): Float64 {
+        return 0.0
+    }
 }
 
 class NormalMcmcDist <: McmcDist {
@@ -36,36 +43,31 @@ class NormalMcmcDist <: McmcDist {
     }
 
     override func density(x: Float64): Float64 {
-        return normalPDF(x, params[0], params[1])
+        return normalPDF(x, this.params[0], this.params[1])
     }
 
     override func density(x: Float64, params: Tensor<Float64>): Float64 {
         return normalPDF(x, params[0], params[1])
     }
 
+    // We only need logDensity up to a constant
+    @differentiable[except: [this]]
+    override func logDensity(x: Float64): Float64 {
+        return -((x - this.params[0]) * (x - this.params[0])) / (2.0 * this.params[1] * this.params[1])
+    }
+
+    @differentiable
+    static func staticLogDensity(x: Float64, mu: Float64, std: Float64): Float64 {
+        return -((x - mu) * (x - mu)) / (2.0 * std * std) 
+    }
+
     @differentiable[except: [x]]
     static func staticDensity(x: Float64, mu: Float64, std: Float64): Float64 {
         return normalPDF(x, mu, std)
     }
-
-
-    // //prior(normal) * likelihood(nromal) 正态分布的均值μ的共轭先验分布为正态分布
-    // operator func *(likelihood: NormalMcmcDist): NormalMcmcDist {
-        
-    //     if(likelihood.data.size() == 1) {
-    //         let mu_0:Float64 = this.params["mu"]
-    //         let theta_0:Float64 = this.params["sd"]
-    //         let mu_1:Float64 = likelihood.params["mu"]
-    //         let theta_1:Float64 = likelihood.params["sd"]
-    //         let data_sum:Float64 = likelihood.data[0].sum()    //Tensor求和
-    //         let mean_new = (theta_0 * data_sum + theta_1 * mu_0) / (Float64(likelihood.data.size()) * theta_0 + theta_1)
-    //         let var_new = (theta_0 * theta_1) / (Float64(likelihood.data.size()) * theta_0 + theta_1)
-    //         let params_new = 
-    //         return NormalMcmcDist(Post, HashMap<String, Float64>([("mu", mean_new), ("sd", var_new)]))
-    //     }
-    // }
 }
 
+/*
 class UniformMcmcDist <: McmcDist {
 
     init() {
@@ -156,6 +158,7 @@ class BetaMcmcDist <: McmcDist {
     //     }
     // }
 }
+*/
 
 class ExponentialMcmcDist <: McmcDist {
 
@@ -175,12 +178,20 @@ class ExponentialMcmcDist <: McmcDist {
         return exponentialPDF(x, params[0])
     }
     
+    override func logDensity(x: Float64): Float64 {
+        return log(this.params[0]) + (-this.params[0] * x)
+    }
+
     static func staticDensity(x: Float64, params: Tensor<Float64>): Float64 {
         return exponentialPDF(x, params[0])
     }
 
+    static func staticLogDensity(x: Float64, params: Tensor<Float64>): Float64 {
+        return log(params[0]) + (-params[0] * x)
+    }
 }
 
+/*
 class PoissonMcmcDist <: McmcDist {
 
     init() {
@@ -273,3 +284,4 @@ class GammaMcmcDist <: McmcDist {
     // }
 
 }
+*/

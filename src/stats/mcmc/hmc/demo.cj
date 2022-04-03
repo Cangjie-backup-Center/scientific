@@ -48,14 +48,9 @@ func ll_dens_grad_2(param1: Float64, param2: Float64, data: Tensor<Float64>, mod
     var i = 0.0
     while(stopGradient<Float64>(i) < n) {
         i = i + 1.0
-        var temp = NormalMcmcDist.staticDensity(x.subtensor(Int64(i))[0], stopGradient<Float64>(param1), stopGradient<Float64>(param2))
-        // var temp = module.ll(x.subtensor(Int64(i)), stopGradient<Float64>(mu), stopGradient<Float64>(std))
-
-        // print("ll-temp: ${temp}\n")
-        if(temp < 0.000001) {
-            temp = 0.000001
-        }
-        res = res + log(temp)
+        var temp = NormalMcmcDist.staticLogDensity(x.subtensor(Int64(i))[0],
+            param1, param2)
+        res = res + temp
     }
 
     return res
@@ -68,19 +63,13 @@ func ll_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: Ten
     let x: Tensor<Float64> = data
     let n = Float64(x.getRows())
     var res: Float64 = 0.0
-    // print("ll- rows: ${n}\n")
     
     var i = 0.0
     while(stopGradient<Float64>(i) < n) {
         i = i + 1.0
-        var temp = NormalMcmcDist.staticDensity(x.subtensor(Int64(i))[1], stopGradient<Float64>(param1) + stopGradient<Float64>(param2) * x.subtensor(Int64(i))[0], stopGradient<Float64>(param3))
-
-        // var temp = module.ll(x.subtensor(Int64(i)), stopGradient<Float64>(mu), stopGradient<Float64>(std))
-        // print("ll-temp: ${temp}\n")
-        if(temp < 0.000001) {
-            temp = 0.000001
-        }
-        res = res + log(temp)
+        var temp = NormalMcmcDist.staticLogDensity(x.subtensor(Int64(i))[1],
+            param1 + param2 * x.subtensor(Int64(i))[0], param3)
+        res = res + temp
     }
 
     return res
@@ -111,13 +100,8 @@ func prior_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModu
     for(i in 0..num) {
         let x: Float64 = params[i]
 
-        var temp: Float64 = pre[i].density(x)
-        // print("pre-temp: ${temp}\n")
-        if(temp < 0.000001) {
-            temp = 0.000001
-        }
-        res += log(temp)
-        // res += log(pre[i].density(x, dens_params))
+        var temp: Float64 = pre[i].logDensity(x)
+        res += temp
     }
 
     return res
@@ -137,6 +121,7 @@ func mntm_update_fn(params: Tensor<Float64>, mntm: Tensor<Float64>, data: Tensor
         let (product_res, product_grad) = product_valWithGrad
         grad_out[0] = product_grad[0]
         grad_out[1] = product_grad[1]
+        print("${product_grad[0]} ${product_grad[1]}\n")
     }
     
     if(params.getSize() == 3) {
@@ -211,14 +196,13 @@ class McmcSample {
         let steps: Int64 = mcmc_params.hmc_leap_steps   //leapfrog的次数
         // print("scale: ${scale}\n")
 
-        var perv_U: Float64 = -target_prob(current_draw, data, module)  //求势能U
-        var prop_U: Float64 = perv_U
+        var prev_U: Float64 = -target_prob(current_draw, data, module)  //求势能U
+        var prop_U: Float64 = prev_U
         var prev_K: Float64 = 0.0
         var prop_K: Float64 = 0.0
 
 
         for(i in 0..(n_draws + n_warmup)) {
-
             new_mntm = matprod(pre_matrix, randn(r, n_params, 0.0, 1.0).toMatrix()).toTensor()   // SAMPLE RANDOM MOMENTUM new_mntm
             prev_K = matDotProd(new_mntm.toMatrix(), matprod(inv_pre_matrix, new_mntm.toMatrix())) / 2.0
             new_draw = current_draw
@@ -246,12 +230,12 @@ class McmcSample {
             // }
 
             var alpha:Float64 = uniformSample(r)
-            var comp_val = min(0.0, - prop_K - prop_U + prev_K + perv_U)
-            
+            var comp_val = min(0.0, - prop_U + prev_U)
+            print("${prop_K}, ${prop_U}, ${prev_K}, ${prev_U}, ${comp_val}\n")
             if(alpha < pow(E64, comp_val)) { 
                 //参数更新
                 current_draw = new_draw
-                perv_U = prop_U
+                prev_U = prop_U
                 prev_K = prop_K
 
                 if(i > n_warmup) {
@@ -281,10 +265,9 @@ func plotTrace(draws: Tensor<Float64>, path: String) {
     let n = trace.getRows()
     for(i in 0..n) {
         let res = trace.subtensor(i)
-        // for(j in 0..res.getSize()) {
-        //     print("res: ${res[j]}\n")
-        // }
-        // hist(res)
+        for(j in 0..res.getSize()) {
+            print("res: ${res[j]}\n")
+        }
         plot(res)
         save("./tests/imgs/mcmc/hmc/${path}/histogram_${i}.svg", "svg")
         clear()
@@ -292,42 +275,49 @@ func plotTrace(draws: Tensor<Float64>, path: String) {
 }
 
 public func testHmcNorm() {
-
     var r: Random = Random()
     r.setSeed(10)
 
     let n_data = 500
-    let mu: Float64 = 2.0   //true mean
+    let mu: Float64 = 2.0
     let sigma: Float64 = 1.0
 
-    let input_data: Tensor<Float64> = randn(r, n_data, mu, sigma).toMatrix()    //500 * 1
+    // Generate input data: normal distribution with mean 2.0 and std 1.0.
+    let input_data: Tensor<Float64> = randn(r, n_data, mu, sigma).toMatrix()
+
+    // Plot input data.
     hist(input_data.transpose().subtensor(0))
-    print("begin save 1...\n")
     save("./tests/imgs/mcmc/hmc/norm/data.svg", "svg")
-    print("save end 1...\n")
     clear()
 
-
-    //构建module，设置先验，似然
+    // Prior for mean: normal distribution with mean 2.0 and std 1.0
     var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([2.0, 1.0]))
-    var pre_2: McmcDist = GammaMcmcDist(Tensor.fromList([2.0, 1.0]))
-    //似然变量还需要再修改
-    var ll = { x: Tensor<Float64>, param1: Float64, param2: Float64, param3: Float64 => return NormalMcmcDist.staticDensity(x[1], param1 + param2 * x[0], param3) }
 
+    // Prior for std: exponential distribution with lambda 2.0
+    var pre_2: McmcDist = ExponentialMcmcDist(Tensor.fromList([2.0]))
+
+    // Likelihood function: given data x and current parameters, the
+    // likelihood is given by the pdf of normal distribution with params
+    // at value x.
+    var ll = { x: Tensor<Float64>, param1: Float64, param2: Float64, param3: Float64 =>
+                  return NormalMcmcDist.staticLogDensity(x[1], param1 + param2 * x[0], param3) }
+
+    // Construct module from prior distributions and likelihood function.
     var module: McmcModule = McmcModule( [pre_1, pre_2], ll)
 
-    //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
-    var init_val: Tensor<Float64> = Tensor.fromList([4.0, 1.0])
-    var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 10)
+    // Initial value of the random walk.
+    var init_val: Tensor<Float64> = Tensor.fromList([4.0, 1.5])
 
+    // Parameters of Metropolis algorithm.
+    var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.1, 2)
+
+    // Run the HMC algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
-    // print("${draws_out.dims}\n")
-    print("begin save 2...\n")
     plotTrace(draws_out, "norm")
-    print("save end 2...\n")
 }
 
+/*
 public func testHmcLinear() {
 
     //生成样本集
@@ -381,6 +371,7 @@ public func testHmcLinear() {
     plotTrace(draws_out, "linear")
 
 }
+*/
 
 // public func testMcmcPoisson() {
 //     //生成样本集
