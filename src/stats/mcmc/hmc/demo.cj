@@ -230,7 +230,7 @@ class McmcSample {
             // }
 
             var alpha:Float64 = uniformSample(r)
-            var comp_val = min(0.0, - prop_U + prev_U)
+            var comp_val = min(0.0, - prop_K + prev_K - prop_U + prev_U)
             print("${prop_K}, ${prop_U}, ${prev_K}, ${prev_U}, ${comp_val}\n")
             if(alpha < pow(E64, comp_val)) { 
                 //参数更新

@@ -10,6 +10,18 @@ import stats.random.Random
 from std import collection.*
 from std import math.*
 
+@differentiable
+public func mylog(x: Float64): Float64 {
+    return log(x)
+}
+
+@adjoint [primal: mylog]
+public func logAdj(x: Float64): (Float64) * ((Float64) -> Float64) {
+    return (
+        log(x),
+        { dy: Float64 => return dy / x }
+    )
+}
 
 open class McmcDist {
 
@@ -53,12 +65,12 @@ class NormalMcmcDist <: McmcDist {
     // We only need logDensity up to a constant
     @differentiable[except: [this]]
     override func logDensity(x: Float64): Float64 {
-        return -((x - this.params[0]) * (x - this.params[0])) / (2.0 * this.params[1] * this.params[1])
+        return -mylog(this.params[1]) - ((x - this.params[0]) * (x - this.params[0])) / (2.0 * this.params[1] * this.params[1])
     }
 
     @differentiable
     static func staticLogDensity(x: Float64, mu: Float64, std: Float64): Float64 {
-        return -((x - mu) * (x - mu)) / (2.0 * std * std) 
+        return -mylog(std) - ((x - mu) * (x - mu)) / (2.0 * std * std) 
     }
 
     @differentiable[except: [x]]
@@ -179,7 +191,7 @@ class ExponentialMcmcDist <: McmcDist {
     }
     
     override func logDensity(x: Float64): Float64 {
-        return log(this.params[0]) + (-this.params[0] * x)
+        return mylog(this.params[0]) + (-this.params[0] * x)
     }
 
     static func staticDensity(x: Float64, params: Tensor<Float64>): Float64 {
@@ -187,7 +199,7 @@ class ExponentialMcmcDist <: McmcDist {
     }
 
     static func staticLogDensity(x: Float64, params: Tensor<Float64>): Float64 {
-        return log(params[0]) + (-params[0] * x)
+        return mylog(params[0]) + (-params[0] * x)
     }
 }
 
