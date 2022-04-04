@@ -4,6 +4,7 @@ from std import math.*
 import stats.continuous.uniformSample
 import linear.*
 import matplot.*
+import stats.mcmc.plotTrace
 
 
 class McmcModule {
@@ -197,16 +198,6 @@ class McmcSample {
     }
 }
 
-
-func plotTrace(draws: Tensor<Float64>, path: String) {
-    let trace: Tensor<Float64> = draws.transpose()
-    let n = trace.getRows()
-    for(i in 0..n) {
-        plot(trace.subtensor(i))
-        save("./tests/imgs/mcmc/rwmc/${path}/histogram_${i}.svg", "svg")
-        clear()
-    }
-}
 
 public func testRwmcNorm() {
     var r: Random = Random()

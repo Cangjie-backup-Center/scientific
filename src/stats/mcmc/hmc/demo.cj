@@ -4,6 +4,7 @@ from std import math.*
 import stats.continuous.uniformSample
 import linear.*
 import matplot.*
+import stats.mcmc.plotTrace
 
 
 class McmcModule {
@@ -272,20 +273,6 @@ class McmcSample {
 }
 
 
-func plotTrace(draws: Tensor<Float64>, path: String) {
-    let trace: Tensor<Float64> = draws.transpose()
-    let n = trace.getRows()
-    for(i in 0..n) {
-        let res = trace.subtensor(i)
-        for(j in 0..res.getSize()) {
-            print("res: ${res[j]}\n")
-        }
-        // plot(res)
-        // save("./tests/imgs/mcmc/hmc/${path}/histogram_${i}.svg", "svg")
-        // clear()
-    }
-}
-
 public func testHmcNorm() {
     var r: Random = Random()
     r.setSeed(10)
@@ -333,7 +320,7 @@ public func testHmcNorm() {
 public func testHmcLinear() {
 
     //生成样本集
-	var N = 300
+	var N = 500
     let beta_0_true = -2.0
     let beta_1_true = 3.0
     let tau_true = 0.5
