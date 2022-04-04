@@ -239,7 +239,7 @@ public func testRwmcNorm() {
     // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
-    plotTrace(draws_out, "norm")
+    plotTrace(draws_out, "mhmc/norm")
 }
 
 public func testRwmcLinear() {
@@ -292,7 +292,7 @@ public func testRwmcLinear() {
     // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
-    plotTrace(draws_out, "linear")
+    plotTrace(draws_out, "mhmc/linear")
 }
 
 public func testRwmcPoisson() {
@@ -331,5 +331,5 @@ public func testRwmcPoisson() {
     // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, data, mcmc_params).run(r)
 
-    plotTrace(draws_out, "poisson")
+    plotTrace(draws_out, "mhmc/poisson")
 }

@@ -4,6 +4,15 @@ foreign func gengam (aa:Float32, bb:Float32): Float32
 foreign func r8_gamma_pdf (beta:Float64, alpha:Float64, rval:Float64): Float64
 foreign func cdfgam (which:CPointer<Int32>, p:CPointer<Float64>, q:CPointer<Float64>, x:CPointer<Float64>,
                     shape:CPointer<Float64>, scale:CPointer<Float64>, status:CPointer<Int32>, bound:CPointer<Float64>): Float64
+foreign func r8_gamma_log(rval: Float64): Float64
+
+/*
+ * log gamma value
+ */
+public func gammaLog(rval: Float64): Float64 {
+  var ans: Float64 = unsafe {r8_gamma_log(rval)}
+  return ans
+} 
 
 /*
  * Probability density function for gamma distribution

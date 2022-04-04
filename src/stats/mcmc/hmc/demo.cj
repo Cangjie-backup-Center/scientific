@@ -36,15 +36,52 @@ class ModuleParams {
 
 }
 
-
 @differentiable[except: [data, module]]
-func ll_dens_grad_2(param1: Float64, param2: Float64, data: Tensor<Float64>, module: McmcModule):Float64 {
+func post_dens_grad_1(param1: Float64, data: Tensor<Float64>, module: McmcModule):Float64 {
 
-    // let params = Tensor.fromList([mu, std])
     let x: Tensor<Float64> = data
     let n = Float64(x.getRows())
     var res: Float64 = 0.0
-    // print("ll- rows: ${n}\n")
+
+    //compute prior
+    let pre: Array<McmcDist> = module.pre
+    // let num = pre.size()
+    // if(Float64(num) != 1.0) {
+    //     throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
+    // }
+
+    res = res + pre[Int64(0.0)].logDensity(param1)
+    
+    //compute likelihood
+    var i = 0.0
+    while(stopGradient<Float64>(i) < n) {
+        i = i + 1.0
+        //暂时似然函数都设置为静态函数
+        var temp = ExponentialMcmcDist.staticLogDensity(x.subtensor(Int64(i))[0],
+            param1)
+        res = res + temp
+    }
+
+    return res
+}
+
+
+@differentiable[except: [data, module]]
+func post_dens_grad_2(param1: Float64, param2: Float64, data: Tensor<Float64>, module: McmcModule):Float64 {
+
+    let x: Tensor<Float64> = data
+    let n = Float64(x.getRows())
+    var res: Float64 = 0.0
+
+    //compute prior
+    let pre: Array<McmcDist> = module.pre
+    // let num = pre.size()
+    // if(Float64(num) != 2.0) {
+    //     throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
+    // }
+
+    res = res + pre[Int64(0.0)].logDensity(param1)
+    res = res + pre[Int64(1.0)].logDensity(param2)
     
     var i = 0.0
     while(stopGradient<Float64>(i) < n) {
@@ -57,14 +94,28 @@ func ll_dens_grad_2(param1: Float64, param2: Float64, data: Tensor<Float64>, mod
     return res
 }
 
+
 @differentiable[except: [data, module]]
-func ll_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: Tensor<Float64>, module: McmcModule):Float64 {
+func post_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: Tensor<Float64>, module: McmcModule):Float64 {
 
     // let params = Tensor.fromList([mu, std])
     let x: Tensor<Float64> = data
     let n = Float64(x.getRows())
     var res: Float64 = 0.0
+
     
+    //compute prior
+    let pre: Array<McmcDist> = module.pre
+    // let num: Int64 = pre.size()
+    // if(num != 3) {
+    //     throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
+    // }
+    
+    res = res + pre[Int64(0.0)].logDensity(param1)
+    res = res + pre[Int64(1.0)].logDensity(param2)
+    res = res + pre[Int64(2.0)].logDensity(param3)
+
+    //compute likelihood
     var i = 0.0
     while(stopGradient<Float64>(i) < n) {
         i = i + 1.0
@@ -76,37 +127,6 @@ func ll_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: Ten
     return res
 }
 
-//计算似然
-func likelihood_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModule): Float64 {
-    if(params.getSize() == 2){
-        return ll_dens_grad_2(params[0], params[1], data, module)
-    }
-    if(params.getSize() == 3){
-        return ll_dens_grad_3(params[0], params[1], params[2], data, module)
-    }
-    return NaN64
-}
-
-
-//计算先验密度函数
-func prior_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModule): Float64 {
-
-    let pre: Array<McmcDist> = module.pre
-    var res: Float64 = 0.0
-    let num = pre.size()
-    if(num != params.getSize()) {
-        throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
-    }
-
-    for(i in 0..num) {
-        let x: Float64 = params[i]
-
-        var temp: Float64 = pre[i].logDensity(x)
-        res += temp
-    }
-
-    return res
-}
 
 
 func mntm_update_fn(params: Tensor<Float64>, mntm: Tensor<Float64>, data: Tensor<Float64>, step_size: Float64, module: McmcModule): Tensor<Float64> {
@@ -117,20 +137,21 @@ func mntm_update_fn(params: Tensor<Float64>, mntm: Tensor<Float64>, data: Tensor
 
     // let gradTuple = valWithGrad(likelihood_dens, (params[0], params[1], data, module))[1]
 
+    if(params.getSize() == 1) {
+        let product_grad = grad(post_dens_grad_1, (params[0], data, module))
+        grad_out[0] = product_grad
+        print("Gradient: ${product_grad}\n")
+    }
+
     if(params.getSize() == 2) {
-        let product_valWithGrad = valWithGrad(ll_dens_grad_2, (params[0], params[1], data, module))
-        let (product_res, product_grad) = product_valWithGrad
+        let product_grad = grad(post_dens_grad_2, (params[0], params[1], data, module))
         grad_out[0] = product_grad[0]
         grad_out[1] = product_grad[1]
         print("Gradient: ${product_grad[0]} ${product_grad[1]}\n")
     }
     
     if(params.getSize() == 3) {
-        let product_valWithGrad = valWithGrad(ll_dens_grad_3, (params[0], params[1], params[2], data, module))
-        let (product_res, product_grad) = product_valWithGrad
-        // for(i in 0..n) {
-        //     grad_out[i] = product_grad[i]    //元组的index只能为整型，不能为变量
-        // }
+        let product_grad = grad(post_dens_grad_3, (params[0], params[1], params[2], data, module))
         grad_out[0] = product_grad[0]
         grad_out[1] = product_grad[1]
         grad_out[2] = product_grad[2]
@@ -144,7 +165,17 @@ func mntm_update_fn(params: Tensor<Float64>, mntm: Tensor<Float64>, data: Tensor
 func log_target_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModule): Float64 {
 
     // return likelihood_dens(params[0], params[1], data, module) + prior_dens(params, data, module)
-    return likelihood_dens(params, data, module) + prior_dens(params, data, module)
+    if(params.getSize() == 1) {
+        return post_dens_grad_1(params[0], data, module)
+    }
+    if(params.getSize() == 2) {
+        return post_dens_grad_2(params[0], params[1], data, module)
+    }
+    if(params.getSize() == 3) {
+        return post_dens_grad_3(params[0], params[1], params[2], data, module)
+    }
+
+    return NaN64
 
 }
 
@@ -174,12 +205,6 @@ class McmcSample {
     static func hmc_run(init_val: Tensor<Float64>, target_prob: (Tensor<Float64>, Tensor<Float64>, McmcModule) -> Float64, data: Tensor<Float64>, module: McmcModule, mcmc_params: ModuleParams, r: Random): Tensor<Float64> {
         //初始参数的数量
         var n_params = init_val.getSize()
-
-        // print("init_val:\n")
-        // for(i in 0..n_params) {
-        //     print("${init_val[i]} ")
-        // }
-        // print("\n")
 
         //设置pre_matrix，暂时设为单位矩阵
         var pre_matrix: Tensor<Float64> = eye(n_params)
@@ -229,18 +254,11 @@ class McmcSample {
 		printTensor("new_mntm2", new_mntm)
             }
 
-            // prop_U = -likelihood_dens(new_draw[0], new_draw[1], data, module) //求prop势能U
-            prop_U = -likelihood_dens(new_draw, data, module) //求prop势能U
+            // prop_U = -target_prob(new_draw[0], new_draw[1], data, module) //求prop势能U
+            prop_U = -target_prob(new_draw, data, module) //求prop势能U
 
             prop_K =  matDotProd(new_mntm.toMatrix(), matprod(inv_pre_matrix, new_mntm.toMatrix())) / 2.0
 
-            
-            // if(i % 100 == 0) {
-            //     for(j in 0..n_params) {
-            //         print("${current_draw[j]}, ")
-            //     }
-            //     print("\n")
-            // }
 
             var alpha:Float64 = uniformSample(r)
             var comp_val = min(0.0, - prop_K + prev_K - prop_U + prev_U)
@@ -308,19 +326,20 @@ public func testHmcNorm() {
     var init_val: Tensor<Float64> = Tensor.fromList([4.0, 1.5])
 
     // Parameters of Metropolis algorithm.
-    var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)
+    var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.01, 10)
 
     // Run the HMC algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
-    plotTrace(draws_out, "norm")
+    plotTrace(draws_out, "hmc/norm")
 }
 
-/*
+
+
 public func testHmcLinear() {
 
     //生成样本集
-	var N = 500
+	var N = 800
     let beta_0_true = -2.0
     let beta_1_true = 3.0
     let tau_true = 0.5
@@ -344,7 +363,7 @@ public func testHmcLinear() {
 
     var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))   //截距
     var pre_2: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))   //斜率
-    var pre_3: McmcDist = GammaMcmcDist(Tensor.fromList([2.0, 1.0]))    //波动
+    var pre_3: McmcDist = ExponentialMcmcDist(Tensor.fromList([2.0]))    //波动
 
     // var y_likelihood: McmcDist = mcmc.normal("y", var1 + var2 * x, tao)
 
@@ -361,42 +380,12 @@ public func testHmcLinear() {
     //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
     var init_val: Tensor<Float64> = Tensor.fromList([-2.0, 1.0, 1.0])
 
-    var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 10)
+    var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.01, 10)
 
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
     // print("${draws_out.dims}\n")
 
-    plotTrace(draws_out, "linear")
+    plotTrace(draws_out, "hmc/linear")
 
 }
-*/
-
-// public func testMcmcPoisson() {
-//     //生成样本集
-// 	let N = 500
-//     let true_lambda: Float64 = 5.0
-//     let r = Random()
-//     r.setSeed(10)
-
-//     let data: Tensor<Float64> = Tensor<Float64>(N, 1)
-//     for(i in 0..N) {
-//         data[(i, 0)] = Float64(poissonSample(r, true_lambda))
-//     }
-//     hist(data.transpose().subtensor(0))
-//     save("./tests/imgs/mcmc/poisson/data.svg", "svg")
-//     clear()
-
-//     var pre_1: McmcDist = ExponentialMcmcDist(Tensor.fromList([2.0]))
-//     var ll = { x: Tensor<Float64> , params: Tensor<Float64> => return PoissonMcmcDist.staticDensity(x[0], params)}
-
-//     var module: McmcModule = McmcModule( [pre_1], ll)
-
-//     //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
-//     var init_val: Tensor<Float64> = Tensor.fromList([1.0])
-//     var mcmc_params: ModuleParams = ModuleParams(1, 10000, 100, 0.5, r)
-
-//     var draws_out: Tensor<Float64> = McmcSample(module, init_val, data, mcmc_params).run(r)
-
-//     plotTrace(draws_out, "poisson")
-// }

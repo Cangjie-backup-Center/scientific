@@ -35,6 +35,7 @@ open class McmcDist {
         return 0.0
     }
 
+    @differentiable[except: [this]]
     open func logDensity(x: Float64): Float64 {
         return 0.0
     }
@@ -79,7 +80,7 @@ class NormalMcmcDist <: McmcDist {
     }
 }
 
-/*
+
 class UniformMcmcDist <: McmcDist {
 
     init() {
@@ -170,7 +171,7 @@ class BetaMcmcDist <: McmcDist {
     //     }
     // }
 }
-*/
+
 
 class ExponentialMcmcDist <: McmcDist {
 
@@ -190,6 +191,7 @@ class ExponentialMcmcDist <: McmcDist {
         return exponentialPDF(x, params[0])
     }
     
+    @differentiable[except: [this]]
     override func logDensity(x: Float64): Float64 {
         return mylog(this.params[0]) + (-this.params[0] * x)
     }
@@ -198,12 +200,13 @@ class ExponentialMcmcDist <: McmcDist {
         return exponentialPDF(x, params[0])
     }
 
-    static func staticLogDensity(x: Float64, params: Tensor<Float64>): Float64 {
-        return mylog(params[0]) + (-params[0] * x)
+    @differentiable
+    static func staticLogDensity(x: Float64, param: Float64): Float64 {
+        return mylog(param) + (-param * x)
     }
 }
 
-/*
+
 class PoissonMcmcDist <: McmcDist {
 
     init() {
@@ -226,6 +229,10 @@ class PoissonMcmcDist <: McmcDist {
         return poissonPDF(Int64(x), params[0])
     }
 
+    static func staticLogDensity(x: Float64, param: Float64): Float64 {
+        return mylog(poissonPDF(Int64(x), param))
+    }
+
 }
 
 class GammaMcmcDist <: McmcDist {
@@ -244,6 +251,14 @@ class GammaMcmcDist <: McmcDist {
 
     override func density(x: Float64, params: Tensor<Float64>): Float64 {
         return Float64(gammaPDF(x, params[0], params[1]))
+    }
+
+    override func logDensity(x: Float64): Float64 {
+        return this.params[0] * mylog(this.params[1]) - gammaLog(this.params[0]) + (this.params[0] - 1.0) * mylog(x) - this.params[1] * x
+    }
+
+    static func staticLogDensity(x: Float64, alpha: Float64, beta: Float64): Float64 {
+        return alpha * mylog(beta) - gammaLog(alpha) + (alpha - 1.0) * mylog(x) - beta * x
     }
 
     static func staticDensity(x: Float64, params: Tensor<Float64>): Float64 {
@@ -296,4 +311,3 @@ class GammaMcmcDist <: McmcDist {
     // }
 
 }
-*/

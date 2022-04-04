@@ -16,7 +16,7 @@ public func plotTrace(draws: Tensor<Float64>, path: String) {
         subplot(1, 2, 1)
         plot(res)
         // title("${path}")
-        save("./tests/imgs/mcmc/rwmc/${path}/figure_${i}.svg", "svg")
+        save("./tests/imgs/mcmc/${path}/figure_${i}.svg", "svg")
         clear()
     }
 }
