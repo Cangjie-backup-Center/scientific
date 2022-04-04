@@ -121,7 +121,7 @@ func mntm_update_fn(params: Tensor<Float64>, mntm: Tensor<Float64>, data: Tensor
         let (product_res, product_grad) = product_valWithGrad
         grad_out[0] = product_grad[0]
         grad_out[1] = product_grad[1]
-        print("${product_grad[0]} ${product_grad[1]}\n")
+        print("Gradient: ${product_grad[0]} ${product_grad[1]}\n")
     }
     
     if(params.getSize() == 3) {
@@ -147,6 +147,13 @@ func log_target_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: Mcm
 
 }
 
+func printTensor(s: String, v: Tensor<Float64>) {
+     print("${s} ")
+     for (i in 0..v.getSize()) {
+     	 print("${v[i]} ")
+     }
+     print("\n")
+}
 
 class McmcSample {
 
@@ -204,16 +211,21 @@ class McmcSample {
 
         for(i in 0..(n_draws + n_warmup)) {
             new_mntm = matprod(pre_matrix, randn(r, n_params, 0.0, 1.0).toMatrix()).toTensor()   // SAMPLE RANDOM MOMENTUM new_mntm
+	    printTensor("start_mntm", new_mntm)
             prev_K = matDotProd(new_mntm.toMatrix(), matprod(inv_pre_matrix, new_mntm.toMatrix())) / 2.0
             new_draw = current_draw
+	    printTensor("start_draw", new_draw)
 
             for(j in 0..steps) {
                 new_mntm = mntm_update_fn(new_draw, new_mntm, data, scale, module)  // half-step
+		printTensor("new_mntm", new_mntm)
 
                 // new_draw += scaprod(scale, matprod(inv_pre_matrix, new_mntm)).toTensor()
-                new_draw = tensorAdd(new_draw, scaprod(scale, matprod(inv_pre_matrix, new_mntm.toMatrix())).toTensor())
+                new_draw = tensorAdd(new_draw, scaprod(scale, new_mntm.toMatrix()).toTensor())
+		printTensor("new_draw", new_draw)
 
                 new_mntm = mntm_update_fn(new_draw, new_mntm, data, scale, module)  // half-step
+		printTensor("new_mntm2", new_mntm)
             }
 
             // prop_U = -likelihood_dens(new_draw[0], new_draw[1], data, module) //求prop势能U
@@ -268,9 +280,9 @@ func plotTrace(draws: Tensor<Float64>, path: String) {
         for(j in 0..res.getSize()) {
             print("res: ${res[j]}\n")
         }
-        plot(res)
-        save("./tests/imgs/mcmc/hmc/${path}/histogram_${i}.svg", "svg")
-        clear()
+        // plot(res)
+        // save("./tests/imgs/mcmc/hmc/${path}/histogram_${i}.svg", "svg")
+        // clear()
     }
 }
 
@@ -286,9 +298,9 @@ public func testHmcNorm() {
     let input_data: Tensor<Float64> = randn(r, n_data, mu, sigma).toMatrix()
 
     // Plot input data.
-    hist(input_data.transpose().subtensor(0))
-    save("./tests/imgs/mcmc/hmc/norm/data.svg", "svg")
-    clear()
+    // hist(input_data.transpose().subtensor(0))
+    // save("./tests/imgs/mcmc/hmc/norm/data.svg", "svg")
+    // clear()
 
     // Prior for mean: normal distribution with mean 2.0 and std 1.0
     var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([2.0, 1.0]))
@@ -309,7 +321,7 @@ public func testHmcNorm() {
     var init_val: Tensor<Float64> = Tensor.fromList([4.0, 1.5])
 
     // Parameters of Metropolis algorithm.
-    var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.1, 2)
+    var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)
 
     // Run the HMC algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
