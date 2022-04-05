@@ -50,7 +50,7 @@ func post_dens_grad_1(param1: Float64, data: Tensor<Float64>, module: McmcModule
     //     throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
     // }
 
-    res = res + pre[Int64(0.0)].logDensity(param1)
+    res = res + pre[0].logDensity(param1)
     
     //compute likelihood
     var i = 0.0
@@ -80,8 +80,8 @@ func post_dens_grad_2(param1: Float64, param2: Float64, data: Tensor<Float64>, m
     //     throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
     // }
 
-    res = res + pre[Int64(0.0)].logDensity(param1)
-    res = res + pre[Int64(1.0)].logDensity(param2)
+    res = res + pre[0].logDensity(param1)
+    res = res + pre[1].logDensity(param2)
     
     var i = 0.0
     while(stopGradient<Float64>(i) < n) {
@@ -111,9 +111,9 @@ func post_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: T
     //     throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
     // }
     
-    res = res + pre[Int64(0.0)].logDensity(param1)
-    res = res + pre[Int64(1.0)].logDensity(param2)
-    res = res + pre[Int64(2.0)].logDensity(param3)
+    res = res + pre[0].logDensity(param1)
+    res = res + pre[1].logDensity(param2)
+    res = res + pre[2].logDensity(param3)
 
     //compute likelihood
     var i = 0.0
@@ -140,14 +140,14 @@ func mntm_update_fn(params: Tensor<Float64>, mntm: Tensor<Float64>, data: Tensor
     if(params.getSize() == 1) {
         let product_grad = grad(post_dens_grad_1, (params[0], data, module))
         grad_out[0] = product_grad
-        print("Gradient: ${product_grad}\n")
+        // print("Gradient: ${product_grad}\n")
     }
 
     if(params.getSize() == 2) {
         let product_grad = grad(post_dens_grad_2, (params[0], params[1], data, module))
         grad_out[0] = product_grad[0]
         grad_out[1] = product_grad[1]
-        print("Gradient: ${product_grad[0]} ${product_grad[1]}\n")
+        // print("Gradient: ${product_grad[0]} ${product_grad[1]}\n")
     }
     
     if(params.getSize() == 3) {
@@ -237,21 +237,21 @@ class McmcSample {
 
         for(i in 0..(n_draws + n_warmup)) {
             new_mntm = matprod(pre_matrix, randn(r, n_params, 0.0, 1.0).toMatrix()).toTensor()   // SAMPLE RANDOM MOMENTUM new_mntm
-	    printTensor("start_mntm", new_mntm)
+	    // printTensor("start_mntm", new_mntm)
             prev_K = matDotProd(new_mntm.toMatrix(), matprod(inv_pre_matrix, new_mntm.toMatrix())) / 2.0
             new_draw = current_draw
-	    printTensor("start_draw", new_draw)
+	    // printTensor("start_draw", new_draw)
 
             for(j in 0..steps) {
                 new_mntm = mntm_update_fn(new_draw, new_mntm, data, scale, module)  // half-step
-		printTensor("new_mntm", new_mntm)
+		// printTensor("new_mntm", new_mntm)
 
                 // new_draw += scaprod(scale, matprod(inv_pre_matrix, new_mntm)).toTensor()
                 new_draw = tensorAdd(new_draw, scaprod(scale, new_mntm.toMatrix()).toTensor())
-		printTensor("new_draw", new_draw)
+		// printTensor("new_draw", new_draw)
 
                 new_mntm = mntm_update_fn(new_draw, new_mntm, data, scale, module)  // half-step
-		printTensor("new_mntm2", new_mntm)
+		// printTensor("new_mntm2", new_mntm)
             }
 
             // prop_U = -target_prob(new_draw[0], new_draw[1], data, module) //求prop势能U
@@ -262,7 +262,7 @@ class McmcSample {
 
             var alpha:Float64 = uniformSample(r)
             var comp_val = min(0.0, - prop_K + prev_K - prop_U + prev_U)
-            print("${prop_K}, ${prop_U}, ${prev_K}, ${prev_U}, ${comp_val}\n")
+            // print("${prop_K}, ${prop_U}, ${prev_K}, ${prev_U}, ${comp_val}\n")
             if(alpha < pow(E64, comp_val)) { 
                 //参数更新
                 current_draw = new_draw
