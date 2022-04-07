@@ -1,9 +1,24 @@
 package linear
 
-
-foreign func cblas_dgemm(matrix_layout: Int64, transpose_a: Int64, transpose_b: Int64, 
-                        m: Int64, n: Int64, k: Int64, alpha: Float64, a: Int64, 
-                        lda: Int64, b: Int64, ldb: Int64, beta: Float64, c: Int64, ldc: Int64): Unit
+/* Compute the product of two matrices alpha * A * B and add the result
+   to beta * C. Either of A or B may be taken transpose.
+*/
+foreign func cblas_dgemm(
+    matrix_layout: Int64,   // row or column major
+    transpose_a: Int64,     // whether A is taken transpose ('n' or 't')
+    transpose_b: Int64,     // whether B is taken transpose ('n' or 't')
+    m: Int64,               // number of rows of A (or transpose(A))
+    n: Int64,               // number of columns of B (or transpose(B))
+    k: Int64,               // number of columns of A (or transpose(A))
+    alpha: Float64,         // scalar factor alpha
+    a: Int64,               // matrix A
+    lda: Int64,             // leading dimension of A
+    b: Int64,               // matrix B
+    ldb: Int64,             // leading dimension of B
+    beta: Float64,          // scalar factor beta
+    c: Int64,               // matrix C
+    ldc: Int64):            // leading dimension of C
+    Unit
 
 
 public func cj_dgemm(a: Tensor<Float64>, b: Tensor<Float64>): Tensor<Float64> {
@@ -19,12 +34,15 @@ public func cj_dgemm(a: Tensor<Float64>, b: Tensor<Float64>): Tensor<Float64> {
     let ldb = k
     let ldc = m
     let c = Tensor<Float64>(m, n)
-    unsafe{ cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha, a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc) }
+    unsafe {
+        cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha,
+            a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)
+    }
     return c
 }
 
 public func testOriginalDgemm() {
-    print("test Dgemm\n")
+    print("    - testOriginalDgemm\n")
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
     let transb: Int64 = 111
@@ -48,20 +66,19 @@ public func testOriginalDgemm() {
          [7.0, 8.0, 9.0, 14.0, 15.0],
          [10.0, 11.0, 12.0, 16.0, 17.0]]
     )
-    var c: Tensor<Float64> = Tensor.fromMatrix(
-        [[0.0, 0.0, 0.0],
-         [0.0, 0.0, 0.0],
-         [0.0, 0.0, 0.0]]
-    )
+    var c = Tensor<Float64>(3, 5)
 
-    unsafe{ cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha, a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc) }
-
-    for (i in 0..m) {
-        for (j in 0..n) {
-            print("${c[(i,j)]} ")
-        }
-        print("\n")
+    unsafe {
+        cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha,
+            a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)
     }
+
+    let expected_result: Tensor<Float64> = Tensor.fromMatrix(
+        [[ 97.0, 110.0, 123.0, 186.0, 199.0],
+         [184.0, 212.0, 240.0, 384.0, 412.0],
+         [250.0, 290.0, 330.0, 540.0, 580.0]]
+    )
+    assertApproxEqual(c, expected_result, atol:1e-6)
 }
 
 public func testDgemm() {
