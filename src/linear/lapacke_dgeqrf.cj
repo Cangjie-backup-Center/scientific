@@ -1,38 +1,60 @@
 package linear
 
-foreign func LAPACKE_dgeqrf(matrix_layout: IntNative, m: IntNative, n: IntNative, a: Int64, lda: IntNative, tau: Int64): Int64
+/* Compute the QR factorization of a matrix A. This functions returns
+   information about elementary reflectors making up of Q.
+*/
+foreign func LAPACKE_dgeqrf(
+    matrix_layout: IntNative,   // row or column major
+    m: IntNative,       // number of rows in A
+    n: IntNative,       // number of columns in A
+    a: Int64,           // the m-by-n matrix (output - elementary reflectors)
+    lda: IntNative,     // leading dimension of A
+    tau: Int64):        // output - scalar factors of elementary reflectors
+    Int64
 
+/* Applies the result of QR factorization from dgeprf. */
+foreign func LAPACKE_dormqr(
+    matrix_layout: IntNative,   // row or column major
+    side: UInt8,        // side to multiply Q ('l' or 'r')
+    trans: UInt8,       // whether to apply transpose ('n' or 't')
+    m: IntNative,       // number of rows in C
+    n: IntNative,       // number of columns in C
+    k: IntNative,       // number of reflectors in Q
+    a: Int64,           // reflectors as returned from dgeqrf
+    lda: IntNative,     // leading dimension of A
+    tau: Int64,         // scalar factors of elementary reflectors
+    c: Int64,           // the m-by-n matrix C (output - product of Q with C)
+    ldc: IntNative):    // leading dimension of C
+    Int64
 
-foreign func LAPACKE_dormqr(matrix_layout: IntNative, side: UInt8, trans: UInt8, m: IntNative, n: IntNative, k: IntNative,
-                           a: Int64, lda: IntNative, tau: Int64, c: Int64, ldc: IntNative ): Int64
 
 public func cj_dgeqrf(matrix_layout: Int64, m: Int64, n: Int64, a: Int64, lda: Int64, tau: Int64): Int64 {
-
-
     let info = unsafe { LAPACKE_dgeqrf(IntNative(matrix_layout), IntNative(m), IntNative(n), a, IntNative(lda), tau) }
-    return info      
+    return info
 }
 
 
 public func cj_dgeqrf2(a: Tensor<Float64>): Tensor<Float64> {
-
     let LAPACK_COL_MAJOR: Int64 = 102
     let m = a.getRows()
     let n = a.getCols() 
     let lda: Int64 = m
     var tau = Tensor<Float64>(n)
-    //var c = cj_dgeqrf(LAPACK_COL_MAJOR, m, n, a.ptr, lda, tau.ptr)
-    let info = unsafe { LAPACKE_dgeqrf(IntNative(LAPACK_COL_MAJOR), IntNative(m), IntNative(n), a.ptr, IntNative(lda), tau.ptr) }
+    let info = unsafe {
+        LAPACKE_dgeqrf(IntNative(LAPACK_COL_MAJOR), IntNative(m), IntNative(n), a.ptr,
+            IntNative(lda), tau.ptr)
+    }
     return tau      
 }
 
 public func cj_dormqr(matrix_layout: Int64, side: UInt8, trans: UInt8, m: Int64, n: Int64, k: Int64, a: Int64,
                         lda: Int64, tau: Int64, c: Int64, ldc: Int64): Int64 {
-    let info = unsafe { LAPACKE_dormqr(IntNative(matrix_layout), side, trans, IntNative(m), IntNative(n), IntNative(k),
-                        a, IntNative(lda), tau, c, IntNative(ldc)) }
+    let info = unsafe {
+        LAPACKE_dormqr(IntNative(matrix_layout), side, trans, IntNative(m), IntNative(n),
+            IntNative(k), a, IntNative(lda), tau, c, IntNative(ldc))
+    }
     return info
 }
-
 
 public func cj_dormqr2(a: Tensor<Float64>, tau: Tensor<Float64>): Tensor<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
@@ -46,8 +68,10 @@ public func cj_dormqr2(a: Tensor<Float64>, tau: Tensor<Float64>): Tensor<Float64
     let k: Int64 = m
     let ldc: Int64 = m
     let c = eye(m)
-    let info = unsafe { LAPACKE_dormqr(IntNative(LAPACK_COL_MAJOR), UInt8(cside), UInt8(ctrans), IntNative(m), 
-                        IntNative(n), IntNative(k), a.ptr, IntNative(lda), tau.ptr, c.ptr, IntNative(ldc)) }
+    let info = unsafe {
+        LAPACKE_dormqr(IntNative(LAPACK_COL_MAJOR), UInt8(cside), UInt8(ctrans), IntNative(m), 
+            IntNative(n), IntNative(k), a.ptr, IntNative(lda), tau.ptr, c.ptr, IntNative(ldc))
+    }
     return c
 }
 
@@ -70,7 +94,6 @@ public func cj_qr(a: Tensor<Float64>): Tensor<Float64> {
     }
 
     return c
-
 }
 
 
