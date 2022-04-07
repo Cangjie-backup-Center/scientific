@@ -34,7 +34,7 @@ class McmcModule<T> where T <: Likelihood {
 
     @differentiable[except: [this, data, n]]
     func logDensity(param1: Float64, param2: Float64, param3: Float64, data: Array<Tensor<Float64>>, n: Int64): Float64 {
-        let n = Float64(n)
+        let n = Float64(n)  // Compiler crashes if this is replaced by data.size()
         var res: Float64 = 0.0
 
         res = res + this.pre1.logDensity(param1)
@@ -213,7 +213,7 @@ public func testHmcNorm() {
     let input_data_tensor: Tensor<Float64> = randn(r, N, mu, sigma).toMatrix()
     let input_data = Array<Tensor<Float64>>(N, item: Tensor<Float64>(1))
     for (i in 0..N) {
-        input_data[i] = Tensor<Float64>(1)
+        input_data[i] = Tensor<Float64>(1)  // Construct separate tensor for each i
         input_data[i][0] =  input_data_tensor[(i, 0)]
     }
 
@@ -270,7 +270,7 @@ public func testHmcLinear() {
 
     var input_data: Array<Tensor<Float64>> = Array<Tensor<Float64>>(N, item: Tensor<Float64>(2))
     for (i in 0..N) {
-        input_data[i] = Tensor<Float64>(2)
+        input_data[i] = Tensor<Float64>(2)  // Construct separate tensor for each i
         input_data[i][0] =  nextUniformFloat64(r, 0.0, 4.0)
         input_data[i][1] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i][0], tau_true)
     }
