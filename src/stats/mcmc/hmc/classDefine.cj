@@ -25,8 +25,6 @@ public func logAdj(x: Float64): (Float64) * ((Float64) -> Float64) {
 
 open class McmcDist {
 
-    var params: Tensor<Float64> = Tensor.fromList([0.0, 1.0])
-
     open func density(x: Float64): Float64 {
         return 0.0
     }
@@ -46,17 +44,16 @@ open class McmcDist {
 }
 
 class NormalMcmcDist <: McmcDist {
+    var mu: Float64
+    var std: Float64
 
-    init() {
-        this.params = Tensor.fromList([0.0, 1.0]) //params:[mu, std]
-    }
-
-    init(params: Tensor<Float64>) {
-        this.params = params
+    init(mu: Float64, std: Float64) {
+        this.mu = mu
+	this.std = std
     }
 
     override func density(x: Float64): Float64 {
-        return normalPDF(x, this.params[0], this.params[1])
+        return normalPDF(x, this.mu, this.std)
     }
 
     override func density(x: Float64, params: Tensor<Float64>): Float64 {
@@ -66,7 +63,7 @@ class NormalMcmcDist <: McmcDist {
     // We only need logDensity up to a constant
     @differentiable[except: [this]]
     override func logDensity(x: Float64): Float64 {
-        return -mylog(this.params[1]) - ((x - this.params[0]) * (x - this.params[0])) / (2.0 * this.params[1] * this.params[1])
+        return -mylog(this.std) - ((x - this.mu) * (x - this.mu)) / (2.0 * this.std * this.std)
     }
 
     @differentiable
@@ -83,21 +80,21 @@ class NormalMcmcDist <: McmcDist {
 
 class UniformMcmcDist <: McmcDist {
 
-    init() {
-        this.params = Tensor.fromList([0.0, 1.0])//params: [lowerBound, upperBound] 
-    }
+    var start: Float64
+    var end: Float64
 
-    init(params: Tensor<Float64>) {
-        this.params = params
+    init(start: Float64, end: Float64) {
+        this.start = start
+	this.end = end
     }
 
     override func density(x: Float64): Float64 {
-        if(x < params[0]) {
+        if(x < this.start) {
             return 0.0
-        } else if(x > params[1]) {
+        } else if(x > this.end) {
             return 1.0
         } else {
-            return (x - params[0]) / (params[1] - params[0])
+            return 1.0 / (this.end - this.start)
         }
     }
 
@@ -107,24 +104,23 @@ class UniformMcmcDist <: McmcDist {
         } else if(x > params[1]) {
             return 1.0
         } else {
-            return (x - params[0]) / (params[1] - params[0])
+            return 1.0 / (params[1] - params[0])
         }
     }
 
 }
 
 class BinomialDist <: McmcDist {
-
-    init() {
-        this.params = Tensor.fromList([10.0, 0.5])  //params: [n, p]
-    }
+    var n: Int64
+    var p: Float64
     
-    init(params: Tensor<Float64>) {
-        this.params = params
+    init(n: Int64, p: Float64) {
+        this.n = n
+	this.p = p
     }
 
     override func density(x: Float64): Float64 {
-        return binomPDF(Int64(x), Int64(params[0]), params[1])
+        return binomPDF(Int64(x), this.n, this.p)
     }
 
     override func density(x: Float64, params: Tensor<Float64>): Float64 {
@@ -134,21 +130,19 @@ class BinomialDist <: McmcDist {
     static func staticDensity(x: Float64, params: Tensor<Float64>): Float64 {
         return binomPDF(Int64(x), Int64(params[0]), params[1])
     }
-
 }
 
 class BetaMcmcDist <: McmcDist {
-
-    init() {
-        this.params = Tensor.fromList([1.0, 1.0])  //params: [alpha, beta]
-    }
-    
-    init(params: Tensor<Float64>) {
-        this.params = params
+    var alpha: Float64
+    var beta: Float64
+     
+    init(alpha: Float64, beta: Float64) {
+        this.alpha = alpha
+	this.beta = beta
     }
 
     override func density(x: Float64): Float64 {
-        return Float64(betaPDF(x, params[0], params[1]))
+        return Float64(betaPDF(x, this.alpha, this.beta))
     }
 
     override func density(x: Float64, params: Tensor<Float64>): Float64 {
@@ -174,17 +168,14 @@ class BetaMcmcDist <: McmcDist {
 
 
 class ExponentialMcmcDist <: McmcDist {
+    var lambda: Float64
 
-    init() {
-        this.params = Tensor.fromList([1.0])  //params: [lambda]
+    init(lambda: Float64) {
+        this.lambda = lambda
     }
     
-    init(params: Tensor<Float64>) {
-        this.params = params
-    }
-
     override func density(x: Float64): Float64 {
-        return exponentialPDF(x, this.params[0])
+        return exponentialPDF(x, this.lambda)
     }
 
     override func density(x: Float64, params: Tensor<Float64>): Float64 {
@@ -193,7 +184,7 @@ class ExponentialMcmcDist <: McmcDist {
     
     @differentiable[except: [this]]
     override func logDensity(x: Float64): Float64 {
-        return mylog(this.params[0]) + (-this.params[0] * x)
+        return mylog(this.lambda) + (-this.lambda * x)
     }
 
     static func staticDensity(x: Float64, params: Tensor<Float64>): Float64 {
@@ -201,24 +192,21 @@ class ExponentialMcmcDist <: McmcDist {
     }
 
     @differentiable
-    static func staticLogDensity(x: Float64, param: Float64): Float64 {
-        return mylog(param) + (-param * x)
+    static func staticLogDensity(x: Float64, lambda: Float64): Float64 {
+        return mylog(lambda) + (-lambda * x)
     }
 }
 
 
 class PoissonMcmcDist <: McmcDist {
-
-    init() {
-        this.params = Tensor.fromList([1.0])  //params: [lambda]
-    }
+    var lambda: Float64
     
-    init(params: Tensor<Float64>) {
-        this.params = params
+    init(lambda: Float64) {
+        this.lambda = lambda
     }
 
     override func density(x: Float64): Float64 {
-        return poissonPDF(Int64(x), this.params[0])
+        return poissonPDF(Int64(x), this.lambda)
     }
 
     override func density(x: Float64, params: Tensor<Float64>): Float64 {
@@ -229,24 +217,23 @@ class PoissonMcmcDist <: McmcDist {
         return poissonPDF(Int64(x), params[0])
     }
 
-    static func staticLogDensity(x: Float64, param: Float64): Float64 {
-        return mylog(poissonPDF(Int64(x), param))
+    static func staticLogDensity(x: Float64, lambda: Float64): Float64 {
+        return mylog(poissonPDF(Int64(x), lambda))
     }
 
 }
 
 class GammaMcmcDist <: McmcDist {
+    var alpha: Float64
+    var beta: Float64
 
-    init() {
-        this.params = Tensor.fromList([1.0, 1.0])
+    init(alpha: Float64, beta: Float64) {
+        this.alpha = alpha
+	this.beta = beta
     }
     
-    init(params: Tensor<Float64>) {
-        this.params = params
-    }
-
     override func density(x: Float64): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, this.alpha, this.beta))
     }
 
     override func density(x: Float64, params: Tensor<Float64>): Float64 {
@@ -254,7 +241,7 @@ class GammaMcmcDist <: McmcDist {
     }
 
     override func logDensity(x: Float64): Float64 {
-        return this.params[0] * mylog(this.params[1]) - gammaLog(this.params[0]) + (this.params[0] - 1.0) * mylog(x) - this.params[1] * x
+        return this.alpha * mylog(this.beta) - gammaLog(this.alpha) + (this.alpha - 1.0) * mylog(x) - this.beta * x
     }
 
     static func staticLogDensity(x: Float64, alpha: Float64, beta: Float64): Float64 {

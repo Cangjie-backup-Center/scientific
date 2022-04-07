@@ -223,10 +223,10 @@ public func testHmcNorm() {
     // clear()
 
     // Prior for mean: normal distribution with mean 2.0 and std 1.0
-    var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([2.0, 1.0]))
+    var pre_1: McmcDist = NormalMcmcDist(2.0, 1.0)
 
     // Prior for std: exponential distribution with lambda 2.0
-    var pre_2: McmcDist = ExponentialMcmcDist(Tensor.fromList([2.0]))
+    var pre_2: McmcDist = ExponentialMcmcDist(2.0)
 
     // Trivial
     var pre_3: McmcDist = McmcDist()
@@ -284,9 +284,9 @@ public func testHmcLinear() {
     // var X: Tensor<Float64>(n) = x  //样本x值
     // var Y: Tensor<Float64>(n) = y  //样本y值
 
-    var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))   //截距
-    var pre_2: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))   //斜率
-    var pre_3: McmcDist = ExponentialMcmcDist(Tensor.fromList([2.0]))    //波动
+    var pre_1: McmcDist = NormalMcmcDist(0.0, 1.0)   //截距
+    var pre_2: McmcDist = NormalMcmcDist(0.0, 1.0)   //斜率
+    var pre_3: McmcDist = ExponentialMcmcDist(2.0)    //波动
 
     // var y_likelihood: McmcDist = mcmc.normal("y", var1 + var2 * x, tao)
 
