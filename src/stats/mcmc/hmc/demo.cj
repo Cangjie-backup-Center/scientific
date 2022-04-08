@@ -303,6 +303,10 @@ public func testHmcLinear() {
     //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
     var init_val: Tensor<Float64> = Tensor.fromList([-2.0, 1.0, 1.0])
 
+    // This test shows the gradient with respect to prior is not actually computed.
+    let prior_grad = grad(logDensity<LinearLikelihood>, (-2.0, 1.0, 1.0, input_data, 0, module))
+    print("${prior_grad[0]} ${prior_grad[1]} ${prior_grad[2]}\n")
+
     var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)
 
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
