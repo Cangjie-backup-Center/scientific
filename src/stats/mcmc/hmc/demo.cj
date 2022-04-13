@@ -1,5 +1,6 @@
 package stats.mcmc.hmc
 from std import math.*
+from std import time.*
 
 import stats.continuous.uniformSample
 import linear.*
@@ -7,6 +8,13 @@ import matplot.*
 import stats.mcmc.plotTrace
 import utils.AssertionException
 
+import stats.mcmc.*
+// import stats.mcmc.plotTrace
+// import stats.mcmc.plotAcf
+// import stats.mcmc.ess
+// import stats.mcmc.mmd
+// import stats.mcmc.plotMmd_linear
+// import stats.mcmc.readDataIris
 
 public interface Likelihood {
     func eval(param1: Float64, param2: Float64, param3: Float64, data: Tensor<Float64>): Float64
@@ -249,6 +257,9 @@ public func testHmcNorm() {
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
     plotTrace(draws_out, "hmc/norm")
+
+    plotAcf(draws_out, 100, "hmc/norm")
+
 }
 
 record LinearLikelihood <: Likelihood {
@@ -266,7 +277,7 @@ public func testHmcLinear() {
     let beta_1_true = 3.0
     let tau_true = 0.5
     let r = Random()
-    r.setSeed(1)
+    r.setSeed(10)
 
     var input_data: Array<Tensor<Float64>> = Array<Tensor<Float64>>(N, item: Tensor<Float64>(2))
     for (i in 0..N) {
@@ -288,7 +299,7 @@ public func testHmcLinear() {
     var pre_2: McmcDist = NormalMcmcDist(0.0, 1.0)   //斜率
     var pre_3: McmcDist = ExponentialMcmcDist(2.0)    //波动
 
-    // var y_likelihood: McmcDist = mcmc.normal("y", var1 + var2 * x, tao)
+    // var y_likelihood: McmcDist = mcmc.normal("y", var1 + var2 * x, tau)
 
     // var ll: (Tensor<Float64>, Tensor<Float64>) -> Float64 = { x: Tensor<Float64> , params: Tensor<Float64> => return NormalMcmcDist.staticDensity(x[1], Tensor.fromList([params[0] + params[1] * x[0], params[2]])) }
     var ll = LinearLikelihood()
@@ -301,7 +312,7 @@ public func testHmcLinear() {
 
     
     //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
-    var init_val: Tensor<Float64> = Tensor.fromList([-2.0, 1.0, 1.0])
+    var init_val: Tensor<Float64> = Tensor.fromList([0.0, 1.0, 2.0])
 
     // This test shows the gradient with respect to prior is not actually computed.
     let prior_grad = grad(logDensity<LinearLikelihood>, (-2.0, 1.0, 1.0, input_data, 0, module))
@@ -309,10 +320,98 @@ public func testHmcLinear() {
 
     var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)
 
+    let time_pre = Time.now()
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
+
+    //时间消耗是不是应该用个返回结果class封装起来
+    print("hmc linear sample cost time(s): ${Time.since(time_pre).seconds()}\n")
 
     // print("${draws_out.dims}\n")
 
     plotTrace(draws_out, "hmc/linear")
 
+    plotAcf(draws_out, 100, "hmc/linear")
+
+    plotMmd_linear(draws_out, beta_0_true, beta_1_true, tau_true, "hmc/linear", r)
+}
+
+
+public func testHmcLogistics() {
+
+    /*
+	var N = 1000
+    let mean_0_true = 2.0
+    let mean_1_true = -3.0
+    let tau_0_true  = 3.0
+    let tau_1_true  = 2.0
+    let r = Random()
+    r.setSeed(1)
+
+
+    var input_data_1: Tensor<Float64> = Tensor<Float64>(N, 2)
+    for (i in 0..N) {
+        input_data_1[(i, 0)] =  nextUniformFloat64(r, 0.0, 4.0)
+        input_data_1[(i, 1)] =  normalSampleFloat64(r, mean_0_true * input_data_1[(i, 0)], tau_0_true)
+    }
+
+    var input_data_2: Tensor<Float64> = Tensor<Float64>(N, 2)
+    for (i in 0..N) {
+        input_data_2[(i, 0)] =  nextUniformFloat64(r, -4.0, 0.0)
+        input_data_2[(i, 1)] =  normalSampleFloat64(r, mean_1_true * input_data_2[(i, 0)], tau_1_true)
+    }
+
+    // //test multiNormSample
+    // let mean = Tensor<Float64>.fromList([2.0, 1.0])
+    // let std  = Tensor<Float64>.fromList([2.0, 0.0, 1.0])
+    // var multiNorm = Tensor<Float64>(2)
+    // for(i in 0..100) {
+    //     multiNorm = multiNormSample(2, mean, std)
+    //     print("multiNormSample: ${multiNorm[0]}, ${multiNorm[1]}\n")
+    // }
+
+    
+    var x1: Tensor<Float64> = input_data_1.transpose().subtensor(0)
+    var y1: Tensor<Float64> = input_data_1.transpose().subtensor(1)
+    plot(x1, y1, line_spec: "Point")
+
+    var x2: Tensor<Float64> = input_data_2.transpose().subtensor(0)
+    var y2: Tensor<Float64> = input_data_2.transpose().subtensor(1)
+    plot(x2, y2, line_spec: "Point")
+    save("./tests/imgs/mcmc/hmc/logistics/data.svg", "svg")
+    clear()
+    */
+
+    //读取数据data:100*5
+    let input_data = readDataIris("/home/xiongjing/scientific/src/stats/mcmc/iris.txt")
+    var r: Random = Random()
+    r.setSeed(10)
+
+    var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))   //截距
+    var pre_2: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))   
+    var pre_3: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))   
+    var pre_4: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))  
+    var pre_5: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))  
+
+
+    var ll = { x: Tensor<Float64>, param1: Float64, param2: Float64, param3: Float64 => return NormalMcmcDist.staticDensity(x[1], param1 + param2 * x[0], param3) }
+
+
+    var module: McmcModule = McmcModule( [pre_1, pre_2, pre_3, pre_4, pre_5], ll)
+  
+
+    var init_val: Tensor<Float64> = Tensor.fromList([0.0, 0.0, 0.0, 0.0, 0.0])
+
+    var mcmc_params: ModuleParams = ModuleParams(10000, 1000, 0.02, 20)
+
+    let time_pre = Time.now()
+    var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
+
+    //时间消耗是不是应该用个返回结果class封装起来
+    print("hmc Logistics sample cost time(s): ${Time.since(time_pre).seconds()}\n")
+
+    plotTrace(draws_out, "hmc/logistics")
+
+    plotAcf(draws_out, 100, "hmc/logistics")
+
+    // plotMmd_linear(draws_out, beta_0_true, beta_1_true, tau_true, "hmc/logistics", r)
 }

@@ -446,6 +446,18 @@ public func tensorAdd<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float
   return res
 }
 
+public func tensorMinus<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+  if(a.getDims() != b.getDims()) {
+    throw IllegalArgumentException("tensor add: dimension mismatch")
+  }
+
+  let res = Tensor<T>(a.dims)
+  for (i in 0..a.getSize()) {
+    res.set(i, a.get(i) - b.get(i))
+  }
+  return res
+}
+
 public func eye(size: Int64): Tensor<Float64> {
   let res = Tensor<Float64>(size, size)
   for (i in 0..size) {
@@ -472,6 +484,30 @@ public func matDotProd(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
   return res
 }
 
+
+public func tensorMean(a: Tensor<Float64>): Float64 {
+  var res = 0.0
+  for(i in 0..a.getSize()) {
+    res += a.get(i)
+  }
+  return res / Float64(a.getSize())
+}
+
+public func tensorVar(a: Tensor<Float64>): Float64 {
+  if(a.getDims().size() != 1) {
+    throw IllegalArgumentException("tensorVar: dimension mismatch")
+  }
+
+  var res = 0.0
+  let n = a.getSize()
+
+  let mean: Float64 = tensorMean(a)
+
+  for(i in 0..a.getSize()) {
+    res += (a.get(i) - mean) * (a.get(i) - mean)
+  }
+  return res / Float64(n)
+}
 
 
 public func testTensor() {

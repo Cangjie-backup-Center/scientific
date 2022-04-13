@@ -5,7 +5,9 @@ import stats.continuous.uniformSample
 import linear.*
 import matplot.*
 import stats.mcmc.plotTrace
-
+import stats.mcmc.plotAcf
+import stats.mcmc.ess
+import stats.mcmc.mmd
 
 class McmcModule {
     // Prior distribution
@@ -157,6 +159,12 @@ class McmcSample {
 
         // Current likelihood value
         var current_llv = target_prob(current_draw, data, module)
+
+        // print("[-2, 3, 0.5]:  ${target_prob(Tensor.fromList([-2.0, 3.0, 0.5]), data, module)}\n")
+        // print("[-2, 3, 0.58]: ${target_prob(Tensor.fromList([-2.0, 3.0, 0.58]), data, module)}\n")
+        // print("[-2, 3, 0.8]: ${target_prob(Tensor.fromList([-2.0, 3.0, 0.8]), data, module)}\n")
+        // print("[-2, 3, 1.0]: ${target_prob(Tensor.fromList([-2.0, 3.0, 1.0]), data, module)}\n")
+        
         var new_llv = current_llv
 
         // print("cov_mat pre......\n")
@@ -239,14 +247,18 @@ public func testRwmcNorm() {
     // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
-    plotTrace(draws_out, "mhmc/norm")
+    plotTrace(draws_out, "rwmc/norm")
+
+    plotAcf(draws_out, 100, "rwmc/norm")
+
+    // plotMmd_linear(draws_out, beta_0_true, beta_1_true, tau_true, "hmc/linear", r)
 }
 
 public func testRwmcLinear() {
     let r = Random()
     r.setSeed(1)
 
-	var N = 300
+	var N = 500
     let beta_0_true = -2.0
     let beta_1_true = 3.0
     let tau_true = 0.5
@@ -260,7 +272,7 @@ public func testRwmcLinear() {
 
     var x: Tensor<Float64> = input_data.transpose().subtensor(0)
     var y: Tensor<Float64> = input_data.transpose().subtensor(1)
-    plot(x, y)
+    plot(x, y, line_spec: "Point")
     save("./tests/imgs/mcmc/rwmc/linear/data.svg", "svg")
     clear()
 
@@ -284,7 +296,7 @@ public func testRwmcLinear() {
     var module: McmcModule = McmcModule( [pre_1, pre_2, pre_3], ll)
     
     // Initial value of the random walk.
-    var init_val: Tensor<Float64> = Tensor.fromList([-2.0, 1.0, 1.0])
+    var init_val: Tensor<Float64> = Tensor.fromList([0.0, 1.0, 2.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 3)
@@ -292,7 +304,10 @@ public func testRwmcLinear() {
     // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
-    plotTrace(draws_out, "mhmc/linear")
+    plotTrace(draws_out, "rwmc/linear")
+
+    plotAcf(draws_out, 200, "rwmc/linear")
+
 }
 
 public func testRwmcPoisson() {
@@ -331,5 +346,5 @@ public func testRwmcPoisson() {
     // Run the Metropolis algorithm.
     var draws_out: Tensor<Float64> = McmcSample(module, init_val, data, mcmc_params).run(r)
 
-    plotTrace(draws_out, "mhmc/poisson")
+    plotTrace(draws_out, "rwmc/poisson")
 }

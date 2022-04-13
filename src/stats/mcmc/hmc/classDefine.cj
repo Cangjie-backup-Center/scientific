@@ -9,19 +9,8 @@ import linear.Tensor
 import stats.random.Random
 from std import collection.*
 from std import math.*
+import stats.mcmc.mylog
 
-@differentiable
-public func mylog(x: Float64): Float64 {
-    return log(x)
-}
-
-@adjoint [primal: mylog]
-public func logAdj(x: Float64): (Float64) * ((Float64) -> Float64) {
-    return (
-        log(x),
-        { dy: Float64 => return dy / x }
-    )
-}
 
 open class McmcDist {
 
@@ -68,7 +57,7 @@ class NormalMcmcDist <: McmcDist {
 
     @differentiable
     static func staticLogDensity(x: Float64, mu: Float64, std: Float64): Float64 {
-        return -mylog(std) - ((x - mu) * (x - mu)) / (2.0 * std * std) 
+        return -mylog(std) - ((x - mu) * (x - mu)) / (2.0 * std * std) - 0.5 * mylog(2.0 * 3.14159)
     }
 
     @differentiable[except: [x]]
