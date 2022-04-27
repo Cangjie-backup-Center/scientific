@@ -25,6 +25,8 @@ add_library(cjmat SHARED
     PlotTypes/LinePlots/areawrapper.h
     PlotTypes/LinePlots/stairswrapper.cpp
     PlotTypes/LinePlots/stairswrapper.h
+    PlotTypes/LinePlots/loglogplotwrapper.cpp
+    PlotTypes/LinePlots/loglogplotwrapper.h
 
     PlotTypes/DataDistribution/scatterwrapper.cpp
     PlotTypes/DataDistribution/scatterwrapper.h    

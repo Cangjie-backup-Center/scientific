@@ -341,6 +341,13 @@ public func linspace<T>(start: T, stop: T, num!:Int64 = 100): Tensor<T> where T 
   return res
 }
 
+//TODO：can't match type of 10.0 and x with T
+
+// public func logspace<T>(start: T, stop: T, num!:Int64 = 50): Tensor<T> where T <: Float<T> {
+//   var res = linspace<T>(start, stop, num: num)
+//   return res.apply({x => pow(T(10.0), x)})
+// }
+
 public func randn(m: Random, size: Int64, mean: Float64, std: Float64): Tensor<Float64> {
   let x = Tensor<Float64>(size)
   for (i in 0..size) {
