@@ -1,7 +1,8 @@
 #include <iostream>
 #include <matplot/matplot.h>
 #include <cmath>
-#include "lineplotwrapper.h"
+#include "histwrapper.h"
+#include "../LinePlots/lineplotwrapper.h"
 
 using namespace matplot;
 using namespace std;

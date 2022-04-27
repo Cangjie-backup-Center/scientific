@@ -1,6 +1,6 @@
 #include <matplot/matplot.h>
 #include "scatterwrapper.h"
-#include "lineplotwrapper.h"
+#include "../LinePlots/lineplotwrapper.h"
 
 using namespace std;
 using namespace matplot;

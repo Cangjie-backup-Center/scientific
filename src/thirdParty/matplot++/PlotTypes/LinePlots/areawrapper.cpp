@@ -1,5 +1,5 @@
 #include <matplot/matplot.h>
-#include "scatterwrapper.h"
+#include "../DataDistribution/scatterwrapper.h"
 #include "lineplotwrapper.h"
 
 using namespace std;

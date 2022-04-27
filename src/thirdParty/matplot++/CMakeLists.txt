@@ -16,18 +16,21 @@ if(NOT matplotplusplus_POPULATED)
 endif()
 
 add_library(cjmat SHARED
-    lineplotwrapper.cpp
-    lineplotwrapper.h
-    histwrapper.cpp
-    histwrapper.h
-    lineplot3dwrapper.cpp
-    lineplot3dwrapper.h
-    scatterwrapper.cpp
-    scatterwrapper.h
-    areawrapper.cpp
-    areawrapper.h
-    stairswrapper.cpp
-    stairswrapper.h
+
+    PlotTypes/LinePlots/lineplotwrapper.cpp
+    PlotTypes/LinePlots/lineplotwrapper.h
+    PlotTypes/LinePlots/lineplot3dwrapper.cpp
+    PlotTypes/LinePlots/lineplot3dwrapper.h
+    PlotTypes/LinePlots/areawrapper.cpp
+    PlotTypes/LinePlots/areawrapper.h
+    PlotTypes/LinePlots/stairswrapper.cpp
+    PlotTypes/LinePlots/stairswrapper.h
+
+    PlotTypes/DataDistribution/scatterwrapper.cpp
+    PlotTypes/DataDistribution/scatterwrapper.h    
+    PlotTypes/DataDistribution/histwrapper.cpp
+    PlotTypes/DataDistribution/histwrapper.h
+
 )
 
 target_link_libraries(cjmat PUBLIC matplot)
