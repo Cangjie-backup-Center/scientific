@@ -17,8 +17,8 @@ public func loglog(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = "
 public func testLogLogPlot1() {
     print("    - testLogLogPlot1\n")
 
-    let dummy = linspace<Float64>(-1.0, 2.0, num: 50)
-    let x = dummy.apply({t => pow(10.0, t)})
+    let temp = linspace<Float64>(-1.0, 2.0, num: 50)
+    let x = temp.apply({t => pow(10.0, t)})
     let y = x.apply({t => pow(2.0, t)})
 
     loglog(x, y)
@@ -27,7 +27,39 @@ public func testLogLogPlot1() {
     clear()
 }
 
+public func testLogLogPlot2() {
+    print("    - testLogLogPlot2\n")
+
+    let temp = linspace<Float64>(-1.0, 2.0, num: 50)
+    let x = temp.apply({t => pow(10.0, t)})
+    let y1 = x.apply({t => pow(10.0, t)})
+    let y2 = x.apply({t => 1.0 / pow(10.0, t)})
+
+    loglog(x, y2)
+
+    save("./tests/imgs/loglog_plot/loglog_2.svg", "svg")
+    clear()
+}
+
+public func testLogLogPlot3() {
+    print("    - testLogLogPlot3\n")
+
+    let temp = linspace<Float64>(-1.0, 2.0, num: 10000)
+    let x = temp.apply({t => pow(10.0, t)})
+    let y = x.apply({t => 5.0 + 3.0 * sin(t)})
+
+    loglog(x, y)
+    yticks(Tensor<Float64>.fromList([3.0, 4.0, 5.0, 6.0, 7.0]))
+    xlabel("x")
+    ylabel("5+3 sin(x)")
+
+    save("./tests/imgs/loglog_plot/loglog_3.svg", "svg")
+    clear()
+}
+
 public func testLogLogPlot() {
     print("  + testLogLogPlot\n")
     testLogLogPlot1()
+    testLogLogPlot2()
+    testLogLogPlot3()
 }
