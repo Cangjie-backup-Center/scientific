@@ -57,9 +57,26 @@ public func testLogLogPlot3() {
     clear()
 }
 
+public func testLogLogPlot4() {
+    print("    - testLogLogPlot4\n")
+
+    let temp = linspace<Float64>(-1.0, 2.0, num: 20)
+    let x = temp.apply({t => pow(10.0, t)})
+    let y = x.apply({t => pow(10.0, t)})
+
+    let l = loglog(x, y, line_spec: "s")
+    l.marker_face_color(0.0, 0.447, 0.741)
+    xlabel("x")
+    ylabel("10^x")
+
+    save("./tests/imgs/loglog_plot/loglog_4.svg", "svg")
+    clear()
+}
+
 public func testLogLogPlot() {
     print("  + testLogLogPlot\n")
     testLogLogPlot1()
     testLogLogPlot2()
     testLogLogPlot3()
+    testLogLogPlot4()
 }
