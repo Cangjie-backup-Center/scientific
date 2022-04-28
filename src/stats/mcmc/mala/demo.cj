@@ -167,7 +167,7 @@ func params_update_fn(params: Tensor<Float64>, data: Tensor<Float64>, step_size:
         grad_out[0] = product_grad[0]
         grad_out[1] = product_grad[1]
         grad_out[2] = product_grad[2]
-        print("Gradient: ${product_grad[0]} ${product_grad[1]} ${product_grad[2]}\n")
+        // print("Gradient: ${product_grad[0]} ${product_grad[1]} ${product_grad[2]}\n")
     }
 
     return tensorAdd(params, scaprod(step_size * step_size / 2.0, matprod(pre_matrix, grad_out.toMatrix())).toTensor())
@@ -182,7 +182,7 @@ func prop_adjustment(current_draw: Tensor<Float64>, new_draw: Tensor<Float64>, s
 
     res = multinorm(current_draw, new_mean, step_size, pre_matrix) - multinorm(new_draw, current_mean, step_size, pre_matrix)
 
-    print("adj res: ${res}\n")
+    // print("adj res: ${res}\n")
     return res
 }
 
@@ -262,14 +262,14 @@ class McmcSample {
                         )
             
             new_val = -target_prob(new_draw, data, module) //new post value
-            print("new_val ${new_val}\n")
+            // print("new_val ${new_val}\n")
             // printTensor(new_draw)
 
             var alpha:Float64 = uniformSample(r)
 
             var comp_val = min(0.0, new_val - current_val + prop_adjustment(current_draw, new_draw, step_size, pre_matrix, data, module))
 
-            print("comp_val ${comp_val}\n")
+            // print("comp_val ${comp_val}\n")
             if(alpha < pow(E64, comp_val)) { 
                 //参数更新
                 current_draw = new_draw
