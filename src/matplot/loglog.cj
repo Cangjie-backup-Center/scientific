@@ -8,10 +8,25 @@ import linear.linspace
 
 foreign func c_loglog(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
 
+foreign func c_loglog_2(x1: Int64, y1: Int64, len_1: Int64, x2: Int64, y2: Int64, len_2: Int64, line_spec: CString): Unit
+
+foreign func c_axis_range(x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64): Unit
+
 public func loglog(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_loglog(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
+}
+
+public func loglog(x1: Tensor<Float64>, y1: Tensor<Float64>, x2: Tensor<Float64>,
+                   y2: Tensor<Float64>, line_spec!:String = "") {
+    let size1 = x1.getSize()
+    let size2 = x2.getSize()
+    unsafe { c_loglog_2(x1.ptr, y1.ptr, size1, x2.ptr, y2.ptr, size2, CString(line_spec)) }
+}
+
+public func axis(x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64) {
+    unsafe { c_axis_range(x_start, x_end, y_start, y_end) }
 }
 
 public func testLogLogPlot1() {
@@ -35,7 +50,7 @@ public func testLogLogPlot2() {
     let y1 = x.apply({t => pow(10.0, t)})
     let y2 = x.apply({t => 1.0 / pow(10.0, t)})
 
-    loglog(x, y2)
+    loglog(x, y1, x, y2)
 
     save("./tests/imgs/loglog_plot/loglog_2.svg", "svg")
     clear()
@@ -73,10 +88,26 @@ public func testLogLogPlot4() {
     clear()
 }
 
+public func testLogLogPlot5() {
+    print("    - testLogLogPlot5\n")
+
+    let temp = linspace<Float64>(-1.0, 2.0, num: 10000)
+    let x = temp.apply({t => pow(10.0, t)})
+    let y1 = x.apply({t => 5.0 + 3.0 * sin(t / 4.0)})
+    let y2 = x.apply({t => 5.0 - 3.0 * sin(t / 4.0)})
+
+    let l = loglog(x, y1, x, y2, line_spec: "--")
+    axis(0.1, 100.0, 2.0, 8.0)
+
+    save("./tests/imgs/loglog_plot/loglog_5.svg", "svg")
+    clear()
+}
+
 public func testLogLogPlot() {
     print("  + testLogLogPlot\n")
     testLogLogPlot1()
     testLogLogPlot2()
     testLogLogPlot3()
     testLogLogPlot4()
+    testLogLogPlot5()
 }
