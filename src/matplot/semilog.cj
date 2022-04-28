@@ -1,0 +1,51 @@
+package matplot
+
+from std import ffi.c.*
+from std import math.*
+import numbers.Number
+import linear.Tensor
+import linear.linspace
+
+foreign func c_semilogx(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
+
+foreign func c_semilogy(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
+
+public func semilogx(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+    let size = x.getSize()
+    let handle = unsafe { c_semilogx(x.ptr, size, y.ptr, size, CString(line_spec)) }
+    return Line(handle)
+}
+
+public func semilogy(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+    let size = x.getSize()
+    let handle = unsafe { c_semilogy(x.ptr, size, y.ptr, size, CString(line_spec)) }
+    return Line(handle)
+}
+
+public func testSemiLogPlot1() {
+    print("    - testSemiLogPlot1\n")
+
+    let x = linspace<Float64>(0.01, 1000.0, num:1001)
+    let y = x.apply({t => log(t)})
+    semilogx(x, y)
+
+    save("./tests/imgs/semilog_plot/semilogx_1.svg", "svg")
+    clear()
+}
+
+public func testSemiLogPlot2() {
+    print("    - testSemiLogPlot2\n")
+
+    let x = linspace<Float64>(0.0, 10.0, num:101)
+    let y = x.apply({t => exp(t)})
+    semilogy(x, y)
+
+    save("./tests/imgs/semilog_plot/semilogy_1.svg", "svg")
+    clear()
+}
+
+public func testSemiLogPlot() {
+    print("  + testLogLogPlot\n")
+    testSemiLogPlot1()
+    testSemiLogPlot2()
+}
