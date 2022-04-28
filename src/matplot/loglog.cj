@@ -5,6 +5,7 @@ from std import math.*
 import numbers.Number
 import linear.Tensor
 import linear.linspace
+import linear.logspace
 
 foreign func c_loglog(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_loglog_1(y: Int64, y_len: Int64, line_spec: CString): Unit
@@ -56,8 +57,9 @@ public func axis(x_start: Float64, x_end: Float64, y_start: Float64, y_end: Floa
 public func testLogLogPlot1() {
     print("    - testLogLogPlot1\n")
 
-    let temp = linspace<Float64>(-1.0, 2.0, num: 50)
-    let x = temp.apply({t => pow(10.0, t)})
+    // let temp = linspace<Float64>(-1.0, 2.0, num: 50)
+    // let x = temp.apply({t => pow(10.0, t)})
+    let x = logspace(-1.0, 2.0, num:50)
     let y = x.apply({t => pow(2.0, t)})
 
     loglog(x, y)
