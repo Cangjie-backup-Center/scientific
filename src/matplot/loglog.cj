@@ -7,8 +7,11 @@ import linear.Tensor
 import linear.linspace
 
 foreign func c_loglog(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
-
+foreign func c_loglog_1(y: Int64, y_len: Int64, line_spec: CString): Unit
 foreign func c_loglog_2(x1: Int64, y1: Int64, len_1: Int64, x2: Int64, y2: Int64, len_2: Int64, line_spec: CString): Unit
+foreign func c_loglog_2d(y: Int64, row: Int64, col: Int64, line_spec: CString): Unit
+
+foreign func c_axes_loglog(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
 
 foreign func c_axis_range(x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64): Unit
 
@@ -23,6 +26,27 @@ public func loglog(x1: Tensor<Float64>, y1: Tensor<Float64>, x2: Tensor<Float64>
     let size1 = x1.getSize()
     let size2 = x2.getSize()
     unsafe { c_loglog_2(x1.ptr, y1.ptr, size1, x2.ptr, y2.ptr, size2, CString(line_spec)) }
+}
+
+//TODO: how to return many handles?
+public func loglog(y: Tensor<Float64>, line_spec!:String = "") {
+    if (y.isVector()) {
+        let size = y.getSize()
+        unsafe { c_loglog_1(y.ptr, size, CString(line_spec)) }
+    } else if (y.isMatrix()) {
+        let row = y.getRows()
+        let col = y.getCols()
+        unsafe { c_loglog_2d(y.ptr, row, col, CString(line_spec)) }
+    } else {
+        throw IllegalArgumentException("input must be a vector or matrix.")
+    }
+
+}
+
+public func loglog(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+    let size = x.getSize()
+    let handle = unsafe { c_axes_loglog(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
+    return Line(handle)
 }
 
 public func axis(x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64) {
@@ -103,6 +127,61 @@ public func testLogLogPlot5() {
     clear()
 }
 
+public func testLogLogPlot6() {
+    print("    - testLogLogPlot6\n")
+
+    let y = Tensor<Float64>.fromList([0.001, 0.01, 0.1, 1.0, 10.0, 100.0])
+    loglog(y)
+
+    save("./tests/imgs/loglog_plot/loglog_6.svg", "svg")
+    clear()
+}
+
+public func testLogLogPlot7() {
+    print("    - testLogLogPlot7\n")
+
+    let y_list = [[0.001, 0.01, 0.1, 1.0, 10.0],
+                [0.01, 0.1, 1.0, 10.0, 100.0],
+                [0.1, 1.0, 10.0, 100.0, 1000.0]]
+    let Y = Tensor<Float64>.fromMatrix(y_list)
+    loglog(Y)
+
+    save("./tests/imgs/loglog_plot/loglog_7.svg", "svg")
+    clear()
+}
+
+public func testLogLogPlot8() {
+    print("    - testLogLogPlot8\n")
+
+    let temp = linspace(-1.0, 2.0, num:50)
+    let x = temp.apply({t => pow(10.0, t)})
+
+    tiledlayout(2, 1)
+    let ax1 = nexttile()
+    let y1 = x.apply({t => pow(10.0, t)})
+    loglog(ax1, x, y1)
+
+    let ax2 = nexttile()
+    let y2 = x.apply({t => 1.0 / pow(10.0, t)})
+    loglog(ax2, x, y2)
+
+    save("./tests/imgs/loglog_plot/loglog_8.svg", "svg")
+    clear()
+}
+
+public func testLogLogPlot9() {
+    print("    - testLogLogPlot9\n")
+
+    let temp = linspace(-1.0, 2.0, num:50)
+    let x = temp.apply({t => pow(10.0, t)})
+    let y1 = x.apply({t => pow(10.0, t)})
+    let y2 = x.apply({t => 1.0 / pow(10.0, t)})
+    loglog(x, y1, x, y2)
+
+    save("./tests/imgs/loglog_plot/loglog_9.svg", "svg")
+    clear()
+}
+
 public func testLogLogPlot() {
     print("  + testLogLogPlot\n")
     testLogLogPlot1()
@@ -110,4 +189,8 @@ public func testLogLogPlot() {
     testLogLogPlot3()
     testLogLogPlot4()
     testLogLogPlot5()
+    testLogLogPlot6()
+    testLogLogPlot7()
+    testLogLogPlot8()
+    testLogLogPlot9()
 }
