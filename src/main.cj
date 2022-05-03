@@ -49,6 +49,7 @@ import matplot.testArea
 import matplot.testStairs
 import matplot.testLogLogPlot
 import matplot.testSemiLogPlot
+import matplot.testBoxChart
 
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -122,7 +123,8 @@ func main() {
   // testArea()
   // testStairs()
   // testLogLogPlot()
-  testSemiLogPlot()
+  // testSemiLogPlot()
+  testBoxChart()
   print("* Test plotting functions over\n")
 
 

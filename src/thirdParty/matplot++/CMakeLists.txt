@@ -36,7 +36,8 @@ add_library(cjmat SHARED
     PlotTypes/DataDistribution/scatterwrapper.h    
     PlotTypes/DataDistribution/histwrapper.cpp
     PlotTypes/DataDistribution/histwrapper.h
-
+    PlotTypes/DataDistribution/boxwrapper.cpp
+    PlotTypes/DataDistribution/boxwrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)

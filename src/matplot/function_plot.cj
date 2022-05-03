@@ -1,4 +1,4 @@
-// package matplot
+package matplot
 
 // from std import ffi.c.*
 // from std import math.*
