@@ -50,6 +50,7 @@ import matplot.testStairs
 import matplot.testLogLogPlot
 import matplot.testSemiLogPlot
 import matplot.testBoxChart
+import matplot.testScatter3Plot
 
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -124,7 +125,8 @@ func main() {
   // testStairs()
   // testLogLogPlot()
   // testSemiLogPlot()
-  testBoxChart()
+  // testBoxChart()
+  testScatter3Plot()
   print("* Test plotting functions over\n")
 
 
