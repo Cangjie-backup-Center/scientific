@@ -20,13 +20,14 @@ class matplot::line* c_scatter3(double* x, size_t x_len, double* y, size_t y_len
     return handle.get();
 }
 
-class matplot::line* c_scatter3_with_size(double* x, size_t x_len, double* y, size_t y_len, 
-                                        double* z, size_t z_len, double* sz, size_t sz_len) {
-    vector<double> vec_x(x, x + x_len);
-    vector<double> vec_y(y, y + y_len);
-    vector<double> vec_z(z, z + z_len);
-    vector<double> vec_sz(sz, sz + sz_len);
-    auto handle = scatter3(vec_x, vec_y, vec_z, vec_sz);
+class matplot::line* c_scatter3_with_size(double* x, double* y, double* z, double* sz,
+                                        size_t len, char* line_spec) {
+    vector<double> vec_x(x, x + len);
+    vector<double> vec_y(y, y + len);
+    vector<double> vec_z(z, z + len);
+    vector<double> vec_sz(sz, sz + len);
+    string_view str_line_spec(line_spec);
+    auto handle = scatter3(vec_x, vec_y, vec_z, vec_sz, str_line_spec);
     line_handles.push_back(handle);
     return handle.get();
 }

@@ -9,9 +9,8 @@ extern "C" {
 
 class matplot::line* c_scatter3(double* x, size_t x_len, double* y, size_t y_len, 
                                 double* z, size_t z_len, char* line_spec);
-
 class matplot::line* c_scatter3_with_size(double* x, size_t x_len, double* y, size_t y_len, 
-                                        double* z, size_t z_len, double* sz, size_t sz_len);
+                                        double* z, size_t z_len, double* sz, size_t sz_len, char* line_spec)
 
 // class matplot::line* c_scatter_with_size(double* x, size_t x_len, double* y, size_t y_len, double* sz, size_t sz_len);
 
