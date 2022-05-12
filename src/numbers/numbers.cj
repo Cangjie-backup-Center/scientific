@@ -205,6 +205,7 @@ public interface Float<T> <: Number<T> {
   operator func <=(right: T): Bool
   operator func >(right: T): Bool
   operator func >=(right: T): Bool
+  operator func ==(right: T): Bool
 }
 
 extend Float16 <: Float<Float16> {
