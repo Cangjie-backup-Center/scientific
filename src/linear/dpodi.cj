@@ -2,6 +2,11 @@ package linear
 
 import utils.assertEqual
 
+/*
+ *  DPODI computes the determinant and inverse of a certain matrix.
+ *  The matrix is real symmetric positive definite.
+ */
+
 /* a is a pointer to Float64. */
 foreign func dpofa(a: Int64, lda: IntNative, n: IntNative): Int64
 

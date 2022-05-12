@@ -507,6 +507,46 @@ public func tensorVar(a: Tensor<Float64>): Float64 {
   return res / Float64(n)
 }
 
+public func matDet(a: Tensor<Float64>): Float64 {
+  if(!a.isMatrix()) {
+    throw IllegalArgumentException("matDet: please input a matrix")
+  }
+  let temp = a.copy()
+
+  let det = Tensor<Float64>(2)
+  let info = dpofa(temp)
+  assertEqual(info, 0)
+
+  let job: Int64 = 10
+  dpodi(temp, det, job)
+
+  return det[0] * pow(10.0, det[1])
+}
+
+public func matInv(a: Tensor<Float64>): Tensor<Float64> {
+  if(!a.isMatrix()) {
+    throw IllegalArgumentException("matInv: please input a matrix")
+  }
+
+  let temp = a.copy()
+
+  let det = Tensor<Float64>(2)
+  let info = dpofa(temp)
+  assertEqual(info, 0)
+
+  let job: Int64 = 11
+  dpodi(temp, det, job)
+
+  let n = a.dims[0]
+  for(i in 1..n) {
+    for(j in 0..i) {
+      temp[(i, j)] = temp[(j, i)]
+    }
+  }
+
+  return temp
+}
+
 
 public func testTensor() {
   print("  + testTensor\n")

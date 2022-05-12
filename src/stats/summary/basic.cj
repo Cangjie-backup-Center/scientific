@@ -413,6 +413,76 @@ public func tstd<T>(a: Tensor<T>, limits: Array<T>, inclusive: Array<Bool>): T w
 
 
 /*
+ * Compute the trimmed standard error of the mean.
+ */
+public func tsem<T>(a: Tensor<T>): T where T <: Float<T>  { 
+    if (!a.isVector()) {
+        throw IllegalArgumentException("tsem: currently only support vectors.")
+    }
+
+    let n = a.getSize()
+
+    return tstd(a) / T.sqrt(T.fromFloat(Float64(n)))
+}
+
+
+public func tsem<T>(a: Tensor<T>, limits: Array<T>): T where T <: Float<T>  { 
+    if (!a.isVector()) {
+        throw IllegalArgumentException("tsem: currently only support vectors.")
+    }
+
+    let n = a.getSize()
+    let lower = limits[0]
+    let upper = limits[1]
+    if(lower > upper) {
+        throw IllegalArgumentException("tmean: limits' lower > upper.")
+    }
+
+    var k = 0
+    for(i in 0..n) {
+        if(a[i] >= lower && a[i] <= upper) {
+            k++
+        }
+    }
+
+    return tstd(a, limits) / T.sqrt(T.fromFloat(Float64(k)))
+}
+
+public func tsem<T>(a: Tensor<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T>  { 
+    if (!a.isVector()) {
+        throw IllegalArgumentException("tsem: currently only support vectors.")
+    }
+
+    let n = a.getSize()
+    let lower = limits[0]
+    let upper = limits[1]
+    if(lower > upper) {
+        throw IllegalArgumentException("tmean: limits' lower > upper.")
+    }
+
+    var k = 0
+    let inc_l = inclusive[0]
+    let inc_r = inclusive[1]
+
+    for(i in 0..n) {
+        if(a[i] > lower && a[i] < upper) {
+            k++
+        }
+        if(a[i] == lower && inc_l == true) {
+            k++
+        }
+        if(a[i] == upper && inc_r == true) {
+            k++
+        }
+    }
+
+    return tstd(a, limits, inclusive) / T.sqrt(T.fromFloat(Float64(k)))
+}
+
+
+
+
+/*
  *  Compute the sample variance.
  */
 func sampleVariance<T>(a: Tensor<T>): T where T <: Float<T> {
@@ -638,7 +708,15 @@ public func testTstd() {
     assertApproxEqual(tstd(a1, [3.0, 17.0]), 4.4721359549995796, atol:1e-6)
 }
 
- 
+public func testTsem() {
+    print("    - testTsem\n")
+    let a1 = Tensor<Float64>(20, { i => Float64(i) })
+
+    assertApproxEqual(tsem(a1),              1.3228756555322954, atol:1e-6)
+    assertApproxEqual(tsem(a1, [3.0, 17.0]), 1.1547005383792515, atol:1e-6)
+}
+
+//TODO:1.输入数据中有Nan值；2.根据参数axis求值
 public func testSummaryBasic() {
     print("  + testSummaryBasic\n")
     testMean()
@@ -653,4 +731,5 @@ public func testSummaryBasic() {
     testTmin()
     testTmax()
     testTstd()
+    testTsem()
 }
