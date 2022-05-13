@@ -36,6 +36,8 @@ import linear.testDormqr
 import linear.testQr
 import linear.testDgesvd
 import linear.testSvd
+import linear.testDgetrf
+import linear.testLu
 import linear.dgeslPerformance
 import linear.dchdcPerformance
 import linear.dgesvPerformance
@@ -110,13 +112,9 @@ func main() {
   testQr()
   testDgesvd()
   testSvd()
-  dgesvPerformance()
-  dgeslPerformance()
-  dchdcPerformance()
-  dgemmPerformance()
-  testTensorLarge()
-  testDgeslLarge()
-
+  testDgetrf()
+  testLu()
+  
   print("* Test plotting functions\n")
   testPlot()
   testHist()
