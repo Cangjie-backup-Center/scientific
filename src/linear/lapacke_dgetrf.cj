@@ -46,12 +46,12 @@ public func cj_dgetrf(a: Tensor<Float64>) {
         arr[Int64(ipiv[i])-1] = tmp
     }
     var p = Tensor<Float64>(minmn, minmn)
-    for (i in 0..m) {
-        for (j in 0..n) {
+    for (i in 0..minmn) {
+        for (j in 0..minmn) {
             p[(i,j)] = 0.0
         }
     }
-    for (i in 0..4) {
+    for (i in 0..minmn) {
         p[(arr[i]-1,i)] =1.0
     }
     return (p, l, u)
@@ -127,12 +127,12 @@ public func testDgetrf() {
     }
 
     var p = Tensor<Float64>(minmn, minmn)
-    for (i in 0..m) {
-        for (j in 0..n) {
+    for (i in 0..minmn) {
+        for (j in 0..minmn) {
             p[(i,j)] = 0.0
         }
     }
-    for (i in 0..4) {
+    for (i in 0..minmn) {
         p[(arr[i]-1,i)] =1.0
     }
 

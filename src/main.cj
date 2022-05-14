@@ -38,10 +38,13 @@ import linear.testDgesvd
 import linear.testSvd
 import linear.testDgetrf
 import linear.testLu
+import linear.testDgetri
+import linear.testInv
 import linear.dgeslPerformance
 import linear.dchdcPerformance
 import linear.dgesvPerformance
 import linear.dgemmPerformance
+import linear.invPerformance
 import linear.testDgesv
 import matplot.testPlot
 import matplot.testHist
@@ -115,6 +118,8 @@ func main() {
   testSvd()
   testDgetrf()
   testLu()
+  testDgetri()
+  testInv()
   
   print("* Test plotting functions\n")
   testPlot()

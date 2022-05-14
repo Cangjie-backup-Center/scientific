@@ -28,3 +28,20 @@ public func dgesvPerformance() {
     print("Dimension ${dim}, time taken: ${total_ms.format("3.3")} ms\n")
 
 }
+
+
+public func invPerformance() {
+
+    let m = Random()
+    m.setSeed(2)
+    print("Testing performance of inv:\n")
+    let dim = 100
+    var total_ms = 0.0
+    let A = randn(m, dim, dim, 0.0, 1.0)
+    let start = Time.now()
+    var invA = cj_inv(A)
+    //var invA = matInv(A)
+    let exectime = Time.since(start)
+    total_ms += Float64(exectime.microseconds()) / 1000.0
+    print("Dimension ${dim}, time taken: ${total_ms.format("3.3")} ms\n")
+}

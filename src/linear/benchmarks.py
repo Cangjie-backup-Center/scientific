@@ -6,7 +6,7 @@ from timeit import timeit
 
 
 # print("Multiplication of two matrices")
-dim =5000
+dim =2000
 # for dim in dims:
 #     total_ms = 0.0
 #     repeat = 1000 if dim <= 200 else 100
@@ -20,13 +20,17 @@ dim =5000
 # print("Solution of a linear system")
 # total_ms = 0.0
 # repeat = 1
-# a = np.random.randn(dim, dim)
-# b = np.random.randn(dim)
 
-# t0 = time.clock()
+a = np.random.randn(dim, dim)
+t0 = time.clock()
+la.inv(a)
+t1 = time.clock()
+print("dim = %d" % dim)
+print("inv...costs = %.3f ms" % ( (t1-t0)*1000))
+
+
 # la.lu(a)
 
-# t1 = time.clock()
 
 
 # np.linalg.solve(a,b)
@@ -52,11 +56,3 @@ dim =5000
 #     avg_ms = total_ms / repeat
 #     print("dim = %d: %.3f ms" % (dim, avg_ms))
 
-a= np.array([[1,0,0],[1,1,1],[0,0,1]])
-q,r = np.linalg.qr(a)
-pp = np.dot(q,r)
-print(r)
-
-print(q)
-
-print(pp)
