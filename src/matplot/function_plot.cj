@@ -1,20 +1,28 @@
 package matplot
 
-// from std import ffi.c.*
-// from std import math.*
-// import numbers.Number
-// import linear.Tensor
-// import linear.linspace
+from std import ffi.c.*
+from std import math.*
+import numbers.Number
+import linear.Tensor
+import linear.linspace
 
-// foreign func c_fplot(f: CFunc<(Float64) -> Float64>, start: Float64, end: Float64,
-//                     line_spec: CString): CPointer<Unit>
+// TODO: how to use cpp api directly?
 
-//TODO: how to transform cangjie function to cfunc or cpp lambda?
-//update: 得到吴森老师回答，没有办法，c不能调用仓颉的普通函数
+public func fplot(f: (Float64)->Float64, start: Float64, end: Float64,
+                mesh_density!:Int64 = 500, line_spec!:String = "") {
+    let x = linspace<Float64>(start, end, num: mesh_density)
+    let y = x.apply(f)
+    let handle = plot(x, y, line_spec: line_spec)
+    return handle
+}
 
-// public func fplot(f: (Float64)->Float64, start: Float64, end: Float64, line_spec!:String = "") {
-//     let cfunc: CFunc<(Float64) -> Float64> = {x => f(x)}
-//     let handle = unsafe { c_fplot(cfunc, start, end, CString(line_spec)) }
-//     return Line(handle)
-// }
+public func testFuncPlot1() {
+    let f = fplot({t:Float64 => sin(t)}, -10.0, 10.0, line_spec: "x--b")
+    save("./tests/imgs/func_plot/func_plot1.svg", "svg")
+    clear()
+}
 
+
+public func testFuntionPlot(){
+    testFuncPlot1()
+}
