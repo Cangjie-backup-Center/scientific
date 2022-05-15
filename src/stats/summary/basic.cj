@@ -18,18 +18,18 @@ public func mean<T>(a: Tensor<T>): T where T <: Float<T> {
     return sum / T.fromInt(len)
 }
 
-public func gmean(a: Tensor<Float64>): Float64 {
+public func gmean<T>(a: Tensor<T>): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("gmean: currently only support vectors.")
     }
 
-    var res = 1.0
+    var res = T.fromFloat(1.0)
     let n = a.getSize()
     for(i in 0..n){
         res *= a[i]
     }
 
-    return pow(res, 1.0 / Float64(n))
+    return T.power(res, T.fromFloat(1.0) / T.fromFloat(Float64(n)))
 }
 
 public func gmean(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
@@ -50,21 +50,21 @@ public func gmean(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
     return exp(temp1 / temp2)
 }
 
-public func hmean(a: Tensor<Float64>): Float64 {
+public func hmean<T>(a: Tensor<T>): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("hmean: currently only support vectors.")
     }
 
-    var res = 0.0
+    var res = T.fromFloat(0.0)
     let n = a.getSize()
     for(i in 0..n){
-        res += 1.0 / a[i]
+        res += T.fromFloat(1.0) / a[i]
     }
 
-    return Float64(n) / res
+    return T.fromFloat(Float64(n)) / res
 }
 
-public func hmean(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
+public func hmean<T>(a: Tensor<T>, b: Tensor<T>): T where T <: Float<T> {
     if (!a.isVector() || !b.isVector()) {
         throw IllegalArgumentException("hmean: currently only support vectors.")
     }
@@ -73,8 +73,8 @@ public func hmean(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
     }
 
     let n = a.getSize()
-    var temp1 = 0.0
-    var temp2 = 0.0
+    var temp1 = T.fromFloat(0.0)
+    var temp2 = T.fromFloat(0.0)
     for(i in 0..n) {
         temp1 += b[i]
         temp2 += b[i] / a[i]
@@ -82,7 +82,7 @@ public func hmean(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
     return temp1 / temp2
 }
 
-public func tmean(a: Tensor<Float64>): Float64 {
+public func tmean<T>(a: Tensor<T>): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("tmean: currently only support vectors.")
     }
@@ -90,7 +90,7 @@ public func tmean(a: Tensor<Float64>): Float64 {
     return mean(a)
 }
 
-public func tmean(a: Tensor<Float64>, limits: Array<Float64>): Float64 {
+public func tmean<T>(a: Tensor<T>, limits: Array<T>): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("tmean: currently only support vectors.")
     }
@@ -104,21 +104,21 @@ public func tmean(a: Tensor<Float64>, limits: Array<Float64>): Float64 {
         throw IllegalArgumentException("tmean: limits' lower > upper.")
     }
 
-    var res = 0.0
-    var m = 0.0
+    var res = T.fromFloat(0.0)
+    var m = T.fromFloat(0.0)
     let n = a.getSize()
 
     for(i in 0..n) {
         if(a[i] >= lower && a[i] <= upper) {
             res += a[i]
-            m += 1.0
+            m += T.fromFloat(1.0)
         }
     }
 
     return res / m 
 }
 
-public func tmean(a: Tensor<Float64>, limits: Array<Float64>, inclusive: Array<Bool>): Float64 {
+public func tmean<T>(a: Tensor<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("tmean: currently only support vectors.")
     }
@@ -132,8 +132,8 @@ public func tmean(a: Tensor<Float64>, limits: Array<Float64>, inclusive: Array<B
         throw IllegalArgumentException("tmean: limits' lower > upper.")
     }
 
-    var res = 0.0
-    var m = 0.0
+    var res = T.fromFloat(0.0)
+    var m = T.fromFloat(0.0)
     let n = a.getSize()
 
     let inc_l = inclusive[0]
@@ -143,28 +143,28 @@ public func tmean(a: Tensor<Float64>, limits: Array<Float64>, inclusive: Array<B
         for(i in 0..n) {
             if(a[i] > lower && a[i] <= upper) {
                 res += a[i]
-                m += 1.0
+                m += T.fromFloat(1.0)
             }
         }
     } else if(inc_l == true && inc_r == false) {
         for(i in 0..n) {
             if(a[i] >= lower && a[i] < upper) {
                 res += a[i]
-                m += 1.0
+                m += T.fromFloat(1.0)
             }
         }
     } else if(inc_l == false && inc_r == false) {
         for(i in 0..n) {
             if(a[i] > lower && a[i] < upper) {
                 res += a[i]
-                m += 1.0
+                m += T.fromFloat(1.0)
             }
         }
     } else {
         for(i in 0..n) {
             if(a[i] >= lower && a[i] <= upper) {
                 res += a[i]
-                m += 1.0
+                m += T.fromFloat(1.0)
             }
         }
     }
@@ -172,24 +172,24 @@ public func tmean(a: Tensor<Float64>, limits: Array<Float64>, inclusive: Array<B
 }
 
  
- public func moment(a: Tensor<Float64>, K: Int64): Float64 {
+ public func moment<T>(a: Tensor<T>, K: Int64): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("moment: currently only support vectors.")
     }
 
-    let k = Float64(K)
+    let k = T.fromFloat(Float64(K))
     let a_mean = mean(a)
     let n = a.getSize()
-    var res = 0.0
+    var res = T.fromFloat(0.0)
 
     for(i in 0..n) {
-        res += pow((a[i] - a_mean), k)
+        res += T.power((a[i] - a_mean), k)
     }
 
-    return res / Float64(n)
+    return res / T.fromFloat(Float64(n))
 }
 
-public func kstat(a: Tensor<Float64>, k:Int64): Float64 {
+public func kstat<T>(a: Tensor<T>, k:Int64): T where T <: Float<T> {
     if (!a.isVector()) {
         throw IllegalArgumentException("kstat: currently only support vectors.")
     }
@@ -197,18 +197,18 @@ public func kstat(a: Tensor<Float64>, k:Int64): Float64 {
         throw IllegalArgumentException("kstat: k illegal.")
     }
 
-    let m = Float64(a.getSize())
+    let m = T.fromFloat(Float64(a.getSize()))
 
     if(k == 1) {
         return mean(a)
     } else if(k == 2) {
-        return m / (m - 1.0) * moment(a, 2)
+        return m / (m - T.fromFloat(1.0)) * moment(a, 2)
     } else if(k == 3) {
-        return m * m / (m - 1.0) / (m - 2.0) * moment(a, 3)
+        return m * m / (m - T.fromFloat(1.0)) / (m - T.fromFloat(2.0)) * moment(a, 3)
     } else {
         let temp2 = moment(a, 2)
         let temp4 = moment(a, 4)
-        return m * m * ((m + 1.0) * temp4 - 3.0 * (m - 1.0) * (temp2 * temp2)) / ((m - 1.0) * (m - 2.0) * (m - 3.0))
+        return m * m * ((m + T.fromFloat(1.0)) * temp4 - T.fromFloat(3.0) * (m - T.fromFloat(1.0)) * (temp2 * temp2)) / ((m - T.fromFloat(1.0)) * (m - T.fromFloat(2.0)) * (m - T.fromFloat(3.0)))
     }
 }
 
@@ -716,7 +716,6 @@ public func testTsem() {
     assertApproxEqual(tsem(a1, [3.0, 17.0]), 1.1547005383792515, atol:1e-6)
 }
 
-//TODO:1.输入数据中有Nan值；2.根据参数axis求值
 public func testSummaryBasic() {
     print("  + testSummaryBasic\n")
     testMean()
