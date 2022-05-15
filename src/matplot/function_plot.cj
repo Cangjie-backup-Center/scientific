@@ -16,13 +16,75 @@ public func fplot(f: (Float64)->Float64, start: Float64, end: Float64,
     return handle
 }
 
+public func fplot(f: (Float64)->Float64, line_spec!:String = "") {
+    let x = linspace<Float64>(-5.0, 5.0, num: 250)
+    let y = x.apply(f)
+    let handle = plot(x, y, line_spec: line_spec)
+    return handle
+}
+
+public func fplot(fx: (Float64)->Float64, fy: (Float64)->Float64, start: Float64,
+                    end: Float64, mesh_density!:Int64 = 500, line_spec!:String = "") {
+    let t = linspace<Float64>(start, end, num: mesh_density)
+    for (i in 0..mesh_density) {
+        print(t[i])
+        print("\n")
+    }
+    let x = t.apply(fx)
+    for (i in 0..mesh_density) {
+        print(x[i])
+        print("\n")
+    }
+    let y = t.apply(fy)
+    for (i in 0..mesh_density) {
+        print(y[i])
+        print("\n")
+    }
+    let handle = plot(x, y, line_spec: line_spec)
+    return handle
+}
+
 public func testFuncPlot1() {
+    fplot({t:Float64 => cos(t)}, -10.0, 10.0, line_spec: "o-r")
+    hold(true)
     let f = fplot({t:Float64 => sin(t)}, -10.0, 10.0, line_spec: "x--b")
     save("./tests/imgs/func_plot/func_plot1.svg", "svg")
     clear()
 }
 
+public func testFuncPlot2() {
+    fplot({t:Float64 => sin(2.0 * t)}, {t:Float64 => cos(3.0 * t)}, -1.0, 1.0)
+    save("./tests/imgs/func_plot/func_plot2.svg", "svg")
+    clear()
+}
+
+public func testFuncPlot2_t() {
+    let t = linspace<Float64>(-1.0, 1.0, num: 500)
+    let y = t.apply({t:Float64 => sin(2.0 * acos(t) / 3.0)})
+    plot(t, y)
+    save("./tests/imgs/func_plot/func_plot2_t.svg", "svg")
+    clear()
+}
+
+public func testFuncPlot3() {
+    fplot({t:Float64 => exp(t)}, -3.0, 0.0, line_spec: "b")
+    hold(true)
+    fplot(cos, 0.0, 3.0, line_spec: "b")
+    hold(false)
+    grid(true)
+    save("./tests/imgs/func_plot/func_plot3.svg", "svg")
+    clear()
+}
+
+public func testFuncPlot4() {
+
+}
+
 
 public func testFuntionPlot(){
     testFuncPlot1()
+    testFuncPlot2()
+    testFuncPlot2_t()
+    testFuncPlot3()
+    testFuncPlot4()
 }
