@@ -58,6 +58,7 @@ import matplot.testSemiLogPlot
 import matplot.testBoxChart
 import matplot.testScatter3Plot
 import matplot.testFuntionPlot
+import matplot.testFunctionPlot3d
 
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -134,6 +135,7 @@ func main() {
   testBoxChart()
   testScatter3Plot()
   testFuntionPlot()
+  testFunctionPlot3d()
   print("* Test plotting functions over\n")
 
 

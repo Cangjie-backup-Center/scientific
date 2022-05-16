@@ -26,20 +26,9 @@ public func fplot(f: (Float64)->Float64, line_spec!:String = "") {
 public func fplot(fx: (Float64)->Float64, fy: (Float64)->Float64, start: Float64,
                     end: Float64, mesh_density!:Int64 = 500, line_spec!:String = "") {
     let t = linspace<Float64>(start, end, num: mesh_density)
-    for (i in 0..mesh_density) {
-        print(t[i])
-        print("\n")
-    }
     let x = t.apply(fx)
-    for (i in 0..mesh_density) {
-        print(x[i])
-        print("\n")
-    }
     let y = t.apply(fy)
-    for (i in 0..mesh_density) {
-        print(y[i])
-        print("\n")
-    }
+
     let handle = plot(x, y, line_spec: line_spec)
     return handle
 }
