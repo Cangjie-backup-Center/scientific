@@ -569,6 +569,17 @@ public func kron<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
   return res
 }
 
+
+public func sum<T>(a: Tensor<T>): T where T <: Float<T> {
+  var res = T.fromFloat(0.0)
+  for(i in 0..a.getSize()) {
+    res += a.get(i)
+  }
+
+  return res
+}
+
+
 public func matDotProd(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
   if(a.getDims() != b.getDims()) {
     throw IllegalArgumentException("Matrix matDotProd: dimension mismatch")

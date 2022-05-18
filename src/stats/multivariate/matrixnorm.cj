@@ -34,7 +34,7 @@ public func matrixNormLogPDF(x: Tensor<Float64>, mean: Tensor<Float64>, rowcov: 
         throw IllegalArgumentException("multiNormLogPDF: parameters dimensions incompatible.") 
     }
 
-    return log(multiNormPDF(x_flatten, mean_flatten, cov))
+    return log(matrixNormPDF(x, mean, rowcov, colcov))
 }
 
 public func testMatrixNorm() {

@@ -15,6 +15,7 @@ import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
 import stats.multivariate.testMatrixNorm
 import stats.multivariate.testWishart
+import stats.multivariate.testDirichlet
 import stats.summary.testSkew
 import stats.summary.testKurtosis
 import stats.random.*
@@ -64,7 +65,7 @@ import matplot.testFunctionPlot3d
 
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
-import stats.mcmc.hmc.testHmcLogistics
+// import stats.mcmc.hmc.testHmcLogistics
 import stats.mcmc.rwmc.testRwmcNorm
 import stats.mcmc.rwmc.testRwmcLinear
 import stats.mcmc.rwmc.testRwmcPoisson
@@ -107,6 +108,8 @@ func main() {
   testMultiNorm()
   testWishart()
   testMatrixNorm()
+  testDirichlet()
+
 
   print("* Test linear algebra\n")
   print("  + Test LAPACK functions\n")
@@ -149,7 +152,7 @@ func main() {
   print("  + Test HMC\n")
   testHmcNorm()
   testHmcLinear()
-  testHmcLogistics()
+  // testHmcLogistics()
   print("  + Test RWMC\n")
   testRwmcNorm()
   testRwmcLinear()
