@@ -400,7 +400,6 @@ public func matprod<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T
 
 public func scaprod(a: Float64, b: Tensor<Float64>): Tensor<Float64> {
 
-
   let r = b.getRows()
   let c = b.getCols()
   //let n = a.getCols()
@@ -470,6 +469,105 @@ public func eye(size: Int64): Tensor<Float64> {
   return res
 }
 
+public func diag<T>(a: Tensor<T>): Tensor<T> where T <: Float<T> {
+  if(!a.isVector()) {
+    throw IllegalArgumentException("diag: input not a tensor")
+  }
+
+  let n = a.getSize()
+  let res = Tensor<T>(n, n)
+
+  for(i in 0..n) {
+    res[(i,i)] = a[i]
+  }
+
+  return res
+}
+
+public func diag<T>(a: Array<T>): Tensor<T> where T <: Float<T> {
+
+  let n = a.size()
+  let res = Tensor<T>(n, n)
+
+  for(i in 0..n) {
+    res[(i,i)] = a[i]
+  }
+
+  return res
+}
+
+
+public func trace<T>(a: Tensor<T>): T where T <: Float<T> {
+  if(!a.isMatrix() || a.dims[0] != a.dims[1]) {
+    throw IllegalArgumentException("trace: dimension mismatch")
+  }
+  
+  let n = a.dims[0]
+  var res = T.fromFloat(0.0)
+  for(i in 0..n) {
+    res += a[(i, i)]
+  }
+
+  return res
+}
+
+/*
+ *  用于将矩阵展开，b=true按行展开，b=flase按列展开
+ */
+public func flatten<T>(a: Tensor<T>, order!: Bool = true): Tensor<T> where T <: Float<T> {
+  if(!a.isMatrix()) {
+    throw IllegalArgumentException("flatten: input not a matrix") 
+  }
+
+  let temp: Tensor<T>
+  let n = a.getSize()
+  let res = Tensor<T>(n)
+  let row = a.dims[0]
+  let col = a.dims[1]
+
+
+  if(order == true) {
+    for(i in 0..row) {
+      for(j in 0..col) {
+        res[i * col + j] = a[(i, j)]
+      }
+    }
+  } else {
+    for(j in 0..col) {
+      for(i in 0..row) {
+        res[j * row + i] = a[(i, j)]
+      }
+    }
+  }
+
+  return res
+}
+
+
+/*
+ * Compute the Kronecker product
+ */
+public func kron<T>(a: Tensor<T>, b: Tensor<T>): Tensor<T> where T <: Float<T> {
+  if(!a.isMatrix() || !b.isMatrix()) {
+    throw IllegalArgumentException("kron: input not a matrix") 
+  }
+  let row_a = a.dims[0]
+  let col_a = a.dims[1]
+  let row_b = b.dims[0]
+  let col_b = b.dims[1]
+
+  let row_res = row_a * row_b
+  let col_res = col_a * col_b
+
+  let res = Tensor<T>(row_res, col_res)
+  for(i in 0..row_res) {
+    for(j in 0..col_res) {
+      res[(i, j)] = a[(i / row_b, j / col_b)] * b[(i % row_b, j % col_b)]
+    }
+  }
+
+  return res
+}
 
 public func matDotProd(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
   if(a.getDims() != b.getDims()) {

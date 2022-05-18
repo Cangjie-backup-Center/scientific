@@ -15,6 +15,20 @@ public func gammaLog(rval: Float64): Float64 {
 } 
 
 /*
+ * log multigamma value
+ */
+public func multiGammaLog(rval: Float64, dim: Int64): Float64 {
+
+  let d = Float64(dim)
+  let res1 = d * (d - 1.0) / 4.0 * log(PI64) 
+  var res2 = 0.0
+  for(i in 0..dim) {
+    res2 += gammaLog(rval - Float64(i) / 2.0)
+  }
+  return res1 + res2
+} 
+
+/*
  * Probability density function for gamma distribution
  * 
  */
@@ -135,4 +149,8 @@ public func testGamma() {
   assertApproxEqual(gammaPPF(0.5, 4.0, 1.0), 3.672060748850897,    atol:1e-13)
   assertApproxEqual(gammaPPF(0.7, 4.0, 1.0), 4.762229096535917,    atol:1e-13)
   assertApproxEqual(gammaPPF(0.9, 4.0, 1.0), 6.680783068255865,    atol:1e-13)
+
+  assertApproxEqual(multiGammaLog(23.5, 10), 457.1766747829046,    atol:1e-6)
+  assertApproxEqual(multiGammaLog(10.0, 10), 107.44809807262865,   atol:1e-6)
+  assertApproxEqual(multiGammaLog(5.0,  10), 35.81035866069934,    atol:1e-6)
 }

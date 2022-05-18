@@ -1,8 +1,10 @@
-package stats.continuous
+package stats.multivariate
 
 import linear.*
 from std import math.*
 import utils.*
+import numbers.assertApproxEqual
+
 /*
  *  Probability density function.
  */
@@ -30,5 +32,36 @@ public func testMultiNorm() {
     let res = multiNormPDF(x, mean, cov)
     assertApproxEqual(res, 0.09653235263005393, atol:1e-6)
 
+
+    // let temp = Tensor.fromMatrix([[1.0]])
+    // for(i in 0..1) {
+    //     for(j in 0..1) {
+    //         print("${temp[(i, j)]}\n")
+    //     }
+    // }
+    let temp = Tensor.fromMatrix([[1.0, 2.0], [3.0, 4.0]])
+    let array1 = flatten(temp)
+    let array2 = flatten(temp, order: false)
+
+    for(i in 0..4) {
+        print("${array1[i]} ")
+    }
+    print("\n")
+
+    for(i in 0..4) {
+        print("${array2[i]} ")
+    }
+    print("\n")
+
+
+    let kron1 = Tensor.fromMatrix([[1.0, 2.0], [3.0, 1.0]])
+    let kron2 = Tensor.fromMatrix([[0.0, 3.0], [2.0, 1.0]])
+    let res_kron = kron(kron1, kron2)
+    for(i in 0..4) {
+        for(j in 0..4) {
+            print("${res_kron[(i ,j)]} ")
+        }
+        print("\n")
+    }
     return
 }
