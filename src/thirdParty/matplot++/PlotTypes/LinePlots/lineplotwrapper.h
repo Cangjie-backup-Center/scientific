@@ -17,6 +17,8 @@ matplot::axes_handle find_handle(matplot::axes_type* axes);
 
 class matplot::line* c_plot(double* x, size_t x_len, double* y, size_t y_len, char* line_spec);
 
+class matplot::line* c_fimplicit(double* x, double* y, double *z, size_t row, size_t col, char* line_spec);
+
 void c_hold(bool v);
 
 void c_show();

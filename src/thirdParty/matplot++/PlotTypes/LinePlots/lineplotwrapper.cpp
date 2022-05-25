@@ -33,6 +33,30 @@ class matplot::line* c_plot(double* x, size_t x_len, double* y, size_t y_len, ch
     return handle.get();
 }
 
+class matplot::line* c_fimplicit(double* x, double* y, double* z, size_t row, size_t col, char* line_spec) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    for (size_t i = 0; i < row; i++) {
+        vector<double> row_x(x + i * col, x + (i + 1) * col);
+        vec_x.push_back(row_x);
+        vector<double> row_y(y + i * col, y + (i + 1) * col);
+        vec_y.push_back(row_y);
+        vector<double> row_z(z + i * col, z + (i + 1) * col);
+        vec_z.push_back(row_z);
+    }
+    auto c = contourc(vec_x, vec_y, vec_z, vector<double>{0.});
+    if (!c.empty()) {
+        auto handle = plot(c[0].first, c[0].second, line_spec);
+        line_handles.push_back(handle);
+        return handle.get();
+    } else {
+        auto handle = plot(vector_1d{0.}, vector_1d{0.}, line_spec);
+        line_handles.push_back(handle);
+        return handle.get();
+    }
+}
+
 void c_hold(bool v) { hold(v); }
 
 void c_show() { show(); }

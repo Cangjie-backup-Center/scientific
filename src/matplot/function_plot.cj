@@ -6,7 +6,8 @@ import numbers.Number
 import linear.Tensor
 import linear.linspace
 
-// TODO: how to use cpp api directly?
+/* x, y and z are pointers. Return pointer to matplot::line. */
+foreign func c_fimplicit(x: Int64, y: Int64, z: Int64, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
 
 public func fplot(f: (Float64)->Float64, start: Float64, end: Float64,
                 mesh_density!:Int64 = 500, line_spec!:String = "") {
@@ -30,6 +31,30 @@ public func fplot(fx: (Float64)->Float64, fy: (Float64)->Float64, start: Float64
     let y = t.apply(fy)
 
     let handle = plot(x, y, line_spec: line_spec)
+    return handle
+}
+
+public func fimplicit(f: (Float64, Float64)->Float64, startx!:Float64 = -5.0, endx!:Float64 = 5.0,
+                      starty!:Float64 = -5.0, endy!:Float64 = 5.0, mesh_density!:Int64 = 100,
+                      line_spec!:String = "") {
+    let x = linspace<Float64>(startx, endx, num: mesh_density)
+    let y = linspace<Float64>(starty, endy, num: mesh_density)
+    let row = x.getSize()
+    let col = y.getSize()
+    let X = Tensor<Float64>(row, col)
+    let Y = Tensor<Float64>(row, col)
+    let Z = Tensor<Float64>(row, col)
+    // Compute meshgrid
+    for (i in 0..row) {
+        for (j in 0..col) {
+            X[(i,j)] = x[j]
+            Y[(i,j)] = y[i]
+            Z[(i,j)] = f(x[j], y[i])
+        }
+    }
+    print("${row}\n")
+    print("${col}\n")
+    let handle = unsafe { c_fimplicit(X.ptr, Y.ptr, Z.ptr, row, col, CString(line_spec)) }
     return handle
 }
 
@@ -69,11 +94,20 @@ public func testFuncPlot4() {
 
 }
 
-
 public func testFuntionPlot(){
     testFuncPlot1()
     testFuncPlot2()
     testFuncPlot2_t()
     testFuncPlot3()
     testFuncPlot4()
+}
+
+public func testFImplicitPlot1() {
+    fimplicit({x:Float64, y:Float64 => pow(x, 2.0) - pow(y, 2.0) - 1.0})
+    save("./tests/imgs/fimplicit_plot/fimplicit_plot1.svg", "svg")
+    clear()
+}
+
+public func testFImplicitPlot() {
+    testFImplicitPlot1()
 }
