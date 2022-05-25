@@ -426,4 +426,3 @@ public func testNumbers() {
   assertEqual(d6, Float64(1.23456789))
   unsafe { free(ptr6) }
 }
-/home/bohua/Projects/scientific/src/thirdParty/solib
