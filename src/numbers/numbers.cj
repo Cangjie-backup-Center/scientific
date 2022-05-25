@@ -366,42 +366,6 @@ public func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit wh
   }
 }
 
-/*
- * Testing functions.
- * The tensor library will provide better versions of sum and product.
- */
-public func sum<T>(a: Array<T>): T where T <: Integer<T> {
-  var res = T.fromInt(0)
-  for (val in a) {
-    res = res + val
-  }
-  return res
-}
-
-public func sum<T>(a: Array<T>): T where T <: Float<T> {
-  var res = T.fromFloat(0.0)
-  for (val in a) {
-    res = res + val
-  }
-  return res
-}
-
-public func product<T>(a: Array<T>): T where T <: Integer<T> {
-  var res = T.fromInt(1)
-  for (val in a) {
-    res = res * val
-  }
-  return res
-}
-
-public func product<T>(a: Array<T>): T where T <: Float<T> {
-  var res = T.fromFloat(1.0)
-  for (val in a) {
-    res = res * val
-  }
-  return res
-}
-
 public func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(0.0)
   for (val in a) {
@@ -417,14 +381,6 @@ public func testNumbers() {
   let a2 = Array<Int64>([1, 2, 3, 4])
   let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])
   let a4 = Array<Float64>([1.0, 2.0, 3.0, 4.0])
-  assertEqual(sum(a1), Int32(10))
-  assertEqual(sum(a2), Int64(10))
-  assertApproxEqual(sum(a3), Float32(10.0))
-  assertApproxEqual(sum(a4), Float64(10.0))
-  assertEqual(product(a1), Int32(24))
-  assertEqual(product(a2), Int64(24))
-  assertApproxEqual(product(a3), Float32(24.0))
-  assertApproxEqual(product(a4), Float64(24.0))
   assertApproxEqual(sqrtsum(a3), Float32(6.14626), atol:Float32(1e-5))
   assertApproxEqual(sqrtsum(a4), Float64(6.14626), atol:1e-5)
 
@@ -470,3 +426,4 @@ public func testNumbers() {
   assertEqual(d6, Float64(1.23456789))
   unsafe { free(ptr6) }
 }
+/home/bohua/Projects/scientific/src/thirdParty/solib
