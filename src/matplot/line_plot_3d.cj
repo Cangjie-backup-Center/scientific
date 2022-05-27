@@ -3,7 +3,7 @@ package matplot
 from std import ffi.c.*
 from std import math.*
 import numbers.Number
-import linear.Tensor
+import linear.Vector
 import linear.linspace
 
 foreign func c_plot3(x: Int64, x_len: Int64, y: Int64, y_len: Int64,
@@ -18,14 +18,14 @@ foreign func c_axes_box(axes: Int64, c_box: Bool): Unit
 foreign func c_grid(v: Bool): Unit
 foreign func c_axes_grid(axes: Int64, v: Bool): Unit
 
-public func plot3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, line_spec!:String = ""): Line {
+public func plot3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_plot3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
-public func plot3(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, 
-                    line_spec!:String = ""): Line {
+public func plot3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, 
+                  line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_axes_plot3(axes.ptr, x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
@@ -171,7 +171,7 @@ public func testPlot3d9() {
     let yt = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
     let zt = t.apply(cos)
     let p = plot3(xt, yt, zt, line_spec: "-o")
-    p.marker_indices(Tensor<Int64>.fromList([200]))
+    p.marker_indices(Vector<Int64>.fromList([200]))
     save("./tests/imgs/line_plot_3d/plot3d_9.svg", "svg")
     clear()
 }

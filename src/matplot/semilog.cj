@@ -3,20 +3,20 @@ package matplot
 from std import ffi.c.*
 from std import math.*
 import numbers.Number
-import linear.Tensor
+import linear.Vector
 import linear.linspace
 
 foreign func c_semilogx(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
 
 foreign func c_semilogy(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
 
-public func semilogx(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+public func semilogx(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_semilogx(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
-public func semilogy(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+public func semilogy(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_semilogy(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)

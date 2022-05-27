@@ -17,7 +17,7 @@ import stats.mcmc.*
 // import stats.mcmc.readDataIris
 
 public interface Likelihood {
-    func eval(param1: Float64, param2: Float64, param3: Float64, data: Tensor<Float64>): Float64
+    func eval(param1: Float64, param2: Float64, param3: Float64, data: Vector<Float64>): Float64
 }
 
 class McmcModule<T> where T <: Likelihood {
@@ -41,7 +41,7 @@ class McmcModule<T> where T <: Likelihood {
     }
 
     @differentiable[except: [this, data, n]]
-    func logDensity(param1: Float64, param2: Float64, param3: Float64, data: Array<Tensor<Float64>>, n: Int64): Float64 {
+    func logDensity(param1: Float64, param2: Float64, param3: Float64, data: Array<Vector<Float64>>, n: Int64): Float64 {
         let n = Float64(n)  // Compiler crashes if this is replaced by data.size()
         var res: Float64 = 0.0
 
@@ -59,13 +59,13 @@ class McmcModule<T> where T <: Likelihood {
         return res
     }
 
-    public func logDensity(params: Tensor<Float64>, data: Array<Tensor<Float64>>): Float64 {
+    public func logDensity(params: Vector<Float64>, data: Array<Vector<Float64>>): Float64 {
         return this.logDensity(params[0], params[1], params[2], data, data.size())
     }
 
-    public func gradLogDensity(params: Tensor<Float64>, data: Array<Tensor<Float64>>): Tensor<Float64> {
+    public func gradLogDensity(params: Vector<Float64>, data: Array<Vector<Float64>>): Vector<Float64> {
         let vals = grad(logDensity<T>, (params[0], params[1], params[2], data, data.size(), this))
-        var grad_out = Tensor<Float64>(3)
+        var grad_out = Vector<Float64>(3)
         grad_out[0] = vals[0]
         grad_out[1] = vals[1]
         grad_out[2] = vals[2]
@@ -74,7 +74,7 @@ class McmcModule<T> where T <: Likelihood {
 }
 
 @differentiable[except: [data, n, module]]
-func logDensity<T>(param1: Float64, param2: Float64, param3: Float64, data: Array<Tensor<Float64>>, n: Int64, module: McmcModule<T>) where T <: Likelihood {
+func logDensity<T>(param1: Float64, param2: Float64, param3: Float64, data: Array<Vector<Float64>>, n: Int64, module: McmcModule<T>) where T <: Likelihood {
     return module.logDensity(param1, param2, param3, data, n)
 }
 
@@ -92,7 +92,7 @@ class ModuleParams {
     }
 }
 
-func printTensor(s: String, v: Tensor<Float64>) {
+func printTensor(s: String, v: Vector<Float64>) {
      print("${s} ")
      for (i in 0..v.getSize()) {
      	 print("${v[i]} ")
@@ -102,11 +102,11 @@ func printTensor(s: String, v: Tensor<Float64>) {
 
 class McmcSample<T> where T <: Likelihood {
     var module: McmcModule<T>
-    var init_val: Tensor<Float64>
-    var input_data: Array<Tensor<Float64>>
+    var init_val: Vector<Float64>
+    var input_data: Array<Vector<Float64>>
     var mcmc_params: ModuleParams
 
-    init(module: McmcModule<T>, init_val: Tensor<Float64>, input_data: Array<Tensor<Float64>>, mcmc_params: ModuleParams) {
+    init(module: McmcModule<T>, init_val: Vector<Float64>, input_data: Array<Vector<Float64>>, mcmc_params: ModuleParams) {
         this.module = module
         this.init_val = init_val
         this.input_data = input_data
@@ -114,25 +114,25 @@ class McmcSample<T> where T <: Likelihood {
     }
 
     //采样过程
-    func run(r: Random): Tensor<Float64> {
+    func run(r: Random): Matrix<Float64> {
         //初始参数的数量
         var n_params = this.init_val.getSize()
 
         //设置pre_matrix，暂时设为单位矩阵
-        var pre_matrix: Tensor<Float64> = eye(n_params)
-        var inv_pre_matrix: Tensor<Float64> = eye(n_params)
+        var pre_matrix: Matrix<Float64> = eye(n_params)
+        var inv_pre_matrix: Matrix<Float64> = eye(n_params)
 
         //记录accept的数量
         var n_accept: Int64 = 0
 
         //返回采样记录
-        var draws: Tensor<Float64> = Tensor<Float64>(this.mcmc_params.draws, n_params)
+        var draws: Matrix<Float64> = Matrix<Float64>(this.mcmc_params.draws, n_params)
 
         //当前采样
-        var current_draw: Tensor<Float64> = init_val
-        var new_draw: Tensor<Float64> = init_val
+        var current_draw: Vector<Float64> = init_val
+        var new_draw: Vector<Float64> = init_val
 
-        var new_mntm:Tensor<Float64> = Tensor<Float64>(n_params)  
+        var new_mntm: Vector<Float64> = Vector<Float64>(n_params)  
 
         let n_draws = mcmc_params.draws //采样数量
         let n_warmup = mcmc_params.warmup
@@ -148,32 +148,32 @@ class McmcSample<T> where T <: Likelihood {
 
 
         for(i in 0..(n_draws + n_warmup)) {
-            new_mntm = matprod(pre_matrix, randn(r, n_params, 0.0, 1.0).toMatrix()).toTensor()   // SAMPLE RANDOM MOMENTUM new_mntm
+            new_mntm = matprod(pre_matrix, randn(r, n_params, 0.0, 1.0))   // SAMPLE RANDOM MOMENTUM new_mntm
 	    // printTensor("start_mntm", new_mntm)
-            prev_K = matDotProd(new_mntm.toMatrix(), matprod(inv_pre_matrix, new_mntm.toMatrix())) / 2.0
+            prev_K = dotProd(new_mntm, matprod(inv_pre_matrix, new_mntm)) / 2.0
             new_draw = current_draw
             // print("${i} ")
     	    // printTensor("start_draw", new_draw)
 
             for(j in 0..steps) {
                 var grad_out = module.gradLogDensity(new_draw, this.input_data)
-                new_mntm = tensorAdd(new_mntm, scaprod(scale / 2.0, grad_out.toMatrix()).toTensor())
+                new_mntm = new_mntm + scaprod(scale / 2.0, grad_out)
 
 		// printTensor("new_mntm", new_mntm)
 
                 // new_draw += scaprod(scale, matprod(inv_pre_matrix, new_mntm)).toTensor()
-                new_draw = tensorAdd(new_draw, scaprod(scale, new_mntm.toMatrix()).toTensor())
+                new_draw = new_draw + scaprod(scale, new_mntm)
 		// printTensor("new_draw", new_draw)
 
                 grad_out = module.gradLogDensity(new_draw, this.input_data)
-                new_mntm = tensorAdd(new_mntm, scaprod(scale / 2.0, grad_out.toMatrix()).toTensor())
+                new_mntm = new_mntm + scaprod(scale / 2.0, grad_out)
 		// printTensor("new_mntm2", new_mntm)
             }
 
             // prop_U = -target_prob(new_draw[0], new_draw[1], data, module) //求prop势能U
             prop_U = -module.logDensity(new_draw, this.input_data) //求prop势能U
 
-            prop_K =  matDotProd(new_mntm.toMatrix(), matprod(inv_pre_matrix, new_mntm.toMatrix())) / 2.0
+            prop_K =  dotProd(new_mntm, matprod(inv_pre_matrix, new_mntm)) / 2.0
 
 
             var alpha:Float64 = uniformSample(r)
@@ -204,7 +204,7 @@ class McmcSample<T> where T <: Likelihood {
 
 record NormLikelihood <: Likelihood {
     @differentiable[except: [this, x]]
-    public func eval(param1: Float64, param2: Float64, param3: Float64, x: Tensor<Float64>): Float64 {
+    public func eval(param1: Float64, param2: Float64, param3: Float64, x: Vector<Float64>): Float64 {
         return NormalMcmcDist.staticLogDensity(x[0], param1, param2)
     }
 }
@@ -218,10 +218,10 @@ public func testHmcNorm() {
     let sigma: Float64 = 1.0
 
     // Generate input data: normal distribution with mean 2.0 and std 1.0.
-    let input_data_tensor: Tensor<Float64> = randn(r, N, mu, sigma).toMatrix()
-    let input_data = Array<Tensor<Float64>>(N, item: Tensor<Float64>(1))
+    let input_data_tensor: Matrix<Float64> = randn(r, N, mu, sigma).toMatrix()
+    let input_data = Array<Vector<Float64>>(N, item: Vector<Float64>(1))
     for (i in 0..N) {
-        input_data[i] = Tensor<Float64>(1)  // Construct separate tensor for each i
+        input_data[i] = Vector<Float64>(1)  // Construct separate tensor for each i
         input_data[i][0] =  input_data_tensor[(i, 0)]
     }
 
@@ -248,13 +248,13 @@ public func testHmcNorm() {
     var module: McmcModule<NormLikelihood> = McmcModule<NormLikelihood>(pre_1, pre_2, pre_3, ll)
 
     // Initial value of the random walk.
-    var init_val: Tensor<Float64> = Tensor.fromList([4.0, 1.5, 0.0])
+    var init_val: Vector<Float64> = Vector.fromList([4.0, 1.5, 0.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)
 
     // Run the HMC algorithm.
-    var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
+    var draws_out: Matrix<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
     plotTrace(draws_out, "hmc/norm")
 
@@ -264,7 +264,7 @@ public func testHmcNorm() {
 
 record LinearLikelihood <: Likelihood {
     @differentiable [except: [this, x]]
-    public func eval(param1: Float64, param2: Float64, param3: Float64, x: Tensor<Float64>) {
+    public func eval(param1: Float64, param2: Float64, param3: Float64, x: Vector<Float64>) {
         return NormalMcmcDist.staticLogDensity(x[1], param1 + param2 * x[0], param3)
     }
 }
@@ -279,9 +279,9 @@ public func testHmcLinear() {
     let r = Random()
     r.setSeed(10)
 
-    var input_data: Array<Tensor<Float64>> = Array<Tensor<Float64>>(N, item: Tensor<Float64>(2))
+    var input_data: Array<Vector<Float64>> = Array<Vector<Float64>>(N, item: Vector<Float64>(2))
     for (i in 0..N) {
-        input_data[i] = Tensor<Float64>(2)  // Construct separate tensor for each i
+        input_data[i] = Vector<Float64>(2)  // Construct separate tensor for each i
         input_data[i][0] =  nextUniformFloat64(r, 0.0, 4.0)
         input_data[i][1] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i][0], tau_true)
     }
@@ -312,7 +312,7 @@ public func testHmcLinear() {
 
     
     //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
-    var init_val: Tensor<Float64> = Tensor.fromList([0.0, 1.0, 2.0])
+    var init_val: Vector<Float64> = Vector.fromList([0.0, 1.0, 2.0])
 
     // This test shows the gradient with respect to prior is not actually computed.
     let prior_grad = grad(logDensity<LinearLikelihood>, (-2.0, 1.0, 1.0, input_data, 0, module))
@@ -321,7 +321,7 @@ public func testHmcLinear() {
     var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)
 
     let time_pre = Time.now()
-    var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
+    var draws_out: Matrix<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
     print("hmc linear sample cost time(s): ${Time.since(time_pre).seconds()}\n")
 

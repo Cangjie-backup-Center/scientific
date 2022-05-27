@@ -3,7 +3,8 @@ package matplot
 from std import ffi.c.*
 from std import math.*
 import numbers.Number
-import linear.Tensor
+import linear.Vector
+import linear.Matrix
 import linear.linspace
 import linear.logspace
 
@@ -16,35 +17,32 @@ foreign func c_axes_loglog(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len:
 
 foreign func c_axis_range(x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64): Unit
 
-public func loglog(x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+public func loglog(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_loglog(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
-public func loglog(x1: Tensor<Float64>, y1: Tensor<Float64>, x2: Tensor<Float64>,
-                   y2: Tensor<Float64>, line_spec!:String = "") {
+public func loglog(x1: Vector<Float64>, y1: Vector<Float64>, x2: Vector<Float64>,
+                   y2: Vector<Float64>, line_spec!:String = "") {
     let size1 = x1.getSize()
     let size2 = x2.getSize()
     unsafe { c_loglog_2(x1.ptr, y1.ptr, size1, x2.ptr, y2.ptr, size2, CString(line_spec)) }
 }
 
 //TODO: how to return many handles?
-public func loglog(y: Tensor<Float64>, line_spec!:String = "") {
-    if (y.isVector()) {
-        let size = y.getSize()
-        unsafe { c_loglog_1(y.ptr, size, CString(line_spec)) }
-    } else if (y.isMatrix()) {
-        let row = y.getRows()
-        let col = y.getCols()
-        unsafe { c_loglog_2d(y.ptr, row, col, CString(line_spec)) }
-    } else {
-        throw IllegalArgumentException("input must be a vector or matrix.")
-    }
-
+public func loglog(y: Vector<Float64>, line_spec!:String = "") {
+    let size = y.getSize()
+    unsafe { c_loglog_1(y.ptr, size, CString(line_spec)) }
 }
 
-public func loglog(axes: AxesType, x: Tensor<Float64>, y: Tensor<Float64>, line_spec!:String = ""): Line {
+public func loglog(y: Matrix<Float64>, line_spec!:String = "") {
+    let row = y.getRows()
+    let col = y.getCols()
+    unsafe { c_loglog_2d(y.ptr, row, col, CString(line_spec)) }
+}
+
+public func loglog(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()
     let handle = unsafe { c_axes_loglog(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
@@ -90,7 +88,7 @@ public func testLogLogPlot3() {
     let y = x.apply({t => 5.0 + 3.0 * sin(t)})
 
     loglog(x, y)
-    yticks(Tensor<Float64>.fromList([3.0, 4.0, 5.0, 6.0, 7.0]))
+    yticks(Vector<Float64>.fromList([3.0, 4.0, 5.0, 6.0, 7.0]))
     xlabel("x")
     ylabel("5+3 sin(x)")
 
@@ -132,7 +130,7 @@ public func testLogLogPlot5() {
 public func testLogLogPlot6() {
     print("    - testLogLogPlot6\n")
 
-    let y = Tensor<Float64>.fromList([0.001, 0.01, 0.1, 1.0, 10.0, 100.0])
+    let y = Vector<Float64>.fromList([0.001, 0.01, 0.1, 1.0, 10.0, 100.0])
     loglog(y)
 
     save("./tests/imgs/loglog_plot/loglog_6.svg", "svg")
@@ -145,7 +143,7 @@ public func testLogLogPlot7() {
     let y_list = [[0.001, 0.01, 0.1, 1.0, 10.0],
                 [0.01, 0.1, 1.0, 10.0, 100.0],
                 [0.1, 1.0, 10.0, 100.0, 1000.0]]
-    let Y = Tensor<Float64>.fromMatrix(y_list)
+    let Y = Matrix<Float64>.fromMatrix(y_list)
     loglog(Y)
 
     save("./tests/imgs/loglog_plot/loglog_7.svg", "svg")

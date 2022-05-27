@@ -3,7 +3,8 @@ package matplot
 from std import ffi.c.*
 from std import math.*
 import numbers.Number
-import linear.Tensor
+import linear.Vector
+import linear.Matrix
 import linear.randn
 
 foreign func c_boxplot(x: Int64, x_len: Int64): CPointer<Unit>
@@ -37,24 +38,22 @@ public enum BoxStyleOption {
     }
 }
 
-public func boxplot(x: Tensor<Float64>) {
-    if (x.isVector()) {
-        let size = x.getSize()
-        let handle = unsafe { c_boxplot(x.ptr, size) }
-        return BoxChart(handle)
-    } else if (x.isMatrix()) {
-        let row = x.getRows()
-        let col = x.getCols()
-        let handle = unsafe { c_boxplot_2d(x.ptr, row, col) }
-        return BoxChart(handle)
-    } else {
-        throw IllegalArgumentException("hist: input must be a vector.")
-    }
+public func boxplot(x: Vector<Float64>) {
+    let size = x.getSize()
+    let handle = unsafe { c_boxplot(x.ptr, size) }
+    return BoxChart(handle)
+}
+
+public func boxplot(x: Matrix<Float64>) {
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_boxplot_2d(x.ptr, row, col) }
+    return BoxChart(handle)
 }
 
 public func testBox1() {
     print("    - testBox1\n")
-    let mpg = Tensor<Float64>.fromList([18.0, 15.0, 18.0, 16.0, 17.0, 
+    let mpg = Vector<Float64>.fromList([18.0, 15.0, 18.0, 16.0, 17.0, 
         15.0, 14.0, 14.0, 14.0, 15.0, 15.0, 14.0,
         15.0,   14.0,   24.0,   22.0, 18.0, 21.0, 27.0, 26.0,   25.0, 24.0, 25.0,   26.0,
         21.0,   10.0,   10.0,   11.0, 9.0,  28.0,   25.0, 25.0,   26.0, 27.0, 17.5, 16.0,

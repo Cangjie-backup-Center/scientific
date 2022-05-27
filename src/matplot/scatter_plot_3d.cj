@@ -3,7 +3,7 @@ package matplot
 from std import ffi.c.*
 from std import math.*
 import numbers.Number
-import linear.Tensor
+import linear.Vector
 import linear.linspace
 import stats.random.*
 
@@ -13,13 +13,13 @@ foreign func c_scatter3(x: Int64, x_len: Int64, y: Int64, y_len: Int64, z: Int64
 foreign func c_scatter3_with_size(x: Int64, y: Int64, z: Int64, size: Int64, len: Int64,
                                 line_spec: CString): CPointer<Unit>
 
-func scatter3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, line_spec!:String = "") {
+func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = "") {
     let size = x.getSize()
     let handle = unsafe { c_scatter3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
-func scatter3(x: Tensor<Float64>, y: Tensor<Float64>, z: Tensor<Float64>, sz: Tensor<Float64>,
+func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Vector<Float64>,
             line_spec!:String = "") {
     let size = x.getSize()
     let handle = unsafe { c_scatter3_with_size(x.ptr, y.ptr, z.ptr, sz.ptr, size, CString(line_spec)) }

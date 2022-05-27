@@ -14,9 +14,9 @@ class McmcModule {
     var pre: Array<McmcDist>
 
     // Likelihood function
-    var ll: (Tensor<Float64>, Tensor<Float64>) -> Float64
+    var ll: (Vector<Float64>, Vector<Float64>) -> Float64
 
-    init(a: Array<McmcDist>, b: (Tensor<Float64>, Tensor<Float64>) -> Float64) {
+    init(a: Array<McmcDist>, b: (Vector<Float64>, Vector<Float64>) -> Float64) {
         this.pre = a
         this.ll = b
     }
@@ -33,7 +33,7 @@ class ModuleParams {
     var scale = 0.5
 
     // Covariance matrix
-    var cov_mat: Tensor<Float64>
+    var cov_mat: Matrix<Float64>
 
     init(draws: Int64, warmup: Int64, scale: Float64, n: Int64) {
         this.draws = draws
@@ -42,8 +42,8 @@ class ModuleParams {
         this.cov_mat = eye(n)
     }
 
-    init(draws: Int64, warmup: Int64, scale: Float64, cov_mat: Tensor<Float64>) {
-        if (cov_mat.dims.size() != 2 || cov_mat.dims[0] != cov_mat.dims[1]) {
+    init(draws: Int64, warmup: Int64, scale: Float64, cov_mat: Matrix<Float64>) {
+        if (cov_mat.getRows() != cov_mat.getCols()) {
             throw IllegalArgumentException("ModuleParams init: cov_mat size illegal.")
         }
         this.draws = draws
@@ -54,10 +54,10 @@ class ModuleParams {
 }
 
 
-func likelihood_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModule): Float64 {
+func likelihood_dens(params: Vector<Float64>, data: Matrix<Float64>, module: McmcModule): Float64 {
 
     // let params = Tensor.fromList([mu, std])
-    let x: Tensor<Float64> = data
+    let x: Matrix<Float64> = data
     let n = x.getRows()
     var res: Float64 = 0.0
     // print("ll- rows: ${n}\n")
@@ -66,7 +66,7 @@ func likelihood_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: Mcm
     while(i < n) {
         i += 1
         // var temp = NormalMcmcDist.staticDensity(x.subtensor(Int64(i))[1], stopGradient<Float64>(param1) + stopGradient<Float64>(param2) * x.subtensor(Int64(i))[0], stopGradient<Float64>(param3))
-        var temp = module.ll(x.subtensor(i), params)
+        var temp = module.ll(x[i], params)
         // print("ll-temp: ${temp}\n")
         if(temp < 0.000001) {
             temp = 0.000001
@@ -80,7 +80,7 @@ func likelihood_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: Mcm
 
 
 //计算先验密度函数
-func prior_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModule): Float64 {
+func prior_dens(params: Vector<Float64>, data: Matrix<Float64>, module: McmcModule): Float64 {
 
     let pre: Array<McmcDist> = module.pre
     var res: Float64 = 0.0
@@ -105,7 +105,7 @@ func prior_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModu
 }
 
 //后验密度函数的log
-func log_target_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: McmcModule): Float64 {
+func log_target_dens(params: Vector<Float64>, data: Matrix<Float64>, module: McmcModule): Float64 {
 
     // return likelihood_dens(params[0], params[1], data, module) + prior_dens(params, data, module)
     return likelihood_dens(params, data, module) + prior_dens(params, data, module)
@@ -116,11 +116,11 @@ func log_target_dens(params: Tensor<Float64>, data: Tensor<Float64>, module: Mcm
 class McmcSample {
 
     var module: McmcModule
-    var init_val: Tensor<Float64>
-    var input_data: Tensor<Float64>
+    var init_val: Vector<Float64>
+    var input_data: Matrix<Float64>
     var mcmc_params: ModuleParams
 
-    init(module: McmcModule, init_val: Tensor<Float64>, input_data: Tensor<Float64>, mcmc_params: ModuleParams) {
+    init(module: McmcModule, init_val: Vector<Float64>, input_data: Matrix<Float64>, mcmc_params: ModuleParams) {
         this.module = module
         this.init_val = init_val
         this.input_data = input_data
@@ -128,7 +128,7 @@ class McmcSample {
     }
 
     //采样过程
-    static func rwmc_run(init_val: Tensor<Float64>, target_prob: (Tensor<Float64>, Tensor<Float64>, McmcModule) -> Float64, data: Tensor<Float64>, module: McmcModule, mcmc_params: ModuleParams, r: Random): Tensor<Float64> {
+    static func rwmc_run(init_val: Vector<Float64>, target_prob: (Vector<Float64>, Matrix<Float64>, McmcModule) -> Float64, data: Matrix<Float64>, module: McmcModule, mcmc_params: ModuleParams, r: Random): Matrix<Float64> {
         //初始参数的数量
         var n_params = init_val.getSize()
 
@@ -139,7 +139,7 @@ class McmcSample {
         // print("\n")
 
         //设置cov_matrix
-        var cov_matrix: Tensor<Float64> = mcmc_params.cov_mat
+        var cov_matrix: Matrix<Float64> = mcmc_params.cov_mat
 
         //记录accept的数量
         var n_accept: Int64 = 0
@@ -147,11 +147,11 @@ class McmcSample {
 
         // print("draws pre.....\n")
         //返回采样记录
-        var draws: Tensor<Float64> = Tensor<Float64>(mcmc_params.draws, n_params)
+        var draws: Matrix<Float64> = Matrix<Float64>(mcmc_params.draws, n_params)
 
         //当前采样
-        var current_draw: Tensor<Float64> = init_val
-        var new_draw: Tensor<Float64> = init_val
+        var current_draw: Vector<Float64> = init_val
+        var new_draw: Vector<Float64> = init_val
 
         let n_draws = mcmc_params.draws //采样数量
         let n_warmup = mcmc_params.warmup
@@ -168,11 +168,11 @@ class McmcSample {
         var new_llv = current_llv
 
         // print("cov_mat pre......\n")
-        let cov_mat: Tensor<Float64> = scaprod(mcmc_params.scale, mcmc_params.cov_mat)
+        let cov_mat: Matrix<Float64> = scaprod(mcmc_params.scale, mcmc_params.cov_mat)
 
         for (i in 0..(n_draws + n_warmup)) {
             // print("new_draw pre......\n")
-            new_draw = tensorAdd(current_draw, matprod(cov_mat, randn(r, n_params, 0.0, 1.0).toMatrix()).toTensor())
+            new_draw = current_draw + matprod(cov_mat, randn(r, n_params, 0.0, 1.0))
 
             // print("new_llv pre......\n")
             new_llv = target_prob(new_draw, data, module)
@@ -201,7 +201,7 @@ class McmcSample {
 
     }
 
-    func run(r: Random): Tensor<Float64> {
+    func run(r: Random): Matrix<Float64> {
         return rwmc_run(this.init_val, log_target_dens, this.input_data, this.module, this.mcmc_params, r)
     }
 }
@@ -216,36 +216,36 @@ public func testRwmcNorm() {
     let sigma: Float64 = 1.0
 
     // Generate input data: normal distribution with mean 2.0 and std 1.0.
-    let input_data: Tensor<Float64> = randn(r, n_data, mu, sigma).toMatrix()
+    let input_data: Matrix<Float64> = randn(r, n_data, mu, sigma).toMatrix()
 
     // Plot input data.
-    hist(input_data.transpose().subtensor(0))
+    hist(input_data.transpose()[0])
     save("./tests/imgs/mcmc/rwmc/norm/data.svg", "svg")
     clear()
 
     // Prior for mean: normal distribution with mean 2.0 and std 1.0
-    var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([2.0, 1.0]))
+    var pre_1: McmcDist = NormalMcmcDist(Vector.fromList([2.0, 1.0]))
 
     // Prior for std: gamma distribution with alpha 2.0 and beta 1.0
-    var pre_2: McmcDist = GammaMcmcDist(Tensor.fromList([2.0, 1.0]))
+    var pre_2: McmcDist = GammaMcmcDist(Vector.fromList([2.0, 1.0]))
 
     // Likelihood function: given data x and current parameters, the
     // likelihood is given by the pdf of normal distribution with params
     // at value x.
-    var ll = { x: Tensor<Float64>, params: Tensor<Float64> =>
+    var ll = { x: Vector<Float64>, params: Vector<Float64> =>
                   return NormalMcmcDist.staticDensity(x[0], params[0], params[1]) }
 
     // Construct module from prior distributions and likelihood function.
     var module: McmcModule = McmcModule( [pre_1, pre_2], ll)
 
     // Initial value of the random walk.
-    var init_val: Tensor<Float64> = Tensor.fromList([4.0, 1.0])
+    var init_val: Vector<Float64> = Vector.fromList([4.0, 1.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 2)
 
     // Run the Metropolis algorithm.
-    var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
+    var draws_out: Matrix<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
     plotTrace(draws_out, "rwmc/norm")
 
@@ -264,45 +264,45 @@ public func testRwmcLinear() {
     let tau_true = 0.5
 
     // Generate input data: y = -2.0 * x + 3.0 + err
-    var input_data: Tensor<Float64> = Tensor<Float64>(N, 2)
+    var input_data: Matrix<Float64> = Matrix<Float64>(N, 2)
     for (i in 0..N) {
         input_data[(i, 0)] = nextUniformFloat64(r, 0.0, 4.0)
         input_data[(i, 1)] = normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[(i, 0)], tau_true)
     }
 
-    var x: Tensor<Float64> = input_data.transpose().subtensor(0)
-    var y: Tensor<Float64> = input_data.transpose().subtensor(1)
+    var x: Vector<Float64> = input_data.transpose()[0]
+    var y: Vector<Float64> = input_data.transpose()[1]
     plot(x, y, line_spec: "Point")
     save("./tests/imgs/mcmc/rwmc/linear/data.svg", "svg")
     clear()
 
     // Intercept is a normal distribution with mean 0.0 and std 1.0
-    var pre_1: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))
+    var pre_1: McmcDist = NormalMcmcDist(Vector.fromList([0.0, 1.0]))
 
     // Slope is a normal distribution with mean 0.0 and std 1.0
-    var pre_2: McmcDist = NormalMcmcDist(Tensor.fromList([0.0, 1.0]))
+    var pre_2: McmcDist = NormalMcmcDist(Vector.fromList([0.0, 1.0]))
 
     // Standard deviation of random error is a Gamma distribution with
     // alpha 2.0 and beta 1.0
-    var pre_3: McmcDist = GammaMcmcDist(Tensor.fromList([2.0, 1.0]))
+    var pre_3: McmcDist = GammaMcmcDist(Vector.fromList([2.0, 1.0]))
 
     // Likelihood function: compute the likelihood of x[1] if the
     // model is intercept + slope * x[0] + err.
-    var ll: (Tensor<Float64>, Tensor<Float64>) -> Float64 =
-        { x: Tensor<Float64>, params: Tensor<Float64> =>
-             return NormalMcmcDist.staticDensity(x[1], Tensor.fromList([params[0] + params[1] * x[0], params[2]])) }
+    var ll: (Vector<Float64>, Vector<Float64>) -> Float64 =
+        { x: Vector<Float64>, params: Vector<Float64> =>
+             return NormalMcmcDist.staticDensity(x[1], Vector.fromList([params[0] + params[1] * x[0], params[2]])) }
 
     // Construct module from priors and likelihood function.
     var module: McmcModule = McmcModule( [pre_1, pre_2, pre_3], ll)
     
     // Initial value of the random walk.
-    var init_val: Tensor<Float64> = Tensor.fromList([0.0, 1.0, 2.0])
+    var init_val: Vector<Float64> = Vector.fromList([0.0, 1.0, 2.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 3)
 
     // Run the Metropolis algorithm.
-    var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
+    var draws_out: Matrix<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
     plotTrace(draws_out, "rwmc/linear")
 
@@ -317,34 +317,34 @@ public func testRwmcPoisson() {
     // Generate input data: Poisson distribution with lambda 5.0
 	let N = 500
     let true_lambda: Float64 = 5.0
-    let data: Tensor<Float64> = Tensor<Float64>(N, 1)
+    let data: Matrix<Float64> = Matrix<Float64>(N, 1)
     for (i in 0..N) {
         data[(i, 0)] = Float64(poissonSample(r, true_lambda))
     }
-    hist(data.transpose().subtensor(0))
+    hist(data.transpose()[0])
     save("./tests/imgs/mcmc/rwmc/poisson/data.svg", "svg")
     clear()
 
     // Parameter of Poisson distribution is given by an exponential
     // distribution with parameter 2.0.
-    var pre_1: McmcDist = ExponentialMcmcDist(Tensor.fromList([2.0]))
+    var pre_1: McmcDist = ExponentialMcmcDist(Vector.fromList([2.0]))
 
     // Likelihood function: pdf of the Poisson distribution with given
     // parameters at value x.
-    var ll = { x: Tensor<Float64> , params: Tensor<Float64> =>
+    var ll = { x: Vector<Float64> , params: Vector<Float64> =>
                   return PoissonMcmcDist.staticDensity(x[0], params)}
 
     // Construct module from priors and likelihood function.
     var module: McmcModule = McmcModule( [pre_1], ll)
 
     // Initial value of the random walk.
-    var init_val: Tensor<Float64> = Tensor.fromList([1.0])
+    var init_val: Vector<Float64> = Vector.fromList([1.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 1)
 
     // Run the Metropolis algorithm.
-    var draws_out: Tensor<Float64> = McmcSample(module, init_val, data, mcmc_params).run(r)
+    var draws_out: Matrix<Float64> = McmcSample(module, init_val, data, mcmc_params).run(r)
 
     plotTrace(draws_out, "rwmc/poisson")
 }

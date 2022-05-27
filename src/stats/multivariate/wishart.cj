@@ -1,30 +1,30 @@
 package stats.multivariate
 
 import stats.continuous.multiGammaLog
+import linear.Matrix
+import linear.Vector
+
 /*
  *  Probability density function.
  *  df为自由度，p为维度大小
  */
-public func wishartLogPDF(x: Tensor<Float64>, df: Int64, cov: Tensor<Float64>): Float64 {
-    if(!cov.isMatrix() || cov.dims[0] != cov.dims[1] || matDet(cov) <= 0.0) {
+public func wishartLogPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): Float64 {
+    if (cov.getRows() != cov.getCols() || matDet(cov) <= 0.0) {
         throw IllegalArgumentException("wishartLogPDF: cov is not a positive symmetric matrix.")
     }
 
-    var x_s: Tensor<Float64>
-    if(x.isVector()) {
-        x_s = diag(x)
-    } else {
-        x_s = x.copy()
-    }
-
     let d = Float64(df)
-    let p = Float64(cov.dims[0])
-    let x_det = matDet(x_s)
+    let p = Float64(cov.getRows())
+    let x_det = matDet(x)
     let cov_det = matDet(cov)
     let cov_inv = matInv(cov)
 
     return (d - p - 1.0) * 0.5 * log(x_det) - d * p * 0.5 * log(2.0) - d * 0.5 * log(cov_det) 
-        - multiGammaLog(d * 0.5, Int64(p)) - trace(matprod(cov_inv, x_s)) * 0.5
+        - multiGammaLog(d * 0.5, Int64(p)) - trace(matprod(cov_inv, x)) * 0.5
+}
+
+public func wishartLogPDF(x: Vector<Float64>, df: Int64, cov: Matrix<Float64>): Float64 {
+    return wishartLogPDF(diag(x), df, cov)
 }
 
 // public func wishartLogPDF(x: Float64, df: Int64, cov: Tensor<Float64>): Float64 {
@@ -42,12 +42,9 @@ public func wishartLogPDF(x: Tensor<Float64>, df: Int64, cov: Tensor<Float64>): 
 // }
 
 
-public func wishartLogPDF(x: Tensor<Float64>, df: Int64, cov: Float64): Tensor<Float64> {
-    if(!x.isVector()) {
-        throw IllegalArgumentException("wishartLogPDF: x should be a vector.")
-    }
+public func wishartLogPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64> {
     let n = x.getSize()
-    let res = Tensor<Float64>(n)
+    let res = Vector<Float64>(n)
     let d = Float64(df)
     let p = 1.0
 
@@ -56,7 +53,7 @@ public func wishartLogPDF(x: Tensor<Float64>, df: Int64, cov: Float64): Tensor<F
     let res3 = multiGammaLog(d * 0.5, Int64(p))
     let res4 = res1 + res3
 
-    for(i in 0..n) {
+    for (i in 0..n) {
         // res[i] = (d - p - 1.0) * 0.5 * log(x[i]) - (1.0 / cov) * x[i] * 0.5 - res4
         res[i] = (d - p - 1.0) * 0.5 * log(x[i]) - x[i] * 0.5 - res4
     }
@@ -72,7 +69,7 @@ public func wishartLogPDF(x: Tensor<Float64>, df: Int64, cov: Float64): Tensor<F
 
 public func testWishart() {
     print("  + testWishart\n")
-    let x = Tensor.fromList([0.24197072, 0.2186801 , 0.17771369, 0.1375705])
+    let x = Vector.fromList([0.24197072, 0.2186801, 0.17771369, 0.1375705])
     let res = wishartLogPDF(x, 3, 1.0)
 
     for(i in 0..4) {
@@ -80,9 +77,8 @@ public func testWishart() {
     }
     print("\n")
 
-    let y = Tensor.fromList([1.0, 2.0])
-    let y_cov = Tensor.fromMatrix([[2.0, 1.0], [1.0, 2.0]])
+    let y = Vector.fromList([1.0, 2.0])
+    let y_cov = Matrix.fromMatrix([[2.0, 1.0], [1.0, 2.0]])
     let y_res = wishartLogPDF(y, 2, y_cov)
     print("${y_res}\n")
-
 }

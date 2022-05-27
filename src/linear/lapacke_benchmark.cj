@@ -19,7 +19,7 @@ public func dgesvPerformance() {
     let A = randn(m, dim, dim, 0.0, 1.0)
     let B = randn(m, dim, 0.0, 1.0)
 
-    var IPIV = Tensor<Int64>(dim, { i => Int64(0) })
+    var IPIV = Vector<Int64>(dim, { i => Int64(0) })
     let start = Time.now()
     let info = LAPACKE_dgesv(LAPACK_COL_MAJOR, dim, nrhs, A.ptr, lda, IPIV.ptr, B.ptr, ldb)
     assertEqual(info, 0)

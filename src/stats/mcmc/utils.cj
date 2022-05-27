@@ -77,11 +77,11 @@ public func powAdj(x: Float64): (Float64) * ((Float64) -> Float64) {
     )
 }
 
-public func readDataIris(path: String): Tensor<Float64> {
+public func readDataIris(path: String): Matrix<Float64> {
 
     var fs: FileStream = FileStream(path)
 
-    let data = Tensor<Float64>(100, 5)
+    let data = Matrix<Float64>(100, 5)
     if (fs.openFile()) {
 
         var toRead_1: Array<UInt8> = Array<UInt8>(27, { i => 0 })
@@ -147,12 +147,12 @@ public func readDataIris(path: String): Tensor<Float64> {
     return data
 }
 
-public func plotTrace(draws: Tensor<Float64>, path: String) {
-    let trace: Tensor<Float64> = draws.transpose()
+public func plotTrace(draws: Matrix<Float64>, path: String) {
+    let trace: Matrix<Float64> = draws.transpose()
     let n = trace.getRows()
     for(i in 0..n) {
 
-        let res = trace.subtensor(i)
+        let res = trace[i]
         subplot(1, 2, 0)
         hist(res)
         // title("${path}")
@@ -167,7 +167,7 @@ public func plotTrace(draws: Tensor<Float64>, path: String) {
 
 
 //compute autocorrelation coefficient
-public func acf(data: Tensor<Float64>, k: Int64): Float64 {
+public func acf(data: Vector<Float64>, k: Int64): Float64 {
     let mean = tensorMean(data)
     let va = tensorVar(data)
     let n = data.getSize()
@@ -184,18 +184,17 @@ public func acf(data: Tensor<Float64>, k: Int64): Float64 {
 
 
 //k为采样收敛时的采样次数
-public func plotAcf(draws: Tensor<Float64>, k: Int64, path: String) {
+public func plotAcf(draws: Matrix<Float64>, k: Int64, path: String) {
 
-    let trace: Tensor<Float64> = draws.transpose()
+    let trace: Matrix<Float64> = draws.transpose()
     let n = trace.getRows()
-    for(i in 0..n) {
-
-        let res = trace.subtensor(i)
+    for (i in 0..n) {
+        let res = trace[i]
 
         var temp = 0.0
         var conv: Bool = false
 
-        let acfTrace = Tensor<Float64>(k)
+        let acfTrace = Vector<Float64>(k)
         for(j in 0..k){
             temp = acf(res, j)
             if(temp < 0.02 && conv == false) {
@@ -213,11 +212,11 @@ public func plotAcf(draws: Tensor<Float64>, k: Int64, path: String) {
 }
 
 
-public func ess(data: Tensor<Float64>, k: Int64): Float64 {
+public func ess(data: Vector<Float64>, k: Int64): Float64 {
     let n = data.getSize()
     var res = 0.0
 
-    for(i in 0..(k-1)) {
+    for (i in 0..(k-1)) {
         res += (acf(data, i + 1))
     }
 
@@ -225,7 +224,7 @@ public func ess(data: Tensor<Float64>, k: Int64): Float64 {
 }
 
 //compute maximum mean discrepancy
-func cmmd(a: Tensor<Float64>, b: Tensor<Float64>, coreFun:(Float64,Float64) -> Float64): Float64 {
+func cmmd(a: Vector<Float64>, b: Vector<Float64>, coreFun:(Float64,Float64) -> Float64): Float64 {
     let n1 = a.getSize()
     let n2 = b.getSize()
 
@@ -262,25 +261,25 @@ func coreFun_1(x: Float64, y: Float64): Float64 {
     return pow((1.0 + x * y), 2.0)
 }
 
-public func mmd(a: Tensor<Float64>, b: Tensor<Float64>): Float64 {
+public func mmd(a: Vector<Float64>, b: Vector<Float64>): Float64 {
     return cmmd(a, b, coreFun_1)
 }
 
-public func plotMmd_linear(draws: Tensor<Float64>, beta_0: Float64, beta_1: Float64, tau: Float64, path: String, r: Random) {
+public func plotMmd_linear(draws: Matrix<Float64>, beta_0: Float64, beta_1: Float64, tau: Float64, path: String, r: Random) {
 
-    let trace: Tensor<Float64> = draws.transpose()
-    let beta_0_s = tensorMean(trace.subtensor(0))   //mean作为推测结果
-    let beta_1_s = tensorMean(trace.subtensor(1))
-    let tau_s    = tensorMean(trace.subtensor(2))
+    let trace: Matrix<Float64> = draws.transpose()
+    let beta_0_s = tensorMean(trace[0])   //mean作为推测结果
+    let beta_1_s = tensorMean(trace[1])
+    let tau_s    = tensorMean(trace[2])
 
     let num = 1000
 
-    let res = Tensor<Float64>(num / 100)
+    let res = Vector<Float64>(num / 100)
 
-    var sample_s = Tensor<Float64>(num)
+    var sample_s = Vector<Float64>(num)
 
-    var data_comp: Tensor<Float64> = Tensor<Float64>(num, 2)
-    var data_sample: Tensor<Float64> = Tensor<Float64>(num)
+    var data_comp = Matrix<Float64>(num, 2)
+    var data_sample = Vector<Float64>(num)
 
     for (i in 0..num) {
         data_comp[(i, 0)] =  nextUniformFloat64(r, 0.0, 4.0)
@@ -290,8 +289,8 @@ public func plotMmd_linear(draws: Tensor<Float64>, beta_0: Float64, beta_1: Floa
 
     // print("hmc linear mmd ${mmd(data_sample, data_comp.transpose().subtensor(1))}\n")
     for(i in 0..(num / 100)){
-        var temp1 = Tensor<Float64>((i + 1) * 100)
-        var temp2 = Tensor<Float64>((i + 1) * 100)
+        var temp1 = Vector<Float64>((i + 1) * 100)
+        var temp2 = Vector<Float64>((i + 1) * 100)
         for(j in 0..((i + 1)*100)) {
             temp1[j] = data_comp[(j, 1)]
             temp2[j] = data_sample[j]

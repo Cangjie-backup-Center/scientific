@@ -3,7 +3,7 @@ package matplot
 from std import ffi.c.*
 from std import math.*
 import numbers.Number
-import linear.Tensor
+import linear.Matrix
 import linear.linspace
 
 /* x, y and z are pointers. Return pointer to matplot::line. */
@@ -41,9 +41,9 @@ public func fimplicit(f: (Float64, Float64)->Float64, startx!:Float64 = -5.0, en
     let y = linspace<Float64>(starty, endy, num: mesh_density)
     let row = x.getSize()
     let col = y.getSize()
-    let X = Tensor<Float64>(row, col)
-    let Y = Tensor<Float64>(row, col)
-    let Z = Tensor<Float64>(row, col)
+    let X = Matrix<Float64>(row, col)
+    let Y = Matrix<Float64>(row, col)
+    let Z = Matrix<Float64>(row, col)
     // Compute meshgrid
     for (i in 0..row) {
         for (j in 0..col) {

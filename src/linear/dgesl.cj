@@ -8,27 +8,16 @@ foreign func dgefa(a: Int64, lda: IntNative, n: IntNative, ipvt: Int64): Int64
 /* a and b are pointers to Float64, ipvt is a pointer to Int64. */
 foreign func dgesl(a: Int64, lda: IntNative, n: IntNative, ipvt: Int64, b: Int64, job: IntNative): Unit
 
-public func dgefa(a: Tensor<Float64>, ipvt: Tensor<Int64>): Int64 {
-    if (!a.isMatrix()) {
-        throw IllegalArgumentException("dgefa: input should be a matrix.")
-    }
+public func dgefa(a: Matrix<Float64>, ipvt: Vector<Int64>): Int64 {
     let lda = a.getRows()
     let n = a.getCols()
-    
     let info = unsafe { dgefa(a.ptr, IntNative(lda), IntNative(n), ipvt.ptr) }
     return info
 }
 
-public func dgesl(a: Tensor<Float64>, b: Tensor<Float64>, ipvt: Tensor<Int64>, job: Int64): Unit {
-    if (!a.isMatrix()) {
-        throw IllegalArgumentException("dgesl: input a should be a matrix.")
-    }
-    if (!b.isVector()) {
-        throw IllegalArgumentException("dgesl: input b should be a vector.")
-    }
+public func dgesl(a: Matrix<Float64>, b: Vector<Float64>, ipvt: Vector<Int64>, job: Int64): Unit {
     let lda = a.getRows()
     let n = a.getCols()
-
     unsafe { dgesl(a.ptr, IntNative(lda), IntNative(n), ipvt.ptr, b.ptr, IntNative(job)) }
 } 
 
@@ -36,17 +25,17 @@ public func testDgesl() {
     print("    - testDgesl\n")
     
     let N: Int64 = 3
-    var a: Tensor<Float64> = Tensor.fromMatrix(
+    var a = Matrix<Float64>.fromMatrix(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 0.0]]
     )
 
-    var b: Tensor<Float64> = Tensor.fromList(
+    var b = Vector<Float64>.fromList(
         [6.0, 15.0, 15.0]
     )
 
-    var ipvt = Tensor<Int64>(N, { i => Int64(0) })
+    var ipvt = Vector<Int64>(N, { i => Int64(0) })
 
     /* Factor the matrix. */
     let info = dgefa(a, ipvt)
@@ -56,7 +45,7 @@ public func testDgesl() {
     let job: Int64 = 0
     dgesl(a, b, ipvt, job)
 
-    var expected: Tensor<Float64> = Tensor.fromList([1.0, 1.0, 1.0])
+    var expected = Vector<Float64>.fromList([1.0, 1.0, 1.0])
     assertApproxEqual(b, expected)
 }
 
@@ -73,7 +62,7 @@ public func testDgeslLarge() {
         for (i in 0..repeat) {
             let a = randn(m, dim, dim, 0.0, 1.0)
             let b = randn(m, dim, 0.0, 1.0)
-            var ipvt = Tensor<Int64>(dim, { i => Int64(0) })
+            var ipvt = Vector<Int64>(dim, { i => Int64(0) })
             let start = Time.now()
             let info = dgefa(a, ipvt)
             assertEqual(info, 0)

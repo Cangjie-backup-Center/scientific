@@ -3,16 +3,16 @@ package matplot
 from std import ffi.c.*
 from std import math.*
 import numbers.Number
-import linear.Tensor
+import linear.Vector
+import linear.apply
 import linear.linspace
 
-public func fplot3(fx: (Float64)->Float64, fy:  (Float64)->Float64, 
-                    fz: (Float64)->Float64, line_spec!:String = "")
-{
-    let t = linspace<Float64>(-5.0, 5.0, num: 500)
-    let x = t.apply(fx)
-    let y = t.apply(fy)
-    let z = t.apply(fz)
+public func fplot3(fx: (Float64)->Float64, fy: (Float64)->Float64, 
+                   fz: (Float64)->Float64, line_spec!:String = "") {
+    let t: Vector<Float64> = linspace<Float64>(-5.0, 5.0, num: 500)
+    let x = apply(t, fx)
+    let y = apply(t, fy)
+    let z = apply(t, fz)
     let handle = plot3(x, y, z, line_spec: line_spec)
     return handle
 }

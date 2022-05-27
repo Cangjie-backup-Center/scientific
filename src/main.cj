@@ -74,7 +74,7 @@ import stats.mcmc.rwmc.testRwmcPoisson
 import stats.mcmc.mala.testMalaNorm
 import stats.mcmc.mala.testMalaLinear
 
-func main() {
+main() {
   print("* Test foundations\n")
   testNumbers()
   testTensor()

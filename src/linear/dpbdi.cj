@@ -3,10 +3,7 @@ package linear
 /* abd and b are pointers to Float64. */
 foreign func dpbdi(abd: Int64, lda: IntNative, n: IntNative, m: IntNative, b: Int64): Unit
 
-public func dpbdi(a: Tensor<Float64>, m: Int64, det: Tensor<Float64>): Unit {
-    if (!a.isMatrix()) {
-        throw IllegalArgumentException("dpbdi: input should be a matrix (spec of symmetric banded matrix).")
-    }
+public func dpbdi(a: Matrix<Float64>, m: Int64, det: Vector<Float64>): Unit {
     let lda = a.getRows()
     let n = a.getCols()
     unsafe { dpbdi(a.ptr, IntNative(lda), IntNative(n), IntNative(m), det.ptr) }
@@ -17,7 +14,7 @@ public func testDpbdi() {
 
     let N_MAX: Int64 = 128
     let LDA: Int64 = 2
-    let det = Tensor<Float64>(2)
+    let det = Vector<Float64>(2)
     let m: Int64 = 1
         
     var nnn: Int64 = 1
@@ -35,7 +32,7 @@ public func testDpbdi() {
 
     for (n_log in 1..=max) {  
         nnn = 2 * nnn
-        let a = Tensor<Float64>(LDA, nnn)
+        let a = Matrix<Float64>(LDA, nnn)
         a[(0,0)] = 0.0
         for (j in 1..nnn) {
             a[(0, j)] = -1.0

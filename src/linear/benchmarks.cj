@@ -1,7 +1,8 @@
 package linear
-from std import format.*
-public func dgeslPerformance() {
 
+from std import format.*
+
+public func dgeslPerformance() {
     let m = Random()
     m.setSeed(2)
 
@@ -14,7 +15,7 @@ public func dgeslPerformance() {
         for (i in 0..repeat) {
             let a = randn(m, dim, dim, 0.0, 1.0)
             let b = randn(m, dim, 0.0, 1.0)
-            var ipvt = Tensor<Int64>(dim, { i => Int64(0) })
+            var ipvt = Vector<Int64>(dim, { i => Int64(0) })
             let start = Time.now()
             let info = dgefa(a, ipvt)
             assertEqual(info, 0)

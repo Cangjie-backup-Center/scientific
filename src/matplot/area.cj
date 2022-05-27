@@ -3,7 +3,7 @@ package matplot
 from std import ffi.c.*
 from std import math.*
 import numbers.Number
-import linear.Tensor
+import linear.Matrix
 import linear.linspace
 
 foreign func c_gcf(): CPointer<Unit>
@@ -33,10 +33,7 @@ public func gcf(): FigureType {
     return FigureType(f)
 }
 
-public func area(x: Tensor<Float64>, base!: Float64 = 0.0, stacked!: Bool = true) {
-    if (!x.isMatrix()) {
-        throw IllegalArgumentException("input must be a matrix.")
-    }
+public func area(x: Matrix<Float64>, base!: Float64 = 0.0, stacked!: Bool = true) {
     let row = x.getRows()
     let col = x.getCols()
     unsafe { c_area(x.ptr, row, col, base, stacked) }
@@ -45,7 +42,7 @@ public func area(x: Tensor<Float64>, base!: Float64 = 0.0, stacked!: Bool = true
 public func testArea1() {
     print("    - testArea1\n")
     let y_list = [[1.0, 3.0, 1.0, 2.0], [5.0, 2.0, 5.0, 6.0], [3.0, 7.0, 3.0, 1.0]]
-    let Y = Tensor<Float64>.fromMatrix(y_list)
+    let Y = Matrix<Float64>.fromMatrix(y_list)
     let f = gcf()
     f.width(f.width() * 2)
 
@@ -64,7 +61,7 @@ public func testArea1() {
 public func testArea2() {
     print("    - testArea2\n")
     let y_list = [[1.0, 3.0, 1.0, 2.0], [5.0, 2.0, 5.0, 6.0], [3.0, 7.0, 3.0, 1.0]]
-    let Y = Tensor<Float64>.fromMatrix(y_list)
+    let Y = Matrix<Float64>.fromMatrix(y_list)
     let f = gcf()
     f.width(f.width() * 2)
 

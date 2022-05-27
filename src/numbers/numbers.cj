@@ -31,13 +31,13 @@ public interface Number<T> {
   static func readFromPtr(ptr: Int64, offset: Int64): T
   static func writeToPtr(ptr: Int64, data: T): Unit
   static func writeToPtr(ptr: Int64, data: T, offset: Int64): Unit
+  operator func +(right: T): T
+  operator func -(right: T): T
+  operator func *(right: T): T
 }
 
 public interface Integer<T> <: Number<T> {
   static func abs(n: T): T
-  operator func +(right: T): T
-  operator func -(right: T): T
-  operator func *(right: T): T
 }
 
 extend Int8 <: Integer<Int8> {
@@ -197,9 +197,6 @@ public interface Float<T> <: Number<T> {
   static func abs(n: T): T
   static func sqrt(n: T): T
   static func power(base: T, exponent: T): T
-  operator func +(right: T): T
-  operator func -(right: T): T
-  operator func *(right: T): T
   operator func /(right: T): T
   operator func <(right: T): Bool
   operator func <=(right: T): Bool

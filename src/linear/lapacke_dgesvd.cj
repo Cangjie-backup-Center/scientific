@@ -23,7 +23,7 @@ foreign func LAPACKE_dgesvd(
 /* High-level function. Given input matrix A, return the tuple
    (U, S, transpose(V)).
 */
-public func cj_dgesvd(a: Tensor<Float64>) {
+public func cj_dgesvd(a: Matrix<Float64>) {
     let LAPACK_COL_MAJOR: Int64 = 102
     let jobu: Char = 'a'
     let jobvt: Char = 'a'
@@ -32,12 +32,12 @@ public func cj_dgesvd(a: Tensor<Float64>) {
     let m = a.getRows()
     let n = a.getCols()
     let lda: Int64 = m
-    var s = Tensor<Float64>(min(m,n))
+    var s = Vector<Float64>(min(m,n))
     let ldu: Int64 = m
-    var u = Tensor<Float64>(ldu,m)
+    var u = Matrix<Float64>(ldu,m)
     let ldvt: Int64 = n
-    var vt = Tensor<Float64>(ldvt,n)
-    var superb = Tensor<Float64>(min(m,n))
+    var vt = Matrix<Float64>(ldvt,n)
+    var superb = Vector<Float64>(min(m,n))
     let info = unsafe {
         LAPACKE_dgesvd(IntNative(LAPACK_COL_MAJOR), UInt8(cjobu), UInt8(cjobvt), IntNative(m),
             IntNative(n), a.ptr, IntNative(lda), s.ptr, u.ptr, IntNative(ldu), vt.ptr,
@@ -50,7 +50,7 @@ public func cj_dgesvd(a: Tensor<Float64>) {
 public func testDgesvd() {
     print("    - testDgesvd\n")
     let LAPACK_COL_MAJOR: Int64 = 102
-    var a: Tensor<Float64> = Tensor.fromMatrix(
+    var a: Matrix<Float64> = Matrix.fromMatrix(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0]]
     )
@@ -61,27 +61,27 @@ public func testDgesvd() {
     let m = a.getRows()
     let n = a.getCols()
     let lda: Int64 = m
-    var s = Tensor<Float64>(min(m,n))
+    var s = Vector<Float64>(min(m,n))
     let ldu: Int64 = m
-    var u = Tensor<Float64>(ldu,m)
+    var u = Matrix<Float64>(ldu,m)
     let ldvt: Int64 = n
-    var vt = Tensor<Float64>(ldvt,n)
-    var superb = Tensor<Float64>(min(m,n))
+    var vt = Matrix<Float64>(ldvt,n)
+    var superb = Vector<Float64>(min(m,n))
     let info = unsafe { LAPACKE_dgesvd(IntNative(LAPACK_COL_MAJOR), UInt8(cjobu), UInt8(cjobvt), IntNative(m), 
                         IntNative(n), a.ptr, IntNative(lda), s.ptr, u.ptr, IntNative(ldu), vt.ptr, IntNative(ldvt), superb.ptr) }
 
-    var expected_u: Tensor<Float64> = Tensor.fromMatrix(
+    var expected_u: Matrix<Float64> = Matrix.fromMatrix(
         [[-0.386318, -0.922366],
          [-0.922366, 0.386318]]
     )
     assertApproxEqual(u, expected_u, atol:1e-6)
 
-    var expected_s: Tensor<Float64> = Tensor.fromList(
+    var expected_s: Vector<Float64> = Vector.fromList(
         [9.508032, 0.772870]
     )
     assertApproxEqual(s, expected_s, atol:1e-6)
 
-    var expected_vt: Tensor<Float64> = Tensor.fromMatrix(
+    var expected_vt: Matrix<Float64> = Matrix.fromMatrix(
         [[-0.428667, -0.566307, -0.703947],
          [0.805964, 0.112382, -0.581199],
          [0.408248, -0.816497, 0.408248]]
@@ -92,25 +92,25 @@ public func testDgesvd() {
 /* Test high-level function */
 public func testSvd() {
     print("    - testSvd\n")
-    var a: Tensor<Float64> = Tensor.fromMatrix(
+    var a: Matrix<Float64> = Matrix.fromMatrix(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0]]
     )
 
     var (u, s, vt) = unsafe { cj_dgesvd(a) }
 
-    var expected_u: Tensor<Float64> = Tensor.fromMatrix(
+    var expected_u: Matrix<Float64> = Matrix.fromMatrix(
         [[-0.386318, -0.922366],
          [-0.922366, 0.386318]]
     )
     assertApproxEqual(u, expected_u, atol:1e-6)
 
-    var expected_s: Tensor<Float64> = Tensor.fromList(
+    var expected_s: Vector<Float64> = Vector.fromList(
         [9.508032, 0.772870]
     )
     assertApproxEqual(s, expected_s, atol:1e-6)
 
-    var expected_vt: Tensor<Float64> = Tensor.fromMatrix(
+    var expected_vt: Matrix<Float64> = Matrix.fromMatrix(
         [[-0.428667, -0.566307, -0.703947],
          [0.805964, 0.112382, -0.581199],
          [0.408248, -0.816497, 0.408248]]

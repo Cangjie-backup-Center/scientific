@@ -34,12 +34,12 @@ public func cj_dgeqrf(matrix_layout: Int64, m: Int64, n: Int64, a: Int64, lda: I
 }
 
 
-public func cj_dgeqrf2(a: Tensor<Float64>): Tensor<Float64> {
+public func cj_dgeqrf2(a: Matrix<Float64>): Vector<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
     let m = a.getRows()
     let n = a.getCols() 
     let lda: Int64 = m
-    var tau = Tensor<Float64>(n)
+    var tau = Vector<Float64>(n)
     let info = unsafe {
         LAPACKE_dgeqrf(IntNative(LAPACK_COL_MAJOR), IntNative(m), IntNative(n), a.ptr,
             IntNative(lda), tau.ptr)
@@ -56,7 +56,7 @@ public func cj_dormqr(matrix_layout: Int64, side: UInt8, trans: UInt8, m: Int64,
     return info
 }
 
-public func cj_dormqr2(a: Tensor<Float64>, tau: Tensor<Float64>): Tensor<Float64> {
+public func cj_dormqr2(a: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
     let side: Char = 'l'
     let trans: Char = 'n'
@@ -75,7 +75,7 @@ public func cj_dormqr2(a: Tensor<Float64>, tau: Tensor<Float64>): Tensor<Float64
     return c
 }
 
-public func cj_qr(a: Tensor<Float64>): Tensor<Float64> {
+public func cj_qr(a: Matrix<Float64>): Matrix<Float64> {
     let tau = cj_dgeqrf2(a)
     let m = a.getRows()
     let n = a.getCols()
@@ -106,7 +106,7 @@ public func testDgeqrf() {
     //      [0.0, 0.0, 1.0]]
     // )
 
-    var a: Tensor<Float64> = Tensor.fromMatrix(
+    var a: Matrix<Float64> = Matrix.fromMatrix(
         [[0.0, 3.0, 1.0],
          [0.0, 4.0, -2.0],
          [2.0, 1.0, 2.0]]
@@ -118,7 +118,7 @@ public func testDgeqrf() {
 
     var info = cj_dgeqrf2(a)
 
-    var expected_factor: Tensor<Float64> = Tensor.fromMatrix(
+    var expected_factor: Matrix<Float64> = Matrix.fromMatrix(
         [[-2.000000, -1.000000, -2.000000],
          [0.000000, -5.000000, 1.000000],
          [1.000000, -0.333333, -2.000000]]
@@ -140,7 +140,7 @@ public func testDormqr() {
     //      [0.0, 4.0, -2.0],
     //      [2.0, 1.0, 2.0]]
     // )
-    var a: Tensor<Float64> = Tensor.fromMatrix(
+    var a: Matrix<Float64> = Matrix.fromMatrix(
         [[1.0, 0.0, 0.0],
          [1.0, 1.0, 1.0],
          [0.0, 0.0, 1.0]]
@@ -150,7 +150,7 @@ public func testDormqr() {
     let m = a.getRows()
     let n = a.getCols() 
     let lda: Int64 = m
-    var tau = Tensor<Float64>(n)
+    var tau = Vector<Float64>(n)
     var cinfo = cj_dgeqrf(LAPACK_COL_MAJOR, m, n, a.ptr, lda, tau.ptr)
 
     let side: Char = 'l'
@@ -160,7 +160,7 @@ public func testDormqr() {
 
     let k: Int64 = m
     let ldc: Int64 = m
-    var c: Tensor<Float64> = Tensor.fromMatrix(
+    var c: Matrix<Float64> = Matrix.fromMatrix(
         [[1.0, 0.0, 0.0],
          [0.0, 1.0, 0.0],
          [0.0, 0.0, 1.0]]
@@ -176,7 +176,7 @@ public func testDormqr() {
             }
         }
     }
-    var expected_factor: Tensor<Float64> = Tensor.fromMatrix(
+    var expected_factor: Matrix<Float64> = Matrix.fromMatrix(
         [[-1.414214, -0.707107, -0.707107],
          [0.000000, 0.707107, 0.707107],
          [0.000000, 0.000000, 1.000000]]
@@ -213,7 +213,7 @@ public func testDormqr() {
 public func testQr() {
     print("    - testQr\n")
 
-    var a: Tensor<Float64> = Tensor.fromMatrix(
+    var a: Matrix<Float64> = Matrix.fromMatrix(
         [[1.0, 0.0, 0.0],
          [1.0, 1.0, 1.0],
          [0.0, 0.0, 1.0]]
@@ -249,7 +249,7 @@ public func testQr() {
     //     print("\n")
     // }
 
-    var expected_factor: Tensor<Float64> = Tensor.fromMatrix(
+    var expected_factor: Matrix<Float64> = Matrix.fromMatrix(
         [[1.000000, 0.000000, 0.000000],
          [1.000000, 1.000000, 1.000000],
          [0.000000, 0.000000, 1.000000]]
