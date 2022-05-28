@@ -14,7 +14,8 @@ public func multiNormPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matrix<
     let det_num = matDet(cov)
 
     let temp = (x - mean).toMatrix()
-    return 1.0 / sqrt(pow(2.0 * PI64, k) * det_num) * exp(- 0.5 * matprod(matprod(temp.transpose(), cov_inv), temp)[(0, 0)])
+    let c = 2.0 * PI64
+    return 1.0 / sqrt(pow(c, k) * det_num) * exp(- 0.5 * matprod(matprod(temp.transpose(), cov_inv), temp)[(0, 0)])
 }
 
 public func testMultiNorm() {

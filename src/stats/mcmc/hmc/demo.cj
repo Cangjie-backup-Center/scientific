@@ -16,6 +16,7 @@ import stats.mcmc.*
 // import stats.mcmc.plotMmd_linear
 // import stats.mcmc.readDataIris
 
+/*
 public interface Likelihood {
     func eval(param1: Float64, param2: Float64, param3: Float64, data: Vector<Float64>): Float64
 }
@@ -371,3 +372,5 @@ public func testHmcLinear() {
 
 //     // plotMmd_linear(draws_out, beta_0_true, beta_1_true, tau_true, "hmc/logistics", r)
 // }
+
+*/

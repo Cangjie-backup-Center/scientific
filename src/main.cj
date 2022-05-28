@@ -63,9 +63,10 @@ import matplot.testScatter3Plot
 import matplot.testFuntionPlot
 import matplot.testFImplicitPlot
 import matplot.testFunctionPlot3d
-
+/*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
+*/
 // import stats.mcmc.hmc.testHmcLogistics
 import stats.mcmc.rwmc.testRwmcNorm
 import stats.mcmc.rwmc.testRwmcLinear
@@ -73,6 +74,7 @@ import stats.mcmc.rwmc.testRwmcPoisson
 
 import stats.mcmc.mala.testMalaNorm
 import stats.mcmc.mala.testMalaLinear
+
 
 main() {
   print("* Test foundations\n")
@@ -149,11 +151,12 @@ main() {
   testFunctionPlot3d()
   print("* Test plotting functions over\n")
 
-
   print("* Test mcmc\n")
   print("  + Test HMC\n")
+/*
   testHmcNorm()
   testHmcLinear()
+*/
   // testHmcLogistics()
   print("  + Test RWMC\n")
   testRwmcNorm()
@@ -162,5 +165,6 @@ main() {
   print("  + Test MALA\n")
   testMalaNorm()
   testMalaLinear()
+
   return
 }
