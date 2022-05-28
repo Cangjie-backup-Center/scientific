@@ -2,6 +2,11 @@ package linear
 
 @c
 record FloatComplex {
+  init(real!: Float64, imag!: Float64) {
+    this.real = real
+    this.imag = imag
+  }
+
   var real: Float64
   var imag: Float64
 }

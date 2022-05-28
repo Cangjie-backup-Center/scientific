@@ -113,7 +113,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Write i'th element of the vector.
      */
-    public operator func [](index: Int64, value: T): Unit {
+    public operator func [](index: Int64, value!: T): Unit {
         T.writeToPtr(this.ptr, value, index)
     }
 
@@ -234,14 +234,14 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Access i,j'th element of a matrix.
      */
-    public operator func [](index: Int64*Int64): T {
+    public operator func [](index: (Int64, Int64)): T {
         return T.readFromPtr(this.ptr, index[0] + index[1] * this.dims[0])
     }
 
     /*
      * Write i,j'th element of a matrix.
      */
-    public operator func [](index: Int64*Int64, value: T): Unit {
+    public operator func [](index: (Int64, Int64), value!: T): Unit {
         T.writeToPtr(this.ptr, value, index[0] + index[1] * this.dims[0])
     }
 
@@ -259,7 +259,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Write i'th row of a matrix.
      */
-    public operator func [](i: Int64, value: Vector<T>): Unit {
+    public operator func [](i: Int64, value!: Vector<T>): Unit {
         for (j in 0..this.getCols()) {
             this[(i, j)] = value[j]
         }
@@ -342,7 +342,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Write to element of tensor by array of indices.
      */
-    operator func [](index: Array<Int64>, value: T): Unit {
+    operator func [](index: Array<Int64>, value!: T): Unit {
         if (this.dims.size() != index.size()) {
             throw IllegalArgumentException()
         }

@@ -29,7 +29,7 @@ func insertionSort<T>(a: Vector<T>, begin: Int64, end: Int64): Unit where T <: F
     }
 }
 
-func partition<T>(a: Vector<T>, begin: Int64, end: Int64, pivot: T): Int64*Int64 where T <: Float<T> {
+func partition<T>(a: Vector<T>, begin: Int64, end: Int64, pivot: T): (Int64, Int64) where T <: Float<T> {
     var L = begin - 1
     var R = end + 1
     var cur = begin

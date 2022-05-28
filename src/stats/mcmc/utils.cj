@@ -55,7 +55,7 @@ public func mylog(x: Float64): Float64 {
 }
 
 @adjoint [primal: mylog]
-public func logAdj(x: Float64): (Float64) * ((Float64) -> Float64) {
+public func logAdj(x: Float64): (Float64, (Float64) -> Float64) {
     return (
         log(x),
         { dy: Float64 => return dy / x }
@@ -69,7 +69,7 @@ public func mypow(x: Float64): Float64 {
 }
 
 @adjoint [primal: mypow]
-public func powAdj(x: Float64): (Float64) * ((Float64) -> Float64) {
+public func powAdj(x: Float64): (Float64, (Float64) -> Float64) {
     let temp = pow(E64, x)
     return (
         temp,

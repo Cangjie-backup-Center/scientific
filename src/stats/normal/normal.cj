@@ -60,7 +60,7 @@ public func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
 }
 
 @adjoint [primal: normalPDF]
-public func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64)*((Float64) -> Float64*Float64) {
+public func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64, (Float64) -> (Float64, Float64)) {
   let temp = 1.0 / sqrt(2.0 * PI64) / std * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
   return (
   temp, 
