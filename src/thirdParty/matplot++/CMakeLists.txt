@@ -40,6 +40,11 @@ add_library(cjmat SHARED
     PlotTypes/DataDistribution/boxwrapper.h
     PlotTypes/DataDistribution/scatter3wrapper.cpp
     PlotTypes/DataDistribution/scatter3wrapper.h
+    PlotTypes/DataDistribution/binnedscatterwrapper.cpp
+    PlotTypes/DataDistribution/binnedscatterwrapper.h
+    PlotTypes/DataDistribution/plotmatrixwrapper.cpp
+    PlotTypes/DataDistribution/plotmatrixwrapper.h
+
 )
 
 target_link_libraries(cjmat PUBLIC matplot)

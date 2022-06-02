@@ -63,6 +63,8 @@ import matplot.testScatter3Plot
 import matplot.testFuntionPlot
 import matplot.testFImplicitPlot
 import matplot.testFunctionPlot3d
+import matplot.testBinnedScatter
+import matplot.testPlotMatrix
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -149,6 +151,8 @@ main() {
   testFuntionPlot()
   testFImplicitPlot()
   testFunctionPlot3d()
+  testBinnedScatter()
+  testPlotMatrix()
   print("* Test plotting functions over\n")
 
   print("* Test mcmc\n")

@@ -52,8 +52,6 @@ public func fimplicit(f: (Float64, Float64)->Float64, startx!:Float64 = -5.0, en
             Z[(i,j)] = f(x[j], y[i])
         }
     }
-    print("${row}\n")
-    print("${col}\n")
     let handle = unsafe { c_fimplicit(X.ptr, Y.ptr, Z.ptr, row, col, CString(line_spec)) }
     return handle
 }
