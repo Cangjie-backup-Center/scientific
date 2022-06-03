@@ -90,7 +90,7 @@ public func testHist2() {
     let x = randn(m, 10000, 0.0, 1.0)
     
     subplot(2, 3, 0)
-    hist(x, algorithm:Automatic)
+    hist(x, algorithm:BinningAlgorithm.Automatic)
     title("Automatic binning")
 
     subplot(2, 3, 1)
