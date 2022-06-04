@@ -286,6 +286,19 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         return res
     }
 
+    public func toVector(): Vector<T> {
+        if (this.dims.size() != 2 || this.dims[1] != 1) {
+            throw IllegalArgumentException("toVecto: matrix dims incompatible.")
+        }
+
+        var size = this.getSize()
+        var res = Vector<T>(size)
+        for (i in 0..size) {
+            res[i] = this[(i, 0)]
+        }
+        return res
+    }
+
     ~init() {
         unsafe { free(ptr) }
     }
@@ -658,6 +671,9 @@ public func tensorVar(a: Vector<Float64>): Float64 {
     return res / Float64(n)
 }
 
+/*
+ *  a must be symmetrical
+ */
 public func matDet(a: Matrix<Float64>): Float64 {
     let temp = a.copy()
 
@@ -690,6 +706,21 @@ public func matInv(a: Matrix<Float64>): Matrix<Float64> {
     }
 
     return temp
+}
+
+/*
+ * cholesky分解
+ */
+public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
+    let b = a.copy()
+    dchdc(b)
+    let n = a.getRows()
+    for (i in 1..n) {
+        for (j in (i+1)..n) {
+            b[(i,j)] = 0.0
+        }
+    }
+    return b
 }
 
 public func testTensor() {

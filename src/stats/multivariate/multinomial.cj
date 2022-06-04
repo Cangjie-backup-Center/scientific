@@ -1,13 +1,12 @@
 package stats.multivariate
 
+//TODO: X为matrix, n为vector
+
 /*
  *  Log Probability density function.
  */
-public func multinomialLogPMF(x: Tensor<Int64>, n: Int64, p: Tensor<Float64>): Float64 {
-    if(!x.isVector() || !p.isVector()) {
-        throw IllegalArgumentException("multinomialLogPDF: parameters should be a vector.")
-    }
-
+public func multinomialLogPMF(x: Vector<Int64>, n: Int64, p: Vector<Float64>): Float64 {
+    
     if(x.dims != p.dims) {
         throw IllegalArgumentException("multinomialLogPDF: parameters dimensions incompatible.")
     }
@@ -44,10 +43,7 @@ public func multinomialLogPMF(x: Tensor<Int64>, n: Int64, p: Tensor<Float64>): F
 /*
  *  Probability density function.
  */
-public func multinomialPMF(x: Tensor<Int64>, n: Int64, p: Tensor<Float64>): Float64 {
-    if(!x.isVector() || !p.isVector()) {
-        throw IllegalArgumentException("multinomialPMF: parameters should be a vector.")
-    }
+public func multinomialPMF(x: Vector<Int64>, n: Int64, p: Vector<Float64>): Float64 {
 
     if(x.dims != p.dims) {
         throw IllegalArgumentException("multinomialPMF: parameters dimensions incompatible.")
@@ -88,7 +84,7 @@ func supMultinomial(n: Int64): Float64 {
 
 public func testMultinomial() {
     print("  + testMultinomialLogPMF\n")
-    let x = Tensor.fromList([1, 3, 4])
-    let p = Tensor.fromList([0.3, 0.2, 0.5])
+    let x = Vector.fromList([1, 3, 4])
+    let p = Vector.fromList([0.3, 0.2, 0.5])
     assertApproxEqual(multinomialLogPMF(x, 8, p), -3.17008566, atol:1e-6)
 }

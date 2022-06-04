@@ -372,5 +372,4 @@ public func testHmcLinear() {
 
 //     // plotMmd_linear(draws_out, beta_0_true, beta_1_true, tau_true, "hmc/logistics", r)
 // }
-
 */

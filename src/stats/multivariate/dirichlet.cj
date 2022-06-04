@@ -58,6 +58,35 @@ public func dirichletPDF(x: Vector<Float64>, alpha: Vector<Float64>): Float64 {
     return exp(dirichletLogPDF(x, alpha))
 }
 
+/*
+ * The mean of the Dirichlet distribution
+ */
+public func dirichletMean(alpha: Vector<Float64>): Vector<Float64> {
+    let n = alpha.getSize()
+    let res = Vector<Float64>(n)
+    let s = sum(alpha)
+    for(i in 0..n) {    
+        res[i] = alpha[i] / s
+    }
+
+    return res
+}
+
+/*
+ * The var of the Dirichlet distribution
+ */
+public func dirichletVar(alpha: Vector<Float64>): Vector<Float64> {
+    let n = alpha.getSize()
+    let res = Vector<Float64>(n)
+    let s = sum(alpha)
+    let temp = s * s * (s + 1.0)    //TODO:计算顺序可以优化防止溢出
+    for(i in 0..n) {    
+        res[i] = alpha[i] * (s - alpha[i]) / temp
+    }
+
+    return res
+}
+
 public func testDirichlet() {
     print("  + testDirichletLogPDF\n")
     let x = Vector.fromList([0.2, 0.2, 0.6])
@@ -66,4 +95,12 @@ public func testDirichlet() {
 
     print("  + testDirichletPDF\n")
     assertApproxEqual(dirichletPDF(x, alpha),    0.2843831684937255,  atol:1e-6)
+
+    print("  + testDirichletMean\n")
+    let meanTrue = Vector.fromList([0.01960784, 0.24509804, 0.73529412])
+    assertApproxEqual(dirichletMean(alpha), meanTrue, atol:1e-6)
+
+    print("  + testDirichletVar\n")
+    let varTrue = Vector.fromList([0.00089829, 0.00864603, 0.00909517])
+    assertApproxEqual(dirichletVar(alpha),  varTrue,  atol:1e-6)
 }

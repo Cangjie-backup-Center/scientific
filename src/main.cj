@@ -16,6 +16,7 @@ import stats.multivariate.testMultiNorm
 import stats.multivariate.testMatrixNorm
 import stats.multivariate.testWishart
 import stats.multivariate.testDirichlet
+import stats.multivariate.testInvwishart
 import stats.summary.testSkew
 import stats.summary.testKurtosis
 import stats.random.*
@@ -68,17 +69,18 @@ import matplot.testPlotMatrix
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
-*/
-// import stats.mcmc.hmc.testHmcLogistics
+
+import stats.mcmc.hmc.testHmcLogistics
 import stats.mcmc.rwmc.testRwmcNorm
 import stats.mcmc.rwmc.testRwmcLinear
 import stats.mcmc.rwmc.testRwmcPoisson
 
 import stats.mcmc.mala.testMalaNorm
 import stats.mcmc.mala.testMalaLinear
-
+*/
 
 main() {
+
   print("* Test foundations\n")
   testNumbers()
   testTensor()
@@ -114,7 +116,7 @@ main() {
   testWishart()
   testMatrixNorm()
   testDirichlet()
-
+  testInvwishart() 
 
   print("* Test linear algebra\n")
   print("  + Test LAPACK functions\n")
@@ -154,14 +156,14 @@ main() {
   testBinnedScatter()
   testPlotMatrix()
   print("* Test plotting functions over\n")
-
+  /*
   print("* Test mcmc\n")
   print("  + Test HMC\n")
-/*
+
   testHmcNorm()
   testHmcLinear()
-*/
-  // testHmcLogistics()
+
+  testHmcLogistics()
   print("  + Test RWMC\n")
   testRwmcNorm()
   testRwmcLinear()
@@ -169,6 +171,6 @@ main() {
   print("  + Test MALA\n")
   testMalaNorm()
   testMalaLinear()
-
+  */
   return
 }
