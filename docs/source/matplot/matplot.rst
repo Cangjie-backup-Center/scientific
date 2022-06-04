@@ -23,5 +23,3 @@ which is itself a wrapper of matplotlib in Python.
    scatter plot
    scatter plot 3d
    stairs
-
-
