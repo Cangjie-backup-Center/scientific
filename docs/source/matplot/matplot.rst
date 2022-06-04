@@ -9,5 +9,19 @@ which is itself a wrapper of matplotlib in Python.
    :maxdepth: 2
    :caption: Contents:
 
-   plot
+   line plot
+   line plot 3d
    hist
+   area
+   binned scatter
+   box plot
+   function plot
+   function plot 3d
+   loglog
+   semilog
+   plotmatrix
+   scatter plot
+   scatter plot 3d
+   stairs
+
+
