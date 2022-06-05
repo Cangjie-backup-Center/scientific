@@ -2,7 +2,6 @@ import stats.normal.testNormal
 import stats.discrete.testBinom
 import stats.discrete.testGeom
 import stats.discrete.testPoisson
-import stats.continuous.testBeta
 import stats.continuous.testChisq
 import stats.continuous.testGamma
 import stats.continuous.testCauchy
@@ -90,7 +89,6 @@ main() {
 
   print("  + Test continuous distributions\n")
   testNormal()
-  testBeta()
   testChisq()
   testGamma()
   testCauchy()

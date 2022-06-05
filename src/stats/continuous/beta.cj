@@ -1,5 +1,10 @@
 package stats.continuous
 
+from std import unittest.*
+from std import unittest.testmacro.*
+
+import numbers.approxEqual
+
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
 foreign func genbet (aa:Float32, bb:Float32): Float32
@@ -149,47 +154,24 @@ public func betaSample(aa:Float32, bb:Float32): Float32
   return ans
 }
 
-public func testBeta() {
-
-/*
-  from scipy.stats import beta
-  print(beta.pdf(0.1, 1, 2))
-  print(beta.pdf(0.3, 1, 2))
-  print(beta.pdf(0.5, 1, 2))
-  print(beta.pdf(0.7, 1, 2))
-  print(beta.pdf(0.9, 1, 2))
-
-
-  print(beta.cdf(0.1, 1, 2))
-  print(beta.cdf(0.3, 1, 2))
-  print(beta.cdf(0.5, 1, 2))
-  print(beta.cdf(0.7, 1, 2))
-  print(beta.cdf(0.9, 1, 2))
-
-  print()
-  print(beta.ppf(0.1, 1, 2))
-  print(beta.ppf(0.3, 1, 2))
-  print(beta.ppf(0.5, 1, 2))
-  print(beta.ppf(0.7, 1, 2))
-  print(beta.ppf(0.9, 1, 2))
-
-*/
+@Test
+func testBeta() {
   print("    - testBeta\n")
-  assertApproxEqual(betaPDF(0.1, 1.0, 2.0), 1.7999999999999998,  atol:1e-13)
-  assertApproxEqual(betaPDF(0.3, 1.0, 2.0), 1.4000000000000001,  atol:1e-13)
-  assertApproxEqual(betaPDF(0.5, 1.0, 2.0), 1.0               ,  atol:1e-13)
-  assertApproxEqual(betaPDF(0.7, 1.0, 2.0), 0.6000000000000001,  atol:1e-13)
-  assertApproxEqual(betaPDF(0.9, 1.0, 2.0), 0.19999999999999998, atol:1e-13)
+  @Assert(approxEqual(betaPDF(0.1, 1.0, 2.0), 1.7999999999999998,  atol:1e-13))
+  // assertApproxEqual(betaPDF(0.3, 1.0, 2.0), 1.4000000000000001,  atol:1e-13)
+  // assertApproxEqual(betaPDF(0.5, 1.0, 2.0), 1.0               ,  atol:1e-13)
+  // assertApproxEqual(betaPDF(0.7, 1.0, 2.0), 0.6000000000000001,  atol:1e-13)
+  // assertApproxEqual(betaPDF(0.9, 1.0, 2.0), 0.19999999999999998, atol:1e-13)
 
-  assertApproxEqual(betaCDF(0.1, 1.0, 2.0), 0.19,                atol:1e-13)
-  assertApproxEqual(betaCDF(0.3, 1.0, 2.0), 0.51,                atol:1e-13)
-  assertApproxEqual(betaCDF(0.5, 1.0, 2.0), 0.75              ,  atol:1e-13)
-  assertApproxEqual(betaCDF(0.7, 1.0, 2.0), 0.9099999999999999,  atol:1e-13)
-  assertApproxEqual(betaCDF(0.9, 1.0, 2.0), 0.99,                atol:1e-13)
+  // assertApproxEqual(betaCDF(0.1, 1.0, 2.0), 0.19,                atol:1e-13)
+  // assertApproxEqual(betaCDF(0.3, 1.0, 2.0), 0.51,                atol:1e-13)
+  // assertApproxEqual(betaCDF(0.5, 1.0, 2.0), 0.75              ,  atol:1e-13)
+  // assertApproxEqual(betaCDF(0.7, 1.0, 2.0), 0.9099999999999999,  atol:1e-13)
+  // assertApproxEqual(betaCDF(0.9, 1.0, 2.0), 0.99,                atol:1e-13)
 
-  assertApproxEqual(betaPPF(0.1, 1.0, 2.0), 0.051316701949486204, atol:1e-6)
-  assertApproxEqual(betaPPF(0.3, 1.0, 2.0), 0.16333997346592444,  atol:1e-6)
-  assertApproxEqual(betaPPF(0.5, 1.0, 2.0), 0.2928932188134525,   atol:1e-6)
-  assertApproxEqual(betaPPF(0.7, 1.0, 2.0), 0.45227744249483387,  atol:1e-6)
-  assertApproxEqual(betaPPF(0.9, 1.0, 2.0), 0.683772233983162,    atol:1e-6)
+  // assertApproxEqual(betaPPF(0.1, 1.0, 2.0), 0.051316701949486204, atol:1e-6)
+  // assertApproxEqual(betaPPF(0.3, 1.0, 2.0), 0.16333997346592444,  atol:1e-6)
+  // assertApproxEqual(betaPPF(0.5, 1.0, 2.0), 0.2928932188134525,   atol:1e-6)
+  // assertApproxEqual(betaPPF(0.7, 1.0, 2.0), 0.45227744249483387,  atol:1e-6)
+  // assertApproxEqual(betaPPF(0.9, 1.0, 2.0), 0.683772233983162,    atol:1e-6)
 }

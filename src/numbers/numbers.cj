@@ -363,6 +363,10 @@ public func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit wh
   }
 }
 
+public func approxEqual<T>(a: T, b: T, atol!:T = T.fromFloat(1e-7)): Bool where T <: Float<T> {
+    return T.abs(a - b) < atol
+}
+
 public func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
   var res = T.fromFloat(0.0)
   for (val in a) {

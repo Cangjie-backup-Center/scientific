@@ -44,9 +44,9 @@ Description
 .. function:: betaPDF(x, a, b)
 
     :module: stats.continuous
-    :param x: Float64
-    :param a: Float64
-    :param b: Float64
+    :param x: Float64, :math:`0 \le x \le 1`
+    :param a: Float64, shape parameter, :math:`a > 0`
+    :param b: Float64, shape parameter, :math:`b > 0`
     :return: Float64
 
     Compute the probability density function of beta distribution with shape parameter
@@ -57,9 +57,9 @@ Description
 .. function:: betaCDF(x, a, b)
 
     :module: stats.continuous
-    :param x: Float64
-    :param a: Float64
-    :param b: Float64
+    :param x: Float64, :math:`0 \le x \le 1`
+    :param a: Float64, shape parameter, :math:`a > 0`
+    :param b: Float64, shape parameter, :math:`b > 0`
     :return: Float64
 
     Compute the cumulative distribution function of beta distribution with shape
@@ -70,9 +70,9 @@ Description
 .. function:: betaPPF(p, a, b)
 
     :module: stats.continuous
-    :param p: Float64
-    :param a: Float64
-    :param b: Float64
+    :param p: Float64, probability, :math:`0 \le p \le 1`
+    :param a: Float64, shape parameter, :math:`a > 0`
+    :param b: Float64, shape parameter, :math:`b > 0`
     :return: Float64
 
     Compute the percent point function of beta distribution with shape parameter
@@ -83,8 +83,8 @@ Description
 .. function:: betaSample(a, b)
 
     :module: stats.continuous
-    :param a: Float32
-    :param b: Float32
+    :param a: Float32, shape parameter, :math:`a > 0`
+    :param b: Float32, shape parameter, :math:`b > 0`
     :return: Float32
 
     Sampling from beta distribution with shape paramter ``a`` and ``b``.
