@@ -84,7 +84,7 @@ func supMultinomial(n: Int64): Float64 {
 
 public func testMultinomial() {
     print("  + testMultinomialLogPMF\n")
-    let x = Vector.fromList([1, 3, 4])
-    let p = Vector.fromList([0.3, 0.2, 0.5])
+    let x = Vector<Int64>([1, 3, 4])
+    let p = Vector<Float64>([0.3, 0.2, 0.5])
     assertApproxEqual(multinomialLogPMF(x, 8, p), -3.17008566, atol:1e-6)
 }

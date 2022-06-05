@@ -287,7 +287,6 @@ public func plotMmd_linear(draws: Matrix<Float64>, beta_0: Float64, beta_1: Floa
         data_sample[i]    =  normalSampleFloat64(r, beta_0_s + beta_1_s * data_comp[(i, 0)], tau_s)
     }
 
-    // print("hmc linear mmd ${mmd(data_sample, data_comp.transpose().subtensor(1))}\n")
     for(i in 0..(num / 100)){
         var temp1 = Vector<Float64>((i + 1) * 100)
         var temp2 = Vector<Float64>((i + 1) * 100)

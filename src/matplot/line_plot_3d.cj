@@ -173,7 +173,7 @@ public func testPlot3d9() {
     let yt = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
     let zt = t.apply(cos)
     let p = plot3(xt, yt, zt, line_spec: "-o")
-    p.marker_indices(Vector<Int64>.fromList([200]))
+    p.marker_indices(Vector<Int64>([200]))
     save("./tests/imgs/line_plot_3d/plot3d_9.svg", "svg")
     clear()
 }

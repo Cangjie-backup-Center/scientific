@@ -353,7 +353,7 @@ public func testPlot1() {
     hold(true)
     plot(x, y.apply({y => -y}), line_spec:"--xr")
     plot(x, x.apply({x => x / PI64 - 1.0}), line_spec:"-:gs")
-    plot(Vector<Float64>.fromList([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
+    plot(Vector<Float64>([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
     save("./tests/imgs/line_plot/plot_1.svg", "svg")
     clear()
 }
@@ -361,10 +361,10 @@ public func testPlot1() {
 public func testPlot2() {
     print("    - testPlot2\n")
     let y = [
-        Vector<Float64>.fromList([16.0, 5.0, 9.0, 4.0]),
-        Vector<Float64>.fromList([2.0, 11.0, 7.0, 14.0]),
-        Vector<Float64>.fromList([3.0, 10.0, 6.0, 15.0]),
-        Vector<Float64>.fromList([13.0, 8.0, 12.0, 1.0])
+        Vector<Float64>([16.0, 5.0, 9.0, 4.0]),
+        Vector<Float64>([2.0, 11.0, 7.0, 14.0]),
+        Vector<Float64>([3.0, 10.0, 6.0, 15.0]),
+        Vector<Float64>([13.0, 8.0, 12.0, 1.0])
     ]
     plot(y[0])
     hold(true)
@@ -407,7 +407,7 @@ public func testPlot5() {
     print("    - testPlot5\n")
     let x = linspace<Float64>(0.0, 10.0)
     let y = x.apply(sin)
-    plot(x, y, line_spec:"-o").marker_indices(Vector<Int64>.fromList(
+    plot(x, y, line_spec:"-o").marker_indices(Vector<Int64>(
         [0, 5, 10, 15, 20, 25, 30, 35, 40, 45,
          50, 55, 60, 65, 70, 75, 80, 85, 90, 95]))
     save("./tests/imgs/line_plot/plot_5.svg", "svg")
@@ -438,12 +438,12 @@ public func testPlot7() {
 public func testPlot8() {
     print("    - testPlot8\n")
     let x = linspace<Float64>(0.0, 180.0, num:7)
-    let y = Vector<Float64>.fromList([0.8, 0.9, 0.1, 0.9, 0.6, 0.1, 0.3])
+    let y = Vector<Float64>([0.8, 0.9, 0.1, 0.9, 0.6, 0.1, 0.3])
     plot(x, y)
     title("Time Plot")
     xlabel("Time")
     yrange(0.0, 1.0)
-    xticks(Vector<Float64>.fromList([0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]))
+    xticks(Vector<Float64>([0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]))
     xticklabels(Array<String>(["00:00s", "00:30", "01:00", "01:30", "02:00", "02:30", "03:00"]))
     save("./tests/imgs/line_plot/plot_8.svg", "svg")
     clear()
@@ -500,7 +500,7 @@ public func testPlot11() {
 
 public func testPlot12() {
     print("    - testPlot12\n")
-    let y = Vector<Int32>.fromList([2, 4, 7, 7, 6, 3, 9, 7, 3, 5])
+    let y = Vector<Int32>([2, 4, 7, 7, 6, 3, 9, 7, 3, 5])
     plot(y)
     save("./tests/imgs/line_plot/plot_12.svg", "svg")
     clear()

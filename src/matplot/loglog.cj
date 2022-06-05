@@ -96,7 +96,7 @@ public func testLogLogPlot3() {
     let y = x.apply({t => 5.0 + 3.0 * sin(t)})
 
     loglog(x, y)
-    yticks(Vector<Float64>.fromList([3.0, 4.0, 5.0, 6.0, 7.0]))
+    yticks(Vector<Float64>([3.0, 4.0, 5.0, 6.0, 7.0]))
     xlabel("x")
     ylabel("5+3 sin(x)")
 
@@ -138,7 +138,7 @@ public func testLogLogPlot5() {
 public func testLogLogPlot6() {
     print("    - testLogLogPlot6\n")
 
-    let y = Vector<Float64>.fromList([0.001, 0.01, 0.1, 1.0, 10.0, 100.0])
+    let y = Vector<Float64>([0.001, 0.01, 0.1, 1.0, 10.0, 100.0])
     loglog(y)
 
     save("./tests/imgs/loglog_plot/loglog_6.svg", "svg")
@@ -148,10 +148,10 @@ public func testLogLogPlot6() {
 public func testLogLogPlot7() {
     print("    - testLogLogPlot7\n")
 
-    let y_list = [[0.001, 0.01, 0.1, 1.0, 10.0],
-                [0.01, 0.1, 1.0, 10.0, 100.0],
-                [0.1, 1.0, 10.0, 100.0, 1000.0]]
-    let Y = Matrix<Float64>.fromMatrix(y_list)
+    let y_list = [[0.001, 0.01,  0.1,   1.0,   10.0],
+                  [0.01,   0.1,  1.0,  10.0,  100.0],
+                  [0.1,    1.0, 10.0, 100.0, 1000.0]]
+    let Y = Matrix<Float64>(y_list)
     loglog(Y)
 
     save("./tests/imgs/loglog_plot/loglog_7.svg", "svg")

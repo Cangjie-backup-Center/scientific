@@ -103,48 +103,30 @@ public func cj_qr(a: Matrix<Float64>): Matrix<Float64> {
 
 public func testDgeqrf() {
     print("    - testDgeqrf\n")
-    // var a: Tensor<Float64> = Tensor.fromMatrix(
-    //     [[1.0, 1.0, -1.0],
-    //      [1.0, 0.0, 0.0],
-    //      [0.0, 1.0, 1.0],
-    //      [0.0, 0.0, 1.0]]
-    // )
 
-    var a: Matrix<Float64> = Matrix.fromMatrix(
+    var a = Matrix<Float64>(
         [[0.0, 3.0, 1.0],
          [0.0, 4.0, -2.0],
          [2.0, 1.0, 2.0]]
     )
-
 
     let m = a.getRows()
     let n = a.getCols() 
 
     var info = cj_dgeqrf2(a)
 
-    var expected_factor: Matrix<Float64> = Matrix.fromMatrix(
+    var expected_factor = Matrix<Float64>(
         [[-2.000000, -1.000000, -2.000000],
          [0.000000, -5.000000, 1.000000],
          [1.000000, -0.333333, -2.000000]]
     )
     assertApproxEqual(a, expected_factor, atol:1e-6)
-    // for (i in 0..m) {
-    //     for (j in 0..n) {
-    //         print("${a[(i,j)]} ")
-    //     }
-    //     print("\n")
-    // }
-
 }
 
 public func testDormqr() {
     print("    - testDormqr\n")
-    // var a: Tensor<Float64> = Tensor.fromMatrix(
-    //     [[0.0, 3.0, 1.0],
-    //      [0.0, 4.0, -2.0],
-    //      [2.0, 1.0, 2.0]]
-    // )
-    var a: Matrix<Float64> = Matrix.fromMatrix(
+
+    var a = Matrix<Float64>(
         [[1.0, 0.0, 0.0],
          [1.0, 1.0, 1.0],
          [0.0, 0.0, 1.0]]
@@ -164,7 +146,7 @@ public func testDormqr() {
 
     let k: Int64 = m
     let ldc: Int64 = m
-    var c: Matrix<Float64> = Matrix.fromMatrix(
+    var c = Matrix<Float64>(
         [[1.0, 0.0, 0.0],
          [0.0, 1.0, 0.0],
          [0.0, 0.0, 1.0]]
@@ -180,7 +162,7 @@ public func testDormqr() {
             }
         }
     }
-    var expected_factor: Matrix<Float64> = Matrix.fromMatrix(
+    var expected_factor = Matrix<Float64>(
         [[-1.414214, -0.707107, -0.707107],
          [0.000000, 0.707107, 0.707107],
          [0.000000, 0.000000, 1.000000]]
@@ -217,7 +199,7 @@ public func testDormqr() {
 public func testQr() {
     print("    - testQr\n")
 
-    var a: Matrix<Float64> = Matrix.fromMatrix(
+    var a = Matrix<Float64>(
         [[1.0, 0.0, 0.0],
          [1.0, 1.0, 1.0],
          [0.0, 0.0, 1.0]]
@@ -253,7 +235,7 @@ public func testQr() {
     //     print("\n")
     // }
 
-    var expected_factor: Matrix<Float64> = Matrix.fromMatrix(
+    var expected_factor = Matrix<Float64>(
         [[1.000000, 0.000000, 0.000000],
          [1.000000, 1.000000, 1.000000],
          [0.000000, 0.000000, 1.000000]]

@@ -249,7 +249,7 @@ public func testHmcNorm() {
     var module: McmcModule<NormLikelihood> = McmcModule<NormLikelihood>(pre_1, pre_2, pre_3, ll)
 
     // Initial value of the random walk.
-    var init_val: Vector<Float64> = Vector.fromList([4.0, 1.5, 0.0])
+    var init_val = Vector<Float64>([4.0, 1.5, 0.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)

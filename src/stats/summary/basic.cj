@@ -533,27 +533,27 @@ public func testStd() {
 
 public func tesGmean() {
     print("    - testGmean\n")
-    let a1 = Vector.fromList([1.0, 4.0])
+    let a1 = Vector([1.0, 4.0])
     assertApproxEqual(gmean(a1), 2.0, atol:1e-6)
     
-    let a2 = Vector.fromList([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
+    let a2 = Vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
     assertApproxEqual(gmean(a2), 3.3800151591412964, atol:1e-6)
 
-    let a3 = Vector.fromList([1.0, 4.0, 7.0])
-    let weight = Vector.fromList([3.0, 1.0, 3.0])
+    let a3 = Vector([1.0, 4.0, 7.0])
+    let weight = Vector([3.0, 1.0, 3.0])
     assertApproxEqual(gmean(a3, weight), 2.80668351922014, atol:1e-6)
 }
 
 public func tesHmean() {
     print("    - testHmean\n")
-    let a1 = Vector.fromList([1.0, 4.0])
+    let a1 = Vector([1.0, 4.0])
     assertApproxEqual(hmean(a1), 1.6, atol:1e-6)
     
-    let a2 = Vector.fromList([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
+    let a2 = Vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
     assertApproxEqual(hmean(a2), 2.6997245179063363, atol:1e-6)
 
-    let a3 = Vector.fromList([1.0, 4.0, 7.0])
-    let weight = Vector.fromList([3.0, 1.0, 3.0])
+    let a3 = Vector([1.0, 4.0, 7.0])
+    let weight = Vector([3.0, 1.0, 3.0])
     assertApproxEqual(hmean(a3, weight), 1.9029126213592233, atol:1e-6)
 }
 
@@ -569,7 +569,7 @@ public func tesTmean() {
 
 public func testMoment() {
     print("    - testMoment\n")
-    let a1 = Vector.fromList([1.0, 2.0, 3.0, 4.0, 5.0])
+    let a1 = Vector([1.0, 2.0, 3.0, 4.0, 5.0])
     assertApproxEqual(moment(a1, 1), 0.0, atol:1e-6)
 
     assertApproxEqual(moment(a1, 2), 2.0, atol:1e-6)

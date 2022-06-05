@@ -3,11 +3,20 @@ package linear
 import utils.assertEqual
 
 foreign func dgefa(
-    a: CPointer<Float64>, lda: IntNative, n: IntNative, ipvt: CPointer<Int64>): Int64
+    a: CPointer<Float64>,
+    lda: IntNative,
+    n: IntNative,
+    ipvt: CPointer<Int64>
+): Int64
 
 foreign func dgesl(
-    a: CPointer<Float64>, lda: IntNative, n: IntNative, ipvt: CPointer<Int64>,
-    b: CPointer<Float64>, job: IntNative): Unit
+    a: CPointer<Float64>,
+    lda: IntNative,
+    n: IntNative,
+    ipvt: CPointer<Int64>,
+    b: CPointer<Float64>,
+    job: IntNative
+): Unit
 
 public func dgefa(a: Matrix<Float64>, ipvt: Vector<Int64>): Int64 {
     let lda = a.getRows()
@@ -26,17 +35,17 @@ public func testDgesl() {
     print("    - testDgesl\n")
     
     let N: Int64 = 3
-    var a = Matrix<Float64>.fromMatrix(
+    var a = Matrix<Float64>(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 0.0]]
     )
 
-    var b = Vector<Float64>.fromList(
+    var b = Vector<Float64>(
         [6.0, 15.0, 15.0]
     )
 
-    var ipvt = Vector<Int64>(N, { i => Int64(0) })
+    var ipvt = Vector<Int64>.zeros(N)
 
     /* Factor the matrix. */
     let info = dgefa(a, ipvt)
@@ -46,7 +55,7 @@ public func testDgesl() {
     let job: Int64 = 0
     dgesl(a, b, ipvt, job)
 
-    var expected = Vector<Float64>.fromList([1.0, 1.0, 1.0])
+    var expected = Vector<Float64>([1.0, 1.0, 1.0])
     assertApproxEqual(b, expected)
 }
 
@@ -63,7 +72,7 @@ public func testDgeslLarge() {
         for (i in 0..repeat) {
             let a = randn(m, dim, dim, 0.0, 1.0)
             let b = randn(m, dim, 0.0, 1.0)
-            var ipvt = Vector<Int64>(dim, { i => Int64(0) })
+            var ipvt = Vector<Int64>.zeros(dim)
             let start = Time.now()
             let info = dgefa(a, ipvt)
             assertEqual(info, 0)

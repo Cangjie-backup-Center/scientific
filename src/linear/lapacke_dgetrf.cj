@@ -57,7 +57,7 @@ public func cj_dgetrf(a: Matrix<Float64>) {
 
 public func testLu() {
     print("    - testLu\n")
-    var a: Matrix<Float64> = Matrix.fromMatrix(
+    var a = Matrix<Float64>(
         [[4.0, 2.0, 1.0, 5.0],
          [8.0, 7.0, 2.0, 10.0],
          [4.0, 8.0, 3.0, 6.0],
@@ -66,7 +66,7 @@ public func testLu() {
     var (p, l, u) = unsafe { cj_dgetrf(a) }
     var pl = cj_dgemm(p,l)
     var plu = cj_dgemm(pl,u)
-    var expected_plu: Matrix<Float64> = Matrix.fromMatrix(
+    var expected_plu = Matrix<Float64>(
         [[4.0, 2.0, 1.0, 5.0],
          [8.0, 7.0, 2.0, 10.0],
          [4.0, 8.0, 3.0, 6.0],
@@ -79,7 +79,7 @@ public func testDgetrf() {
 
     print("    - testDgetrf\n")
     let LAPACK_COL_MAJOR: Int64 = 102
-    var a: Matrix<Float64> = Matrix.fromMatrix(
+    var a = Matrix<Float64>(
         [[2.0, 5.0, 8.0, 7.0],
          [5.0, 2.0, 2.0, 8.0],
          [7.0, 5.0, 6.0, 6.0],
@@ -144,7 +144,7 @@ public func testDgetrf() {
     //     print("\n")
     // }
 
-    var expected_plu: Matrix<Float64> = Matrix.fromMatrix(
+    var expected_plu = Matrix<Float64>(
         [[2.0, 5.0, 8.0, 7.0],
          [5.0, 2.0, 2.0, 8.0],
          [7.0, 5.0, 6.0, 6.0],

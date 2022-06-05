@@ -71,14 +71,14 @@ public func invwishartPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): 
 
 public func testInvwishart() {
     print("  + testInvwishart\n")
-    let x = Vector.fromList([0.24197072, 0.2186801, 0.17771369, 0.1375705])
+    let x = Vector([0.24197072, 0.2186801, 0.17771369, 0.1375705])
     let res = invwishartLogPDF(x, 6, 1.0)
-    let res_true =  Vector.fromList([0.83679977, 1.02154777, 1.32422305, 1.52738621])
+    let res_true =  Vector([0.83679977, 1.02154777, 1.32422305, 1.52738621])
     assertApproxEqual(res, res_true, atol:1e-6)
 
 
-    let y = Matrix.fromMatrix([[2.0, 1.0], [1.0, 2.0]])
-    let y_cov = Matrix.fromMatrix([[3.0, 2.0], [2.0, 3.0]])
+    let y = Matrix([[2.0, 1.0], [1.0, 2.0]])
+    let y_cov = Matrix([[3.0, 2.0], [2.0, 3.0]])
     let y_true = -7.157852972354762
     let y_res = invwishartLogPDF(y, 6, y_cov)
     assertApproxEqual(y_true, y_res, atol:1e-6)

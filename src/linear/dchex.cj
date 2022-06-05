@@ -31,7 +31,7 @@ public func testDchex() {
     print("    - testDchex\n")
     let N: Int64 = 5
     let NZ: Int64 = 1
-    var a = Matrix<Float64>.fromMatrix(
+    var a = Matrix<Float64>(
         [[ 2.0, -1.0,  0.0,  0.0,  0.0],
          [-1.0,  2.0, -1.0,  0.0,  0.0],
          [ 0.0, -1.0,  2.0, -1.0,  0.0],
@@ -53,7 +53,7 @@ public func testDchex() {
         }
     }
 
-    let expected_factor = Matrix<Float64>.fromMatrix(
+    let expected_factor = Matrix<Float64>(
         [[1.414214, -0.707107,       0.0,       0.0,       0.0],
          [     0.0,  1.224745, -0.816497,       0.0,       0.0],
          [     0.0,       0.0,  1.154701, -0.866025,       0.0],
@@ -70,7 +70,7 @@ public func testDchex() {
     job = 2
     dchex(a, k+1, l, job)
 
-    let expected_shift = Matrix<Float64>.fromMatrix(
+    let expected_shift = Matrix<Float64>(
         [[1.414214, -0.707107,      0.0, -0.707107,       0.0],
          [     0.0, -1.224745, 0.816497,  0.408248,       0.0],
          [     0.0,       0.0, 1.154701, -0.288675,       0.0],
@@ -82,7 +82,7 @@ public func testDchex() {
     let b = a.transpose()
     let c = matprod(b, a)
 
-    var expected_prod = Matrix<Float64>.fromMatrix(
+    var expected_prod = Matrix<Float64>(
         [[ 2.0, -1.0,  0.0, -1.0,  0.0],
          [-1.0,  2.0, -1.0,  0.0,  0.0],
          [ 0.0, -1.0,  2.0,  0.0,  0.0],

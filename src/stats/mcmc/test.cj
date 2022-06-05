@@ -53,7 +53,7 @@ from std import io.*
 
 // class McmcDist {
 
-//     var params: Tensor<Float64> = Tensor<Float64>.fromList([0.0, 1.0])
+//     var params: Tensor<Float64> = Tensor<Float64>([0.0, 1.0])
 //     let params: Array<Float64> = Array<Float64>([0.2, 1.0])
 
 //     open func density(x: Float64): Float64 {

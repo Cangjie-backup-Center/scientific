@@ -24,7 +24,7 @@ public func dchdc(a: Matrix<Float64>): Int64 {
 public func testDchdc() {
     print("    - testDchdc\n")
     let N: Int64 = 4
-    var a = Matrix<Float64>.fromMatrix(
+    var a = Matrix<Float64>(
         [[ 2.0, -1.0,  0.0,  0.0],
          [-1.0,  2.0, -1.0,  0.0],
          [ 0.0, -1.0,  2.0, -1.0],
@@ -44,7 +44,7 @@ public func testDchdc() {
     }
 
     /* Check the factorization. */
-    let expected_factor = Matrix<Float64>.fromMatrix(
+    let expected_factor = Matrix<Float64>(
         [[1.414214, -0.707107,       0.0,       0.0],
          [     0.0,  1.224745, -0.816497,       0.0],
          [     0.0,       0.0,  1.154701, -0.866025],

@@ -66,7 +66,7 @@ public func testDpodi() {
     assertApproxEqual(det[0], 6.0)
     assertApproxEqual(det[1], 0.0)
     
-    var expected_first_row = Vector<Float64>.fromList(
+    var expected_first_row = Vector<Float64>(
         [0.833333, 0.666667, 0.500000, 0.333333, 0.166667]
     )
     for (i in 0..N) {

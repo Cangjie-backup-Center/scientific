@@ -65,7 +65,6 @@ func likelihood_dens(params: Vector<Float64>, data: Matrix<Float64>, module: Mcm
     var i: Int64 = 0
     while(i < n) {
         i += 1
-        // var temp = NormalMcmcDist.staticDensity(x.subtensor(Int64(i))[1], stopGradient<Float64>(param1) + stopGradient<Float64>(param2) * x.subtensor(Int64(i))[0], stopGradient<Float64>(param3))
         var temp = module.ll(x[i], params)
         // print("ll-temp: ${temp}\n")
         if(temp < 0.000001) {
@@ -224,10 +223,10 @@ public func testRwmcNorm() {
     clear()
 
     // Prior for mean: normal distribution with mean 2.0 and std 1.0
-    var pre_1: McmcDist = NormalMcmcDist(Vector.fromList([2.0, 1.0]))
+    var pre_1: McmcDist = NormalMcmcDist(Vector([2.0, 1.0]))
 
     // Prior for std: gamma distribution with alpha 2.0 and beta 1.0
-    var pre_2: McmcDist = GammaMcmcDist(Vector.fromList([2.0, 1.0]))
+    var pre_2: McmcDist = GammaMcmcDist(Vector([2.0, 1.0]))
 
     // Likelihood function: given data x and current parameters, the
     // likelihood is given by the pdf of normal distribution with params
@@ -239,7 +238,7 @@ public func testRwmcNorm() {
     var module: McmcModule = McmcModule( [pre_1, pre_2], ll)
 
     // Initial value of the random walk.
-    var init_val: Vector<Float64> = Vector.fromList([4.0, 1.0])
+    var init_val = Vector<Float64>([4.0, 1.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 2)
@@ -277,26 +276,26 @@ public func testRwmcLinear() {
     clear()
 
     // Intercept is a normal distribution with mean 0.0 and std 1.0
-    var pre_1: McmcDist = NormalMcmcDist(Vector.fromList([0.0, 1.0]))
+    var pre_1: McmcDist = NormalMcmcDist(Vector([0.0, 1.0]))
 
     // Slope is a normal distribution with mean 0.0 and std 1.0
-    var pre_2: McmcDist = NormalMcmcDist(Vector.fromList([0.0, 1.0]))
+    var pre_2: McmcDist = NormalMcmcDist(Vector([0.0, 1.0]))
 
     // Standard deviation of random error is a Gamma distribution with
     // alpha 2.0 and beta 1.0
-    var pre_3: McmcDist = GammaMcmcDist(Vector.fromList([2.0, 1.0]))
+    var pre_3: McmcDist = GammaMcmcDist(Vector([2.0, 1.0]))
 
     // Likelihood function: compute the likelihood of x[1] if the
     // model is intercept + slope * x[0] + err.
     var ll: (Vector<Float64>, Vector<Float64>) -> Float64 =
         { x: Vector<Float64>, params: Vector<Float64> =>
-             return NormalMcmcDist.staticDensity(x[1], Vector.fromList([params[0] + params[1] * x[0], params[2]])) }
+             return NormalMcmcDist.staticDensity(x[1], Vector([params[0] + params[1] * x[0], params[2]])) }
 
     // Construct module from priors and likelihood function.
     var module: McmcModule = McmcModule( [pre_1, pre_2, pre_3], ll)
     
     // Initial value of the random walk.
-    var init_val: Vector<Float64> = Vector.fromList([0.0, 1.0, 2.0])
+    var init_val = Vector<Float64>([0.0, 1.0, 2.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 3)
@@ -327,7 +326,7 @@ public func testRwmcPoisson() {
 
     // Parameter of Poisson distribution is given by an exponential
     // distribution with parameter 2.0.
-    var pre_1: McmcDist = ExponentialMcmcDist(Vector.fromList([2.0]))
+    var pre_1: McmcDist = ExponentialMcmcDist(Vector([2.0]))
 
     // Likelihood function: pdf of the Poisson distribution with given
     // parameters at value x.
@@ -338,7 +337,7 @@ public func testRwmcPoisson() {
     var module: McmcModule = McmcModule( [pre_1], ll)
 
     // Initial value of the random walk.
-    var init_val: Vector<Float64> = Vector.fromList([1.0])
+    var init_val = Vector<Float64>([1.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 1)

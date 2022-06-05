@@ -97,8 +97,6 @@ func post_dens_grad_2(param1: Float64, param2: Float64, data: Matrix<Float64>, m
 
 @differentiable[except: [data, module]]
 func post_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: Matrix<Float64>, module: McmcModule):Float64 {
-
-    // let params = Tensor.fromList([mu, std])
     let x: Matrix<Float64> = data
     let n = Float64(x.getRows())
     var res: Float64 = 0.0
@@ -312,10 +310,10 @@ public func testMalaNorm() {
     clear()
 
     // Prior for mean: normal distribution with mean 2.0 and std 1.0
-    var pre_1: McmcDist = NormalMcmcDist(Vector.fromList([2.0, 1.0]))
+    var pre_1: McmcDist = NormalMcmcDist(Vector<Float64>([2.0, 1.0]))
 
     // Prior for std: exponential distribution with lambda 2.0
-    var pre_2: McmcDist = ExponentialMcmcDist(Vector.fromList([2.0]))
+    var pre_2: McmcDist = ExponentialMcmcDist(Vector<Float64>([2.0]))
 
     // Likelihood function: given data x and current parameters, the
     // likelihood is given by the pdf of normal distribution with params
@@ -327,7 +325,7 @@ public func testMalaNorm() {
     var module: McmcModule = McmcModule( [pre_1, pre_2], ll)
 
     // Initial value of the random walk.
-    var init_val: Vector<Float64> = Vector.fromList([4.0, 1.5])
+    var init_val = Vector<Float64>([4.0, 1.5])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.1, 10)
@@ -368,9 +366,9 @@ public func testMalaLinear() {
     // var X: Tensor<Float64>(n) = x  //样本x值
     // var Y: Tensor<Float64>(n) = y  //样本y值
 
-    var pre_1: McmcDist = NormalMcmcDist(Vector.fromList([0.0, 1.0]))   //截距
-    var pre_2: McmcDist = NormalMcmcDist(Vector.fromList([0.0, 1.0]))   //斜率
-    var pre_3: McmcDist = ExponentialMcmcDist(Vector.fromList([2.0]))    //波动
+    var pre_1: McmcDist = NormalMcmcDist(Vector<Float64>([0.0, 1.0]))   //截距
+    var pre_2: McmcDist = NormalMcmcDist(Vector<Float64>([0.0, 1.0]))   //斜率
+    var pre_3: McmcDist = ExponentialMcmcDist(Vector<Float64>([2.0]))    //波动
 
     // var y_likelihood: McmcDist = mcmc.normal("y", var1 + var2 * x, tao)
 
@@ -385,7 +383,7 @@ public func testMalaLinear() {
 
     
     //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
-    var init_val: Vector<Float64> = Vector.fromList([0.0, 1.0, 2.0])
+    var init_val = Vector<Float64>([0.0, 1.0, 2.0])
 
     // var mcmc_params: ModuleParams = ModuleParams(10000, 1000, 0.01, 10)  适合norm
     var mcmc_params: ModuleParams = ModuleParams(1000, 100, 0.001, 10) 

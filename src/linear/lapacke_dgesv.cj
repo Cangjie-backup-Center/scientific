@@ -26,19 +26,19 @@ public func testDgesv() {
     let lda = N
     let ldb = N
     let nrhs: Int64 = 1
-    var A: Matrix<Float64> = Matrix<Float64>.fromMatrix(
+    var A = Matrix<Float64>(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 0.0]]
     )
-    var B: Vector<Float64> = Vector<Float64>.fromList(
+    var B = Vector<Float64>(
         [6.0, 15.0, 15.0]
     )
-    var IPIV = Vector<Int64>(N, { i => Int64(0) })
+    var IPIV = Vector<Int64>.zeros(N)
     let info = LAPACKE_dgesv(LAPACK_COL_MAJOR, N, nrhs, A.ptr, lda, IPIV.ptr, B.ptr, ldb)
     assertEqual(info, 0)
     
-    var expected: Vector<Float64> = Vector.fromList(
+    var expected = Vector<Float64>(
         [1.0, 1.0, 1.0]
     )
     assertApproxEqual(B, expected)
