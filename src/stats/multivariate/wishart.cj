@@ -23,6 +23,14 @@ public func wishartLogPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): 
         - multiGammaLog(d * 0.5, Int64(p)) - trace(matprod(cov_inv, x)) * 0.5
 }
 
+public func wishartPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): Float64 {
+    if (cov.getRows() != cov.getCols() || matDet(cov) <= 0.0) {
+        throw IllegalArgumentException("wishartPDF: cov is not a positive symmetric matrix.")
+    }
+
+    return exp(wishartLogPDF(x, df, cov))
+}
+
 public func wishartLogPDF(x: Vector<Float64>, df: Int64, cov: Matrix<Float64>): Float64 {
     return wishartLogPDF(diag(x), df, cov)
 }

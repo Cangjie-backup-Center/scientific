@@ -5,17 +5,34 @@ from std import math.*
 import utils.*
 import numbers.assertApproxEqual
 import stats.random.*
+
+
+/*
+ *  Log of Probability density function.
+ */
+public func multiNormLogPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matrix<Float64>): Float64 {
+    if(x.dims != mean.dims) {
+        throw IllegalArgumentException("multiNormLogPDF: parameters dimensions incompatible.")
+    }
+    let k = Float64(mean.getSize())
+    let cov_inv = matInv(cov)
+    let cov_det = matDet(cov)
+
+    let temp = (x - mean).toMatrix()
+    let c = 2.0 * PI64
+    return - 0.5 * matprod(matprod(temp.transpose(), cov_inv), temp)[(0, 0)] - 0.5 * k * log(c) - 0.5 * log(cov_det)
+}
+
 /*
  *  Probability density function.
  */
 public func multiNormPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matrix<Float64>): Float64 {
-    let k = Float64(mean.getSize())
-    let cov_inv = matInv(cov)
-    let det_num = matDet(cov)
 
-    let temp = (x - mean).toMatrix()
-    let c = 2.0 * PI64
-    return 1.0 / sqrt(pow(c, k) * det_num) * exp(- 0.5 * matprod(matprod(temp.transpose(), cov_inv), temp)[(0, 0)])
+    if(x.dims != mean.dims) {
+        throw IllegalArgumentException("multiNormPDF: parameters dimensions incompatible.")
+    }
+    
+    return exp(multiNormLogPDF(x, mean, cov))
 }
 
 /*
