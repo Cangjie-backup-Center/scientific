@@ -49,7 +49,7 @@ import linear.dgesvPerformance
 import linear.dgemmPerformance
 import linear.invPerformance
 import linear.testDgesv
-import linear.testOpenblasDgesv
+// import linear.testOpenblasDgesv
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
@@ -136,25 +136,26 @@ main() {
   testLu()
   testDgetri()
   testInv()
-  //testOpenblasDgesv()
+  dgesvPerformance()
+  invPerformance()
 
   print("* Test plotting functions\n")
-  testPlot()
-  testHist()
-  testDistrib()
-  testPlot3d()
-  testScatterPlot()
-  testArea()
-  testStairs()
-  testLogLogPlot()
-  testSemiLogPlot()
-  testBoxChart()
-  testScatter3Plot()
-  testFuntionPlot()
-  testFImplicitPlot()
-  testFunctionPlot3d()
-  // testBinnedScatter()
-  testPlotMatrix()
+  // testPlot()
+  // testHist()
+  // testDistrib()
+  // testPlot3d()
+  // testScatterPlot()
+  // testArea()
+  // testStairs()
+  // testLogLogPlot()
+  // testSemiLogPlot()
+  // testBoxChart()
+  // testScatter3Plot()
+  // testFuntionPlot()
+  // testFImplicitPlot()
+  // testFunctionPlot3d()
+  // // testBinnedScatter()
+  // testPlotMatrix()
   print("* Test plotting functions over\n")
   /*
   print("* Test mcmc\n")
