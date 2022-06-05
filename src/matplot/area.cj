@@ -11,7 +11,7 @@ foreign func c_get_figure_width(figure: Int64): UInt32
 foreign func c_figure_width(figure: Int64, w: UInt32): Unit
 foreign func c_x_position(figure: Int64, x: UInt32): Unit
 foreign func c_y_position(figure: Int64, y: UInt32): Unit
-foreign func c_area(y: Int64, row: Int64, col: Int64, base: Float64, stacked: Bool): Unit
+foreign func c_area(y: CPointer<Float64>, row: Int64, col: Int64, base: Float64, stacked: Bool): Unit
 
 public class FigureType {
     var ptr: Int64 = 0

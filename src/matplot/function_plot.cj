@@ -6,11 +6,12 @@ import numbers.Number
 import linear.Matrix
 import linear.linspace
 
-/* x, y and z are pointers. Return pointer to matplot::line. */
-foreign func c_fimplicit(x: Int64, y: Int64, z: Int64, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_fimplicit(
+    x: CPointer<Float64>, y: CPointer<Float64>, z: CPointer<Float64>,
+    row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
 
 public func fplot(f: (Float64)->Float64, start: Float64, end: Float64,
-                mesh_density!:Int64 = 500, line_spec!:String = "") {
+                  mesh_density!:Int64 = 500, line_spec!:String = "") {
     let x = linspace<Float64>(start, end, num: mesh_density)
     let y = x.apply(f)
     let handle = plot(x, y, line_spec: line_spec)
@@ -25,7 +26,7 @@ public func fplot(f: (Float64)->Float64, line_spec!:String = "") {
 }
 
 public func fplot(fx: (Float64)->Float64, fy: (Float64)->Float64, start: Float64,
-                    end: Float64, mesh_density!:Int64 = 500, line_spec!:String = "") {
+                  end: Float64, mesh_density!:Int64 = 500, line_spec!:String = "") {
     let t = linspace<Float64>(start, end, num: mesh_density)
     let x = t.apply(fx)
     let y = t.apply(fy)

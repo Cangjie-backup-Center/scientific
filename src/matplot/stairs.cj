@@ -6,10 +6,10 @@ import numbers.Number
 import linear.Vector
 import linear.linspace
 
-foreign func c_stairs(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): Unit
-foreign func c_stairs_ys(y: Int64, row: Int64, col: Int64, line_spec: CString): Unit
-foreign func c_stairs_x_ys(x: Int64, x_len: Int64, y: Int64, row: Int64, col: Int64, line_spec: CString): Unit
-foreign func c_stairs_xs_ys(x: Int64, y: Int64, row: Int64, col: Int64, line_spec: CString): Unit
+foreign func c_stairs(x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, line_spec: CString): Unit
+foreign func c_stairs_ys(y: CPointer<Float64>, row: Int64, col: Int64, line_spec: CString): Unit
+foreign func c_stairs_x_ys(x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, row: Int64, col: Int64, line_spec: CString): Unit
+foreign func c_stairs_xs_ys(x: CPointer<Float64>, y: CPointer<Float64>, row: Int64, col: Int64, line_spec: CString): Unit
 foreign func c_figure(): Unit
 
 public func stairs(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = "") {

@@ -1,15 +1,12 @@
 package linear
 
-/**
-
-*/
 foreign func LAPACKE_dgetrf(
     matrix_layout: IntNative,
     m: IntNative,
     n: IntNative,
-    a: Int64,
+    a: CPointer<Float64>,
     lda: IntNative,
-    ipiv: Int64):
+    ipiv: CPointer<Int32>):
     Int64
 
 public func cj_dgetrf(a: Matrix<Float64>) {

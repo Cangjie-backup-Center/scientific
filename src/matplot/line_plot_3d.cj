@@ -6,17 +6,19 @@ import numbers.Number
 import linear.Vector
 import linear.linspace
 
-foreign func c_plot3(x: Int64, x_len: Int64, y: Int64, y_len: Int64,
-                        z: Int64, z_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_plot3(
+    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64,
+    z: CPointer<Float64>, z_len: Int64, line_spec: CString): CPointer<Unit>
 
-foreign func c_axes_plot3(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len: Int64,
-                        z: Int64, z_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_axes_plot3(
+    axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64,
+    z: CPointer<Float64>, z_len: Int64, line_spec: CString): CPointer<Unit>
 
 foreign func c_zlabel(str: CString): Unit
-foreign func c_axes_zlabel(axes: Int64, str: CString): Unit
-foreign func c_axes_box(axes: Int64, c_box: Bool): Unit
+foreign func c_axes_zlabel(axes: CPointer<Unit>, str: CString): Unit
+foreign func c_axes_box(axes: CPointer<Unit>, c_box: Bool): Unit
 foreign func c_grid(v: Bool): Unit
-foreign func c_axes_grid(axes: Int64, v: Bool): Unit
+foreign func c_axes_grid(axes: CPointer<Unit>, v: Bool): Unit
 
 public func plot3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()

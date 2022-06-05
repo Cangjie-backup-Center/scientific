@@ -2,11 +2,12 @@ package linear
 
 import utils.assertEqual
 
-/* a and ipvt are pointers to Float64 and Int64, respectively. */
-foreign func dgefa(a: Int64, lda: IntNative, n: IntNative, ipvt: Int64): Int64
+foreign func dgefa(
+    a: CPointer<Float64>, lda: IntNative, n: IntNative, ipvt: CPointer<Int64>): Int64
 
-/* a and b are pointers to Float64, ipvt is a pointer to Int64. */
-foreign func dgesl(a: Int64, lda: IntNative, n: IntNative, ipvt: Int64, b: Int64, job: IntNative): Unit
+foreign func dgesl(
+    a: CPointer<Float64>, lda: IntNative, n: IntNative, ipvt: CPointer<Int64>,
+    b: CPointer<Float64>, job: IntNative): Unit
 
 public func dgefa(a: Matrix<Float64>, ipvt: Vector<Int64>): Int64 {
     let lda = a.getRows()

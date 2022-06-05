@@ -4,31 +4,33 @@ package linear
    information about elementary reflectors making up of Q.
 */
 foreign func LAPACKE_dgeqrf(
-    matrix_layout: IntNative,   // row or column major
-    m: IntNative,       // number of rows in A
-    n: IntNative,       // number of columns in A
-    a: Int64,           // the m-by-n matrix (output - elementary reflectors)
-    lda: IntNative,     // leading dimension of A
-    tau: Int64):        // output - scalar factors of elementary reflectors
+    matrix_layout: IntNative,  // row or column major
+    m: IntNative,              // number of rows in A
+    n: IntNative,              // number of columns in A
+    a: CPointer<Float64>,      // the m-by-n matrix (output - elementary reflectors)
+    lda: IntNative,            // leading dimension of A
+    tau: CPointer<Float64>):   // output - scalar factors of elementary reflectors
     Int64
 
 /* Applies the result of QR factorization from dgeprf. */
 foreign func LAPACKE_dormqr(
-    matrix_layout: IntNative,   // row or column major
-    side: UInt8,        // side to multiply Q ('l' or 'r')
-    trans: UInt8,       // whether to apply transpose ('n' or 't')
-    m: IntNative,       // number of rows in C
-    n: IntNative,       // number of columns in C
-    k: IntNative,       // number of reflectors in Q
-    a: Int64,           // reflectors as returned from dgeqrf
-    lda: IntNative,     // leading dimension of A
-    tau: Int64,         // scalar factors of elementary reflectors
-    c: Int64,           // the m-by-n matrix C (output - product of Q with C)
-    ldc: IntNative):    // leading dimension of C
+    matrix_layout: IntNative,  // row or column major
+    side: UInt8,               // side to multiply Q ('l' or 'r')
+    trans: UInt8,              // whether to apply transpose ('n' or 't')
+    m: IntNative,              // number of rows in C
+    n: IntNative,              // number of columns in C
+    k: IntNative,              // number of reflectors in Q
+    a: CPointer<Float64>,      // reflectors as returned from dgeqrf
+    lda: IntNative,            // leading dimension of A
+    tau: CPointer<Float64>,    // scalar factors of elementary reflectors
+    c: CPointer<Float64>,      // the m-by-n matrix C (output - product of Q with C)
+    ldc: IntNative):           // leading dimension of C
     Int64
 
 
-public func cj_dgeqrf(matrix_layout: Int64, m: Int64, n: Int64, a: Int64, lda: Int64, tau: Int64): Int64 {
+public func cj_dgeqrf(
+    matrix_layout: Int64, m: Int64, n: Int64, a: CPointer<Float64>, lda: Int64,
+    tau: CPointer<Float64>): Int64 {
     let info = unsafe { LAPACKE_dgeqrf(IntNative(matrix_layout), IntNative(m), IntNative(n), a, IntNative(lda), tau) }
     return info
 }
@@ -47,8 +49,10 @@ public func cj_dgeqrf2(a: Matrix<Float64>): Vector<Float64> {
     return tau      
 }
 
-public func cj_dormqr(matrix_layout: Int64, side: UInt8, trans: UInt8, m: Int64, n: Int64, k: Int64, a: Int64,
-                        lda: Int64, tau: Int64, c: Int64, ldc: Int64): Int64 {
+public func cj_dormqr(
+    matrix_layout: Int64, side: UInt8, trans: UInt8, m: Int64, n: Int64, k: Int64,
+    a: CPointer<Float64>, lda: Int64, tau: CPointer<Float64>, c: CPointer<Float64>,
+    ldc: Int64): Int64 {
     let info = unsafe {
         LAPACKE_dormqr(IntNative(matrix_layout), side, trans, IntNative(m), IntNative(n),
             IntNative(k), a, IntNative(lda), tau, c, IntNative(ldc))

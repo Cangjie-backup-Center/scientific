@@ -151,7 +151,7 @@ main() {
   testFuntionPlot()
   testFImplicitPlot()
   testFunctionPlot3d()
-  testBinnedScatter()
+  // testBinnedScatter()
   testPlotMatrix()
   print("* Test plotting functions over\n")
   /*

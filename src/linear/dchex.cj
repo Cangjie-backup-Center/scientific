@@ -2,10 +2,18 @@ package linear
 
 import utils.assertEqual
 
-/* a, z, c, s are pointers to Float64. */
-foreign func dchex(a: Int64, ldr: IntNative, p: IntNative, k: IntNative, l: IntNative,
-                   z: Int64, ldz: IntNative, nz: IntNative, c: Int64, 
-                   s: Int64, job: IntNative): IntNative
+foreign func dchex(
+    a: CPointer<Float64>,
+    ldr: IntNative,
+    p: IntNative,
+    k: IntNative,
+    l: IntNative,
+    z: CPointer<Float64>,
+    ldz: IntNative,
+    nz: IntNative,
+    c: CPointer<Float64>,
+    s: CPointer<Float64>,
+    job: IntNative): IntNative
 
 public func dchex(a: Matrix<Float64>, k: Int64, l: Int64, job: Int64): Unit {
     let ldr = a.getRows()

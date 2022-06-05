@@ -7,11 +7,16 @@ import linear.Vector
 import linear.linspace
 import stats.random.*
 
-foreign func c_scatter3(x: Int64, x_len: Int64, y: Int64, y_len: Int64, z: Int64, z_len: Int64,
-                        line_spec: CString): CPointer<Unit>
+foreign func c_scatter3(
+    x: CPointer<Float64>, x_len: Int64,
+    y: CPointer<Float64>, y_len: Int64,
+    z: CPointer<Float64>, z_len: Int64,
+    line_spec: CString): CPointer<Unit>
 
-foreign func c_scatter3_with_size(x: Int64, y: Int64, z: Int64, size: Int64, len: Int64,
-                                line_spec: CString): CPointer<Unit>
+foreign func c_scatter3_with_size(
+    x: CPointer<Float64>, y: CPointer<Float64>,
+    z: CPointer<Float64>, size: CPointer<Float64>,
+    len: Int64, line_spec: CString): CPointer<Unit>
 
 func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = "") {
     let size = x.getSize()

@@ -10,26 +10,26 @@ foreign func malloc(size: UIntNative): CPointer<Unit>
 
 foreign func c_save(filename: CString, format: CString): Bool
 
-/* x and y are pointers. Return pointer to matplot::line. */
-foreign func c_plot(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
+/* Return pointer to matplot::line. */
+foreign func c_plot(x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_hold(v: Bool): Unit
 foreign func c_show(): Unit
 foreign func c_clear(): Unit
 /* Return pointer to matplot::axes_type. */
 foreign func c_subplot(rows: Int64, cols: Int64, plot_id: Int64): CPointer<Unit>
-/* line, indices are pointers. Return pointer to matplot::line. */
-foreign func c_marker_indices(line: Int64, indices: Int64, indices_len: Int64): CPointer<Unit>
-/* line is a pointer. Return pointer to matplot::line. */
-foreign func c_color_str(line: Int64, c: CString): CPointer<Unit>
-foreign func c_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
-foreign func c_line_width(line: Int64, line_width: Float32): CPointer<Unit>
-foreign func c_marker_str(line: Int64, marker: CString): CPointer<Unit>
-foreign func c_marker_size(line: Int64, marker_size: Float32): CPointer<Unit>
-foreign func c_marker_color_str(line: Int64, c: CString): CPointer<Unit>
-foreign func c_marker_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
-foreign func c_marker_face(line: Int64, v: Bool): CPointer<Unit>
-foreign func c_marker_face_color_str(line: Int64, c: CString): CPointer<Unit>
-foreign func c_marker_face_color_rgb(line: Int64, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+/* Return pointer to matplot::line. */
+foreign func c_marker_indices(line: CPointer<Unit>, indices: CPointer<Int64>, indices_len: Int64): CPointer<Unit>
+/* Return pointer to matplot::line. */
+foreign func c_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
+foreign func c_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_line_width(line: CPointer<Unit>, line_width: Float32): CPointer<Unit>
+foreign func c_marker_str(line: CPointer<Unit>, marker: CString): CPointer<Unit>
+foreign func c_marker_size(line: CPointer<Unit>, marker_size: Float32): CPointer<Unit>
+foreign func c_marker_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
+foreign func c_marker_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_marker_face(line: CPointer<Unit>, v: Bool): CPointer<Unit>
+foreign func c_marker_face_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
+foreign func c_marker_face_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 
 foreign func c_title(str: CString): Unit
 foreign func c_xlabel(str: CString): Unit
@@ -37,21 +37,21 @@ foreign func c_ylabel(str: CString): Unit
 foreign func c_xrange(start: Float64, end: Float64): Unit
 foreign func c_yrange(start: Float64, end: Float64): Unit
 /* ticks is a pointer to doubles. */
-foreign func c_xticks(ticks: Int64, len: Int64): Unit
+foreign func c_xticks(ticks: CPointer<Float64>, len: Int64): Unit
 foreign func c_xticklabels(ticks: CPointer<CString>, len: Int64): Unit
 /* ticks is a pointer to doubles. */
-foreign func c_yticks(ticks: Int64, len: Int64): Unit
+foreign func c_yticks(ticks: CPointer<Float64>, len: Int64): Unit
 foreign func c_yticklabels(ticks: CPointer<CString>, len: Int64): Unit
 foreign func c_axis(str: CString): Unit
 
 foreign func c_tiledlayout(rows: Int64, cols: Int64): Unit
 /* Return pointer to matplot::axes_type. */
 foreign func c_nexttile(): CPointer<Unit>
-/* axes is a pointer to matplot::axes_type. x and y are pointers. Return pointer to matplot::line. */
-foreign func c_axes_plot(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
-foreign func c_axes_title(axes: Int64, str: CString): Unit
-foreign func c_axes_xlabel(axes: Int64, str: CString): Unit
-foreign func c_axes_ylabel(axes: Int64, str: CString): Unit
+/* axes is a pointer to matplot::axes_type. Return pointer to matplot::line. */
+foreign func c_axes_plot(axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_axes_title(axes: CPointer<Unit>, str: CString): Unit
+foreign func c_axes_xlabel(axes: CPointer<Unit>, str: CString): Unit
+foreign func c_axes_ylabel(axes: CPointer<Unit>, str: CString): Unit
 
 
 public enum MarkerStyle {
@@ -105,11 +105,11 @@ public enum AxisStyle {
 }
 
 public class AxesType {
-    var ptr: Int64 = 0
+    var ptr: CPointer<Unit> = CPointer<Unit>()
 
     /* Input is a pointer to matplot::axes_type. */
     init(ptr: CPointer<Unit>) {
-        this.ptr = ptr.getAddress()
+        this.ptr = ptr
     }
 
     func box(box_ctrl: Bool) {
@@ -122,36 +122,36 @@ public class AxesType {
 }
 
 public class Line {
-    var ptr: Int64 = 0
+    var ptr: CPointer<Unit> = CPointer<Unit>()
 
     /* Input is a pointer to matplot::line. */
     init(ptr: CPointer<Unit>) {
-        this.ptr = ptr.getAddress()
+        this.ptr = ptr
     }
 
     public func marker_indices(indices: Vector<Int64>) {
         let size = indices.getSize()
-        this.ptr = unsafe { c_marker_indices(this.ptr, indices.ptr, size).getAddress() }
+        this.ptr = unsafe { c_marker_indices(this.ptr, indices.ptr, size) }
         return this
     }
 
     public func color(c: String) {
-        this.ptr = unsafe { c_color_str(this.ptr, CString(c)).getAddress() }
+        this.ptr = unsafe { c_color_str(this.ptr, CString(c)) }
         return this
     }
 
     public func color(r: Float32, g: Float32, b: Float32) {
-        this.ptr = unsafe { c_color_rgb(this.ptr, r, g, b).getAddress() }
+        this.ptr = unsafe { c_color_rgb(this.ptr, r, g, b) }
         return this
     }
     
     public func line_width(line_width: Float32) {
-        this.ptr = unsafe { c_line_width(this.ptr, line_width).getAddress() }
+        this.ptr = unsafe { c_line_width(this.ptr, line_width) }
         return this
     }
 
     public func marker(c: String) {
-        this.ptr = unsafe { c_marker_str(this.ptr, CString(c)).getAddress() }
+        this.ptr = unsafe { c_marker_str(this.ptr, CString(c)) }
         return this
     }
     
@@ -160,31 +160,32 @@ public class Line {
     }
     
     public func marker_size(marker_size: Float32) {
-        this.ptr = unsafe { c_marker_size(this.ptr, marker_size).getAddress() }
+        this.ptr = unsafe { c_marker_size(this.ptr, marker_size) }
         return this
     }
 
     public func marker_color(c: String) {
-        this.ptr = unsafe { c_marker_color_str(this.ptr, CString(c)).getAddress() }
+        this.ptr = unsafe { c_marker_color_str(this.ptr, CString(c)) }
         return this
     }
 
     public func marker_color(r: Float32, g: Float32, b: Float32) {
-        this.ptr = unsafe { c_marker_color_rgb(this.ptr, r, g, b).getAddress() }
+        this.ptr = unsafe { c_marker_color_rgb(this.ptr, r, g, b) }
         return this
     }
 
     public func marker_face(v: Bool) {
-        this.ptr = unsafe { c_marker_face(this.ptr, v).getAddress() }
+        this.ptr = unsafe { c_marker_face(this.ptr, v) }
+        return this
     }
 
     public func marker_face_color(c: String) {
-        this.ptr = unsafe { c_marker_face_color_str(this.ptr, CString(c)).getAddress() }
+        this.ptr = unsafe { c_marker_face_color_str(this.ptr, CString(c)) }
         return this
     }
 
     public func marker_face_color(r: Float32, g: Float32, b: Float32) {
-        this.ptr = unsafe { c_marker_face_color_rgb(this.ptr, r, g, b).getAddress() }
+        this.ptr = unsafe { c_marker_face_color_rgb(this.ptr, r, g, b) }
         return this
     }
 }

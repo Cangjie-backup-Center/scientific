@@ -7,12 +7,24 @@ import linear.Vector
 import linear.linspace
 import stats.random.*
 
-foreign func c_scatter(x: Int64, x_len: Int64, y: Int64, y_len: Int64): CPointer<Unit>
-foreign func c_scatter_with_size(x: Int64, x_len: Int64, y: Int64, y_len: Int64, sz: Int64, sz_len: Int64): CPointer<Unit>
-foreign func c_scatter_with_size_and_color(x: Int64, y: Int64, sz: Int64, color: Int64, len: Int64): CPointer<Unit>
-foreign func c_scatter_with_Size_and_color(x: Int64, y: Int64, sz: Float64, color: Int64, len: Int64): CPointer<Unit>
-foreign func c_scatter_with_Size(x: Int64, y: Int64, sz: Float64, len: Int64): CPointer<Unit>
-foreign func c_axes_scatter(axes: Int64, x: Int64, x_len: Int64, y: Int64, y_len: Int64): CPointer<Unit>
+foreign func c_scatter(
+    x: CPointer<Float64>, x_len: Int64,
+    y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
+foreign func c_scatter_with_size(
+    x: CPointer<Float64>, x_len: Int64,
+    y: CPointer<Float64>, y_len: Int64,
+    sz: CPointer<Float64>, sz_len: Int64): CPointer<Unit>
+foreign func c_scatter_with_size_and_color(
+    x: CPointer<Float64>, y: CPointer<Float64>,
+    sz: CPointer<Float64>, color: CPointer<Float64>, len: Int64): CPointer<Unit>
+foreign func c_scatter_with_Size_and_color(
+    x: CPointer<Float64>, y: CPointer<Float64>, sz: Float64,
+    color: CPointer<Float64>, len: Int64): CPointer<Unit>
+foreign func c_scatter_with_Size(
+    x: CPointer<Float64>, y: CPointer<Float64>, sz: Float64, len: Int64): CPointer<Unit>
+foreign func c_axes_scatter(
+    axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64,
+    y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
 
 public func scatter(x: Vector<Float64>, y: Vector<Float64>): Line {
     let size = x.getSize()

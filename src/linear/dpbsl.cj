@@ -1,10 +1,19 @@
 package linear
 
 /* abd is a pointer to Float64. */
-foreign func dpbfa(abd: Int64, lda: IntNative, n: IntNative, m: IntNative): Int64
+foreign func dpbfa(
+    abd: CPointer<Float64>,
+    lda: IntNative,
+    n: IntNative,
+    m: IntNative): Int64
 
 /* abd and b are pointers to Float64. */
-foreign func dpbsl(abd: Int64, lda: IntNative, n: IntNative, m: IntNative, b: Int64): Unit
+foreign func dpbsl(
+    abd: CPointer<Float64>,
+    lda: IntNative,
+    n: IntNative,
+    m: IntNative,
+    b: CPointer<Int64>): Unit
 
 public func dpbfa(a: Matrix<Float64>, m: Int64): Int64 {
     let lda = a.getRows()

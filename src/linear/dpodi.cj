@@ -7,11 +7,18 @@ import utils.assertEqual
  *  The matrix is real symmetric positive definite.
  */
 
-/* a is a pointer to Float64. */
-foreign func dpofa(a: Int64, lda: IntNative, n: IntNative): Int64
+foreign func dpofa(
+    a: CPointer<Float64>,
+    lda: IntNative,
+    n: IntNative): Int64
 
 /* a and det are pointers to Float64. */
-foreign func dpodi(a: Int64, lda: IntNative, n: IntNative, det: Int64, job: IntNative): Unit
+foreign func dpodi(
+    a: CPointer<Float64>,
+    lda: IntNative,
+    n: IntNative,
+    det: CPointer<Float64>,
+    job: IntNative): Unit
 
 public func dpofa(a: Matrix<Float64>): Int64 {
     let lda = a.getRows()

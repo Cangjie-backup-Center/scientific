@@ -6,9 +6,13 @@ import numbers.Number
 import linear.Vector
 import linear.linspace
 
-foreign func c_semilogx(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_semilogx(
+    x: CPointer<Float64>, x_len: Int64,
+    y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
-foreign func c_semilogy(x: Int64, x_len: Int64, y: Int64, y_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_semilogy(
+    x: CPointer<Float64>, x_len: Int64,
+    y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
 public func semilogx(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.getSize()

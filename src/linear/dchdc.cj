@@ -2,9 +2,13 @@ package linear
 
 import utils.assertEqual
 
-/* a, work, ivpt are pointers to Float64, Float64, Int64, respectively. */
-foreign func dchdc(a: Int64, lda: IntNative, p: IntNative,
-                   work: Int64, ipvt: Int64, job: IntNative): Int64
+foreign func dchdc(
+    a: CPointer<Float64>,
+    lda: IntNative,
+    p: IntNative,
+    work: CPointer<Float64>,
+    ipvt: CPointer<Int64>,
+    job: IntNative): Int64
 
 public func dchdc(a: Matrix<Float64>): Int64 {
     let lda = a.getRows()

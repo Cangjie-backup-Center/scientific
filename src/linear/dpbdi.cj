@@ -1,7 +1,11 @@
 package linear
 
-/* abd and b are pointers to Float64. */
-foreign func dpbdi(abd: Int64, lda: IntNative, n: IntNative, m: IntNative, b: Int64): Unit
+foreign func dpbdi(
+    abd: CPointer<Float64>,
+    lda: IntNative,
+    n: IntNative,
+    m: IntNative,
+    b: CPointer<Float64>): Unit
 
 public func dpbdi(a: Matrix<Float64>, m: Int64, det: Vector<Float64>): Unit {
     let lda = a.getRows()

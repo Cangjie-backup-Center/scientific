@@ -6,18 +6,18 @@ package linear
 */
 foreign func LAPACKE_dgesvd(
     matrix_layout: IntNative,   // row or column major
-    jobu: UInt8,        // computing all or part of U ('a' for all)
-    jobvt: UInt8,       // computing all or part of transpose(V) ('a' for all)
-    m: IntNative,       // number of rows in A
-    n: IntNative,       // number of columns in A
-    a: Int64,           // the m-by-n matrix.
-    lda: IntNative,     // leading dimension of A
-    s: Int64,           // output - singular values
-    u: Int64,           // output - matrix U
-    ldu: IntNative,     // leading dimension of U
-    vt: Int64,          // output - matrix transpose(V)
-    ldvt: IntNative,    // leading dimension of transpose(V)
-    superb: Int64):
+    jobu: UInt8,           // computing all or part of U ('a' for all)
+    jobvt: UInt8,          // computing all or part of transpose(V) ('a' for all)
+    m: IntNative,          // number of rows in A
+    n: IntNative,          // number of columns in A
+    a: CPointer<Float64>,  // the m-by-n matrix.
+    lda: IntNative,        // leading dimension of A
+    s: CPointer<Float64>,  // output - singular values
+    u: CPointer<Float64>,  // output - matrix U
+    ldu: IntNative,        // leading dimension of U
+    vt: CPointer<Float64>, // output - matrix transpose(V)
+    ldvt: IntNative,       // leading dimension of transpose(V)
+    superb: CPointer<Float64>):
     Int64
 
 /* High-level function. Given input matrix A, return the tuple

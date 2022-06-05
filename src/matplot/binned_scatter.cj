@@ -7,15 +7,17 @@ import linear.Vector
 import linear.linspace
 import stats.random.*
 
-foreign func c_binscatter(x: Int64, x_len: Int64, y: Int64, y_len: Int64): CPointer<Unit>
-foreign func c_binscatter_algo_style(x: Int64, x_len: Int64, y: Int64, y_len: Int64, 
-                    binning_algorithm: CString, bin_scatter_style: CString): CPointer<Unit>
+foreign func c_binscatter(
+    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
+foreign func c_binscatter_algo_style(
+    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, 
+    binning_algorithm: CString, bin_scatter_style: CString): CPointer<Unit>
 
 public class AxesObject {
-    var ptr: Int64 = 0
+    var ptr: CPointer<Unit> = CPointer<Unit>()
 
     init(ptr: CPointer<Unit>) {
-        this.ptr = ptr.getAddress()
+        this.ptr = ptr
     }
 }
 
@@ -25,8 +27,10 @@ public class AxesObject {
 //     return AxesObject(handle)
 // }
 
-public func binscatter(x: Vector<Float64>, y: Vector<Float64>, binning_algorithm!:BinningAlgorithm
-                        = Automatic, bin_scatter_style!:BinScatterStyle = Automatic)
+public func binscatter(
+    x: Vector<Float64>, y: Vector<Float64>,
+    binning_algorithm!:BinningAlgorithm = Automatic,
+    bin_scatter_style!:BinScatterStyle = Automatic)
 {
     let size = x.getSize()
     let handle = unsafe { c_binscatter_algo_style(x.ptr, size, y.ptr, size, 

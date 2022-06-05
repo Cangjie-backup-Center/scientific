@@ -11,12 +11,12 @@ foreign func cblas_dgemm(
     n: Int64,               // number of columns of B (or transpose(B))
     k: Int64,               // number of columns of A (or transpose(A))
     alpha: Float64,         // scalar factor alpha
-    a: Int64,               // matrix A
+    a: CPointer<Float64>,   // matrix A
     lda: Int64,             // leading dimension of A
-    b: Int64,               // matrix B
+    b: CPointer<Float64>,   // matrix B
     ldb: Int64,             // leading dimension of B
     beta: Float64,          // scalar factor beta
-    c: Int64,               // matrix C
+    c: CPointer<Float64>,   // matrix C
     ldc: Int64):            // leading dimension of C
     Unit
 

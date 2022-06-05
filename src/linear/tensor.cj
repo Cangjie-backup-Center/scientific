@@ -14,10 +14,10 @@ import numbers.assertApproxEqual
 import utils.AssertionException
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
-foreign func free(ptr: Int64): Unit
+foreign func free(ptr: CPointer<Unit>): Unit
 
-public open class AbstractTensor<T> where T <: Number<T> {
-    public var ptr: Int64 = 0
+public abstract class AbstractTensor<T> where T <: Number<T> {
+    public var ptr: CPointer<Unit> = CPointer<Unit>()
     public var dims: Array<Int64> = Array<Int64>()
 
     /*
@@ -61,8 +61,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
             throw IllegalArgumentException("init: size must be positive.")
         }
         this.dims = [size]
-        var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
-        this.ptr = a.getAddress()
+        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
     }
 
     public init(size: Int64, f: (Int64) -> T) {
@@ -71,7 +70,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = [size]
         var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
-        this.ptr = a.getAddress()
+        this.ptr = a
         for (i in 0..size) {
             this[i] = f(i)
         }
@@ -171,8 +170,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
             throw IllegalArgumentException("init: rows and cols must be positive.")
         }
         this.dims = [rows, cols]
-        var a = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
-        this.ptr = a.getAddress()
+        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
     }
 
     /*
@@ -315,8 +313,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
             }
             size = size * UInt64(i)
         }
-        var a = unsafe { malloc(UIntNative(size)) }
-        this.ptr = a.getAddress()
+        this.ptr = unsafe { malloc(UIntNative(size)) }
     }
 
     func copy(): Tensor<T> {

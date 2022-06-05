@@ -16,8 +16,8 @@ public func dgesvPerformance() {
     let ldb = dim
     let nrhs: Int64 = 1
 
-    let A = randn(m, dim, dim, 0.0, 1.0)
-    let B = randn(m, dim, 0.0, 1.0)
+    let A: Matrix<Float64> = randn(m, dim, dim, 0.0, 1.0)
+    let B: Vector<Float64> = randn(m, dim, 0.0, 1.0)
 
     var IPIV = Vector<Int64>(dim, { i => Int64(0) })
     let start = Time.now()

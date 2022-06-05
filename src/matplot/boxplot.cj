@@ -7,19 +7,19 @@ import linear.Vector
 import linear.Matrix
 import linear.randn
 
-foreign func c_boxplot(x: Int64, x_len: Int64): CPointer<Unit>
-foreign func c_boxplot_2d(x: Int64, row: Int64, col: Int64): CPointer<Unit>
-foreign func c_box_style(box: Int64, style: CString): CPointer<Unit>
+foreign func c_boxplot(x: CPointer<Float64>, x_len: Int64): CPointer<Unit>
+foreign func c_boxplot_2d(x: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_box_style(box: CPointer<Unit>, style: CString): CPointer<Unit>
 
 public class BoxChart {
-    var ptr: Int64 = 0
+    var ptr: CPointer<Unit> = CPointer<Unit>()
 
     init(ptr: CPointer<Unit>) {
-        this.ptr = ptr.getAddress()
+        this.ptr = ptr
     }
 
     public func box_style(style: BoxStyleOption) {
-        this.ptr = unsafe { c_box_style(this.ptr, CString(style.toString())).getAddress() }
+        this.ptr = unsafe { c_box_style(this.ptr, CString(style.toString())) }
         return this
     }
 }

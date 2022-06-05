@@ -1,13 +1,16 @@
 package linear
 
 
-foreign func LAPACKE_dgesv(matrix_layout: IntNative, n: IntNative, nrhs: IntNative, a: Int64, lda: IntNative,
-                    ipiv: Int64, b: Int64, ldb: IntNative): Int64
+foreign func LAPACKE_dgesv(
+    matrix_layout: IntNative, n: IntNative, nrhs: IntNative,
+    a: CPointer<Float64>, lda: IntNative,
+    ipiv: CPointer<Int64>, b: CPointer<Float64>, ldb: IntNative): Int64
 
 
-public func LAPACKE_dgesv(matrix_layout: Int64, n: Int64, nrhs: Int64, a: Int64, lda: Int64,
-                    ipiv: Int64, b: Int64, ldb: Int64): Int64 {
-    
+public func LAPACKE_dgesv(
+    matrix_layout: Int64, n: Int64, nrhs: Int64,
+    a: CPointer<Float64>, lda: Int64,
+    ipiv: CPointer<Int64>, b: CPointer<Float64>, ldb: Int64): Int64 {
     
     let info = unsafe { LAPACKE_dgesv(IntNative(matrix_layout), IntNative(n), IntNative(nrhs), a,
                         IntNative(lda), ipiv, b, IntNative(ldb)) }

@@ -9,16 +9,16 @@ import stats.normal.truncNormalPDF
 import stats.continuous.*
 import stats.discrete.*
 
-/* x is a pointer. */
-foreign func c_hist(x: Int64, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
+foreign func c_hist(
+    x: CPointer<Float64>, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
 
 
 public class Histogram {
-    var ptr: Int64 = 0
+    var ptr: CPointer<Unit> = CPointer<Unit>()
 
     /* Input is a pointer to matplot::histogram. */
     init(ptr: CPointer<Unit>) {
-        this.ptr = ptr.getAddress()
+        this.ptr = ptr
     }
 }
 

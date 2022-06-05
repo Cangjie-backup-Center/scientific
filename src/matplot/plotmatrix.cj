@@ -7,8 +7,9 @@ import linear.Vector
 import linear.Matrix
 import linear.linspace
 
-foreign func c_plotmatrix(x: Int64, x_row: Int64, x_col: Int64, y: Int64, 
-                        y_row: Int64, y_col: Int64, line_spec: CString): Unit
+foreign func c_plotmatrix(
+    x: CPointer<Float64>, x_row: Int64, x_col: Int64,
+    y: CPointer<Float64>, y_row: Int64, y_col: Int64, line_spec: CString): Unit
 
 public func plotmatrix(x: Matrix<Float64>, y: Matrix<Float64>, line_spec!:String = "") {
     let x_row = x.getRows()
@@ -32,7 +33,7 @@ public func printMatrix(M: Matrix<Float64>) {
 
 public func testPlotMatrix1() {
     var m: Random = Random()
-    m.setSeed()
+    m.setSeed(1)
     let x1 = randn(m, 50, 0.0, 1.0)
     let x2 = randn(m, 50, 0.0, 1.0)
     let x3 = randn(m, 50, 0.0, 1.0)

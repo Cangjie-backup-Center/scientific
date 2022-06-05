@@ -3,10 +3,9 @@ package linear
 foreign func LAPACKE_dgetri(
     matrix_layout: IntNative,
     n: IntNative,
-    a: Int64,
+    a: CPointer<Float64>,
     lda: IntNative,
-    ipiv: Int64):
-    Int64
+    ipiv: CPointer<Int32>): Int64
 
 public func cj_inv(a: Matrix<Float64>) {
     let LAPACK_COL_MAJOR: Int64 = 102
