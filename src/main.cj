@@ -49,6 +49,7 @@ import linear.dgesvPerformance
 import linear.dgemmPerformance
 import linear.invPerformance
 import linear.testDgesv
+import linear.testOpenblasDgesv
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
@@ -135,7 +136,8 @@ main() {
   testLu()
   testDgetri()
   testInv()
-  
+  //testOpenblasDgesv()
+
   print("* Test plotting functions\n")
   testPlot()
   testHist()
