@@ -14,23 +14,77 @@ The probability density function for `beta distribution` is:
     f(x, a, b) = \frac{\Gamma(a+b) x^{a-1} (1-x)^{b-1}}
                       {\Gamma(a) \Gamma(b)}
 
-
 for :math:`0 \le x \le 1`, :math:`a > 0`, :math:`b > 0`, where :math:`\Gamma`
 is the gamma function.
 
+See also: https://docs.scipy.org/doc//scipy/reference/generated/scipy.stats.beta.html
 
 Examples
 --------
 
 
+
 Methods
 -------
 
-==================================================== =================================
-Method                                               Description
-==================================================== =================================
-betaPDF(x: Float64, a: Float64, b: Float64): Float64 Probability density function.
-betaCDF(x: Float64, a: Float64, b: Float64): Float64 Cumulative distribution function.
-betaPPF(p: Float64, a: Float64, b: Float64): Float64 Percent point function.
-betaSample(a: Float32, b: Float32): Float32          Random variates.
-==================================================== =================================
+======================== =================================
+Method                             Description
+======================== =================================
+betaPDF_ (x, a, b)       Probability density function.
+betaCDF_ (x, a, b)       Cumulative distribution function.
+betaPPF_ (p, a, b)       Percent point function.
+betaSample_ (a, b)       Sampling function.
+======================== =================================
+
+Description
+-----------
+
+.. _betaPDF:
+
+.. function:: betaPDF(x, a, b)
+
+    :module: stats.continuous
+    :param x: Float64
+    :param a: Float64
+    :param b: Float64
+    :return: Float64
+
+    Compute the probability density function of beta distribution with shape parameter
+    ``a`` and ``b`` at the point ``x``.
+
+.. _betaCDF:
+
+.. function:: betaCDF(x, a, b)
+
+    :module: stats.continuous
+    :param x: Float64
+    :param a: Float64
+    :param b: Float64
+    :return: Float64
+
+    Compute the cumulative distribution function of beta distribution with shape
+    parameter ``a`` and ``b`` at point ``x``.
+
+.. _betaPPF:
+
+.. function:: betaPPF(p, a, b)
+
+    :module: stats.continuous
+    :param p: Float64
+    :param a: Float64
+    :param b: Float64
+    :return: Float64
+
+    Compute the percent point function of beta distribution with shape parameter
+    ``a`` and ``b`` for probability ``p``.
+
+.. _betaSample:
+
+.. function:: betaSample(a, b)
+
+    :module: stats.continuous
+    :param a: Float32
+    :param b: Float32
+    :return: Float32
+
+    Sampling from beta distribution with shape paramter ``a`` and ``b``.
