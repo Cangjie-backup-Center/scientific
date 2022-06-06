@@ -14,3 +14,194 @@ generation, probability distributions, and summary statistics.
    continuous/continuous
    discrete/discrete
    multivariate/multivariate
+
+Coverage
+--------
+
+This table shows coverage with respect to ``scipy.stat`` library.
+
+Continuous distributions (12/?)
+*******************************
+
+====================== ===============================
+Python Function        Link
+====================== ===============================
+beta                   :doc:`continuous/beta`
+cauchy                 :doc:`continuous/cauchy`
+chi2                   :doc:`continuous/chisq`
+erlang                 :doc:`continuous/erlang`
+expon                  :doc:`continuous/exponential`
+gamma                  :doc:`continuous/gamma`
+laplace                :doc:`continuous/laplace`
+lognorm                :doc:`continuous/lognormal`
+norm                   :doc:`normal`
+rayleigh               :doc:`continuous/rayleigh`
+truncnorm              :doc:`normal`
+uniform                :doc:`continuous/uniform`
+====================== ===============================
+
+Multivariate distributions (6/12)
+*********************************
+
+====================== ===============================
+Python Function        Link                           
+====================== ===============================
+multivariate_normal    :doc:`multivariate/multinorm`
+matrix_normal          :doc:`multivariate/matrixnormal`
+dirichlet              :doc:`multivariate/dirichlet`
+wishart                :doc:`multivariate/wishart`
+invwishart             :doc:`multivariate/invwishart`
+multinomial            :doc:`multivariate/multinomial`
+special_ortho_group
+ortho_group
+unitary_group
+random_correlation
+multivariate_t
+multivariate_hypergeom
+====================== ===============================
+
+Discrete distributions (3/19)
+*****************************
+
+======================== ===============
+Python Function          Link
+======================== ===============
+bernoulli
+betabinom
+binom                    :doc:`discrete/binom`
+boltzmann
+dlaplace
+geom                     :doc:`discrete/geom`
+hypergeom
+logser
+nbinom
+nchypergeom_fisher
+nchypergeom_wallenius
+nchypergeom
+planck
+poisson                  :doc:`discrete/poisson`
+randint
+skellam
+yulesimon
+zipf
+zipfian
+======================== ===============
+
+
+Summary statistics (/27)
+************************
+
+======================== ===============
+Python Function          Link
+======================== ===============
+describe
+gmean
+hmean
+kurtosis                 :ref:`kurtosis <kurtosis>`
+mode
+moment
+skew                     :ref:`skew <skew>`
+kstat
+kstatvar
+tmean
+tvar
+tmin
+tmax
+tstd
+tsem
+variation
+find_repeats
+trim_mean
+gstd
+iqr
+sem
+bayes_mvs
+mvsdist
+entropy
+differential_entropy
+median_abs_derivation
+bootstrap
+======================== ===============
+
+Frequency statistics (/8)
+*************************
+
+======================== ===============
+Python Function          Link
+======================== ===============
+cumfreq
+itemfreq
+percentileofscore
+scoreatpercentile
+relfreq
+binned_statistic
+binned_statistic_2d
+binned_statistic_dd
+======================== ===============
+
+
+Correlation functions (/12)
+***************************
+
+======================== ===============
+Python Function          Link
+======================== ===============
+f_oneway
+alexandergovern
+pearsonr
+spearmanr
+pointbiserialr
+kendalltau
+weightedtau
+somersd
+linregress
+siegelslopes
+theilslopes
+multiscale_graphcorr
+======================== ===============
+
+Statistical tests (/38)
+***********************
+
+======================== ===============
+Python Function          Link
+======================== ===============
+ttest_1samp
+ttest_ind
+ttest_ind_from_stats
+ttest_rel
+chisquare
+cramervonmises
+cramervonmises_2samp
+power_divergence
+kstest
+ks_1samp
+ks_2samp
+epps_singleton_2samp
+mannwhitneyu
+tiecorrect
+rankdata
+ranksums
+wilcoxon
+kruskal
+friedmanchisquare
+brunnermunzel
+combine_pvalues
+jarque_bera
+page_trend_test
+permutation_test
+tukey_hsd
+ansari
+bartlett
+levene
+shapiro
+anderson
+anderson_ksamp
+binomtest
+fligner
+median_test
+mood
+skewtest
+kurtosistest
+normaltest
+======================== ===============

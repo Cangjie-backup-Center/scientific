@@ -24,3 +24,10 @@ kurtosis<T>(a: Tensor<T>): T where T <: Float<T>                         Kurtosi
 middle<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> Median of a vector.
 percentile<T>(a: Tensor<T>, percent: T): T where T <: Float<T>           Percentile of a vector.
 ======================================================================== ===========
+
+Description
+-----------
+
+.. _skew:
+
+.. _kurtosis:
