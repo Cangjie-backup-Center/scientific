@@ -14,6 +14,7 @@ matrices.
    matrix
    tensor
    linalg
+   blas
    lapack
    benchmarks
 
@@ -23,10 +24,10 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-Total: /113 (target: June 50, September 85)
+Total: 22/115 (target: 50 by June, 85 by September)
 
-NumPy array creation (/12)
-**************************
+NumPy array creation (6/12)
+***************************
 
 ====================== ===============================
 Python Function        Link
@@ -45,8 +46,8 @@ tril
 triu
 ====================== ===============================
 
-NumPy array manipulation (/13)
-******************************
+NumPy array manipulation (5/15)
+*******************************
 
 ====================== ===============================
 Python Function        Link
@@ -68,16 +69,16 @@ hsplit
 vsplit
 ====================== ===============================
 
-SciPy Basics (/22)
-******************
+SciPy Basics (4/22)
+*******************
 
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-inv                    :ref:`matInv <matInv>`
-solve
+inv                    :ref:`matInv <matInv>` :ref:`dgetri <dgetri>`
+solve                  :ref:`dgesl <dgesl>` :ref:`dgesv <dgesv>`
 solve_banded
-solveh_banded
+solveh_banded          :ref:`dpbsl <dpbsl>`
 solve_circulant
 solve_triangular
 solve_toeplitz
@@ -114,17 +115,17 @@ eigh_tridiagonal
 eigvalsh_tridiagonal
 ====================== ===============================
 
-Decompositions (/28)
-********************
+Decompositions (7/28)
+*********************
 
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-lu
-lu_factor
+lu                     :ref:`dgetrf <dgetrf>`
+lu_factor              :ref:`dgetrf <dgetrf>`
 lu_solve
-svd
-svdvals
+svd                    :ref:`dgesvd <dgesvd>`
+svdvals                :ref:`dgesvd <dgesvd>`
 diagsvd
 orth
 null_space
@@ -135,8 +136,8 @@ cho_factor
 cho_solve
 cho_solve_banded
 polar
-qr
-qr_multiply
+qr                     :ref:`dgeqrf <dgeqrf>`
+qr_multiply            :ref:`dormqr <dormqr>`
 qr_update
 qr_delete
 qr_insert
