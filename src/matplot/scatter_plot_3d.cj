@@ -31,35 +31,34 @@ func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Ve
     return Line(handle)
 }
 
-public func testScatter3Plot1() {
-    print("    - testScatter3Plot1\n")
+public func testScatter3Plot4() {
+    print("    - testScatter3Plot4\n")
     let r: Random = Random(1)
-    let z = linspace<Float64>(0.0, 4.0 * PI64, num: 250)
+    let z = linspace(0.0, 4.0 * PI64, num: 250)
     let x = z.apply(cos) * 2.0 + rand(r, 250)
     let y = z.apply(sin) * 2.0 + rand(r, 250)
     scatter3(x, y, z, line_spec: "filled")
 
-    save("./tests/imgs/scatter3_plot/scatter3Plot_1.svg", "svg")
+    save("./tests/imgs/scatter3_plot/scatter3Plot_4.svg", "svg")
     clear()
 }
 
-public func testScatter3Plot2() {
-    print("    - testScatter3Plot2\n")
+public func testScatter3Plot5() {
+    print("    - testScatter3Plot5\n")
     let r: Random = Random(1)
-    let sz = linspace<Float64>(2.0, 16.0, num: 250)
-    let z = linspace<Float64>(0.0, 4.0 * PI64, num: 250)
+    let z = linspace(0.0, 4.0 * PI64, num: 250)
     let x = z.apply(cos) * 2.0 + rand(r, 250)
     let y = z.apply(sin) * 2.0 + rand(r, 250)
-    scatter3(x, y, z, sz)
+    scatter3(x, y, z, line_spec: "*")
 
-    save("./tests/imgs/scatter3_plot/scatter3Plot_2.svg", "svg")
+    save("./tests/imgs/scatter3_plot/scatter3Plot_5.svg", "svg")
     clear()
 }
 
 
 public func testScatter3Plot() {
     print("  + testScatter3Plot\n")
-    // testScatter3Plot1()
-    // testScatter3Plot2()
+    testScatter3Plot4()
+    testScatter3Plot5()
     // testScatter3Plot3()
 }

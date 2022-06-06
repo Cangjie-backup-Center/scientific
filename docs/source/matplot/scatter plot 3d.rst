@@ -1,6 +1,37 @@
 Scatter Plot 3d
 ===============
 
+Examples
+--------
+
+4. Make scattered plot with filled circles.
+
+::
+
+    let r: Random = Random(1)
+    let z = linspace(0.0, 4.0 * PI64, num: 250)
+    let x = z.apply(cos) * 2.0 + rand(r, 250)
+    let y = z.apply(sin) * 2.0 + rand(r, 250)
+    scatter3(x, y, z, line_spec: "filled")
+
+Result:
+
+.. image:: ../../../tests/imgs/scatter3_plot/scatter3Plot_4.svg
+
+5. Make scattered plot with x-markers.
+
+::
+
+    let r: Random = Random(1)
+    let z = linspace(0.0, 4.0 * PI64, num: 250)
+    let x = z.apply(cos) * 2.0 + rand(r, 250)
+    let y = z.apply(sin) * 2.0 + rand(r, 250)
+    scatter3(x, y, z, line_spec: "*")
+
+Result:
+
+.. image:: ../../../tests/imgs/scatter3_plot/scatter3Plot_5.svg
+
 Methods
 -------
 
