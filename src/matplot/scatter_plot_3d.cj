@@ -32,48 +32,29 @@ func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Ve
 }
 
 public func testScatter3Plot1() {
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return 2.0 * cos(x) + r.nextDouble()
-    }
-    func sinPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return 2.0 * sin(x) + r.nextDouble()
-    }
+    print("    - testScatter3Plot1\n")
+    let r: Random = Random(1)
     let z = linspace<Float64>(0.0, 4.0 * PI64, num: 250)
-    let x = z.apply(cosPlusRandom)
-    let y = z.apply(sinPlusRandom)
+    let x = z.apply(cos) * 2.0 + rand(r, 250)
+    let y = z.apply(sin) * 2.0 + rand(r, 250)
     scatter3(x, y, z, line_spec: "filled")
-    
 
     save("./tests/imgs/scatter3_plot/scatter3Plot_1.svg", "svg")
     clear()
 }
 
 public func testScatter3Plot2() {
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return 2.0 * cos(x) + r.nextDouble()
-    }
-    func sinPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return 2.0 * sin(x) + r.nextDouble()
-    }
+    print("    - testScatter3Plot2\n")
+    let r: Random = Random(1)
     let sz = linspace<Float64>(2.0, 16.0, num: 250)
     let z = linspace<Float64>(0.0, 4.0 * PI64, num: 250)
-    let x = z.apply(cosPlusRandom)
-    let y = z.apply(sinPlusRandom)
+    let x = z.apply(cos) * 2.0 + rand(r, 250)
+    let y = z.apply(sin) * 2.0 + rand(r, 250)
     scatter3(x, y, z, sz)
-    
 
     save("./tests/imgs/scatter3_plot/scatter3Plot_2.svg", "svg")
     clear()
 }
-
 
 
 public func testScatter3Plot() {

@@ -207,8 +207,7 @@ class McmcSample {
 
 
 public func testRwmcNorm() {
-    var r: Random = Random()
-    r.setSeed(10)
+    var r: Random = Random(10)
 
     let n_data = 500
     let mu: Float64 = 2.0
@@ -254,8 +253,7 @@ public func testRwmcNorm() {
 }
 
 public func testRwmcLinear() {
-    let r = Random()
-    r.setSeed(1)
+    let r = Random(10)
 
 	var N = 500
     let beta_0_true = -2.0
@@ -310,8 +308,7 @@ public func testRwmcLinear() {
 }
 
 public func testRwmcPoisson() {
-    let r = Random()
-    r.setSeed(10)
+    let r = Random(10)
 
     // Generate input data: Poisson distribution with lambda 5.0
 	let N = 500

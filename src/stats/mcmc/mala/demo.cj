@@ -294,8 +294,7 @@ class McmcSample {
 
 
 public func testMalaNorm() {
-    var r: Random = Random()
-    r.setSeed(10)
+    var r: Random = Random(10)
 
     let n_data = 500
     let mu: Float64 = 2.0
@@ -348,8 +347,7 @@ public func testMalaLinear() {
     let beta_0_true = -2.0
     let beta_1_true = 3.0
     let tau_true = 0.5
-    let r = Random()
-    r.setSeed(1)
+    let r = Random(10)
 
     var input_data: Matrix<Float64> = Matrix<Float64>(N, 2)
     for (i in 0..N) {

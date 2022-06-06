@@ -3,8 +3,7 @@ package linear
 from std import format.*
 
 public func dgeslPerformance() {
-    let m = Random()
-    m.setSeed(2)
+    let m = Random(2)
 
     print("Testing performance of dgesl:\n")
     let dims = [1000, 2000, 3000, 4000, 5000]
@@ -29,9 +28,7 @@ public func dgeslPerformance() {
 }
 
 public func dchdcPerformance() {
-
-    let m = Random()
-    m.setSeed(29)
+    let m = Random(2)
     
     print("Testing performance of dchdc:\n")
     let dims = [1000, 2000, 3000, 4000, 5000]
@@ -57,9 +54,7 @@ public func dchdcPerformance() {
 }
 
 public func dgemmPerformance() {
-
-    let m = Random()
-    m.setSeed(29)
+    let m = Random(2)
     
     print("Testing performance of dgemm:\n")
     let dim = 2000

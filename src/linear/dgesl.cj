@@ -60,8 +60,7 @@ public func testDgesl() {
 }
 
 public func testDgeslLarge() {
-    let m = Random()
-    m.setSeed(2)
+    let m = Random(2)
 
     print("Solution of linear systems\n")
     let dims = [100, 200, 300, 400, 500]

@@ -59,24 +59,18 @@ public enum BinScatterStyle {
 }
 
 public func testBinScatter1() {
-    func doublePlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return 2.0 * x + r.nextDouble()
-    }
     let f = gcf()
     f.width(f.width() * 2)
-    var m: Random = Random()
-    m.setSeed(0)
-    let x_reduced = randn(m, 1000, 0.0, 1.0)
-    let y_reduced = x_reduced.apply(doublePlusRandom)
+    var r: Random = Random(0)
 
+    let x_reduced = randn(r, 1000, 0.0, 1.0)
+    let y_reduced = x_reduced * 2.0 + rand(r, 1000)
     subplot(1, 2, 0)
     scatter(x_reduced, y_reduced)
     title("Scatter plot (n=1000)")
 
-    let x = randn(m, 1000000, 0.0, 1.0)
-    let y = x.apply(doublePlusRandom)
+    let x = randn(r, 1000000, 0.0, 1.0)
+    let y = x * 2.0 + rand(r, 1000000)
     subplot(1, 2, 1)
     binscatter(x, y)
     axis(Tight)
@@ -87,21 +81,17 @@ public func testBinScatter1() {
 }
 
 public func testBinScatter2() {
-    func doublePlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return 2.0 * x + r.nextDouble()
-    }
     let f = gcf()
     f.width(f.width() * 2)
     f.x_position(200)
     f.y_position(100)
-    var m: Random = Random()
-    m.setSeed(0)
-    let x = randn(m, 1000000, 0.0, 1.0)
-    let y = x.apply(doublePlusRandom)
-    let x_line = randn(m, 1000, 0.0, 1.0)
-    let y_line = x_line.apply(doublePlusRandom)
+
+    var r: Random = Random(0)
+    let x = randn(r, 100000, 0.0, 1.0)
+    let y = x * 2.0 + rand(r, 100000)
+
+    let x_line = randn(r, 1000, 0.0, 1.0)
+    let y_line = x_line * 2.0 + rand(r, 1000)
 
     subplot(2,3,0)
     scatter(x_line, y_line)

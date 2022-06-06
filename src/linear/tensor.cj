@@ -176,6 +176,13 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
+     * Scalar multiplication with a constant.
+     */
+    public operator func *(a: T): Vector<T> {
+        return this.apply({x => x * a})
+    }
+
+    /*
      * Convert vector of length n to an n-by-1 matrix.
      */
     public func toMatrix(): Matrix<T> {
@@ -312,6 +319,9 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         }
     }
 
+    /*
+     * Add two matrices element-wise.
+     */
     public operator func +(a: Matrix<T>): Matrix<T> {
         if(this.getDims() != a.getDims()) {
             throw IllegalArgumentException("plus: dimension mismatch")
@@ -328,6 +338,28 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         return res
     }
 
+    /*
+     * Subtract two matrices element-wise.
+     */
+    public operator func -(a: Matrix<T>): Matrix<T> {
+        if(this.getDims() != a.getDims()) {
+            throw IllegalArgumentException("plus: dimension mismatch")
+        }
+
+        let r = this.getRows()
+        let c = this.getCols()
+        let res = Matrix<T>(r, c)
+        for (i in 0..r) {
+            for (j in 0..c) {
+                res[(i,j)] = this[(i,j)] - a[(i,j)]
+            }
+        }
+        return res
+    }
+    
+    /*
+     * Multiplication of two matrices.
+     */
     public operator func *(a: Matrix<T>): Matrix<T> {
         if (this.getCols() != a.getRows()) {
             throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
@@ -348,6 +380,9 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         return res
     }
 
+    /*
+     * Multiplication of a matrix with a vector.
+     */
     public operator func *(a: Vector<T>): Vector<T> {
         if (this.getCols() != a.getSize()) {
             throw IllegalArgumentException("Matrix-vector multiplication: dimension mismatch")
@@ -363,6 +398,13 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
             }
         }
         return res
+    }
+
+    /*
+     * Scalar multiplication of a matrix with a constant.
+     */
+    public operator func *(a: T): Matrix<T> {
+        return this.apply({x => x * a})
     }
 
     /*
@@ -577,39 +619,57 @@ public func logspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T <
     return res.apply({x => T.power(T.fromFloat(10.0), x)})
 }
 
-public func randn(m: Random, size: Int64, mean: Float64, std: Float64): Vector<Float64> {
+public func rand(r: Random, size: Int64): Vector<Float64> {
     let x = Vector<Float64>(size)
     for (i in 0..size) {
-        x[i] = normalSampleFloat64(m, mean, std)
+        x[i] = r.nextDouble()
     }
     return x
 }
 
-public func randn(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64): Matrix<Float64> {
+public func rand(r: Random, rows: Int64, cols: Int64): Matrix<Float64> {
     let x = Matrix<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
-            x[(i,j)] = normalSampleFloat64(m, mean, std)      
+            x[(i,j)] = r.nextDouble()
         }
     }
     return x
 }
 
-public func randn_trunc(m: Random, size: Int64, mean: Float64, std: Float64,
-                          start: Float64, end: Float64): Vector<Float64> {
+public func randn(r: Random, size: Int64, mean: Float64, std: Float64): Vector<Float64> {
     let x = Vector<Float64>(size)
     for (i in 0..size) {
-        x[i] = truncNormalSampleFloat64(m, mean, std, start, end)
+        x[i] = normalSampleFloat64(r, mean, std)
     }
     return x
 }
 
-public func randn_trunc(m: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64,
-                          start: Float64, end: Float64): Matrix<Float64> {
+public func randn(r: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64): Matrix<Float64> {
     let x = Matrix<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
-            x[(i,j)] = truncNormalSampleFloat64(m, mean, std, start, end)
+            x[(i,j)] = normalSampleFloat64(r, mean, std)      
+        }
+    }
+    return x
+}
+
+public func randn_trunc(r: Random, size: Int64, mean: Float64, std: Float64,
+                        start: Float64, end: Float64): Vector<Float64> {
+    let x = Vector<Float64>(size)
+    for (i in 0..size) {
+        x[i] = truncNormalSampleFloat64(r, mean, std, start, end)
+    }
+    return x
+}
+
+public func randn_trunc(r: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64,
+                        start: Float64, end: Float64): Matrix<Float64> {
+    let x = Matrix<Float64>(rows, cols)
+    for (i in 0..rows) {
+        for (j in 0..cols) {
+            x[(i,j)] = truncNormalSampleFloat64(r, mean, std, start, end)
         }
     }
     return x
@@ -869,9 +929,7 @@ public func testTensor() {
 }
 
 public func testTensorLarge() {
-    let m = Random()
-    m.setSeed(2)
-
+    let m = Random(2)
     print("Multiplication of two random matrices\n")
     let dims = [100, 200, 300, 400, 500]
     for (dim in dims) {

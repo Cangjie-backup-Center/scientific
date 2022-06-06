@@ -127,8 +127,7 @@ public func testBox2() {
 
 public func testBox3() {
     print("    - testBox3\n")
-    var m: Random = Random()
-    m.setSeed(0)
+    var m: Random = Random(0)
     let x = randn(m, 25, 100, 0.0, 1.0)
 
     subplot(2,1,0)

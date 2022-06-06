@@ -73,9 +73,7 @@ public func hist(x: Vector<Float64>, algorithm!:BinningAlgorithm = Automatic,
 
 public func testHist1() {
     print("    - testHist1\n")
-    var m: Random = Random()
-    m.setSeed(0)
-
+    var m: Random = Random(0)
     let x = randn(m, 10000, 0.0, 1.0)
     var h1 = hist(x)
     save("./tests/imgs/histogram/histogram_1.svg", "svg")
@@ -84,11 +82,9 @@ public func testHist1() {
 
 public func testHist2() {
     print("    - testHist2\n")
-    var m: Random = Random()
-    m.setSeed(0)
-
+    var m: Random = Random(0)
     let x = randn(m, 10000, 0.0, 1.0)
-    
+
     subplot(2, 3, 0)
     hist(x, algorithm:BinningAlgorithm.Automatic)
     title("Automatic binning")
@@ -119,9 +115,7 @@ public func testHist2() {
 
 public func testHist3() {
     print("    - testHist3\n")
-    var m: Random = Random()
-    m.setSeed(0)
-
+    var m: Random = Random(0)
     let x = randn(m, 10000, 0.0, 1.0)
     
     subplot(2, 3, 0)
@@ -154,8 +148,7 @@ public func testHist3() {
 
 public func testTruncNormal() {
     print("    - testTruncNormal\n")
-    var m: Random = Random()
-    m.setSeed(0)
+    var m: Random = Random(0)
 
     let x1 = randn_trunc(m, 10000, 0.0, 1.0, -1.0, 1.0)
     let pdfx1 = linspace<Float64>(-1.0, 1.0)
@@ -199,8 +192,7 @@ public func testTruncNormal() {
 
 public func testDistrib1() {
     print("    - testDistrib1\n")
-    var m: Random = Random()
-    m.setSeed(0)
+    var m: Random = Random(0)
 
     let x1 = Vector<Float64>(10000)
     for (i in 0..10000) {
@@ -294,8 +286,7 @@ public func testDistrib1() {
 
 public func testDistrib2() {
     print("    - testDistrib2\n")
-    var m: Random = Random()
-    m.setSeed(0)
+    var m: Random = Random(0)
   
     let x1 = Vector<Float64>(10000)
     for (i in 0..10000) {

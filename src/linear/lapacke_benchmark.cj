@@ -3,9 +3,7 @@ from std import format.*
 
 
 public func dgesvPerformance(dim: Int64, seed: Int64): Float64 {
-    let m = Random()
-    m.setSeed(UInt32(seed))
-
+    let m = Random(UInt32(seed))
     print("Testing dgesv with dimension ${dim} and seed ${seed}:\n")
 
     var total_ms = 0.0
@@ -29,8 +27,7 @@ public func dgesvPerformance(dim: Int64, seed: Int64): Float64 {
 
 
 public func invPerformance(dim: Int64, seed: Int64): Float64 {
-    let m = Random()
-    m.setSeed(UInt32(seed))
+    let m = Random(UInt32(seed))
 
     print("Testing inv with dimension ${dim} and seed ${seed}:\n")
 

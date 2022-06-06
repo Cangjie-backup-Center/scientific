@@ -33,6 +33,7 @@ public record Random {
     public init() {
         var p2 = unsafe { malloc(UIntNative(4 * (RK_STATE_LEN + 1))) }
         this.pc = CPointer<mt19937_state>(p2)
+        this.setSeed()
     }
 
     public init(s: UInt32) {
@@ -76,8 +77,7 @@ public func testRandom() {
     * np.random.seed(2)
     * print(np.random.rand(10))
     */
-    var m: Random = Random()
-    m.setSeed(2)
+    var m: Random = Random(2)
     let xs = [0.4359949, 0.02592623, 0.54966248, 0.43532239,
               0.4203678, 0.33033482, 0.20464863, 0.61927097,
               0.29965467, 0.26682728]

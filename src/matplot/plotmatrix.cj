@@ -32,24 +32,17 @@ public func printMatrix(M: Matrix<Float64>) {
 }
 
 public func testPlotMatrix1() {
-    var m: Random = Random()
-    m.setSeed(1)
-    let x1 = randn(m, 50, 0.0, 1.0)
-    let x2 = randn(m, 50, 0.0, 1.0)
-    let x3 = randn(m, 50, 0.0, 1.0)
-    
-    let y1 = linspace(1.0, 50.0, num:50)
-    let y2 = linspace(51.0, 100.0, num:50)
-    let y3 = linspace(101.0, 150.0, num:50)
+    var m: Random = Random(1)
 
     let X = Matrix<Float64>(3, 50)
-    X[0] = x1
-    X[1] = x2
-    X[2] = x3
+    X[0] = randn(m, 50, 0.0, 1.0)
+    X[1] = randn(m, 50, 0.0, 1.0)
+    X[2] = randn(m, 50, 0.0, 1.0)
+
     let Y = Matrix<Float64>(3, 50)
-    Y[0] = y1
-    Y[1] = y2
-    Y[2] = y3
+    Y[0] = linspace(1.0, 50.0, num:50)
+    Y[1] = linspace(51.0, 100.0, num:50)
+    Y[2] = linspace(101.0, 150.0, num:50)
 
     plotmatrix(X, Y)
 
