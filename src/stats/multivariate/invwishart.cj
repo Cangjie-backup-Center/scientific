@@ -56,7 +56,7 @@ public func invwishartLogPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>
     let res3 = d * 0.5 * log(cov_det)
     let res4 = - res1 - res2 + res3
 
-    let res = - (d + p + 1.0) * 0.5 * log(x_det) - (trace(matprod(cov, matInv(x)))) * 0.5 + res4
+    let res = - (d + p + 1.0) * 0.5 * log(x_det) - trace(cov * matInv(x)) * 0.5 + res4
 
     return res
 }

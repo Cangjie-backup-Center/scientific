@@ -151,7 +151,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     public operator func +(a: Vector<T>): Vector<T> {
         var size = this.getSize()
         if (size != a.getSize()) {
-            throw IllegalArgumentException("minus: size mismatch")
+            throw IllegalArgumentException("plus: size mismatch")
         }
         var res = Vector<T>(size)
         for (i in 0..size) {
@@ -310,6 +310,59 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         for (j in 0..this.getCols()) {
             this[(i, j)] = value[j]
         }
+    }
+
+    public operator func +(a: Matrix<T>): Matrix<T> {
+        if(this.getDims() != a.getDims()) {
+            throw IllegalArgumentException("plus: dimension mismatch")
+        }
+
+        let r = this.getRows()
+        let c = this.getCols()
+        let res = Matrix<T>(r, c)
+        for (i in 0..r) {
+            for (j in 0..c) {
+                res[(i,j)] = this[(i,j)] + a[(i,j)]
+            }
+        }
+        return res
+    }
+
+    public operator func *(a: Matrix<T>): Matrix<T> {
+        if (this.getCols() != a.getRows()) {
+            throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
+        }
+
+        let r = this.getRows()
+        let c = a.getCols()
+        let n = this.getCols()
+        let res = Matrix<T>(r, c)
+        for (i in 0..r) {
+            for (j in 0..c) {
+                res[(i,j)] = T.fromInt(0)
+                for (k in 0..n) {
+                    res[(i,j)] = res[(i,j)] + this[(i,k)] * a[(k,j)]
+                }
+            }
+        }
+        return res
+    }
+
+    public operator func *(a: Vector<T>): Vector<T> {
+        if (this.getCols() != a.getSize()) {
+            throw IllegalArgumentException("Matrix-vector multiplication: dimension mismatch")
+        }
+
+        let r = this.getRows()
+        let n = this.getCols()
+        let res = Vector<T>(r)
+        for (i in 0..r) {
+            res[i] = T.fromInt(0)
+            for (j in 0..n) {
+                res[i] = res[i] + this[(i,j)] * a[j]
+            }
+        }
+        return res
     }
 
     /*
@@ -571,43 +624,6 @@ public func randn_trunc(m: Random, rows: Int64, cols: Int64, mean: Float64, std:
     return x
 }
 
-public func matprod<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Float<T> {
-    if (a.getCols() != b.getRows()) {
-        throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
-    }
-
-    let r = a.getRows()
-    let c = b.getCols()
-    let n = a.getCols()
-    let res = Matrix<T>(r, c)
-    for (i in 0..r) {
-        for (j in 0..c) {
-            res[(i,j)] = T.fromInt(0)
-            for (k in 0..n) {
-                res[(i,j)] = res[(i,j)] + a[(i,k)] * b[(k,j)]
-            }
-        }
-    }
-    return res
-}
-
-public func matprod<T>(a: Matrix<T>, b: Vector<T>): Vector<T> where T <: Float<T> {
-    if (a.getCols() != b.getSize()) {
-        throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
-    }
-
-    let r = a.getRows()
-    let n = a.getCols()
-    let res = Vector<T>(r)
-    for (i in 0..r) {
-        res[i] = T.fromInt(0)
-        for (j in 0..n) {
-            res[i] = res[i] + a[(i,j)] * b[j]
-        }
-    }
-    return res
-}
-
 public func scaprod(a: Float64, b: Vector<Float64>): Vector<Float64> {
     let r = b.getSize()
     let res = Vector<Float64>(r)
@@ -624,22 +640,6 @@ public func scaprod(a: Float64, b: Matrix<Float64>): Matrix<Float64> {
     for (i in 0..r) {
         for (j in 0..c) {
             res[(i,j)] = a * b[(i,j)]
-        }
-    }
-    return res
-}
-
-public func matadd<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Float<T> {
-    if(a.getDims() != b.getDims()) {
-        throw IllegalArgumentException("Matrix add: dimension mismatch")
-    }
-
-    let r = a.getRows()
-    let c = a.getCols()
-    let res = Matrix<T>(r, c)
-    for (i in 0..r) {
-        for (j in 0..c) {
-            res[(i,j)] = a[(i,j)] + b[(i,j)]
         }
     }
     return res
@@ -910,7 +910,7 @@ public func testTensorLarge() {
         let b = randn(m, dim, dim, 0.0, 1.0)
 
         let start = Time.now()
-        let c = matprod(a, b)
+        let c = a * b
         let exectime = Time.since(start)
         let ms = Float64(exectime.microseconds()) / 1000.0
         print("Dimension ${dim}, time taken: ${ms} ms\n")

@@ -41,9 +41,9 @@ public func dchdcPerformance() {
         for (i in 0..repeat) {
             let a = randn(m, dim, dim, 0.0, 1.0)
             let at = a.transpose()
-            let b = matadd(a, at)
+            let b = a + at
             let neyen = scaprod(Float64(dim), eye(dim))
-            let c = matadd(neyen, b)
+            let c = neyen + b
             let start = Time.now()
             let info = dchdc(c)
             assertEqual(info, dim)
@@ -72,7 +72,7 @@ public func dgemmPerformance() {
             let b = randn(m, dim, dim, 0.0, 1.0)
             let start = Time.now()
             //let c = cj_dgemm(a,b)
-            let c = matprod(a,b)
+            let c = a * b
             let exectime = Time.since(start)
             total_ms += Float64(exectime.microseconds()) / 1000.0
         }

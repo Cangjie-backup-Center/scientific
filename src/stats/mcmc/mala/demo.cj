@@ -132,8 +132,9 @@ func multinorm(x: Vector<Float64>, mu: Vector<Float64>, step_size: Float64, sigm
 
     var const_term = - 0.5 * Float64(n) * log(2.0 * PI64)
 
-    var res = const_term - 0.5 * (log(pow(step_size, 2.0*Float64(n))) + matprod(matprod((x - mu).toMatrix().transpose(), 
-            scaprod(1.0 / step_size / step_size, sigma)), (x - mu).toMatrix())[(0,0)])
+    var temp = (x - mu).toMatrix()
+    var res = const_term - 0.5 * (log(pow(step_size, 2.0*Float64(n))) +
+        (temp.transpose() * (scaprod(1.0 / step_size / step_size, sigma)) * temp)[(0,0)])
 
     return res
 }   
@@ -167,8 +168,7 @@ func params_update_fn(params: Vector<Float64>, data: Matrix<Float64>, step_size:
         // print("Gradient: ${product_grad[0]} ${product_grad[1]} ${product_grad[2]}\n")
     }
 
-    return params + scaprod(step_size * step_size / 2.0, matprod(pre_matrix, grad_out))
-
+    return params + scaprod(step_size * step_size / 2.0, pre_matrix * grad_out)
 }
 
 func prop_adjustment(current_draw: Vector<Float64>, new_draw: Vector<Float64>, step_size: Float64, pre_matrix: Matrix<Float64>, data: Matrix<Float64>, module: McmcModule): Float64 {
@@ -255,7 +255,7 @@ class McmcSample {
 
         for(i in 0..(n_draws + n_warmup)) {
             new_draw = params_update_fn(current_draw, data, step_size, pre_matrix, module) +
-                        matprod(scaprod(step_size, de_pre_matrix), randn(r, n_params, 0.0, 1.0))
+                        scaprod(step_size, de_pre_matrix) * randn(r, n_params, 0.0, 1.0)
             
             new_val = -target_prob(new_draw, data, module) //new post value
             // print("new_val ${new_val}\n")
