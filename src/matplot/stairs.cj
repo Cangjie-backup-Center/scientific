@@ -75,6 +75,7 @@ public func testStairs3() {
     figure()
     stairs(x, y)
     save("./tests/imgs/stairs/stairs_3.svg", "svg")
+    clear()
 }
 
 
@@ -94,6 +95,7 @@ public func testStairs4() {
     figure()
     stairs(X, Y)
     save("./tests/imgs/stairs/stairs_4.svg", "svg")
+    clear()
 }
 
 public func testStairs5() {
@@ -103,6 +105,7 @@ public func testStairs5() {
     figure()
     stairs(x, y, line_spec: "-.or")
     save("./tests/imgs/stairs/stairs_5.svg", "svg")
+    clear()
 }
 
 public func testStairs() {

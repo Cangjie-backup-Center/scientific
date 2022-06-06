@@ -577,15 +577,6 @@ public func logspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T <
     return res.apply({x => T.power(T.fromFloat(10.0), x)})
 }
 
-public func apply<T>(a: Vector<T>, f: (T) -> T): Vector<T> where T <: Number<T> {
-    var res = Vector<T>(a.getSize())
-    var size = a.getSize()
-    for (i in 0..size) {
-        res[i] = f(a[i])
-    }
-    return res
-}
-
 public func randn(m: Random, size: Int64, mean: Float64, std: Float64): Vector<Float64> {
     let x = Vector<Float64>(size)
     for (i in 0..size) {

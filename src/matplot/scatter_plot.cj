@@ -64,13 +64,12 @@ public func scatter(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>): Lin
 
 public func testScatterPlot1() {
     print("    - testScatterPlot1\n")
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return cos(x) + r.nextDouble()
-    }
+    var r : Random = Random(1)
     let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
-    let y = x.apply(cosPlusRandom)
+    let y = Vector<Float64>(200)
+    for (i in 0..200) {
+        y[i] = cos(x[i]) + r.nextDouble()
+    }
     scatter(x, y)
     save("./tests/imgs/scatter_plot/scatterPlot_1.svg", "svg")
     clear()
@@ -78,13 +77,12 @@ public func testScatterPlot1() {
 
 public func testScatterPlot2() {
     print("    - testScatterPlot2\n")
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return cos(x) + r.nextDouble()
-    }
+    var r : Random = Random(1)
     let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
-    let y = x.apply(cosPlusRandom)
+    let y = Vector<Float64>(200)
+    for (i in 0..200) {
+        y[i] = cos(x[i]) + r.nextDouble()
+    }
     let c = linspace<Float64>(1.0, 10.0, num: 200)
     scatter(x, y, c)
     save("./tests/imgs/scatter_plot/scatterPlot_2.svg", "svg")
@@ -93,13 +91,12 @@ public func testScatterPlot2() {
 
 public func testScatterPlot3() {
     print("    - testScatterPlot3\n")
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return cos(x) + r.nextDouble()
-    }
+    var r : Random = Random(1)
     let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
-    let y = x.apply(cosPlusRandom)
+    let y = Vector<Float64>(200)
+    for (i in 0..200) {
+        y[i] = cos(x[i]) + r.nextDouble()
+    }
     let c = linspace<Float64>(1.0, 10.0, num: 200)
     scatter(x, y, 6.0, c)
     save("./tests/imgs/scatter_plot/scatterPlot_3.svg", "svg")
@@ -108,13 +105,12 @@ public func testScatterPlot3() {
 
 public func testScatterPlot4() {
     print("    - testScatterPlot4\n")
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return cos(x) + r.nextDouble()
-    }
+    var r : Random = Random(1)
     let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
-    let y = x.apply(cosPlusRandom)
+    let y = Vector<Float64>(200)
+    for (i in 0..200) {
+        y[i] = cos(x[i]) + r.nextDouble()
+    }
     let c = linspace<Float64>(1.0, 10.0, num: 200)
     let line = scatter(x, y, 6.0, c)
     line.marker_face(true)
@@ -125,19 +121,14 @@ public func testScatterPlot4() {
 
 public func testScatterPlot5() {
     print("    - testScatterPlot5\n")
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return cos(x) + 0.75 * r.nextDouble()
-    }
-    func sinPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return sin(x) + 0.75 * r.nextDouble()
-    }
+    var r : Random = Random(1)
     let theta = linspace<Float64>(0.0, 2.0 * PI64, num: 150)
-    let x = theta.apply(sinPlusRandom)
-    let y = theta.apply(cosPlusRandom)
+    let x = Vector<Float64>(150)
+    let y = Vector<Float64>(150)
+    for (i in 0..150) {
+        x[i] = sin(theta[i]) + 0.75 * r.nextDouble()
+        y[i] = cos(theta[i]) + 0.75 * r.nextDouble()
+    }
 
     let line = scatter(x, y, 23.0)
     line.marker(MarkerStyle.Diamond)
@@ -148,19 +139,14 @@ public func testScatterPlot5() {
 
 public func testScatterPlot6() {
     print("    - testScatterPlot6\n")
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return cos(x) + 0.75 * r.nextDouble()
-    }
-    func sinPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return sin(x) + 0.75 * r.nextDouble()
-    }
+    var r : Random = Random(1)
     let theta = linspace<Float64>(0.0, 2.0 * PI64, num: 150)
-    let x = theta.apply(sinPlusRandom)
-    let y = theta.apply(cosPlusRandom)
+    let x = Vector<Float64>(150)
+    let y = Vector<Float64>(150)
+    for (i in 0..150) {
+        x[i] = sin(theta[i]) + 0.75 * r.nextDouble()
+        y[i] = cos(theta[i]) + 0.75 * r.nextDouble()
+    }
 
     let line = scatter(x, y, 6.0)
     line.marker_color(0.0, 0.5, 0.5)
@@ -172,14 +158,12 @@ public func testScatterPlot6() {
 
 public func testScatterPlot7() {
     print("    - testScatterPlot7\n")
-    func cosPlusRandom(x: Float64) {
-        var r : Random = Random()
-        r.setSeed()
-        return cos(x) + r.nextDouble()
-    }
-
+    var r : Random = Random(1)
     let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
-    let y = x.apply(cosPlusRandom)
+    let y = Vector<Float64>(200)
+    for (i in 0..200) {
+        y[i] = cos(x[i]) + r.nextDouble()
+    }
 
     tiledlayout(2, 1)
 
@@ -213,12 +197,12 @@ public func testScatterPlot8() {
 
 public func testScatterPlot() {
     print("  + testScatterPlot\n")
-    // testScatterPlot1()
-    // testScatterPlot2()
-    // testScatterPlot3()
-    // testScatterPlot4()
-    // testScatterPlot5()
-    // testScatterPlot6()
-    // testScatterPlot7()
-    // testScatterPlot8()
+    testScatterPlot1()
+    testScatterPlot2()
+    testScatterPlot3()
+    testScatterPlot4()
+    testScatterPlot5()
+    testScatterPlot6()
+    testScatterPlot7()
+    testScatterPlot8()
 }
