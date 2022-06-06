@@ -79,3 +79,150 @@ Pareto Chart     /4
 Stem Plot        /9
 Stem Plot 3D     /11
 ================ ======
+
+Annotations
+***********
+
+================ ======
+Type             /21
+================ ======
+Arrow            /2
+Ellipse          /1
+Fill             /1
+Line             /1
+Rectangle        /5
+Text             /8
+Textarrow        /2
+TextBox          /1
+================ ======
+
+Appearance
+**********
+
+================ ======
+Type             /202
+================ ======
+Axes             /4
+Axis             /8
+Box              /3
+Xlim             /6
+Ylim             /6
+Zlim             /6
+Lighting         /6
+View             /6
+Cla              /3
+Colorbar         /7
+Colormap         /9
+Rgbplot          /2
+Figure           /3
+Grid             /4
+Xtickangle       /3
+Xtickformat      /5
+Xticklabels      /4
+Xticks           /8
+Ytickangle       /3
+Ytickformat      /5
+Yticklabels      /4
+Yticks           /8
+Ztickformat      /5  
+Zticks           /6
+Legend           /9
+Sgtitle          /2
+Title            /8
+Xlabel           /8
+Ylabel           /8
+Zlabel           /3
+Line Spec        /1
+Colororder       /7
+Hold             /4
+SubPlot          /13
+Tiledlayout      /8
+Yyaxis           /7
+================ ======
+
+Contour Plots
+*************
+
+================ ======
+Type             /25
+================ ======
+Contour          /8
+Contourf         /6
+Contourf         /11
+================ ======
+
+Geography
+*********
+
+================ ======
+Type             /12
+================ ======
+Geobubble        /2
+Geodensityplot   /1
+Geoplot          /7
+GeoScatter       /2
+================ ======
+
+
+Graphs
+******
+
+================ ======
+Type             /9
+================ ======
+Digraph          /3
+Graph            /6
+================ ======
+
+Images
+******
+
+================ ======
+Type             /20
+================ ======
+Image            /3
+Imagesc          /6
+Imshow           /11
+================ ======
+
+Polar Plots
+***********
+
+================ ======
+Type             /23
+================ ======
+Compass          /2
+Ezpolar          /2
+Polarhistogram   /5
+PolarPlot        /8
+PlotScatter      /6
+================ ======
+
+Surfaces
+********
+
+================ ======
+Type             /39
+================ ======
+Fence            /3
+Fmesh            /4
+Fsurf            /8
+Mesh             /4
+Meshc            /3
+Meshz            /3
+Ribbon           /4
+Surf             /7
+Surfc            /4
+Waterfall        /3
+================ ======
+
+Vector Fields
+*************
+
+================ ======
+Type             /9
+================ ======
+Feather          /1
+Quiver           /6
+Quiver3          /2
+================ ======
