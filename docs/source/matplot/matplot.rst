@@ -25,11 +25,13 @@ which is itself a wrapper of matplotlib in Python.
    scatter plot 3d
    stairs
 
-Coverage
---------
+Coverage (plot types)
+---------------------
 
-This table shows the current progress with respect to collection of examples in
-the matplot++ library.
+The following tables keep track of current progress with respect to collection
+of examples in the matplot++ library, categorized by plot types.
+
+Total: 73/320
 
 Line Plots
 **********
@@ -78,66 +80,6 @@ Bar Plot         /13
 Pareto Chart     /4
 Stem Plot        /9
 Stem Plot 3D     /11
-================ ======
-
-Annotations
-***********
-
-================ ======
-Type             /21
-================ ======
-Arrow            /2
-Ellipse          /1
-Fill             /1
-Line             /1
-Rectangle        /5
-Text             /8
-Textarrow        /2
-TextBox          /1
-================ ======
-
-Appearance
-**********
-
-================ ======
-Type             /202
-================ ======
-Axes             /4
-Axis             /8
-Box              /3
-Xlim             /6
-Ylim             /6
-Zlim             /6
-Lighting         /6
-View             /6
-Cla              /3
-Colorbar         /7
-Colormap         /9
-Rgbplot          /2
-Figure           /3
-Grid             /4
-Xtickangle       /3
-Xtickformat      /5
-Xticklabels      /4
-Xticks           /8
-Ytickangle       /3
-Ytickformat      /5
-Yticklabels      /4
-Yticks           /8
-Ztickformat      /5  
-Zticks           /6
-Legend           /9
-Sgtitle          /2
-Title            /8
-Xlabel           /8
-Ylabel           /8
-Zlabel           /3
-Line Spec        /1
-Colororder       /7
-Hold             /4
-SubPlot          /13
-Tiledlayout      /8
-Yyaxis           /7
 ================ ======
 
 Contour Plots
@@ -226,3 +168,70 @@ Feather          /1
 Quiver           /6
 Quiver3          /2
 ================ ======
+
+Coverage (plot settings)
+------------------------
+
+The following tables keep track of current progress with respect to collection
+of examples in the matplot++ library, categorized by plot settings.
+
+Annotations
+***********
+
+================ ======
+Type             /21
+================ ======
+Arrow            /2
+Ellipse          /1
+Fill             /1
+Line             /1
+Rectangle        /5
+Text             /8
+Textarrow        /2
+TextBox          /1
+================ ======
+
+Appearance
+**********
+
+================ ======
+Type             /202
+================ ======
+Axes             /4
+Axis             /8
+Box              /3
+Xlim             /6
+Ylim             /6
+Zlim             /6
+Lighting         /6
+View             /6
+Cla              /3
+Colorbar         /7
+Colormap         /9
+Rgbplot          /2
+Figure           /3
+Grid             /4
+Xtickangle       /3
+Xtickformat      /5
+Xticklabels      /4
+Xticks           /8
+Ytickangle       /3
+Ytickformat      /5
+Yticklabels      /4
+Yticks           /8
+Ztickformat      /5  
+Zticks           /6
+Legend           /9
+Sgtitle          /2
+Title            /8
+Xlabel           /8
+Ylabel           /8
+Zlabel           /3
+Line Spec        /1
+Colororder       /7
+Hold             /4
+SubPlot          /13
+Tiledlayout      /8
+Yyaxis           /7
+================ ======
+
