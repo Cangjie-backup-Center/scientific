@@ -12,3 +12,6 @@ bin
 build
 
 _book
+
+testinfo.json
+testoutput.json
