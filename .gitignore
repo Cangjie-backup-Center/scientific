@@ -1,12 +1,14 @@
 *.o
 *.cjo
-*.so
 *~
 *.opt.bc
 *.a
 settings.json
 
 module-resolve.json
+
+src/thirdParty/solib
+src/thirdParty/open-blas
 
 bin
 build
