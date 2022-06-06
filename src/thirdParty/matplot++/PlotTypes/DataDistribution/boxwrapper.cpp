@@ -27,6 +27,17 @@ class matplot::box_chart* c_boxplot_2d(double* x, size_t row, size_t col) {
     return handle.get();
 }
 
+class matplot::box_chart* c_boxplot_str(double* data, char** groups, size_t len) {
+    vector<double> vec_data(data, data + len);
+    vector<string> vec_groups;
+    for (size_t i = 0; i < len; i++) {
+        vec_groups.push_back(string(groups[i]));
+    }
+    auto handle = boxplot(vec_data, vec_groups);
+    box_chart_handles.push_back(handle);
+    return handle.get();
+}
+
 class matplot::box_chart* c_box_style(class matplot::box_chart* handle, char* style) {
     string_view box_style_str(style);
     box_chart::box_style_option style_option;
