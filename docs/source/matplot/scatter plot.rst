@@ -1,6 +1,131 @@
 Scatter Plot
 ============
 
+Produce scatter plot of input data ``x`` against ``y``. 
+
+Examples
+--------
+
+1. Simple scatter plot
+
+::
+
+    var r : Random = Random(1)
+    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let y = x.apply(cos) + rand(r, 200)
+    scatter(x, y)
+
+Result:
+
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_1.svg
+
+2. Scatter plot with changing size
+
+::
+
+    var r : Random = Random(1)
+    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let y = x.apply(cos) + rand(r, 200)
+    let c = linspace<Float64>(1.0, 10.0, num: 200)
+    scatter(x, y, c)
+
+Result:
+
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_2.svg
+
+3. Scatter plot with fixed size and changing color.
+
+::
+    
+    var r : Random = Random(1)
+    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let y = x.apply(cos) + rand(r, 200)
+    let c = linspace<Float64>(1.0, 10.0, num: 200)
+    scatter(x, y, 6.0, c)
+
+Result:
+
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_3.svg
+
+4. Scatter plot with fixed size and changing color, each marker is a
+filled circle.
+
+::
+
+    var r : Random = Random(1)
+    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let y = x.apply(cos) + rand(r, 200)
+    let c = linspace<Float64>(1.0, 10.0, num: 200)
+    let line = scatter(x, y, 6.0, c)
+    line.marker_face(true)
+
+Result:
+
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_4.svg
+
+5. Scatter plot with large diamond-style markers.
+
+::
+    
+    var r : Random = Random(1)
+    let theta = linspace<Float64>(0.0, 2.0 * PI64, num: 150)
+    let x = theta.apply(sin) + rand(r, 150) * 0.75
+    let y = theta.apply(cos) + rand(r, 150) * 0.75
+    let line = scatter(x, y, 23.0)
+    line.marker(MarkerStyle.Diamond)
+
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_5.svg
+
+6. Scatter plot with setting of marker color and marker face color.
+
+::
+    
+    var r : Random = Random(1)
+    let theta = linspace<Float64>(0.0, 2.0 * PI64, num: 150)
+    let x = theta.apply(sin) + rand(r, 150) * 0.75
+    let y = theta.apply(cos) + rand(r, 150) * 0.75
+    let line = scatter(x, y, 6.0)
+    line.marker_color(0.0, 0.5, 0.5)
+    line.marker_face_color(0.0, 0.7, 0.7)
+
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_6.svg
+
+7. Scatter plot with tiling.
+
+::
+
+    var r : Random = Random(1)
+    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let y = x.apply(cos) + rand(r, 200)
+
+    tiledlayout(2, 1)
+
+    let ax1 = nexttile()
+    scatter(ax1, x, y)
+
+    let ax2 = nexttile()
+    let line2 = scatter(ax2, x, y)
+    line2.marker_face(true)
+    line2.marker(MarkerStyle.Diamond)
+
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_7.svg
+
+8. Scatter plot showing a spiral.
+
+::
+
+    let theta = linspace<Float64>(0.0, 1.0, num: 500)
+    let x = theta.apply({x: Float64 => exp(x) * sin(100.0 * x)})
+    let y = theta.apply({x: Float64 => exp(x) * cos(100.0 * x)})
+
+    let s = scatter(x, y)
+
+    s.marker_color("b")
+    s.marker_face_color(0.0, 0.5, 0.5)
+
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_8.svg
+
+
 Methods
 -------
 
