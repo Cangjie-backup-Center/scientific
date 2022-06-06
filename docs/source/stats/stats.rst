@@ -20,8 +20,10 @@ Coverage
 
 This table shows coverage with respect to ``scipy.stat`` library.
 
-Continuous distributions (12/?)
-*******************************
+Total: 33/218 (target: 130)
+
+Continuous distributions (12/102)
+*********************************
 
 ====================== ===============================
 Python Function        Link
@@ -88,27 +90,27 @@ zipfian
 ======================== ===============
 
 
-Summary statistics (/27)
-************************
+Summary statistics (12/27)
+**************************
 
 ======================== ===============
 Python Function          Link
 ======================== ===============
 describe
-gmean
-hmean
+gmean                    :ref:`gmean <gmean>`
+hmean                    :ref:`hmean <hmean>`
 kurtosis                 :ref:`kurtosis <kurtosis>`
 mode
-moment
+moment                   :ref:`moment <moment>`
 skew                     :ref:`skew <skew>`
-kstat
+kstat                    :ref:`kstat <kstat>`
 kstatvar
-tmean
-tvar
-tmin
-tmax
-tstd
-tsem
+tmean                    :ref:`tmean <tmean>`
+tvar                     :ref:`tvar <tvar>`
+tmin                     :ref:`tmin <tmin>`
+tmax                     :ref:`tmax <tmax>`
+tstd                     :ref:`tstd <tstd>`
+tsem                     :ref:`tsem <tsem>`
 variation
 find_repeats
 trim_mean

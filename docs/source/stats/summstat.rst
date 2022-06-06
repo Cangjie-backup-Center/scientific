@@ -12,22 +12,73 @@ Examples
 Methods
 -------
 
-======================================================================== ===========
-Method                                                                   Description
-======================================================================== ===========
-mean<T>(a: Tensor<T>): T where T <: Float<T>                             Average of a vector.
-variance<T>(a: Tensor<T>): T where T <: Float<T>                         Variance of a vector.
-covariance<T>(a: Tensor<T>, b: Tensor<T>): T where T <: Float<T>         Covariance of two vectors.
-std<T>(a: Tensor<T>): T where T <: Float<T>  Skew of Array arr.          Standard deviation of a vector.
-skew<T>(a: Tensor<T>): T where T <: Float<T>                             Skewness of a vector.
-kurtosis<T>(a: Tensor<T>): T where T <: Float<T>                         Kurtosis of a vector.
-middle<T>(a: Tensor<T>, begin: Int64, end: Int64): T where T <: Float<T> Median of a vector.
-percentile<T>(a: Tensor<T>, percent: T): T where T <: Float<T>           Percentile of a vector.
-======================================================================== ===========
+================================== ===========
+Method                             Description
+================================== ===========
+mean(a)                            Mean
+gmean(a[, b])                      Geometry mean
+hmean(a[, b])                      Harmonic mean
+tmean(a[, limits, inclusive])      Trimmed mean
+moment(a, K)                       nth moment
+kstat(a, k)                        nth k-statistic
+tmin(a[, lowerlimit, inclusive])   Trimmed minimum
+tmax(a[, upperlimit, inclusive])   Trimmed maximum
+tvar(a[, limits, inclusive])       Trimmed variance
+tstd(a[, limits, inclusive])       Trimmed standard deviation
+tsem(a[, limits, inclusive])       Trimmed standard error of the mean
+sampleVariance(a)                  Sample variance
+minValue(a)                        Minimum
+maxValue(a)                        Maximum
+variance(a)                        Variance
+covariance(a, b)                   Covariance
+std(a)                             Standard deviation
+skew(a)                            Skewness
+kurtosis(a)                        Kurtosis
+middle(a, begin, end)              Median
+percentile(a, percent)             Percentile
+================================== ===========
 
 Description
 -----------
 
+.. _mean:
+
+.. _gmean:
+
+.. _hmean:
+
+.. _tmean:
+
+.. _moment:
+
+.. _kstat:
+
+.. _tmin:
+
+.. _tmax:
+
+.. _tvar:
+
+.. _tstd:
+
+.. _tsem:
+
+.. _sampleVariance:
+
+.. _minValue:
+
+.. _maxValue:
+
+.. _variance:
+
+.. _covariance:
+
+.. _std:
+
 .. _skew:
 
 .. _kurtosis:
+
+.. _middle:
+
+.. _percentile:
