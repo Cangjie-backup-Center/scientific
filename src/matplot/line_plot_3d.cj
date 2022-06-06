@@ -16,6 +16,7 @@ foreign func c_axes_plot3(
 
 foreign func c_zlabel(str: CString): Unit
 foreign func c_axes_zlabel(axes: CPointer<Unit>, str: CString): Unit
+foreign func c_box(c_box: Bool): Unit
 foreign func c_axes_box(axes: CPointer<Unit>, c_box: Bool): Unit
 foreign func c_grid(v: Bool): Unit
 foreign func c_axes_grid(axes: CPointer<Unit>, v: Bool): Unit
@@ -39,6 +40,10 @@ public func zlabel(str: String): Unit {
 
 public func zlabel(axes: AxesType, str: String): Unit {
     unsafe { c_axes_zlabel(axes.ptr, CString(str)) }
+}
+
+public func box(v: Bool) {
+    unsafe { c_box(v) }
 }
 
 public func grid(v: Bool) {

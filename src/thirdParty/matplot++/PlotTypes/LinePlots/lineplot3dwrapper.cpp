@@ -42,9 +42,13 @@ class matplot::line* c_axes_plot3(matplot::axes_type* axes, double* x, size_t x_
     return handle.get();
 }
 
-void c_axes_box(matplot::axes_type* axes, bool c_box) {
+void c_box(bool v) {
+    box(v);
+}
+
+void c_axes_box(matplot::axes_type* axes, bool v) {
     auto ax = find_handle(axes);
-    ax->box(c_box);
+    ax->box(v);
 }
 
 void c_grid(bool v) {

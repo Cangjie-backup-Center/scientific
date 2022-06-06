@@ -15,7 +15,9 @@ void c_axes_zlabel(matplot::axes_type* axes, char* str);
 class matplot::line* c_axes_plot3(matplot::axes_type* axes, double* x, size_t x_len,
                                 double* y, size_t y_len, double* z, size_t z_len, char* line_spec);
 
-void c_axes_box(matplot::axes_type* axes, bool c_box);
+void c_box(bool v);
+
+void c_axes_box(matplot::axes_type* axes, bool v);
 
 void c_grid(bool v);
 

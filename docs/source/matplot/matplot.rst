@@ -34,7 +34,7 @@ Line Plots
 **********
 
 ================= ======
-Line Plots        49/72
+Line Plots        51/72
 ================= ======
 Line Plot         12/12
 Line Plot 3D      9/10
@@ -45,7 +45,7 @@ Loglog Plot       9/9
 Semilogx Plot     1/1
 Semilogy Plot     1/1
 Function Plot     6/6
-Function Plot 3D  3/5
+Function Plot 3D  5/5
 Implicit function 1/4
 ================= ======
 

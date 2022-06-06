@@ -47,6 +47,8 @@ void c_yticklabels(char** ticks, size_t len);
 
 void c_axis(char* str);
 
+void c_view(double azimuth, double elevation);
+
 class matplot::line* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len);
 
 class matplot::line* c_color_str(class matplot::line* line_handle, char* c);

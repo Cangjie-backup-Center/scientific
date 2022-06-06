@@ -377,7 +377,9 @@
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 	<g id="gnuplot_plot_1a" ><title>gnuplot_plot_1a</title>
-<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<path stroke='rgb(  0, 113, 188)'  d='M194.8,260.5 L196.3,259.9 L197.9,259.3 L199.5,258.7 L201.1,258.1 L202.7,257.6 L204.4,257.0 L206.0,256.4
 		L207.7,255.9 L209.4,255.4 L211.1,254.8 L212.8,254.3 L214.5,253.8 L216.2,253.3 L218.0,252.8 L219.7,252.3
 		L221.5,251.8 L223.3,251.4 L225.0,250.9 L226.8,250.4 L228.6,250.0 L230.5,249.6 L232.3,249.1 L234.1,248.7
@@ -443,6 +445,8 @@
 		L190.1,195.4 L191.7,194.8 L193.2,194.1 L194.8,193.5  '/></g>
 	</g>
 	<g id="gnuplot_plot_2a" ><title>gnuplot_plot_2a</title>
+<g fill="none" color="white" stroke="rgb(  0, 113, 188)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<path stroke='rgb(255,   0,   0)' stroke-dasharray='2.5,2.5,2.5,2.5'  d='M194.8,193.5 L196.3,192.9 L197.9,192.3 L199.5,191.7 L201.1,191.2 L202.7,190.6 L204.4,190.0 L206.0,189.5
 		L207.7,188.9 L209.4,188.4 L211.1,187.9 L212.8,187.3 L214.5,186.8 L216.2,186.3 L218.0,185.8 L219.7,185.3

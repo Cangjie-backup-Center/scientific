@@ -44,6 +44,7 @@ foreign func c_xticklabels(ticks: CPointer<CString>, len: Int64): Unit
 foreign func c_yticks(ticks: CPointer<Float64>, len: Int64): Unit
 foreign func c_yticklabels(ticks: CPointer<CString>, len: Int64): Unit
 foreign func c_axis(str: CString): Unit
+foreign func c_view(azimuth: Float64, elevation: Float64): Unit
 
 foreign func c_tiledlayout(rows: Int64, cols: Int64): Unit
 /* Return pointer to matplot::axes_type. */
@@ -302,6 +303,10 @@ public func yticklabels(ticks: Array<String>): Unit {
 
 public func axis(style: AxisStyle): Unit {
     unsafe { c_axis(CString(style.toString())) }
+}
+
+public func view(azimuth: Float64, elevation: Float64) {
+    unsafe { c_view(azimuth, elevation) }
 }
 
 public func tiledlayout(rows: Int64, cols: Int64): Unit {

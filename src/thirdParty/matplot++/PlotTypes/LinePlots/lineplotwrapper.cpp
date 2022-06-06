@@ -131,6 +131,10 @@ void c_axis(char* str) {
     }
 }
 
+void c_view(double azimuth, double elevation) {
+    view(azimuth, elevation);
+}
+
 class matplot::line* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len) {
     vector<size_t> vec_marker_indices(marker_indices, marker_indices + m_len);
     return &line_handle->marker_indices(vec_marker_indices);
