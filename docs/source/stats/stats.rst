@@ -18,9 +18,9 @@ generation, probability distributions, and summary statistics.
 Coverage
 --------
 
-This table shows coverage with respect to ``scipy.stat`` library.
+The following tables show coverage with respect to ``scipy.stat`` library.
 
-Total: 33/218 (target: 130)
+Total: 33/218 (target: June 130, September 130)
 
 Continuous distributions (12/102)
 *********************************
