@@ -31,10 +31,10 @@ Coverage (plot types)
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-Total: 73/320
+Total: plot types 16/55, examples 73/320
 
-Line Plots
-**********
+Line Plots (10/11)
+******************
 
 ================= ====== ========================
 Plot Type         54/72  Link
@@ -52,8 +52,8 @@ Function Plot 3D  5/5    :doc:`function plot 3d`
 Implicit function 4/4    :doc:`implicit function`
 ================= ====== ========================
 
-Data Distribution
-*****************
+Data Distribution (6/10)
+************************
 
 ==================== ===== ============
 Plot Type            19/64 Link
@@ -70,8 +70,8 @@ Heatmap              0/7
 Word Cloud           0/4
 ==================== ===== ============
 
-Discrete Data
-*************
+Discrete Data (/4)
+******************
 
 ================ ======
 Plot Type        /47
@@ -82,8 +82,8 @@ Stem Plot        /9
 Stem Plot 3D     /11
 ================ ======
 
-Contour Plots
-*************
+Contour Plots (/3)
+******************
 
 ================ ======
 Type             /25
@@ -93,8 +93,8 @@ Contourf         /6
 Contourf         /11
 ================ ======
 
-Geography
-*********
+Geography (/4)
+**************
 
 ================ ======
 Type             /12
@@ -106,8 +106,8 @@ GeoScatter       /2
 ================ ======
 
 
-Graphs
-******
+Graphs (/2)
+***********
 
 ================ ======
 Type             /9
@@ -116,8 +116,8 @@ Digraph          /3
 Graph            /6
 ================ ======
 
-Images
-******
+Images (/3)
+***********
 
 ================ ======
 Type             /20
@@ -127,8 +127,8 @@ Imagesc          /6
 Imshow           /11
 ================ ======
 
-Polar Plots
-***********
+Polar Plots (/5)
+****************
 
 ================ ======
 Type             /23
@@ -140,8 +140,8 @@ PolarPlot        /8
 PlotScatter      /6
 ================ ======
 
-Surfaces
-********
+Surfaces (/10)
+**************
 
 ================ ======
 Type             /39
@@ -158,8 +158,8 @@ Surfc            /4
 Waterfall        /3
 ================ ======
 
-Vector Fields
-*************
+Vector Fields (/3)
+******************
 
 ================ ======
 Type             /9
