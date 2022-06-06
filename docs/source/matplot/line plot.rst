@@ -1,5 +1,5 @@
-Line plots
-==========
+Line Plot
+=========
 
 Methods
 -------

@@ -1,5 +1,5 @@
-SemiLog
-==========
+Plot Matrix
+===========
 
 Methods
 -------

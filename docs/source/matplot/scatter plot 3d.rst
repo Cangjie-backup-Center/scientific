@@ -1,5 +1,5 @@
-Scatter Plot
-============
+Scatter Plot 3d
+===============
 
 Methods
 -------

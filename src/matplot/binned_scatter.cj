@@ -21,20 +21,16 @@ public class AxesObject {
     }
 }
 
-// public func binscatter(x: Vector<Float64>, y: Vector<Float64>): AxesObject {
-//     let size = x.getSize()
-//     let handle = unsafe { c_binscatter(x.ptr, size, y.ptr, size) }
-//     return AxesObject(handle)
-// }
-
 public func binscatter(
     x: Vector<Float64>, y: Vector<Float64>,
     binning_algorithm!:BinningAlgorithm = Automatic,
-    bin_scatter_style!:BinScatterStyle = Automatic)
+    bin_scatter_style!:BinScatterStyle = Automatic): AxesObject
 {
     let size = x.getSize()
-    let handle = unsafe { c_binscatter_algo_style(x.ptr, size, y.ptr, size, 
-                CString(binning_algorithm.toString()), CString(bin_scatter_style.toString())) }
+    let handle = unsafe {
+        c_binscatter_algo_style(x.ptr, size, y.ptr, size, 
+            CString(binning_algorithm.toString()), CString(bin_scatter_style.toString()))
+    }
     return AxesObject(handle)
 }
 
@@ -81,11 +77,6 @@ public func testBinScatter1() {
 }
 
 public func testBinScatter2() {
-    let f = gcf()
-    f.width(f.width() * 2)
-    f.x_position(200)
-    f.y_position(100)
-
     var r: Random = Random(0)
     let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
     let y: Vector<Float64> = x * 2.0 + rand(r, 100000)
