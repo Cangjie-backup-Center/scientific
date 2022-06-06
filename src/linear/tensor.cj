@@ -744,28 +744,6 @@ public func dotProd(a: Vector<Float64>, b: Vector<Float64>): Float64 {
     return res
 }
 
-
-public func tensorMean(a: Vector<Float64>): Float64 {
-    var res = 0.0
-    var n = a.getSize()
-    for (i in 0..n) {
-        res += a[i]
-    }
-    return res / Float64(n)
-}
-
-public func tensorVar(a: Vector<Float64>): Float64 {
-    var res = 0.0
-    let n = a.getSize()
-
-    let mean: Float64 = tensorMean(a)
-
-    for (i in 0..n) {
-        res += (a[i] - mean) * (a[i] - mean)
-    }
-    return res / Float64(n)
-}
-
 /*
  *  a must be symmetrical
  */

@@ -5,6 +5,7 @@ import linear.*
 import matplot.*
 import stats.normal.*
 import stats.continuous.*
+import stats.summary.*
 import stats.random.Random
 
 // foreign func malloc(size: UIntNative): CPointer<Unit>
@@ -168,8 +169,8 @@ public func plotTrace(draws: Matrix<Float64>, path: String) {
 
 //compute autocorrelation coefficient
 public func acf(data: Vector<Float64>, k: Int64): Float64 {
-    let mean = tensorMean(data)
-    let va = tensorVar(data)
+    let mean = mean(data)
+    let va = variance(data)
     let n = data.getSize()
 
     var res = 0.0
@@ -268,9 +269,9 @@ public func mmd(a: Vector<Float64>, b: Vector<Float64>): Float64 {
 public func plotMmd_linear(draws: Matrix<Float64>, beta_0: Float64, beta_1: Float64, tau: Float64, path: String, r: Random) {
 
     let trace: Matrix<Float64> = draws.transpose()
-    let beta_0_s = tensorMean(trace[0])   //mean作为推测结果
-    let beta_1_s = tensorMean(trace[1])
-    let tau_s    = tensorMean(trace[2])
+    let beta_0_s = mean(trace[0])   //mean作为推测结果
+    let beta_1_s = mean(trace[1])
+    let tau_s    = mean(trace[2])
 
     let num = 1000
 
