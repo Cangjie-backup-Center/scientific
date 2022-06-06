@@ -149,6 +149,11 @@ class matplot::line* c_line_width(class matplot::line* line_handle, float line_w
     return &line_handle->line_width(line_width);
 }
 
+class matplot::line* c_line_style(class matplot::line* line_handle, char* line_style) {
+    string_view str_style(line_style);
+    return &line_handle->line_style(str_style);
+}
+
 class matplot::line* c_marker_str(class matplot::line* line_handle, char* c) {
     string_view str_c(c);
     if (str_c == "none")

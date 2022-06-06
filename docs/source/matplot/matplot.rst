@@ -30,8 +30,11 @@ Coverage
 This table shows the current progress with respect to collection of examples in
 the matplot++ library.
 
+Line Plots
+**********
+
 ================= ======
-Line Plots        46/72
+Line Plots        49/72
 ================= ======
 Line Plot         12/12
 Line Plot 3D      9/10
@@ -41,10 +44,13 @@ Area              2/4
 Loglog Plot       9/9
 Semilogx Plot     1/1
 Semilogy Plot     1/1
-Function Plot     3/6
+Function Plot     6/6
 Function Plot 3D  3/5
 Implicit function 1/4
 ================= ======
+
+Data Distribution
+*****************
 
 ==================== ======
 Data Distribution    19/64

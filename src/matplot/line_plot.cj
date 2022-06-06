@@ -23,6 +23,7 @@ foreign func c_marker_indices(line: CPointer<Unit>, indices: CPointer<Int64>, in
 foreign func c_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
 foreign func c_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_line_width(line: CPointer<Unit>, line_width: Float32): CPointer<Unit>
+foreign func c_line_style(line: CPointer<Unit>, line_style: CString): CPointer<Unit>
 foreign func c_marker_str(line: CPointer<Unit>, marker: CString): CPointer<Unit>
 foreign func c_marker_size(line: CPointer<Unit>, marker_size: Float32): CPointer<Unit>
 foreign func c_marker_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
@@ -129,62 +130,67 @@ public class Line {
         this.ptr = ptr
     }
 
-    public func marker_indices(indices: Vector<Int64>) {
+    public func marker_indices(indices: Vector<Int64>): Line {
         let size = indices.getSize()
         this.ptr = unsafe { c_marker_indices(this.ptr, indices.ptr, size) }
         return this
     }
 
-    public func color(c: String) {
+    public func color(c: String): Line {
         this.ptr = unsafe { c_color_str(this.ptr, CString(c)) }
         return this
     }
 
-    public func color(r: Float32, g: Float32, b: Float32) {
+    public func color(r: Float32, g: Float32, b: Float32): Line {
         this.ptr = unsafe { c_color_rgb(this.ptr, r, g, b) }
         return this
     }
     
-    public func line_width(line_width: Float32) {
+    public func line_width(line_width: Float32): Line {
         this.ptr = unsafe { c_line_width(this.ptr, line_width) }
         return this
     }
 
-    public func marker(c: String) {
+    public func line_style(line_style: String): Line {
+        this.ptr = unsafe { c_line_style(this.ptr, CString(line_style)) }
+        return this
+    }
+
+    public func marker(c: String): Line {
         this.ptr = unsafe { c_marker_str(this.ptr, CString(c)) }
         return this
     }
     
-    public func marker(style: MarkerStyle) {
+    public func marker(style: MarkerStyle): Line {
         return this.marker(style.toString())
     }
     
-    public func marker_size(marker_size: Float32) {
+    public func marker_size(marker_size: Float32): Line {
         this.ptr = unsafe { c_marker_size(this.ptr, marker_size) }
         return this
     }
 
-    public func marker_color(c: String) {
+    public func marker_color(c: String): Line {
         this.ptr = unsafe { c_marker_color_str(this.ptr, CString(c)) }
         return this
     }
 
-    public func marker_color(r: Float32, g: Float32, b: Float32) {
+    public func marker_color(r: Float32, g: Float32, b: Float32): Line {
         this.ptr = unsafe { c_marker_color_rgb(this.ptr, r, g, b) }
         return this
     }
 
-    public func marker_face(v: Bool) {
+    public func marker_face(v: Bool): Line {
         this.ptr = unsafe { c_marker_face(this.ptr, v) }
         return this
     }
 
-    public func marker_face_color(c: String) {
+    public func marker_face_color(c: String): Line {
         this.ptr = unsafe { c_marker_face_color_str(this.ptr, CString(c)) }
         return this
     }
 
-    public func marker_face_color(r: Float32, g: Float32, b: Float32) {
+    public func marker_face_color(r: Float32, g: Float32, b: Float32): Line {
         this.ptr = unsafe { c_marker_face_color_rgb(this.ptr, r, g, b) }
         return this
     }

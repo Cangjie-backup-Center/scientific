@@ -1,6 +1,90 @@
 Function Plot
 =============
 
+Plotting the graph of functions, either of a single function (:math:`f(x)` against
+:math:`x`), or two functions (:math:`g(x)` against :math:`f(x)`).
+
+Examples
+--------
+
+1. Plotting two functions on the same graph.
+
+::
+
+    fplot({t => cos(t)}, -10.0, 10.0, line_spec: "o-r").line_width(2.0)
+    hold(true)
+    fplot({t => sin(t)}, -10.0, 10.0, line_spec: "x--b").line_width(2.0)
+
+Result:
+
+.. image:: ../../../tests/imgs/func_plot/func_plot1.svg
+
+2. Plotting two functions against each other.
+
+::
+
+    fplot({t => cos(3.0 * t)}, {t => sin(2.0 * t)}, -10.0, 10.0)
+
+Result:
+
+.. image:: ../../../tests/imgs/func_plot/func_plot2.svg
+
+3. Plotting two functions with different x-range.
+
+::
+
+    fplot({t => exp(t)}, -3.0, 0.0, line_spec: "b")
+    hold(true)
+    fplot(cos, 0.0, 3.0, line_spec: "b")
+    hold(false)
+    grid(true)
+
+Result:
+
+.. image:: ../../../tests/imgs/func_plot/func_plot3.svg
+
+4. Plotting with different line style.
+
+::
+
+    let line1 = fplot({x => sin(x + PI64 / 5.0)})
+    line1.line_width(2.0)
+    hold(true)
+    fplot({x => sin(x - PI64 / 5.0)}, line_spec: "--or")
+    fplot({x => sin(x)}, line_spec: "-.*c")
+
+Result:
+
+.. image:: ../../../tests/imgs/func_plot/func_plot4.svg
+
+5. Plotting with different line style, color, and marker.
+
+::
+
+    let line = fplot({x => sin(x)})
+    line.line_style(":")
+    line.color("r")
+    line.marker("x")
+    line.marker_color("b")
+
+Result:
+
+.. image:: ../../../tests/imgs/func_plot/func_plot5.svg
+
+6. Plotting with user-defined ticks and tick labels.
+
+::
+
+    fplot({x => sin(x)}, -2.0 * PI64, 2.0 * PI64)
+    grid(true)
+    title("sin(x) from -2π to 2π")
+    xlabel("x")
+    ylabel("y")
+    xticks(linspace(-2.0 * PI64, 2.0 * PI64, num: 9))
+    xticklabels(["-2π", "-3π/2", "-π", "-π/2", "0", "π/2", "π", "3π/2", "2π"])
+
+.. image:: ../../../tests/imgs/func_plot/func_plot6.svg
+
 Methods
 -------
 

@@ -39,7 +39,9 @@
 	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
 	</filter>
 </defs>
-<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="white" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<path stroke='rgb(  0,   0,   0)'  d='M72.8,373.8 L78.4,373.8  '/>	<g transform="translate(65.8,377.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
@@ -128,7 +130,9 @@
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 	<g id="gnuplot_plot_1a" ><title>'-'</title>
-<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<path stroke='rgb(255,   0,   0)'  d='M72.8,346.3 L73.7,349.9 L74.5,353.3 L75.4,356.4 L76.3,359.3 L77.1,361.9 L78.0,364.3 L78.9,366.4
 		L79.8,368.3 L80.6,369.9 L81.5,371.2 L82.4,372.3 L83.2,373.0 L84.1,373.5 L85.0,373.8 L85.8,373.7
 		L86.7,373.4 L87.6,372.8 L88.5,372.0 L89.3,370.8 L90.2,369.4 L91.1,367.8 L91.9,365.8 L92.8,363.6
@@ -694,8 +698,8 @@
 </g>
 	</g>
 	<g id="gnuplot_plot_2a" ><title>'-'</title>
-<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0, 255)' stroke-dasharray='2.5,2.5,2.5,2.5'  d='M72.8,109.6 L73.7,115.4 L74.5,121.4 L75.4,127.5 L76.3,133.7 L77.1,140.1 L78.0,146.5 L78.9,153.0
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0, 255)' stroke-dasharray='10.0,10.0,10.0,10.0'  d='M72.8,109.6 L73.7,115.4 L74.5,121.4 L75.4,127.5 L76.3,133.7 L77.1,140.1 L78.0,146.5 L78.9,153.0
 		L79.8,159.6 L80.6,166.3 L81.5,173.0 L82.4,179.8 L83.2,186.6 L84.1,193.4 L85.0,200.3 L85.8,207.1
 		L86.7,214.0 L87.6,220.8 L88.5,227.6 L89.3,234.4 L90.2,241.1 L91.1,247.8 L91.9,254.3 L92.8,260.8
 		L93.7,267.2 L94.5,273.5 L95.4,279.7 L96.3,285.8 L97.1,291.7 L98.0,297.5 L98.9,303.1 L99.8,308.6
@@ -1259,8 +1263,6 @@
 	<use xlink:href='#gpPt1' transform='translate(506.7,295.8) scale(3.75)' color='rgb(  0,   0, 255)'/>
 </g>
 	</g>
-<g fill="none" color="white" stroke="rgb(  0,   0, 255)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-</g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
