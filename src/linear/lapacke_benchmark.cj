@@ -2,48 +2,45 @@ package linear
 from std import format.*
 
 
-public func dgesvPerformance() {
-
+public func dgesvPerformance(dim: Int64, seed: Int64): Float64 {
     let m = Random()
-    m.setSeed(2)
+    m.setSeed(UInt32(seed))
 
-    print("Testing performance of dgesv:\n")
-    let dims = [500, 1000, 1500, 2000]
-    for (dim in dims) {
-        var total_ms = 0.0
-        let LAPACK_COL_MAJOR: Int64 = 102
-        let lda = dim
-        let ldb = dim
-        let nrhs: Int64 = 1
+    print("Testing dgesv with dimension ${dim} and seed ${seed}:\n")
 
-        let A: Matrix<Float64> = randn(m, dim, dim, 0.0, 1.0)
-        let B: Vector<Float64> = randn(m, dim, 0.0, 1.0)
+    var total_ms = 0.0
+    let LAPACK_COL_MAJOR: Int64 = 102
+    let lda = dim
+    let ldb = dim
+    let nrhs: Int64 = 1
 
-        var IPIV = Vector<Int64>(dim, { i => Int64(0) })
-        let start = Time.now()
-        let info = LAPACKE_dgesv(LAPACK_COL_MAJOR, dim, nrhs, A.ptr, lda, IPIV.ptr, B.ptr, ldb)
-        assertEqual(info, 0)
-        let exectime = Time.since(start)
-        total_ms += Float64(exectime.microseconds()) / 1000.0
-        print("Dimension ${dim}, time taken: ${total_ms.format("3.3")} ms\n")
-    }
+    let A: Matrix<Float64> = randn(m, dim, dim, 0.0, 1.0)
+    let B: Vector<Float64> = randn(m, dim, 0.0, 1.0)
+
+    var IPIV = Vector<Int64>(dim, { i => Int64(0) })
+    let start = Time.now()
+    let info = LAPACKE_dgesv(LAPACK_COL_MAJOR, dim, nrhs, A.ptr, lda, IPIV.ptr, B.ptr, ldb)
+    assertEqual(info, 0)
+    let exectime = Time.since(start)
+    total_ms += Float64(exectime.microseconds()) / 1000.0
+    print("Time taken: ${total_ms.format("3.3")} ms\n")
+    return total_ms
 }
 
 
-public func invPerformance() {
-
+public func invPerformance(dim: Int64, seed: Int64): Float64 {
     let m = Random()
-    m.setSeed(2)
-    print("Testing performance of inv:\n")
-    let dims = [500, 1000, 1500, 2000]
-    for (dim in dims) {
-        var total_ms = 0.0
-        let A = randn(m, dim, dim, 0.0, 1.0)
-        let start = Time.now()
-        var invA = cj_inv(A)
-        //var invA = matInv(A)
-        let exectime = Time.since(start)
-        total_ms += Float64(exectime.microseconds()) / 1000.0
-        print("Dimension ${dim}, time taken: ${total_ms.format("3.3")} ms\n")
-    }
+    m.setSeed(UInt32(seed))
+
+    print("Testing inv with dimension ${dim} and seed ${seed}:\n")
+
+    var total_ms = 0.0
+    let A = randn(m, dim, dim, 0.0, 1.0)
+    let start = Time.now()
+    var invA = cj_inv(A)
+
+    let exectime = Time.since(start)
+    total_ms += Float64(exectime.microseconds()) / 1000.0
+    print("Time taken: ${total_ms.format("3.3")} ms\n")
+    return total_ms
 }

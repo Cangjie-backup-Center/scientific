@@ -1,3 +1,6 @@
+from std import io.*
+from encoding import json.*
+
 import stats.normal.testNormal
 import stats.discrete.testBinom
 import stats.discrete.testGeom
@@ -79,99 +82,134 @@ import stats.mcmc.mala.testMalaNorm
 import stats.mcmc.mala.testMalaLinear
 */
 
+func runUnitTests() {
+    print("* Test foundations\n")
+    testNumbers()
+    testTensor()
+
+    print("* Test distributions\n")
+    testRandom()
+
+    print("  + Test continuous distributions\n")
+    testNormal()
+    testChisq()
+    testGamma()
+    testCauchy()
+    testErlang()
+    testExponential()
+    testLaplace()
+    testLognorm()
+    testRayleigh()
+
+    print("  + Test discrete distributions\n")
+    testBinom()
+    testGeom()
+    testPoisson()
+
+    print("* Test summary statistics\n")
+    testSummaryBasic()
+    testSummaryOrder()
+    testSkew()
+    testKurtosis()
+
+    print("* Test multinorm distributions\n")
+    testMultiNorm()
+    testWishart()
+    testMatrixNorm()
+    testDirichlet()
+    testInvwishart() 
+
+    print("* Test linear algebra\n")
+    print("  + Test LAPACK functions\n")
+    testDchdc()
+    testDchex()
+    testDpbsl()
+    testDpbdi()
+    testDgesl()
+    testDpodi()
+    testDgemm()
+    testDgesv()
+    testDgeqrf()
+    testDormqr()
+    testQr()
+    testDgesvd()
+    testSvd()
+    testDgetrf()
+    testLu()
+    testDgetri()
+    testInv()
+    // dgesvPerformance()
+    // invPerformance()
+
+    print("* Test plotting functions\n")
+    // testPlot()
+    // testHist()
+    // testDistrib()
+    // testPlot3d()
+    // testScatterPlot()
+    // testArea()
+    // testStairs()
+    // testLogLogPlot()
+    // testSemiLogPlot()
+    // testBoxChart()
+    // testScatter3Plot()
+    // testFuntionPlot()
+    // testFImplicitPlot()
+    // testFunctionPlot3d()
+    // // testBinnedScatter()
+    // testPlotMatrix()
+    print("* Test plotting functions over\n")
+    /*
+    print("* Test mcmc\n")
+    print("  + Test HMC\n")
+
+    testHmcNorm()
+    testHmcLinear()
+
+    testHmcLogistics()
+    print("  + Test RWMC\n")
+    testRwmcNorm()
+    testRwmcLinear()
+    testRwmcPoisson()
+    print("  + Test MALA\n")
+    testMalaNorm()
+    testMalaLinear()
+    */
+    return
+}
+
 main() {
+    // First, check if test info is available
+    let testinfo: String = "./testinfo.json"
+    var fs: FileStream = FileStream(testinfo)
+    let testoutput: String = "./testoutput.json"
+    var fs_out: FileStream = FileStream(testoutput)
+    if (fs.openFile()) {
+        var data = fs.readAllText()
+        if (data != "") {
+            var jv: JsonObject = JsonValue.fromStr(data).asObject().getOrThrow()
+            let testname: String = jv.get("testname").asString().getOrThrow().getValue()
+            let testsize: Int64 = jv.get("testsize").asInt().getOrThrow().getValue()
+            let testseed: Int64 = jv.get("testseed").asInt().getOrThrow().getValue()
 
-  print("* Test foundations\n")
-  testNumbers()
-  testTensor()
-
-  print("* Test distributions\n")
-  testRandom()
-
-  print("  + Test continuous distributions\n")
-  testNormal()
-  testChisq()
-  testGamma()
-  testCauchy()
-  testErlang()
-  testExponential()
-  testLaplace()
-  testLognorm()
-  testRayleigh()
-
-  print("  + Test discrete distributions\n")
-  testBinom()
-  testGeom()
-  testPoisson()
-
-  print("* Test summary statistics\n")
-  testSummaryBasic()
-  testSummaryOrder()
-  testSkew()
-  testKurtosis()
-
-  print("* Test multinorm distributions\n")
-  testMultiNorm()
-  testWishart()
-  testMatrixNorm()
-  testDirichlet()
-  testInvwishart() 
-
-  print("* Test linear algebra\n")
-  print("  + Test LAPACK functions\n")
-  testDchdc()
-  testDchex()
-  testDpbsl()
-  testDpbdi()
-  testDgesl()
-  testDpodi()
-  testDgemm()
-  testDgesv()
-  testDgeqrf()
-  testDormqr()
-  testQr()
-  testDgesvd()
-  testSvd()
-  testDgetrf()
-  testLu()
-  testDgetri()
-  testInv()
-  dgesvPerformance()
-  invPerformance()
-
-  print("* Test plotting functions\n")
-  // testPlot()
-  // testHist()
-  // testDistrib()
-  // testPlot3d()
-  // testScatterPlot()
-  // testArea()
-  // testStairs()
-  // testLogLogPlot()
-  // testSemiLogPlot()
-  // testBoxChart()
-  // testScatter3Plot()
-  // testFuntionPlot()
-  // testFImplicitPlot()
-  // testFunctionPlot3d()
-  // // testBinnedScatter()
-  // testPlotMatrix()
-  print("* Test plotting functions over\n")
-  /*
-  print("* Test mcmc\n")
-  print("  + Test HMC\n")
-
-  testHmcNorm()
-  testHmcLinear()
-
-  testHmcLogistics()
-  print("  + Test RWMC\n")
-  testRwmcNorm()
-  testRwmcLinear()
-  testRwmcPoisson()
-  print("  + Test MALA\n")
-  testMalaNorm()
-  testMalaLinear()
-  */
-  return
+            var jv_out = JsonObject()
+            var time: Float64 = 0.0
+            if (testname == "dgesv") {
+                time = dgesvPerformance(testsize, testseed)
+            } else if (testname == "inv") {
+                time = invPerformance(testsize, testseed)
+            } else {
+                throw IllegalArgumentException("Unrecognized testname.")
+            }
+            jv_out.put("success", JsonBool(true))
+            jv_out.put("time", JsonFloat(time))
+            if (fs_out.openFile()) {
+                fs_out.write(jv_out.toJsonString())
+            }
+            fs_out.close()
+        } else {
+            runUnitTests()
+        }
+    }
+    fs.close()
 }
