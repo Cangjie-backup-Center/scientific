@@ -2,6 +2,7 @@ package linear
 
 from std import math.*
 from std import time.*
+from std import collection.*
 
 import numbers.Number
 import numbers.Integer
@@ -80,7 +81,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
-     * Constructor from an array.
+     * Constructor from an Array.
      */
     public init(a: Array<T>) {
         var size = a.size()
@@ -131,6 +132,21 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public operator func [](index: Int64, value!: T): Unit {
         T.writeToPtr(this.ptr, value, index)
+    }
+
+    /*
+     * Access range of a vector.
+     */
+    public operator func [](range: Range<Int64>): Vector<T> {
+        var a = ArrayList<T>()
+        var size = this.getSize()
+        for (i in range) {
+            if (i >= size) {
+                break
+            }
+            a.append(this[i])
+        }
+        return Vector<T>(a.toArray())
     }
 
     /*
@@ -196,6 +212,25 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
 
     ~init() {
         unsafe { free(ptr) }
+    }
+}
+
+extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
+    public operator func ==(a: Vector<T>): Bool {
+        var size = this.getSize()
+        if (size != a.getSize()) {
+            return false
+        }
+        for (i in 0..size) {
+            if (this[i] != a[i]) {
+                return false
+            }
+        }
+        return true
+    }
+
+    public operator func !=(a: Vector<T>): Bool {
+        return !(this == a)
     }
 }
 
@@ -535,7 +570,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Obtain the i'th subtensor.
      */
-    public func subtensor(index: Int64): Tensor<T> {
+    public operator func [](index: Int64): Tensor<T> {
         if (this.dims.size() == 1) {
             throw IllegalArgumentException("Calling subtensor on a tensor of dimension 1.")
         }
@@ -859,6 +894,7 @@ public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
 public func testTensor() {
     print("  + testTensor\n")
 
+    /* getType, getDims, and getSize */
     var a1 = Vector<Float32>(10)
     var a2 = Matrix<Float64>(5, 5)
     var a3 = Tensor<Float32>([2, 2, 2])
@@ -873,6 +909,7 @@ public func testTensor() {
     assertEqual(a3.getDims(), [2, 2, 2])
     assertEqual(a3.getSize(), 8)
 
+    /* assignments */
     for (i in 0..10) {
         a1[i] = Float32(i)
     }
@@ -900,8 +937,8 @@ public func testTensor() {
             }
         }
     }
-    let a3_0 = a3.subtensor(0).asMatrix()
-    let a3_1 = a3.subtensor(1).asMatrix()
+    let a3_0 = a3[0].asMatrix()
+    let a3_1 = a3[1].asMatrix()
     assertApproxEqual(a3_0, Matrix<Float32>(
         [[ 0.0,  1.0],
          [10.0, 11.0]]
@@ -911,11 +948,19 @@ public func testTensor() {
          [110.0, 111.0]]
     ))
 
+    /* indexing with ranges*/
+    var a4 = Vector<Int64>([1, 3, 5, 7, 9])
+    assertEqual(a4[1..3], Vector<Int64>([3, 5]))
+    assertEqual(a4[..3], Vector<Int64>([1, 3, 5]))
+    assertEqual(a4[1..], Vector<Int64>([3, 5, 7, 9]))
+
+    /* linspace */
     var ls1 = linspace(Float64(0.0), 1.0, num:11)
     assertApproxEqual(ls1, Vector<Float64>(
         [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
     ))
 
+    /* apply */
     var ls2 = ls1.apply(sin)
     assertApproxEqual(ls2, Vector<Float64>(
         [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,

@@ -87,11 +87,11 @@ public func testBinScatter2() {
     f.y_position(100)
 
     var r: Random = Random(0)
-    let x = randn(r, 100000, 0.0, 1.0)
-    let y = x * 2.0 + rand(r, 100000)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = x * 2.0 + rand(r, 100000)
 
-    let x_line = randn(r, 1000, 0.0, 1.0)
-    let y_line = x_line * 2.0 + rand(r, 1000)
+    let x_line = x[0..1000]
+    let y_line = y[0..1000]
 
     subplot(2,3,0)
     scatter(x_line, y_line)

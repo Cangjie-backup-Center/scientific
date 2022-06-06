@@ -227,7 +227,7 @@ public func testHmcNorm() {
     }
 
     // Plot input data.
-    // hist(input_data.transpose().subtensor(0))
+    // hist(input_data.transpose()[0])
     // save("./tests/imgs/mcmc/hmc/norm/data.svg", "svg")
     // clear()
 
@@ -287,8 +287,8 @@ public func testHmcLinear() {
         input_data[i][1] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i][0], tau_true)
     }
 
-    // var x: Tensor<Float64> = input_data.transpose().subtensor(0)
-    // var y: Tensor<Float64> = input_data.transpose().subtensor(1)
+    // var x: Tensor<Float64> = input_data.transpose()[0]
+    // var y: Tensor<Float64> = input_data.transpose()[1]
     // plot(x, y)
     // save("./tests/imgs/mcmc/hmc/linear/data.svg", "svg")
     // clear()
