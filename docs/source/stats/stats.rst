@@ -13,3 +13,4 @@ generation, probability distributions, and summary statistics.
    normal
    continuous/continuous
    discrete/discrete
+   multivariate/multivariate
