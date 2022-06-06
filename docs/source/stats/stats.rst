@@ -20,7 +20,7 @@ Coverage
 
 The following tables show coverage with respect to ``scipy.stat`` library.
 
-Total: 33/218 (target: June 130, September 130)
+Total: 33/218 (target: June 80, September 130)
 
 Continuous distributions (12/102)
 *********************************

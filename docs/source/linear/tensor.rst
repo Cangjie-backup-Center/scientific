@@ -1,8 +1,5 @@
-Tensors
-=======
-
 class ``Tensor``
-----------------
+================
 
 Tensors are :math:`n`-dimensional arrays of numbers. A tensor can have multiple
 dimensions, with dimension 1, 2, ... for vectors, matrices, etc. Regardless of
@@ -10,7 +7,7 @@ dimension, each tensor keeps its data in a contiguous block of memory, and
 maintains the address of that block.
 
 Member variables
-^^^^^^^^^^^^^^^^
+----------------
 
 =========================================================== =================================
 Member variable                                             Description
@@ -20,7 +17,7 @@ dims: List<Int64>                                           List of dimensions.
 =========================================================== =================================
 
 Methods
-^^^^^^^
+-------
 
 =========================================================== =================================
 Method                                                      Description

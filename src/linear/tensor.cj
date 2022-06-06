@@ -29,7 +29,7 @@ public abstract class AbstractTensor<T> where T <: Number<T> {
     public func getSize(): Int64 {
         var res = 1
         for (i in this.dims) {
-          res = res * i
+            res = res * i
         }
         return res
     }
@@ -252,6 +252,22 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
+     * Constructor from dimensions and initialization function.
+     */
+    public init(rows: Int64, cols: Int64, f: (Int64, Int64) -> T) {
+        if (rows <= 0 || cols <= 0) {
+            throw IllegalArgumentException("init: rows and cols must be positive.")
+        }
+        this.dims = [rows, cols]
+        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        for (i in 0..rows) {
+            for (j in 0..cols) {
+                this[(i,j)] = f(i, j)
+            }
+        }
+    }
+
+    /*
      * Constructor from an array of arrays.
      */
     public init(a: Array<Array<T>>) {
@@ -274,6 +290,10 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
                 this[(i,j)] = a[i][j]
             }
         }
+    }
+
+    public static func zeros(rows: Int64, cols: Int64): Matrix<T> {
+        return Matrix<T>(rows, cols, { i, j => T.fromInt(0) })
     }
 
     /*

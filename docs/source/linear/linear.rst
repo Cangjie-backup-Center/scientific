@@ -9,7 +9,11 @@ matrices.
    :maxdepth: 2
    :caption: Contents:
 
+   abstract tensor
+   vector
+   matrix
    tensor
+   linalg
    lapack
    benchmarks
 
@@ -27,15 +31,15 @@ NumPy array creation (/12)
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-empty
-eye
-zeros
+empty                  :ref:`Vector.init <Vector.init>` :ref:`Matrix.init <Matrix.init>`
+eye                    :ref:`eye <eye>`
+zeros                  :ref:`Vector.zeros <Vector.zeros>` :ref:`Matrix.zeros <Matrix.zeros>`
 arange
-linspace
-logspace
+linspace               :ref:`linspace <linspace>`
+logspace               :ref:`logspace <logspace>`
 geomspace
 meshgrid
-diag
+diag                   :ref:`diag <diag>`
 tri
 tril
 triu
@@ -47,10 +51,12 @@ NumPy array manipulation (/13)
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-shape
+shape                  :ref:`getDims <getDims>`
+dtype                  :ref:`getType <getType>`
+size                   :ref:`getSize <getSize>`
 reshape
-flatten
-transpose
+flatten                :ref:`flatten <flatten>`
+transpose              :ref:`transpose <transpose>`
 concatenate
 stack
 vstack
@@ -68,7 +74,7 @@ SciPy Basics (/22)
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-inv
+inv                    :ref:`matInv <matInv>`
 solve
 solve_banded
 solveh_banded
@@ -76,7 +82,7 @@ solve_circulant
 solve_triangular
 solve_toeplitz
 matmul_toeplitz
-det
+det                    :ref:`matDet <matDet>`
 norm
 lstsq
 pinv
@@ -123,7 +129,7 @@ diagsvd
 orth
 null_space
 ldl
-cholesky
+cholesky               :ref:`cholesky <cholesky>`
 cholesky_banded
 cho_factor
 cho_solve
