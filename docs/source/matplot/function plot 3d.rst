@@ -1,6 +1,8 @@
 Function Plot 3d
 ================
 
+Plotting three functions against each other in 3D view.
+
 Examples
 --------
 

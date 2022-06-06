@@ -37,7 +37,7 @@ public func fplot(fx: (Float64)->Float64, fy: (Float64)->Float64, start: Float64
 
 public func fimplicit(f: (Float64, Float64)->Float64, startx!:Float64 = -5.0, endx!:Float64 = 5.0,
                       starty!:Float64 = -5.0, endy!:Float64 = 5.0, mesh_density!:Int64 = 100,
-                      line_spec!:String = "") {
+                      line_spec!:String = ""): Line {
     let x = linspace<Float64>(startx, endx, num: mesh_density)
     let y = linspace<Float64>(starty, endy, num: mesh_density)
     let row = x.getSize()
@@ -54,7 +54,7 @@ public func fimplicit(f: (Float64, Float64)->Float64, startx!:Float64 = -5.0, en
         }
     }
     let handle = unsafe { c_fimplicit(X.ptr, Y.ptr, Z.ptr, row, col, CString(line_spec)) }
-    return handle
+    return Line(handle)
 }
 
 public func testFuncPlot1() {
@@ -125,11 +125,38 @@ public func testFuntionPlot(){
 }
 
 public func testFImplicitPlot1() {
-    fimplicit({x:Float64, y:Float64 => pow(x, 2.0) - pow(y, 2.0) - 1.0})
+    fimplicit({x, y => pow(x, 2.0) - pow(y, 2.0) - 1.0})
     save("./tests/imgs/fimplicit_plot/fimplicit_plot1.svg", "svg")
     clear()
 }
 
+public func testFImplicitPlot2() {
+    fimplicit({x, y => pow(x, 2.0) + pow(y, 2.0) - 3.0},
+        startx: -3.0, endx: 0.0, starty: -2.0, endy: 2.0)
+    save("./tests/imgs/fimplicit_plot/fimplicit_plot2.svg", "svg")
+    clear()    
+}
+
+public func testFImplicitPlot3() {
+    fimplicit({x, y => pow(x, 2.0) + pow(y, 2.0) - 1.0})
+    hold(true)
+    fimplicit({x, y => pow(x, 2.0) + pow(y, 2.0) - 2.0}, line_spec: "--g")
+    .line_width(2.0)
+    hold(false)
+    save("./tests/imgs/fimplicit_plot/fimplicit_plot3.svg", "svg")
+    clear()    
+}
+
+public func testFImplicitPlot4() {
+    fimplicit({x, y => y * sin(x) + x * cos(y)})
+    .color("r").line_style("--").line_width(2.0)
+    save("./tests/imgs/fimplicit_plot/fimplicit_plot4.svg", "svg")
+    clear()    
+}
+
 public func testFImplicitPlot() {
     testFImplicitPlot1()
+    testFImplicitPlot2()
+    testFImplicitPlot3()
+    testFImplicitPlot4()
 }

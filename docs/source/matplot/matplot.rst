@@ -17,6 +17,7 @@ which is itself a wrapper of matplotlib in Python.
    box plot
    function plot
    function plot 3d
+   implicit function
    loglog
    semilog
    plotmatrix
@@ -34,7 +35,7 @@ Line Plots
 **********
 
 ================= ======
-Line Plots        51/72
+Line Plots        54/72
 ================= ======
 Line Plot         12/12
 Line Plot 3D      9/10
@@ -46,7 +47,7 @@ Semilogx Plot     1/1
 Semilogy Plot     1/1
 Function Plot     6/6
 Function Plot 3D  5/5
-Implicit function 1/4
+Implicit function 4/4
 ================= ======
 
 Data Distribution
