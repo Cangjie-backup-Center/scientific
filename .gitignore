@@ -3,6 +3,7 @@
 *~
 *.opt.bc
 *.a
+.ipynb_checkpoints
 settings.json
 
 module-resolve.json
