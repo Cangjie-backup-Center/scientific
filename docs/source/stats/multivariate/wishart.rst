@@ -29,21 +29,73 @@ the Wishart distribution :math:`W_1(\nu , 1)` collapses to the :math:`\chi ^{2}(
 
 Examples
 --------
+
+Compute the logpdf of Wishart distribution on vector.
+
 ::
 
-    let x = Vector.fromList([0.24197072, 0.2186801, 0.17771369, 0.1375705])
+    let x = Vector([0.24197072, 0.2186801, 0.17771369, 0.1375705])
     let res = wishartLogPDF(x, 3, 1.0)
 
-::
+Result: :math:`[-1.74939317, -1.78835126, -1.87158613, -1.97953317]`
 
 Methods
 -------
 
-======================================================================================================= =================================
+=================================== =================================
 Method                                                                                                  Description
-======================================================================================================= =================================
-wishartLogPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): Float64                             Log of Probability density function of the Wishart distribution.
-wishartPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): Float64                                Probability density function.
-wishartLogPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64>                             Log of Probability density function of the Wishart distribution.
-wishartPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64>                                Probability density function.
-======================================================================================================= =================================
+=================================== =================================
+wishartLogPDF_ (x, df, cov)         Log of probability density function
+wishartPDF_ (x, df, cov)            Probability density function.
+=================================== =================================
+
+Description
+-----------
+
+.. _wishartLogPDF:
+
+.. function:: wishartLogPDF(x, df, cov)
+
+    :module: stats.multivariate
+    :param x: Matrix<Float64>
+    :param df: Int64, degree of freedom
+    :param cov: Matrix<Float64>, symmetric positive definite scale matrix
+    :return: Float64
+
+    Log of probability density function of Wishart distribution
+    given scale matrix.
+
+.. function:: wishartLogPDF(x, df, cov)
+
+    :module: stats.multivariate
+    :param x: Matrix<Float64>
+    :param df: Int64, degree of freedom
+    :param cov: Float64, scale factor
+    :return: Vector<Float64>
+
+    Log of probability density function of Wishart distribution
+    given scale factor.
+
+.. _wishartPDF:
+
+.. function:: wishartPDF(x, df, cov)
+
+    :module: stats.multivariate
+    :param x: Matrix<Float64>
+    :param df: Int64, degree of freedom
+    :param cov: Matrix<Float64>, symmetric positive definite scale matrix
+    :return: Float64
+
+    Probability density function of Wishart distribution
+    given scale matrix.
+
+.. function:: wishartPDF(x, df, cov)
+
+    :module: stats.multivariate
+    :param x: Matrix<Float64>
+    :param df: Int64, degree of freedom
+    :param cov: Float64, scale factor
+    :return: Vector<Float64>
+
+    Probability density function of Wishart distribution
+    given scale factor.

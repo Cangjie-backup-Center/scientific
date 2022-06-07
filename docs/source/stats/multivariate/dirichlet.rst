@@ -23,22 +23,96 @@ where :math:`K` is the dimension of the space where :math:`x` takes values..
 
 Examples
 --------
-::
 
-    let x = Vector.fromList([0.2, 0.2, 0.6])
-    let alpha = Vector.fromList([0.4, 5.0, 15.0])
-    dirichletLogPDF(x, alpha)
+Given quantile :math:`[0.2, 0.2, 0.6]` and concentration parameters
+:math:`[0.4, 5.0, 15.0]`, compute the logpdf of dirichlet distribution.
 
 ::
+
+    let quantiles = Vector([0.2, 0.2, 0.6])
+    let alpha = Vector([0.4, 5.0, 15.0])
+    dirichletLogPDF(quantiles, alpha)
+
+Result: :math:`-1.2574327653159187`
+
+Compute pdf of dirichlet distribution.
+
+::
+
+    dirichletPDF(quantiles, alpha)
+
+Result: :math:`0.2843831684937255`
+
+Compute mean of dirichlet distribution.
+
+::
+
+    dirichletMean(alpha)
+
+Result: :math:`[0.01960784, 0.24509804, 0.73529412]`
+
+
+Compute variance of dirichlet distribution.
+
+::
+
+    dirichletVar(alpha)
+
+Result: :math:`[0.00089829, 0.00864603, 0.00909517]`
 
 Methods
 -------
 
-======================================================================================================= =================================
+============================== ===================================
 Method                                                                                                  Description
-======================================================================================================= =================================
-dirichletLogPDF(x: Vector<Float64>, alpha: Vector<Float64>): Float64                                    Log of Probability density function of the Dirichlet distribution.
-dirichletPDF(x: Vector<Float64>, alpha: Vector<Float64>): Float64                                       Probability density function of the Dirichlet distribution.
-dirichletMean(alpha: Vector<Float64>): Vector<Float64>                                                  The mean of the Dirichlet distribution.
-dirichletVar(alpha: Vector<Float64>): Vector<Float64>                                                   The variance of the Dirichlet distribution.
-======================================================================================================= =================================
+============================== ===================================
+dirichletLogPDF_ (x, alpha)    Log of probability density function
+dirichletPDF_ (x, alpha)       Probability density function
+dirichletMean_ (alpha)         Mean
+dirichletVar_ (alpha)          Variance
+============================== ===================================
+
+Description
+-----------
+
+.. _dirichletLogPDF:
+
+.. function:: dirichletLogPDF(x, alpha)
+
+    :module: stats.multivariate
+    :param x: Vector<Float64>, quantiles
+    :param alpha: Vector<Float64>, concentration parameters
+    :return: Float64
+
+    Log of probability density function of dirichlet distribution.
+
+.. _dirichletPDF:
+
+.. function:: dirichletPDF(x, alpha)
+
+    :module: stats.multivariate
+    :param x: Vector<Float64>, quantiles
+    :param alpha: Vector<Float64>, concentration parameters
+    :return: Float64
+
+    Probability density function of dirichlet distribution.
+
+.. _dirichletMean:
+
+.. function:: dirichletMean(alpha)
+
+    :module: stats.multivariate
+    :param alpha: Vector<Float64>, concentration parameters
+    :return: Float64
+
+    Mean of dirichlet distribution.
+
+.. _dirichletVar:
+
+.. function:: dirichletVar(alpha)
+
+    :module: stats.multivariate
+    :param alpha: Vector<Float64>, concentration parameters
+    :return: Float64
+
+    Variance of dirichlet distribution.

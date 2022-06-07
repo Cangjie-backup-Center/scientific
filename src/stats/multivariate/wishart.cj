@@ -67,7 +67,7 @@ public func testWishart() {
     print("  + testWishart\n")
     let x = Vector([0.24197072, 0.2186801, 0.17771369, 0.1375705])
     let res = wishartLogPDF(x, 3, 1.0)
-    let res_true =  Vector([-1.74939317, -1.78835126, -1.87158613, -1.97953317])
+    let res_true = Vector([-1.74939317, -1.78835126, -1.87158613, -1.97953317])
   
     assertApproxEqual(res, res_true, atol:1e-6)
     

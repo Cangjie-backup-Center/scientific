@@ -88,19 +88,21 @@ public func dirichletVar(alpha: Vector<Float64>): Vector<Float64> {
 }
 
 public func testDirichlet() {
-    print("  + testDirichletLogPDF\n")
-    let x = Vector([0.2, 0.2, 0.6])
+    print("  + testDirichlet\n")
+
+    // Test logpdf
+    let quantiles = Vector([0.2, 0.2, 0.6])
     let alpha = Vector([0.4, 5.0, 15.0])
-    assertApproxEqual(dirichletLogPDF(x, alpha), -1.2574327653159187, atol:1e-6)
+    assertApproxEqual(dirichletLogPDF(quantiles, alpha), -1.2574327653159187, atol:1e-6)
 
-    print("  + testDirichletPDF\n")
-    assertApproxEqual(dirichletPDF(x, alpha),    0.2843831684937255,  atol:1e-6)
+    // Test pdf
+    assertApproxEqual(dirichletPDF(quantiles, alpha),    0.2843831684937255,  atol:1e-6)
 
-    print("  + testDirichletMean\n")
+    // Test mean
     let meanTrue = Vector([0.01960784, 0.24509804, 0.73529412])
     assertApproxEqual(dirichletMean(alpha), meanTrue, atol:1e-6)
 
-    print("  + testDirichletVar\n")
+    // Test variance
     let varTrue = Vector([0.00089829, 0.00864603, 0.00909517])
-    assertApproxEqual(dirichletVar(alpha),  varTrue,  atol:1e-6)
+    assertApproxEqual(dirichletVar(alpha), varTrue, atol:1e-6)
 }
