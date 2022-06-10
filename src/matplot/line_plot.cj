@@ -147,7 +147,7 @@ public open class Line {
         return this
     }
     
-    public func line_width(line_width: Float32): Line {
+    public open func line_width(line_width: Float32): Line {
         this.ptr = unsafe { c_line_width(this.ptr, line_width) }
         return this
     }
@@ -162,7 +162,7 @@ public open class Line {
         return this
     }
     
-    public func marker(style: MarkerStyle): Line {
+    public open func marker(style: MarkerStyle): Line {
         return this.marker(style.toString())
     }
     
@@ -181,7 +181,7 @@ public open class Line {
         return this
     }
 
-    public func marker_face(v: Bool): Line {
+    public open func marker_face(v: Bool): Line {
         this.ptr = unsafe { c_marker_face(this.ptr, v) }
         return this
     }
