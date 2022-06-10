@@ -123,7 +123,7 @@ public class AxesType {
     }
 }
 
-public class Line {
+public open class Line {
     var ptr: CPointer<Unit> = CPointer<Unit>()
 
     /* Input is a pointer to matplot::line. */
@@ -137,7 +137,7 @@ public class Line {
         return this
     }
 
-    public func color(c: String): Line {
+    public open func color(c: String): Line {
         this.ptr = unsafe { c_color_str(this.ptr, CString(c)) }
         return this
     }
@@ -157,7 +157,7 @@ public class Line {
         return this
     }
 
-    public func marker(c: String): Line {
+    public open func marker(c: String): Line {
         this.ptr = unsafe { c_marker_str(this.ptr, CString(c)) }
         return this
     }
@@ -166,12 +166,12 @@ public class Line {
         return this.marker(style.toString())
     }
     
-    public func marker_size(marker_size: Float32): Line {
+    public open func marker_size(marker_size: Float32): Line {
         this.ptr = unsafe { c_marker_size(this.ptr, marker_size) }
         return this
     }
 
-    public func marker_color(c: String): Line {
+    public open func marker_color(c: String): Line {
         this.ptr = unsafe { c_marker_color_str(this.ptr, CString(c)) }
         return this
     }
@@ -186,7 +186,7 @@ public class Line {
         return this
     }
 
-    public func marker_face_color(c: String): Line {
+    public open func marker_face_color(c: String): Line {
         this.ptr = unsafe { c_marker_face_color_str(this.ptr, CString(c)) }
         return this
     }

@@ -660,6 +660,16 @@ public func assertApproxEqual<T>(
     }
 }
 
+public func arange<T>(start: T, stop: T, step: T): Vector<T> where T <: Number<T> {
+    var res = ArrayList<T>()
+    var x: T = start
+    while (x < stop) {
+        res.append(x)
+        x = x + step
+    }
+    return Vector<T>(res.toArray())
+}
+
 public func linspace<T>(start: T, stop: T, num!:Int64 = 100): Vector<T> where T <: Float<T> {
     var res = Vector<T>(num)
     var diff = (stop - start) / T.fromInt(num - 1)

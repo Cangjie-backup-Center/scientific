@@ -31,6 +31,8 @@ add_library(cjmat SHARED
     PlotTypes/LinePlots/semilogxywrapper.h
     PlotTypes/LinePlots/functionplotwrapper.cpp
     PlotTypes/LinePlots/functionplotwrapper.h
+    PlotTypes/LinePlots/errorbarwrapper.cpp
+    PlotTypes/LinePlots/errorbarwrapper.h
 
     PlotTypes/DataDistribution/scatterwrapper.cpp
     PlotTypes/DataDistribution/scatterwrapper.h    

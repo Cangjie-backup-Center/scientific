@@ -34,6 +34,12 @@ public interface Number<T> {
   operator func +(right: T): T
   operator func -(right: T): T
   operator func *(right: T): T
+  operator func <(right: T): Bool
+  operator func <=(right: T): Bool
+  operator func >(right: T): Bool
+  operator func >=(right: T): Bool
+  operator func ==(right: T): Bool
+  operator func !=(right: T): Bool
 }
 
 public interface Integer<T> <: Number<T> {
@@ -198,11 +204,6 @@ public interface Float<T> <: Number<T> {
   static func sqrt(n: T): T
   static func power(base: T, exponent: T): T
   operator func /(right: T): T
-  operator func <(right: T): Bool
-  operator func <=(right: T): Bool
-  operator func >(right: T): Bool
-  operator func >=(right: T): Bool
-  operator func ==(right: T): Bool
 }
 
 extend Float16 <: Float<Float16> {

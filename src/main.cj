@@ -57,6 +57,7 @@ import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
 import matplot.testPlot3d
+import matplot.testErrorBar
 import matplot.testScatterPlot
 import matplot.testArea
 import matplot.testStairs
@@ -146,6 +147,7 @@ func runUnitTests() {
     // testHist()
     // testDistrib()
     // testPlot3d()
+    testErrorBar()
     // testScatterPlot()
     // testArea()
     // testStairs()
@@ -156,7 +158,7 @@ func runUnitTests() {
     // testFuntionPlot()
     // testFImplicitPlot()
     // testFunctionPlot3d()
-    // // testBinnedScatter()
+    // testBinnedScatter()
     // testPlotMatrix()
     print("* Test plotting functions over\n")
     /*
