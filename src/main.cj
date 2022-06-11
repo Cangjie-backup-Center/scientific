@@ -23,6 +23,7 @@ import stats.summary.testSkew
 import stats.summary.testKurtosis
 import stats.correlation.testPearsonR
 import stats.stattest.testChisquare
+import stats.stattest.testRankdata
 import stats.random.*
 import stats.continuous.betaCDF
 import numbers.testNumbers
@@ -105,6 +106,7 @@ func runUnitTests() {
 
     print("* Test statistical tests\n")
     testChisquare()
+    testRankdata()
 
     print("* Test linear algebra\n")
     print("  + Test LAPACK functions\n")

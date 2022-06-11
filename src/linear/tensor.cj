@@ -263,6 +263,11 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         return res
     }
 
+    public func toArray(): Array<T> {
+        let size = this.getSize()
+        return Array<T>(size, {i => this[i]})
+    }
+
     /*
      * Convert vector of length n to an n-by-1 matrix.
      */
@@ -800,6 +805,18 @@ public func logspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T <
     return res.apply({x => power(T.fromFloat(10.0), x)})
 }
 
+public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
+    let a: Array<T> = v.toArray()
+    a.sort()
+    return Vector<T>(a)
+}
+
+public func sortedDescending<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
+    let a: Array<T> = v.toArray()
+    a.sortDescending()
+    return Vector<T>(a)
+}
+
 public func rand(r: Random, size: Int64): Vector<Float64> {
     let x = Vector<Float64>(size)
     for (i in 0..size) {
@@ -1041,6 +1058,20 @@ public func testNorm() {
     assertEqual(a1.norm(), 5.0)
 }
 
+public func testSort() {
+    var a1 = Vector<Int64>([1, 5, 3, 9, 7])
+    var a2 = sorted(a1)
+    assertEqual(a2, Vector<Int64>([1, 3, 5, 7, 9]))
+    var a3 = sortedDescending(a1)
+    assertEqual(a3, Vector<Int64>([9, 7, 5, 3, 1]))
+
+    var b1 = Vector<Float64>([1.0, 5.0, 3.0, 9.0, 7.0])
+    var b2 = sorted(b1)
+    assertEqual(b2, Vector<Float64>([1.0, 3.0, 5.0, 7.0, 9.0]))
+    var b3 = sortedDescending(b1)
+    assertEqual(b3, Vector<Float64>([9.0, 7.0, 5.0, 3.0, 1.0]))
+}
+
 public func testComplexTensor() {
     // let x = Complex<Float64>(2.0, 1.0)
 }
@@ -1128,6 +1159,7 @@ public func testTensor() {
 
     testDotProduct()
     testNorm()
+    testSort()
     testComplexTensor()
 }
 
