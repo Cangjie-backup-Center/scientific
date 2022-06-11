@@ -142,14 +142,14 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Access i'th element of a vector.
      */
     public operator func [](index: Int64): T {
-        return T.readFromPtr(this.ptr, index)
+        return unsafe { this.ptr.read(index) }
     }
 
     /*
      * Write i'th element of the vector.
      */
     public operator func [](index: Int64, value!: T): Unit {
-        T.writeToPtr(this.ptr, value, index)
+        unsafe { this.ptr.write(index, value) }
     }
 
     /*
@@ -437,14 +437,14 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Access i,j'th element of a matrix.
      */
     public operator func [](index: (Int64, Int64)): T {
-        return T.readFromPtr(this.ptr, index[0] + index[1] * this.dims[0])
+        return unsafe { this.ptr.read(index[0] + index[1] * this.dims[0]) }
     }
 
     /*
      * Write i,j'th element of a matrix.
      */
     public operator func [](index: (Int64, Int64), value!: T): Unit {
-        T.writeToPtr(this.ptr, value, index[0] + index[1] * this.dims[0])
+        unsafe { this.ptr.write(index[0] + index[1] * this.dims[0], value) }
     }
 
     /*
@@ -642,11 +642,11 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     public func get(index: Int64): T {
-        return T.readFromPtr(this.ptr, index)
+        return unsafe { this.ptr.read(index) }
     }
 
     public func set(index: Int64, value: T): Unit {
-        T.writeToPtr(this.ptr, value, index)
+        unsafe { this.ptr.write(index, value) }
     }
 
     public func copy(): Tensor<T> {
@@ -670,7 +670,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         for (j in d-2..=0:-1) {
             idx = idx * this.dims[j] + index[j]
         }
-        return T.readFromPtr(this.ptr, idx)
+        return unsafe { this.ptr.read(idx) }
     }
   
     /*
@@ -685,7 +685,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         for (j in d-2..=0:-1) {
             idx = idx * this.dims[j] + index[j]
         }
-        T.writeToPtr(this.ptr, value, idx)
+        unsafe { this.ptr.write(idx, value) }
     }
 
     /*
