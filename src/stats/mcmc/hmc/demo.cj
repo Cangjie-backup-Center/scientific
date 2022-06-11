@@ -151,7 +151,7 @@ class McmcSample<T> where T <: Likelihood {
         for(i in 0..(n_draws + n_warmup)) {
             new_mntm = matprod(pre_matrix, randn(r, n_params, 0.0, 1.0))   // SAMPLE RANDOM MOMENTUM new_mntm
 	    // printTensor("start_mntm", new_mntm)
-            prev_K = dotProd(new_mntm, matprod(inv_pre_matrix, new_mntm)) / 2.0
+            prev_K = new_mntm.dot(matprod(inv_pre_matrix, new_mntm)) / 2.0
             new_draw = current_draw
             // print("${i} ")
     	    // printTensor("start_draw", new_draw)
@@ -174,7 +174,7 @@ class McmcSample<T> where T <: Likelihood {
             // prop_U = -target_prob(new_draw[0], new_draw[1], data, module) //求prop势能U
             prop_U = -module.logDensity(new_draw, this.input_data) //求prop势能U
 
-            prop_K =  dotProd(new_mntm, matprod(inv_pre_matrix, new_mntm)) / 2.0
+            prop_K =  new_mntm.dot(matprod(inv_pre_matrix, new_mntm)) / 2.0
 
 
             var alpha:Float64 = uniformSample(r)

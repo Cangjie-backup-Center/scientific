@@ -199,6 +199,21 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
+     * Dot product.
+     */
+    public func dot(a: Vector<T>): T {
+        var size = this.getSize()
+        if (size != a.getSize()) {
+            throw IllegalArgumentException("dot: size mismatch")
+        }
+        var res = T.fromInt(0)
+        for (i in 0..size) {
+            res += this[i] * a[i]
+        }
+        return res
+    }
+
+    /*
      * Convert vector of length n to an n-by-1 matrix.
      */
     public func toMatrix(): Matrix<T> {
@@ -231,6 +246,15 @@ extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
 
     public operator func !=(a: Vector<T>): Bool {
         return !(this == a)
+    }
+}
+
+extend Vector<T> where T <: Float<T> {
+    /*
+     * Norm of a vector.
+     */
+    public func norm(): T {
+        return T.sqrt(this.dot(this))
     }
 }
 
@@ -858,17 +882,6 @@ public func sum<T>(a: Vector<T>): T where T <: Float<T> {
     return res
 }
 
-public func dotProd(a: Vector<Float64>, b: Vector<Float64>): Float64 {
-    if (a.getSize() != b.getSize()) {
-        throw IllegalArgumentException("dotProd: dimension mismatch")
-    }
-    var res = 0.0
-    for (i in 0..a.getSize()) {
-        res += a[i] * b[i]
-    }
-    return res
-}
-
 /*
  *  a must be symmetrical
  */
@@ -919,6 +932,21 @@ public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
         }
     }
     return b
+}
+
+public func testDotProduct() {
+    var a1 = Vector<Int64>([1, 2, 3, 4])
+    var a2 = Vector<Int64>([2, 3, -1, 0])
+    assertEqual(a1.dot(a2), 5)
+
+    var a3 = Vector<Float64>([1.0, 2.0, 3.0, 4.0])
+    var a4 = Vector<Float64>([2.0, 3.0, -1.0, 0.0])
+    assertEqual(a3.dot(a4), 5.0)
+}
+
+public func testNorm() {
+    var a1 = Vector<Float64>([3.0, 4.0])
+    assertEqual(a1.norm(), 5.0)
 }
 
 public func testTensor() {
@@ -1001,6 +1029,9 @@ public func testTensor() {
     assertApproxEqual(ls3, Vector<Float64>(
         [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
     ))
+
+    testDotProduct()
+    testNorm()
 }
 
 public func testTensorLarge() {
