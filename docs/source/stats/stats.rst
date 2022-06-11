@@ -15,13 +15,14 @@ generation, probability distributions, and summary statistics.
    discrete/discrete
    multivariate/multivariate
    correlation
+   stattest
 
 Coverage
 --------
 
 The following tables show coverage with respect to ``scipy.stat`` library.
 
-Total: 33/218 (target: 80 by June, 130 by September)
+Total: 38/218 (target: 80 by June, 130 by September)
 
 Continuous distributions (12/102)
 *********************************
@@ -143,8 +144,8 @@ binned_statistic_dd
 ======================== ===============
 
 
-Correlation functions (/12)
-***************************
+Correlation functions (1/12)
+****************************
 
 ======================== ===============
 Python Function          Link
@@ -163,8 +164,8 @@ theilslopes
 multiscale_graphcorr
 ======================== ===============
 
-Statistical tests (/38)
-***********************
+Statistical tests (4/38)
+************************
 
 ======================== ===============
 Python Function          Link
@@ -173,17 +174,17 @@ ttest_1samp
 ttest_ind
 ttest_ind_from_stats
 ttest_rel
-chisquare
+chisquare                :ref:`chisquare <chisquare>`
 cramervonmises
 cramervonmises_2samp
-power_divergence
+power_divergence         :ref:`power_divergence <power_divergence>`
 kstest
 ks_1samp
 ks_2samp
 epps_singleton_2samp
 mannwhitneyu
-tiecorrect
-rankdata
+tiecorrect               :ref:`tiecorrect <tiecorrect>`
+rankdata                 :ref:`rankdata <rankdata>`
 ranksums
 wilcoxon
 kruskal
