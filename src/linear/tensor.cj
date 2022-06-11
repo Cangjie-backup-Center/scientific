@@ -177,6 +177,13 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
+     * Add scalar to vector.
+     */
+    public operator func +(a: T): Vector<T> {
+        return this.apply({x => x + a})
+    }
+    
+    /*
      * Subtract two vectors element-wise.
      */
     public operator func -(a: Vector<T>): Vector<T> {
@@ -189,6 +196,13 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
             res[i] = this[i] - a[i]
         }
         return res
+    }
+
+    /*
+     * Subtract scalar from vector.
+     */
+    public operator func -(a: T): Vector<T> {
+        return this.apply({x => x - a})
     }
 
     /*
@@ -250,6 +264,13 @@ extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
 }
 
 extend Vector<T> where T <: Float<T> {
+    /*
+     * Divide a vector by a scalar.
+     */
+    public operator func /(a: T): Vector<T> {
+        return this.apply({x => x / a})
+    }
+
     /*
      * Norm of a vector.
      */

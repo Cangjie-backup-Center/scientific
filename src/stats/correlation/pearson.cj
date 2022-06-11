@@ -1,0 +1,61 @@
+package stats.correlation
+
+/* Pearson correlation coefficient and p-value */
+
+from std import math.*
+
+import linear.Vector
+import linear.randn
+import numbers.Float
+import stats.random.Random
+import stats.summary.mean
+import stats.continuous.betaCDF
+import numbers.assertApproxEqual
+
+public func pearsonr<T>(x: Vector<T>, y: Vector<T>): (Float64, Float64) where T <: Float<T> {
+    let n = x.getSize()
+    if (n != y.getSize()) {
+        throw IllegalArgumentException("pearsonr: size do not match")
+    }
+
+    let xm = x - mean(x)
+    let ym = y - mean(y)
+    let normxm = xm.norm()
+    let normym = ym.norm()
+    var r: Float64 = (xm / normxm).dot(ym / normym).toFloat64()
+
+    // abs(r) > 1 can only be due to floating-point error
+    r = max(min(r, 1.0), -1.0)
+
+    let ab = Float64(n) / 2.0 - 1.0
+    let prob = 2.0 * betaCDF(0.5 * (1.0 - abs(r)), ab, ab)
+    return (r, prob)
+}
+
+public func testPearsonR1() {
+    // Test with hand-picked input
+    let (r, prob) = pearsonr(
+        Vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0]),
+        Vector<Float64>([10.0, 9.0, 2.5, 6.0, 4.0])
+    )
+    assertApproxEqual(r, -0.7426106572325057, atol:1e-10)
+    assertApproxEqual(prob, 0.1505558088534455, atol:1e-10)
+}
+
+public func testPearsonR2() {
+    // Test generated data following y = x + e
+    let r = Random()
+    r.setSeed(2)
+    let s: Float64 = 0.5
+    let x = randn(r, 500, 0.0, 1.0)
+    let e = randn(r, 500, 0.0, 0.5)
+    let y = x + e
+    let (pr, prob) = pearsonr(x, y)
+    assertApproxEqual(pr, 0.894537, atol:1e-5)  // depend on random number generator
+    assertApproxEqual(prob, 0.0, atol:1e-5)     // nearly certain
+}
+
+public func testPearsonR() {
+    testPearsonR1()
+    testPearsonR2()
+}
