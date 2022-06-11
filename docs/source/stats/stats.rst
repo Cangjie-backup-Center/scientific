@@ -14,6 +14,7 @@ generation, probability distributions, and summary statistics.
    continuous/continuous
    discrete/discrete
    multivariate/multivariate
+   correlation
 
 Coverage
 --------
@@ -132,9 +133,9 @@ Frequency statistics (/8)
 Python Function          Link
 ======================== ===============
 cumfreq
-itemfreq
+itemfreq                 deprecated
 percentileofscore
-scoreatpercentile
+scoreatpercentile        to be deprecated
 relfreq
 binned_statistic
 binned_statistic_2d
@@ -150,7 +151,7 @@ Python Function          Link
 ======================== ===============
 f_oneway
 alexandergovern
-pearsonr
+pearsonr                 :ref:`pearsonr <pearsonr>`
 spearmanr
 pointbiserialr
 kendalltau

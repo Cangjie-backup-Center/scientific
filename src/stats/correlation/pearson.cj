@@ -44,8 +44,7 @@ public func testPearsonR1() {
 
 public func testPearsonR2() {
     // Test generated data following y = x + e
-    let r = Random()
-    r.setSeed(2)
+    let r = Random(2)
     let s: Float64 = 0.5
     let x = randn(r, 500, 0.0, 1.0)
     let e = randn(r, 500, 0.0, 0.5)

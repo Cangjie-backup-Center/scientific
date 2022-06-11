@@ -5,10 +5,6 @@ This module provides various summary statistics functions, such as mean, varianc
 skew, kurtosis, etc, as well as order statistics functions, such as median and
 percentile.
 
-Examples
---------
-
-
 Methods
 -------
 

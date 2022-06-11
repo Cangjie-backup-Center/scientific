@@ -64,7 +64,7 @@ Methods
 -------
 
 ============================== ===================================
-Method                                                                                                  Description
+Method                         Description
 ============================== ===================================
 dirichletLogPDF_ (x, alpha)    Log of probability density function
 dirichletPDF_ (x, alpha)       Probability density function
