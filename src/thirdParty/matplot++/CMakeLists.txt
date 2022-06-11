@@ -48,7 +48,8 @@ add_library(cjmat SHARED
     PlotTypes/DataDistribution/plotmatrixwrapper.h
     PlotTypes/DataDistribution/piewrapper.cpp
     PlotTypes/DataDistribution/piewrapper.h
-
+    PlotTypes/DataDistribution/parallelplotwrapper.cpp
+    PlotTypes/DataDistribution/parallelplotwrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)
