@@ -29,8 +29,9 @@ public func cj_dgesvd(a: Matrix<Float64>) {
     let jobvt: Char = 'a'
     let cjobu: UInt32 = ord(jobu)
     let cjobvt: UInt32 = ord(jobvt)
-    let m = a.getRows()
-    let n = a.getCols()
+    var acopy = a.copy()
+    let m = acopy.getRows()
+    let n = acopy.getCols()
     let lda: Int64 = m
     var s = Vector<Float64>(min(m,n))
     let ldu: Int64 = m
@@ -40,10 +41,45 @@ public func cj_dgesvd(a: Matrix<Float64>) {
     var superb = Vector<Float64>(min(m,n))
     let info = unsafe {
         LAPACKE_dgesvd(IntNative(LAPACK_COL_MAJOR), UInt8(cjobu), UInt8(cjobvt), IntNative(m),
-            IntNative(n), a.ptr, IntNative(lda), s.ptr, u.ptr, IntNative(ldu), vt.ptr,
+            IntNative(n), acopy.ptr, IntNative(lda), s.ptr, u.ptr, IntNative(ldu), vt.ptr,
             IntNative(ldvt), superb.ptr)
     }
     return (u, s, vt)
+}
+
+public func pinv(a: Matrix<Float64>) {
+    var (u, s, vt) = cj_dgesvd(a)
+    let trow = u.getCols()
+    let tcol = vt.getRows()
+    var t = Matrix<Float64>.zeros(trow, tcol)
+    for (i in 0..trow) {
+        for (j in 0..tcol) {
+            if(i==j) {
+                t[(i,j)] = 1.0 / s[i]
+            }
+        }
+    }
+    let v = vt.transpose()
+    let tTrans = t.transpose()
+    let uTrans = u.transpose()
+    let pinva = cj_dgemm(cj_dgemm(v, tTrans), uTrans)
+    return pinva
+}
+
+public func pinv2(a: Matrix<Float64>) {
+    pinv(a)
+}
+
+public func testPinv() {
+    print("    - testPinv\n")
+    var a = Matrix<Float64>(
+        [[1.0, 2.0, 3.0],
+         [4.0, 5.0, 6.0]]
+    )
+    let pinva = pinv(a)
+    let a2 = cj_dgemm(cj_dgemm(a, pinva), a)
+    assertApproxEqual(a, a2, atol:1e-6)
+    
 }
 
 /* Test low-level function */
