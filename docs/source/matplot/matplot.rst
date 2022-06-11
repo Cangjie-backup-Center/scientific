@@ -41,7 +41,7 @@ Plot Type         54/72  Link
 ================= ====== ========================
 Line Plot         12/12  :doc:`line plot`
 Line Plot 3D      9/10   :doc:`line plot 3d`
-Stairs            5/10   :doc:`stairs`
+Stairs            9/10   :doc:`stairs`
 Error Bars        0/10
 Area              2/4    :doc:`area`
 Loglog Plot       9/9    :doc:`loglog`

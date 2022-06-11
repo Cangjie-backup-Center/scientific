@@ -4,6 +4,9 @@ Histograms
 Plot histograms of a data set, used for visualizing the distribution of
 the data.
 
+The examples correspond to
+https://alandefreitas.github.io/matplotplusplus/plot-types/data-distribution/histogram/.
+
 Examples
 --------
 

@@ -142,14 +142,12 @@ public func figure() {
 
 public func testStairs1() {
     let x = linspace(0.0, 4.0 * PI64, num: 40)
-    let y0 = x.apply({x => 0.5 * cos(x)})
-    let y1 = x.apply({x => 2.0 * cos(x)})
-    let y = Matrix<Float64>(2, 40)
-    y[0] = y0
-    y[1] = y1
+    let Y = Matrix<Float64>(2, 40)
+    Y[0] = x.apply({x => 0.5 * cos(x)})
+    Y[1] = x.apply({x => 2.0 * cos(x)})
 
     figure()
-    stairs(y)
+    stairs(Y)
     save("./tests/imgs/stairs/stairs_1.svg", "svg")
     clear()
 }
@@ -166,31 +164,25 @@ public func testStairs2() {
 
 public func testStairs3() {
     let x = linspace(0.0, 4.0 * PI64, num: 50)
-    let y = Matrix<Float64>(2, 50)
-    let y0 = x.apply({x => 0.5 * cos(x)})
-    let y1 = x.apply({x => 2.0 * cos(x)})
-    y[0] = y0
-    y[1] = y1
+    let Y = Matrix<Float64>(2, 50)
+    Y[0] = x.apply({x => 0.5 * cos(x)})
+    Y[1] = x.apply({x => 2.0 * cos(x)})
 
     figure()
-    stairs(x, y)
+    stairs(x, Y)
     save("./tests/imgs/stairs/stairs_3.svg", "svg")
     clear()
 }
 
 
 public func testStairs4() {
-    let x0 = linspace(0.0, 2.0 * PI64)
-    let x1 = linspace(0.0, PI64)
     let X = Matrix<Float64>(2, 100)
-    X[0] = x0
-    X[1] = x1
+    X[0] = linspace(0.0, 2.0 * PI64)
+    X[1] = linspace(0.0, PI64)
 
-    let y0 = x0.apply({x => sin(5.0 * x)})
-    let y1 = x1.apply({x => exp(x) * sin(5.0 * x)})
     let Y = Matrix<Float64>(2, 100)
-    Y[0] = y0
-    Y[1] = y1
+    Y[0] = X[0].apply({x => sin(5.0 * x)})
+    Y[1] = X[1].apply({x => exp(x) * sin(5.0 * x)})
 
     figure()
     stairs(X, Y)
@@ -252,8 +244,9 @@ public func testStairs9() {
     h1.stair_style(StairStyle.Fill)
     h2.stair_style(StairStyle.TraceXFirst).line_width(4.0)
     h3.stair_style(StairStyle.TraceYFirst).line_width(2.0)
-    h4.stair_style(StairStyle.TraceHistogram).marker(MarkerStyle.Circle).line_width(1.0)
-        .marker_color("m").marker_face(true).marker_size(10.0)
+    h4.stair_style(StairStyle.TraceHistogram).marker(MarkerStyle.Circle)
+        .line_width(1.0).marker_color("m").marker_face(true)
+        .marker_size(10.0)
     save("./tests/imgs/stairs/stairs_9.svg", "svg")
     clear()
 }
