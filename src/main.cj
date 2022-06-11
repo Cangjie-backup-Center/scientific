@@ -28,32 +28,7 @@ import stats.continuous.betaCDF
 import numbers.testNumbers
 import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
-import linear.testTensor
-import linear.testTensorLarge
-import linear.testDchdc
-import linear.testDchex
-import linear.testDpbsl
-import linear.testDpbdi
-import linear.testDgesl
-import linear.testDgeslLarge
-import linear.testDpodi
-import linear.testDgemm
-import linear.testOriginalDgemm
-import linear.testDgeqrf
-import linear.testDormqr
-import linear.testQr
-import linear.testDgesvd
-import linear.testSvd
-import linear.testDgetrf
-import linear.testLu
-import linear.testDgetri
-import linear.testInv
-import linear.dgeslPerformance
-import linear.dchdcPerformance
-import linear.dgesvPerformance
-import linear.dgemmPerformance
-import linear.invPerformance
-import linear.testDgesv
+import linear.*
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
@@ -150,7 +125,12 @@ func runUnitTests() {
     testInv()
     // dgesvPerformance()
     // invPerformance()
-
+    testDgbsv()
+    testSolveBanded()
+    testSolveTriangular()
+    testDtrtrs()
+    testDlange()
+    testLapackNorm()
     print("* Test plotting functions\n")
     // testPlot()
     // testHist()
