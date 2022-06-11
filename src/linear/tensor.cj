@@ -5,13 +5,14 @@ from std import time.*
 from std import collection.*
 
 import numbers.Number
+import numbers.Real
 import numbers.Integer
 import numbers.Float
+import numbers.assertApproxEqual
 import stats.random.Random
 import stats.normal.normalSampleFloat64
 import stats.normal.truncNormalSampleFloat64
 import utils.assertEqual
-import numbers.assertApproxEqual
 import utils.AssertionException
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
@@ -765,7 +766,7 @@ public func assertApproxEqual<T>(
     }
 }
 
-public func arange<T>(start: T, stop: T, step: T): Vector<T> where T <: Number<T> {
+public func arange<T>(start: T, stop: T, step: T): Vector<T> where T <: Real<T> {
     var res = ArrayList<T>()
     var x: T = start
     while (x < stop) {

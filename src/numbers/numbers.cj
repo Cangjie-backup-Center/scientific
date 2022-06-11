@@ -23,27 +23,30 @@ foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
 
 public interface Number<T> {
-  static func fromInt(n: Int64): T
-  func toFloat64(): Float64
-  static func getSize(): UInt64
-  static func getType(): String
-  static func readFromPtr(ptr: CPointer<T>): T
-  static func readFromPtr(ptr: CPointer<T>, offset: Int64): T
-  static func writeToPtr(ptr: CPointer<T>, data: T): Unit
-  static func writeToPtr(ptr: CPointer<T>, data: T, offset: Int64): Unit
-  operator func +(right: T): T
-  operator func -(right: T): T
-  operator func *(right: T): T
-  operator func <(right: T): Bool
-  operator func <=(right: T): Bool
-  operator func >(right: T): Bool
-  operator func >=(right: T): Bool
-  operator func ==(right: T): Bool
-  operator func !=(right: T): Bool
+    static func fromInt(n: Int64): T
+    func toFloat64(): Float64
+    static func getSize(): UInt64
+    static func getType(): String
+    static func readFromPtr(ptr: CPointer<T>): T
+    static func readFromPtr(ptr: CPointer<T>, offset: Int64): T
+    static func writeToPtr(ptr: CPointer<T>, data: T): Unit
+    static func writeToPtr(ptr: CPointer<T>, data: T, offset: Int64): Unit
+    operator func +(right: T): T
+    operator func -(right: T): T
+    operator func *(right: T): T
+    operator func ==(right: T): Bool
+    operator func !=(right: T): Bool
 }
 
-public interface Integer<T> <: Number<T> {
-  static func abs(n: T): T
+public interface Real<T> <: Number<T> {
+    operator func <(right: T): Bool
+    operator func <=(right: T): Bool
+    operator func >(right: T): Bool
+    operator func >=(right: T): Bool
+    static func abs(n: T): T
+}
+
+public interface Integer<T> <: Real<T> {
 }
 
 extend Int8 <: Integer<Int8> {
@@ -198,7 +201,7 @@ extend Int64 <: Integer<Int64> {
   }
 }
 
-public interface Float<T> <: Number<T> {
+public interface Float<T> <: Real<T> {
   static func fromFloat(n: Float64): T
   static func abs(n: T): T
   static func sqrt(n: T): T
