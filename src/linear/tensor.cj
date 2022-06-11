@@ -139,18 +139,6 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
-     * Convert the vector to elements of type Float64.
-     */
-    public func toFloat64(): Vector<Float64> {
-        var res = Vector<Float64>(this.getSize())
-        let size = this.getSize()
-        for (i in 0..size) {
-            res[i] = this[i].toFloat64()
-        }
-        return res
-    }
-
-    /*
      * Access i'th element of a vector.
      */
     public operator func [](index: Int64): T {
@@ -335,6 +323,20 @@ extend Vector<T> where T <: Float<T> {
     }
 }
 
+extend Vector<T> where T <: Real<T> {
+    /*
+     * Convert the vector to elements of type Float64.
+     */
+    public func toFloat64(): Vector<Float64> {
+        var res = Vector<Float64>(this.getSize())
+        let size = this.getSize()
+        for (i in 0..size) {
+            res[i] = this[i].toFloat64()
+        }
+        return res
+    }
+}
+
 public func pow(base: Vector<Float64>, exp: Float64): Vector<Float64> {
     let size = base.getSize()
     return Vector<Float64>(size, {i => pow(base[i], exp)})
@@ -426,21 +428,6 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         for (i in 0..row) {
             for (j in 0..col) {
                 res[(i, j)] = this[(i, j)]
-            }
-        }
-        return res
-    }
-
-    /*
-     * Convert the matrix to elements of type Float64.
-     */
-    public func toFloat64(): Matrix<Float64> {
-        var res = Matrix<Float64>(this.getRows(), this.getCols())
-        let row = this.getRows()
-        let col = this.getCols()
-        for (i in 0..row) {
-            for (j in 0..col) {
-                res[(i,j)] = this[(i,j)].toFloat64()
             }
         }
         return res
@@ -619,6 +606,23 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 }
 
+extend Matrix<T> where T <: Real<T> {
+    /*
+     * Convert the matrix to elements of type Float64.
+     */
+    public func toFloat64(): Matrix<Float64> {
+        var res = Matrix<Float64>(this.getRows(), this.getCols())
+        let row = this.getRows()
+        let col = this.getCols()
+        for (i in 0..row) {
+            for (j in 0..col) {
+                res[(i,j)] = this[(i,j)].toFloat64()
+            }
+        }
+        return res
+    }
+}
+
 public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Address storing data.
@@ -650,15 +654,6 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         let size = this.getSize()
         for (i in 0..size) {
             res.set(i, this.get(i))
-        }
-        return res
-    }
-
-    public func toFloat64(): Tensor<Float64> {
-        var res = Tensor<Float64>(this.dims)
-        let size = this.getSize()
-        for (i in 0..size) {
-            res.set(i, this.get(i).toFloat64())
         }
         return res
     }
@@ -738,6 +733,20 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
 
     ~init() {
         unsafe { free(ptr) }
+    }
+}
+
+extend Tensor<T> where T <: Real<T> {
+    /*
+     * Convert the tensor to elements of type Float64.
+     */
+    public func toFloat64(): Tensor<Float64> {
+        var res = Tensor<Float64>(this.dims)
+        let size = this.getSize()
+        for (i in 0..size) {
+            res.set(i, this.get(i).toFloat64())
+        }
+        return res
     }
 }
 

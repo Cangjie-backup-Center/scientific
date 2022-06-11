@@ -2,7 +2,7 @@ package matplot
 
 from std import ffi.c.*
 from std import math.*
-import numbers.Number
+import numbers.Real
 import linear.Vector
 import linear.linspace
 
@@ -216,13 +216,13 @@ public func plot(y: Vector<Float64>, line_spec!:String = ""): Line {
     return plot(x, y, line_spec:line_spec)
 }
 
-public func plot<T>(x: Vector<T>, y: Vector<T>, line_spec!:String = ""): Line where T <: Number<T> {
+public func plot<T>(x: Vector<T>, y: Vector<T>, line_spec!:String = ""): Line where T <: Real<T> {
     let x2 = x.toFloat64()
     let y2 = y.toFloat64()
     return plot(x2, y2, line_spec:line_spec)
 }
 
-public func plot<T>(y: Vector<T>, line_spec!:String = ""): Line where T <: Number<T> {
+public func plot<T>(y: Vector<T>, line_spec!:String = ""): Line where T <: Real<T> {
     let y2 = y.toFloat64()
     return plot(y2, line_spec:line_spec)
 }
@@ -333,13 +333,13 @@ public func plot(axes: AxesType, y: Vector<Float64>, line_spec!:String = ""): Li
     return plot(axes, x, y, line_spec:line_spec)
 }
 
-public func plot<T>(axes: AxesType, x: Vector<T>, y: Vector<T>, line_spec!:String = ""): Line where T <: Number<T> {
+public func plot<T>(axes: AxesType, x: Vector<T>, y: Vector<T>, line_spec!:String = ""): Line where T <: Real<T> {
     let x2 = x.toFloat64()
     let y2 = y.toFloat64()
     return plot(axes, x2, y2, line_spec:line_spec)
 }
 
-public func plot<T>(axes: AxesType, y: Vector<T>, line_spec!:String = ""): Line where T <: Number<T> {
+public func plot<T>(axes: AxesType, y: Vector<T>, line_spec!:String = ""): Line where T <: Real<T> {
     let y2 = y.toFloat64()
     return plot(axes, y2, line_spec:line_spec)
 }

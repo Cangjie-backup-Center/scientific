@@ -24,7 +24,6 @@ foreign func free(ptr: CPointer<Unit>): Unit
 
 public interface Number<T> {
     static func fromInt(n: Int64): T
-    func toFloat64(): Float64
     static func getSize(): UInt64
     static func getType(): String
     static func readFromPtr(ptr: CPointer<T>): T
@@ -44,6 +43,7 @@ public interface Real<T> <: Number<T> {
     operator func >(right: T): Bool
     operator func >=(right: T): Bool
     static func abs(n: T): T
+    func toFloat64(): Float64
 }
 
 public interface Integer<T> <: Real<T> {
