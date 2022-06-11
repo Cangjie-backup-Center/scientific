@@ -19,6 +19,11 @@ void c_plotmatrix(double* x, size_t x_row, size_t x_col,
     plotmatrix(X, Y, str_line_spec);
 }
 
+void c_heatmap(double* x, size_t x_row, size_t x_col) {
+    auto data = p_tensor_to_vec(x, x_row, x_col);
+    heatmap(data);
+}
+
 #ifdef __cplusplus
 };
 #endif

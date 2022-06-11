@@ -7,7 +7,7 @@ typedef unsigned long size_t;
 extern "C" {
 #endif
 
-void c_pie(double* x, size_t len);
+void c_pie_ex(double* x, double* explode, size_t len);
 
 void c_pie_ex_labels(double* x, double* explode, char** labels, size_t len);
 
