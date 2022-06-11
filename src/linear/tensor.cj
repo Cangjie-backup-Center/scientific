@@ -56,27 +56,54 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     public var ptr: CPointer<T> = CPointer<T>()
 
     /*
+     * Construct empty vector, usually used as default values.
+     */
+    public init() {
+        this.dims = [0]
+    }
+
+    /*
      * Constructor from length of vector.
      */
     public init(size: Int64) {
-        if (size <= 0) {
-            throw IllegalArgumentException("init: size must be positive.")
+        if (size < 0) {
+            throw IllegalArgumentException("init: size must be non-negative.")
         }
         this.dims = [size]
-        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+        if (size > 0) {
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+        }
+    }
+
+    /*
+     * Constructor from length of vector and value.
+     */
+    public init(size: Int64, x: T) {
+        if (size < 0) {
+            throw IllegalArgumentException("init: size must be non-negative.")
+        }
+        this.dims = [size]
+        if (size > 0) {
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+            for (i in 0..size) {
+                this[i] = x
+            }
+        }
     }
 
     /*
      * Constructor from length of vector and initialization function.
      */
     public init(size: Int64, f: (Int64) -> T) {
-        if (size <= 0) {
-            throw IllegalArgumentException("init: size must be positive.")
+        if (size < 0) {
+            throw IllegalArgumentException("init: size must be non-negative.")
         }
         this.dims = [size]
-        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
-        for (i in 0..size) {
-            this[i] = f(i)
+        if (size > 0) {
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+            for (i in 0..size) {
+                this[i] = f(i)
+            }
         }
     }
 
@@ -86,9 +113,11 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     public init(a: Array<T>) {
         var size = a.size()
         this.dims = [size]
-        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
-        for (i in 0..size) {
-            this[i] = a[i]
+        if (size > 0) {
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+            for (i in 0..size) {
+                this[i] = a[i]
+            }
         }
     }
 
@@ -206,6 +235,21 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
+     * Multiply two vectors element-wise.
+     */
+    public operator func *(a: Vector<T>): Vector<T> {
+        var size = this.getSize()
+        if (size != a.getSize()) {
+            throw IllegalArgumentException("multiply: size mismatch")
+        }
+        var res = Vector<T>(size)
+        for (i in 0..size) {
+            res[i] = this[i] * a[i]
+        }
+        return res
+    }
+
+    /*
      * Scalar multiplication with a constant.
      */
     public operator func *(a: T): Vector<T> {
@@ -272,11 +316,27 @@ extend Vector<T> where T <: Float<T> {
     }
 
     /*
+     * Divide a vector by a vector.
+     */
+    public operator func /(a: Vector<T>): Vector<T> {
+        let size = this.getSize()
+        if (size != a.getSize()) {
+            throw IllegalArgumentException("divides: size do not match")
+        }
+        return Vector<T>(size, {i => this[i] / a[i]})
+    }
+
+    /*
      * Norm of a vector.
      */
     public func norm(): T {
         return T.sqrt(this.dot(this))
     }
+}
+
+public func pow(base: Vector<Float64>, exp: Float64): Vector<Float64> {
+    let size = base.getSize()
+    return Vector<Float64>(size, {i => pow(base[i], exp)})
 }
 
 public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {

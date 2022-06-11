@@ -22,6 +22,7 @@ import stats.multivariate.testInvwishart
 import stats.summary.testSkew
 import stats.summary.testKurtosis
 import stats.correlation.testPearsonR
+import stats.stattest.testChisquare
 import stats.random.*
 import stats.continuous.betaCDF
 import numbers.testNumbers
@@ -124,6 +125,9 @@ func runUnitTests() {
 
     print("* Test correlation functions\n")
     testPearsonR() 
+
+    print("* Test statistical tests\n")
+    testChisquare()
 
     // print("* Test linear algebra\n")
     // print("  + Test LAPACK functions\n")

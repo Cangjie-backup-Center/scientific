@@ -1,0 +1,158 @@
+package stats.stattest
+
+/* Power-divergence and chi-square test. */
+
+from std import math.*
+
+import linear.Vector
+import linear.sum
+import linear.pow
+import numbers.Float
+import numbers.assertApproxEqual
+import stats.summary.mean
+import stats.continuous.chisqCDF
+
+/*
+ * Cressie-Read power divergence statistic and goodness of fit.
+ */
+public func power_divergence(
+    f_obs: Vector<Float64>, f_exp:Vector<Float64>, ddof!:Int64 = 0,
+    lambda!:Float64 = 1.0): (Float64, Float64) {
+
+    let n = f_obs.getSize()
+    if (n != f_exp.getSize()) {
+        throw IllegalArgumentException("power_divergence: size do not match")
+    }
+
+    var terms: Vector<Float64>
+    if (lambda == 1.0) {
+        // Pearson's chi-squared statistic
+        terms = pow(f_obs - f_exp, 2.0) / f_exp
+    } else if (lambda == 0.0) {
+        // Log-likelihood ratio (i.e. G-test)
+        terms = Vector<Float64>(n, {i => 2.0 * f_obs[i] * log(f_obs[i] / f_exp[i])})
+    } else if (lambda == -1.0) {
+        // Modified log-likelihood ratio
+        terms = Vector<Float64>(n, {i => 2.0 * f_exp[i] * log(f_exp[i] / f_obs[i])})
+    } else {
+        // General case
+        terms = f_obs * (pow(f_obs / f_exp, lambda) - 1.0)
+        terms = terms / (0.5 * lambda * (lambda + 1.0))
+    }
+
+    let stat: Float64 = sum(terms)
+    let prob = 1.0 - chisqCDF(Float64(n - 1 - ddof), stat)
+    return (stat, prob)
+}
+
+/*
+ * Power divergence statistic with named lambdas.
+ */
+public func power_divergence(
+    f_obs: Vector<Float64>, f_exp: Vector<Float64>, ddof!:Int64=0,
+    method!:String="pearson"): (Float64, Float64) {
+
+    var lambda: Float64
+    if (method == "pearson") {
+        lambda = 1.0
+    } else if (method == "log-likelihood") {
+        lambda = 0.0
+    } else if (method == "freeman-tukey") {
+        lambda = -0.5
+    } else if (method == "mod-log-likelihood") {
+        lambda = -1.0
+    } else if (method == "neyman") {
+        lambda = -2.0
+    } else if (method == "cressie-read") {
+        lambda = 2.0 / 3.0
+    } else {
+        throw IllegalArgumentException("power_divergence: unknown method")
+    }
+    return power_divergence(f_obs, f_exp, ddof:ddof, lambda:lambda)
+}
+
+public func power_divergence(
+    f_obs: Vector<Float64>, ddof!:Int64 = 0, lambda!:Float64 = 1.0): (Float64, Float64) {
+    let n = f_obs.getSize()
+    let obs_mean = mean(f_obs)
+    let f_exp = Vector<Float64>(n, obs_mean)
+    return power_divergence(f_obs, f_exp, ddof:ddof, lambda:lambda)
+}
+
+public func power_divergence(
+    f_obs: Vector<Float64>, ddof!:Int64 = 0, method!:String = "pearson"): (Float64, Float64) {
+    let n = f_obs.getSize()
+    let obs_mean = mean(f_obs)
+    let f_exp = Vector<Float64>(n, obs_mean)
+    return power_divergence(f_obs, f_exp, ddof:ddof, method:method)
+}
+
+/*
+ * Chi-squared test
+ */
+public func chisquare(
+    f_obs: Vector<Float64>, f_exp: Vector<Float64>, ddof!:Int64 = 0): (Float64, Float64) {
+    return power_divergence(f_obs, f_exp, ddof:ddof, method:"pearson")
+}
+
+public func chisquare(
+    f_obs: Vector<Float64>, ddof!:Int64 = 0): (Float64, Float64) {
+    return power_divergence(f_obs, ddof:ddof, method:"pearson")
+}
+
+public func testChisquare1() {
+    // Simple Chi-square test, expected frequency set to uniform.
+    let (stat, prob) = chisquare(
+        Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0])
+    )
+    assertApproxEqual(stat, 2.0, atol:1e-10)
+    assertApproxEqual(prob, 0.84914503608460956, atol:1e-10)
+}
+
+public func testChisquare2() {
+    // Test with both observed and expected frequencies.
+    let (stat, prob) = chisquare(
+        Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+        Vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0])
+    )
+    assertApproxEqual(stat, 3.5, atol:1e-10)
+    assertApproxEqual(prob, 0.62338762774958223, atol:1e-10)
+}
+
+public func testChisquare3() {
+    // Test with custom degree of freedom
+    let (stat, prob) = chisquare(
+        Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]), ddof:1
+    )
+    assertApproxEqual(stat, 2.0, atol:1e-10)
+    assertApproxEqual(prob, 0.73575888234288467, atol:1e-10)
+}
+
+public func testPowerDivergence1() {
+    // Test log-likelihood with expected frequency set to uniform.
+    let (stat, prob) = power_divergence(
+        Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+        method:"log-likelihood"
+    )
+    assertApproxEqual(stat, 2.006573162632538, atol:1e-10)
+    assertApproxEqual(prob, 0.84823476779463769, atol:1e-10)
+}
+
+public func testPowerDivergence2() {
+    // Test log-likelihood with expected frequencies.
+    let (stat, prob) = power_divergence(
+        Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+        Vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0]),
+        method:"log-likelihood"
+    )
+    assertApproxEqual(stat, 3.3281031458963746, atol:1e-10)
+    assertApproxEqual(prob, 0.6495419288047497, atol:1e-10)
+}
+
+public func testChisquare() {
+    testChisquare1()
+    testChisquare2()
+    testChisquare3()
+    testPowerDivergence1()
+    testPowerDivergence2()
+}
