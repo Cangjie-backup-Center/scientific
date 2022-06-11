@@ -8,6 +8,7 @@ import numbers.Number
 import numbers.Real
 import numbers.Integer
 import numbers.Float
+import numbers.Complex
 import numbers.assertApproxEqual
 import stats.random.Random
 import stats.normal.normalSampleFloat64
@@ -1040,6 +1041,10 @@ public func testNorm() {
     assertEqual(a1.norm(), 5.0)
 }
 
+public func testComplexTensor() {
+    let x = Complex<Float64>(2.0, 1.0)
+}
+
 public func testTensor() {
     print("  + testTensor\n")
 
@@ -1123,6 +1128,7 @@ public func testTensor() {
 
     testDotProduct()
     testNorm()
+    testComplexTensor()
 }
 
 public func testTensorLarge() {
