@@ -2,6 +2,8 @@ package stats.summary
 
 from std import math.*
 import numbers.Float
+import numbers.sqrt
+import numbers.power
 import numbers.assertApproxEqual
 import linear.Vector
 
@@ -21,7 +23,7 @@ public func gmean<T>(a: Vector<T>): T where T <: Float<T> {
         res *= a[i]
     }
 
-    return T.power(res, T.fromFloat(1.0) / T.fromFloat(Float64(n)))
+    return power(res, T.fromFloat(1.0) / T.fromFloat(Float64(n)))
 }
 
 public func gmean(a: Vector<Float64>, b: Vector<Float64>): Float64 {
@@ -151,7 +153,7 @@ public func moment<T>(a: Vector<T>, K: Int64): T where T <: Float<T> {
     var res = T.fromFloat(0.0)
 
     for(i in 0..n) {
-        res += T.power((a[i] - a_mean), k)
+        res += power((a[i] - a_mean), k)
     }
 
     return res / T.fromFloat(Float64(n))
@@ -333,15 +335,15 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
  *  Compute the trimmed sample standard deviation.
  */
 public func tstd<T>(a: Vector<T>): T where T <: Float<T>  { 
-    return T.sqrt(tvar(a))
+    return sqrt(tvar(a))
 }
 
 public func tstd<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> { 
-    return T.sqrt(tvar(a, limits))
+    return sqrt(tvar(a, limits))
 }   
 
 public func tstd<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> { 
-    return T.sqrt(tvar(a, limits, inclusive))
+    return sqrt(tvar(a, limits, inclusive))
 }   
 
 
@@ -350,7 +352,7 @@ public func tstd<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
  */
 public func tsem<T>(a: Vector<T>): T where T <: Float<T>  { 
     let n = a.getSize()
-    return tstd(a) / T.sqrt(T.fromFloat(Float64(n)))
+    return tstd(a) / sqrt(T.fromFloat(Float64(n)))
 }
 
 
@@ -369,7 +371,7 @@ public func tsem<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T>  {
         }
     }
 
-    return tstd(a, limits) / T.sqrt(T.fromFloat(Float64(k)))
+    return tstd(a, limits) / sqrt(T.fromFloat(Float64(k)))
 }
 
 public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T>  { 
@@ -396,7 +398,7 @@ public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
         }
     }
 
-    return tstd(a, limits, inclusive) / T.sqrt(T.fromFloat(Float64(k)))
+    return tstd(a, limits, inclusive) / sqrt(T.fromFloat(Float64(k)))
 }
 
 
@@ -477,7 +479,7 @@ public func covariance<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
 }
 
 public func std<T>(a: Vector<T>): T where T <: Float<T> {
-    return T.sqrt(variance(a))
+    return sqrt(variance(a))
 }
 
 public func testMean(): Unit {

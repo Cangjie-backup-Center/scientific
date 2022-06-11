@@ -9,6 +9,8 @@ import numbers.Real
 import numbers.Integer
 import numbers.Float
 import numbers.Complex
+import numbers.sqrt
+import numbers.power
 import numbers.assertApproxEqual
 import stats.random.Random
 import stats.normal.normalSampleFloat64
@@ -320,7 +322,7 @@ extend Vector<T> where T <: Float<T> {
      * Norm of a vector.
      */
     public func norm(): T {
-        return T.sqrt(this.dot(this))
+        return sqrt(this.dot(this))
     }
 }
 
@@ -797,7 +799,7 @@ public func linspace<T>(start: T, stop: T, num!:Int64 = 100): Vector<T> where T 
 
 public func logspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T <: Float<T> {
     var res = linspace<T>(start, stop, num: num)
-    return res.apply({x => T.power(T.fromFloat(10.0), x)})
+    return res.apply({x => power(T.fromFloat(10.0), x)})
 }
 
 public func rand(r: Random, size: Int64): Vector<Float64> {

@@ -27,7 +27,7 @@ public class Complex<T> where T <: Float<T> {
     }
 
     public func norm(): T {
-        return T.sqrt(this.normsq())
+        return sqrt(this.normsq())
     }
 
     public static func fromInt(n: Int64): Complex<T> {

@@ -16,8 +16,8 @@ public func skew<T>(a: Vector<T>): T where T <: Float<T> {
     }
     let n = T.fromInt(len)
 
-    return T.power(n * (n - T.fromFloat(1.0)) / (n - T.fromFloat(2.0)), T.fromFloat(0.5)) *
-           (T.fromFloat(1.0) / n * s / T.power(v, T.fromFloat(1.5)))
+    return power(n * (n - T.fromFloat(1.0)) / (n - T.fromFloat(2.0)), T.fromFloat(0.5)) *
+           (T.fromFloat(1.0) / n * s / power(v, T.fromFloat(1.5)))
 }
 
 /*

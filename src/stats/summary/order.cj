@@ -1,5 +1,6 @@
 package stats.summary
 
+import numbers.abs
 import numbers.Float
 import numbers.assertApproxEqual
 import linear.Vector
@@ -105,7 +106,7 @@ func percentile<T>(a: Vector<T>, percent: T): T where T <: Float<T> {
     let n = T.fromInt(len)
     var id: Int64 = 1
     for (i in 1..len+1) {
-        if (T.abs(T.fromInt(i) / n - percent) < T.abs(T.fromInt(id) / n - percent)) {
+        if (abs(T.fromInt(i) / n - percent) < abs(T.fromInt(id) / n - percent)) {
             id = i
         }
     }

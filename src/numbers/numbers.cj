@@ -28,51 +28,55 @@ public interface Real<T> <: Number<T> {
     func toFloat64(): Float64
 }
 
+public func abs<T>(a: T): T where T <: Real<T> {
+    return T.abs(a)
+}
+
 public interface Integer<T> <: Real<T> {
 }
 
 extend Int8 <: Integer<Int8> {
-  public static func fromInt(n: Int64): Int8 {
-    return Int8(n)
-  }
+    public static func fromInt(n: Int64): Int8 {
+        return Int8(n)
+    }
 
-  public func toFloat64(): Float64 {
-    return Float64(this)
-  }
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
 
-  public static func getSize(): UInt64 {
-    return 1
-  }
+    public static func getSize(): UInt64 {
+        return 1
+    }
 
-  public static func getType(): String {
-    return "Int8"
-  }
+    public static func getType(): String {
+        return "Int8"
+    }
 
-  public static func abs(n: Int8): Int8 {
-    return mabs(n)
-  }
+    public static func abs(n: Int8): Int8 {
+        return mabs(n)
+    }
 }
 
 extend Int16 <: Integer<Int16> {
-  public static func fromInt(n:Int64): Int16 {
-    return Int16(n)
-  }
+    public static func fromInt(n:Int64): Int16 {
+        return Int16(n)
+    }
 
-  public func toFloat64(): Float64 {
-    return Float64(this)
-  }
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
 
-  public static func getSize(): UInt64 {
-    return 2
-  }
+    public static func getSize(): UInt64 {
+        return 2
+    }
 
-  public static func getType(): String {
-    return "Int16"
-  }
+    public static func getType(): String {
+        return "Int16"
+    }
 
-  public static func abs(n: Int16): Int16 {
-    return mabs(n)
-  }
+    public static func abs(n: Int16): Int16 {
+        return mabs(n)
+    }
 }
 
 extend Int32 <: Integer<Int32> {
@@ -121,10 +125,17 @@ extend Int64 <: Integer<Int64> {
 
 public interface Float<T> <: Real<T> {
   static func fromFloat(n: Float64): T
-  static func abs(n: T): T
   static func sqrt(n: T): T
   static func power(base: T, exponent: T): T
   operator func /(right: T): T
+}
+
+public func sqrt<T>(a: T): T where T <: Float<T> {
+    return T.sqrt(a)
+}
+
+public func power<T>(base: T, exponent: T): T where T <: Float<T> {
+    return T.power(base, exponent)
 }
 
 extend Float16 <: Float<Float16> {
@@ -230,24 +241,24 @@ extend Float64 <: Float<Float64> {
 }
 
 public func assertApproxEqual<T>(a:T, b:T, atol!:T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
-  if (T.abs(a - b) < atol) {
-    return ()
-  } else {
-    throw AssertionException()
-  }
+    if (abs(a - b) < atol) {
+      return ()
+    } else {
+      throw AssertionException()
+    }
 }
 
 public func approxEqual<T>(a: T, b: T, atol!:T = T.fromFloat(1e-7)): Bool where T <: Float<T> {
-    return T.abs(a - b) < atol
+    return abs(a - b) < atol
 }
 
 /* Test function */
 public func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
-  var res = T.fromFloat(0.0)
-  for (val in a) {
-    res = res + T.power(val, T.fromFloat(0.5))
-  }
-  return res
+    var res = T.fromFloat(0.0)
+    for (val in a) {
+        res = res + power(val, T.fromFloat(0.5))
+    }
+    return res
 }
 
 public func testNumbers() {
