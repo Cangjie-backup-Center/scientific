@@ -26,6 +26,7 @@ import stats.stattest.testChisquare
 import stats.random.*
 import stats.continuous.betaCDF
 import numbers.testNumbers
+import numbers.testComplex
 import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
 import linear.*
@@ -64,6 +65,7 @@ import stats.mcmc.mala.testMalaLinear
 func runUnitTests() {
     print("* Test foundations\n")
     testNumbers()
+    testComplex()
     testTensor()
 
     print("* Test distributions\n")
