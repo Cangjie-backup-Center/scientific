@@ -51,7 +51,6 @@ public func grid(v: Bool) {
 }
 
 public func testPlot3d1() {
-    print("    - testPlot3d1\n")
     let t = linspace<Float64>(0.0, 10.0 * PI64, num: 500)
     let st = t.apply(sin)
     let ct = t.apply(cos)
@@ -61,7 +60,6 @@ public func testPlot3d1() {
 }
 
 public func testPlot3d2() {
-    print("    - testPlot3d2\n")
     let t = linspace<Float64>(0.0, PI64, num: 500)
     let xt1 = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     let yt1 = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
@@ -76,31 +74,30 @@ public func testPlot3d2() {
     clear()   
 }
 
-//TODO: how to deal with vector<vector<>>
 public func testPlot3d3() {
-    print("    - testPlot3d3\n")
     let t = linspace<Float64>(0.0, PI64, num: 500)
-    let x = [
-        t.apply({x: Float64 => sin(x) * cos(10.0 * x)}),
-        t.apply({x: Float64 => sin(x) * cos(12.0 * x)}),
-        t.apply({x: Float64 => sin(x) * cos(20.0 * x)})
-    ]
-    let y = [
-        t.apply({x: Float64 => sin(x) * sin(10.0 * x)}),
-        t.apply({x: Float64 => sin(x) * sin(12.0 * x)}),
-        t.apply({x: Float64 => sin(x) * sin(20.0 * x)})
-    ]
+
+    let X = Matrix<Float64>(3, 500)
+    X[0] = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
+    X[1] = t.apply({x: Float64 => sin(x) * cos(12.0 * x)})
+    X[2] = t.apply({x: Float64 => sin(x) * cos(20.0 * x)})
+
+    let Y = Matrix<Float64>(3, 500)
+    Y[0] = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
+    Y[1] = t.apply({x: Float64 => sin(x) * sin(12.0 * x)})
+    Y[2] = t.apply({x: Float64 => sin(x) * sin(20.0 * x)})
+
     let z = t.apply(cos)
-    plot3(x[0], y[0], z)
+
+    plot3(X[0], Y[0], z)
     hold(true)
-    plot3(x[1], y[1], z)
-    plot3(x[2], y[2], z)
+    plot3(X[1], Y[1], z)
+    plot3(X[2], Y[2], z)
     save("./tests/imgs/line_plot_3d/plot3d_3.svg", "svg")
-    clear()      
+    clear()
 }
 
 public func testPlot3d4() {
-    print("    - testPlot3d4\n")
     let t = linspace<Float64>(0.0, 40.0 * PI64, num: 20000)
     let xt = t.apply({x: Float64 => (3.0 + cos(sqrt(32.0) * x)) * cos(x)})
     let yt = t.apply({x: Float64 => sin(sqrt(32.0) * x)})
@@ -115,7 +112,6 @@ public func testPlot3d4() {
 }
 
 public func testPlot3d5() {
-    print("    - testPlot3d5\n")
     let t = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
     let xt = t.apply(sin)
     let yt = t.apply(cos)
@@ -128,16 +124,28 @@ public func testPlot3d5() {
 }
 
 public func testPlot3d6() {
-    print("    - testPlot3d6\n")
-    let t = linspace<Float64>(-10.0, 10.0, num: 1000)
-    let xt = t.apply({x: Float64 => exp(-x / 10.0) * sin(5.0 * x)})
-    let yt = t.apply({x: Float64 => exp(-x / 10.0) * cos(5.0 * x)})
-    plot3(xt, yt, t).line_width(3.0)
+    let t = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
+    let xt1 = t.apply(sin)
+    let yt1 = t.apply(cos)
+    let xt2 = t.apply({t => sin(2.0 * t)})
+    let yt2 = t.apply({t => cos(2.0 * t)})
+    plot3(xt1, yt1, t, line_spec: "--")
+    hold(true)
+    plot3(xt2, yt2, t, line_spec: "--")
     save("./tests/imgs/line_plot_3d/plot3d_6.svg", "svg")
     clear()
 }
 
 public func testPlot3d7() {
+    let t = linspace<Float64>(-10.0, 10.0, num: 1000)
+    let xt = t.apply({x: Float64 => exp(-x / 10.0) * sin(5.0 * x)})
+    let yt = t.apply({x: Float64 => exp(-x / 10.0) * cos(5.0 * x)})
+    plot3(xt, yt, t).line_width(3.0)
+    save("./tests/imgs/line_plot_3d/plot3d_7.svg", "svg")
+    clear()
+}
+
+public func testPlot3d8() {
     tiledlayout(1, 2)
     let ax1 = nexttile()
 
@@ -154,11 +162,11 @@ public func testPlot3d7() {
     plot3(ax2, xt2, yt2, t2);
     ax2.box(false);
     title(ax2, "Helix with 10 Turns");
-    save("./tests/imgs/line_plot_3d/plot3d_7.svg", "svg")
+    save("./tests/imgs/line_plot_3d/plot3d_8.svg", "svg")
     clear()
 }
 
-public func testPlot3d8() {
+public func testPlot3d9() {
     let xt = linspace<Float64>(0.0, 10.0, num: 10)
     let yt = xt
     let zt = xt
@@ -168,20 +176,21 @@ public func testPlot3d8() {
     ylabel("Y")
     zlabel("Duration")
     grid(true)
-    save("./tests/imgs/line_plot_3d/plot3d_8.svg", "svg")
+    save("./tests/imgs/line_plot_3d/plot3d_9.svg", "svg")
     clear()
 }
 
-public func testPlot3d9() {
+public func testPlot3d10() {
     let t = linspace<Float64>(0.0, PI64, num: 500)
     let xt = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     let yt = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
     let zt = t.apply(cos)
     let p = plot3(xt, yt, zt, line_spec: "-o")
     p.marker_indices(Vector<Int64>([200]))
-    save("./tests/imgs/line_plot_3d/plot3d_9.svg", "svg")
+    save("./tests/imgs/line_plot_3d/plot3d_10.svg", "svg")
     clear()
 }
+
 
 public func testPlot3d() {
     testPlot3d1()
@@ -193,4 +202,5 @@ public func testPlot3d() {
     testPlot3d7()
     testPlot3d8()
     testPlot3d9()
+    testPlot3d10()
 }

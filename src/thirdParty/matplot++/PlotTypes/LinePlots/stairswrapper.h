@@ -7,6 +7,8 @@ typedef unsigned long size_t;
 extern "C" {
 #endif
 
+class matplot::stair* c_stairs_y(double* y, size_t y_len, char* line_spec);
+
 class matplot::stair* c_stairs(double* x, size_t x_len, double* y, size_t y_len, char* line_spec);
 
 class matplot::stair* c_axes_stairs(matplot::axes_type* axes, double* x, size_t x_len, double* y, size_t y_len, char* line_spec);

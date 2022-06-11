@@ -8,6 +8,8 @@ import numbers.Number
 import linear.Vector
 import linear.linspace
 
+foreign func c_stairs_y(
+    y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_stairs(
     x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64,
     line_spec: CString): CPointer<Unit>
@@ -90,6 +92,12 @@ public enum StairStyle {
     }
 }
 
+public func stairs(y: Vector<Float64>, line_spec!:String = ""): Stair {
+    let size = y.getSize()
+    let handle = unsafe { c_stairs_y(y.ptr, size, CString(line_spec)) }
+    return Stair(handle)
+}
+
 public func stairs(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Stair {
     let size = x.getSize()
     let handle = unsafe { c_stairs(x.ptr, size, y.ptr, size, CString(line_spec)) }
@@ -141,6 +149,16 @@ public func figure() {
 }
 
 public func testStairs1() {
+    let x = linspace(0.0, 4.0 * PI64, num: 40);
+    let y = x.apply(sin)
+    figure();
+    stairs(y);
+
+    save("./tests/imgs/stairs/stairs_1.svg", "svg")
+    clear()
+}
+
+public func testStairs2() {
     let x = linspace(0.0, 4.0 * PI64, num: 40)
     let Y = Matrix<Float64>(2, 40)
     Y[0] = x.apply({x => 0.5 * cos(x)})
@@ -148,21 +166,21 @@ public func testStairs1() {
 
     figure()
     stairs(Y)
-    save("./tests/imgs/stairs/stairs_1.svg", "svg")
-    clear()
-}
-
-public func testStairs2() {
-    let x = linspace(0.0, 4.0 * PI64, num: 40)
-    let y = x.apply(sin)
-
-    figure()
-    stairs(x, y)
     save("./tests/imgs/stairs/stairs_2.svg", "svg")
     clear()
 }
 
 public func testStairs3() {
+    let x = linspace(0.0, 4.0 * PI64, num: 40)
+    let y = x.apply(sin)
+
+    figure()
+    stairs(x, y)
+    save("./tests/imgs/stairs/stairs_3.svg", "svg")
+    clear()
+}
+
+public func testStairs4() {
     let x = linspace(0.0, 4.0 * PI64, num: 50)
     let Y = Matrix<Float64>(2, 50)
     Y[0] = x.apply({x => 0.5 * cos(x)})
@@ -170,12 +188,12 @@ public func testStairs3() {
 
     figure()
     stairs(x, Y)
-    save("./tests/imgs/stairs/stairs_3.svg", "svg")
+    save("./tests/imgs/stairs/stairs_4.svg", "svg")
     clear()
 }
 
 
-public func testStairs4() {
+public func testStairs5() {
     let X = Matrix<Float64>(2, 100)
     X[0] = linspace(0.0, 2.0 * PI64)
     X[1] = linspace(0.0, PI64)
@@ -186,16 +204,6 @@ public func testStairs4() {
 
     figure()
     stairs(X, Y)
-    save("./tests/imgs/stairs/stairs_4.svg", "svg")
-    clear()
-}
-
-public func testStairs5() {
-    let x = linspace(0.0, 4.0 * PI64, num: 20)
-    let y = x.apply(sin)
-
-    figure()
-    stairs(x, y, line_spec: "-.or")
     save("./tests/imgs/stairs/stairs_5.svg", "svg")
     clear()
 }
@@ -203,12 +211,22 @@ public func testStairs5() {
 public func testStairs6() {
     let x = linspace(0.0, 4.0 * PI64, num: 20)
     let y = x.apply(sin)
-    stairs(x, y).line_width(2.0).marker("d").marker_face_color("c")
+
+    figure()
+    stairs(x, y, line_spec: "-.or")
     save("./tests/imgs/stairs/stairs_6.svg", "svg")
     clear()
 }
 
 public func testStairs7() {
+    let x = linspace(0.0, 4.0 * PI64, num: 20)
+    let y = x.apply(sin)
+    stairs(x, y).line_width(2.0).marker("d").marker_face_color("c")
+    save("./tests/imgs/stairs/stairs_7.svg", "svg")
+    clear()
+}
+
+public func testStairs8() {
     let x = linspace(0.0, 2.0 * PI64)
     let y1 = x.apply({ x => 5.0 * sin(x) })
     let y2 = x.apply({ x => sin(5.0 * x) })
@@ -218,11 +236,11 @@ public func testStairs7() {
     stairs(ax1, x, y1)
     let ax2 = nexttile()
     stairs(ax2, x, y2)
-    save("./tests/imgs/stairs/stairs_7.svg", "svg")
+    save("./tests/imgs/stairs/stairs_8.svg", "svg")
     clear()
 }
 
-public func testStairs8() {
+public func testStairs9() {
     let x = linspace(0.0, 1.0, num:30)
     let Y = Matrix<Float64>(2, 30);
     Y[0] = x.apply({ x => cos(10.0 * x) })
@@ -230,11 +248,11 @@ public func testStairs8() {
     let h: Array<Stair> = stairs(x, Y)
     h[0].marker(MarkerStyle.Circle).marker_size(4.0)
     h[1].marker(MarkerStyle.Circle).marker_face_color("m")
-    save("./tests/imgs/stairs/stairs_8.svg", "svg")
+    save("./tests/imgs/stairs/stairs_9.svg", "svg")
     clear()
 }
 
-public func testStairs9() {
+public func testStairs10() {
     let x = Vector<Float64>([1.0, 3.0, 5.0, 7.0, 10.0])
     let y = Vector<Float64>([2.0, 5.0, 6.0, 7.0, 11.0])
     let h1: Stair = stairs(x, y)
@@ -247,7 +265,7 @@ public func testStairs9() {
     h4.stair_style(StairStyle.TraceHistogram).marker(MarkerStyle.Circle)
         .line_width(1.0).marker_color("m").marker_face(true)
         .marker_size(10.0)
-    save("./tests/imgs/stairs/stairs_9.svg", "svg")
+    save("./tests/imgs/stairs/stairs_10.svg", "svg")
     clear()
 }
 
@@ -261,4 +279,5 @@ public func testStairs() {
     testStairs7()
     testStairs8()
     testStairs9()
+    testStairs10()
 }

@@ -10,6 +10,14 @@ using namespace matplot;
 extern "C" {
 #endif
 
+class matplot::stair* c_stairs_y(double* y, size_t y_len, char* line_spec) {
+    vector<double> vec_y(y, y + y_len);
+    string_view str_line_spec(line_spec);
+    auto handle = stairs(vec_y, str_line_spec);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
 class matplot::stair* c_stairs(double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
     vector<double> vec_x(x, x + x_len);
     vector<double> vec_y(y, y + y_len);
