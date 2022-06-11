@@ -136,6 +136,7 @@ func runUnitTests() {
     testDtrtrs()
     testDlange()
     testLapackNorm()
+    testPinv()
     print("* Test plotting functions\n")
     // testPlot()
     // testHist()
