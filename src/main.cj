@@ -72,6 +72,7 @@ import matplot.testFunctionPlot3d
 import matplot.testBinnedScatter
 import matplot.testPlotMatrix
 import matplot.testPie
+import matplot.testHeatMap
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -156,7 +157,7 @@ func runUnitTests() {
     // testScatterPlot()
     // testArea()
     // testStairs()
-    testPie()
+    // testPie()
     // testLogLogPlot()
     // testSemiLogPlot()
     // testBoxChart()
@@ -166,6 +167,7 @@ func runUnitTests() {
     // testFunctionPlot3d()
     // testBinnedScatter()
     // testPlotMatrix()
+    testHeatMap()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
