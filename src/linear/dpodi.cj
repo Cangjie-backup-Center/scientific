@@ -40,7 +40,7 @@ public func testDpodi() {
     let N: Int64 = 5
     let LDA: Int64 = N
 
-    var a = Matrix<Float64>(LDA, N)
+    var a = Matrix<Float64>.zeros(LDA, N)
     var det = Vector<Float64>(N, { i => Float64(0.0) })
 
     /* Set the matrix A. */

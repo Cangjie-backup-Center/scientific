@@ -903,7 +903,7 @@ public func scaprod(a: Float64, b: Matrix<Float64>): Matrix<Float64> {
 }
 
 public func eye(size: Int64): Matrix<Float64> {
-    let res = Matrix<Float64>(size, size)
+    let res = Matrix<Float64>.zeros(size, size)
     for (i in 0..size) {
         for (j in 0..size) {
             if (i==j) {
@@ -918,7 +918,7 @@ public func eye(size: Int64): Matrix<Float64> {
 
 public func diag<T>(a: Vector<T>): Matrix<T> where T <: Float<T> {
     let n = a.getSize()
-    let res = Matrix<T>(n, n)
+    let res = Matrix<T>.zeros(n, n)
 
     for (i in 0..n) {
         res[(i,i)] = a[i]
@@ -947,7 +947,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
  */
 public func flatten<T>(a: Matrix<T>, order!: Bool = true): Vector<T> where T <: Float<T> {
     let n = a.getSize()
-    let res = Vector<T>(n)
+    let res = Vector<T>.zeros(n)
     let row = a.getRows()
     let col = a.getCols()
 
@@ -980,7 +980,7 @@ public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Float<T> {
     let row_res = row_a * row_b
     let col_res = col_a * col_b
 
-    let res = Matrix<T>(row_res, col_res)
+    let res = Matrix<T>.zeros(row_res, col_res)
     for (i in 0..row_res) {
         for (j in 0..col_res) {
             res[(i, j)] = a[(i / row_b, j / col_b)] * b[(i % row_b, j % col_b)]
@@ -1005,7 +1005,7 @@ public func sum<T>(a: Vector<T>): T where T <: Number<T> {
 public func matDet(a: Matrix<Float64>): Float64 {
     let temp = a.copy()
 
-    let det = Vector<Float64>(2)
+    let det = Vector<Float64>.zeros(2)
     let info = dpofa(temp)
     assertEqual(info, 0)
 
@@ -1019,7 +1019,7 @@ public func matDet(a: Matrix<Float64>): Float64 {
 public func matInv(a: Matrix<Float64>): Matrix<Float64> {
     let temp = a.copy()
 
-    let det = Vector<Float64>(2)
+    let det = Vector<Float64>.zeros(2)
     let info = dpofa(temp)
     assertEqual(info, 0)
 

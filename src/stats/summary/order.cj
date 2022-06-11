@@ -110,7 +110,7 @@ func percentile<T>(a: Vector<T>, percent: T): T where T <: Float<T> {
             id = i
         }
     }
-    return BFPRT(a, 0, len, id - 1)
+    return BFPRT(a, 0, len - 1, id - 1)
 }
 
 
@@ -140,7 +140,7 @@ public func testPercentile() {
         [2.9, 0.1, -0.1, -0.2, 0.3, 22.1, -0.5, 3.2, 3.1, 62.3,
          -12.8, -7.7, 7.7, 77.7, -77.7]
     )
-    assertApproxEqual(percentile(a3, Float32(0.7)), Float32(2.9))
+    assertApproxEqual(percentile(a3, Float32(0.7)), Float32(3.1))
 }
 
 public func testSummaryOrder() {

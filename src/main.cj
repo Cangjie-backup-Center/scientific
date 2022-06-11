@@ -91,7 +91,7 @@ func runUnitTests() {
 
     print("* Test summary statistics\n")
     testSummaryBasic()
-    // testSummaryOrder()
+    testSummaryOrder()
     testSkew()
     testKurtosis()
 
