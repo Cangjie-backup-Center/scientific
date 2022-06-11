@@ -4,7 +4,20 @@ Stairs
 Examples
 --------
 
-1. Plotting stairs for two functions, ignoring the :math:`x`-component.
+1. Plotting stairs for a single function, ignoring the :math:`x`-component.
+
+::
+
+    let x = linspace(0.0, 4.0 * PI64, num: 40);
+    let y = x.apply(sin)
+    figure();
+    stairs(y);
+
+Result:
+
+.. image:: ../../../tests/imgs/stairs/stairs_1.svg 
+
+2. Plotting stairs for two functions, ignoring the :math:`x`-component.
 
 ::
 
@@ -17,9 +30,9 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_1.svg 
+.. image:: ../../../tests/imgs/stairs/stairs_2.svg 
 
-2. Plotting stairs for a single function.
+3. Plotting stairs for a single function.
 
 ::
     
@@ -30,9 +43,9 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_2.svg
+.. image:: ../../../tests/imgs/stairs/stairs_3.svg
 
-3. Plotting stairs for two functions.
+4. Plotting stairs for two functions.
 
 ::
 
@@ -45,9 +58,9 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_3.svg
+.. image:: ../../../tests/imgs/stairs/stairs_4.svg
 
-4. Plotting two functions, each with different :math:`x`-components.
+5. Plotting two functions, each with different :math:`x`-components.
 
 ::
 
@@ -64,9 +77,9 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_4.svg
+.. image:: ../../../tests/imgs/stairs/stairs_5.svg
 
-5. Plotting stairs with custom line style (dashed line, red circles).
+6. Plotting stairs with custom line style (dashed line, red circles).
 
 ::
 
@@ -77,9 +90,9 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_5.svg
+.. image:: ../../../tests/imgs/stairs/stairs_6.svg
 
-6. Customize the line width, marker, and marker face color of a stairs plot.
+7. Customize the line width, marker, and marker face color of a stairs plot.
 
 ::
 
@@ -89,9 +102,9 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_6.svg
+.. image:: ../../../tests/imgs/stairs/stairs_7.svg
 
-7. Plot stairs in different tiles.
+8. Plot stairs in different tiles.
 
 ::
 
@@ -107,9 +120,9 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_7.svg
+.. image:: ../../../tests/imgs/stairs/stairs_8.svg
 
-8. Use the returned line handles to customize style for each stair plot.
+9. Use the returned line handles to customize style for each stair plot.
 
 ::
 
@@ -123,9 +136,9 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_8.svg
+.. image:: ../../../tests/imgs/stairs/stairs_9.svg
 
-9. Test for different stair styles.
+10. Test for different stair styles.
 
 ::
 
@@ -144,7 +157,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_9.svg
+.. image:: ../../../tests/imgs/stairs/stairs_10.svg
 
 Methods
 -------

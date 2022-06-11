@@ -32,19 +32,19 @@ Coverage (plot types)
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-Total: plot types 16/55, examples 73/320
+Total: plot types 17/55, examples 91/320
 
-Line Plots (10/11)
+Line Plots (11/11)
 ******************
 
 ================= ====== ========================
-Plot Type         54/72  Link
+Plot Type         72/72  Link
 ================= ====== ========================
 Line Plot         12/12  :doc:`line plot`
-Line Plot 3D      9/10   :doc:`line plot 3d`
-Stairs            9/10   :doc:`stairs`
+Line Plot 3D      10/10   :doc:`line plot 3d`
+Stairs            10/10   :doc:`stairs`
 Error Bars        10/10  :doc:`errorbars`
-Area              2/4    :doc:`area`
+Area              4/4    :doc:`area`
 Loglog Plot       9/9    :doc:`loglog`
 Semilogx Plot     1/1    :doc:`semilog`
 Semilogy Plot     1/1    :doc:`semilog`
