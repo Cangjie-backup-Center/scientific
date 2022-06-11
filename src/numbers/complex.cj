@@ -22,6 +22,14 @@ public class Complex<T> where T <: Float<T> {
                           this.real * x.imag + this.imag * x.real)
     }
 
+    public func normsq(): T {
+        return this.real * this.real + this.imag * this.imag
+    }
+
+    public func norm(): T {
+        return T.sqrt(this.normsq())
+    }
+
     public static func fromInt(n: Int64): Complex<T> {
         return Complex<T>(T.fromInt(n), T.fromInt(0))
     }
@@ -49,4 +57,6 @@ extend Complex<T> <: Number<Complex<T>> where T <: Float<T> {
 
 public func testComplex() {
     let x = Complex<Float64>(2.0, 1.0)
+    assertApproxEqual(x.normsq(), 5.0, atol:1e-10)
+    assertApproxEqual(x.norm(), 2.23606797749979, atol:1e-10)
 }

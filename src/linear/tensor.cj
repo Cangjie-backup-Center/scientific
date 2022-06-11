@@ -1042,7 +1042,7 @@ public func testNorm() {
 }
 
 public func testComplexTensor() {
-    let x = Complex<Float64>(2.0, 1.0)
+    // let x = Complex<Float64>(2.0, 1.0)
 }
 
 public func testTensor() {
