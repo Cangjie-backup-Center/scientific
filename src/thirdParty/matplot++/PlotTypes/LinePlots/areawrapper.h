@@ -17,7 +17,9 @@ void c_x_position(matplot::figure_type* f, unsigned int x);
 
 void c_y_position(matplot::figure_type* f, unsigned int y);
 
-void c_area(double* y, size_t row, size_t col, double base, bool stacked);
+class matplot::filled_area** c_area(double* y, size_t row, size_t col, double base, bool stacked);
+
+matplot::filled_area* c_face_color(matplot::filled_area* area, float r, float g, float b, float a);
 
 std::vector<std::vector<double>> p_tensor_to_vec(double* p, int row, int col);
 

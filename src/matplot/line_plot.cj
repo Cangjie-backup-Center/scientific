@@ -152,7 +152,7 @@ public open class Line {
         return this
     }
 
-    public func line_style(line_style: String): Line {
+    public open func line_style(line_style: String): Line {
         this.ptr = unsafe { c_line_style(this.ptr, CString(line_style)) }
         return this
     }

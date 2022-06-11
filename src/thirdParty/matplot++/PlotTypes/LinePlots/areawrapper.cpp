@@ -54,10 +54,19 @@ void c_y_position(matplot::figure_type* f, unsigned int y) {
     f->y_position(y);
 }
 
-//TODO: how to get a array of handles in cangjie
-void c_area(double* y, size_t row, size_t col, double base, bool stacked) {
+matplot::filled_area** c_area(double* y, size_t row, size_t col, double base, bool stacked) {
     auto vec_y = p_tensor_to_vec(y, row, col);
-    area(vec_y, base, stacked);
+    auto handles = area(vec_y, base, stacked);
+    matplot::filled_area** ptrs = (matplot::filled_area**) malloc(sizeof(void*) * handles.size());
+    for (int i = 0; i < handles.size(); i++) {
+        line_handles.push_back(handles[i]);
+        ptrs[i] = handles[i].get();
+    }
+    return ptrs;
+}
+
+matplot::filled_area* c_face_color(matplot::filled_area* area, float r, float g, float b, float a) {
+    return &area->face_color({r, g, b, a});
 }
 
 #ifdef __cplusplus
