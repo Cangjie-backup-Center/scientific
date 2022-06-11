@@ -71,6 +71,7 @@ import matplot.testFImplicitPlot
 import matplot.testFunctionPlot3d
 import matplot.testBinnedScatter
 import matplot.testPlotMatrix
+import matplot.testPie
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -155,6 +156,7 @@ func runUnitTests() {
     // testScatterPlot()
     // testArea()
     // testStairs()
+    testPie()
     // testLogLogPlot()
     // testSemiLogPlot()
     // testBoxChart()

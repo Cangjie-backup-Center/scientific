@@ -46,6 +46,8 @@ add_library(cjmat SHARED
     PlotTypes/DataDistribution/binnedscatterwrapper.h
     PlotTypes/DataDistribution/plotmatrixwrapper.cpp
     PlotTypes/DataDistribution/plotmatrixwrapper.h
+    PlotTypes/DataDistribution/piewrapper.cpp
+    PlotTypes/DataDistribution/piewrapper.h
 
 )
 
