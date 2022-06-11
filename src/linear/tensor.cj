@@ -753,8 +753,7 @@ extend Tensor<T> where T <: Real<T> {
     }
 }
 
-public func assertApproxEqual<T>(
-    a: Vector<T>, b: Vector<T>, atol!: T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
+public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> {
     if (a.getSize() != b.getSize()) {
         throw AssertionException("assertApproxEqual: vector dimension is not same.")
     }
@@ -764,8 +763,7 @@ public func assertApproxEqual<T>(
     }
 }
 
-public func assertApproxEqual<T>(
-    a: Matrix<T>, b: Matrix<T>, atol!: T = T.fromFloat(1e-7)): Unit where T <: Float<T> {
+public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> {
     if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
         throw AssertionException("assertApproxEqual: matrix dimension is not same.")
     }

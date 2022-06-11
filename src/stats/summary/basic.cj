@@ -4,6 +4,8 @@ from std import math.*
 import numbers.Float
 import numbers.sqrt
 import numbers.power
+import numbers.log
+import numbers.exp
 import numbers.assertApproxEqual
 import linear.Vector
 
@@ -23,17 +25,17 @@ public func gmean<T>(a: Vector<T>): T where T <: Float<T> {
         res *= a[i]
     }
 
-    return power(res, T.fromFloat(1.0) / T.fromFloat(Float64(n)))
+    return power(res, T.fromFloat(1.0) / T.fromInt(n))
 }
 
-public func gmean(a: Vector<Float64>, b: Vector<Float64>): Float64 {
+public func gmean<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
     if (a.getSize() != b.getSize()) {
         throw IllegalArgumentException("gmean: data incompatible with weight.")
     }
 
     let n = a.getSize()
-    var temp1 = 0.0
-    var temp2 = 0.0
+    var temp1 = T.fromFloat(0.0)
+    var temp2 = T.fromFloat(0.0)
     for(i in 0..n) {
         temp1 += b[i] * log(a[i])
         temp2 += b[i]
@@ -48,7 +50,7 @@ public func hmean<T>(a: Vector<T>): T where T <: Float<T> {
         res += T.fromFloat(1.0) / a[i]
     }
 
-    return T.fromFloat(Float64(n)) / res
+    return T.fromInt(n) / res
 }
 
 public func hmean<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
@@ -147,7 +149,7 @@ public func tmean<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T 
 
  
 public func moment<T>(a: Vector<T>, K: Int64): T where T <: Float<T> {
-    let k = T.fromFloat(Float64(K))
+    let k = T.fromInt(K)
     let a_mean = mean(a)
     let n = a.getSize()
     var res = T.fromFloat(0.0)
@@ -156,7 +158,7 @@ public func moment<T>(a: Vector<T>, K: Int64): T where T <: Float<T> {
         res += power((a[i] - a_mean), k)
     }
 
-    return res / T.fromFloat(Float64(n))
+    return res / T.fromInt(n)
 }
 
 public func kstat<T>(a: Vector<T>, k:Int64): T where T <: Float<T> {
@@ -164,7 +166,7 @@ public func kstat<T>(a: Vector<T>, k:Int64): T where T <: Float<T> {
         throw IllegalArgumentException("kstat: k illegal.")
     }
 
-    let m = T.fromFloat(Float64(a.getSize()))
+    let m = T.fromInt(a.getSize())
 
     if (k == 1) {
         return mean(a)
@@ -352,7 +354,7 @@ public func tstd<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
  */
 public func tsem<T>(a: Vector<T>): T where T <: Float<T>  { 
     let n = a.getSize()
-    return tstd(a) / sqrt(T.fromFloat(Float64(n)))
+    return tstd(a) / sqrt(T.fromInt(n))
 }
 
 
@@ -524,7 +526,7 @@ public func testCovariance() {
 public func testStd() {
     print("    - testStd\n")
     let a1 = Vector<Float32>(10, { i => Float32(i) })
-    assertApproxEqual(std(a1), Float32(2.872281), atol:Float32(1e-5))
+    assertApproxEqual(std(a1), Float32(2.872281), atol:1e-5)
 
     let a2 = Vector<Float64>(1000, { i => Float64(i) })
     assertApproxEqual(std(a2), Float64(288.674990), atol:1e-6)
@@ -542,8 +544,12 @@ public func tesGmean() {
     assertApproxEqual(gmean(a2), 3.3800151591412964, atol:1e-6)
 
     let a3 = Vector([1.0, 4.0, 7.0])
-    let weight = Vector([3.0, 1.0, 3.0])
-    assertApproxEqual(gmean(a3, weight), 2.80668351922014, atol:1e-6)
+    let weight3 = Vector([3.0, 1.0, 3.0])
+    assertApproxEqual(gmean(a3, weight3), 2.80668351922014, atol:1e-6)
+
+    let a4 = Vector<Float32>([1.0, 4.0, 7.0])
+    let weight4 = Vector<Float32>([3.0, 1.0, 3.0])
+    assertApproxEqual(gmean(a4, weight4), Float32(2.8066835), atol:1e-6)
 }
 
 public func tesHmean() {
