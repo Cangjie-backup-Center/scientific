@@ -10,9 +10,10 @@ using namespace std;
 extern "C" {
 #endif
 
-void c_pie(double* x, size_t len) {
+void c_pie_ex(double* x, double* explode, size_t len) {
     vector<double> vec_x(x, x + len);
-    pie(vec_x);
+    vector<double> vec_ex(explode, explode + len);
+    pie(vec_x, vec_ex);
 }
 
 void c_pie_ex_label(double* x, double* explode, char** labels, size_t len) {
