@@ -6,7 +6,7 @@ from std import math.*
 
 import linear.Vector
 import linear.sum
-import linear.pow
+import linear.power
 import numbers.Float
 import numbers.assertApproxEqual
 import stats.summary.mean
@@ -27,7 +27,7 @@ public func power_divergence(
     var terms: Vector<Float64>
     if (lambda == 1.0) {
         // Pearson's chi-squared statistic
-        terms = pow(f_obs - f_exp, 2.0) / f_exp
+        terms = power(f_obs - f_exp, 2.0) / f_exp
     } else if (lambda == 0.0) {
         // Log-likelihood ratio (i.e. G-test)
         terms = Vector<Float64>(n, {i => 2.0 * f_obs[i] * log(f_obs[i] / f_exp[i])})
@@ -36,7 +36,7 @@ public func power_divergence(
         terms = Vector<Float64>(n, {i => 2.0 * f_exp[i] * log(f_exp[i] / f_obs[i])})
     } else {
         // General case
-        terms = f_obs * (pow(f_obs / f_exp, lambda) - 1.0)
+        terms = f_obs * (power(f_obs / f_exp, lambda) - 1.0)
         terms = terms / (0.5 * lambda * (lambda + 1.0))
     }
 

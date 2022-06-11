@@ -145,14 +145,22 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Access i'th element of a vector.
      */
     public operator func [](index: Int64): T {
-        return unsafe { this.ptr.read(index) }
+        if (0 <= index && index < this.getSize()) {
+            return unsafe { this.ptr.read(index) }
+        } else {
+            throw IllegalArgumentException("Index out of range")
+        }
     }
 
     /*
      * Write i'th element of the vector.
      */
     public operator func [](index: Int64, value!: T): Unit {
-        unsafe { this.ptr.write(index, value) }
+        if (0 <= index && index < this.getSize()) {
+            unsafe { this.ptr.write(index, value) }
+        } else {
+            throw IllegalArgumentException("Index out of range")
+        }
     }
 
     /*
@@ -345,9 +353,9 @@ extend Vector<T> where T <: Real<T> {
     }
 }
 
-public func pow(base: Vector<Float64>, exp: Float64): Vector<Float64> {
+public func power<T>(base: Vector<T>, exp: T): Vector<T> where T <: Float<T> {
     let size = base.getSize()
-    return Vector<Float64>(size, {i => pow(base[i], exp)})
+    return Vector<T>(size, {i => power(base[i], exp)})
 }
 
 public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
@@ -982,9 +990,9 @@ public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Float<T> {
     return res
 }
 
-public func sum<T>(a: Vector<T>): T where T <: Float<T> {
+public func sum<T>(a: Vector<T>): T where T <: Number<T> {
     let size = a.getSize()
-    var res = T.fromFloat(0.0)
+    var res = T.fromInt(0)
     for (i in 0..size) {
         res += a[i]
     }

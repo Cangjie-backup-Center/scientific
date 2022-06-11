@@ -57,6 +57,27 @@ public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float6
     return ranks
 }
 
+public func tiecorrect(a: Vector<Float64>): Float64 {
+    let size = a.getSize()
+
+    // First, sort the vector
+    let sorted_a: Vector<Float64> = sorted<Float64>(a)
+
+    // Compute sizes of ranges
+    var id: Int64 = 0
+    var ranges = ArrayList<Float64>()
+    while (id < size) {
+        var id2 = id + 1
+        while (id2 < size && sorted_a[id2] == sorted_a[id]) {
+            id2++
+        }
+        ranges.append(Float64(id2 - id))
+        id = id2
+    }
+    var cnt = Vector<Float64>(ranges.toArray())
+    return 1.0 - sum(power(cnt, 3.0) - cnt) / (pow(Float64(size), 3.0) - Float64(size))
+}
+
 public func testRankdata() {
     let a1 = Vector<Int64>([0, 2, 3, 2])
     let r1 = rankdata(a1)
@@ -73,4 +94,18 @@ public func testRankdata() {
 
     let r5 = rankdata(a1, method: "ordinal")
     assertApproxEqual(r5, Vector<Float64>([1.0, 2.0, 4.0, 3.0]))
+}
+
+public func testTieCorrect() {
+    let a1 = Vector<Float64>([1.0, 2.5, 2.5, 4.0])
+    assertApproxEqual(tiecorrect(a1), 0.9)
+
+    let a2 = Vector<Int64>([1, 3, 2, 4, 5, 7, 2, 8, 4])
+    let r2 = rankdata(a2)
+    assertApproxEqual(tiecorrect(r2), 0.9833333333333333, atol:1e-10)
+}
+
+public func testRanktest() {
+    testRankdata()
+    testTieCorrect()
 }
