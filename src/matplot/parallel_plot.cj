@@ -49,6 +49,9 @@ public func testParallelPlot1() {
     x[2] = concat(x2_l, x2_r)
 
     parallelplot(x)
+    // TODO: 
+    // p.axis()[1].tick_values()
+    // p.axis()[1].ticklabels()
     save("./tests/imgs/parallel_plot/parallel_plot1.svg", "svg")
     clear()
 }
