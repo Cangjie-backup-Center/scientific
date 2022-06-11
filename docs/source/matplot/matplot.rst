@@ -11,19 +11,20 @@ which is itself a wrapper of matplotlib in Python.
 
    line plot
    line plot 3d
-   hist
+   stairs
+   errorbars
    area
-   binned scatter
-   box plot
+   loglog
+   semilog
    function plot
    function plot 3d
    implicit function
-   loglog
-   semilog
-   plotmatrix
+   hist
+   box plot
    scatter plot
    scatter plot 3d
-   stairs
+   binned scatter
+   plotmatrix
 
 Coverage (plot types)
 ---------------------
@@ -42,7 +43,7 @@ Plot Type         54/72  Link
 Line Plot         12/12  :doc:`line plot`
 Line Plot 3D      9/10   :doc:`line plot 3d`
 Stairs            9/10   :doc:`stairs`
-Error Bars        0/10
+Error Bars        10/10  :doc:`errorbars`
 Area              2/4    :doc:`area`
 Loglog Plot       9/9    :doc:`loglog`
 Semilogx Plot     1/1    :doc:`semilog`
