@@ -13,6 +13,11 @@ chisquare_ (f_obs[, f_exp, ddof]                  Chi-square test
 power_divergence_ (f_obs[, f_exp, ddof, method])  Cressie-Read power divergence test
 rankdata_ (a[, method])                           Compute rank in data
 tiecorrect_ (a)                                   Compute adjustment due to ties
+kruskal_ (samples)                                Kruskal-Wallis H-test
+ranksums_ (a, b[, alternative])                   Wilcoxon rank-sum statistic
+friedmanchisquare_ (samples)                      Friedman test
+wilcoxon_ (x, y[, alternative])                   Wilcoxon signed-rank test
+mannwhitneyu_ (x, y[, alternative, continuity])   Mann-Whitney U rank test
 ================================================= ===========
 
 Description
@@ -105,7 +110,7 @@ Description
 
 .. function:: rankdata(a[, method])
 
-    :module: stat.stattest
+    :module: stats.stattest
     :param T: type parameter, implements Real, Comparable, Hashable.
     :param a: Vector<T>
     :param method: String, see below
@@ -138,7 +143,7 @@ Description
 
 .. function:: tiecorrect(a)
 
-    :module: stat.stattest
+    :module: stats.stattest
     :param a: Vector<Float64>, ranks returned by function ``rankdata``.
     :return: Adjustment due to ties
 
@@ -158,3 +163,63 @@ Description
         tie_correct(r2)
 
     Result: :math:`0.9833333333333333`.
+
+.. _kruskal:
+
+.. function:: kruskal(samples)
+
+    :module: stats.stattest
+    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param samples: Array<Vector<T>>
+    :return: (Float64, Float64)
+
+    Computes Kruskal-Wallis H-test for independent samples.
+
+.. _ranksums:
+
+.. function:: ranksums(a, b)
+
+    :module: stats.stattest
+    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param a: Vector<T>
+    :param b: Vector<T>
+    :param alternative: String, one of "two-sided" (default), "greater" or "less"
+    :return: (Float64, Float64)
+
+    Compute the Wilcoxon rank-sum statistic for two samples.
+
+.. _friedmanchisquare:
+
+.. function:: friedmanchisquare(samples)
+
+    :module: stats.stattest
+    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param samples: Matrix<T>
+    :return: (Float64, Float64)
+
+    Compute the Friedman test for repeated measurements.
+
+.. _wilcoxon:
+
+.. function:: wilcoxon(x, y[, alternative])
+
+    :module: stats.stattest
+    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param x: Vector<T>
+    :param y: Vector<T>
+    :param alternative: String, one of "two-sided" (default), "greater" or "less"
+    :return: (Float64, Float64)
+
+    Calculate the Wilcoxon signed-rank test.
+
+.. _mannwhitneyu:
+
+.. function:: mannwhitneyu(x, y[, alternative, continuity])
+
+    :module: stats.stattest
+    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param x: Vector<T>
+    :param y: Vector<T>
+    :param alternative: String, one of "two-sided" (default), "greater" or "less"
+    :param continuity: Bool, default to true
+    :return: (Float64, Float64)

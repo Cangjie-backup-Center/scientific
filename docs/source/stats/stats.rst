@@ -22,7 +22,7 @@ Coverage
 
 The following tables show coverage with respect to ``scipy.stat`` library.
 
-Total: 38/218 (target: 80 by June, 130 by September)
+Total: 43/218 (target: 80 by June, 130 by September)
 
 Continuous distributions (12/102)
 *********************************
@@ -164,7 +164,7 @@ theilslopes
 multiscale_graphcorr
 ======================== ===============
 
-Statistical tests (4/38)
+Statistical tests (9/38)
 ************************
 
 ======================== ===============
@@ -182,13 +182,13 @@ kstest
 ks_1samp
 ks_2samp
 epps_singleton_2samp
-mannwhitneyu
+mannwhitneyu             :ref:`mannwhitneyu <mannwhitneyu>`
 tiecorrect               :ref:`tiecorrect <tiecorrect>`
 rankdata                 :ref:`rankdata <rankdata>`
-ranksums
-wilcoxon
-kruskal
-friedmanchisquare
+ranksums                 :ref:`ranksums <ranksums>`
+wilcoxon                 :ref:`wilcoxon <wilcoxon>`
+kruskal                  :ref:`kruskal <kruskal>`
+friedmanchisquare        :ref:`friedmanchisquare <friedmanchisquare>`
 brunnermunzel
 combine_pvalues
 jarque_bera
