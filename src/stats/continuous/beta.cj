@@ -12,6 +12,16 @@ foreign func r8_beta_pdf (alpha:Float64, beta:Float64, rval:Float64): Float64
 foreign func cdfbet (which:CPointer<Int32>, p:CPointer<Float64>, q:CPointer<Float64>, x:CPointer<Float64>, y:CPointer<Float64>, 
                       a:CPointer<Float64>, b:CPointer<Float64>, status:CPointer<Int32>, bound:CPointer<Float64>): Float64
 
+
+/*
+ * Log beta value
+ */
+public func betaLog(alpha:Float64, beta:Float64): Float64 {
+  var ans: Float64 = gammaLog(alpha) + gammaLog(beta) - gammaLog(alpha + beta)
+  return ans
+}
+
+
 /*
  * Probability density function for beta distribution
  */
