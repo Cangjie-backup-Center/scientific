@@ -8,6 +8,9 @@ import numbers.Real
 import linear.assertApproxEqual
 import linear.sorted
 import linear.concat
+import linear.rand
+import numbers.sqrt
+import stats.random.Random
 import stats.continuous.chisqCDF
 
 public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float64> where T <: Real<T> & Comparable<T> & Hashable {
@@ -101,6 +104,21 @@ public func kruskal<T>(a: Array<Vector<T>>): (Float64, Float64) where T <: Real<
     return (h, 1.0 - chisqCDF(Float64(df), h))
 }
 
+public func ranksums<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
+    let alldata = concat<T>(a, b)
+    let ranked = rankdata<T>(alldata)
+    let n1 = a.getSize()
+    let n2 = b.getSize()
+    var s: Float64 = 0.0
+    for (i in 0..n1) {
+        s += ranked[i]
+    }
+    let expected = Float64(n1 * (n1 + n2 + 1)) / 2.0
+    let z = (s - expected) / sqrt(Float64(n1 * n2 * (n1 + n2 + 1)) / 12.0)
+    let prob = norm_finish(z, alternative)
+    return (z, prob)
+}
+
 public func testRankdata() {
     let a1 = Vector<Int64>([0, 2, 3, 2])
     let r1 = rankdata(a1)
@@ -145,9 +163,25 @@ public func testKruskal2() {
     assertApproxEqual(prob, 0.0301973834223185, atol:1e-10)
 }
 
+public func testRanksums() {
+    let r = Random(0)
+    let sample1 = rand(r, 200, -1.0, 1.0)
+    let sample2 = rand(r, 200, -0.5, 1.5)   // Shifted distribution
+    var (z, prob) = ranksums(sample1, sample2)
+    assertApproxEqual(z, -7.162609, atol:1e-5)
+    assertApproxEqual(prob, 0.0, atol:1e-10)
+    var (z2, prob2) = ranksums(sample1, sample2, alternative:"less")
+    assertApproxEqual(z2, -7.162609, atol:1e-5)
+    assertApproxEqual(prob2, 0.0, atol:1e-10)
+    var (z3, prob3) = ranksums(sample1, sample2, alternative:"greater")
+    assertApproxEqual(z3, -7.162609, atol:1e-5)
+    assertApproxEqual(prob3, 1.0, atol:1e-10)
+}
+
 public func testRanktest() {
     testRankdata()
     testTieCorrect()
     testKruskal1()
     testKruskal2()
+    testRanksums()
 }
