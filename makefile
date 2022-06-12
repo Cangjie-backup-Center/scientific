@@ -33,4 +33,4 @@ lapack: src/thirdParty/lapack
 
 openblas:
 	cd src/thirdParty; git clone https://gitee.com/wxyMoscow/open-blas.git; cd open-blas; make -j4;
-	cd src/thirdParty/open-blas; cp libopenblas.so ../solib/libopenblas.so;
+	cd src/thirdParty/open-blas; cp libopenblas.so ../solib/libopenblas.so; cp libopenblas.so.0 ../solib/libopenblas.so.0;
