@@ -19,13 +19,19 @@ void c_wordcloud(char* text, char** black_list, size_t len) {
 }
 
 char** c_tokenize(char* text) {
-    vector<string> tokens = tokenize(text);
+    string_view text_view(text);
+    vector<string> tokens = tokenize(text_view);
     int sz = tokens.size();
     char** ptr = (char**)malloc(sz * sizeof(char*));
     for (int i = 0; i < sz; ++i) {
         ptr[i] = (char*)tokens[i].data();
     }
     return ptr;
+}
+
+int64_t c_tokenize_sz(char* text) {
+    string_view text_view(text);
+    return tokenize(text_view).size();
 }
 
 #ifdef __cplusplus
