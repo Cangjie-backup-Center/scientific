@@ -10,6 +10,7 @@ import linear.Vector
 
 foreign func c_wordcloud(text: CString, black_list: CPointer<CString>, len: Int64): Unit
 foreign func c_tokenize(text: CString): CPointer<CString>
+foreign func c_tokenize_sz(text: CString): Int64
 
 public func wordcloud(text: String, black_list: Array<String>) {
     let size = black_list.size()
@@ -21,15 +22,16 @@ public func wordcloud(text: String, black_list: Array<String>) {
     unsafe{ c_wordcloud(CString(text), b_list_ptr, size) }
 }
 
-// public func tokenize(text: String):Array<String> {
-//     let tokens = unsafe { c_tokenize(CString(text)) }
-//     let res = ArrayList<String>()
-//     //how wo know nums?
-//     for (i in 0..nums) {
-//         res.append(String(unsafe {tokens.read(i)}))
-//     }
-//     return res.toArray()
-// }
+public func tokenize(text: String): Array<String> {
+    let tokens = unsafe { c_tokenize(CString(text)) }
+    let res = ArrayList<String>()
+    //an ugly way to get nums
+    let nums = unsafe{ c_tokenize_sz(CString(text)) }
+    for (i in 0..nums) {
+        res.append(unsafe{tokens.read(i)}.toString())
+    }
+    return res.toArray()
+}
 
 public func testWordCloud1() {
     let path = "./tests/imgs/wordcloud/shakespeare_sonnets.txt"
@@ -37,9 +39,16 @@ public func testWordCloud1() {
     fs.openFile()
     var text = fs.readAllText()
     fs.close()
+    var low_text = text.toAsciiLower()
 
-    wordcloud(text,[])
+    let black_path = "./tests/imgs/wordcloud/en_blacklist.txt"
+    var bfs: FileStream = FileStream(black_path)
+    bfs.openFile()
+    var bl_text = bfs.readAllText()
+    bfs.close()
+    let bl_tokens = tokenize(bl_text)
 
+    wordcloud(low_text,bl_tokens)
     save("./tests/imgs/wordcloud/wordcloud_1.svg", "svg")
     clear()
 }
