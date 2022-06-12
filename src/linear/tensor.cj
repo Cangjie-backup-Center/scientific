@@ -843,6 +843,37 @@ public func geomspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T 
     return res.apply({x => power(T.fromInt(10), x)})
 }
 
+public func meshgrid<T>(x: Vector<T>, y: Vector<T>): (Matrix<T>, Matrix<T>) where T <: Number<T> {
+    let row = y.getSize()
+    let col = x.getSize()
+    let X = Matrix<T>(row, col)
+    let Y = Matrix<T>(row, col)
+    for (i in 0..row) {
+        for (j in 0..col) {
+            X[(i,j)] = x[j]
+            Y[(i,j)] = y[i]
+        }
+    }
+    return (X, Y)
+}
+
+public func meshgrid<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T ):
+    (Matrix<T>, Matrix<T>, Matrix<T>) where T <: Number<T> {
+    let row = y.getSize()
+    let col = x.getSize()
+    let X = Matrix<T>(row, col)
+    let Y = Matrix<T>(row, col)
+    let Z = Matrix<T>(row, col)
+    for (i in 0..row) {
+        for (j in 0..col) {
+            X[(i,j)] = x[j]
+            Y[(i,j)] = y[i]
+            Z[(i,j)] = f(x[j], y[i])
+        }
+    }
+    return (X, Y, Z)
+}
+
 public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
     let a: Array<T> = v.toArray()
     a.sort()
@@ -1165,6 +1196,38 @@ public func testGeomspace() {
     assertApproxEqual(a1, Vector([0.1, 1.0, 10.0, 100.0]))
 }
 
+public func testMeshgrid() {
+    var x = linspace(0.0, 1.0, num:3)
+    var y = linspace(0.0, 1.0, num:2)
+    var (X, Y) = meshgrid(x, y)
+    assertApproxEqual(X, Matrix([
+        [0.0, 0.5, 1.0],
+        [0.0, 0.5, 1.0]
+    ]))
+    assertApproxEqual(Y, Matrix([
+        [0.0, 0.0, 0.0],
+        [1.0, 1.0, 1.0]
+    ]))
+}
+
+public func testMeshgrid2() {
+    var x: Vector<Float64> = linspace(0.0, 1.0, num:3)
+    var y: Vector<Float64> = linspace(0.0, 1.0, num:2)
+    var (X, Y, Z) = meshgrid(x, y, {s:Float64, t:Float64 => s + t})
+    assertApproxEqual(X, Matrix([
+        [0.0, 0.5, 1.0],
+        [0.0, 0.5, 1.0]
+    ]))
+    assertApproxEqual(Y, Matrix([
+        [0.0, 0.0, 0.0],
+        [1.0, 1.0, 1.0]
+    ]))
+    assertApproxEqual(Z, Matrix([
+        [0.0, 0.5, 1.0],
+        [1.0, 1.5, 2.0]
+    ]))
+}
+
 public func testDotProduct() {
     var a1 = Vector<Int64>([1, 2, 3, 4])
     var a2 = Vector<Int64>([2, 3, -1, 0])
@@ -1281,6 +1344,8 @@ public func testTensor() {
 
     testLogspace()
     testGeomspace()
+    testMeshgrid()
+    testMeshgrid2()
     testDotProduct()
     testNorm()
     testSort()

@@ -5,6 +5,7 @@ from std import math.*
 import numbers.Number
 import linear.Matrix
 import linear.linspace
+import linear.meshgrid
 
 foreign func c_fimplicit(
     x: CPointer<Float64>, y: CPointer<Float64>, z: CPointer<Float64>,
@@ -40,19 +41,9 @@ public func fimplicit(f: (Float64, Float64)->Float64, startx!:Float64 = -5.0, en
                       line_spec!:String = ""): Line {
     let x = linspace<Float64>(startx, endx, num: mesh_density)
     let y = linspace<Float64>(starty, endy, num: mesh_density)
-    let row = x.getSize()
-    let col = y.getSize()
-    let X = Matrix<Float64>(row, col)
-    let Y = Matrix<Float64>(row, col)
-    let Z = Matrix<Float64>(row, col)
-    // Compute meshgrid
-    for (i in 0..row) {
-        for (j in 0..col) {
-            X[(i,j)] = x[j]
-            Y[(i,j)] = y[i]
-            Z[(i,j)] = f(x[j], y[i])
-        }
-    }
+    let (X, Y, Z) = meshgrid(x, y, f)
+    let row = X.getRows()
+    let col = X.getCols()
     let handle = unsafe { c_fimplicit(X.ptr, Y.ptr, Z.ptr, row, col, CString(line_spec)) }
     return Line(handle)
 }
