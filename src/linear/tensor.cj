@@ -1049,6 +1049,30 @@ public func sum<T>(a: Vector<T>): T where T <: Number<T> {
     return res
 }
 
+public func sumRow<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
+    let row = a.getRows()
+    let col = a.getCols()
+    var res: Vector<T> = Vector<T>.zeros(row)
+    for (i in 0..row) {
+        for (j in 0..col) {
+            res[i] += a[(i,j)]
+        }
+    }
+    return res
+}
+
+public func sumCol<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
+    let row = a.getRows()
+    let col = a.getCols()
+    var res: Vector<T> = Vector<T>.zeros(col)
+    for (i in 0..row) {
+        for (j in 0..col) {
+            res[j] += a[(i,j)]
+        }
+    }
+    return res
+}
+
 /*
  *  a must be symmetrical
  */

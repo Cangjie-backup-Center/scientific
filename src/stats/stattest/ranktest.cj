@@ -9,6 +9,9 @@ import linear.assertApproxEqual
 import linear.sorted
 import linear.concat
 import linear.rand
+import linear.sumCol
+import linear.Vector
+import linear.Matrix
 import numbers.sqrt
 import stats.random.Random
 import stats.continuous.chisqCDF
@@ -61,7 +64,7 @@ public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float6
     return ranks
 }
 
-public func tiecorrect(a: Vector<Float64>): Float64 {
+public func repeatCounts(a: Vector<Float64>): Vector<Int64> {
     let size = a.getSize()
 
     // First, sort the vector
@@ -69,36 +72,43 @@ public func tiecorrect(a: Vector<Float64>): Float64 {
 
     // Compute sizes of ranges
     var id: Int64 = 0
-    var ranges = ArrayList<Float64>()
+    var ranges = ArrayList<Int64>()
     while (id < size) {
         var id2 = id + 1
         while (id2 < size && sorted_a[id2] == sorted_a[id]) {
             id2++
         }
-        ranges.append(Float64(id2 - id))
+        ranges.append(id2 - id)
         id = id2
     }
-    var cnt = Vector<Float64>(ranges.toArray())
-    return 1.0 - sum(power(cnt, 3.0) - cnt) / (pow(Float64(size), 3.0) - Float64(size))
+    return Vector<Int64>(ranges.toArray())
 }
 
-public func kruskal<T>(a: Array<Vector<T>>): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
-    let alldata: Vector<T> = concat<T>(a)
+public func tiecorrect(a: Vector<Float64>): Float64 {
+    let cnt = repeatCounts(a).toFloat64()
+    let size = a.getSize()
+    return 1.0 - sum(power(cnt, 3.0) - cnt) / Float64(size * (size * size - 1))
+}
+
+public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
+    let alldata: Vector<T> = concat<T>(samples)
     let ranked: Vector<Float64> = rankdata<T>(alldata)
     let ties: Float64 = tiecorrect(ranked)
     var ssbn: Float64 = 0.0
     var totaln: Int64 = 0
-    for (i in 0..a.size()) {
+    let num_sample = samples.size()
+    for (i in 0..num_sample) {
         var cursum: Float64 = 0.0
-        for (j in totaln..totaln+a[i].getSize()) {
+        let cursize = samples[i].getSize()
+        for (j in totaln..totaln+cursize) {
             cursum += ranked[j]
         }
-        ssbn += cursum * cursum / Float64(a[i].getSize())
-        totaln += a[i].getSize()
+        ssbn += cursum * cursum / Float64(cursize)
+        totaln += cursize
     }
     var n: Float64 = Float64(totaln)
     var h: Float64 = 12.0 / (n * (n + 1.0)) * ssbn - 3.0 * (n + 1.0)
-    let df = a.size() - 1
+    let df = num_sample - 1
     h = h / ties
 
     return (h, 1.0 - chisqCDF(Float64(df), h))
@@ -117,6 +127,36 @@ public func ranksums<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-s
     let z = (s - expected) / sqrt(Float64(n1 * n2 * (n1 + n2 + 1)) / 12.0)
     let prob = norm_finish(z, alternative)
     return (z, prob)
+}
+
+public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
+    let k = samples.getRows()
+    if (k < 3) {
+        throw IllegalArgumentException("friedmanchisquare: must have at least 3 samples")
+    }
+    let n = samples.getCols()
+
+    let samplesT: Matrix<T> = samples.transpose()
+
+    // Collect all ranks in a matrix
+    var ranks = Matrix<Float64>(n, k)
+    for (i in 0..n) {
+        ranks[i] = rankdata<T>(samplesT[i])
+    }
+
+    // Compute tie correction
+    var ties: Float64 = 0.0
+    for (i in 0..n) {
+        let cnt = repeatCounts(ranks[i]).toFloat64()
+        ties += sum(power(cnt, 3.0) - cnt)
+    }
+    let c = 1.0 - ties / Float64(k * (k * k - 1) * n)
+
+    // Compute final result
+    let ssbn: Float64 = sum(power(sumCol(ranks), 2.0))
+    let chisq: Float64 = (12.0 / Float64(k * n * (k + 1)) * ssbn - Float64(3 * n * (k + 1))) / c
+    let prob = 1.0 - chisqCDF(Float64(k - 1), chisq)
+    return (chisq, prob)
 }
 
 public func testRankdata() {
@@ -147,18 +187,18 @@ public func testTieCorrect() {
 }
 
 public func testKruskal1() {
-    let a = [Vector<Int64>([1, 3, 5, 7, 9]),
-             Vector<Int64>([2, 4, 6, 8, 10])]
-    let (stat, prob) = kruskal(a)
+    let samples = [Vector<Int64>([1, 3, 5, 7, 9]),
+                   Vector<Int64>([2, 4, 6, 8, 10])]
+    let (stat, prob) = kruskal(samples)
     assertApproxEqual(stat, 0.2727272727272734, atol:1e-10)
     assertApproxEqual(prob, 0.6015081344405895, atol:1e-10)
 }
 
 public func testKruskal2() {
-    let a = [Vector<Int64>([1, 1, 1]),
-             Vector<Int64>([2, 2, 2]),
-             Vector<Int64>([2, 2])]
-    let (stat, prob) = kruskal(a)
+    let samples = [Vector<Int64>([1, 1, 1]),
+                   Vector<Int64>([2, 2, 2]),
+                   Vector<Int64>([2, 2])]
+    let (stat, prob) = kruskal(samples)
     assertApproxEqual(stat, 7.0, atol:1e-10)
     assertApproxEqual(prob, 0.0301973834223185, atol:1e-10)
 }
@@ -178,10 +218,20 @@ public func testRanksums() {
     assertApproxEqual(prob3, 1.0, atol:1e-10)
 }
 
+public func testFriedmanChisquare() {
+    let samples = Matrix<Int64>([
+        [1, 3, 5, 7, 9], [2, 4, 6, 8, 10], [1, 4, 7, 9, 10]
+    ])
+    var (chisq, prob) = friedmanchisquare(samples)
+    assertApproxEqual(chisq, 7.176470588235304, atol:1e-10)
+    assertApproxEqual(prob, 0.02764707635775853, atol:1e-10)
+}
+
 public func testRanktest() {
     testRankdata()
     testTieCorrect()
     testKruskal1()
     testKruskal2()
     testRanksums()
+    testFriedmanChisquare()
 }
