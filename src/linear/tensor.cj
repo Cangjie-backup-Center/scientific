@@ -833,11 +833,29 @@ public func rand(r: Random, size: Int64): Vector<Float64> {
     return x
 }
 
+public func rand(r: Random, size: Int64, lower: Float64, upper: Float64): Vector<Float64> {
+    let x = Vector<Float64>(size)
+    for (i in 0..size) {
+        x[i] = r.nextDouble() * (upper - lower) + lower
+    }
+    return x
+}
+
 public func rand(r: Random, rows: Int64, cols: Int64): Matrix<Float64> {
     let x = Matrix<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
             x[(i,j)] = r.nextDouble()
+        }
+    }
+    return x
+}
+
+public func rand(r: Random, rows: Int64, cols: Int64, lower: Float64, upper: Float64): Matrix<Float64> {
+    let x = Matrix<Float64>(rows, cols)
+    for (i in 0..rows) {
+        for (j in 0..cols) {
+            x[(i,j)] = r.nextDouble() * (upper - lower) + lower
         }
     }
     return x

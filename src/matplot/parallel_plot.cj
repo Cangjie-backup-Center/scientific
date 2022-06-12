@@ -97,14 +97,14 @@ func concat(left: Vector<Float64>, right: Vector<Float64>) {
 public func testParallelPlot1() {
     let x = Matrix<Float64>(3, 100)
     var r: Random = Random(0)
-    let x0_l = randn(r, 50, 78.0, 100.0)
-    let x0_r = randn(r, 50, 65.0, 91.0)
+    let x0_l = rand(r, 50, 78.0, 100.0)
+    let x0_r = rand(r, 50, 65.0, 91.0)
     x[0] = concat(x0_l, x0_r)
     let x1_l = Vector<Float64>(50, 1.0)
     let x1_r = Vector<Float64>(50, 0.0)
     x[1] = concat(x1_l, x1_r)
-    let x2_l = randn(r, 50, 122.0, 140.0)
-    let x2_r = randn(r, 50, 105.0, 131.0)
+    let x2_l = rand(r, 50, 122.0, 140.0)
+    let x2_r = rand(r, 50, 105.0, 131.0)
     x[2] = concat(x2_l, x2_r)
 
     let p: ParallelLines = parallelplot(x)
