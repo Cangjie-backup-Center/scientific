@@ -50,6 +50,8 @@ add_library(cjmat SHARED
     PlotTypes/DataDistribution/piewrapper.h
     PlotTypes/DataDistribution/parallelplotwrapper.cpp
     PlotTypes/DataDistribution/parallelplotwrapper.h
+    PlotTypes/DataDistribution/wordcloud.cpp
+    PlotTypes/DataDistribution/wordcloud.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)
