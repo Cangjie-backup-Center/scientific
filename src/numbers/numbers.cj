@@ -3,6 +3,8 @@ package numbers
 from std import math.abs as mabs
 from std import math.sqrt as msqrt
 from std import math.log as mlog
+from std import math.log2 as mlog2
+from std import math.log10 as mlog10
 from std import math.exp as mexp
 import utils.AssertionException
 import utils.assertEqual
@@ -130,6 +132,8 @@ public interface Float<T> <: Real<T> {
   static func sqrt(n: T): T
   static func power(base: T, exponent: T): T
   static func log(a: T): T
+  static func log2(a: T): T
+  static func log10(a: T): T
   static func exp(a: T): T
   operator func /(right: T): T
 }
@@ -144,6 +148,14 @@ public func power<T>(base: T, exponent: T): T where T <: Float<T> {
 
 public func log<T>(a: T): T where T <: Float<T> {
     return T.log(a)
+}
+
+public func log2<T>(a: T): T where T <: Float<T> {
+    return T.log2(a)
+}
+
+public func log10<T>(a: T): T where T <: Float<T> {
+    return T.log10(a)
 }
 
 public func exp<T>(a: T): T where T <: Float<T> {
@@ -177,6 +189,14 @@ extend Float16 <: Float<Float16> {
 
     public static func log(a: Float16): Float16 {
         return mlog(a)
+    }
+
+    public static func log2(a: Float16): Float16 {
+        return mlog2(a)
+    }
+    
+    public static func log10(a: Float16): Float16 {
+        return mlog10(a)
     }
 
     public static func exp(a: Float16): Float16 {
@@ -221,6 +241,14 @@ extend Float32 <: Float<Float32> {
         return mlog(a)
     }
 
+    public static func log2(a: Float32): Float32 {
+        return mlog2(a)
+    }
+
+    public static func log10(a: Float32): Float32 {
+        return mlog10(a)
+    }
+
     public static func exp(a: Float32): Float32 {
         return mexp(a)
     }
@@ -261,6 +289,14 @@ extend Float64 <: Float<Float64> {
 
     public static func log(a: Float64): Float64 {
         return mlog(a)
+    }
+
+    public static func log2(a: Float64): Float64 {
+        return mlog2(a)
+    }
+
+    public static func log10(a: Float64): Float64 {
+        return mlog10(a)
     }
 
     public static func exp(a: Float64): Float64 {

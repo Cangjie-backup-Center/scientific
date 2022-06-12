@@ -12,6 +12,7 @@ import numbers.Complex
 import numbers.sqrt
 import numbers.power
 import numbers.abs
+import numbers.log10
 import numbers.assertApproxEqual
 import stats.random.Random
 import stats.normal.normalSampleFloat64
@@ -830,7 +831,12 @@ public func linspace<T>(start: T, stop: T, num!:Int64 = 100): Vector<T> where T 
 
 public func logspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T <: Float<T> {
     var res = linspace<T>(start, stop, num: num)
-    return res.apply({x => power(T.fromFloat(10.0), x)})
+    return res.apply({x => power(T.fromInt(10), x)})
+}
+
+public func geomspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T <: Float<T> {
+    var res = linspace<T>(log10(start), log10(stop), num: num)
+    return res.apply({x => power(T.fromInt(10), x)})
 }
 
 public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
@@ -1145,6 +1151,16 @@ public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
     return b
 }
 
+public func testLogspace() {
+    var a1 = logspace<Float64>(-1.0, 2.0, num:4)
+    assertApproxEqual(a1, Vector([0.1, 1.0, 10.0, 100.0]))
+}
+
+public func testGeomspace() {
+    var a1 = geomspace<Float64>(0.1, 100.0, num:4)
+    assertApproxEqual(a1, Vector([0.1, 1.0, 10.0, 100.0]))
+}
+
 public func testDotProduct() {
     var a1 = Vector<Int64>([1, 2, 3, 4])
     var a2 = Vector<Int64>([2, 3, -1, 0])
@@ -1259,6 +1275,8 @@ public func testTensor() {
         [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
     ))
 
+    testLogspace()
+    testGeomspace()
     testDotProduct()
     testNorm()
     testSort()
