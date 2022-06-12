@@ -67,7 +67,7 @@ public func pinv(a: Matrix<Float64>) {
 }
 
 public func pinv2(a: Matrix<Float64>) {
-    pinv(a)
+    return pinv(a)
 }
 
 public func testPinv() {
