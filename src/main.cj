@@ -13,6 +13,7 @@ import stats.continuous.testExponential
 import stats.continuous.testLaplace
 import stats.continuous.testRayleigh
 import stats.continuous.testLognorm
+import stats.continuous.testT
 import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
 import stats.multivariate.testMatrixNorm
@@ -83,6 +84,7 @@ func runUnitTests() {
     testLaplace()
     testLognorm()
     testRayleigh()
+    testT()
 
     print("  + Test discrete distributions\n")
     testBinom()
