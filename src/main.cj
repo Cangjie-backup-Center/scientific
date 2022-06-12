@@ -15,6 +15,8 @@ import stats.continuous.testRayleigh
 import stats.continuous.testLognorm
 import stats.continuous.testT
 import stats.continuous.testF
+import stats.continuous.testAlpha
+import stats.continuous.testAnglit
 import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
 import stats.multivariate.testMatrixNorm
@@ -88,6 +90,8 @@ func runUnitTests() {
     testRayleigh()
     testT()
     testF()
+    testAlpha()
+    testAnglit()
 
     print("  + Test discrete distributions\n")
     testBinom()
