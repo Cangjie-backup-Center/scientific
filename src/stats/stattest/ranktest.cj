@@ -9,6 +9,7 @@ import linear.assertApproxEqual
 import linear.sorted
 import linear.concat
 import linear.rand
+import linear.abs
 import linear.sumCol
 import linear.Vector
 import linear.Matrix
@@ -78,7 +79,9 @@ public func repeatCounts(a: Vector<Float64>): Vector<Int64> {
         while (id2 < size && sorted_a[id2] == sorted_a[id]) {
             id2++
         }
-        ranges.append(id2 - id)
+        if (id2 - id > 1) {
+            ranges.append(id2 - id)
+        }
         id = id2
     }
     return Vector<Int64>(ranges.toArray())
@@ -159,6 +162,50 @@ public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64) where T
     return (chisq, prob)
 }
 
+/*
+ * Only the approximate mode is implemented, with wilcox method for
+ * dealing with zeros.
+ */
+public func wilcoxon<T>(d: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
+    where T <: Real<T> & Comparable<T> & Hashable {
+    // First, remove all zeros from d
+    let d2: Vector<T> = d.filter({x => x != T.fromInt(0)})
+    let r = rankdata<T>(abs<T>(d2))
+    var r_plus: Float64 = 0.0
+    var r_minus: Float64 = 0.0
+    let n = d2.getSize()
+    for (i in 0..n) {
+        if (d2[i] > T.fromInt(0)) {
+            r_plus += r[i]
+        } else {
+            r_minus += r[i]
+        }
+    }
+    var T: Float64
+    if (alternative == "two-sided") {
+        T = min(r_plus, r_minus)
+    } else {
+        T = r_plus
+    }
+
+    let mn = Float64(n * (n + 1)) * 0.25
+    var se = Float64(n * (n + 1) * (2 * n + 1))
+
+    let cnt = repeatCounts(r).toFloat64()
+    if (cnt.getSize() > 0) {
+        se -= 0.5 * sum(power(cnt, 3.0) - cnt)
+    }
+    se = sqrt(se / 24.0)
+    let z = (T - mn) / se
+    let prob = norm_finish(z, alternative)
+    return (T, prob)
+}
+
+public func wilcoxon<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
+    where T <: Real<T> & Comparable<T> & Hashable {
+    return wilcoxon<T>(x - y, alternative:alternative)
+}
+
 public func testRankdata() {
     let a1 = Vector<Int64>([0, 2, 3, 2])
     let r1 = rankdata(a1)
@@ -227,6 +274,56 @@ public func testFriedmanChisquare() {
     assertApproxEqual(prob, 0.02764707635775853, atol:1e-10)
 }
 
+public func testWilcoxon() {
+    let d = Vector<Int64>([
+        6, 8, 14, 16, 23, 24, 28, 29, 41, -48, 49, 56, 60, -67, 75
+    ])
+    var (T, prob) = wilcoxon(d)
+    assertApproxEqual(T, 24.0, atol:1e-10)
+    assertApproxEqual(prob, 0.0408881, atol:1e-6)
+
+    var (T2, prob2) = wilcoxon(d, alternative:"greater")
+    assertApproxEqual(T2, 96.0, atol:1e-10)
+    assertApproxEqual(prob2, 0.0204441, atol:1e-6)
+
+    var (T3, prob3) = wilcoxon(d, alternative:"less")
+    assertApproxEqual(T3, 96.0, atol:1e-10)
+    assertApproxEqual(prob3, 0.9795559, atol:1e-6)
+}
+
+public func testWilcoxon2() {
+    let d = Vector<Int64>([
+        4, 2, 4, 0, -4, -6, -3, -3, 0, -3, -7
+    ])
+    var (T, prob) = wilcoxon(d)
+    assertApproxEqual(T, 13.0, atol:1e-10)
+    assertApproxEqual(prob, 0.2570274, atol:1e-6)
+
+    var (T2, prob2) = wilcoxon(d, alternative:"greater")
+    assertApproxEqual(T2, 13.0, atol:1e-10)
+    assertApproxEqual(prob2, 0.8714863, atol:1e-6)
+
+    var (T3, prob3) = wilcoxon(d, alternative:"less")
+    assertApproxEqual(T3, 13.0, atol:1e-10)
+    assertApproxEqual(prob3, 0.1285137, atol:1e-6)
+}
+
+public func testWilcoxon3() {
+    let x = Vector<Int64>([1, 6, 3, 5, 9, 11, 8])
+    let y = Vector<Int64>([4, 7, 3, 6, 9, 14, 10])
+    var (T, prob) = wilcoxon(x, y)
+    assertApproxEqual(T, 0.0, atol:1e-10)
+    assertApproxEqual(prob, 0.0412268, atol:1e-6)
+
+    var (T2, prob2) = wilcoxon(x, y, alternative:"greater")
+    assertApproxEqual(T2, 0.0, atol:1e-10)
+    assertApproxEqual(prob2, 0.9793866, atol:1e-6)
+
+    var (T3, prob3) = wilcoxon(x, y, alternative:"less")
+    assertApproxEqual(T3, 0.0, atol:1e-10)
+    assertApproxEqual(prob3, 0.0206134, atol:1e-6)
+}
+
 public func testRanktest() {
     testRankdata()
     testTieCorrect()
@@ -234,4 +331,7 @@ public func testRanktest() {
     testKruskal2()
     testRanksums()
     testFriedmanChisquare()
+    testWilcoxon()
+    testWilcoxon2()
+    testWilcoxon3()
 }

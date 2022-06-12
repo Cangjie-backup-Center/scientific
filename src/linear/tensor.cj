@@ -11,6 +11,7 @@ import numbers.Float
 import numbers.Complex
 import numbers.sqrt
 import numbers.power
+import numbers.abs
 import numbers.assertApproxEqual
 import stats.random.Random
 import stats.normal.normalSampleFloat64
@@ -191,6 +192,20 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
+     * Filter by condition.
+     */
+    public func filter(f: (T) -> Bool): Vector<T> {
+        var a = ArrayList<T>()
+        var size = this.getSize()
+        for (i in 0..size) {
+            if (f(this[i])) {
+                a.append(this[i])
+            }
+        }
+        return Vector<T>(a.toArray())
+    }
+
+    /*
      * Add two vectors element-wise.
      */
     public operator func +(a: Vector<T>): Vector<T> {
@@ -351,6 +366,11 @@ extend Vector<T> where T <: Real<T> {
         }
         return res
     }
+}
+
+public func abs<T>(x: Vector<T>): Vector<T> where T <: Real<T> {
+    let size = x.getSize()
+    return Vector<T>(size, {i => abs(x[i])})
 }
 
 public func power<T>(base: Vector<T>, exp: T): Vector<T> where T <: Float<T> {
