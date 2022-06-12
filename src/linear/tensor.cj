@@ -68,6 +68,10 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         this.dims = [0]
     }
 
+    public init(ptr: CPointer<T>) {
+        this.ptr = ptr
+    }
+
     /*
      * Constructor from length of vector.
      */

@@ -13,6 +13,12 @@ char** c_tokenize(char* text);
 
 int64_t c_tokenize_sz(char* text);
 
+char** c_wordcount_tokens(char* text, char** black_list, size_t len);
+
+int64_t c_wordcount_sz(char* text, char** black_list, size_t len);
+
+size_t* c_wordcount_count(char* text, char** black_list, size_t len);
+
 #ifdef __cplusplus
 }
 #endif

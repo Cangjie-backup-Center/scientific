@@ -33,6 +33,25 @@ public func tokenize(text: String): Array<String> {
     return res.toArray()
 }
 
+// public func wordcount(text: String, black_list: Array<String>) {
+//     let size = black_list.size()
+//     var a = unsafe { malloc(UIntNative(8 * size)) }
+//     var b_list_ptr = CPointer<CString>(a)
+//     for (i in 0..size) {
+//         unsafe { b_list_ptr.write(i, CString(black_list[i])) }
+//     }
+
+//     let tokens = unsafe{ c_wordcount_tokens(CString(text), b_list_ptr, size) }
+//     let tokens_arrlst = ArrayList<String>()
+//     let nums = unsafe{ c_wordcount_sz(CString(text), b_list_ptr, size) }
+//     for (i in 0..nums) {
+//         tokens_arrlst.append(unsafe{tokens.read(i)}.toString())
+//     }
+//     let tokens_arr = tokens_arrlst.toArray()
+//     let count = Vector<Int64>(unsafe{ c_wordcount_count(CString(text), b_list_ptr, size) })
+//     return (tokens_arr, count)
+// }
+
 public func testWordCloud1() {
     let path = "./tests/imgs/wordcloud/shakespeare_sonnets.txt"
     var fs: FileStream = FileStream(path)
