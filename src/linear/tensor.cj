@@ -825,6 +825,38 @@ public func sortedDescending<T>(v: Vector<T>, stable!:Bool = false): Vector<T> w
     return Vector<T>(a)
 }
 
+public func concat<T>(left: Vector<T>, right: Vector<T>): Vector<T> where T <: Number<T> {
+    let lsz = left.getSize()
+    let rsz = right.getSize()
+    let sz = lsz + rsz
+    let x = Vector<T>(sz)
+    for (i in 0..sz) {
+        if (i < lsz) {
+            x[i] = left[i]
+        }
+        else {
+            x[i] = right[i-lsz]
+        }
+    }
+    return x
+}
+
+public func concat<T>(a: Array<Vector<T>>): Vector<T> where T <: Number<T> {
+    var size: Int64 = 0
+    for (i in 0..a.size()) {
+        size += a[i].getSize()
+    }
+    var res = Vector<T>(size)
+    var pos: Int64 = 0
+    for (i in 0..a.size()) {
+        for (j in 0..a[i].getSize()) {
+            res[pos] = a[i][j]
+            pos++
+        }
+    }
+    return res
+}
+
 public func rand(r: Random, size: Int64): Vector<Float64> {
     let x = Vector<Float64>(size)
     for (i in 0..size) {

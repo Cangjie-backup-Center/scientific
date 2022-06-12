@@ -8,6 +8,7 @@ import numbers.Number
 import linear.Vector
 import linear.Matrix
 import linear.randn
+import linear.concat
 
 foreign func c_parallelplot(x: CPointer<Float64>, x_row: Int64, x_col: Int64): CPointer<Unit>
 foreign func c_parallelplot_color(x: CPointer<Float64>, x_row: Int64, x_col: Int64,
@@ -78,34 +79,12 @@ public class ParallelLines {
     }
 }
 
-func concat(left: Vector<Float64>, right: Vector<Float64>) {
-    let lsz = left.getSize()
-    let rsz = right.getSize()
-    let sz = lsz + rsz
-    let x = Vector<Float64>(sz)
-    for (i in 0..sz) {
-        if (i < lsz) {
-            x[i] = left[i]
-        }
-        else {
-            x[i] = right[i-lsz]
-        }
-    }
-    return x
-}
-
 public func testParallelPlot1() {
     let x = Matrix<Float64>(3, 100)
     var r: Random = Random(0)
-    let x0_l = rand(r, 50, 78.0, 100.0)
-    let x0_r = rand(r, 50, 65.0, 91.0)
-    x[0] = concat(x0_l, x0_r)
-    let x1_l = Vector<Float64>(50, 1.0)
-    let x1_r = Vector<Float64>(50, 0.0)
-    x[1] = concat(x1_l, x1_r)
-    let x2_l = rand(r, 50, 122.0, 140.0)
-    let x2_r = rand(r, 50, 105.0, 131.0)
-    x[2] = concat(x2_l, x2_r)
+    x[0] = concat(rand(r, 50, 78.0, 100.0), rand(r, 50, 65.0, 91.0))
+    x[1] = concat(Vector<Float64>(50, 1.0), Vector<Float64>(50, 0.0))
+    x[2] = concat(rand(r, 50, 122.0, 140.0), rand(r, 50, 105.0, 131.0))
 
     let p: ParallelLines = parallelplot(x)
 
@@ -121,20 +100,11 @@ public func testParallelPlot1() {
 public func testParallelPlot2() {
     let x = Matrix<Float64>(4, 100)
     var r: Random = Random(0)
-    let x0_l = rand(r, 50, 78.0, 200.0)
-    let x0_r = rand(r, 50, 65.0, 91.0)
-    x[0] = concat(x0_l, x0_r)
-    let x1_l = Vector<Float64>(50, 1.0)
-    let x1_r = Vector<Float64>(50, 0.0)
-    x[1] = concat(x1_l, x1_r)
-    let x2_l = rand(r, 50, 122.0, 140.0)
-    let x2_r = rand(r, 50, 105.0, 131.0)
-    x[2] = concat(x2_l, x2_r)
-    let x3_l = Vector<Float64>(25, 3.0)
-    let x3_m = Vector<Float64>(50, 1.0)
-    let x3_r = Vector<Float64>(25, 2.0)
-    let x3_ll = concat(x3_l, x3_m)
-    x[3] = concat(x3_ll, x3_r)
+    x[0] = concat(rand(r, 50, 78.0, 200.0), rand(r, 50, 65.0, 91.0))
+    x[1] = concat(Vector<Float64>(50, 1.0), Vector<Float64>(50, 0.0))
+    x[2] = concat(rand(r, 50, 122.0, 140.0), rand(r, 50, 105.0, 131.0))
+    x[3] = concat([Vector<Float64>(25, 3.0), Vector<Float64>(50, 1.0),
+                   Vector<Float64>(25, 2.0)])
 
     let p: ParallelLines = parallelplot(x, x[3])
 

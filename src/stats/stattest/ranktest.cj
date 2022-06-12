@@ -7,7 +7,8 @@ from std import collection.*
 import numbers.Real
 import linear.assertApproxEqual
 import linear.sorted
-
+import linear.concat
+import stats.continuous.chisqCDF
 
 public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float64> where T <: Real<T> & Comparable<T> & Hashable {
     let size = a.getSize()
@@ -78,6 +79,28 @@ public func tiecorrect(a: Vector<Float64>): Float64 {
     return 1.0 - sum(power(cnt, 3.0) - cnt) / (pow(Float64(size), 3.0) - Float64(size))
 }
 
+public func kruskal<T>(a: Array<Vector<T>>): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
+    let alldata: Vector<T> = concat<T>(a)
+    let ranked: Vector<Float64> = rankdata<T>(alldata)
+    let ties: Float64 = tiecorrect(ranked)
+    var ssbn: Float64 = 0.0
+    var totaln: Int64 = 0
+    for (i in 0..a.size()) {
+        var cursum: Float64 = 0.0
+        for (j in totaln..totaln+a[i].getSize()) {
+            cursum += ranked[j]
+        }
+        ssbn += cursum * cursum / Float64(a[i].getSize())
+        totaln += a[i].getSize()
+    }
+    var n: Float64 = Float64(totaln)
+    var h: Float64 = 12.0 / (n * (n + 1.0)) * ssbn - 3.0 * (n + 1.0)
+    let df = a.size() - 1
+    h = h / ties
+
+    return (h, 1.0 - chisqCDF(Float64(df), h))
+}
+
 public func testRankdata() {
     let a1 = Vector<Int64>([0, 2, 3, 2])
     let r1 = rankdata(a1)
@@ -105,7 +128,26 @@ public func testTieCorrect() {
     assertApproxEqual(tiecorrect(r2), 0.9833333333333333, atol:1e-10)
 }
 
+public func testKruskal1() {
+    let a = [Vector<Int64>([1, 3, 5, 7, 9]),
+             Vector<Int64>([2, 4, 6, 8, 10])]
+    let (stat, prob) = kruskal(a)
+    assertApproxEqual(stat, 0.2727272727272734, atol:1e-10)
+    assertApproxEqual(prob, 0.6015081344405895, atol:1e-10)
+}
+
+public func testKruskal2() {
+    let a = [Vector<Int64>([1, 1, 1]),
+             Vector<Int64>([2, 2, 2]),
+             Vector<Int64>([2, 2])]
+    let (stat, prob) = kruskal(a)
+    assertApproxEqual(stat, 7.0, atol:1e-10)
+    assertApproxEqual(prob, 0.0301973834223185, atol:1e-10)
+}
+
 public func testRanktest() {
     testRankdata()
     testTieCorrect()
+    testKruskal1()
+    testKruskal2()
 }
