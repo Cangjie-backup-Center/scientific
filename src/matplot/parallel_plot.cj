@@ -112,9 +112,8 @@ public func testParallelPlot1() {
     xticks(Vector<Float64>([1.0, 2.0, 3.0]))
     xticklabels(["f_1", "f_2", "f_3"])
 
-    let axis: Array<AxisType> = p.axis()
-    axis[1].tick_values(Vector<Float64>([0.0, 1.0]))
-    axis[1].ticklabels(["false", "true"])
+    p.axis()[1].tick_values(Vector<Float64>([0.0, 1.0]))
+    p.axis()[1].ticklabels(["false", "true"])
     save("./tests/imgs/parallel_plot/parallel_plot1.svg", "svg")
     clear()
 }
@@ -122,14 +121,14 @@ public func testParallelPlot1() {
 public func testParallelPlot2() {
     let x = Matrix<Float64>(4, 100)
     var r: Random = Random(0)
-    let x0_l = randn(r, 50, 78.0, 200.0)
-    let x0_r = randn(r, 50, 65.0, 91.0)
+    let x0_l = rand(r, 50, 78.0, 200.0)
+    let x0_r = rand(r, 50, 65.0, 91.0)
     x[0] = concat(x0_l, x0_r)
     let x1_l = Vector<Float64>(50, 1.0)
     let x1_r = Vector<Float64>(50, 0.0)
     x[1] = concat(x1_l, x1_r)
-    let x2_l = randn(r, 50, 122.0, 140.0)
-    let x2_r = randn(r, 50, 105.0, 131.0)
+    let x2_l = rand(r, 50, 122.0, 140.0)
+    let x2_r = rand(r, 50, 105.0, 131.0)
     x[2] = concat(x2_l, x2_r)
     let x3_l = Vector<Float64>(25, 3.0)
     let x3_m = Vector<Float64>(50, 1.0)
@@ -137,7 +136,16 @@ public func testParallelPlot2() {
     let x3_ll = concat(x3_l, x3_m)
     x[3] = concat(x3_ll, x3_r)
 
-    parallelplot(x, x[3])
+    let p: ParallelLines = parallelplot(x, x[3])
+
+    xticks(Vector<Float64>([1.0, 2.0, 3.0, 4.0]))
+    xticklabels(["f_1", "f_2", "f_3", "f_4"])
+
+    p.axis()[1].tick_values(Vector<Float64>([0.0, 1.0]))
+    p.axis()[1].ticklabels(["false", "true"])
+
+    p.axis()[3].tick_values(Vector<Float64>([1.0, 2.0, 3.0]))
+    p.axis()[3].ticklabels(["low", "medium", "high"])
     save("./tests/imgs/parallel_plot/parallel_plot2.svg", "svg")
     clear()
 }

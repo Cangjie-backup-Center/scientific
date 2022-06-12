@@ -51,23 +51,23 @@
 <g fill="none" color="black" stroke="rgb(255, 255, 255)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M127.0,373.8  '/>	<g transform="translate(127.0,392.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" >x1</tspan></text>
+	<path stroke='rgb(  0,   0,   0)'  d='M127.0,373.8 L127.0,368.2  '/>	<g transform="translate(127.0,392.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >f</tspan><tspan font-family="Helvetica"  font-size="8.0" dy="3.00px">1</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M235.5,373.8  '/>	<g transform="translate(235.5,392.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" >x2</tspan></text>
+	<path stroke='rgb(  0,   0,   0)'  d='M235.5,373.8 L235.5,368.2  '/>	<g transform="translate(235.5,392.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >f</tspan><tspan font-family="Helvetica"  font-size="8.0" dy="3.00px">2</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M344.0,373.8  '/>	<g transform="translate(344.0,392.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" >x3</tspan></text>
+	<path stroke='rgb(  0,   0,   0)'  d='M344.0,373.8 L344.0,368.2  '/>	<g transform="translate(344.0,392.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >f</tspan><tspan font-family="Helvetica"  font-size="8.0" dy="3.00px">3</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M452.5,373.8  '/>	<g transform="translate(452.5,392.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" >x4</tspan></text>
+	<path stroke='rgb(  0,   0,   0)'  d='M452.5,373.8 L452.5,368.2  '/>	<g transform="translate(452.5,392.1)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >f</tspan><tspan font-family="Helvetica"  font-size="8.0" dy="3.00px">4</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
@@ -76,128 +76,123 @@
 </g>
 	<g id="gnuplot_plot_1a" ><title>'-'</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(255, 127,   0)'  d='M127.0,193.2 L235.5,42.1 L344.0,194.1 L452.5,42.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,152.4 L235.5,44.1 L344.0,266.3 L452.5,42.6  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,182.3 L235.5,42.0 L344.0,190.6 L452.5,41.8  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,190.5 L235.5,41.4 L344.0,118.6 L452.5,46.7  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,218.0 L235.5,42.4 L344.0,268.7 L452.5,41.5 M127.0,172.2 L235.5,44.2 L344.0,216.4 L452.5,43.7
-		 '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,213.8 L235.5,43.2 L344.0,214.4 L452.5,43.0  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,100.9 L235.5,43.0 L344.0,219.5 L452.5,43.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,54.6 L235.5,43.7 L344.0,269.9 L452.5,46.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,222.7 L235.5,44.4 L344.0,126.0 L452.5,45.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,129.7 L235.5,44.0 L344.0,228.8 L452.5,45.8  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,194.2 L235.5,41.5 L344.0,167.4 L452.5,46.1  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,188.2 L235.5,41.8 L344.0,192.7 L452.5,42.5  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,91.4 L235.5,45.2 L344.0,258.2 L452.5,45.1  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,313.6 L235.5,44.1 L344.0,175.1 L452.5,41.7  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,308.7 L235.5,42.5 L344.0,240.6 L452.5,41.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,359.6 L235.5,41.7 L344.0,153.3 L452.5,42.4 M127.0,125.4 L235.5,42.4 L344.0,218.0 L452.5,43.7
-		 '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,134.8 L235.5,42.9 L344.0,155.6 L452.5,41.5  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,117.8 L235.5,41.8 L344.0,200.7 L452.5,42.8  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,41.3 L235.5,45.1 L344.0,191.8 L452.5,49.1  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,139.0 L235.5,42.7 L344.0,234.2 L452.5,45.9  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,215.5 L235.5,47.5 L344.0,121.1 L452.5,41.7  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,139.8 L235.5,44.4 L344.0,202.3 L452.5,42.5  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,294.4 L235.5,42.0 L344.0,241.0 L452.5,43.9  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,174.5 L235.5,41.5 L344.0,208.1 L452.5,363.1  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,283.1 L235.5,46.9 L344.0,347.7 L452.5,357.8  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,77.6 L235.5,43.0 L344.0,260.7 L452.5,362.3 M127.0,192.4 L235.5,42.4 L344.0,206.8 L452.5,362.5
-		M127.0,214.5 L235.5,44.3 L344.0,257.5 L452.5,355.4 M127.0,250.1 L235.5,45.0 L344.0,211.6 L452.5,364.0
-		M127.0,143.1 L235.5,41.6 L344.0,243.0 L452.5,361.7 M127.0,208.7 L235.5,45.9 L344.0,291.1 L452.5,360.1
-		M127.0,181.2 L235.5,41.5 L344.0,259.5 L452.5,363.4  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,360.9 L235.5,42.0 L344.0,216.1 L452.5,363.8  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,178.4 L235.5,41.5 L344.0,218.2 L452.5,363.0 M127.0,174.1 L235.5,42.7 L344.0,215.7 L452.5,363.7
-		M127.0,174.7 L235.5,42.7 L344.0,203.1 L452.5,361.9 M127.0,78.3 L235.5,45.5 L344.0,203.2 L452.5,363.7
-		M127.0,163.7 L235.5,47.1 L344.0,241.0 L452.5,363.4 M127.0,229.5 L235.5,42.9 L344.0,145.7 L452.5,362.1
-		M127.0,216.0 L235.5,44.1 L344.0,256.8 L452.5,363.2  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,162.4 L235.5,41.8 L344.0,233.8 L452.5,363.9  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,322.2 L235.5,41.4 L344.0,151.3 L452.5,362.5 M127.0,165.6 L235.5,43.1 L344.0,174.6 L452.5,359.3
-		M127.0,165.8 L235.5,44.5 L344.0,193.2 L452.5,363.5 M127.0,263.5 L235.5,42.5 L344.0,307.6 L452.5,364.1
-		M127.0,289.9 L235.5,45.8 L344.0,148.5 L452.5,361.4 M127.0,236.3 L235.5,41.4 L344.0,190.0 L452.5,364.0
-		M127.0,222.8 L235.5,47.3 L344.0,44.1 L452.5,359.5  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,196.1 L235.5,358.4 L344.0,290.7 L452.5,360.0  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,215.9 L235.5,362.4 L344.0,170.8 L452.5,361.9 M127.0,120.9 L235.5,363.9 L344.0,287.5 L452.5,363.8
-		M127.0,252.2 L235.5,363.3 L344.0,219.0 L452.5,359.4 M127.0,234.9 L235.5,363.4 L344.0,300.1 L452.5,363.7
-		M127.0,242.8 L235.5,363.0 L344.0,181.8 L452.5,360.7 M127.0,193.1 L235.5,364.1 L344.0,184.6 L452.5,363.4
-		M127.0,231.5 L235.5,361.3 L344.0,229.5 L452.5,360.8  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,200.6 L235.5,362.1 L344.0,250.5 L452.5,357.7  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,225.0 L235.5,362.9 L344.0,318.5 L452.5,362.9 M127.0,238.9 L235.5,360.7 L344.0,205.7 L452.5,362.2
-		M127.0,245.2 L235.5,363.2 L344.0,245.1 L452.5,361.8 M127.0,192.8 L235.5,362.2 L344.0,204.5 L452.5,362.9
-		M127.0,241.8 L235.5,361.7 L344.0,171.0 L452.5,362.1 M127.0,241.6 L235.5,361.4 L344.0,124.8 L452.5,362.9
-		M127.0,214.8 L235.5,363.6 L344.0,175.8 L452.5,362.1  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,175.2 L235.5,363.1 L344.0,358.8 L452.5,363.8  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,251.2 L235.5,362.7 L344.0,253.1 L452.5,362.0 M127.0,167.3 L235.5,363.0 L344.0,201.5 L452.5,360.7
-		M127.0,255.3 L235.5,361.7 L344.0,289.2 L452.5,362.4 M127.0,133.2 L235.5,360.7 L344.0,231.8 L452.5,358.4
-		M127.0,210.4 L235.5,356.1 L344.0,325.4 L452.5,358.9 M127.0,128.6 L235.5,362.7 L344.0,280.8 L452.5,358.4
-		M127.0,193.5 L235.5,362.2 L344.0,351.1 L452.5,361.1  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,182.7 L235.5,352.1 L344.0,180.7 L452.5,362.1  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,269.9 L235.5,364.0 L344.0,276.3 L452.5,202.6  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,223.4 L235.5,363.5 L344.0,255.5 L452.5,204.1  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,252.7 L235.5,363.6 L344.0,155.3 L452.5,197.8  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,221.5 L235.5,363.8 L344.0,203.9 L452.5,202.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,251.5 L235.5,362.7 L344.0,343.1 L452.5,202.0  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,220.8 L235.5,357.8 L344.0,291.3 L452.5,207.5  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,211.3 L235.5,363.2 L344.0,219.4 L452.5,204.9 M127.0,264.1 L235.5,356.8 L344.0,227.5 L452.5,201.9
-		M127.0,190.1 L235.5,361.4 L344.0,279.3 L452.5,201.0  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,197.6 L235.5,362.6 L344.0,146.3 L452.5,206.9  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,236.1 L235.5,362.3 L344.0,217.7 L452.5,206.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,207.4 L235.5,363.1 L344.0,229.9 L452.5,202.2  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,257.7 L235.5,359.3 L344.0,218.9 L452.5,198.0  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,202.5 L235.5,356.9 L344.0,198.5 L452.5,201.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,154.4 L235.5,362.0 L344.0,269.8 L452.5,201.2 M127.0,224.5 L235.5,363.5 L344.0,249.3 L452.5,202.0
-		M127.0,183.1 L235.5,363.3 L344.0,280.8 L452.5,200.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,250.3 L235.5,362.1 L344.0,284.7 L452.5,203.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,192.2 L235.5,364.1 L344.0,145.4 L452.5,203.0  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,226.7 L235.5,362.9 L344.0,199.2 L452.5,204.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,238.4 L235.5,363.3 L344.0,232.7 L452.5,198.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,198.5 L235.5,362.5 L344.0,276.9 L452.5,202.9  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,287.1 L235.5,363.5 L344.0,269.0 L452.5,201.8 M127.0,166.8 L235.5,363.7 L344.0,325.7 L452.5,194.3
-		M127.0,300.1 L235.5,363.8 L344.0,242.0 L452.5,202.9  '/></g>
+	<path stroke='rgb(255, 127,   0)'  d='M127.0,170.4 L235.5,47.5 L344.0,87.5 L452.5,44.8  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,117.7 L235.5,43.8 L344.0,161.5 L452.5,45.2  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,149.9 L235.5,42.3 L344.0,88.5 L452.5,48.5  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,173.9 L235.5,43.4 L344.0,51.7 L452.5,44.6 M127.0,206.6 L235.5,42.2 L344.0,163.8 L452.5,44.9
+		 '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,137.9 L235.5,41.3 L344.0,110.6 L452.5,41.6  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,198.9 L235.5,43.6 L344.0,109.0 L452.5,42.9  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,66.9 L235.5,44.2 L344.0,110.4 L452.5,43.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,41.4 L235.5,45.8 L344.0,174.7 L452.5,43.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,220.5 L235.5,42.0 L344.0,50.6 L452.5,42.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,90.7 L235.5,41.3 L344.0,137.5 L452.5,45.2  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,175.6 L235.5,47.3 L344.0,65.1 L452.5,44.4  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,160.9 L235.5,41.5 L344.0,91.4 L452.5,41.9  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,62.5 L235.5,43.4 L344.0,161.5 L452.5,49.4 M127.0,310.1 L235.5,44.6 L344.0,71.5 L452.5,44.9
+		M127.0,308.8 L235.5,44.8 L344.0,144.4 L452.5,42.4  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,321.3 L235.5,42.5 L344.0,65.1 L452.5,44.3  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,89.3 L235.5,47.8 L344.0,108.0 L452.5,42.9 M127.0,105.3 L235.5,41.5 L344.0,61.9 L452.5,48.1
+		M127.0,71.2 L235.5,41.7 L344.0,98.1 L452.5,43.4 M127.0,44.6 L235.5,43.3 L344.0,83.9 L452.5,43.1
+		 '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,102.7 L235.5,49.5 L344.0,127.2 L452.5,41.5  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,197.4 L235.5,45.2 L344.0,54.9 L452.5,48.5  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,97.5 L235.5,45.3 L344.0,103.7 L452.5,42.4  '/>	<path stroke='rgb(255, 127,   0)'  d='M127.0,296.0 L235.5,45.3 L344.0,142.0 L452.5,43.7  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,143.6 L235.5,45.4 L344.0,105.3 L452.5,363.0  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,287.6 L235.5,45.6 L344.0,201.3 L452.5,361.9  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,51.4 L235.5,45.7 L344.0,156.6 L452.5,362.7 M127.0,174.5 L235.5,42.3 L344.0,93.8 L452.5,364.0
+		M127.0,209.4 L235.5,48.6 L344.0,160.2 L452.5,359.0 M127.0,248.4 L235.5,42.0 L344.0,104.0 L452.5,361.2
+		M127.0,100.7 L235.5,42.8 L344.0,131.8 L452.5,358.3 M127.0,193.8 L235.5,43.9 L344.0,185.8 L452.5,359.8
+		M127.0,160.8 L235.5,42.9 L344.0,161.0 L452.5,363.5  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,325.9 L235.5,42.9 L344.0,112.7 L452.5,359.9  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,144.2 L235.5,44.3 L344.0,112.0 L452.5,364.0 M127.0,149.7 L235.5,41.3 L344.0,114.4 L452.5,363.2
+		M127.0,152.6 L235.5,41.5 L344.0,100.1 L452.5,361.0 M127.0,49.5 L235.5,44.5 L344.0,96.0 L452.5,363.5
+		M127.0,132.1 L235.5,43.2 L344.0,134.5 L452.5,360.4 M127.0,226.7 L235.5,45.7 L344.0,58.5 L452.5,361.7
+		M127.0,199.5 L235.5,45.0 L344.0,147.1 L452.5,362.7  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,124.4 L235.5,45.3 L344.0,139.0 L452.5,363.5  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,314.9 L235.5,43.6 L344.0,58.8 L452.5,363.3 M127.0,134.8 L235.5,42.3 L344.0,73.3 L452.5,363.6
+		 '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,132.8 L235.5,43.1 L344.0,93.8 L452.5,363.5 M127.0,275.3 L235.5,44.7 L344.0,199.3 L452.5,358.6
+		M127.0,291.8 L235.5,41.5 L344.0,53.8 L452.5,359.5 M127.0,237.1 L235.5,41.5 L344.0,86.0 L452.5,359.0
+		M127.0,218.1 L235.5,42.1 L344.0,43.4 L452.5,362.6  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,327.6 L235.5,358.2 L344.0,332.3 L452.5,363.7  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,337.1 L235.5,363.1 L344.0,159.8 L452.5,363.3 M127.0,301.9 L235.5,361.9 L344.0,335.9 L452.5,363.0
+		M127.0,360.3 L235.5,363.2 L344.0,213.7 L452.5,355.7 M127.0,349.6 L235.5,361.1 L344.0,335.2 L452.5,360.1
+		M127.0,357.7 L235.5,351.8 L344.0,157.3 L452.5,363.0 M127.0,329.2 L235.5,361.2 L344.0,166.0 L452.5,363.7
+		M127.0,347.7 L235.5,363.2 L344.0,226.7 L452.5,361.1  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,336.9 L235.5,362.9 L344.0,269.1 L452.5,361.3  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,344.7 L235.5,361.9 L344.0,356.6 L452.5,362.5 M127.0,352.7 L235.5,361.5 L344.0,198.5 L452.5,361.1
+		M127.0,355.8 L235.5,363.6 L344.0,257.8 L452.5,361.0 M127.0,322.4 L235.5,362.0 L344.0,194.7 L452.5,363.6
+		M127.0,348.8 L235.5,358.9 L344.0,158.0 L452.5,358.7 M127.0,350.5 L235.5,361.1 L344.0,132.9 L452.5,358.7
+		M127.0,336.5 L235.5,362.9 L344.0,162.4 L452.5,363.0  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,314.4 L235.5,361.7 L344.0,361.7 L452.5,361.0  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,357.0 L235.5,361.1 L344.0,284.2 L452.5,361.5 M127.0,307.0 L235.5,360.0 L344.0,191.3 L452.5,363.5
+		M127.0,362.1 L235.5,363.8 L344.0,324.3 L452.5,358.8 M127.0,307.2 L235.5,360.2 L344.0,236.6 L452.5,362.5
+		M127.0,331.1 L235.5,362.6 L344.0,350.5 L452.5,359.7 M127.0,306.1 L235.5,363.8 L344.0,322.0 L452.5,360.5
+		M127.0,322.5 L235.5,358.3 L344.0,362.4 L452.5,364.0  '/>	<path stroke='rgb(166, 206, 227)'  d='M127.0,313.5 L235.5,363.9 L344.0,179.1 L452.5,361.9  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,361.2 L235.5,359.6 L344.0,311.5 L452.5,202.4  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,346.5 L235.5,361.0 L344.0,280.7 L452.5,208.5  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,354.5 L235.5,361.0 L344.0,143.5 L452.5,201.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,343.4 L235.5,359.0 L344.0,195.9 L452.5,203.4  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,360.3 L235.5,361.0 L344.0,358.4 L452.5,205.9  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,339.1 L235.5,363.3 L344.0,329.3 L452.5,199.8  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,339.7 L235.5,359.5 L344.0,209.2 L452.5,204.7 M127.0,359.4 L235.5,361.7 L344.0,227.2 L452.5,201.1
+		M127.0,320.9 L235.5,362.8 L344.0,313.6 L452.5,203.4  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,317.7 L235.5,359.1 L344.0,136.6 L452.5,205.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,343.0 L235.5,362.5 L344.0,216.1 L452.5,203.7  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,330.8 L235.5,358.0 L344.0,235.4 L452.5,202.6  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,359.7 L235.5,363.5 L344.0,220.7 L452.5,207.4  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,328.1 L235.5,362.8 L344.0,192.4 L452.5,203.8  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,307.5 L235.5,358.5 L344.0,286.0 L452.5,204.7 M127.0,344.5 L235.5,364.1 L344.0,274.7 L452.5,203.9
+		M127.0,322.2 L235.5,363.0 L344.0,317.8 L452.5,204.2  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,357.8 L235.5,360.2 L344.0,321.7 L452.5,201.2  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,316.1 L235.5,360.9 L344.0,138.1 L452.5,195.8  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,342.6 L235.5,363.6 L344.0,195.3 L452.5,197.2  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,351.3 L235.5,362.3 L344.0,245.9 L452.5,203.5  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,325.8 L235.5,360.7 L344.0,308.9 L452.5,202.8  '/>	<path stroke='rgb(151, 157,  98)'  d='M127.0,361.2 L235.5,359.7 L344.0,307.0 L452.5,198.5 M127.0,308.3 L235.5,357.4 L344.0,347.8 L452.5,201.7
+		M127.0,362.2 L235.5,364.0 L344.0,268.2 L452.5,201.1  '/></g>
 	</g>
 	<g id="gnuplot_plot_2a" ><title>'-'</title>
 <g fill="none" color="white" stroke="rgb(151, 157,  98)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M127.0,373.8 L127.0,31.6 M127.0,349.2 L123.8,349.2 M127.0,309.9 L123.8,309.9 M127.0,270.6 L123.8,270.6
-		M127.0,231.3 L123.8,231.3 M127.0,192.0 L123.8,192.0 M127.0,152.6 L123.8,152.6 M127.0,113.3 L123.8,113.3
-		M127.0,74.0 L123.8,74.0 M127.0,227.3 L123.8,227.3 M235.5,373.8 L235.5,31.6 M235.5,364.1 L232.3,364.1
-		M235.5,41.3 L232.3,41.3 M235.5,286.8 L232.3,286.8 M344.0,373.8 L344.0,31.6 M344.0,345.9 L340.7,345.9
-		M344.0,324.1 L340.7,324.1 M344.0,302.3 L340.7,302.3 M344.0,280.5 L340.7,280.5 M344.0,258.7 L340.7,258.7
-		M344.0,236.9 L340.7,236.9 M344.0,215.1 L340.7,215.1 M344.0,193.3 L340.7,193.3 M344.0,171.5 L340.7,171.5
-		M344.0,149.7 L340.7,149.7 M344.0,127.9 L340.7,127.9 M344.0,106.1 L340.7,106.1 M344.0,84.3 L340.7,84.3
-		M344.0,62.5 L340.7,62.5 M344.0,280.5 L340.7,280.5 M452.5,373.8 L452.5,31.6 M452.5,364.1 L455.7,364.1
+	<path stroke='rgb(  0,   0,   0)'  d='M127.0,373.8 L127.0,31.6 M127.0,352.2 L123.8,352.2 M127.0,327.8 L123.8,327.8 M127.0,303.4 L123.8,303.4
+		M127.0,279.0 L123.8,279.0 M127.0,254.6 L123.8,254.6 M127.0,230.2 L123.8,230.2 M127.0,205.8 L123.8,205.8
+		M127.0,181.4 L123.8,181.4 M127.0,157.0 L123.8,157.0 M127.0,132.5 L123.8,132.5 M127.0,108.1 L123.8,108.1
+		M127.0,83.7 L123.8,83.7 M127.0,59.3 L123.8,59.3 M235.5,373.8 L235.5,31.6 M235.5,364.1 L232.3,364.1
+		M235.5,41.3 L232.3,41.3 M235.5,364.1 L232.3,364.1 M344.0,373.8 L344.0,31.6 M344.0,320.4 L340.7,320.4
+		M344.0,273.8 L340.7,273.8 M344.0,227.3 L340.7,227.3 M344.0,180.7 L340.7,180.7 M344.0,134.2 L340.7,134.2
+		M344.0,87.6 L340.7,87.6 M452.5,373.8 L452.5,31.6 M452.5,364.1 L455.7,364.1 M452.5,202.7 L455.7,202.7
 		M452.5,41.3 L455.7,41.3  '/></g>
 	</g>
 	<g id="gnuplot_plot_3a" ><title>'-'</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(122.7,352.5)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >-300</tspan></text>
+	<g transform="translate(122.7,355.5)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >70</tspan></text>
 	</g>
-	<g transform="translate(122.7,313.2)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >-200</tspan></text>
+	<g transform="translate(122.7,331.1)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >80</tspan></text>
 	</g>
-	<g transform="translate(122.7,273.9)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >-100</tspan></text>
+	<g transform="translate(122.7,306.7)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >90</tspan></text>
 	</g>
-	<g transform="translate(122.7,234.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >0</tspan></text>
-	</g>
-	<g transform="translate(122.7,195.3)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(122.7,282.3)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >100</tspan></text>
 	</g>
-	<g transform="translate(122.7,155.9)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >200</tspan></text>
+	<g transform="translate(122.7,257.9)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >110</tspan></text>
 	</g>
-	<g transform="translate(122.7,116.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >300</tspan></text>
+	<g transform="translate(122.7,233.5)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >120</tspan></text>
 	</g>
-	<g transform="translate(122.7,77.3)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >400</tspan></text>
+	<g transform="translate(122.7,209.1)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >130</tspan></text>
 	</g>
-	<g transform="translate(231.2,367.4)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >0</tspan></text>
+	<g transform="translate(122.7,184.7)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >140</tspan></text>
 	</g>
-	<g transform="translate(231.2,44.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >1</tspan></text>
-	</g>
-	<g transform="translate(339.6,349.2)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >-150</tspan></text>
-	</g>
-	<g transform="translate(339.6,327.4)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >-100</tspan></text>
-	</g>
-	<g transform="translate(339.6,305.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >-50</tspan></text>
-	</g>
-	<g transform="translate(339.6,283.8)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >0</tspan></text>
-	</g>
-	<g transform="translate(339.6,262.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >50</tspan></text>
-	</g>
-	<g transform="translate(339.6,240.2)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >100</tspan></text>
-	</g>
-	<g transform="translate(339.6,218.4)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(122.7,160.3)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >150</tspan></text>
 	</g>
-	<g transform="translate(339.6,196.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >200</tspan></text>
+	<g transform="translate(122.7,135.8)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >160</tspan></text>
 	</g>
-	<g transform="translate(339.6,174.8)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >250</tspan></text>
+	<g transform="translate(122.7,111.4)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >170</tspan></text>
 	</g>
-	<g transform="translate(339.6,153.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >300</tspan></text>
+	<g transform="translate(122.7,87.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >180</tspan></text>
 	</g>
-	<g transform="translate(339.6,131.2)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >350</tspan></text>
+	<g transform="translate(122.7,62.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >190</tspan></text>
 	</g>
-	<g transform="translate(339.6,109.4)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >400</tspan></text>
+	<g transform="translate(231.2,367.4)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >false</tspan></text>
 	</g>
-	<g transform="translate(339.6,87.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >450</tspan></text>
+	<g transform="translate(231.2,44.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >true</tspan></text>
 	</g>
-	<g transform="translate(339.6,65.8)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >500</tspan></text>
+	<g transform="translate(339.6,323.7)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >110</tspan></text>
+	</g>
+	<g transform="translate(339.6,277.1)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >115</tspan></text>
+	</g>
+	<g transform="translate(339.6,230.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >120</tspan></text>
+	</g>
+	<g transform="translate(339.6,184.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >125</tspan></text>
+	</g>
+	<g transform="translate(339.6,137.5)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >130</tspan></text>
+	</g>
+	<g transform="translate(339.6,90.9)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >135</tspan></text>
 	</g>
 </g>
 	</g>
 	<g id="gnuplot_plot_4a" ><title>'-'</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 	<g transform="translate(456.8,367.4)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="start">
-		<text><tspan font-family="Helvetica" >1</tspan></text>
+		<text><tspan font-family="Helvetica" >low</tspan></text>
+	</g>
+	<g transform="translate(456.8,206.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >medium</tspan></text>
 	</g>
 	<g transform="translate(456.8,44.6)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="start">
-		<text><tspan font-family="Helvetica" >3</tspan></text>
+		<text><tspan font-family="Helvetica" >high</tspan></text>
 	</g>
 </g>
 	</g>
