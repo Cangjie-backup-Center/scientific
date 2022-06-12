@@ -280,6 +280,7 @@ public func assertApproxEqual<T>(a:T, b:T, atol!:Float64 = 1e-7): Unit where T <
     if (abs(a - b).toFloat64() < atol) {
         return ()
     } else {
+        print("a = ${a.toFloat64()}, b = ${b.toFloat64()}\n")
         throw AssertionException()
     }
 }

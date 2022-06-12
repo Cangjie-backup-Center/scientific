@@ -206,6 +206,46 @@ public func wilcoxon<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-s
     return wilcoxon<T>(x - y, alternative:alternative)
 }
 
+public func mannwhitneyu<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided",
+                            continuity!:Bool = true): (Float64, Float64)
+    where T <: Real<T> & Comparable<T> & Hashable {
+    let xy = concat<T>(x, y)
+    let ranks = rankdata<T>(xy)
+    let n1 = x.getSize()
+    let n2 = y.getSize()
+    var R1: Float64 = 0.0
+    for (i in 0..n1) {
+        R1 += ranks[i]
+    }
+    let U1: Float64 = R1 - Float64(n1 * (n1 + 1)) / 2.0
+    let U2: Float64 = Float64(n1 * n2) - U1
+    var U: Float64
+    var f: Float64
+    if (alternative == "greater") {
+        U = U1
+        f = 1.0
+    } else if (alternative == "less") {
+        U = U2
+        f = 1.0
+    } else {
+        U = max(U1, U2)
+        f = 2.0
+    }
+
+    let mu = Float64(n1 * n2) / 2.0
+    let n = Float64(n1 + n2)
+    let cnt = repeatCounts(ranks).toFloat64()
+    let tie_term = sum(power(cnt, 3.0) - cnt)
+    let s = sqrt(mu / 6.0 * ((n + 1.0) - tie_term / (n * (n - 1.0))))
+    var numerator = U - mu
+    if (continuity) {
+        numerator -= 0.5
+    }
+    let z = numerator / s
+    let prob = (1.0 - normalCDF(z)) * f
+    return (U1, prob)
+}
+
 public func testRankdata() {
     let a1 = Vector<Int64>([0, 2, 3, 2])
     let r1 = rankdata(a1)
@@ -324,6 +364,48 @@ public func testWilcoxon3() {
     assertApproxEqual(prob3, 0.0206134, atol:1e-6)
 }
 
+public func testMannWhitneyU() {
+    let males = Vector<Int64>([19, 22, 16, 29, 24])
+    let females = Vector<Int64>([20, 11, 17, 12])
+    var (T, prob) = mannwhitneyu(males, females)
+    assertApproxEqual(T, 17.0, atol:1e-10)
+    assertApproxEqual(prob, 0.1113469, atol:1e-6)
+    var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater")
+    assertApproxEqual(T2, 17.0, atol:1e-10)
+    assertApproxEqual(prob2, 0.0556734, atol:1e-6)
+    var (T3, prob3) = mannwhitneyu(males, females, alternative:"less")
+    assertApproxEqual(T3, 17.0, atol:1e-10)
+    assertApproxEqual(prob3, 0.9669037, atol:1e-6)
+}
+
+public func testMannWhitneyU2() {
+    let males = Vector<Int64>([19, 22, 16, 29, 24])
+    let females = Vector<Int64>([20, 11, 17, 12])
+    var (T, prob) = mannwhitneyu(males, females, continuity:false)
+    assertApproxEqual(T, 17.0, atol:1e-10)
+    assertApproxEqual(prob, 0.0864107, atol:1e-6)
+    var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater", continuity:false)
+    assertApproxEqual(T2, 17.0, atol:1e-10)
+    assertApproxEqual(prob2, 0.0432053, atol:1e-6)
+    var (T3, prob3) = mannwhitneyu(males, females, alternative:"less", continuity:false)
+    assertApproxEqual(T3, 17.0, atol:1e-10)
+    assertApproxEqual(prob3, 0.9567946, atol:1e-6)
+}
+
+public func testMannWhitneyU3() {
+    let males = Vector<Int64>([19, 22, 16, 29, 24])
+    let females = Vector<Int64>([20, 11, 17, 12, 16])
+    var (T, prob) = mannwhitneyu(males, females)
+    assertApproxEqual(T, 21.5, atol:1e-10)
+    assertApproxEqual(prob, 0.0749129, atol:1e-6)
+    var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater")
+    assertApproxEqual(T2, 21.5, atol:1e-10)
+    assertApproxEqual(prob2, 0.0374564, atol:1e-6)
+    var (T3, prob3) = mannwhitneyu(males, females, alternative:"less")
+    assertApproxEqual(T3, 21.5, atol:1e-10)
+    assertApproxEqual(prob3, 0.9767335, atol:1e-6)
+}
+
 public func testRanktest() {
     testRankdata()
     testTieCorrect()
@@ -334,4 +416,7 @@ public func testRanktest() {
     testWilcoxon()
     testWilcoxon2()
     testWilcoxon3()
+    testMannWhitneyU()
+    testMannWhitneyU2()
+    testMannWhitneyU3()
 }
