@@ -128,8 +128,6 @@ public func testAnglit() {
     print("    - testAnglit\n")
     assertApproxEqual(anglitLogPDF(1.0, 2.0, 3.0),    -1.3395542196347185,   atol:1e-13)
     assertApproxEqual(anglitPDF(1.0, 2.0, 3.0),       0.2619624202589827,    atol:1e-13)
-    print("anglit : ${anglitLogCDF(1.0, 2.0, 3.0)}\n")
-    print("anglit : ${anglitCDF(1.0)}\n")
     assertApproxEqual(anglitLogCDF(1.0),              -0.04641184552918023,  atol:1e-13)
     assertApproxEqual(anglitCDF(1.0),                 0.9546487134128409,    atol:1e-13)
     assertApproxEqual(anglitMean(2.0, 3.0),           2.0,                   atol:1e-13)

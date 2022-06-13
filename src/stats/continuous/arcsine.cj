@@ -166,7 +166,6 @@ public func arcsineEntropy(): Float64 {
 
 public func testArcsine() {
     print("    - testArcsine\n")
-    print("arcsine: ${arcsineLogPDF(1.2, 1.0, 2.0)}\n")
     assertApproxEqual(arcsineLogPDF(1.2, 1.0, 2.0),    -0.6339042620834093,    atol:1e-13)
     assertApproxEqual(arcsineLogCDF(1.2, 1.0, 2.0),    -1.5855614147303536,    atol:1e-13)
     assertApproxEqual(arcsinePPF(0.2, 1.0, 2.0),       1.1909830056250525,     atol:1e-13)
