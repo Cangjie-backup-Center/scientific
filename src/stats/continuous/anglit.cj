@@ -12,7 +12,7 @@ import numbers.assertApproxEqual
 public func anglitLogPDF(x: Float64): Float64 {
 
     if(x < (-PI64) || x > PI64) {
-        throw IllegalArgumentException("anglitLogPDF: x out of bound.")
+        throw IllegalArgumentException("anglitLogPDF: input value x out of bound.")
     }
 
     return log(anglitPDF(x))
@@ -20,7 +20,7 @@ public func anglitLogPDF(x: Float64): Float64 {
 
 public func anglitLogPDF(x: Float64, loc: Float64, scale: Float64): Float64 {
     if(x < (-PI64) || x > PI64) {
-        throw IllegalArgumentException("anglitLogPDF: x out of bound.")
+        throw IllegalArgumentException("anglitLogPDF: input value x out of bound.")
     }
 
     let y = (x - loc) / scale
@@ -33,7 +33,7 @@ public func anglitLogPDF(x: Float64, loc: Float64, scale: Float64): Float64 {
 public func anglitPDF(x: Float64): Float64 {
 
     if(x < (-PI64) || x > PI64) {
-        throw IllegalArgumentException("anglitPDF: x out of bound.")
+        throw IllegalArgumentException("anglitPDF: input value x out of bound.")
     }
     return cos(2.0 * x)
 }
@@ -42,7 +42,7 @@ public func anglitPDF(x: Float64, loc: Float64, scale: Float64): Float64 {
 
     let y = (x - loc) / scale
     if(y < (-PI64) || y > PI64) {
-        throw IllegalArgumentException("anglitPDF: x out of bound.")
+        throw IllegalArgumentException("anglitPDF: input value x out of bound.")
     }
 
     return anglitPDF(y) / scale
@@ -54,7 +54,7 @@ public func anglitPDF(x: Float64, loc: Float64, scale: Float64): Float64 {
  */
 public func anglitCDF(x: Float64): Float64 {
     if(x < (-PI64) || x > PI64) {
-        throw IllegalArgumentException("anglitPDF: x out of bound.")
+        throw IllegalArgumentException("anglitPDF: input value x out of bound.")
     }
 
     return 0.5 + 0.5 * sin(2.0 * x)
@@ -66,7 +66,7 @@ public func anglitCDF(x: Float64, loc: Float64, scale: Float64): Float64 {
     let y = (x - loc) / scale
 
     if(y < (-PI64) || y > PI64) {
-        throw IllegalArgumentException("anglitPDF: x out of bound.")
+        throw IllegalArgumentException("anglitPDF: input value x out of bound.")
     }
 
     return anglitCDF(y) / scale
@@ -79,7 +79,7 @@ public func anglitCDF(x: Float64, loc: Float64, scale: Float64): Float64 {
 public func anglitLogCDF(x: Float64): Float64 {
 
     if(x < (-PI64) || x > PI64) {
-        throw IllegalArgumentException("anglitPDF: x out of bound.")
+        throw IllegalArgumentException("anglitPDF: input value x out of bound.")
     }
 
     let temp = anglitCDF(x)
@@ -95,7 +95,7 @@ public func anglitLogCDF(x: Float64, loc: Float64, scale: Float64): Float64 {
     let y = (x - loc) / scale
 
     if(y < (-PI64) || y > PI64) {
-        throw IllegalArgumentException("anglitPDF: x out of bound.")
+        throw IllegalArgumentException("anglitPDF: input value x out of bound.")
     }
 
     return anglitLogCDF(y) - log(scale)

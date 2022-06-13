@@ -17,6 +17,7 @@ import stats.continuous.testT
 import stats.continuous.testF
 import stats.continuous.testAlpha
 import stats.continuous.testAnglit
+import stats.continuous.testArgus
 import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
 import stats.multivariate.testMatrixNorm
@@ -92,6 +93,7 @@ func runUnitTests() {
     testF()
     testAlpha()
     testAnglit()
+    testArgus()
 
     print("  + Test discrete distributions\n")
     testBinom()
