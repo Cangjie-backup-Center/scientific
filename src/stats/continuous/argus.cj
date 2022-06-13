@@ -74,9 +74,11 @@ public func helpSF(k: Float64): Float64 {
 /*
  * Cumulative probability density function
  */
-public func argusCDF(x: Float64, k: Float64): Float64 {
+public func argusCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
 
-    if(x <= 0.0 || x >= 1.0) {
+    let y = (x - loc) / scale
+
+    if(y <= 0.0 || y >= 1.0) {
         throw IllegalArgumentException("argusCDF: input value x out of bound.")
     }
 
@@ -84,18 +86,18 @@ public func argusCDF(x: Float64, k: Float64): Float64 {
         throw IllegalArgumentException("argusCDF: shape parameter k out of bound.")
     }
 
-    return  1.0 - argusSF(x, k)
+    return  1.0 - argusSF(y, k)
 }
-
-// public func argusCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
 
 
 /*
  * Log of probability density function
  */
-public func argusLogCDF(x: Float64, k: Float64): Float64 {
+public func argusLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
 
-    if(x <= 0.0 || x >= 1.0) {
+    let y = (x - loc) / scale
+
+    if(y <= 0.0 || y >= 1.0) {
         throw IllegalArgumentException("argusLogCDF: input value x out of bound.")
     }
 
@@ -103,7 +105,7 @@ public func argusLogCDF(x: Float64, k: Float64): Float64 {
         throw IllegalArgumentException("argusLogCDF: shape parameter k out of bound.")
     }
 
-    let temp = argusCDF(x, k)
+    let temp = argusCDF(x, k, loc: loc, scale: scale)
 
     if(temp < 0.000001) {
         throw IllegalArgumentException("argusLogCDF: return-value too small.")
@@ -112,7 +114,7 @@ public func argusLogCDF(x: Float64, k: Float64): Float64 {
     return log(temp)
 }
 
-// public func argusLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
 
 
 public func testArgus() {
@@ -121,5 +123,4 @@ public func testArgus() {
     assertApproxEqual(argusCDF(0.2, 1.0),                             0.04869236463755611,   atol:1e-13)
     assertApproxEqual(argusLogCDF(0.2, 1.0),                          -3.022233044808508,    atol:1e-13)
     assertApproxEqual(argusLogPDF(1.2, 1.0, loc: 1.0, scale: 2.0),    -2.105831422585523,    atol:1e-13)
-    //assertApproxEqual(argusCDF(1.2, 1.0, loc: 1.0, scale: 2.0),    -4.408399722876413,    atol:1e-13)  //与scipy结果不一致
 }
