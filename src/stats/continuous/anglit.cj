@@ -28,7 +28,7 @@ public func anglitLogPDF(x: Float64, loc: Float64, scale: Float64): Float64 {
 }
 
 /*
- * Log of Probability density function
+ * Probability density function
  */
 public func anglitPDF(x: Float64): Float64 {
 
