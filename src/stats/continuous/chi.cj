@@ -79,7 +79,6 @@ public func chiVar(k: Float64): Float64 {
     }
 
     let temp = chiMean(k)
-    print("${temp}\n")
     return k - temp * temp
     
 }
@@ -87,7 +86,6 @@ public func chiVar(k: Float64): Float64 {
 
 public func testChi() {
     print("    - testChi\n")
-    print("${chiLogPDF(1.0, 2.0, loc: 0.0, scale: 1.0)}\n")
     assertApproxEqual(chiLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -1.5112943611198906,    atol:1e-13)
     assertApproxEqual(chiMean(2.0, loc: 1.0, scale: 2.0),             3.5066282746310007,     atol:1e-13)  
     assertApproxEqual(chiVar(2.0),                                    0.4292036732051032,     atol:1e-13)  
