@@ -24,6 +24,7 @@ import stats.continuous.testBurr
 import stats.continuous.testBurr12
 import stats.continuous.testChi
 import stats.continuous.testCosine
+import stats.continuous.testCrystalball
 import stats.continuous.testFisk
 import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
@@ -107,6 +108,7 @@ func runUnitTests() {
     testBurr12()
     testChi()
     testCosine()
+    testCrystalball()
     testFisk()
 
     print("  + Test discrete distributions\n")

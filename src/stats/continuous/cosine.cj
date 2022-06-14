@@ -27,7 +27,7 @@ public func cosinePDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
     let y = (x - loc) / scale
 
     if(y < -PI64 || y > PI64) {
-        throw IllegalArgumentException("cosineLogPDF: input value x out of bound.")
+        throw IllegalArgumentException("cosinePDF: input value x out of bound.")
     }
 
     return exp(cosineLogPDF(x, loc: loc, scale: scale))
