@@ -20,6 +20,8 @@ import stats.continuous.testAnglit
 import stats.continuous.testArgus
 import stats.continuous.testBetaprime
 import stats.continuous.testBradford
+import stats.continuous.testBurr
+import stats.continuous.testBurr12
 import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
 import stats.multivariate.testMatrixNorm
@@ -98,7 +100,9 @@ func runUnitTests() {
     testArgus()
     testBetaprime()
     testBradford()
-    
+    testBurr()
+    testBurr12()
+
     print("  + Test discrete distributions\n")
     testBinom()
     testGeom()
