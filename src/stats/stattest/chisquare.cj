@@ -41,7 +41,7 @@ public func power_divergence(
     }
 
     let stat: Float64 = sum(terms)
-    let prob = 1.0 - chisqCDF(Float64(n - 1 - ddof), stat)
+    let prob = 1.0 - chisqCDF(stat, Float64(n - 1 - ddof))
     return (stat, prob)
 }
 

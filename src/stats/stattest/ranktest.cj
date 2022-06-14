@@ -114,7 +114,7 @@ public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <:
     let df = num_sample - 1
     h = h / ties
 
-    return (h, 1.0 - chisqCDF(Float64(df), h))
+    return (h, 1.0 - chisqCDF(h, Float64(df)))
 }
 
 public func ranksums<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
@@ -158,7 +158,7 @@ public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64) where T
     // Compute final result
     let ssbn: Float64 = sum(power(sumCol(ranks), 2.0))
     let chisq: Float64 = (12.0 / Float64(k * n * (k + 1)) * ssbn - Float64(3 * n * (k + 1))) / c
-    let prob = 1.0 - chisqCDF(Float64(k - 1), chisq)
+    let prob = 1.0 - chisqCDF(chisq, Float64(k - 1))
     return (chisq, prob)
 }
 
