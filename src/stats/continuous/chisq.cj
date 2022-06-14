@@ -10,7 +10,7 @@ foreign func cdfchi (which:CPointer<Int32>, p:CPointer<Float64>, q:CPointer<Floa
 /*
  * Probability density function for chi distribution
  */
-public func chisqPDF(df:Float64, rval:Float64): Float64 {
+public func chisqPDF(rval:Float64, df:Float64): Float64 {
   var ans: Float64 = unsafe {r8_chi_pdf(df, rval)}
   return ans
 }
@@ -19,7 +19,7 @@ public func chisqPDF(df:Float64, rval:Float64): Float64 {
  * Cumulative probability density function for chi distribution
  * 
  */
-public func chisqCDF(dff:Float64, rval:Float64): Float64 {
+public func chisqCDF(rval:Float64, dff:Float64): Float64 {
   var t1 = unsafe {malloc(UIntNative(8))}
   var df = unsafe { CPointer<Float64>(t1) }
   unsafe {df.write(dff)}
@@ -54,7 +54,7 @@ public func chisqCDF(dff:Float64, rval:Float64): Float64 {
 }
 
 
-public func chisqPPF(dff:Float64, pp:Float64): Float64 {
+public func chisqPPF(pp:Float64, dff:Float64): Float64 {
 
   var t1 = unsafe {malloc(UIntNative(8))}
   var df = unsafe { CPointer<Float64>(t1) }
@@ -102,50 +102,26 @@ public func chisqSample(df:Float32): Float32
 /*
   from scipy.stats import chi2
   print(chi2.pdf(1, 2))
-  print(chi2.pdf(2, 2))
-  print(chi2.pdf(3, 2))
-  print(chi2.pdf(4, 2))
-  print(chi2.pdf(5, 2))
-
+  
   print()
   print(chi2.cdf(1, 2))
-  print(chi2.cdf(2, 2))
-  print(chi2.cdf(3, 2))
-  print(chi2.cdf(4, 2))
-  print(chi2.cdf(5, 2))
 
   print()
   print(chi2.ppf(0.1, 2))
-  print(chi2.ppf(0.3, 2))
-  print(chi2.ppf(0.5, 2))
-  print(chi2.ppf(0.7, 2))
-  print(chi2.ppf(0.9, 2))
 */
 public func testChisq() {
 
   // print("begin ChisqPDF test\n")
-  // assertApproxEqual(chisqPDF(2.0, 1.0), 0.3032653298563167,      atol:1e-15)
-  // assertApproxEqual(chisqPDF(2.0, 2.0), 0.18393972058572114,     atol:1e-15)
-  // assertApproxEqual(chisqPDF(2.0, 3.0), 0.11156508007421491,     atol:1e-15)
-  // assertApproxEqual(chisqPDF(2.0, 4.0), 0.06766764161830634,     atol:1e-15)
-  // assertApproxEqual(chisqPDF(2.0, 5.0), 0.04104249931194939,     atol:1e-15)
+  // assertApproxEqual(chisqPDF(1.0, 2.0), 0.3032653298563167,      atol:1e-15)
   // print("ChisqPDF test end\n")
 
 
   // print("begin ChisqCDF test\n")
-  // assertApproxEqual(chisqCDF(2.0, 1.0), 0.3934693402873665,      atol:1e-6)
-  // assertApproxEqual(chisqCDF(2.0, 2.0), 0.6321205588285577,      atol:1e-6)
-  // assertApproxEqual(chisqCDF(2.0, 3.0), 0.7768698398515702,      atol:1e-6)
-  // assertApproxEqual(chisqCDF(2.0, 4.0), 0.8646647167633873,      atol:1e-6)
-  // assertApproxEqual(chisqCDF(2.0, 5.0), 0.9179150013761012,      atol:1e-6)
+  // assertApproxEqual(chisqCDF(1.0, 2.0), 0.3934693402873665,      atol:1e-6)
   // print("ChisqCDF test end\n")
 
   
   // print("begin ChisqPPF test\n")
-  // assertApproxEqual(chisqPPF(2.0, 0.1), 0.21072103131565276,   atol:1e-6)
-  // assertApproxEqual(chisqPPF(2.0, 0.3), 0.7133498878774648,    atol:1e-6)
-  // assertApproxEqual(chisqPPF(2.0, 0.5), 1.386294361119891,     atol:1e-6)
-  // assertApproxEqual(chisqPPF(2.0, 0.7), 2.407945608651872,     atol:1e-6)
-  // assertApproxEqual(chisqPPF(2.0, 0.9), 4.605170185988091,     atol:1e-6)
+  // assertApproxEqual(chisqPPF(0.1, 2.0), 0.21072103131565276,   atol:1e-6)
   // print("ChisqPPF test end\n")
 }

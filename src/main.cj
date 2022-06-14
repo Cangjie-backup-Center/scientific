@@ -22,6 +22,7 @@ import stats.continuous.testBetaprime
 import stats.continuous.testBradford
 import stats.continuous.testBurr
 import stats.continuous.testBurr12
+import stats.continuous.testChi
 import stats.continuous.testFisk
 import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
@@ -103,6 +104,7 @@ func runUnitTests() {
     testBradford()
     testBurr()
     testBurr12()
+    testChi()
     testFisk()
 
     print("  + Test discrete distributions\n")
