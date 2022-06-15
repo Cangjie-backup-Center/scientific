@@ -28,6 +28,7 @@ import stats.continuous.testCrystalball
 import stats.continuous.testDgamma
 import stats.continuous.testDweibull
 import stats.continuous.testExpon
+import stats.continuous.testExponnorm
 import stats.continuous.testFisk
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
@@ -116,6 +117,7 @@ func runUnitTests() {
     testDgamma()
     testDweibull()
     testExpon()
+    testExponnorm()
     testFisk()
     testWeibull_min()
 

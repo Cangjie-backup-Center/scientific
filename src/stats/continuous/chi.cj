@@ -51,7 +51,7 @@ public func chiSample(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
         throw IllegalArgumentException("chiSample: shape parameter out of bound.")
     }
 
-    return sqrt(Float64(gamSample(Float32(k), 1.0)))
+    return sqrt(Float64(gamSample(Float32(k), 1.0))) * scale + loc
 }
 
 /*
