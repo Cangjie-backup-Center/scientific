@@ -24,7 +24,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-Total: 25/115 (target: 50 by June, 85 by September)
+Total: 32/115 (target: 50 by June, 85 by September)
 
 NumPy array creation (9/12)
 ***************************
@@ -35,7 +35,7 @@ Python Function        Link
 empty                  :ref:`Vector.init <Vector.init>` :ref:`Matrix.init <Matrix.init>`
 eye                    :ref:`eye <eye>`
 zeros                  :ref:`Vector.zeros <Vector.zeros>` :ref:`Matrix.zeros <Matrix.zeros>`
-arange                 :ref:`arange <arange>``
+arange                 :ref:`arange <arange>`
 linspace               :ref:`linspace <linspace>`
 logspace               :ref:`logspace <logspace>`
 geomspace              :ref:`geomspace <geomspace>`
@@ -69,7 +69,7 @@ hsplit
 vsplit
 ====================== ===============================
 
-SciPy Basics (4/22)
+SciPy Basics (9/22)
 *******************
 
 ====================== ===============================
@@ -77,19 +77,19 @@ Python Function        Link
 ====================== ===============================
 inv                    :ref:`matInv <matInv>` :ref:`dgetri <dgetri>`
 solve                  :ref:`dgesl <dgesl>` :ref:`dgesv <dgesv>`
-solve_banded
+solve_banded           :ref:`solve_banded <solve_banded>`
 solveh_banded          :ref:`dpbsl <dpbsl>`
 solve_circulant
-solve_triangular
+solve_triangular       :ref:`solve_triangular <solve_triangular>`
 solve_toeplitz
 matmul_toeplitz
 det                    :ref:`matDet <matDet>`
-norm
+norm                   :ref:`norm <norm>`
 lstsq
-pinv
-pinv2
+pinv                   :ref:`pinv <pinv>`
+pinv2                  deprecated
 pinvh
-kron
+kron                   :ref:`kron <kron>`
 khatri_rao
 orthogonal_procrustes
 matrix_balance
@@ -99,14 +99,14 @@ issymmetric
 ishermitian
 ====================== ===============================
 
-Eigenvalue Problems (/8)
-************************
+Eigenvalue Problems (2/8)
+*************************
 
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-eig
-eigvals
+eig                    :ref:`eig <eig>`
+eigvals                :ref:`eigvals <eigvals>`
 eigh
 eigvalsh
 eig_banded
