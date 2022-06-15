@@ -130,6 +130,12 @@ public func gamSample(alpha:Float32, beta:Float32): Float32
     return ans
 }
 
+public func gamSample(alpha:Float64, beta:Float64): Float64
+{
+    var ans = Float64(gamSample(Float64(alpha), Float64(beta)))
+    return ans
+}
+
 public func testGamma() {
   print("    - testGamma\n")
   assertApproxEqual(gammaPDF(1.0, 4.0, 1.0), 0.06131324019524039,  atol:1e-13)

@@ -45,14 +45,14 @@ public func betaprimePDF(x: Float64, a: Float64, b: Float64, loc!: Float64 = 0.0
 /*
  * Sample
  */
-public func betaprimeSample(a: Float64, b: Float64) {
+public func betaprimeSample(a: Float64, b: Float64): Float64 {
 
     if(a <= 0.0 || b <= 0.0) {
         throw IllegalArgumentException("betaprimeLogPDF: shape parameter out of bound.")
     }
 
-    let r1 = gamSample(Float32(a), 1.0)
-    let r2 = gamSample(Float32(b), 1.0)
+    let r1 = gamSample(a, 1.0)
+    let r2 = gamSample(b, 1.0)
 
     return r1 / r2
 }

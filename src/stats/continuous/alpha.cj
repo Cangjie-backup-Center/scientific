@@ -10,17 +10,6 @@ import stats.normal.normalCDF
 /*
  * Log of Probability density function
  */
-// public func alphaLogPDF(x: Float64, a: Float64): Float64 {
-//     if(x <= 0.0 || a <= 0.0) {
-//         throw IllegalArgumentException("alphaLogPDF: parameters should be positive.")
-//     }
-
-//     let t1 = normalCDF(a)
-
-//     return - 2.0 * log(x) - log(t1) - 0.5 * log(2.0 * PI64) - 0.5 * (a - 1.0 / x) * (a - 1.0 / x)
-// }
-
-
 public func alphaLogPDF(x: Float64, a: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
 
     let y = (x - loc) / scale 
@@ -42,15 +31,6 @@ public func alphaLogPDF(x: Float64, a: Float64, loc!: Float64 = 0.0, scale!: Flo
 /*
  * Probability density function
  */
-// public func alphaPDF(x: Float64, a: Float64): Float64 {
-//     if(x <= 0.0 || a <= 0.0) {
-//         throw IllegalArgumentException("alphaPDF: parameters should be positive.")
-//     }
-
-//     return exp(alphaLogPDF(x, a))
-// }
-
-
 public func alphaPDF(x: Float64, a: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
 
     let y = (x - loc) / scale 

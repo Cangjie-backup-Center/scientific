@@ -158,9 +158,13 @@ public func betaPPF(pp:Float64, aa:Float64, bb:Float64): Float64 {
 /*
  * Sampling from the beta distribution
  */
-public func betaSample(aa:Float32, bb:Float32): Float32
-{
+public func betaSample(aa:Float32, bb:Float32): Float32 {
   var ans: Float32 = unsafe {genbet (aa, bb)}
+  return ans
+}
+
+public func betaSample(aa:Float64, bb:Float64): Float64 {
+  var ans = Float64(betaSample(Float64(aa), Float64(bb)))
   return ans
 }
 
