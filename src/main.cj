@@ -26,6 +26,7 @@ import stats.continuous.testChi
 import stats.continuous.testCosine
 import stats.continuous.testCrystalball
 import stats.continuous.testDgamma
+import stats.continuous.testDweibull
 import stats.continuous.testFisk
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
@@ -112,6 +113,7 @@ func runUnitTests() {
     testCosine()
     testCrystalball()
     testDgamma()
+    testDweibull()
     testFisk()
     testWeibull_min()
 
