@@ -27,6 +27,7 @@ import stats.continuous.testCosine
 import stats.continuous.testCrystalball
 import stats.continuous.testDgamma
 import stats.continuous.testFisk
+import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
 import stats.multivariate.testMatrixNorm
@@ -112,6 +113,7 @@ func runUnitTests() {
     testCrystalball()
     testDgamma()
     testFisk()
+    testWeibull_min()
 
     print("  + Test discrete distributions\n")
     testBinom()
