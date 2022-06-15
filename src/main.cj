@@ -195,9 +195,9 @@ func runUnitTests() {
     // testFunctionPlot3d()
     // testBinnedScatter()
     // testPlotMatrix()
-    // testHeatMap()
+    testHeatMap()
     // testParallelPlot()
-    testWordCloud()
+    // testWordCloud()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

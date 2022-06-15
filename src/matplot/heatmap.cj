@@ -23,7 +23,7 @@ public func testHeatMap1() {
     data[3] = Vector<Float64>([23.0, 95.0, 58.0])
 
     heatmap(data)
-    save("./tests/imgs/heatmap/heatmap_1.svg", "svg")
+    save("./tests/imgs/heatmap/heatmap_1.png", "png")
     clear()
 }
 
@@ -41,7 +41,7 @@ public func testHeatMap2() {
     xlabel("Smoker")
     ylabel("SelfAssessedHealthStatus")
 
-    save("./tests/imgs/heatmap/heatmap_2.svg", "svg")
+    save("./tests/imgs/heatmap/heatmap_2.png", "png")
     clear()
 }
 
