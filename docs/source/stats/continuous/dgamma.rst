@@ -1,0 +1,2 @@
+Double gamma distribution
+=========================

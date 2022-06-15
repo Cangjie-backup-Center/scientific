@@ -22,19 +22,35 @@ Coverage
 
 The following tables show coverage with respect to ``scipy.stat`` library.
 
-Total: 43/218 (target: 80 by June, 130 by September)
+Total: 59/218 (target: 80 by June, 130 by September)
 
-Continuous distributions (12/102)
+Continuous distributions (28/102)
 *********************************
 
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
+alpha                  :doc:`continuous/alpha`
+anglit                 :doc:`continuous/anglit`
+arcsine                :doc:`continuous/arcsine`
+argus                  :doc:`continuous/argus`
 beta                   :doc:`continuous/beta`
+betaprime              :doc:`continuous/betaprime`
+bradford               :doc:`continuous/bradford`
+burr                   :doc:`continuous/burr`
+burr12                 :doc:`continuous/burr12`
 cauchy                 :doc:`continuous/cauchy`
+chi                    :doc:`continuous/chi`
 chi2                   :doc:`continuous/chisq`
+cosine                 :doc:`continuous/cosine`
+crystalball            :doc:`continuous/crystalball`
+dgamma                 :doc:`continuous/dgamma`
+dweibull               :doc:`continuous/dweibull`
 erlang                 :doc:`continuous/erlang`
 expon                  :doc:`continuous/exponential`
+exponpow               :doc:`continuous/exponpow`
+f                      :doc:`continuous/f`
+fisk                   :doc:`continuous/fisk`
 gamma                  :doc:`continuous/gamma`
 laplace                :doc:`continuous/laplace`
 lognorm                :doc:`continuous/lognormal`

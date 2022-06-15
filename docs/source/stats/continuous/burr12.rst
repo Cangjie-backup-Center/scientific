@@ -1,0 +1,2 @@
+Burr (Type XIII) distribution
+=============================

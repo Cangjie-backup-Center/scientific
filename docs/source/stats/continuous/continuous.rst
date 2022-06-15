@@ -5,11 +5,27 @@ Continuous distributions
    :maxdepth: 1
    :caption: Contents:
 
+   alpha
+   anglit
+   arcsine
+   argus
    beta
+   betaprime
+   bradford
+   burr
+   burr12
    cauchy
+   chi
    chisq
+   cosine
+   crystalball
+   dgamma
+   dweibull
    erlang
    exponential
+   exponpow
+   f
+   fisk
    gamma
    laplace
    lognormal

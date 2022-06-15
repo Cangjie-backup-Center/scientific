@@ -25,6 +25,10 @@ which is itself a wrapper of matplotlib in Python.
    scatter plot 3d
    binned scatter
    plotmatrix
+   parallelplot
+   pie
+   heatmap
+   wordcloud
 
 Coverage (plot types)
 ---------------------
@@ -32,7 +36,7 @@ Coverage (plot types)
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-Total: plot types 17/55, examples 91/320
+Total: plot types 21/55, examples 102/320
 
 Line Plots (11/11)
 ******************
@@ -53,11 +57,11 @@ Function Plot 3D  5/5    :doc:`function plot 3d`
 Implicit function 4/4    :doc:`implicit function`
 ================= ====== ========================
 
-Data Distribution (6/10)
+Data Distribution (10/10)
 ************************
 
 ==================== ===== ============
-Plot Type            19/64 Link
+Plot Type            30/64 Link
 ==================== ===== ============
 Histogram            3/15  :doc:`hist`
 Boxplot              3/3   :doc:`box plot`
@@ -65,10 +69,10 @@ Scatter Plot         8/8   :doc:`scatter plot`
 Scatter Plot 3D      2/7   :doc:`scatter plot 3d`
 Binned Scatter Plots 2/7   :doc:`binned scatter`
 Plot Matrix          1/4   :doc:`plotmatrix`
-Parallel Coordinates 0/3
-Pie Chart            0/6
-Heatmap              0/7
-Word Cloud           0/4
+Parallel Coordinates 2/3   :doc:`parallelplot`
+Pie Chart            6/6   :doc:`pie`
+Heatmap              2/7   :doc:`heatmap`
+Word Cloud           1/4   :doc:`wordcloud`
 ==================== ===== ============
 
 Discrete Data (/4)

@@ -1,0 +1,2 @@
+Cosine distribution
+===================
