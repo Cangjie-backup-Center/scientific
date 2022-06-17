@@ -15,7 +15,7 @@ public func norm(a: Matrix<Float64>, norm: Char) {
     let m = a.getRows()
     let n = a.getCols()
     let lda = m
-    var work = Vector<Float64>.zeros(m)
+    var work = zeros<Float64>(m)
     let DLANGE = unsafe{ LAPACKE_dlange(IntNative(LAPACK_COL_MAJOR), UInt8(cnorm),
                          IntNative(m), IntNative(n), a.ptr, IntNative(lda)) }
     return DLANGE
@@ -57,7 +57,7 @@ public func testDlange() {
     let m = a.getRows()
     let n = a.getCols()
     let lda = m
-    var work = Vector<Float64>.zeros(m)
+    var work = zeros<Float64>(m)
     let frobenius_norm = unsafe{ LAPACKE_dlange(IntNative(LAPACK_COL_MAJOR), UInt8(cnorm),
                          IntNative(m), IntNative(n), a.ptr, IntNative(lda)) }
     let expected_frobenius_norm = 7.745967

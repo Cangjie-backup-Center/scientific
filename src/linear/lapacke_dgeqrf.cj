@@ -71,7 +71,7 @@ public func cj_dormqr2(a: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64
     let lda: Int64 = m
     let k: Int64 = m
     let ldc: Int64 = m
-    let c = eye(m)
+    let c = eye<Float64>(m)
     let info = unsafe {
         LAPACKE_dormqr(IntNative(LAPACK_COL_MAJOR), UInt8(cside), UInt8(ctrans), IntNative(m), 
             IntNative(n), IntNative(k), a.ptr, IntNative(lda), tau.ptr, c.ptr, IntNative(ldc))

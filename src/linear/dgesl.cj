@@ -45,7 +45,7 @@ public func testDgesl() {
         [6.0, 15.0, 15.0]
     )
 
-    var ipvt = Vector<Int64>.zeros(N)
+    var ipvt = zeros<Int64>(N)
 
     /* Factor the matrix. */
     let info = dgefa(a, ipvt)
@@ -71,7 +71,7 @@ public func testDgeslLarge() {
         for (i in 0..repeat) {
             let a = randn(m, dim, dim, 0.0, 1.0)
             let b = randn(m, dim, 0.0, 1.0)
-            var ipvt = Vector<Int64>.zeros(dim)
+            var ipvt = zeros<Int64>(dim)
             let start = Time.now()
             let info = dgefa(a, ipvt)
             assertEqual(info, 0)

@@ -51,7 +51,7 @@ public func pinv(a: Matrix<Float64>) {
     var (u, s, vt) = cj_dgesvd(a)
     let trow = u.getCols()
     let tcol = vt.getRows()
-    var t = Matrix<Float64>.zeros(trow, tcol)
+    var t = zeros<Float64>(trow, tcol)
     for (i in 0..trow) {
         for (j in 0..tcol) {
             if(i==j) {

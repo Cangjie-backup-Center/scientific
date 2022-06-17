@@ -12,7 +12,7 @@ public func solve_banded(kl: Int64, ku: Int64, ab: Matrix<Float64>, b: Matrix<Fl
     let nrhs: Int64 = b.getRows()
     let ldab: Int64 = 2 * kl + ku + 1
     let ldb = N
-    var ipiv = Vector<Int64>.zeros(N)
+    var ipiv = zeros<Int64>(N)
     let abcopy = ab.copy()
     let bcopy = b.copy()
     let info = unsafe{ LAPACKE_dgbsv(IntNative(LAPACK_COL_MAJOR), IntNative(N), 
@@ -76,7 +76,7 @@ public func testDgbsv() {
     let kl: Int64 = 1
     let ku: Int64 = 2
     let N: Int64 = 5
-    var ipiv = Vector<Int64>.zeros(N)
+    var ipiv = zeros<Int64>(N)
     let nrhs: Int64 = 1
     let ldab: Int64 = 2 * kl + ku + 1
     let ldb = N

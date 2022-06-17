@@ -34,7 +34,7 @@ public func testDgesv() {
     var B = Vector<Float64>(
         [6.0, 15.0, 15.0]
     )
-    var IPIV = Vector<Int64>.zeros(N)
+    var IPIV = zeros<Int64>(N)
     let info = LAPACKE_dgesv(LAPACK_COL_MAJOR, N, nrhs, A.ptr, lda, IPIV.ptr, B.ptr, ldb)
     assertEqual(info, 0)
     

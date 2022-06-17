@@ -4,6 +4,7 @@ from std import ffi.c.*
 from std import math.*
 import numbers.Number
 import linear.Vector
+import linear.zeros
 
 foreign func c_pie_ex(x: CPointer<Float64>, explode: CPointer<Float64>, len: Int64): Unit
 
@@ -28,7 +29,7 @@ public func pie(x: Vector<Float64>, explode: Vector<Float64>, labels: Array<Stri
 
 public func pie(x: Vector<Float64>) {
     let size = x.getSize()
-    let ex = Vector<Float64>.zeros(size)
+    let ex = zeros<Float64>(size)
     unsafe{ c_pie_ex(x.ptr, ex.ptr, size) }
 }
 
@@ -39,7 +40,7 @@ public func pie(x: Vector<Float64>, explode: Vector<Float64>) {
 
 public func pie(x: Vector<Float64>, labels: Array<String>) {
     let size = x.getSize()
-    let ex = Vector<Float64>.zeros(size)
+    let ex = zeros<Float64>(size)
     pie(x, ex, labels)
 }
 

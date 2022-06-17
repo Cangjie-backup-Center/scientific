@@ -124,10 +124,6 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         }
     }
 
-    public static func zeros(size: Int64): Vector<T> {
-        return Vector<T>(size, { i => T.fromInt(0) })
-    }
-
     /*
      * Make a copy of the vector.
      */
@@ -310,6 +306,10 @@ public func empty<T>(size: Int64): Vector<T> where T <: Number<T> {
     return Vector<T>(size)
 }
 
+public func zeros<T>(size: Int64): Vector<T> where T <: Number<T> {
+    return Vector<T>(size, T.fromInt(0))
+}
+
 extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
     public operator func ==(a: Vector<T>): Bool {
         var size = this.getSize()
@@ -398,6 +398,22 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
+     * Constructor from dimensions and initial value.
+     */
+    public init(rows: Int64, cols: Int64, x: T) {
+        if (rows <= 0 || cols <= 0) {
+            throw IllegalArgumentException("init: rows and cols must be positive.")
+        }
+        this.dims = [rows, cols]
+        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        for (i in 0..rows) {
+            for (j in 0..cols) {
+                this[(i,j)] = x
+            }
+        }
+    }
+
+    /*
      * Constructor from dimensions and initialization function.
      */
     public init(rows: Int64, cols: Int64, f: (Int64, Int64) -> T) {
@@ -436,10 +452,6 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
                 this[(i,j)] = a[i][j]
             }
         }
-    }
-
-    public static func zeros(rows: Int64, cols: Int64): Matrix<T> {
-        return Matrix<T>(rows, cols, { i, j => T.fromInt(0) })
     }
 
     /*
@@ -648,6 +660,10 @@ public func empty<T>(rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
     return Matrix<T>(rows, cols)
 }
 
+public func zeros<T>(rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
+    return Matrix<T>(rows, cols, T.fromInt(0))
+}
+
 extend Matrix<T> where T <: Real<T> {
     /*
      * Convert the matrix to elements of type Float64.
@@ -672,15 +688,28 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     public var ptr: CPointer<T> = CPointer<T>()
 
     init(dims: Array<Int64>) {
-        this.dims = dims
-        var size = T.getSize()
         for (i in this.dims) {
             if (i <= 0) {
                 throw IllegalArgumentException("init: each dimension must be positive.")
             }
-            size = size * UInt64(i)
         }
-        this.ptr = unsafe { malloc(UIntNative(size)) }
+        this.dims = dims
+        let size = this.getSize()
+        this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
+    }
+
+    init(dims: Array<Int64>, x: T) {
+        for (i in this.dims) {
+            if (i <= 0) {
+                throw IllegalArgumentException("init: each dimension must be positive.")
+            }
+        }
+        this.dims = dims
+        let size = this.getSize()
+        this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
+        for (i in 0..size) {
+            this.set(i, x)
+        }
     }
 
     public func get(index: Int64): T {
@@ -780,6 +809,10 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
 
 public func empty<T>(dims: Array<Int64>): Tensor<T> where T <: Number<T> {
     return Tensor<T>(dims)
+}
+
+public func zeros<T>(dims: Array<Int64>): Tensor<T> where T <: Number<T> {
+    return Tensor<T>(dims, T.fromInt(0))
 }
 
 extend Tensor<T> where T <: Real<T> {
@@ -1018,23 +1051,17 @@ public func scaprod(a: Float64, b: Matrix<Float64>): Matrix<Float64> {
     return res
 }
 
-public func eye(size: Int64): Matrix<Float64> {
-    let res = Matrix<Float64>.zeros(size, size)
+public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
+    let res = zeros<T>(size, size)
     for (i in 0..size) {
-        for (j in 0..size) {
-            if (i==j) {
-                res[(i,j)] = 1.0 
-            } else {
-                res[(i,j)] = 0.0
-            }
-        }
+        res[(i,i)] = T.fromInt(1) 
     }
     return res
 }
 
 public func diag<T>(a: Vector<T>): Matrix<T> where T <: Float<T> {
     let n = a.getSize()
-    let res = Matrix<T>.zeros(n, n)
+    let res = zeros<T>(n, n)
 
     for (i in 0..n) {
         res[(i,i)] = a[i]
@@ -1063,7 +1090,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
  */
 public func flatten<T>(a: Matrix<T>, order!: Bool = true): Vector<T> where T <: Float<T> {
     let n = a.getSize()
-    let res = Vector<T>.zeros(n)
+    let res = zeros<T>(n)
     let row = a.getRows()
     let col = a.getCols()
 
@@ -1096,7 +1123,7 @@ public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Float<T> {
     let row_res = row_a * row_b
     let col_res = col_a * col_b
 
-    let res = Matrix<T>.zeros(row_res, col_res)
+    let res = zeros<T>(row_res, col_res)
     for (i in 0..row_res) {
         for (j in 0..col_res) {
             res[(i, j)] = a[(i / row_b, j / col_b)] * b[(i % row_b, j % col_b)]
@@ -1118,7 +1145,7 @@ public func sum<T>(a: Vector<T>): T where T <: Number<T> {
 public func sumRow<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
     let row = a.getRows()
     let col = a.getCols()
-    var res: Vector<T> = Vector<T>.zeros(row)
+    var res = zeros<T>(row)
     for (i in 0..row) {
         for (j in 0..col) {
             res[i] += a[(i,j)]
@@ -1130,7 +1157,7 @@ public func sumRow<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
 public func sumCol<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
     let row = a.getRows()
     let col = a.getCols()
-    var res: Vector<T> = Vector<T>.zeros(col)
+    var res = zeros<T>(col)
     for (i in 0..row) {
         for (j in 0..col) {
             res[j] += a[(i,j)]
@@ -1145,7 +1172,7 @@ public func sumCol<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
 public func matDet(a: Matrix<Float64>): Float64 {
     let temp = a.copy()
 
-    let det = Vector<Float64>.zeros(2)
+    let det = zeros<Float64>(2)
     let info = dpofa(temp)
     assertEqual(info, 0)
 
@@ -1159,7 +1186,7 @@ public func matDet(a: Matrix<Float64>): Float64 {
 public func matInv(a: Matrix<Float64>): Matrix<Float64> {
     let temp = a.copy()
 
-    let det = Vector<Float64>.zeros(2)
+    let det = zeros<Float64>(2)
     let info = dpofa(temp)
     assertEqual(info, 0)
 

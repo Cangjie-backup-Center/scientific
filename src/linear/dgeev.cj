@@ -17,10 +17,10 @@ public func eig(a: Matrix<Float64>) {
     let lda = N
     let ldvl = N
     let ldvr = N
-    var wr = Vector<Float64>.zeros(N)
-    var wi = Vector<Float64>.zeros(N)
-    var vl = Matrix<Float64>.zeros(ldvl, N)
-    var vr = Matrix<Float64>.zeros(ldvl, N)
+    var wr = zeros<Float64>(N)
+    var wi = zeros<Float64>(N)
+    var vl = zeros<Float64>(ldvl, N)
+    var vr = zeros<Float64>(ldvl, N)
     let info = unsafe { LAPACKE_dgeev(IntNative(LAPACK_COL_MAJOR), UInt8(cjobvl), UInt8(cjobvr), 
                         IntNative(N), a.ptr, IntNative(lda), wr.ptr, wi.ptr, vl.ptr, IntNative(ldvl), vr.ptr, IntNative(ldvr)) }
     return (wr, wi)
@@ -65,10 +65,10 @@ public func testDgeev() {
     let lda = N
     let ldvl = N
     let ldvr = N
-    var wr = Vector<Float64>.zeros(N)
-    var wi = Vector<Float64>.zeros(N)
-    var vl = Matrix<Float64>.zeros(ldvl, N)
-    var vr = Matrix<Float64>.zeros(ldvl, N)
+    var wr = zeros<Float64>(N)
+    var wi = zeros<Float64>(N)
+    var vl = zeros<Float64>(ldvl, N)
+    var vr = zeros<Float64>(ldvl, N)
     let info = unsafe { LAPACKE_dgeev(IntNative(LAPACK_COL_MAJOR), UInt8(cjobvl), UInt8(cjobvr), 
                         IntNative(N), a.ptr, IntNative(lda), wr.ptr, wi.ptr, vl.ptr, IntNative(ldvl), vr.ptr, IntNative(ldvr)) }
     // print("wr:\n")
