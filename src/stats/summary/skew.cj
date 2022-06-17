@@ -28,6 +28,6 @@ print(stats.kurtosis(x))
 */
 public func testSkew() {
     print("  + testSkew\n")
-    var a1 = Vector<Float64>(10, { i => Float64(i) })
+    var a1 = vector<Float64>(10, { i => Float64(i) })
     assertApproxEqual(skew(a1), 0.0, atol:1e-13)
 }

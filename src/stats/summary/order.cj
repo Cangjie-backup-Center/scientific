@@ -117,27 +117,27 @@ func percentile<T>(a: Vector<T>, percent: T): T where T <: Float<T> {
 
 public func testMiddle() {
     print("    - testMiddle\n")
-    let a1 = Vector<Float32>(100, { i => Float32(i) })
+    let a1 = vector<Float32>(100, { i => Float32(i) })
     assertApproxEqual(middle(a1, 0, 99), Float32(49.5))
 
-    let a2 = Vector<Float32>(10000, { i => Float32(i) })
+    let a2 = vector<Float32>(10000, { i => Float32(i) })
     assertApproxEqual(middle(a2, 0, 9999), Float32(4999.5))
 
-    let a3 = Vector<Float32>(100000, { i => Float32(i) })
+    let a3 = vector<Float32>(100000, { i => Float32(i) })
     assertApproxEqual(middle(a3, 0, 99999), Float32(49999.5))
 }
 
 public func testPercentile() {
     print("    - testPercentile\n")
-    let a1 = Vector<Float32>([5.0, -2.0, 3.0, 4.0, -10.0])
+    let a1 = vector<Float32>([5.0, -2.0, 3.0, 4.0, -10.0])
     assertApproxEqual(percentile(a1, Float32(0.39)), Float32(-2.0))
 
-    let a2 = Vector<Float32>(
+    let a2 = vector<Float32>(
         [10.1, 79.2, 48.8, -20.9, -88.4, -32.7, -8.5, -1.4, 34.2, 31.1]
     )
     assertApproxEqual(percentile(a2, Float32(0.5)), Float32(-1.4))
 
-    let a3 = Vector<Float32>(
+    let a3 = vector<Float32>(
         [2.9, 0.1, -0.1, -0.2, 0.3, 22.1, -0.5, 3.2, 3.1, 62.3,
          -12.8, -7.7, 7.7, 77.7, -77.7]
     )

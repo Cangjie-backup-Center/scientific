@@ -13,8 +13,8 @@ foreign func dchdc(
 public func dchdc(a: Matrix<Float64>): Int64 {
     let lda = a.getRows()
     let p = a.getCols()
-    let work = Vector<Float64>(p, { i => Float64(0.0) })
-    let ipvt = Vector<Int64>(p, { i => Int64(0) })
+    let work = vector<Float64>(p, { i => Float64(0.0) })
+    let ipvt = vector<Int64>(p, { i => Int64(0) })
     let job: Int64 = 0
     let info = unsafe { dchdc(a.ptr, IntNative(lda), IntNative(p), work.ptr, ipvt.ptr, IntNative(job)) }
     return info

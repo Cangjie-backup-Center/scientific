@@ -5,6 +5,7 @@ package stats.correlation
 from std import math.*
 
 import linear.Vector
+import linear.vector
 import linear.randn
 import numbers.Float
 import stats.random.Random
@@ -35,8 +36,8 @@ public func pearsonr<T>(x: Vector<T>, y: Vector<T>): (Float64, Float64) where T 
 public func testPearsonR1() {
     // Test with hand-picked input
     let (r, prob) = pearsonr(
-        Vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0]),
-        Vector<Float64>([10.0, 9.0, 2.5, 6.0, 4.0])
+        vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0]),
+        vector<Float64>([10.0, 9.0, 2.5, 6.0, 4.0])
     )
     assertApproxEqual(r, -0.7426106572325057, atol:1e-10)
     assertApproxEqual(prob, 0.1505558088534455, atol:1e-10)

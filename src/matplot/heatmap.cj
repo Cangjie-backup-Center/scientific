@@ -18,10 +18,10 @@ public func heatmap(data: Matrix<Float64>) {
 
 public func testHeatMap1() {
     let data = empty<Float64>(4, 3)
-    data[0] = Vector<Float64>([45.0, 60.0, 32.0])
-    data[1] = Vector<Float64>([43.0, 54.0, 76.0])
-    data[2] = Vector<Float64>([32.0, 94.0, 68.0])
-    data[3] = Vector<Float64>([23.0, 95.0, 58.0])
+    data[0] = vector<Float64>([45.0, 60.0, 32.0])
+    data[1] = vector<Float64>([43.0, 54.0, 76.0])
+    data[2] = vector<Float64>([32.0, 94.0, 68.0])
+    data[3] = vector<Float64>([23.0, 95.0, 58.0])
 
     heatmap(data)
     save("./tests/imgs/heatmap/heatmap_1.png", "png")
@@ -30,10 +30,10 @@ public func testHeatMap1() {
 
 public func testHeatMap2() {
     let data = empty<Float64>(4, 2)
-    data[0] = Vector<Float64>([24.0, 10.0])
-    data[1] = Vector<Float64>([10.0, 5.0])
-    data[2] = Vector<Float64>([24.0, 16.0])
-    data[3] = Vector<Float64>([8.0, 3.0])
+    data[0] = vector<Float64>([24.0, 10.0])
+    data[1] = vector<Float64>([10.0, 5.0])
+    data[2] = vector<Float64>([24.0, 16.0])
+    data[3] = vector<Float64>([8.0, 3.0])
 
     heatmap(data)
     title("Conut of SelfAssessedHealthStatus vs. Smoker")

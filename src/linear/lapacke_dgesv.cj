@@ -31,14 +31,14 @@ public func testDgesv() {
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 0.0]]
     )
-    var B = Vector<Float64>(
+    var B = vector<Float64>(
         [6.0, 15.0, 15.0]
     )
     var IPIV = zeros<Int64>(N)
     let info = LAPACKE_dgesv(LAPACK_COL_MAJOR, N, nrhs, A.ptr, lda, IPIV.ptr, B.ptr, ldb)
     assertEqual(info, 0)
     
-    var expected = Vector<Float64>(
+    var expected = vector<Float64>(
         [1.0, 1.0, 1.0]
     )
     assertApproxEqual(B, expected)

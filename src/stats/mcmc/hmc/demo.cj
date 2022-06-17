@@ -66,7 +66,7 @@ class McmcModule<T> where T <: Likelihood {
 
     public func gradLogDensity(params: Vector<Float64>, data: Array<Vector<Float64>>): Vector<Float64> {
         let vals = grad(logDensity<T>, (params[0], params[1], params[2], data, data.size(), this))
-        var grad_out = Vector<Float64>(3)
+        var grad_out = vector<Float64>(3)
         grad_out[0] = vals[0]
         grad_out[1] = vals[1]
         grad_out[2] = vals[2]
@@ -133,7 +133,7 @@ class McmcSample<T> where T <: Likelihood {
         var current_draw: Vector<Float64> = init_val
         var new_draw: Vector<Float64> = init_val
 
-        var new_mntm: Vector<Float64> = Vector<Float64>(n_params)  
+        var new_mntm: Vector<Float64> = vector<Float64>(n_params)  
 
         let n_draws = mcmc_params.draws //采样数量
         let n_warmup = mcmc_params.warmup
@@ -220,9 +220,9 @@ public func testHmcNorm() {
 
     // Generate input data: normal distribution with mean 2.0 and std 1.0.
     let input_data_tensor: Matrix<Float64> = randn(r, N, mu, sigma).toMatrix()
-    let input_data = Array<Vector<Float64>>(N, item: Vector<Float64>(1))
+    let input_data = Array<Vector<Float64>>(N, item: vector<Float64>(1))
     for (i in 0..N) {
-        input_data[i] = Vector<Float64>(1)  // Construct separate tensor for each i
+        input_data[i] = vector<Float64>(1)  // Construct separate tensor for each i
         input_data[i][0] =  input_data_tensor[(i, 0)]
     }
 
@@ -249,7 +249,7 @@ public func testHmcNorm() {
     var module: McmcModule<NormLikelihood> = McmcModule<NormLikelihood>(pre_1, pre_2, pre_3, ll)
 
     // Initial value of the random walk.
-    var init_val = Vector<Float64>([4.0, 1.5, 0.0])
+    var init_val = vector<Float64>([4.0, 1.5, 0.0])
 
     // Parameters of Metropolis algorithm.
     var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)
@@ -280,9 +280,9 @@ public func testHmcLinear() {
     let r = Random()
     r.setSeed(10)
 
-    var input_data: Array<Vector<Float64>> = Array<Vector<Float64>>(N, item: Vector<Float64>(2))
+    var input_data: Array<Vector<Float64>> = Array<Vector<Float64>>(N, item: vector<Float64>(2))
     for (i in 0..N) {
-        input_data[i] = Vector<Float64>(2)  // Construct separate tensor for each i
+        input_data[i] = vector<Float64>(2)  // Construct separate tensor for each i
         input_data[i][0] =  nextUniformFloat64(r, 0.0, 4.0)
         input_data[i][1] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i][0], tau_true)
     }

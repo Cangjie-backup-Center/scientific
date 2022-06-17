@@ -48,7 +48,7 @@ public func tokenize(text: String): Array<String> {
 //         tokens_arrlst.append(unsafe{tokens.read(i)}.toString())
 //     }
 //     let tokens_arr = tokens_arrlst.toArray()
-//     let count = Vector<Int64>(unsafe{ c_wordcount_count(CString(text), b_list_ptr, size) })
+//     let count = vector<Int64>(unsafe{ c_wordcount_count(CString(text), b_list_ptr, size) })
 //     return (tokens_arr, count)
 // }
 

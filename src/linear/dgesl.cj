@@ -41,7 +41,7 @@ public func testDgesl() {
          [7.0, 8.0, 0.0]]
     )
 
-    var b = Vector<Float64>(
+    var b = vector<Float64>(
         [6.0, 15.0, 15.0]
     )
 
@@ -55,7 +55,7 @@ public func testDgesl() {
     let job: Int64 = 0
     dgesl(a, b, ipvt, job)
 
-    var expected = Vector<Float64>([1.0, 1.0, 1.0])
+    var expected = vector<Float64>([1.0, 1.0, 1.0])
     assertApproxEqual(b, expected)
 }
 

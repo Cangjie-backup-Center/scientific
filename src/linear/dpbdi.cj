@@ -18,7 +18,7 @@ public func testDpbdi() {
 
     let N_MAX: Int64 = 128
     let LDA: Int64 = 2
-    let det = Vector<Float64>(2)
+    let det = empty<Float64>(2)
     let m: Int64 = 1
         
     var nnn: Int64 = 1

@@ -50,8 +50,8 @@ public func multiNormSample(r: Random, mean: Vector<Float64>, cov: Matrix<Float6
 public func testMultiNorm() {
     print("  + testMultiNormPDF\n")
 
-    let x = Vector([1.0, 1.0])
-    let mean = Vector([1.0, 2.0])
+    let x = vector([1.0, 1.0])
+    let mean = vector([1.0, 2.0])
     let cov = Matrix([[1.0, 1.0], [1.0, 2.0]])
     let res = multiNormPDF(x, mean, cov)
     assertApproxEqual(res, 0.09653235263005393, atol:1e-6)

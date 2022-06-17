@@ -96,7 +96,7 @@ public func testLogLogPlot3() {
     let y = x.apply({t => 5.0 + 3.0 * sin(t)})
 
     loglog(x, y)
-    yticks(Vector<Float64>([3.0, 4.0, 5.0, 6.0, 7.0]))
+    yticks(vector<Float64>([3.0, 4.0, 5.0, 6.0, 7.0]))
     xlabel("x")
     ylabel("5+3 sin(x)")
 
@@ -138,7 +138,7 @@ public func testLogLogPlot5() {
 public func testLogLogPlot6() {
     print("    - testLogLogPlot6\n")
 
-    let y = Vector<Float64>([0.001, 0.01, 0.1, 1.0, 10.0, 100.0])
+    let y = vector<Float64>([0.001, 0.01, 0.1, 1.0, 10.0, 100.0])
     loglog(y)
 
     save("./tests/imgs/loglog_plot/loglog_6.svg", "svg")

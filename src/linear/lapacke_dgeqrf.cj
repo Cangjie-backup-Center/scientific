@@ -41,7 +41,7 @@ public func cj_dgeqrf2(a: Matrix<Float64>): Vector<Float64> {
     let m = a.getRows()
     let n = a.getCols() 
     let lda: Int64 = m
-    var tau = Vector<Float64>(n)
+    var tau = zeros<Float64>(n)
     let info = unsafe {
         LAPACKE_dgeqrf(IntNative(LAPACK_COL_MAJOR), IntNative(m), IntNative(n), a.ptr,
             IntNative(lda), tau.ptr)
@@ -136,7 +136,7 @@ public func testDormqr() {
     let m = a.getRows()
     let n = a.getCols() 
     let lda: Int64 = m
-    var tau = Vector<Float64>(n)
+    var tau = zeros<Float64>(n)
     var cinfo = cj_dgeqrf(LAPACK_COL_MAJOR, m, n, a.ptr, lda, tau.ptr)
 
     let side: Char = 'l'

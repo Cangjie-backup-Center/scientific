@@ -13,7 +13,7 @@ public func cj_inv(a: Matrix<Float64>) {
     let n = a.getCols()
     let lda: Int64 = max(1,n)
     let minmn = min(m,n)
-    var ipiv = Vector<Int32>(minmn)
+    var ipiv = empty<Int32>(minmn)
     var repA = a.copy()
     let info = unsafe { LAPACKE_dgetrf(IntNative(LAPACK_COL_MAJOR), IntNative(m), IntNative(n), 
                         repA.ptr, IntNative(lda), ipiv.ptr) }
@@ -55,7 +55,7 @@ public func testDgetri() {
     let n = a.getCols()
     let lda: Int64 = max(1,n)
     let minmn = min(m,n)
-    var ipiv = Vector<Int32>(minmn)
+    var ipiv = zeros<Int32>(minmn)
     let info = unsafe { LAPACKE_dgetrf(IntNative(LAPACK_COL_MAJOR), IntNative(m), IntNative(n), 
                         a.ptr, IntNative(lda), ipiv.ptr) }
     let info2 = unsafe { LAPACKE_dgetri(IntNative(LAPACK_COL_MAJOR),  IntNative(n), 

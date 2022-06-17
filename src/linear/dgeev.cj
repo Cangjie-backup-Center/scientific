@@ -39,10 +39,10 @@ public func testEig() {
          [0.25, 1.0, 2.0, 1.0]]
     )
     var (wr, wi) = eig(a)
-    var expected_wr = Vector<Float64>(
+    var expected_wr = vector<Float64>(
         [4.249226, -0.124613, -0.124613, 0.000000]
     )
-    var expected_wi = Vector<Float64>(
+    var expected_wi = vector<Float64>(
         [0.000000, 1.021513, -1.021513, 0.000000]
     )
     assertApproxEqual(wr, expected_wr, atol:1e-6)
@@ -87,10 +87,10 @@ public func testDgeev() {
     //     }
     //     print("\n")
     // }
-    var expected_wr = Vector<Float64>(
+    var expected_wr = vector<Float64>(
         [0.000000, 0.000000]
     )
-    var expected_wi = Vector<Float64>(
+    var expected_wi = vector<Float64>(
         [1.000000, -1.000000]
     )
     assertApproxEqual(wr, expected_wr, atol:1e-6)

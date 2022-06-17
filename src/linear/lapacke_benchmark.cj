@@ -12,10 +12,10 @@ public func dgesvPerformance(dim: Int64, seed: Int64): Float64 {
     let ldb = dim
     let nrhs: Int64 = 1
 
-    let A: Matrix<Float64> = randn(m, dim, dim, 0.0, 1.0)
-    let B: Vector<Float64> = randn(m, dim, 0.0, 1.0)
+    let A = randn(m, dim, dim, 0.0, 1.0)
+    let B = randn(m, dim, 0.0, 1.0)
 
-    var IPIV = Vector<Int64>(dim, { i => Int64(0) })
+    var IPIV = vector<Int64>(dim, { i => Int64(0) })
     let start = Time.now()
     let info = LAPACKE_dgesv(LAPACK_COL_MAJOR, dim, nrhs, A.ptr, lda, IPIV.ptr, B.ptr, ldb)
     assertEqual(info, 0)

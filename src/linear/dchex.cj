@@ -20,9 +20,9 @@ public func dchex(a: Matrix<Float64>, k: Int64, l: Int64, job: Int64): Unit {
     let p = a.getCols()
     let ldz = p
     let nz = 1
-    var z = Vector<Float64>(p, { i => Float64(i+1) })
-    let c = Vector<Float64>(p, { i => Float64(0.0) })
-    let s = Vector<Float64>(p, { i => Float64(0.0) })
+    var z = vector<Float64>(p, { i => Float64(i+1) })
+    let c = vector<Float64>(p, { i => Float64(0.0) })
+    let s = vector<Float64>(p, { i => Float64(0.0) })
     unsafe { dchex(a.ptr, IntNative(ldr), IntNative(p), IntNative(k), IntNative(l), z.ptr,
                    IntNative(ldz), IntNative(nz), c.ptr, s.ptr, IntNative(job)) }
 }

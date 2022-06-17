@@ -32,8 +32,8 @@ public func testMatrixNorm() {
     print("  + testMatrixNormPDF\n")
     let x = Matrix([[0.1, 1.1], [2.1, 3.1], [4.1, 5.1]])
     let mean = Matrix([[0.0, 1.0], [2.0, 3.0], [4.0, 5.0]])
-    let u = diag(Vector([1.0, 2.0, 3.0]))
-    let v = diag(Vector([0.3, 0.3]))
+    let u = diag(vector([1.0, 2.0, 3.0]))
+    let v = diag(vector([0.3, 0.3]))
     let res = matrixNormPDF(x, mean, u, v)
     assertApproxEqual(res, 0.023410202050005054, atol:1e-6)
 }

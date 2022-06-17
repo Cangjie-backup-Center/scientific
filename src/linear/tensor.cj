@@ -81,7 +81,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Constructor from length of vector and value.
      */
-    public init(size: Int64, x: T) {
+    init(size: Int64, x: T) {
         if (size < 0) {
             throw IllegalArgumentException("init: size must be non-negative.")
         }
@@ -97,7 +97,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Constructor from length of vector and initialization function.
      */
-    public init(size: Int64, f: (Int64) -> T) {
+    init(size: Int64, f: (Int64) -> T) {
         if (size < 0) {
             throw IllegalArgumentException("init: size must be non-negative.")
         }
@@ -113,7 +113,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Constructor from an Array.
      */
-    public init(a: Array<T>) {
+    init(a: Array<T>) {
         var size = a.size()
         this.dims = [size]
         if (size > 0) {
@@ -310,6 +310,18 @@ public func zeros<T>(size: Int64): Vector<T> where T <: Number<T> {
     return Vector<T>(size, T.fromInt(0))
 }
 
+public func vector<T>(size: Int64, x: T): Vector<T> where T <: Number<T> {
+    return Vector<T>(size, x)
+}
+
+public func vector<T>(size: Int64, f: (Int64) -> T): Vector<T> where T <: Number<T> {
+    return Vector<T>(size, f)
+}
+
+public func vector<T>(a: Array<T>): Vector<T> where T <: Number<T> {
+    return Vector<T>(a)
+}
+
 extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
     public operator func ==(a: Vector<T>): Bool {
         var size = this.size()
@@ -362,11 +374,7 @@ extend Vector<T> where T <: Real<T> {
      */
     public func toFloat64(): Vector<Float64> {
         let size = this.size()
-        var res = Vector<Float64>(size)
-        for (i in 0..size) {
-            res[i] = this[i].toFloat64()
-        }
-        return res
+        return Vector<Float64>(size, {i => this[i].toFloat64()})
     }
 }
 
@@ -964,7 +972,7 @@ public func concat<T>(a: Array<Vector<T>>): Vector<T> where T <: Number<T> {
 }
 
 public func rand(r: Random, size: Int64): Vector<Float64> {
-    let x = Vector<Float64>(size)
+    let x = empty<Float64>(size)
     for (i in 0..size) {
         x[i] = r.nextDouble()
     }
@@ -972,7 +980,7 @@ public func rand(r: Random, size: Int64): Vector<Float64> {
 }
 
 public func rand(r: Random, size: Int64, lower: Float64, upper: Float64): Vector<Float64> {
-    let x = Vector<Float64>(size)
+    let x = empty<Float64>(size)
     for (i in 0..size) {
         x[i] = r.nextDouble() * (upper - lower) + lower
     }
@@ -1227,12 +1235,12 @@ public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
 
 public func testLogspace() {
     var a1 = logspace<Float64>(-1.0, 2.0, num:4)
-    assertApproxEqual(a1, Vector([0.1, 1.0, 10.0, 100.0]))
+    assertApproxEqual(a1, vector([0.1, 1.0, 10.0, 100.0]))
 }
 
 public func testGeomspace() {
     var a1 = geomspace<Float64>(0.1, 100.0, num:4)
-    assertApproxEqual(a1, Vector([0.1, 1.0, 10.0, 100.0]))
+    assertApproxEqual(a1, vector([0.1, 1.0, 10.0, 100.0]))
 }
 
 public func testMeshgrid() {
@@ -1268,32 +1276,32 @@ public func testMeshgrid2() {
 }
 
 public func testDotProduct() {
-    var a1 = Vector<Int64>([1, 2, 3, 4])
-    var a2 = Vector<Int64>([2, 3, -1, 0])
+    var a1 = vector<Int64>([1, 2, 3, 4])
+    var a2 = vector<Int64>([2, 3, -1, 0])
     assertEqual(a1.dot(a2), 5)
 
-    var a3 = Vector<Float64>([1.0, 2.0, 3.0, 4.0])
-    var a4 = Vector<Float64>([2.0, 3.0, -1.0, 0.0])
+    var a3 = vector<Float64>([1.0, 2.0, 3.0, 4.0])
+    var a4 = vector<Float64>([2.0, 3.0, -1.0, 0.0])
     assertEqual(a3.dot(a4), 5.0)
 }
 
 public func testNorm() {
-    var a1 = Vector<Float64>([3.0, 4.0])
+    var a1 = vector<Float64>([3.0, 4.0])
     assertEqual(a1.norm(), 5.0)
 }
 
 public func testSort() {
-    var a1 = Vector<Int64>([1, 5, 3, 9, 7])
+    var a1 = vector<Int64>([1, 5, 3, 9, 7])
     var a2 = sorted(a1)
-    assertEqual(a2, Vector<Int64>([1, 3, 5, 7, 9]))
+    assertEqual(a2, vector<Int64>([1, 3, 5, 7, 9]))
     var a3 = sortedDescending(a1)
-    assertEqual(a3, Vector<Int64>([9, 7, 5, 3, 1]))
+    assertEqual(a3, vector<Int64>([9, 7, 5, 3, 1]))
 
-    var b1 = Vector<Float64>([1.0, 5.0, 3.0, 9.0, 7.0])
+    var b1 = vector<Float64>([1.0, 5.0, 3.0, 9.0, 7.0])
     var b2 = sorted(b1)
-    assertEqual(b2, Vector<Float64>([1.0, 3.0, 5.0, 7.0, 9.0]))
+    assertEqual(b2, vector<Float64>([1.0, 3.0, 5.0, 7.0, 9.0]))
     var b3 = sortedDescending(b1)
-    assertEqual(b3, Vector<Float64>([9.0, 7.0, 5.0, 3.0, 1.0]))
+    assertEqual(b3, vector<Float64>([9.0, 7.0, 5.0, 3.0, 1.0]))
 }
 
 public func testComplexTensor() {
@@ -1322,7 +1330,7 @@ public func testTensor() {
     for (i in 0..10) {
         a1[i] = Float32(i)
     }
-    assertApproxEqual(a1, Vector<Float32>(
+    assertApproxEqual(a1, vector<Float32>(
         [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
     ))
     
@@ -1358,26 +1366,26 @@ public func testTensor() {
     ))
 
     /* indexing with ranges*/
-    var a4 = Vector<Int64>([1, 3, 5, 7, 9])
-    assertEqual(a4[1..3], Vector<Int64>([3, 5]))
-    assertEqual(a4[..3], Vector<Int64>([1, 3, 5]))
-    assertEqual(a4[1..], Vector<Int64>([3, 5, 7, 9]))
+    var a4 = vector<Int64>([1, 3, 5, 7, 9])
+    assertEqual(a4[1..3], vector<Int64>([3, 5]))
+    assertEqual(a4[..3], vector<Int64>([1, 3, 5]))
+    assertEqual(a4[1..], vector<Int64>([3, 5, 7, 9]))
 
     /* linspace */
     var ls1 = linspace(Float64(0.0), 1.0, num:11)
-    assertApproxEqual(ls1, Vector<Float64>(
+    assertApproxEqual(ls1, vector<Float64>(
         [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
     ))
 
     /* apply */
     var ls2 = ls1.apply(sin)
-    assertApproxEqual(ls2, Vector<Float64>(
+    assertApproxEqual(ls2, vector<Float64>(
         [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
          0.564642, 0.644218, 0.717356, 0.783327, 0.841471]
     ), atol:1e-6)
 
     var ls3 = ls1.apply({a: Float64 => 2.0 * a})
-    assertApproxEqual(ls3, Vector<Float64>(
+    assertApproxEqual(ls3, vector<Float64>(
         [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
     ))
 

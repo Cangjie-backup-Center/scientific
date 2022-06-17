@@ -15,7 +15,7 @@ public func cj_dgetrf(a: Matrix<Float64>) {
     let n = a.getCols()
     let lda: Int64 = m
     let minmn = min(m,n)
-    var ipiv = Vector<Int32>(minmn)
+    var ipiv = zeros<Int32>(minmn)
     let info = unsafe { LAPACKE_dgetrf(IntNative(LAPACK_COL_MAJOR), IntNative(m), IntNative(n), 
                         a.ptr, IntNative(lda), ipiv.ptr) }
     var l = a.copy()
@@ -33,10 +33,7 @@ public func cj_dgetrf(a: Matrix<Float64>) {
             }
         } 
     }
-    var arr = Vector<Int64>(minmn)
-    for(i in 0..minmn) {
-        arr[i] = i+1
-    }
+    var arr = vector<Int64>(minmn, {i => i + 1})
     for(i in 0..minmn) {
         var tmp = arr[i]
         arr[i] = arr[Int64(ipiv[i])-1]
@@ -92,7 +89,7 @@ public func testDgetrf() {
     let lda: Int64 = m
     // Int32 is needed for LAPACK
     let minmn = min(m,n)
-    var ipiv = Vector<Int32>(minmn)
+    var ipiv = zeros<Int32>(minmn)
     let info = unsafe { LAPACKE_dgetrf(IntNative(LAPACK_COL_MAJOR), IntNative(m), IntNative(n), 
                         a.ptr, IntNative(lda), ipiv.ptr) }
     var l = a.copy()
@@ -112,10 +109,7 @@ public func testDgetrf() {
     }
 
 
-    var arr = Vector<Int64>(min(m,n))
-    for(i in 0..minmn) {
-        arr[i] = i+1
-    }
+    var arr = vector<Int64>(min(m,n), {i => i + 1})
 
     for(i in 0..minmn) {
         var tmp = arr[i]

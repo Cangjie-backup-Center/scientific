@@ -33,12 +33,12 @@ public func cj_dgesvd(a: Matrix<Float64>) {
     let m = acopy.getRows()
     let n = acopy.getCols()
     let lda: Int64 = m
-    var s = Vector<Float64>(min(m,n))
+    var s = zeros<Float64>(min(m,n))
     let ldu: Int64 = m
     var u = Matrix<Float64>(ldu,m)
     let ldvt: Int64 = n
     var vt = Matrix<Float64>(ldvt,n)
-    var superb = Vector<Float64>(min(m,n))
+    var superb = zeros<Float64>(min(m,n))
     let info = unsafe {
         LAPACKE_dgesvd(IntNative(LAPACK_COL_MAJOR), UInt8(cjobu), UInt8(cjobvt), IntNative(m),
             IntNative(n), acopy.ptr, IntNative(lda), s.ptr, u.ptr, IntNative(ldu), vt.ptr,
@@ -97,12 +97,12 @@ public func testDgesvd() {
     let m = a.getRows()
     let n = a.getCols()
     let lda: Int64 = m
-    var s = Vector<Float64>(min(m,n))
+    var s = zeros<Float64>(min(m,n))
     let ldu: Int64 = m
     var u = Matrix<Float64>(ldu,m)
     let ldvt: Int64 = n
     var vt = Matrix<Float64>(ldvt,n)
-    var superb = Vector<Float64>(min(m,n))
+    var superb = zeros<Float64>(min(m,n))
     let info = unsafe { LAPACKE_dgesvd(IntNative(LAPACK_COL_MAJOR), UInt8(cjobu), UInt8(cjobvt), IntNative(m), 
                         IntNative(n), a.ptr, IntNative(lda), s.ptr, u.ptr, IntNative(ldu), vt.ptr, IntNative(ldvt), superb.ptr) }
 
@@ -112,7 +112,7 @@ public func testDgesvd() {
     )
     assertApproxEqual(u, expected_u, atol:1e-6)
 
-    var expected_s = Vector<Float64>(
+    var expected_s = vector<Float64>(
         [9.508032, 0.772870]
     )
     assertApproxEqual(s, expected_s, atol:1e-6)
@@ -141,7 +141,7 @@ public func testSvd() {
     )
     assertApproxEqual(u, expected_u, atol:1e-6)
 
-    var expected_s = Vector<Float64>(
+    var expected_s = vector<Float64>(
         [9.508032, 0.772870]
     )
     assertApproxEqual(s, expected_s, atol:1e-6)

@@ -41,7 +41,7 @@ public func testDpodi() {
     let LDA: Int64 = N
 
     var a = zeros<Float64>(LDA, N)
-    var det = Vector<Float64>(N, { i => Float64(0.0) })
+    var det = vector<Float64>(N, { i => Float64(0.0) })
 
     /* Set the matrix A. */
     for (i in 0..N) {
@@ -66,7 +66,7 @@ public func testDpodi() {
     assertApproxEqual(det[0], 6.0)
     assertApproxEqual(det[1], 0.0)
     
-    var expected_first_row = Vector<Float64>(
+    var expected_first_row = vector<Float64>(
         [0.833333, 0.666667, 0.500000, 0.333333, 0.166667]
     )
     for (i in 0..N) {

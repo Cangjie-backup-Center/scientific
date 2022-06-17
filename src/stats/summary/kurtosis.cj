@@ -3,6 +3,7 @@ package stats.summary
 import numbers.Float
 import numbers.assertApproxEqual
 import linear.Vector
+import linear.vector
 
 public func kurtosis<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.size()
@@ -26,6 +27,6 @@ public func kurtosis<T>(a: Vector<T>): T where T <: Float<T> {
 // 要修改为无偏估计的话，var()函数也需要修改。
 public func testKurtosis() {
     print("  + testKurtosis\n")
-    var a1 = Vector<Float64>(10, { i => Float64(i) })
+    var a1 = vector<Float64>(10, { i => Float64(i) })
     assertApproxEqual(kurtosis(a1), -1.2242424242424244, atol:1e-13)
 }

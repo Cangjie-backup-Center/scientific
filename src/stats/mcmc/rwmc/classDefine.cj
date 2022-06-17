@@ -13,7 +13,7 @@ from std import math.*
 
 open class McmcDist {
 
-    var params = Vector<Float64>([0.0, 1.0])
+    var params = vector<Float64>([0.0, 1.0])
 
     open func density(x: Float64): Float64 {
         return 0.0
@@ -28,7 +28,7 @@ open class McmcDist {
 class NormalMcmcDist <: McmcDist {
 
     init() {
-        this.params = Vector<Float64>([0.0, 1.0]) //params:[mu, std]
+        this.params = vector<Float64>([0.0, 1.0]) //params:[mu, std]
     }
 
     init(params: Vector<Float64>) {
@@ -73,7 +73,7 @@ class NormalMcmcDist <: McmcDist {
 class UniformMcmcDist <: McmcDist {
 
     init() {
-        this.params = Vector<Float64>([0.0, 1.0])//params: [lowerBound, upperBound] 
+        this.params = vector<Float64>([0.0, 1.0])//params: [lowerBound, upperBound] 
     }
 
     init(params: Vector<Float64>) {
@@ -105,7 +105,7 @@ class UniformMcmcDist <: McmcDist {
 class BinomialDist <: McmcDist {
 
     init() {
-        this.params = Vector<Float64>([10.0, 0.5])  //params: [n, p]
+        this.params = vector<Float64>([10.0, 0.5])  //params: [n, p]
     }
     
     init(params: Vector<Float64>) {
@@ -129,7 +129,7 @@ class BinomialDist <: McmcDist {
 class BetaMcmcDist <: McmcDist {
 
     init() {
-        this.params = Vector<Float64>([1.0, 1.0])  //params: [alpha, beta]
+        this.params = vector<Float64>([1.0, 1.0])  //params: [alpha, beta]
     }
     
     init(params: Vector<Float64>) {
@@ -164,7 +164,7 @@ class BetaMcmcDist <: McmcDist {
 class ExponentialMcmcDist <: McmcDist {
 
     init() {
-        this.params = Vector<Float64>([1.0])  //params: [lambda]
+        this.params = vector<Float64>([1.0])  //params: [lambda]
     }
     
     init(params: Vector<Float64>) {
@@ -188,7 +188,7 @@ class ExponentialMcmcDist <: McmcDist {
 class PoissonMcmcDist <: McmcDist {
 
     init() {
-        this.params = Vector<Float64>([1.0])  //params: [lambda]
+        this.params = vector<Float64>([1.0])  //params: [lambda]
     }
     
     init(params: Vector<Float64>) {
@@ -212,7 +212,7 @@ class PoissonMcmcDist <: McmcDist {
 class GammaMcmcDist <: McmcDist {
 
     init() {
-        this.params = Vector<Float64>([1.0, 1.0])
+        this.params = vector<Float64>([1.0, 1.0])
     }
     
     init(params: Vector<Float64>) {

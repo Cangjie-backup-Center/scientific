@@ -35,7 +35,7 @@ public func testDpbsl(){
     let LDA: Int64 = 2
     
     var a = Matrix<Float64>(LDA, N)
-    var b = Vector<Float64>(N)
+    var b = empty<Float64>(N)
     
     b[0] = 1.0
     for (i in 1..N-1) {
@@ -60,6 +60,6 @@ public func testDpbsl(){
     dpbsl(a, m, b)
 
     /* Compare the results. */
-    var expected = Vector<Float64>(N, { i => Float64(1.0) })
+    var expected = vector<Float64>(N, { i => Float64(1.0) })
     assertApproxEqual(b, expected)
 }
