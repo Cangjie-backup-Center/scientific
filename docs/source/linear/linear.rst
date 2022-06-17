@@ -24,23 +24,24 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-Total: 32/115 (target: 50 by June, 85 by September)
+Total: 33/116 (target: 50 by June, 85 by September)
 
-NumPy array creation (9/12)
-***************************
+NumPy array creation (10/13)
+****************************
 
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
 empty                  :ref:`empty <empty>`
 zeros                  :ref:`zeros <zeros>`
+array                  :ref:`vector <vector>`, :ref:`matrix <matrix>`, :ref:`tensor <tensor>`
 eye                    :ref:`eye <eye>`
+diag                   :ref:`diag <diag>`
 arange                 :ref:`arange <arange>`
 linspace               :ref:`linspace <linspace>`
 logspace               :ref:`logspace <logspace>`
 geomspace              :ref:`geomspace <geomspace>`
 meshgrid               :ref:`meshgrid <meshgrid>`
-diag                   :ref:`diag <diag>`
 tri
 tril
 triu
@@ -52,9 +53,9 @@ NumPy array manipulation (5/15)
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-shape                  :ref:`getDims <getDims>`
-dtype                  :ref:`getType <getType>`
-size                   :ref:`getSize <getSize>`
+shape                  :ref:`shape <shape>`
+dtype                  :ref:`dtype <dtype>`
+size                   :ref:`size <size>`
 reshape
 flatten                :ref:`flatten <flatten>`
 transpose              :ref:`transpose <transpose>`

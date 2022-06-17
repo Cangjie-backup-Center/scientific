@@ -16,35 +16,35 @@ Methods
 ===================== =================================
 Method                Description
 ===================== =================================
-getSize_ ()           Total size
-getDims_ ()           List of dimensions
-getType_ ()           Type of elements
+size_ ()              Total size
+shape_ ()             List of dimensions
+dtype_ ()             Type of elements
 ===================== =================================
 
 Description
 -----------
 
-.. _getSize:
+.. _size:
 
-.. function:: AbstractTensor.getSize()
+.. function:: size()
 
     :return: Int64
 
     Return the size of the tensor. This is the product of dimensions
     of the tensor.
 
-.. _getDims:
+.. _shape:
 
-.. function:: AbstractTensor.getDims()
+.. function:: shape()
 
     :return: Array<Int64>
 
     Return the dimensions of the tensor, as a list of size of each
     dimension.
 
-.. _getType:
+.. _dtype:
 
-.. function:: AbstractTensor.getType()
+.. function:: dtype()
 
     :return: String
 
