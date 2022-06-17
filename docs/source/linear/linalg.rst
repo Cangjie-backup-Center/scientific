@@ -15,13 +15,13 @@ zeros_ *3 methods*               Zero vector, matrix or tensor
 vector_ *3 methods*              Create a vector
 matrix_ *3 methods*              Create a matrix
 tensor_ *2 methods*              Create a tensor
-eye(size)                        Identity matrix
-arange(start, stop, step)        Evenly spaced values in an interval
-linspace(start, stop[, num])     Evenly spaced numbers
-logspace(start, stop[, num])     Evenly spaced numbers on a log scale
-geomspace(start, stop[, num])    Evenly spaced numbers on a log scale
-meshgrid(x, y[, f])              Coordinate matrices from coordinate vectors
-diag(a)                          Diagonal matrix
+eye_ (size)                      Identity matrix
+diag_ (a)                        Diagonal matrix
+arange_ (start, stop, step)      Evenly spaced values in an interval
+linspace_ (start, stop[, num])   Evenly spaced numbers
+logspace_ (start, stop[, num])   Evenly spaced numbers on a log scale
+geomspace_ (start, stop[, num])  Evenly spaced numbers on a log scale
+meshgrid_ (x, y[, f])            Coordinate matrices from coordinate vectors
 ================================ ============
 
 Array operation
@@ -185,17 +185,115 @@ Description
 
 .. _eye:
 
+.. function:: eye<T>(size)
+
+    :param T: type parameter, implements ``Number``
+    :param size: Int64, number of rows (and columns) of the matrix
+
+    Create the identity matrix with the given size.
+
+.. _diag:
+
+.. function:: diag<T>(a)
+
+    :param T: type parameter, implements ``Number``
+    :param a: Vector<T>, values on the diagonal
+    :return: Matrix<T>
+
+    Return a diagonal matrix with given values on the diagonal.
+
 .. _arange:
+
+.. function:: arange<T>(start, stop, step)
+
+    :param T: type parameter, implements ``Real``
+    :param start: T, starting value
+    :param stop: T, ending value
+    :param step: T, step size
+    :return: Vector<T>
+
+    Creates a range of values from ``start`` to ``stop``, with the given step size.
+    The function will continue to enumerate values until reaching a value greater
+    than or equal to ``stop`` (not including this value in the returned vector).
+
+    **Note**: be careful of round-off errors when ``T`` has floating point type.
+    In such cases using :ref:`linspace <linspace>` is suggested.
 
 .. _linspace:
 
+.. function:: linspace<T>(start, stop[, num])
+
+    :param T: type parameter, implements ``Float``
+    :param start: T, starting value
+    :param stop: T, ending value
+    :param num: Int64, number of values in the returned vector. Optional, defaulting
+        to 100.
+    :return: Vector<T>
+
+    Create evenly-spaced values from ``start`` to ``stop``, with ``num`` giving the
+    number of values to be returned.
+
 .. _logspace:
+
+.. function:: logspace<T>(start, stop[, num])
+
+    :param T: type parameter, implements ``Float``
+    :param start: T, base-10 logarithm of the starting value
+    :param stop: T, base-10 logarithm of the ending value
+    :param num: Int64, number of values in the returned vector. Optional, defaulting
+        to 50.
+    :return: Vector<T>
+
+    Create evenly-spaced values on the log scale, from base-10 logarithm of ``start``
+    to base-10 logarithm of ``stop``, with ``num`` giving the number of values to be
+    returned.
+    
+    **Note**: use :ref:`geomspace <geomspace>` if it is more convenient to provide
+    starting and ending values directly.
 
 .. _geomspace:
 
+.. function:: geomspace<T>(start, stop[, num])
+
+    :param T: type parameter, implements ``Float``
+    :param start: T, starting value
+    :param stop: T, ending value
+    :param num: Int64, number of values in the returned vector. Optional, defaulting
+        to 50.
+    :return: Vector<T>
+
+    Create evenly-spaced values on the log scale, from ``start`` to ``stop``, with
+    ``num`` giving the number of values to be returned.
+
+    **Note**: use :ref:`logspace <logspace>` if it is more convenient to provide
+    logarithms of starting and ending values.
+
 .. _meshgrid:
 
-.. _diag:
+.. function:: meshgrid<T>(x, y)
+
+    :param T: type parameter, implements ``Number``
+    :param x: Vector<T>, values on the :math:`x`-axis
+    :param y: Vector<T>, values on the :math:`y`-axis
+    :return: (Matrix<T>, Matrix<T>)
+
+    Return two matrices :math:`X` and :math:`Y` used for plotting two-dimensional
+    functions. Let :math:`c` be the size of ``x``, and :math:`r` be the size of ``y``,
+    then both :math:`X` and :math:`Y` are :math:`r`-by-:math:`c` matrices. Each column
+    in :math:`X` is constant, corresponding to a value in ``x``. Each row in :math:`Y`
+    is constant, corresponding to a value in ``y``.
+
+.. function:: meshgrid<T>(x, y, f)
+
+    :param T: type parameter, implements ``Number``
+    :param x: Vector<T>, values on the :math:`x`-axis
+    :param y: Vector<T>, values on the :math:`y`-axis
+    :param f: (T, T) -> T, function to apply to values in ``x`` and ``y``.
+    :return: (Matrix<T>, Matrix<T>, Matrix<T>)
+
+    Similar to ``meshgrid<T>(x, y)``, except also apply the provided function to
+    the values in ``x`` and ``y``. The returned triple :math:`X, Y, Z` can be used
+    directly for plotting the function ``f``.
 
 .. _trace:
 

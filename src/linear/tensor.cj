@@ -938,7 +938,7 @@ public func meshgrid<T>(x: Vector<T>, y: Vector<T>): (Matrix<T>, Matrix<T>) wher
     return (X, Y)
 }
 
-public func meshgrid<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T ):
+public func meshgrid<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T):
     (Matrix<T>, Matrix<T>, Matrix<T>) where T <: Number<T> {
     let row = y.size()
     let col = x.size()
@@ -1102,7 +1102,7 @@ public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
     return res
 }
 
-public func diag<T>(a: Vector<T>): Matrix<T> where T <: Float<T> {
+public func diag<T>(a: Vector<T>): Matrix<T> where T <: Number<T> {
     let n = a.size()
     let res = zeros<T>(n, n)
     for (i in 0..n) {
