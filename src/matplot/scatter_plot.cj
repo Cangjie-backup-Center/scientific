@@ -28,37 +28,37 @@ foreign func c_axes_scatter(
     y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
 
 public func scatter(x: Vector<Float64>, y: Vector<Float64>): Line {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_scatter(x.ptr, size, y.ptr, size) }
     return Line(handle)
 }
 
 public func scatter(x: Vector<Float64>, y: Vector<Float64>, sz: Vector<Float64>): Line {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_scatter_with_size(x.ptr, size, y.ptr, size, sz.ptr, size) }
     return Line(handle)
 }
 
 public func scatter(x: Vector<Float64>, y: Vector<Float64>, sz: Vector<Float64>, color: Vector<Float64>): Line {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_scatter_with_size_and_color(x.ptr, y.ptr, sz.ptr, color.ptr, size) }
     return Line(handle)
 }
 
 public func scatter(x: Vector<Float64>, y: Vector<Float64>, sz: Float64) {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_scatter_with_Size(x.ptr, y.ptr, sz, size) }
     return Line(handle)
 }
 
 public func scatter(x: Vector<Float64>, y: Vector<Float64>, sz: Float64, color: Vector<Float64>) {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_scatter_with_Size_and_color(x.ptr, y.ptr, sz, color.ptr, size) }
     return Line(handle)
 }
 
 public func scatter(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>): Line {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_axes_scatter(axes.ptr, x.ptr, size, y.ptr, size) }
     return Line(handle)
 }

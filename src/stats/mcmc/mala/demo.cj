@@ -128,7 +128,7 @@ func post_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: M
 
 //暂定为求sigma为单位阵的多元正态分布的pdf，需要实现求det行列式
 func multinorm(x: Vector<Float64>, mu: Vector<Float64>, step_size: Float64, sigma: Matrix<Float64>): Float64 {
-    let n = x.getSize()
+    let n = x.size()
 
     var const_term = - 0.5 * Float64(n) * log(2.0 * PI64)
 
@@ -141,26 +141,26 @@ func multinorm(x: Vector<Float64>, mu: Vector<Float64>, step_size: Float64, sigm
 
 func params_update_fn(params: Vector<Float64>, data: Matrix<Float64>, step_size: Float64, pre_matrix: Matrix<Float64>, module: McmcModule): Vector<Float64> {
 
-    let n = params.getSize()
+    let n = params.size()
 
     let grad_out = empty<Float64>(n)
 
     // let gradTuple = valWithGrad(likelihood_dens, (params[0], params[1], data, module))[1]
 
-    if(params.getSize() == 1) {
+    if(params.size() == 1) {
         let product_grad = grad(post_dens_grad_1, (params[0], data, module))
         grad_out[0] = product_grad
         // print("Gradient: ${product_grad}\n")
     }
 
-    if(params.getSize() == 2) {
+    if(params.size() == 2) {
         let product_grad = grad(post_dens_grad_2, (params[0], params[1], data, module))
         grad_out[0] = product_grad[0]
         grad_out[1] = product_grad[1]
         // print("Gradient: ${product_grad[0]} ${product_grad[1]}\n")
     }
     
-    if(params.getSize() == 3) {
+    if(params.size() == 3) {
         let product_grad = grad(post_dens_grad_3, (params[0], params[1], params[2], data, module))
         grad_out[0] = product_grad[0]
         grad_out[1] = product_grad[1]
@@ -189,13 +189,13 @@ func prop_adjustment(current_draw: Vector<Float64>, new_draw: Vector<Float64>, s
 func log_target_dens(params: Vector<Float64>, data: Matrix<Float64>, module: McmcModule): Float64 {
 
     // return likelihood_dens(params[0], params[1], data, module) + prior_dens(params, data, module)
-    if(params.getSize() == 1) {
+    if(params.size() == 1) {
         return post_dens_grad_1(params[0], data, module)
     }
-    if(params.getSize() == 2) {
+    if(params.size() == 2) {
         return post_dens_grad_2(params[0], params[1], data, module)
     }
-    if(params.getSize() == 3) {
+    if(params.size() == 3) {
         return post_dens_grad_3(params[0], params[1], params[2], data, module)
     }
 
@@ -205,7 +205,7 @@ func log_target_dens(params: Vector<Float64>, data: Matrix<Float64>, module: Mcm
 
 func printTensor(s: String, v: Vector<Float64>) {
      print("${s} ")
-     for (i in 0..v.getSize()) {
+     for (i in 0..v.size()) {
      	 print("${v[i]} ")
      }
      print("\n")
@@ -228,7 +228,7 @@ class McmcSample {
     //采样过程
     static func mala_run(init_val: Vector<Float64>, target_prob: (Vector<Float64>, Matrix<Float64>, McmcModule) -> Float64, data: Matrix<Float64>, module: McmcModule, mcmc_params: ModuleParams, r: Random): Matrix<Float64> {
         //初始参数的数量
-        var n_params = init_val.getSize()
+        var n_params = init_val.size()
 
         //设置pre_matrix，暂时设为单位矩阵
         var pre_matrix: Matrix<Float64> = eye(n_params)

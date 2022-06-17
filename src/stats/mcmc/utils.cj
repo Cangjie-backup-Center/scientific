@@ -171,7 +171,7 @@ public func plotTrace(draws: Matrix<Float64>, path: String) {
 public func acf(data: Vector<Float64>, k: Int64): Float64 {
     let mean = mean(data)
     let va = variance(data)
-    let n = data.getSize()
+    let n = data.size()
 
     var res = 0.0
 
@@ -214,7 +214,7 @@ public func plotAcf(draws: Matrix<Float64>, k: Int64, path: String) {
 
 
 public func ess(data: Vector<Float64>, k: Int64): Float64 {
-    let n = data.getSize()
+    let n = data.size()
     var res = 0.0
 
     for (i in 0..(k-1)) {
@@ -226,8 +226,8 @@ public func ess(data: Vector<Float64>, k: Int64): Float64 {
 
 //compute maximum mean discrepancy
 func cmmd(a: Vector<Float64>, b: Vector<Float64>, coreFun:(Float64,Float64) -> Float64): Float64 {
-    let n1 = a.getSize()
-    let n2 = b.getSize()
+    let n1 = a.size()
+    let n2 = b.size()
 
     var res  = 0.0
     var res1 = 0.0

@@ -13,7 +13,7 @@ foreign func c_pie_ex_label(x: CPointer<Float64>, explode: CPointer<Float64>, la
 
 //TODO: how to use default arguments of type Vector and Array?
 public func pie(x: Vector<Float64>, explode: Vector<Float64>, labels: Array<String>) {
-    let size = x.getSize()
+    let size = x.size()
     if (size != labels.size()) {
         throw IllegalArgumentException("pie: size of data and labels does not match")
     }
@@ -28,18 +28,18 @@ public func pie(x: Vector<Float64>, explode: Vector<Float64>, labels: Array<Stri
 }
 
 public func pie(x: Vector<Float64>) {
-    let size = x.getSize()
+    let size = x.size()
     let ex = zeros<Float64>(size)
     unsafe{ c_pie_ex(x.ptr, ex.ptr, size) }
 }
 
 public func pie(x: Vector<Float64>, explode: Vector<Float64>) {
-    let size = x.getSize()
+    let size = x.size()
     unsafe{ c_pie_ex(x.ptr, explode.ptr, size) }
 }
 
 public func pie(x: Vector<Float64>, labels: Array<String>) {
-    let size = x.getSize()
+    let size = x.size()
     let ex = zeros<Float64>(size)
     pie(x, ex, labels)
 }

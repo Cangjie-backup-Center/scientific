@@ -95,7 +95,7 @@ class ModuleParams {
 
 func printTensor(s: String, v: Vector<Float64>) {
      print("${s} ")
-     for (i in 0..v.getSize()) {
+     for (i in 0..v.size()) {
      	 print("${v[i]} ")
      }
      print("\n")
@@ -117,7 +117,7 @@ class McmcSample<T> where T <: Likelihood {
     //采样过程
     func run(r: Random): Matrix<Float64> {
         //初始参数的数量
-        var n_params = this.init_val.getSize()
+        var n_params = this.init_val.size()
 
         //设置pre_matrix，暂时设为单位矩阵
         var pre_matrix: Matrix<Float64> = eye(n_params)

@@ -10,7 +10,7 @@ import linear.empty
  */
 
 public func invwishartLogPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64> {
-    let n = x.getSize()
+    let n = x.size()
     let res = empty<Float64>(n)
     let d = Float64(df)
     let p = 1.0
@@ -28,7 +28,7 @@ public func invwishartLogPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vecto
 }
 
 public func invwishartPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64> {
-    let n = x.getSize()
+    let n = x.size()
     let res = empty<Float64>(n)
     let resLog = invwishartLogPDF(x, df, cov)
     for(i in 0..n) {
@@ -46,7 +46,7 @@ public func invwishartLogPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>
         throw IllegalArgumentException("invwishartLogPDF: cov is not a positive symmetric matrix.")
     }
 
-    let n = x.dims[0]
+    let n = x.getRows()
     let d = Float64(df)
     let p = Float64(n)
     let x_det = matDet(x)

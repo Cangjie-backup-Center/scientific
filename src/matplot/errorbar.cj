@@ -74,7 +74,7 @@ public enum ErrorBarType {
 
 public func errorbar(x: Vector<Float64>, y: Vector<Float64>, error: Vector<Float64>,
                      errorbar_type!:ErrorBarType = Vertical, line_spec!:String = ""): ErrorBar {
-    let len = x.getSize()
+    let len = x.size()
     let handle = unsafe {
         c_errorbar(x.ptr, y.ptr, error.ptr, len,
                    CString(errorbar_type.toString()), CString(line_spec))
@@ -85,7 +85,7 @@ public func errorbar(x: Vector<Float64>, y: Vector<Float64>, error: Vector<Float
 public func errorbar(x: Vector<Float64>, y: Vector<Float64>,
                      yneg: Vector<Float64>, ypos: Vector<Float64>,
                      xneg: Vector<Float64>, xpos: Vector<Float64>, line_spec!:String = ""): ErrorBar {
-    let len = x.getSize()
+    let len = x.size()
     let handle = unsafe {
         c_errorbar2(x.ptr, y.ptr, yneg.ptr, ypos.ptr, xneg.ptr, xpos.ptr, len, CString(line_spec))
     }
@@ -95,7 +95,7 @@ public func errorbar(x: Vector<Float64>, y: Vector<Float64>,
 public func testErrorBar1() {
     let x = arange<Float64>(0.0, 100.0, 10.0)
     let y = Vector<Float64>([20.0, 30.0, 45.0, 40.0, 60.0, 65.0, 80.0, 75.0, 95.0, 90.0])
-    let err = Vector<Float64>(y.getSize(), { x => 10.0 })
+    let err = Vector<Float64>(y.size(), { x => 10.0 })
     errorbar(x, y, err)
     axis(0.0, 100.0, 0.0, 110.0)
     save("./tests/imgs/errorbar/errorbar_1.svg", "svg")
@@ -105,7 +105,7 @@ public func testErrorBar1() {
 public func testErrorBar2() {
     let x = arange<Float64>(0.0, 100.0, 10.0)
     let y = Vector<Float64>([20.0, 30.0, 45.0, 40.0, 60.0, 65.0, 80.0, 75.0, 95.0, 90.0])
-    let err = Vector<Float64>(y.getSize(), { x => 10.0 })
+    let err = Vector<Float64>(y.size(), { x => 10.0 })
     errorbar(x, y, err).filled_curve(true)
     axis(0.0, 100.0, 0.0, 110.0)
     save("./tests/imgs/errorbar/errorbar_2.svg", "svg")
@@ -170,7 +170,7 @@ public func testErrorBar7() {
 public func testErrorBar8() {
     let x = linspace<Float64>(0.0, 10.0, num:15)
     let y = x.apply({ x => sin(x / 2.0) })
-    let err = Vector<Float64>(y.getSize(), { x => 0.3 })
+    let err = Vector<Float64>(y.size(), { x => 0.3 })
     var e:ErrorBar = errorbar(x, y, err, line_spec:"-s").marker_size(10.0)
                         .marker_color("red")
                         .marker_face_color("red")
@@ -181,7 +181,7 @@ public func testErrorBar8() {
 public func testErrorBar9() {
     let x = linspace<Float64>(0.0, 2.0, num:15)
     let y = x.apply({ x => exp(x) })
-    let err = Vector<Float64>(y.getSize(), { x => 0.3 })
+    let err = Vector<Float64>(y.size(), { x => 0.3 })
     var e:ErrorBar = errorbar(x, y, err).cap_size(18.0);
     save("./tests/imgs/errorbar/errorbar_9.svg", "svg")
     clear()
@@ -190,7 +190,7 @@ public func testErrorBar9() {
 public func testErrorBar10() {
     let x = linspace<Float64>(0.0, 10.0, num:10)
     let y = x.apply({ x => sin(x / 2.0) })
-    let err = Vector<Float64>(y.getSize(), { x => 0.3 })
+    let err = Vector<Float64>(y.size(), { x => 0.3 })
     var e:ErrorBar = errorbar(x, y, err).cap_size(15.0).marker("*")
                         .marker_size(10.0).color("red")
     save("./tests/imgs/errorbar/errorbar_10.svg", "svg")

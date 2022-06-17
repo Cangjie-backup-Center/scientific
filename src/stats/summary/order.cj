@@ -103,7 +103,7 @@ func middle<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> {
 }
 
 func percentile<T>(a: Vector<T>, percent: T): T where T <: Float<T> {
-    let len = a.getSize()
+    let len = a.size()
     let n = T.fromInt(len)
     var id: Int64 = 1
     for (i in 1..len+1) {

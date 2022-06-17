@@ -27,12 +27,12 @@ public abstract class AbstractTensor<T> where T <: Number<T> {
     /*
      * List of dimensions of the tensor.
      */
-    public var dims: Array<Int64> = Array<Int64>()
+    var dims: Array<Int64> = Array<Int64>()
 
     /*
      * Obtain the size of the tensor (in number of elements).
      */
-    public func getSize(): Int64 {
+    public func size(): Int64 {
         var res = 1
         for (i in this.dims) {
             res = res * i
@@ -43,14 +43,14 @@ public abstract class AbstractTensor<T> where T <: Number<T> {
     /*
      * Obtain the dimensions of the tensor
      */
-    public func getDims(): Array<Int64> {
+    public func shape(): Array<Int64> {
         return this.dims
     }
 
     /*
      * Return a string representing type of elements.
      */
-    public func getType(): String {
+    public func dtype(): String {
         return T.getType()
     }
 }
@@ -128,8 +128,8 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Make a copy of the vector.
      */
     public func copy(): Vector<T> {
-        var res = Vector<T>(this.getSize())
-        let size = this.getSize()
+        let size = this.size()
+        var res = Vector<T>(size)
         for (i in 0..size) {
             res[i] = this[i]
         }
@@ -140,7 +140,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Access i'th element of a vector.
      */
     public operator func [](index: Int64): T {
-        if (0 <= index && index < this.getSize()) {
+        if (0 <= index && index < this.size()) {
             return unsafe { this.ptr.read(index) }
         } else {
             throw IllegalArgumentException("Index out of range")
@@ -151,7 +151,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Write i'th element of the vector.
      */
     public operator func [](index: Int64, value!: T): Unit {
-        if (0 <= index && index < this.getSize()) {
+        if (0 <= index && index < this.size()) {
             unsafe { this.ptr.write(index, value) }
         } else {
             throw IllegalArgumentException("Index out of range")
@@ -163,7 +163,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public operator func [](range: Range<Int64>): Vector<T> {
         var a = ArrayList<T>()
-        var size = this.getSize()
+        var size = this.size()
         for (i in range) {
             if (i >= size) {
                 break
@@ -177,8 +177,8 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Apply function f to every element of the vector.
      */
     public func apply(f: (T) -> T): Vector<T> {
-        var res = Vector<T>(this.getSize())
-        var size = this.getSize()
+        var size = this.size()
+        var res = Vector<T>(size)
         for (i in 0..size) {
             res[i] = f(this[i])
         }
@@ -190,7 +190,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public func filter(f: (T) -> Bool): Vector<T> {
         var a = ArrayList<T>()
-        var size = this.getSize()
+        var size = this.size()
         for (i in 0..size) {
             if (f(this[i])) {
                 a.append(this[i])
@@ -203,8 +203,8 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Add two vectors element-wise.
      */
     public operator func +(a: Vector<T>): Vector<T> {
-        var size = this.getSize()
-        if (size != a.getSize()) {
+        var size = this.size()
+        if (size != a.size()) {
             throw IllegalArgumentException("plus: size mismatch")
         }
         var res = Vector<T>(size)
@@ -225,8 +225,8 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Subtract two vectors element-wise.
      */
     public operator func -(a: Vector<T>): Vector<T> {
-        var size = this.getSize()
-        if (size != a.getSize()) {
+        var size = this.size()
+        if (size != a.size()) {
             throw IllegalArgumentException("minus: size mismatch")
         }
         var res = Vector<T>(size)
@@ -247,8 +247,8 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Multiply two vectors element-wise.
      */
     public operator func *(a: Vector<T>): Vector<T> {
-        var size = this.getSize()
-        if (size != a.getSize()) {
+        var size = this.size()
+        if (size != a.size()) {
             throw IllegalArgumentException("multiply: size mismatch")
         }
         var res = Vector<T>(size)
@@ -269,8 +269,8 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Dot product.
      */
     public func dot(a: Vector<T>): T {
-        var size = this.getSize()
-        if (size != a.getSize()) {
+        var size = this.size()
+        if (size != a.size()) {
             throw IllegalArgumentException("dot: size mismatch")
         }
         var res = T.fromInt(0)
@@ -281,7 +281,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     public func toArray(): Array<T> {
-        let size = this.getSize()
+        let size = this.size()
         return Array<T>(size, {i => this[i]})
     }
 
@@ -289,7 +289,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Convert vector of length n to an n-by-1 matrix.
      */
     public func toMatrix(): Matrix<T> {
-        var size = this.getSize()
+        var size = this.size()
         var res = Matrix<T>(size, 1)
         for (i in 0..size) {
             res[(i, 0)] = this[i]
@@ -312,8 +312,8 @@ public func zeros<T>(size: Int64): Vector<T> where T <: Number<T> {
 
 extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
     public operator func ==(a: Vector<T>): Bool {
-        var size = this.getSize()
-        if (size != a.getSize()) {
+        var size = this.size()
+        if (size != a.size()) {
             return false
         }
         for (i in 0..size) {
@@ -341,8 +341,8 @@ extend Vector<T> where T <: Float<T> {
      * Divide a vector by a vector.
      */
     public operator func /(a: Vector<T>): Vector<T> {
-        let size = this.getSize()
-        if (size != a.getSize()) {
+        let size = this.size()
+        if (size != a.size()) {
             throw IllegalArgumentException("divides: size do not match")
         }
         return Vector<T>(size, {i => this[i] / a[i]})
@@ -361,8 +361,8 @@ extend Vector<T> where T <: Real<T> {
      * Convert the vector to elements of type Float64.
      */
     public func toFloat64(): Vector<Float64> {
-        var res = Vector<Float64>(this.getSize())
-        let size = this.getSize()
+        let size = this.size()
+        var res = Vector<Float64>(size)
         for (i in 0..size) {
             res[i] = this[i].toFloat64()
         }
@@ -371,12 +371,12 @@ extend Vector<T> where T <: Real<T> {
 }
 
 public func abs<T>(x: Vector<T>): Vector<T> where T <: Real<T> {
-    let size = x.getSize()
+    let size = x.size()
     return Vector<T>(size, {i => abs(x[i])})
 }
 
 public func power<T>(base: Vector<T>, exp: T): Vector<T> where T <: Float<T> {
-    let size = base.getSize()
+    let size = base.size()
     return Vector<T>(size, {i => power(base[i], exp)})
 }
 
@@ -469,6 +469,13 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
+     * Whether the matrix is a square matrix.
+     */
+    public func isSquare(): Bool {
+        return this.dims[0] == this.dims[1]
+    }
+
+    /*
      * Obtain a copy of the matrix.
      */
     public func copy(): Matrix<T> {
@@ -521,7 +528,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Add two matrices element-wise.
      */
     public operator func +(a: Matrix<T>): Matrix<T> {
-        if(this.getDims() != a.getDims()) {
+        if(this.shape() != a.shape()) {
             throw IllegalArgumentException("plus: dimension mismatch")
         }
 
@@ -540,7 +547,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Subtract two matrices element-wise.
      */
     public operator func -(a: Matrix<T>): Matrix<T> {
-        if(this.getDims() != a.getDims()) {
+        if(this.shape() != a.shape()) {
             throw IllegalArgumentException("plus: dimension mismatch")
         }
 
@@ -582,7 +589,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Multiplication of a matrix with a vector.
      */
     public operator func *(a: Vector<T>): Vector<T> {
-        if (this.getCols() != a.getSize()) {
+        if (this.getCols() != a.size()) {
             throw IllegalArgumentException("Matrix-vector multiplication: dimension mismatch")
         }
 
@@ -694,7 +701,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
             }
         }
         this.dims = dims
-        let size = this.getSize()
+        let size = this.size()
         this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
     }
 
@@ -705,7 +712,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
             }
         }
         this.dims = dims
-        let size = this.getSize()
+        let size = this.size()
         this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
         for (i in 0..size) {
             this.set(i, x)
@@ -722,7 +729,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
 
     public func copy(): Tensor<T> {
         var res = Tensor<T>(this.dims)
-        let size = this.getSize()
+        let size = this.size()
         for (i in 0..size) {
             res.set(i, this.get(i))
         }
@@ -767,7 +774,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
             throw IllegalArgumentException("Calling subtensor on a tensor of dimension 1.")
         }
         var res = Tensor<T>(this.dims[1..])
-        let size = res.getSize()
+        let size = res.size()
         for (i in 0..size) {
             res.set(i, this.get(i * this.dims[0] + index))
         }
@@ -795,7 +802,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
 
     public func apply(f: (T) -> T): Tensor<T> {
         var res = Tensor<T>(this.dims)
-        var size = this.getSize()
+        var size = this.size()
         for (i in 0..size) {
             res.set(i, f(this.get(i)))
         }
@@ -821,7 +828,7 @@ extend Tensor<T> where T <: Real<T> {
      */
     public func toFloat64(): Tensor<Float64> {
         var res = Tensor<Float64>(this.dims)
-        let size = this.getSize()
+        let size = this.size()
         for (i in 0..size) {
             res.set(i, this.get(i).toFloat64())
         }
@@ -830,10 +837,10 @@ extend Tensor<T> where T <: Real<T> {
 }
 
 public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> {
-    if (a.getSize() != b.getSize()) {
+    if (a.size() != b.size()) {
         throw AssertionException("assertApproxEqual: vector dimension is not same.")
     }
-    var size = a.getSize()
+    var size = a.size()
     for (i in 0..size) {
         assertApproxEqual(a[i], b[i], atol:atol)
     }
@@ -882,8 +889,8 @@ public func geomspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T 
 }
 
 public func meshgrid<T>(x: Vector<T>, y: Vector<T>): (Matrix<T>, Matrix<T>) where T <: Number<T> {
-    let row = y.getSize()
-    let col = x.getSize()
+    let row = y.size()
+    let col = x.size()
     let X = Matrix<T>(row, col)
     let Y = Matrix<T>(row, col)
     for (i in 0..row) {
@@ -897,8 +904,8 @@ public func meshgrid<T>(x: Vector<T>, y: Vector<T>): (Matrix<T>, Matrix<T>) wher
 
 public func meshgrid<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T ):
     (Matrix<T>, Matrix<T>, Matrix<T>) where T <: Number<T> {
-    let row = y.getSize()
-    let col = x.getSize()
+    let row = y.size()
+    let col = x.size()
     let X = Matrix<T>(row, col)
     let Y = Matrix<T>(row, col)
     let Z = Matrix<T>(row, col)
@@ -925,8 +932,8 @@ public func sortedDescending<T>(v: Vector<T>, stable!:Bool = false): Vector<T> w
 }
 
 public func concat<T>(left: Vector<T>, right: Vector<T>): Vector<T> where T <: Number<T> {
-    let lsz = left.getSize()
-    let rsz = right.getSize()
+    let lsz = left.size()
+    let rsz = right.size()
     let sz = lsz + rsz
     let x = Vector<T>(sz)
     for (i in 0..sz) {
@@ -943,12 +950,12 @@ public func concat<T>(left: Vector<T>, right: Vector<T>): Vector<T> where T <: N
 public func concat<T>(a: Array<Vector<T>>): Vector<T> where T <: Number<T> {
     var size: Int64 = 0
     for (i in 0..a.size()) {
-        size += a[i].getSize()
+        size += a[i].size()
     }
     var res = Vector<T>(size)
     var pos: Int64 = 0
     for (i in 0..a.size()) {
-        for (j in 0..a[i].getSize()) {
+        for (j in 0..a[i].size()) {
             res[pos] = a[i][j]
             pos++
         }
@@ -1031,7 +1038,7 @@ public func randn_trunc(r: Random, rows: Int64, cols: Int64, mean: Float64, std:
 }
 
 public func scaprod(a: Float64, b: Vector<Float64>): Vector<Float64> {
-    let r = b.getSize()
+    let r = b.size()
     let res = Vector<Float64>(r)
     for (i in 0..r) {
         res[i] = a * b[i]
@@ -1060,7 +1067,7 @@ public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
 }
 
 public func diag<T>(a: Vector<T>): Matrix<T> where T <: Float<T> {
-    let n = a.getSize()
+    let n = a.size()
     let res = zeros<T>(n, n)
 
     for (i in 0..n) {
@@ -1089,7 +1096,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
  *  用于将矩阵展开，b=true按行展开，b=false按列展开
  */
 public func flatten<T>(a: Matrix<T>, order!: Bool = true): Vector<T> where T <: Float<T> {
-    let n = a.getSize()
+    let n = a.size()
     let res = zeros<T>(n)
     let row = a.getRows()
     let col = a.getCols()
@@ -1134,7 +1141,7 @@ public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Float<T> {
 }
 
 public func sum<T>(a: Vector<T>): T where T <: Number<T> {
-    let size = a.getSize()
+    let size = a.size()
     var res = T.fromInt(0)
     for (i in 0..size) {
         res += a[i]
@@ -1296,20 +1303,20 @@ public func testComplexTensor() {
 public func testTensor() {
     print("  + testTensor\n")
 
-    /* getType, getDims, and getSize */
+    /* getType, shape, and getSize */
     var a1: Vector<Float32> = empty(10)
     var a2: Matrix<Float64> = empty(5, 5)
     var a3: Tensor<Float32> = empty([2, 2, 2])
     
-    assertEqual(a1.getType(), "Float32")
-    assertEqual(a1.getDims(), [10])
-    assertEqual(a1.getSize(), 10)
-    assertEqual(a2.getType(), "Float64")
-    assertEqual(a2.getDims(), [5, 5])
-    assertEqual(a2.getSize(), 25)
-    assertEqual(a3.getType(), "Float32")
-    assertEqual(a3.getDims(), [2, 2, 2])
-    assertEqual(a3.getSize(), 8)
+    assertEqual(a1.dtype(), "Float32")
+    assertEqual(a1.shape(), [10])
+    assertEqual(a1.size(), 10)
+    assertEqual(a2.dtype(), "Float64")
+    assertEqual(a2.shape(), [5, 5])
+    assertEqual(a2.size(), 25)
+    assertEqual(a3.dtype(), "Float32")
+    assertEqual(a3.shape(), [2, 2, 2])
+    assertEqual(a3.size(), 8)
 
     /* assignments */
     for (i in 0..10) {

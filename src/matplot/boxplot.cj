@@ -40,7 +40,7 @@ public enum BoxStyleOption {
 }
 
 public func boxplot(x: Vector<Float64>) {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_boxplot(x.ptr, size) }
     return BoxChart(handle)
 }
@@ -53,7 +53,7 @@ public func boxplot(x: Matrix<Float64>) {
 }
 
 public func boxplot(x: Vector<Float64>, groups: Array<String>) {
-    let size = x.getSize();
+    let size = x.size();
     if (size != groups.size()) {
         throw IllegalArgumentException("boxplot: size of data and groups does not match")
     }

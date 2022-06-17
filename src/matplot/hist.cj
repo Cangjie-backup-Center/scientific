@@ -66,7 +66,7 @@ public enum Normalization {
 
 public func hist(x: Vector<Float64>, algorithm!:BinningAlgorithm = Automatic,
                    normalization_alg!:Normalization = Count) {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_hist(x.ptr, size, CString(algorithm.toString()),
                                  CString(normalization_alg.toString())) }
     return Histogram(handle)

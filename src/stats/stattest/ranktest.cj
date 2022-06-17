@@ -19,7 +19,7 @@ import stats.random.Random
 import stats.continuous.chisqCDF
 
 public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float64> where T <: Real<T> & Comparable<T> & Hashable {
-    let size = a.getSize()
+    let size = a.size()
 
     let rank_map = HashMap<T, Float64>()
 
@@ -67,7 +67,7 @@ public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float6
 }
 
 public func repeatCounts(a: Vector<Float64>): Vector<Int64> {
-    let size = a.getSize()
+    let size = a.size()
 
     // First, sort the vector
     let sorted_a: Vector<Float64> = sorted<Float64>(a)
@@ -90,7 +90,7 @@ public func repeatCounts(a: Vector<Float64>): Vector<Int64> {
 
 public func tiecorrect(a: Vector<Float64>): Float64 {
     let cnt = repeatCounts(a).toFloat64()
-    let size = a.getSize()
+    let size = a.size()
     return 1.0 - sum(power(cnt, 3.0) - cnt) / Float64(size * (size * size - 1))
 }
 
@@ -103,7 +103,7 @@ public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <:
     let num_sample = samples.size()
     for (i in 0..num_sample) {
         var cursum: Float64 = 0.0
-        let cursize = samples[i].getSize()
+        let cursize = samples[i].size()
         for (j in totaln..totaln+cursize) {
             cursum += ranked[j]
         }
@@ -121,8 +121,8 @@ public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <:
 public func ranksums<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
     let alldata = concat<T>(a, b)
     let ranked = rankdata<T>(alldata)
-    let n1 = a.getSize()
-    let n2 = b.getSize()
+    let n1 = a.size()
+    let n2 = b.size()
     var s: Float64 = 0.0
     for (i in 0..n1) {
         s += ranked[i]
@@ -174,7 +174,7 @@ public func wilcoxon<T>(d: Vector<T>, alternative!:String = "two-sided"): (Float
     let r = rankdata<T>(abs<T>(d2))
     var r_plus: Float64 = 0.0
     var r_minus: Float64 = 0.0
-    let n = d2.getSize()
+    let n = d2.size()
     for (i in 0..n) {
         if (d2[i] > T.fromInt(0)) {
             r_plus += r[i]
@@ -193,7 +193,7 @@ public func wilcoxon<T>(d: Vector<T>, alternative!:String = "two-sided"): (Float
     var se = Float64(n * (n + 1) * (2 * n + 1))
 
     let cnt = repeatCounts(r).toFloat64()
-    if (cnt.getSize() > 0) {
+    if (cnt.size() > 0) {
         se -= 0.5 * sum(power(cnt, 3.0) - cnt)
     }
     se = sqrt(se / 24.0)
@@ -212,8 +212,8 @@ public func mannwhitneyu<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "t
     where T <: Real<T> & Comparable<T> & Hashable {
     let xy = concat<T>(x, y)
     let ranks = rankdata<T>(xy)
-    let n1 = x.getSize()
-    let n2 = y.getSize()
+    let n1 = x.size()
+    let n2 = y.size()
     var R1: Float64 = 0.0
     for (i in 0..n1) {
         R1 += ranks[i]

@@ -94,25 +94,25 @@ public enum StairStyle {
 }
 
 public func stairs(y: Vector<Float64>, line_spec!:String = ""): Stair {
-    let size = y.getSize()
+    let size = y.size()
     let handle = unsafe { c_stairs_y(y.ptr, size, CString(line_spec)) }
     return Stair(handle)
 }
 
 public func stairs(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Stair {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_stairs(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Stair(handle)
 }
 
 public func stairs(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Stair {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_axes_stairs(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Stair(handle)
 }
 
 public func stairs(x: Vector<Float64>, y: Matrix<Float64>, line_spec!:String = ""): Array<Stair> {
-    let size = x.getSize()
+    let size = x.size()
     let row = y.getRows()
     let col = y.getCols()
     let handles = unsafe { c_stairs_x_ys(x.ptr, size, y.ptr, row, col, CString(line_spec)) }

@@ -9,11 +9,11 @@ import stats.continuous.gammaLog
  *  Log Probability density function.
  */
 public func dirichletLogPDF(x: Vector<Float64>, alpha: Vector<Float64>): Float64 {
-    if (x.getSize() != alpha.getSize()) {
+    if (x.size() != alpha.size()) {
         throw IllegalArgumentException("dirichletLogPDF: parameters dimensions incompatible.")
     }
 
-    let k = x.getSize()
+    let k = x.size()
     var s = 0.0
     for (i in 0..k) {
         s += x[i]
@@ -42,11 +42,11 @@ public func dirichletLogPDF(x: Vector<Float64>, alpha: Vector<Float64>): Float64
  *  Probability density function.
  */
 public func dirichletPDF(x: Vector<Float64>, alpha: Vector<Float64>): Float64 {
-    if (x.dims != alpha.dims) {
+    if (x.size() != alpha.size()) {
         throw IllegalArgumentException("dirichletPDF: parameters dimensions incompatible.")
     }
 
-    let k = x.getSize()
+    let k = x.size()
     var s = 0.0
     for (i in 0..k) {
         s += x[i]
@@ -63,7 +63,7 @@ public func dirichletPDF(x: Vector<Float64>, alpha: Vector<Float64>): Float64 {
  * The mean of the Dirichlet distribution
  */
 public func dirichletMean(alpha: Vector<Float64>): Vector<Float64> {
-    let n = alpha.getSize()
+    let n = alpha.size()
     let res = empty<Float64>(n)
     let s = sum(alpha)
     for(i in 0..n) {    
@@ -77,7 +77,7 @@ public func dirichletMean(alpha: Vector<Float64>): Vector<Float64> {
  * The var of the Dirichlet distribution
  */
 public func dirichletVar(alpha: Vector<Float64>): Vector<Float64> {
-    let n = alpha.getSize()
+    let n = alpha.size()
     let res = empty<Float64>(n)
     let s = sum(alpha)
     let temp = s * s * (s + 1.0)    //TODO:计算顺序可以优化防止溢出

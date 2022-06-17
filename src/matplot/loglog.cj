@@ -26,21 +26,21 @@ foreign func c_axis_range(
     x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64): Unit
 
 public func loglog(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_loglog(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
 public func loglog(x1: Vector<Float64>, y1: Vector<Float64>, x2: Vector<Float64>,
                    y2: Vector<Float64>, line_spec!:String = "") {
-    let size1 = x1.getSize()
-    let size2 = x2.getSize()
+    let size1 = x1.size()
+    let size2 = x2.size()
     unsafe { c_loglog_2(x1.ptr, y1.ptr, size1, x2.ptr, y2.ptr, size2, CString(line_spec)) }
 }
 
 //TODO: how to return many handles?
 public func loglog(y: Vector<Float64>, line_spec!:String = "") {
-    let size = y.getSize()
+    let size = y.size()
     unsafe { c_loglog_1(y.ptr, size, CString(line_spec)) }
 }
 
@@ -51,7 +51,7 @@ public func loglog(y: Matrix<Float64>, line_spec!:String = "") {
 }
 
 public func loglog(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_axes_loglog(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
 }

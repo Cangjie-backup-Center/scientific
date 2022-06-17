@@ -19,8 +19,8 @@ public func power_divergence(
     f_obs: Vector<Float64>, f_exp:Vector<Float64>, ddof!:Int64 = 0,
     lambda!:Float64 = 1.0): (Float64, Float64) {
 
-    let n = f_obs.getSize()
-    if (n != f_exp.getSize()) {
+    let n = f_obs.size()
+    if (n != f_exp.size()) {
         throw IllegalArgumentException("power_divergence: size do not match")
     }
 
@@ -73,7 +73,7 @@ public func power_divergence(
 
 public func power_divergence(
     f_obs: Vector<Float64>, ddof!:Int64 = 0, lambda!:Float64 = 1.0): (Float64, Float64) {
-    let n = f_obs.getSize()
+    let n = f_obs.size()
     let obs_mean = mean(f_obs)
     let f_exp = Vector<Float64>(n, obs_mean)
     return power_divergence(f_obs, f_exp, ddof:ddof, lambda:lambda)
@@ -81,7 +81,7 @@ public func power_divergence(
 
 public func power_divergence(
     f_obs: Vector<Float64>, ddof!:Int64 = 0, method!:String = "pearson"): (Float64, Float64) {
-    let n = f_obs.getSize()
+    let n = f_obs.size()
     let obs_mean = mean(f_obs)
     let f_exp = Vector<Float64>(n, obs_mean)
     return power_divergence(f_obs, f_exp, ddof:ddof, method:method)

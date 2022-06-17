@@ -26,7 +26,7 @@ public func binscatter(
     binning_algorithm!:BinningAlgorithm = Automatic,
     bin_scatter_style!:BinScatterStyle = Automatic): AxesObject
 {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe {
         c_binscatter_algo_style(x.ptr, size, y.ptr, size, 
             CString(binning_algorithm.toString()), CString(bin_scatter_style.toString()))

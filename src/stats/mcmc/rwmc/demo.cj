@@ -84,7 +84,7 @@ func prior_dens(params: Vector<Float64>, data: Matrix<Float64>, module: McmcModu
     let pre: Array<McmcDist> = module.pre
     var res: Float64 = 0.0
     let num = pre.size()
-    if(num != params.getSize()) {
+    if(num != params.size()) {
         throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
     }
 
@@ -129,7 +129,7 @@ class McmcSample {
     //采样过程
     static func rwmc_run(init_val: Vector<Float64>, target_prob: (Vector<Float64>, Matrix<Float64>, McmcModule) -> Float64, data: Matrix<Float64>, module: McmcModule, mcmc_params: ModuleParams, r: Random): Matrix<Float64> {
         //初始参数的数量
-        var n_params = init_val.getSize()
+        var n_params = init_val.size()
 
         // print("init_val:\n")
         // for(i in 0..n_params) {

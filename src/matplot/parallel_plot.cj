@@ -32,7 +32,7 @@ public func parallelplot(x: Matrix<Float64>): ParallelLines {
 }
 
 public func parallelplot(x: Matrix<Float64>, color: Vector<Float64>): ParallelLines {
-    let handle = unsafe { c_parallelplot_color(x.ptr, x.getRows(), x.getCols(), color.ptr, color.getSize()) }
+    let handle = unsafe { c_parallelplot_color(x.ptr, x.getRows(), x.getCols(), color.ptr, color.size()) }
     let pline = ParallelLines(handle)
     pline.num_axis = x.getRows()
     return pline
@@ -46,7 +46,7 @@ public class AxisType {
     }
 
     public func tick_values(tick_values: Vector<Float64>): AxisType {
-        this.ptr = unsafe { c_axis_type_tick_values(this.ptr, tick_values.ptr, tick_values.getSize()) }
+        this.ptr = unsafe { c_axis_type_tick_values(this.ptr, tick_values.ptr, tick_values.size()) }
         return this
     }
 

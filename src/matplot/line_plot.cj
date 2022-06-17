@@ -132,7 +132,7 @@ public open class Line {
     }
 
     public func marker_indices(indices: Vector<Int64>): Line {
-        let size = indices.getSize()
+        let size = indices.size()
         this.ptr = unsafe { c_marker_indices(this.ptr, indices.ptr, size) }
         return this
     }
@@ -202,16 +202,16 @@ public func save(filename: String, format: String): Bool {
 }
 
 public func plot(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
-    if (!(x.getSize() == y.getSize())) {
+    if (!(x.size() == y.size())) {
         throw IllegalArgumentException("plot: input are not vectors of the same size.")
     }
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_plot(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
 public func plot(y: Vector<Float64>, line_spec!:String = ""): Line {
-    let size = y.getSize()
+    let size = y.size()
     let x = Vector<Float64>(size, {i => Float64(i+1)})
     return plot(x, y, line_spec:line_spec)
 }
@@ -272,7 +272,7 @@ public func yrange(start: Float64, end: Float64): Unit {
 }
 
 public func xticks(ticks: Vector<Float64>): Unit {
-    let size = ticks.getSize()
+    let size = ticks.size()
     unsafe { c_xticks(ticks.ptr, size) }
 }
 
@@ -287,7 +287,7 @@ public func xticklabels(ticks: Array<String>): Unit {
 }
 
 public func yticks(ticks: Vector<Float64>): Unit {
-    let size = ticks.getSize()
+    let size = ticks.size()
     unsafe { c_yticks(ticks.ptr, size) }
 }
 
@@ -319,16 +319,16 @@ public func nexttile(): AxesType {
 }
 
 public func plot(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
-    if (!(x.getSize() == y.getSize())) {
+    if (!(x.size() == y.size())) {
         throw IllegalArgumentException("plot: input are not vectors of the same size.")
     }
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_axes_plot(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
 public func plot(axes: AxesType, y: Vector<Float64>, line_spec!:String = ""): Line {
-    let size = y.getSize()
+    let size = y.size()
     let x = Vector<Float64>(size, {i => Float64(i+1)})
     return plot(axes, x, y, line_spec:line_spec)
 }

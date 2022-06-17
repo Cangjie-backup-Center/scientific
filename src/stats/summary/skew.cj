@@ -5,7 +5,7 @@ import numbers.assertApproxEqual
 import linear.Vector
 
 public func skew<T>(a: Vector<T>): T where T <: Float<T> {
-    let len = a.getSize()
+    let len = a.size()
     let m = mean(a)
     let v = variance(a)
     var s = T.fromFloat(0.0)

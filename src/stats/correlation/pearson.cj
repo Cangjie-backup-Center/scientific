@@ -13,8 +13,8 @@ import stats.continuous.betaCDF
 import numbers.assertApproxEqual
 
 public func pearsonr<T>(x: Vector<T>, y: Vector<T>): (Float64, Float64) where T <: Float<T> {
-    let n = x.getSize()
-    if (n != y.getSize()) {
+    let n = x.size()
+    if (n != y.size()) {
         throw IllegalArgumentException("pearsonr: size do not match")
     }
 

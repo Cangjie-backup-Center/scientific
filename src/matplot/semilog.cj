@@ -15,13 +15,13 @@ foreign func c_semilogy(
     y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
 public func semilogx(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_semilogx(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
 public func semilogy(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
-    let size = x.getSize()
+    let size = x.size()
     let handle = unsafe { c_semilogy(x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
 }

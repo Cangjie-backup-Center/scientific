@@ -11,7 +11,7 @@ import linear.empty
 import linear.Vector
 
 public func mean<T>(a: Vector<T>): T where T <: Float<T> {
-    let len = a.getSize()
+    let len = a.size()
     var sum = T.fromFloat(0.0)
     for (i in 0..len) {
         sum = sum + a[i]
@@ -21,7 +21,7 @@ public func mean<T>(a: Vector<T>): T where T <: Float<T> {
 
 public func gmean<T>(a: Vector<T>): T where T <: Float<T> {
     var res = T.fromFloat(1.0)
-    let n = a.getSize()
+    let n = a.size()
     for(i in 0..n){
         res *= a[i]
     }
@@ -30,11 +30,11 @@ public func gmean<T>(a: Vector<T>): T where T <: Float<T> {
 }
 
 public func gmean<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
-    if (a.getSize() != b.getSize()) {
+    if (a.size() != b.size()) {
         throw IllegalArgumentException("gmean: data incompatible with weight.")
     }
 
-    let n = a.getSize()
+    let n = a.size()
     var temp1 = T.fromFloat(0.0)
     var temp2 = T.fromFloat(0.0)
     for(i in 0..n) {
@@ -46,7 +46,7 @@ public func gmean<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
 
 public func hmean<T>(a: Vector<T>): T where T <: Float<T> {
     var res = T.fromFloat(0.0)
-    let n = a.getSize()
+    let n = a.size()
     for(i in 0..n){
         res += T.fromFloat(1.0) / a[i]
     }
@@ -55,11 +55,11 @@ public func hmean<T>(a: Vector<T>): T where T <: Float<T> {
 }
 
 public func hmean<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
-    if (a.getSize() != b.getSize()) {
+    if (a.size() != b.size()) {
         throw IllegalArgumentException("hmean: data incompatible with weight.")
     }
 
-    let n = a.getSize()
+    let n = a.size()
     var temp1 = T.fromFloat(0.0)
     var temp2 = T.fromFloat(0.0)
     for(i in 0..n) {
@@ -86,7 +86,7 @@ public func tmean<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
 
     var res = T.fromFloat(0.0)
     var m = T.fromFloat(0.0)
-    let n = a.getSize()
+    let n = a.size()
 
     for(i in 0..n) {
         if(a[i] >= lower && a[i] <= upper) {
@@ -111,7 +111,7 @@ public func tmean<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T 
 
     var res = T.fromFloat(0.0)
     var m = T.fromFloat(0.0)
-    let n = a.getSize()
+    let n = a.size()
 
     let inc_l = inclusive[0]
     let inc_r = inclusive[1]
@@ -152,7 +152,7 @@ public func tmean<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T 
 public func moment<T>(a: Vector<T>, K: Int64): T where T <: Float<T> {
     let k = T.fromInt(K)
     let a_mean = mean(a)
-    let n = a.getSize()
+    let n = a.size()
     var res = T.fromFloat(0.0)
 
     for(i in 0..n) {
@@ -167,7 +167,7 @@ public func kstat<T>(a: Vector<T>, k:Int64): T where T <: Float<T> {
         throw IllegalArgumentException("kstat: k illegal.")
     }
 
-    let m = T.fromInt(a.getSize())
+    let m = T.fromInt(a.size())
 
     if (k == 1) {
         return mean(a)
@@ -188,7 +188,7 @@ public func kstat<T>(a: Vector<T>, k:Int64): T where T <: Float<T> {
 public func tmin<T>(a: Vector<T>, lowerlimit: T, inclusive: Bool): T where T <: Float<T> { 
     var k = 0
 
-    let n = a.getSize()
+    let n = a.size()
     for (i in 0..n) {
         if(a[i] > lowerlimit || (a[i] == lowerlimit && inclusive == true)) {
             k++
@@ -228,7 +228,7 @@ public func tmin<T>(a: Vector<T>): T where T <: Float<T> {
 public func tmax<T>(a: Vector<T>, upperlimit: T, inclusive: Bool): T where T <: Float<T> { 
     var k = 0
 
-    let n = a.getSize()
+    let n = a.size()
     for(i in 0..n) {
         if(a[i] < upperlimit || (a[i] == upperlimit && inclusive == true)) {
             k++
@@ -275,7 +275,7 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
         throw IllegalArgumentException("tmean: limits' lower > upper.")
     }
 
-    let n = a.getSize()
+    let n = a.size()
     var k = 0
 
     for (i in 0..n) {
@@ -303,7 +303,7 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
         throw IllegalArgumentException("tmean: limits' lower > upper.")
     }
 
-    let n = a.getSize()
+    let n = a.size()
     var k = 0
     let inc_l = inclusive[0]
     let inc_r = inclusive[1]
@@ -354,13 +354,13 @@ public func tstd<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
  * Compute the trimmed standard error of the mean.
  */
 public func tsem<T>(a: Vector<T>): T where T <: Float<T>  { 
-    let n = a.getSize()
+    let n = a.size()
     return tstd(a) / sqrt(T.fromInt(n))
 }
 
 
 public func tsem<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T>  { 
-    let n = a.getSize()
+    let n = a.size()
     let lower = limits[0]
     let upper = limits[1]
     if (lower > upper) {
@@ -378,7 +378,7 @@ public func tsem<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T>  {
 }
 
 public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T>  { 
-    let n = a.getSize()
+    let n = a.size()
     let lower = limits[0]
     let upper = limits[1]
     if (lower > upper) {
@@ -409,7 +409,7 @@ public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
  *  Compute the sample variance.
  */
 func sampleVariance<T>(a: Vector<T>): T where T <: Float<T> {
-    let len = a.getSize()
+    let len = a.size()
     var avg = mean(a)
     var sum = T.fromFloat(0.0)
     for (i in 0..len) {
@@ -424,7 +424,7 @@ func sampleVariance<T>(a: Vector<T>): T where T <: Float<T> {
  */
 func minValue<T>(a: Vector<T>): T where T <: Float<T> {
     var res = a[0]
-    let n = a.getSize()
+    let n = a.size()
 
     for (i in 1..n) {
         if (res > a[i]) {
@@ -440,7 +440,7 @@ func minValue<T>(a: Vector<T>): T where T <: Float<T> {
  */
 func maxValue<T>(a: Vector<T>): T where T <: Float<T> {
     var res = a[0]
-    let n = a.getSize()
+    let n = a.size()
 
     for (i in 1..n) {
         if (res < a[i]) {
@@ -452,7 +452,7 @@ func maxValue<T>(a: Vector<T>): T where T <: Float<T> {
 }
 
 public func variance<T>(a: Vector<T>): T where T <: Float<T> {
-    let len = a.getSize()
+    let len = a.size()
     var avg = mean(a)
     var sum = T.fromFloat(0.0)
     for (i in 0..len) {
@@ -463,11 +463,11 @@ public func variance<T>(a: Vector<T>): T where T <: Float<T> {
 }
 
 public func covariance<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
-    if (!(a.getSize() == b.getSize())) {
+    if (!(a.size() == b.size())) {
         throw IllegalArgumentException("covariance: input must be vectors of same size.")
     }
 
-    let len = a.getSize()
+    let len = a.size()
     var sa = T.fromFloat(0.0)
     var sb = T.fromFloat(0.0)
     var sab = T.fromFloat(0.0)

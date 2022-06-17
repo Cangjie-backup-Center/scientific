@@ -5,8 +5,8 @@ package stats.multivariate
  *  Probability density function.
  */
 public func matrixNormPDF(x: Matrix<Float64>, mean: Matrix<Float64>, rowcov: Matrix<Float64>, colcov: Matrix<Float64>): Float64 {
-    if (x.dims != mean.dims || x.dims[0] != rowcov.dims[0] || x.dims[1] != colcov.dims[0] ||
-        rowcov.dims[0] != rowcov.dims[1] || colcov.dims[0] != colcov.dims[1]) {
+    if (x.shape() != mean.shape() || x.getRows() != rowcov.getRows() ||
+        x.getCols() != colcov.getRows() || !rowcov.isSquare() || !colcov.isSquare()) {
         throw IllegalArgumentException("matrixNormPDF: parameters dimensions incompatible.") 
     }
 
@@ -20,8 +20,8 @@ public func matrixNormPDF(x: Matrix<Float64>, mean: Matrix<Float64>, rowcov: Mat
  *  Log Probability density function.
  */
 public func matrixNormLogPDF(x: Matrix<Float64>, mean: Matrix<Float64>, rowcov: Matrix<Float64>, colcov: Matrix<Float64>): Float64 {
-    if (x.dims != mean.dims || x.dims[0] != rowcov.dims[0] || x.dims[1] != colcov.dims[0] ||
-        rowcov.dims[0] != rowcov.dims[1] || colcov.dims[0] != colcov.dims[1]) {
+    if (x.shape() != mean.shape() || x.getRows() != rowcov.getRows() ||
+        x.getCols() != colcov.getRows() || !rowcov.isSquare() || !colcov.isSquare()) {
         throw IllegalArgumentException("multiNormLogPDF: parameters dimensions incompatible.") 
     }
 
