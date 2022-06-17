@@ -408,7 +408,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Constructor from dimensions and initial value.
      */
-    public init(rows: Int64, cols: Int64, x: T) {
+    init(rows: Int64, cols: Int64, x: T) {
         if (rows <= 0 || cols <= 0) {
             throw IllegalArgumentException("init: rows and cols must be positive.")
         }
@@ -424,7 +424,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Constructor from dimensions and initialization function.
      */
-    public init(rows: Int64, cols: Int64, f: (Int64, Int64) -> T) {
+    init(rows: Int64, cols: Int64, f: (Int64, Int64) -> T) {
         if (rows <= 0 || cols <= 0) {
             throw IllegalArgumentException("init: rows and cols must be positive.")
         }
@@ -440,7 +440,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Constructor from an array of arrays.
      */
-    public init(a: Array<Array<T>>) {
+    init(a: Array<Array<T>>) {
         var rows = a.size()
         if (rows == 0) {
             throw IllegalArgumentException("init: empty matrix.")
@@ -677,6 +677,18 @@ public func empty<T>(rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
 
 public func zeros<T>(rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
     return Matrix<T>(rows, cols, T.fromInt(0))
+}
+
+public func matrix<T>(rows: Int64, cols: Int64, x: T): Matrix<T> where T <: Number<T> {
+    return Matrix<T>(rows, cols, x)
+}
+
+public func matrix<T>(rows: Int64, cols: Int64, f: (Int64, Int64) -> T): Matrix<T> where T <: Number<T> {
+    return Matrix<T>(rows, cols, f)
+}
+
+public func matrix<T>(a: Array<Array<T>>): Matrix<T> where T <: Number<T> {
+    return Matrix<T>(a)
 }
 
 extend Matrix<T> where T <: Real<T> {

@@ -104,7 +104,7 @@ public func cj_qr(a: Matrix<Float64>): Matrix<Float64> {
 public func testDgeqrf() {
     print("    - testDgeqrf\n")
 
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[0.0, 3.0, 1.0],
          [0.0, 4.0, -2.0],
          [2.0, 1.0, 2.0]]
@@ -115,7 +115,7 @@ public func testDgeqrf() {
 
     var info = cj_dgeqrf2(a)
 
-    var expected_factor = Matrix<Float64>(
+    var expected_factor = matrix<Float64>(
         [[-2.000000, -1.000000, -2.000000],
          [0.000000, -5.000000, 1.000000],
          [1.000000, -0.333333, -2.000000]]
@@ -126,7 +126,7 @@ public func testDgeqrf() {
 public func testDormqr() {
     print("    - testDormqr\n")
 
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 0.0, 0.0],
          [1.0, 1.0, 1.0],
          [0.0, 0.0, 1.0]]
@@ -146,7 +146,7 @@ public func testDormqr() {
 
     let k: Int64 = m
     let ldc: Int64 = m
-    var c = Matrix<Float64>(
+    var c = matrix<Float64>(
         [[1.0, 0.0, 0.0],
          [0.0, 1.0, 0.0],
          [0.0, 0.0, 1.0]]
@@ -162,7 +162,7 @@ public func testDormqr() {
             }
         }
     }
-    var expected_factor = Matrix<Float64>(
+    var expected_factor = matrix<Float64>(
         [[-1.414214, -0.707107, -0.707107],
          [0.000000, 0.707107, 0.707107],
          [0.000000, 0.000000, 1.000000]]
@@ -199,7 +199,7 @@ public func testDormqr() {
 public func testQr() {
     print("    - testQr\n")
 
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 0.0, 0.0],
          [1.0, 1.0, 1.0],
          [0.0, 0.0, 1.0]]
@@ -235,7 +235,7 @@ public func testQr() {
     //     print("\n")
     // }
 
-    var expected_factor = Matrix<Float64>(
+    var expected_factor = matrix<Float64>(
         [[1.000000, 0.000000, 0.000000],
          [1.000000, 1.000000, 1.000000],
          [0.000000, 0.000000, 1.000000]]

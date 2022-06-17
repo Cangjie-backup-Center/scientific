@@ -33,7 +33,7 @@ public func cj_dgemm(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     let lda = m
     let ldb = k
     let ldc = m
-    let c = Matrix<Float64>(m, n)
+    let c = empty<Float64>(m, n)
     unsafe {
         cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha,
             a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)
@@ -55,25 +55,25 @@ public func testOriginalDgemm() {
     let ldb: Int64 = 4
     let ldc: Int64 = 3
 
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 2.0, 4.0, 6.0],
          [4.0, 6.0, 8.0, 10.0],
          [7.0, 9.0, 11.0, 13.0]]
     )
-    var b = Matrix<Float64>(
+    var b = matrix<Float64>(
         [[1.0, 2.0, 3.0, 10.0, 11.0],
          [4.0, 5.0, 6.0, 12.0, 13.0],
          [7.0, 8.0, 9.0, 14.0, 15.0],
          [10.0, 11.0, 12.0, 16.0, 17.0]]
     )
-    var c = Matrix<Float64>(3, 5)
+    var c = empty<Float64>(3, 5)
 
     unsafe {
         cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha,
             a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)
     }
 
-    let expected_result = Matrix<Float64>(
+    let expected_result = matrix<Float64>(
         [[ 97.0, 110.0, 123.0, 186.0, 199.0],
          [184.0, 212.0, 240.0, 384.0, 412.0],
          [250.0, 290.0, 330.0, 540.0, 580.0]]
@@ -83,19 +83,19 @@ public func testOriginalDgemm() {
 
 public func testDgemm() {
     print("    - testDgemm\n")
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 2.0, 4.0, 6.0],
          [4.0, 6.0, 8.0, 10.0],
          [7.0, 9.0, 11.0, 13.0]]
     )
-    var b = Matrix<Float64>(
+    var b = matrix<Float64>(
         [[1.0, 2.0, 3.0, 10.0, 11.0],
          [4.0, 5.0, 6.0, 12.0, 13.0],
          [7.0, 8.0, 9.0, 14.0, 15.0],
          [10.0, 11.0, 12.0, 16.0, 17.0]]
     )
     var c = cj_dgemm(a,b)
-    let expected_result = Matrix<Float64>(
+    let expected_result = matrix<Float64>(
         [[ 97.0, 110.0, 123.0, 186.0, 199.0],
          [184.0, 212.0, 240.0, 384.0, 412.0],
          [250.0, 290.0, 330.0, 540.0, 580.0]]

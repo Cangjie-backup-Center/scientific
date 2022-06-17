@@ -127,7 +127,7 @@ class McmcSample<T> where T <: Likelihood {
         var n_accept: Int64 = 0
 
         //返回采样记录
-        var draws: Matrix<Float64> = Matrix<Float64>(this.mcmc_params.draws, n_params)
+        var draws: Matrix<Float64> = matrix<Float64>(this.mcmc_params.draws, n_params)
 
         //当前采样
         var current_draw: Vector<Float64> = init_val

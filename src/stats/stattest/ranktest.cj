@@ -14,6 +14,7 @@ import linear.sumCol
 import linear.Vector
 import linear.Matrix
 import linear.empty
+import linear.matrix
 import numbers.sqrt
 import stats.random.Random
 import stats.continuous.chisqCDF
@@ -307,7 +308,7 @@ public func testRanksums() {
 }
 
 public func testFriedmanChisquare() {
-    let samples = Matrix<Int64>([
+    let samples = matrix<Int64>([
         [1, 3, 5, 7, 9], [2, 4, 6, 8, 10], [1, 4, 7, 9, 10]
     ])
     var (chisq, prob) = friedmanchisquare(samples)

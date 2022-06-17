@@ -23,14 +23,14 @@ public func solve_banded(kl: Int64, ku: Int64, ab: Matrix<Float64>, b: Matrix<Fl
 
 public func testSolveBanded() {
     print("    - testSolveBanded\n")
-    var ab = Matrix<Float64>(
+    var ab = matrix<Float64>(
         [[0.0, 0.0, 0.0, 0.0, 0.0],
          [0.0, 0.0, -1.0, -1.0, -1.0],
          [0.0, 2.0, 2.0, 2.0, 2.0],
          [5.0, 4.0, 3.0, 2.0, 1.0],
          [1.0, 1.0, 1.0, 1.0, 0.0]]
     )
-    var b = Matrix<Float64>(
+    var b = matrix<Float64>(
         [[0.0, 1.0, 2.0, 2.0, 3.0]]
     )
     let x = solve_banded(1, 2, ab, b)
@@ -46,7 +46,7 @@ public func testSolveBanded() {
     //     for (i in 0..5) {
     //     print("${x[i]} ")
     // }
-    let expected_x = Matrix<Float64>(
+    let expected_x = matrix<Float64>(
         [[-2.372881, 3.932203, -4.000000, 4.355932, -1.355932]]
     )
     assertApproxEqual(x, expected_x, atol:1e-6)
@@ -54,7 +54,7 @@ public func testSolveBanded() {
 public func testDgbsv() {
     print("    - testDgbsv\n")
     let LAPACK_COL_MAJOR: Int64 = 102
-    var A = Matrix<Float64>(
+    var A = matrix<Float64>(
         [[5.0, 2.0, -1.0, 0.0, 0.0],
          [1.0, 4.0, 2.0, -1.0, 0.0],
          [0.0, 1.0, 3.0, 2.0, -1.0],
@@ -62,14 +62,14 @@ public func testDgbsv() {
          [0.0, 0.0, 0.0, 1.0, 1.0]]
     )
 
-    var AB = Matrix<Float64>(
+    var AB = matrix<Float64>(
         [[0.0, 0.0, 0.0, 0.0, 0.0],
          [0.0, 0.0, -1.0, -1.0, -1.0],
          [0.0, 2.0, 2.0, 2.0, 2.0],
          [5.0, 4.0, 3.0, 2.0, 1.0],
          [1.0, 1.0, 1.0, 1.0, 0.0]]
     )
-    var B = Matrix<Float64>(
+    var B = matrix<Float64>(
         [[0.0, 1.0, 2.0, 2.0, 3.0]]
     )
     

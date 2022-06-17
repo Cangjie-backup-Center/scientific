@@ -26,7 +26,7 @@ public func testDgesv() {
     let lda = N
     let ldb = N
     let nrhs: Int64 = 1
-    var A = Matrix<Float64>(
+    var A = matrix<Float64>(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 0.0]]

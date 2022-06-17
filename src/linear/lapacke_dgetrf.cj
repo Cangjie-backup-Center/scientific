@@ -39,12 +39,7 @@ public func cj_dgetrf(a: Matrix<Float64>) {
         arr[i] = arr[Int64(ipiv[i])-1]
         arr[Int64(ipiv[i])-1] = tmp
     }
-    var p = Matrix<Float64>(minmn, minmn)
-    for (i in 0..minmn) {
-        for (j in 0..minmn) {
-            p[(i,j)] = 0.0
-        }
-    }
+    var p = zeros<Float64>(minmn, minmn)
     for (i in 0..minmn) {
         p[(arr[i]-1,i)] =1.0
     }
@@ -54,7 +49,7 @@ public func cj_dgetrf(a: Matrix<Float64>) {
 
 public func testLu() {
     print("    - testLu\n")
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[4.0, 2.0, 1.0, 5.0],
          [8.0, 7.0, 2.0, 10.0],
          [4.0, 8.0, 3.0, 6.0],
@@ -63,7 +58,7 @@ public func testLu() {
     var (p, l, u) = unsafe { cj_dgetrf(a) }
     var pl = cj_dgemm(p,l)
     var plu = cj_dgemm(pl,u)
-    var expected_plu = Matrix<Float64>(
+    var expected_plu = matrix<Float64>(
         [[4.0, 2.0, 1.0, 5.0],
          [8.0, 7.0, 2.0, 10.0],
          [4.0, 8.0, 3.0, 6.0],
@@ -76,7 +71,7 @@ public func testDgetrf() {
 
     print("    - testDgetrf\n")
     let LAPACK_COL_MAJOR: Int64 = 102
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[2.0, 5.0, 8.0, 7.0],
          [5.0, 2.0, 2.0, 8.0],
          [7.0, 5.0, 6.0, 6.0],
@@ -117,12 +112,7 @@ public func testDgetrf() {
         arr[Int64(ipiv[i])-1] = tmp
     }
 
-    var p = Matrix<Float64>(minmn, minmn)
-    for (i in 0..minmn) {
-        for (j in 0..minmn) {
-            p[(i,j)] = 0.0
-        }
-    }
+    var p = zeros<Float64>(minmn, minmn)
     for (i in 0..minmn) {
         p[(arr[i]-1,i)] =1.0
     }
@@ -138,7 +128,7 @@ public func testDgetrf() {
     //     print("\n")
     // }
 
-    var expected_plu = Matrix<Float64>(
+    var expected_plu = matrix<Float64>(
         [[2.0, 5.0, 8.0, 7.0],
          [5.0, 2.0, 2.0, 8.0],
          [7.0, 5.0, 6.0, 6.0],

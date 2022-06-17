@@ -32,7 +32,7 @@ public func eigvals(a: Matrix<Float64>) {
 
 public func testEig() {
     print("    - testEig\n")
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 4.0, 2.0, 4.0],
          [0.25, 1.0, 0.5, 1.0],
          [0.5, 2.0, 1.0, 0.5],
@@ -53,7 +53,7 @@ public func testDgeev() {
     print("    - testDgeev\n")
     let LAPACK_COL_MAJOR: Int64 = 102
 
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[0.0, -1.0],
          [1.0, 0.0]]
     )

@@ -24,7 +24,7 @@ public func cj_inv(a: Matrix<Float64>) {
 
 public func testInv() {
     print("    - testInv\n")
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.80,  2.88, 2.05, -0.89],
          [5.25, -2.95, -0.95, -3.80],
          [1.58, -2.69, -2.90, -1.04],
@@ -32,7 +32,7 @@ public func testInv() {
     )
     var inva = cj_inv(a)
     var result = cj_dgemm(a, inva)
-    var expected_result = Matrix<Float64>(
+    var expected_result = matrix<Float64>(
         [[1.0, 0.0, 0.0, 0.0],
          [0.0, 1.0, 0.0, 0.0],
          [0.0, 0.0, 1.0, 0.0],
@@ -45,7 +45,7 @@ public func testInv() {
 public func testDgetri() {
     print("    - testDgetrf\n")
     let LAPACK_COL_MAJOR: Int64 = 102
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.80,  2.88, 2.05, -0.89],
          [5.25, -2.95, -0.95, -3.80],
          [1.58, -2.69, -2.90, -1.04],
@@ -61,7 +61,7 @@ public func testDgetri() {
     let info2 = unsafe { LAPACKE_dgetri(IntNative(LAPACK_COL_MAJOR),  IntNative(n), 
                         a.ptr, IntNative(lda), ipiv.ptr) }
     
-    var expected_inva = Matrix<Float64>(
+    var expected_inva = matrix<Float64>(
         [[1.771998, 0.575691, 0.084325, 4.815502],
          [-0.117466, -0.445615, 0.411363, -1.712581],
          [0.179856, 0.452662, -0.667565, 1.482400],

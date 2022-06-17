@@ -35,7 +35,7 @@ public func testDgesl() {
     print("    - testDgesl\n")
     
     let N: Int64 = 3
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 0.0]]

@@ -73,8 +73,8 @@ public func testWishart() {
     assertApproxEqual(res, res_true, atol:1e-6)
     
     /*
-    let y = Matrix([[2.0, 1.0], [1.0, 2.0]])
-    let y_cov = Matrix([[3.0, 2.0], [2.0, 3.0]])
+    let y = matrix([[2.0, 1.0], [1.0, 2.0]])
+    let y_cov = matrix([[3.0, 2.0], [2.0, 3.0]])
     let y_res = wishartLogPDF(y, 6, y_cov)
     print("${y_res}\n")
     */

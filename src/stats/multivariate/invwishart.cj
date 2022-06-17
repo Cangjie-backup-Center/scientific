@@ -78,9 +78,8 @@ public func testInvwishart() {
     assertApproxEqual(res, res_true, atol:1e-6)
 
 
-    let y = Matrix([[2.0, 1.0], [1.0, 2.0]])
-    let y_cov = Matrix([[3.0, 2.0], [2.0, 3.0]])
-    let y_true = -7.157852972354762
+    let y = matrix([[2.0, 1.0], [1.0, 2.0]])
+    let y_cov = matrix([[3.0, 2.0], [2.0, 3.0]])
     let y_res = invwishartLogPDF(y, 6, y_cov)
-    assertApproxEqual(y_true, y_res, atol:1e-6)
+    assertApproxEqual(y_res, -7.157852972354762, atol:1e-6)
 }

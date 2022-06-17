@@ -35,18 +35,18 @@ public func solve_triangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool
 
 public func testSolveTriangular() {
     print("    - testSolveTriangular\n")
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[3.0, 0.0, 0.0, 0.0],
          [2.0, 1.0, 0.0, 0.0],
          [1.0, 0.0, 1.0, 0.0],
          [1.0, 1.0, 1.0, 1.0]]
     )
-    var b = Matrix<Float64>(
+    var b = matrix<Float64>(
         [[4.0, 2.0, 4.0, 2.0]]
     )
     var lower: Bool = true
     let x = solve_triangular(a, b, lower)
-    let expected_x = Matrix<Float64>(
+    let expected_x = matrix<Float64>(
         [[1.333333, -0.666667, 2.666667, -1.333333]]
     )
     assertApproxEqual(x, expected_x, atol:1e-6)
@@ -54,13 +54,13 @@ public func testSolveTriangular() {
 public func testDtrtrs() {
     print("    - testDtrtrs\n")
     let LAPACK_COL_MAJOR: Int64 = 102
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[3.0, 0.0, 0.0, 0.0],
          [2.0, 1.0, 0.0, 0.0],
          [1.0, 0.0, 1.0, 0.0],
          [1.0, 1.0, 1.0, 1.0]]
     )
-    var b = Matrix<Float64>(
+    var b = matrix<Float64>(
         [[4.0, 2.0, 4.0, 2.0]]
     )
 

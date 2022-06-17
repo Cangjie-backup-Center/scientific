@@ -151,7 +151,7 @@ public func testLogLogPlot7() {
     let y_list = [[0.001, 0.01,  0.1,   1.0,   10.0],
                   [0.01,   0.1,  1.0,  10.0,  100.0],
                   [0.1,    1.0, 10.0, 100.0, 1000.0]]
-    let Y = Matrix<Float64>(y_list)
+    let Y = matrix<Float64>(y_list)
     loglog(Y)
 
     save("./tests/imgs/loglog_plot/loglog_7.svg", "svg")

@@ -4,6 +4,7 @@ from std import ffi.c.*
 from std import math.*
 import numbers.Number
 import linear.Matrix
+import linear.matrix
 import linear.linspace
 
 foreign func c_gcf(): CPointer<Unit>
@@ -75,7 +76,7 @@ public func area(x: Matrix<Float64>, base!: Float64 = 0.0, stacked!: Bool = true
 }
 
 public func testArea1() {
-    let Y = Matrix<Float64>(
+    let Y = matrix<Float64>(
         [[1.0, 3.0, 1.0, 2.0],
          [5.0, 2.0, 5.0, 6.0],
          [3.0, 7.0, 3.0, 1.0]])
@@ -95,7 +96,7 @@ public func testArea1() {
 }
 
 public func testArea2() {
-    let Y = Matrix<Float64>(
+    let Y = matrix<Float64>(
         [[1.0, 3.0, 1.0, 2.0],
          [5.0, 2.0, 5.0, 6.0],
          [3.0, 7.0, 3.0, 1.0]])
@@ -115,7 +116,7 @@ public func testArea2() {
 }
 
 public func testArea3() {
-    let Y = Matrix<Float64>(
+    let Y = matrix<Float64>(
         [[1.0, 3.0, 1.0, 2.0],
          [5.0, 2.0, 5.0, 6.0],
          [3.0, 7.0, 3.0, 1.0]])
@@ -141,7 +142,7 @@ public func testArea3() {
 }
 
 public func testArea4() {
-    let Y = Matrix<Float64>(
+    let Y = matrix<Float64>(
         [[1.0, 3.0, 4.0, 0.0],
          [2.0, 5.0, 4.0, 7.0],
          [6.0, 4.0, 5.0, 3.0]])

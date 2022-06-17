@@ -35,9 +35,9 @@ public func cj_dgesvd(a: Matrix<Float64>) {
     let lda: Int64 = m
     var s = zeros<Float64>(min(m,n))
     let ldu: Int64 = m
-    var u = Matrix<Float64>(ldu,m)
+    var u = zeros<Float64>(ldu,m)
     let ldvt: Int64 = n
-    var vt = Matrix<Float64>(ldvt,n)
+    var vt = zeros<Float64>(ldvt,n)
     var superb = zeros<Float64>(min(m,n))
     let info = unsafe {
         LAPACKE_dgesvd(IntNative(LAPACK_COL_MAJOR), UInt8(cjobu), UInt8(cjobvt), IntNative(m),
@@ -72,7 +72,7 @@ public func pinv2(a: Matrix<Float64>) {
 
 public func testPinv() {
     print("    - testPinv\n")
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0]]
     )
@@ -86,7 +86,7 @@ public func testPinv() {
 public func testDgesvd() {
     print("    - testDgesvd\n")
     let LAPACK_COL_MAJOR: Int64 = 102
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0]]
     )
@@ -99,14 +99,14 @@ public func testDgesvd() {
     let lda: Int64 = m
     var s = zeros<Float64>(min(m,n))
     let ldu: Int64 = m
-    var u = Matrix<Float64>(ldu,m)
+    var u = zeros<Float64>(ldu,m)
     let ldvt: Int64 = n
-    var vt = Matrix<Float64>(ldvt,n)
+    var vt = zeros<Float64>(ldvt,n)
     var superb = zeros<Float64>(min(m,n))
     let info = unsafe { LAPACKE_dgesvd(IntNative(LAPACK_COL_MAJOR), UInt8(cjobu), UInt8(cjobvt), IntNative(m), 
                         IntNative(n), a.ptr, IntNative(lda), s.ptr, u.ptr, IntNative(ldu), vt.ptr, IntNative(ldvt), superb.ptr) }
 
-    var expected_u = Matrix<Float64>(
+    var expected_u = matrix<Float64>(
         [[-0.386318, -0.922366],
          [-0.922366, 0.386318]]
     )
@@ -117,7 +117,7 @@ public func testDgesvd() {
     )
     assertApproxEqual(s, expected_s, atol:1e-6)
 
-    var expected_vt = Matrix<Float64>(
+    var expected_vt = matrix<Float64>(
         [[-0.428667, -0.566307, -0.703947],
          [0.805964, 0.112382, -0.581199],
          [0.408248, -0.816497, 0.408248]]
@@ -128,14 +128,14 @@ public func testDgesvd() {
 /* Test high-level function */
 public func testSvd() {
     print("    - testSvd\n")
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0]]
     )
 
     var (u, s, vt) = unsafe { cj_dgesvd(a) }
 
-    var expected_u = Matrix<Float64>(
+    var expected_u = matrix<Float64>(
         [[-0.386318, -0.922366],
          [-0.922366, 0.386318]]
     )
@@ -146,7 +146,7 @@ public func testSvd() {
     )
     assertApproxEqual(s, expected_s, atol:1e-6)
 
-    var expected_vt = Matrix<Float64>(
+    var expected_vt = matrix<Float64>(
         [[-0.428667, -0.566307, -0.703947],
          [0.805964, 0.112382, -0.581199],
          [0.408248, -0.816497, 0.408248]]

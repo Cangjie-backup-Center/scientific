@@ -24,7 +24,7 @@ public func norm(a: Matrix<Float64>, norm: Char) {
 
 public func testLapackNorm() {
     print("    - testNorm\n")
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[-4.0, -3.0, -2.0],
          [-1.0, 0.0, 1.0],
          [2.0, 3.0, 4.0]]
@@ -47,7 +47,7 @@ public func testLapackNorm() {
 public func testDlange() {
     print("    - testDlange\n")
     let LAPACK_COL_MAJOR: Int64 = 102
-    var a = Matrix<Float64>(
+    var a = matrix<Float64>(
         [[-4.0, -3.0, -2.0],
          [-1.0, 0.0, 1.0],
          [2.0, 3.0, 4.0]]

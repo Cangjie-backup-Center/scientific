@@ -34,7 +34,7 @@ public func testDpbsl(){
     let N: Int64 = 10
     let LDA: Int64 = 2
     
-    var a = Matrix<Float64>(LDA, N)
+    var a = zeros<Float64>(LDA, N)
     var b = empty<Float64>(N)
     
     b[0] = 1.0
