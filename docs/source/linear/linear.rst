@@ -32,9 +32,9 @@ NumPy array creation (9/12)
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-empty                  :ref:`Vector.init <Vector.init>` :ref:`Matrix.init <Matrix.init>`
+empty                  :ref:`empty <empty>`
+zeros                  :ref:`zeros <zeros>`
 eye                    :ref:`eye <eye>`
-zeros                  :ref:`Vector.zeros <Vector.zeros>` :ref:`Matrix.zeros <Matrix.zeros>`
 arange                 :ref:`arange <arange>`
 linspace               :ref:`linspace <linspace>`
 logspace               :ref:`logspace <logspace>`
