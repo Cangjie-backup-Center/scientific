@@ -5,6 +5,7 @@ from std import math.*
 import numbers.Number
 import linear.Vector
 import linear.Matrix
+import linear.empty
 import linear.linspace
 
 foreign func c_plotmatrix(
@@ -34,12 +35,12 @@ public func printMatrix(M: Matrix<Float64>) {
 public func testPlotMatrix1() {
     var m: Random = Random(1)
 
-    let X = Matrix<Float64>(3, 50)
+    let X = empty<Float64>(3, 50)
     X[0] = randn(m, 50, 0.0, 1.0)
     X[1] = randn(m, 50, 0.0, 1.0)
     X[2] = randn(m, 50, 0.0, 1.0)
 
-    let Y = Matrix<Float64>(3, 50)
+    let Y = empty<Float64>(3, 50)
     Y[0] = linspace(1.0, 50.0, num:50)
     Y[1] = linspace(51.0, 100.0, num:50)
     Y[2] = linspace(101.0, 150.0, num:50)

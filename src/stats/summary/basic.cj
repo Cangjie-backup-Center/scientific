@@ -7,6 +7,7 @@ import numbers.power
 import numbers.log
 import numbers.exp
 import numbers.assertApproxEqual
+import linear.empty
 import linear.Vector
 
 public func mean<T>(a: Vector<T>): T where T <: Float<T> {
@@ -198,7 +199,7 @@ public func tmin<T>(a: Vector<T>, lowerlimit: T, inclusive: Bool): T where T <: 
         throw IllegalArgumentException("tmin: no array values within given limits.")
     }
     
-    let temp = Vector<T>(k)
+    let temp: Vector<T> = empty(k)
     var j = 0
 
     for (i in 0..n) {
@@ -238,7 +239,7 @@ public func tmax<T>(a: Vector<T>, upperlimit: T, inclusive: Bool): T where T <: 
         throw IllegalArgumentException("tmax: no array values within given limits.")
     }
     
-    let temp = Vector<T>(k)
+    let temp: Vector<T> = empty(k)
     var j = 0
 
     for(i in 0..n) {
@@ -283,7 +284,7 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
         }
     }
 
-    let temp = Vector<T>(k)
+    let temp: Vector<T> = empty(k)
     k = 0
     for (i in 0..n) {
         if (a[i] >= lower && a[i] <= upper) {
@@ -319,7 +320,7 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
         }
     }
 
-    let temp = Vector<T>(k)
+    let temp: Vector<T> = empty(k)
     k = 0
     for (i in 0..n) {
         if ((a[i] > lower && a[i] < upper) || (a[i] == lower && inc_l == true) ||

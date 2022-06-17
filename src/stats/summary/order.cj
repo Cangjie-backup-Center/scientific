@@ -3,6 +3,7 @@ package stats.summary
 import numbers.abs
 import numbers.Float
 import numbers.assertApproxEqual
+import linear.empty
 import linear.Vector
 
 func swap<T>(a: Vector<T>, i: Int64, j: Int64): Unit where T <: Float<T> {
@@ -66,7 +67,7 @@ func medianOfMedians<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Fl
         offset = 1
     }
     let medians_length: Int64 = num / 5 + offset
-    var medians = Vector<T>(medians_length)
+    var medians: Vector<T> = empty(medians_length)
     for (i in 0..medians_length) {
         let beginI = begin + i * 5
         let endI = beginI + 4

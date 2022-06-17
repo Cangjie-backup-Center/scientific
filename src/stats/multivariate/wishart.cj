@@ -3,6 +3,7 @@ package stats.multivariate
 import stats.continuous.multiGammaLog
 import linear.Matrix
 import linear.Vector
+import linear.empty
 
 /*
  *  Probability density function.
@@ -38,7 +39,7 @@ public func wishartLogPDF(x: Vector<Float64>, df: Int64, cov: Matrix<Float64>): 
 
 public func wishartLogPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64> {
     let n = x.getSize()
-    let res = Vector<Float64>(n)
+    let res = empty<Float64>(n)
     let d = Float64(df)
     let p = 1.0
 
@@ -55,7 +56,7 @@ public func wishartLogPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<F
 
 public func wishartPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64> {
     let n = x.getSize()
-    let res = Vector<Float64>(n)
+    let res = empty<Float64>(n)
     let resLog = wishartLogPDF(x, df, cov)
     for(i in 0..n) {
         res[i] = exp(resLog[i])

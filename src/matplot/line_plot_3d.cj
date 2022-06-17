@@ -77,12 +77,12 @@ public func testPlot3d2() {
 public func testPlot3d3() {
     let t = linspace<Float64>(0.0, PI64, num: 500)
 
-    let X = Matrix<Float64>(3, 500)
+    let X = empty<Float64>(3, 500)
     X[0] = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     X[1] = t.apply({x: Float64 => sin(x) * cos(12.0 * x)})
     X[2] = t.apply({x: Float64 => sin(x) * cos(20.0 * x)})
 
-    let Y = Matrix<Float64>(3, 500)
+    let Y = empty<Float64>(3, 500)
     Y[0] = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
     Y[1] = t.apply({x: Float64 => sin(x) * sin(12.0 * x)})
     Y[2] = t.apply({x: Float64 => sin(x) * sin(20.0 * x)})

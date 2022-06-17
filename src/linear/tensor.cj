@@ -61,13 +61,6 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public var ptr: CPointer<T> = CPointer<T>()
 
-    /*
-     * Construct empty vector, usually used as default values.
-     */
-    public init() {
-        this.dims = [0]
-    }
-
     public init(ptr: CPointer<T>) {
         this.ptr = ptr
     }
@@ -75,7 +68,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Constructor from length of vector.
      */
-    public init(size: Int64) {
+    init(size: Int64) {
         if (size < 0) {
             throw IllegalArgumentException("init: size must be non-negative.")
         }
@@ -313,6 +306,10 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 }
 
+public func empty<T>(size: Int64): Vector<T> where T <: Number<T> {
+    return Vector<T>(size)
+}
+
 extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
     public operator func ==(a: Vector<T>): Bool {
         var size = this.getSize()
@@ -392,7 +389,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Constructor given number of rows and columns.
      */
-    public init(rows: Int64, cols: Int64) {
+    init(rows: Int64, cols: Int64) {
         if (rows <= 0 || cols <= 0) {
             throw IllegalArgumentException("init: rows and cols must be positive.")
         }
@@ -647,6 +644,10 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 }
 
+public func empty<T>(rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
+    return Matrix<T>(rows, cols)
+}
+
 extend Matrix<T> where T <: Real<T> {
     /*
      * Convert the matrix to elements of type Float64.
@@ -775,6 +776,10 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     ~init() {
         unsafe { free(ptr) }
     }
+}
+
+public func empty<T>(dims: Array<Int64>): Tensor<T> where T <: Number<T> {
+    return Tensor<T>(dims)
 }
 
 extend Tensor<T> where T <: Real<T> {
@@ -1265,9 +1270,9 @@ public func testTensor() {
     print("  + testTensor\n")
 
     /* getType, getDims, and getSize */
-    var a1 = Vector<Float32>(10)
-    var a2 = Matrix<Float64>(5, 5)
-    var a3 = Tensor<Float32>([2, 2, 2])
+    var a1: Vector<Float32> = empty(10)
+    var a2: Matrix<Float64> = empty(5, 5)
+    var a3: Tensor<Float32> = empty([2, 2, 2])
     
     assertEqual(a1.getType(), "Float32")
     assertEqual(a1.getDims(), [10])

@@ -146,7 +146,7 @@ class McmcSample {
 
         // print("draws pre.....\n")
         //返回采样记录
-        var draws: Matrix<Float64> = Matrix<Float64>(mcmc_params.draws, n_params)
+        var draws = empty<Float64>(mcmc_params.draws, n_params)
 
         //当前采样
         var current_draw: Vector<Float64> = init_val
@@ -261,7 +261,7 @@ public func testRwmcLinear() {
     let tau_true = 0.5
 
     // Generate input data: y = -2.0 * x + 3.0 + err
-    var input_data: Matrix<Float64> = Matrix<Float64>(N, 2)
+    var input_data = empty<Float64>(N, 2)
     for (i in 0..N) {
         input_data[(i, 0)] = nextUniformFloat64(r, 0.0, 4.0)
         input_data[(i, 1)] = normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[(i, 0)], tau_true)
@@ -313,7 +313,7 @@ public func testRwmcPoisson() {
     // Generate input data: Poisson distribution with lambda 5.0
 	let N = 500
     let true_lambda: Float64 = 5.0
-    let data: Matrix<Float64> = Matrix<Float64>(N, 1)
+    let data = empty<Float64>(N, 1)
     for (i in 0..N) {
         data[(i, 0)] = Float64(poissonSample(r, true_lambda))
     }

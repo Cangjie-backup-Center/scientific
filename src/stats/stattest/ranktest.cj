@@ -13,6 +13,7 @@ import linear.abs
 import linear.sumCol
 import linear.Vector
 import linear.Matrix
+import linear.empty
 import numbers.sqrt
 import stats.random.Random
 import stats.continuous.chisqCDF
@@ -55,7 +56,7 @@ public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float6
     }
 
     // Now use rank_map to obtain rank for all elements in a.
-    let ranks = Vector<Float64>(size)
+    let ranks = empty<Float64>(size)
     for (i in 0..size) {
         ranks[i] = rank_map[a[i]]
         if (method == "ordinal") {
@@ -142,7 +143,7 @@ public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64) where T
     let samplesT: Matrix<T> = samples.transpose()
 
     // Collect all ranks in a matrix
-    var ranks = Matrix<Float64>(n, k)
+    var ranks = empty<Float64>(n, k)
     for (i in 0..n) {
         ranks[i] = rankdata<T>(samplesT[i])
     }

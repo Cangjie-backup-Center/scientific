@@ -82,7 +82,7 @@ public func readDataIris(path: String): Matrix<Float64> {
 
     var fs: FileStream = FileStream(path)
 
-    let data = Matrix<Float64>(100, 5)
+    let data = empty<Float64>(100, 5)
     if (fs.openFile()) {
 
         var toRead_1: Array<UInt8> = Array<UInt8>(27, { i => 0 })
@@ -195,7 +195,7 @@ public func plotAcf(draws: Matrix<Float64>, k: Int64, path: String) {
         var temp = 0.0
         var conv: Bool = false
 
-        let acfTrace = Vector<Float64>(k)
+        let acfTrace = empty<Float64>(k)
         for(j in 0..k){
             temp = acf(res, j)
             if(temp < 0.02 && conv == false) {
@@ -275,12 +275,12 @@ public func plotMmd_linear(draws: Matrix<Float64>, beta_0: Float64, beta_1: Floa
 
     let num = 1000
 
-    let res = Vector<Float64>(num / 100)
+    let res = empty<Float64>(num / 100)
 
-    var sample_s = Vector<Float64>(num)
+    var sample_s = empty<Float64>(num)
 
-    var data_comp = Matrix<Float64>(num, 2)
-    var data_sample = Vector<Float64>(num)
+    var data_comp = empty<Float64>(num, 2)
+    var data_sample = empty<Float64>(num)
 
     for (i in 0..num) {
         data_comp[(i, 0)] =  nextUniformFloat64(r, 0.0, 4.0)
@@ -289,8 +289,8 @@ public func plotMmd_linear(draws: Matrix<Float64>, beta_0: Float64, beta_1: Floa
     }
 
     for(i in 0..(num / 100)){
-        var temp1 = Vector<Float64>((i + 1) * 100)
-        var temp2 = Vector<Float64>((i + 1) * 100)
+        var temp1 = empty<Float64>((i + 1) * 100)
+        var temp2 = empty<Float64>((i + 1) * 100)
         for(j in 0..((i + 1)*100)) {
             temp1[j] = data_comp[(j, 1)]
             temp2[j] = data_sample[j]

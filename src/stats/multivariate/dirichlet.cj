@@ -1,6 +1,7 @@
 package stats.multivariate
 
 import linear.Vector
+import linear.empty
 import stats.continuous.gammaLog
 
 
@@ -63,7 +64,7 @@ public func dirichletPDF(x: Vector<Float64>, alpha: Vector<Float64>): Float64 {
  */
 public func dirichletMean(alpha: Vector<Float64>): Vector<Float64> {
     let n = alpha.getSize()
-    let res = Vector<Float64>(n)
+    let res = empty<Float64>(n)
     let s = sum(alpha)
     for(i in 0..n) {    
         res[i] = alpha[i] / s
@@ -77,7 +78,7 @@ public func dirichletMean(alpha: Vector<Float64>): Vector<Float64> {
  */
 public func dirichletVar(alpha: Vector<Float64>): Vector<Float64> {
     let n = alpha.getSize()
-    let res = Vector<Float64>(n)
+    let res = empty<Float64>(n)
     let s = sum(alpha)
     let temp = s * s * (s + 1.0)    //TODO:计算顺序可以优化防止溢出
     for(i in 0..n) {    

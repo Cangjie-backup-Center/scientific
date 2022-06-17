@@ -1,6 +1,7 @@
 package stats.multivariate
 
-
+import linear.Vector
+import linear.empty
 
 /*
  *  Probability density function.
@@ -10,7 +11,7 @@ package stats.multivariate
 
 public func invwishartLogPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64> {
     let n = x.getSize()
-    let res = Vector<Float64>(n)
+    let res = empty<Float64>(n)
     let d = Float64(df)
     let p = 1.0
 
@@ -28,7 +29,7 @@ public func invwishartLogPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vecto
 
 public func invwishartPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<Float64> {
     let n = x.getSize()
-    let res = Vector<Float64>(n)
+    let res = empty<Float64>(n)
     let resLog = invwishartLogPDF(x, df, cov)
     for(i in 0..n) {
         res[i] = exp(resLog[i])

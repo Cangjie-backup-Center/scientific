@@ -5,6 +5,7 @@ from std import math.*
 import numbers.Number
 import linear.Vector
 import linear.Matrix
+import linear.empty
 
 
 // Note: The same api and data generate different figures with original docs, maybe 'heatmap' api changed.
@@ -16,7 +17,7 @@ public func heatmap(data: Matrix<Float64>) {
 }
 
 public func testHeatMap1() {
-    let data = Matrix<Float64>(4, 3)
+    let data = empty<Float64>(4, 3)
     data[0] = Vector<Float64>([45.0, 60.0, 32.0])
     data[1] = Vector<Float64>([43.0, 54.0, 76.0])
     data[2] = Vector<Float64>([32.0, 94.0, 68.0])
@@ -28,7 +29,7 @@ public func testHeatMap1() {
 }
 
 public func testHeatMap2() {
-    let data = Matrix<Float64>(4, 2)
+    let data = empty<Float64>(4, 2)
     data[0] = Vector<Float64>([24.0, 10.0])
     data[1] = Vector<Float64>([10.0, 5.0])
     data[2] = Vector<Float64>([24.0, 16.0])

@@ -143,7 +143,7 @@ func params_update_fn(params: Vector<Float64>, data: Matrix<Float64>, step_size:
 
     let n = params.getSize()
 
-    let grad_out = Vector<Float64>(n)
+    let grad_out = empty<Float64>(n)
 
     // let gradTuple = valWithGrad(likelihood_dens, (params[0], params[1], data, module))[1]
 
@@ -238,7 +238,7 @@ class McmcSample {
         var n_accept: Int64 = 0
 
         //返回采样记录
-        var draws: Matrix<Float64> = Matrix<Float64>(mcmc_params.draws, n_params)
+        var draws = empty<Float64>(mcmc_params.draws, n_params)
 
         //当前采样
         var current_draw: Vector<Float64> = init_val
@@ -349,7 +349,7 @@ public func testMalaLinear() {
     let tau_true = 0.5
     let r = Random(10)
 
-    var input_data: Matrix<Float64> = Matrix<Float64>(N, 2)
+    var input_data = empty<Float64>(N, 2)
     for (i in 0..N) {
         input_data[(i, 0)] =  nextUniformFloat64(r, 0.0, 4.0)
         input_data[(i, 1)] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[(i, 0)], tau_true)
