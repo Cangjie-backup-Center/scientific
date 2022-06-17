@@ -739,6 +739,20 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         }
     }
 
+    init(dims: Array<Int64>, f: (Array<Int64>) -> T) {
+        for (i in this.dims) {
+            if (i <= 0) {
+                throw IllegalArgumentException("init: each dimension must be positive.")
+            }
+        }
+        this.dims = dims
+        let size = this.size()
+        this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
+        for (i in 0..size) {
+            this.set(i, f(this.toIndex(i)))
+        }
+    }
+
     public func get(index: Int64): T {
         return unsafe { this.ptr.read(index) }
     }
@@ -755,35 +769,42 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         return res
     }
+
+    public func toIndex(i: Int64): Array<Int64> {
+        let d = this.dims.size()
+        var index = Array<Int64>(d, item: 0)
+        var cur_i: Int64 = i
+        for (j in 0..d) {
+            index[j] = cur_i % this.dims[j]
+            cur_i /= this.dims[j]
+        }
+        return index
+    }
   
-    /*
-    * Access element of tensor by array of indices.
-    */
-    public operator func [](index: Array<Int64>): T {
+    public func fromIndex(index: Array<Int64>): Int64 {
         if (this.dims.size() != index.size()) {
             throw IllegalArgumentException()
         }
         let d = index.size()
-        var idx:Int64 = index[d-1]
+        var i: Int64 = index[d-1]
         for (j in d-2..=0:-1) {
-            idx = idx * this.dims[j] + index[j]
+            i = i * this.dims[j] + index[j]
         }
-        return unsafe { this.ptr.read(idx) }
+        return i
+    }
+
+    /*
+     * Access element of tensor by array of indices.
+     */
+    public operator func [](index: Array<Int64>): T {
+        return this.get(this.fromIndex(index))
     }
   
     /*
      * Write to element of tensor by array of indices.
      */
     public operator func [](index: Array<Int64>, value!: T): Unit {
-        if (this.dims.size() != index.size()) {
-            throw IllegalArgumentException()
-        }
-        let d = index.size()
-        var idx:Int64 = index[d-1]
-        for (j in d-2..=0:-1) {
-            idx = idx * this.dims[j] + index[j]
-        }
-        unsafe { this.ptr.write(idx, value) }
+        this.set(this.fromIndex(index), value)
     }
 
     /*
@@ -840,6 +861,14 @@ public func empty<T>(dims: Array<Int64>): Tensor<T> where T <: Number<T> {
 
 public func zeros<T>(dims: Array<Int64>): Tensor<T> where T <: Number<T> {
     return Tensor<T>(dims, T.fromInt(0))
+}
+
+public func tensor<T>(dims: Array<Int64>, x: T): Tensor<T> where T <: Number<T> {
+    return Tensor<T>(dims, x)
+}
+
+public func tensor<T>(dims: Array<Int64>, f: (Array<Int64>) -> T): Tensor<T> where T <: Number<T> {
+    return Tensor<T>(dims, f)
 }
 
 extend Tensor<T> where T <: Real<T> {
@@ -1245,6 +1274,85 @@ public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
     return b
 }
 
+public func testVectorBasic() {
+    var a1: Vector<Float32> = empty(10)
+    assertEqual(a1.dtype(), "Float32")
+    assertEqual(a1.shape(), [10])
+    assertEqual(a1.size(), 10)
+
+    var a2: Vector<Float32> = vector(10, {i: Int64 => Float32(i)})
+    assertApproxEqual(a2, vector<Float32>(
+        [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
+    ))
+}
+
+public func testMatrixBasic() {
+    var a1: Matrix<Float64> = empty(5, 5)
+    assertEqual(a1.dtype(), "Float64")
+    assertEqual(a1.shape(), [5, 5])
+    assertEqual(a1.size(), 25)
+
+    var a2: Matrix<Float64> = matrix(
+        5, 5, {i: Int64, j: Int64 => Float64(i * 10 + j)}
+    )
+    assertApproxEqual(a2, matrix<Float64>(
+        [[ 0.0,  1.0,  2.0,  3.0,  4.0],
+         [10.0, 11.0, 12.0, 13.0, 14.0],
+         [20.0, 21.0, 22.0, 23.0, 24.0],
+         [30.0, 31.0, 32.0, 33.0, 34.0],
+         [40.0, 41.0, 42.0, 43.0, 44.0]]
+    ))
+}
+
+public func testTensorBasic() {
+    var a1: Tensor<Float32> = empty([2, 2, 2])
+    assertEqual(a1.dtype(), "Float32")
+    assertEqual(a1.shape(), [2, 2, 2])
+    assertEqual(a1.size(), 8)
+
+    var a2: Tensor<Float32> = tensor(
+        [2, 2, 2], {id: Array<Int64> => Float32(id[0] * 100 + id[1] * 10 + id[2])}
+    )
+    assertApproxEqual(a2[0].asMatrix(), matrix<Float32>(
+        [[ 0.0,  1.0],
+         [10.0, 11.0]]
+    ))
+    assertApproxEqual(a2[1].asMatrix(), matrix<Float32>(
+        [[100.0, 101.0],
+         [110.0, 111.0]]
+    ))
+}
+
+public func testRangeIndex() {
+    var a1 = vector<Int64>([1, 3, 5, 7, 9])
+    assertEqual(a1[1..3], vector<Int64>([3, 5]))
+    assertEqual(a1[..3], vector<Int64>([1, 3, 5]))
+    assertEqual(a1[1..], vector<Int64>([3, 5, 7, 9]))
+}
+
+public func testApply() {
+    var ls1 = vector<Float64>(
+        [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    )
+    var ls2 = ls1.apply(sin)
+    assertApproxEqual(ls2, vector<Float64>(
+        [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
+         0.564642, 0.644218, 0.717356, 0.783327, 0.841471]
+    ), atol:1e-6)
+
+    var ls3 = ls1.apply({a: Float64 => 2.0 * a})
+    assertApproxEqual(ls3, vector<Float64>(
+        [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
+    ))
+}
+
+public func testLinspace() {
+    var ls1 = linspace(Float64(0.0), 1.0, num:11)
+    assertApproxEqual(ls1, vector<Float64>(
+        [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    ))
+}
+
 public func testLogspace() {
     var a1 = logspace<Float64>(-1.0, 2.0, num:4)
     assertApproxEqual(a1, vector([0.1, 1.0, 10.0, 100.0]))
@@ -1259,11 +1367,11 @@ public func testMeshgrid() {
     var x = linspace(0.0, 1.0, num:3)
     var y = linspace(0.0, 1.0, num:2)
     var (X, Y) = meshgrid(x, y)
-    assertApproxEqual(X, Matrix([
+    assertApproxEqual(X, matrix<Float64>([
         [0.0, 0.5, 1.0],
         [0.0, 0.5, 1.0]
     ]))
-    assertApproxEqual(Y, Matrix([
+    assertApproxEqual(Y, matrix<Float64>([
         [0.0, 0.0, 0.0],
         [1.0, 1.0, 1.0]
     ]))
@@ -1273,15 +1381,15 @@ public func testMeshgrid2() {
     var x: Vector<Float64> = linspace(0.0, 1.0, num:3)
     var y: Vector<Float64> = linspace(0.0, 1.0, num:2)
     var (X, Y, Z) = meshgrid(x, y, {s:Float64, t:Float64 => s + t})
-    assertApproxEqual(X, Matrix([
+    assertApproxEqual(X, matrix<Float64>([
         [0.0, 0.5, 1.0],
         [0.0, 0.5, 1.0]
     ]))
-    assertApproxEqual(Y, Matrix([
+    assertApproxEqual(Y, matrix<Float64>([
         [0.0, 0.0, 0.0],
         [1.0, 1.0, 1.0]
     ]))
-    assertApproxEqual(Z, Matrix([
+    assertApproxEqual(Z, matrix<Float64>([
         [0.0, 0.5, 1.0],
         [1.0, 1.5, 2.0]
     ]))
@@ -1323,84 +1431,12 @@ public func testComplexTensor() {
 public func testTensor() {
     print("  + testTensor\n")
 
-    /* getType, shape, and getSize */
-    var a1: Vector<Float32> = empty(10)
-    var a2: Matrix<Float64> = empty(5, 5)
-    var a3: Tensor<Float32> = empty([2, 2, 2])
-    
-    assertEqual(a1.dtype(), "Float32")
-    assertEqual(a1.shape(), [10])
-    assertEqual(a1.size(), 10)
-    assertEqual(a2.dtype(), "Float64")
-    assertEqual(a2.shape(), [5, 5])
-    assertEqual(a2.size(), 25)
-    assertEqual(a3.dtype(), "Float32")
-    assertEqual(a3.shape(), [2, 2, 2])
-    assertEqual(a3.size(), 8)
-
-    /* assignments */
-    for (i in 0..10) {
-        a1[i] = Float32(i)
-    }
-    assertApproxEqual(a1, vector<Float32>(
-        [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
-    ))
-    
-    for (i in 0..5) {
-        for (j in 0..5) {
-            a2[(i,j)] = Float64(i * 10 + j)
-        }
-    }
-    assertApproxEqual(a2, Matrix<Float64>(
-        [[ 0.0,  1.0,  2.0,  3.0,  4.0],
-         [10.0, 11.0, 12.0, 13.0, 14.0],
-         [20.0, 21.0, 22.0, 23.0, 24.0],
-         [30.0, 31.0, 32.0, 33.0, 34.0],
-         [40.0, 41.0, 42.0, 43.0, 44.0]]
-    ))
-
-    for (i in 0..2) {
-        for (j in 0..2) {
-            for (k in 0..2) {
-                a3[[i,j,k]] = Float32(i * 100 + j * 10 + k)
-            }
-        }
-    }
-    let a3_0 = a3[0].asMatrix()
-    let a3_1 = a3[1].asMatrix()
-    assertApproxEqual(a3_0, Matrix<Float32>(
-        [[ 0.0,  1.0],
-         [10.0, 11.0]]
-    ))
-    assertApproxEqual(a3_1, Matrix<Float32>(
-        [[100.0, 101.0],
-         [110.0, 111.0]]
-    ))
-
-    /* indexing with ranges*/
-    var a4 = vector<Int64>([1, 3, 5, 7, 9])
-    assertEqual(a4[1..3], vector<Int64>([3, 5]))
-    assertEqual(a4[..3], vector<Int64>([1, 3, 5]))
-    assertEqual(a4[1..], vector<Int64>([3, 5, 7, 9]))
-
-    /* linspace */
-    var ls1 = linspace(Float64(0.0), 1.0, num:11)
-    assertApproxEqual(ls1, vector<Float64>(
-        [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
-    ))
-
-    /* apply */
-    var ls2 = ls1.apply(sin)
-    assertApproxEqual(ls2, vector<Float64>(
-        [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
-         0.564642, 0.644218, 0.717356, 0.783327, 0.841471]
-    ), atol:1e-6)
-
-    var ls3 = ls1.apply({a: Float64 => 2.0 * a})
-    assertApproxEqual(ls3, vector<Float64>(
-        [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
-    ))
-
+    testVectorBasic()
+    testMatrixBasic()
+    testTensorBasic()
+    testRangeIndex()
+    testApply()
+    testLinspace()
     testLogspace()
     testGeomspace()
     testMeshgrid()
