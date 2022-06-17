@@ -263,8 +263,8 @@ public func testRwmcLinear() {
     // Generate input data: y = -2.0 * x + 3.0 + err
     var input_data = empty<Float64>(N, 2)
     for (i in 0..N) {
-        input_data[(i, 0)] = nextUniformFloat64(r, 0.0, 4.0)
-        input_data[(i, 1)] = normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[(i, 0)], tau_true)
+        input_data[i,0] = nextUniformFloat64(r, 0.0, 4.0)
+        input_data[i,1] = normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i,0], tau_true)
     }
 
     var x: Vector<Float64> = input_data.transpose()[0]
@@ -315,7 +315,7 @@ public func testRwmcPoisson() {
     let true_lambda: Float64 = 5.0
     let data = empty<Float64>(N, 1)
     for (i in 0..N) {
-        data[(i, 0)] = Float64(poissonSample(r, true_lambda))
+        data[i,0] = Float64(poissonSample(r, true_lambda))
     }
     hist(data.transpose()[0])
     save("./tests/imgs/mcmc/rwmc/poisson/data.svg", "svg")

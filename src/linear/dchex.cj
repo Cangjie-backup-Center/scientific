@@ -49,7 +49,7 @@ public func testDchex() {
     /* Zero out the lower diagonal. */
     for (i in 1..N) {
         for (j in 0..i) {
-            a[(i,j)] = 0.0
+            a[i,j] = 0.0
         }
     }
 

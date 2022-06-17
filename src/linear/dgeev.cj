@@ -83,7 +83,7 @@ public func testDgeev() {
     // print("vr:\n")
     // for (i in 0..N) {
     //     for (j in 0..N) {
-    //         print("${vr[(i,j)]} ")
+    //         print("${vr[i,j]} ")
     //     }
     //     print("\n")
     // }

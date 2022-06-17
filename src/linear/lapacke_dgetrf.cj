@@ -23,13 +23,13 @@ public func cj_dgetrf(a: Matrix<Float64>) {
     for (i in 0..m) {
         for (j in 0..n) {
             if(i<=j) {
-                l[(i,j)] = 0.0
+                l[i,j] = 0.0
             }
             if(i==j) {
-                l[(i,j)] = 1.0
+                l[i,j] = 1.0
             }
             if(i>j) {
-                u[(i,j)] = 0.0
+                u[i,j] = 0.0
             }
         } 
     }
@@ -41,7 +41,7 @@ public func cj_dgetrf(a: Matrix<Float64>) {
     }
     var p = zeros<Float64>(minmn, minmn)
     for (i in 0..minmn) {
-        p[(arr[i]-1,i)] =1.0
+        p[arr[i]-1, i] =1.0
     }
     return (p, l, u)
 
@@ -92,13 +92,13 @@ public func testDgetrf() {
     for (i in 0..m) {
         for (j in 0..n) {
             if(i<=j) {
-                l[(i,j)] = 0.0
+                l[i,j] = 0.0
             }
             if(i==j) {
-                l[(i,j)] = 1.0
+                l[i,j] = 1.0
             }
             if(i>j) {
-                u[(i,j)] = 0.0
+                u[i,j] = 0.0
             }
         } 
     }
@@ -114,7 +114,7 @@ public func testDgetrf() {
 
     var p = zeros<Float64>(minmn, minmn)
     for (i in 0..minmn) {
-        p[(arr[i]-1,i)] =1.0
+        p[arr[i]-1,i] =1.0
     }
 
 
@@ -123,7 +123,7 @@ public func testDgetrf() {
     var plu = cj_dgemm(pl,u)
     // for (i in 0..m) {
     //     for (j in 0..n) {
-    //         print("${plu[(i,j)]} ")
+    //         print("${plu[i,j]} ")
     //     }
     //     print("\n")
     // }

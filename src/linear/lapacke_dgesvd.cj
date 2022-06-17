@@ -55,7 +55,7 @@ public func pinv(a: Matrix<Float64>) {
     for (i in 0..trow) {
         for (j in 0..tcol) {
             if(i==j) {
-                t[(i,j)] = 1.0 / s[i]
+                t[i,j] = 1.0 / s[i]
             }
         }
     }

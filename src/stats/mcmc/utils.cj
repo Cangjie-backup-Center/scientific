@@ -98,9 +98,9 @@ public func readDataIris(path: String): Matrix<Float64> {
                 temp += Float64(toRead_1[j*4] - 48)
                 temp += Float64(toRead_1[j*4 + 2] - 48) * 0.1
                 // print("${temp}\n")
-                data[(i, j)] = temp
+                data[i,j] = temp
             }
-            data[(i, 4)] = 0.0
+            data[i, 4] = 0.0
 
         }
 
@@ -118,9 +118,9 @@ public func readDataIris(path: String): Matrix<Float64> {
                 temp += Float64(toRead_2[j*4] - 48)
                 temp += Float64(toRead_2[j*4 + 2] - 48) * 0.1
                 // print("${temp}\n")
-                data[(i + 50, j)] = temp
+                data[i + 50, j] = temp
             }
-            data[(i + 50, 4)] = 1.0
+            data[i + 50, 4] = 1.0
         }
 
         // var toRead_3: Array<UInt8> = Array<UInt8>(30, { i => 0 })
@@ -283,16 +283,16 @@ public func plotMmd_linear(draws: Matrix<Float64>, beta_0: Float64, beta_1: Floa
     var data_sample = empty<Float64>(num)
 
     for (i in 0..num) {
-        data_comp[(i, 0)] =  nextUniformFloat64(r, 0.0, 4.0)
-        data_comp[(i, 1)] =  normalSampleFloat64(r, beta_0 + beta_1 * data_comp[(i, 0)], tau)   
-        data_sample[i]    =  normalSampleFloat64(r, beta_0_s + beta_1_s * data_comp[(i, 0)], tau_s)
+        data_comp[i,0] = nextUniformFloat64(r, 0.0, 4.0)
+        data_comp[i,1] = normalSampleFloat64(r, beta_0 + beta_1 * data_comp[i,0], tau)   
+        data_sample[i] = normalSampleFloat64(r, beta_0_s + beta_1_s * data_comp[i,0], tau_s)
     }
 
     for(i in 0..(num / 100)){
         var temp1 = empty<Float64>((i + 1) * 100)
         var temp2 = empty<Float64>((i + 1) * 100)
         for(j in 0..((i + 1)*100)) {
-            temp1[j] = data_comp[(j, 1)]
+            temp1[j] = data_comp[j,1]
             temp2[j] = data_sample[j]
         }
         res[i] = mmd(temp1, temp2)

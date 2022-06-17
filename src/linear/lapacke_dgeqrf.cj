@@ -92,7 +92,7 @@ public func cj_qr(a: Matrix<Float64>): Matrix<Float64> {
     for (i in 0..m) {
         for (j in 0..n) {
             if (i>j) {
-                a[(i,j)] = 0.0
+                a[i,j] = 0.0
             }
         }
     }
@@ -158,7 +158,7 @@ public func testDormqr() {
     for (i in 0..m) {
         for (j in 0..n) {
             if (i>j) {
-                a[(i,j)] = 0.0
+                a[i,j] = 0.0
             }
         }
     }
@@ -171,7 +171,7 @@ public func testDormqr() {
     // print("the matrix R: \n")
     // for (i in 0..m) {
     //     for (j in 0..n) {
-    //         print("${a[(i,j)]} ")
+    //         print("${a[i,j]} ")
     //     }
     //     print("\n")
     // }
@@ -179,7 +179,7 @@ public func testDormqr() {
     // print("the matrix Q: \n")
     // for (i in 0..m) {
     //     for (j in 0..n) {
-    //         print("${c[(i,j)]} ")
+    //         print("${c[i,j]} ")
     //     }
     //     print("\n")
     // }
@@ -189,7 +189,7 @@ public func testDormqr() {
     // print("the result Q*R: \n")
     // for (i in 0..m) {
     //     for (j in 0..n) {
-    //         print("${d[(i,j)]} ")
+    //         print("${d[i,j]} ")
     //     }
     //     print("\n")
     // }
@@ -212,7 +212,7 @@ public func testQr() {
     // print("the matrix R: \n")
     // for (i in 0..m) {
     //     for (j in 0..n) {
-    //         print("${a[(i,j)]} ")
+    //         print("${a[i,j]} ")
     //     }
     //     print("\n")
     // }
@@ -220,7 +220,7 @@ public func testQr() {
     // print("the matrix Q: \n")
     // for (i in 0..m) {
     //     for (j in 0..n) {
-    //         print("${q[(i,j)]} ")
+    //         print("${q[i,j]} ")
     //     }
     //     print("\n")
     // }
@@ -230,7 +230,7 @@ public func testQr() {
     // print("the result Q*R: \n")
     // for (i in 0..m) {
     //     for (j in 0..n) {
-    //         print("${d[(i,j)]} ")
+    //         print("${d[i,j]} ")
     //     }
     //     print("\n")
     // }

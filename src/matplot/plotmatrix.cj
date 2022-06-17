@@ -25,7 +25,7 @@ public func printMatrix(M: Matrix<Float64>) {
     let col = M.getCols()
     for (i in 0..row) {
         for (j in 0..col) {
-            print(M[(i,j)])
+            print(M[i,j])
             print(" ")
         }
         print("\n")

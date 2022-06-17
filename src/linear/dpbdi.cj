@@ -37,12 +37,12 @@ public func testDpbdi() {
     for (n_log in 1..=max) {  
         nnn = 2 * nnn
         let a = empty<Float64>(LDA, nnn)
-        a[(0,0)] = 0.0
+        a[0, 0] = 0.0
         for (j in 1..nnn) {
-            a[(0, j)] = -1.0
+            a[0, j] = -1.0
         }
         for (j in 0..nnn) {
-            a[(1, j)] = 2.0
+            a[1, j] = 2.0
         }
 
         let info = dpbfa(a, m)

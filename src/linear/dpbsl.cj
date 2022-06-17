@@ -48,8 +48,8 @@ public func testDpbsl(){
 
     /* Set the value of the subdiagonal and diagonal. */
     for (j in 0..N) {
-        a[(0, j)] = -1.0
-        a[(1, j)] = 2.0
+        a[0, j] = -1.0
+        a[1, j] = 2.0
     }
 
     /* Factor the matrix. */

@@ -45,12 +45,12 @@ public func testDpodi() {
 
     /* Set the matrix A. */
     for (i in 0..N) {
-        a[(i,i)] = 2.0
+        a[i,i] = 2.0
         if (1 < i) {
-            a[(i,i-1)] = -1.0
+            a[i,i-1] = -1.0
         }
         if (i < N) {
-            a[(i,i+1)] = -1.0
+            a[i,i+1] = -1.0
         }
     }
 
@@ -70,6 +70,6 @@ public func testDpodi() {
         [0.833333, 0.666667, 0.500000, 0.333333, 0.166667]
     )
     for (i in 0..N) {
-        assertApproxEqual(a[(0,i)], expected_first_row[i], atol:1e-6)
+        assertApproxEqual(a[0,i], expected_first_row[i], atol:1e-6)
     }
 }

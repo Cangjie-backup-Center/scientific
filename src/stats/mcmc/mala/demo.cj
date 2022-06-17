@@ -134,7 +134,7 @@ func multinorm(x: Vector<Float64>, mu: Vector<Float64>, step_size: Float64, sigm
 
     var temp = (x - mu).toMatrix()
     var res = const_term - 0.5 * (log(pow(step_size, 2.0*Float64(n))) +
-        (temp.transpose() * (scaprod(1.0 / step_size / step_size, sigma)) * temp)[(0,0)])
+        (temp.transpose() * (scaprod(1.0 / step_size / step_size, sigma)) * temp)[0,0])
 
     return res
 }   
@@ -351,8 +351,8 @@ public func testMalaLinear() {
 
     var input_data = empty<Float64>(N, 2)
     for (i in 0..N) {
-        input_data[(i, 0)] =  nextUniformFloat64(r, 0.0, 4.0)
-        input_data[(i, 1)] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[(i, 0)], tau_true)
+        input_data[i,0] = nextUniformFloat64(r, 0.0, 4.0)
+        input_data[i,1] = normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i,0], tau_true)
     }
 
     var x: Vector<Float64> = input_data.transpose()[0]

@@ -36,7 +36,7 @@ public func testSolveBanded() {
     let x = solve_banded(1, 2, ab, b)
     // for (i in 0..5) {
     //     for (j in 0..5) {
-    //         print("${ab[(i,j)]} ")
+    //         print("${ab[i,j]} ")
     //     }
     //     print("\n")
     // }

@@ -292,7 +292,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         var size = this.size()
         var res = Matrix<T>(size, 1)
         for (i in 0..size) {
-            res[(i, 0)] = this[i]
+            res[i,0] = this[i]
         }
         return res
     }
@@ -416,7 +416,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
         for (i in 0..rows) {
             for (j in 0..cols) {
-                this[(i,j)] = x
+                this[i,j] = x
             }
         }
     }
@@ -432,7 +432,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
         for (i in 0..rows) {
             for (j in 0..cols) {
-                this[(i,j)] = f(i, j)
+                this[i,j] = f(i, j)
             }
         }
     }
@@ -457,7 +457,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
         for (i in 0..rows) {
             for (j in 0..cols) {
-                this[(i,j)] = a[i][j]
+                this[i,j] = a[i][j]
             }
         }
     }
@@ -492,7 +492,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         let col = this.getCols()
         for (i in 0..row) {
             for (j in 0..col) {
-                res[(i, j)] = this[(i, j)]
+                res[i,j] = this[i,j]
             }
         }
         return res
@@ -501,15 +501,15 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Access i,j'th element of a matrix.
      */
-    public operator func [](index: (Int64, Int64)): T {
-        return unsafe { this.ptr.read(index[0] + index[1] * this.dims[0]) }
+    public operator func [](r: Int64, c: Int64): T {
+        return unsafe { this.ptr.read(r + c * this.dims[0]) }
     }
 
     /*
      * Write i,j'th element of a matrix.
      */
-    public operator func [](index: (Int64, Int64), value!: T): Unit {
-        unsafe { this.ptr.write(index[0] + index[1] * this.dims[0], value) }
+    public operator func [](r: Int64, c: Int64, value!: T): Unit {
+        unsafe { this.ptr.write(r + c * this.dims[0], value) }
     }
 
     /*
@@ -518,7 +518,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     public operator func [](i: Int64): Vector<T> {
         var res = Vector<T>(this.getCols())
         for (j in 0..this.getCols()) {
-            res[j] = this[(i, j)]
+            res[j] = this[i,j]
         }
         return res
     }
@@ -528,7 +528,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public operator func [](i: Int64, value!: Vector<T>): Unit {
         for (j in 0..this.getCols()) {
-            this[(i, j)] = value[j]
+            this[i,j] = value[j]
         }
     }
 
@@ -542,13 +542,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
 
         let r = this.getRows()
         let c = this.getCols()
-        let res = Matrix<T>(r, c)
-        for (i in 0..r) {
-            for (j in 0..c) {
-                res[(i,j)] = this[(i,j)] + a[(i,j)]
-            }
-        }
-        return res
+        return Matrix<T>(r, c, {i, j => this[i,j] + a[i,j]})
     }
 
     /*
@@ -561,13 +555,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
 
         let r = this.getRows()
         let c = this.getCols()
-        let res = Matrix<T>(r, c)
-        for (i in 0..r) {
-            for (j in 0..c) {
-                res[(i,j)] = this[(i,j)] - a[(i,j)]
-            }
-        }
-        return res
+        return Matrix<T>(r, c, {i, j => this[i,j] - a[i,j]})
     }
     
     /*
@@ -581,12 +569,11 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         let r = this.getRows()
         let c = a.getCols()
         let n = this.getCols()
-        let res = Matrix<T>(r, c)
+        let res = zeros<T>(r, c)
         for (i in 0..r) {
             for (j in 0..c) {
-                res[(i,j)] = T.fromInt(0)
                 for (k in 0..n) {
-                    res[(i,j)] = res[(i,j)] + this[(i,k)] * a[(k,j)]
+                    res[i,j] = res[i,j] + this[i,k] * a[k,j]
                 }
             }
         }
@@ -607,7 +594,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         for (i in 0..r) {
             res[i] = T.fromInt(0)
             for (j in 0..n) {
-                res[i] = res[i] + this[(i,j)] * a[j]
+                res[i] = res[i] + this[i,j] * a[j]
             }
         }
         return res
@@ -629,7 +616,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         var res = Matrix<T>(r, c)
         for (i in 0..r) {
             for (j in 0..c) {
-                res[(i,j)] = f(this[(i,j)])
+                res[i,j] = f(this[i,j])
             }
         }
         return res
@@ -644,7 +631,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         var res = Matrix<T>(c, r)
         for (i in 0..r) {
             for (j in 0..c) {
-                res[(j,i)] = this[(i,j)]
+                res[j,i] = this[i,j]
             }
         }
         return res
@@ -661,7 +648,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         var row = this.getRows()
         var res = Vector<T>(row)
         for (i in 0..row) {
-            res[i] = this[(i, 0)]
+            res[i] = this[i,0]
         }
         return res
     }
@@ -701,7 +688,7 @@ extend Matrix<T> where T <: Real<T> {
         let col = this.getCols()
         for (i in 0..row) {
             for (j in 0..col) {
-                res[(i,j)] = this[(i,j)].toFloat64()
+                res[i,j] = this[i,j].toFloat64()
             }
         }
         return res
@@ -835,7 +822,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         var res = Matrix<T>(r, c)
         for (i in 0..r) {
             for (j in 0..c) {
-                res[(i,j)] = this[[i, j]]
+                res[i,j] = this[[i, j]]
             }
         }
         return res
@@ -903,7 +890,7 @@ public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-
     var col = a.getCols()
     for (i in 0..row) {
         for (j in 0..col) {
-            assertApproxEqual(a[(i,j)], b[(i,j)], atol:atol)
+            assertApproxEqual(a[i,j], b[i,j], atol:atol)
         }
     }
 }
@@ -944,8 +931,8 @@ public func meshgrid<T>(x: Vector<T>, y: Vector<T>): (Matrix<T>, Matrix<T>) wher
     let Y = Matrix<T>(row, col)
     for (i in 0..row) {
         for (j in 0..col) {
-            X[(i,j)] = x[j]
-            Y[(i,j)] = y[i]
+            X[i,j] = x[j]
+            Y[i,j] = y[i]
         }
     }
     return (X, Y)
@@ -960,9 +947,9 @@ public func meshgrid<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T ):
     let Z = Matrix<T>(row, col)
     for (i in 0..row) {
         for (j in 0..col) {
-            X[(i,j)] = x[j]
-            Y[(i,j)] = y[i]
-            Z[(i,j)] = f(x[j], y[i])
+            X[i,j] = x[j]
+            Y[i,j] = y[i]
+            Z[i,j] = f(x[j], y[i])
         }
     }
     return (X, Y, Z)
@@ -1032,7 +1019,7 @@ public func rand(r: Random, rows: Int64, cols: Int64): Matrix<Float64> {
     let x = Matrix<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
-            x[(i,j)] = r.nextDouble()
+            x[i,j] = r.nextDouble()
         }
     }
     return x
@@ -1042,7 +1029,7 @@ public func rand(r: Random, rows: Int64, cols: Int64, lower: Float64, upper: Flo
     let x = Matrix<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
-            x[(i,j)] = r.nextDouble() * (upper - lower) + lower
+            x[i,j] = r.nextDouble() * (upper - lower) + lower
         }
     }
     return x
@@ -1060,7 +1047,7 @@ public func randn(r: Random, rows: Int64, cols: Int64, mean: Float64, std: Float
     let x = Matrix<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
-            x[(i,j)] = normalSampleFloat64(r, mean, std)      
+            x[i,j] = normalSampleFloat64(r, mean, std)      
         }
     }
     return x
@@ -1080,7 +1067,7 @@ public func randn_trunc(r: Random, rows: Int64, cols: Int64, mean: Float64, std:
     let x = Matrix<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
-            x[(i,j)] = truncNormalSampleFloat64(r, mean, std, start, end)
+            x[i,j] = truncNormalSampleFloat64(r, mean, std, start, end)
         }
     }
     return x
@@ -1101,7 +1088,7 @@ public func scaprod(a: Float64, b: Matrix<Float64>): Matrix<Float64> {
     let res = Matrix<Float64>(r, c)
     for (i in 0..r) {
         for (j in 0..c) {
-            res[(i,j)] = a * b[(i,j)]
+            res[i,j] = a * b[i,j]
         }
     }
     return res
@@ -1110,7 +1097,7 @@ public func scaprod(a: Float64, b: Matrix<Float64>): Matrix<Float64> {
 public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
     let res = zeros<T>(size, size)
     for (i in 0..size) {
-        res[(i,i)] = T.fromInt(1) 
+        res[i,i] = T.fromInt(1) 
     }
     return res
 }
@@ -1118,11 +1105,9 @@ public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
 public func diag<T>(a: Vector<T>): Matrix<T> where T <: Float<T> {
     let n = a.size()
     let res = zeros<T>(n, n)
-
     for (i in 0..n) {
-        res[(i,i)] = a[i]
+        res[i,i] = a[i]
     }
-
     return res
 }
 
@@ -1134,7 +1119,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
     let n = a.dims[0]
     var res = T.fromFloat(0.0)
     for (i in 0..n) {
-        res += a[(i, i)]
+        res += a[i, i]
     }
 
     return res
@@ -1153,13 +1138,13 @@ public func flatten<T>(a: Matrix<T>, order!: Bool = true): Vector<T> where T <: 
     if (order) {
         for (i in 0..row) {
             for (j in 0..col) {
-                res[i * col + j] = a[(i, j)]
+                res[i * col + j] = a[i,j]
             }
         }
     } else {
         for (j in 0..col) {
             for (i in 0..row) {
-                res[j * row + i] = a[(i, j)]
+                res[j * row + i] = a[i,j]
             }
         }
     }
@@ -1182,7 +1167,7 @@ public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Float<T> {
     let res = zeros<T>(row_res, col_res)
     for (i in 0..row_res) {
         for (j in 0..col_res) {
-            res[(i, j)] = a[(i / row_b, j / col_b)] * b[(i % row_b, j % col_b)]
+            res[i,j] = a[i / row_b, j / col_b] * b[i % row_b, j % col_b]
         }
     }
 
@@ -1204,7 +1189,7 @@ public func sumRow<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
     var res = zeros<T>(row)
     for (i in 0..row) {
         for (j in 0..col) {
-            res[i] += a[(i,j)]
+            res[i] += a[i,j]
         }
     }
     return res
@@ -1216,7 +1201,7 @@ public func sumCol<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
     var res = zeros<T>(col)
     for (i in 0..row) {
         for (j in 0..col) {
-            res[j] += a[(i,j)]
+            res[j] += a[i,j]
         }
     }
     return res
@@ -1252,7 +1237,7 @@ public func matInv(a: Matrix<Float64>): Matrix<Float64> {
     let n = a.dims[0]
     for (i in 1..n) {
         for (j in 0..i) {
-            temp[(i, j)] = temp[(j, i)]
+            temp[i,j] = temp[j,i]
         }
     }
 
@@ -1268,7 +1253,7 @@ public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
     let n = a.getRows()
     for (i in 1..n) {
         for (j in (i+1)..n) {
-            b[(i,j)] = 0.0
+            b[i,j] = 0.0
         }
     }
     return b
