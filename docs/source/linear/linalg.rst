@@ -22,6 +22,9 @@ linspace_ (start, stop[, num])   Evenly spaced numbers
 logspace_ (start, stop[, num])   Evenly spaced numbers on a log scale
 geomspace_ (start, stop[, num])  Evenly spaced numbers on a log scale
 meshgrid_ (x, y[, f])            Coordinate matrices from coordinate vectors
+tri_ (rows, cols[, k])           Matrix with ones below a given diagonal
+tril_ (a[, k])                   Lower triangle of a matrix
+triu_ (a[, k])                   Upper triangle of a matrix
 ================================ ============
 
 Array operation
@@ -294,6 +297,40 @@ Description
     Similar to ``meshgrid<T>(x, y)``, except also apply the provided function to
     the values in ``x`` and ``y``. The returned triple :math:`X, Y, Z` can be used
     directly for plotting the function ``f``.
+
+.. _tri:
+
+.. function:: tri<T>(rows, cols[, k])
+
+    :param T: type parameter, implements ``Number``
+    :param rows: Int64, number of rows of the matrix
+    :param cols: Int64, number of columns of the matrix
+    :param k: Int64, index of the sub-diagonal. Optional, default to 0.
+    :return: Matrix<T>
+
+    Return a matrix with ones at and below the given diagonal and zeros elsewhere.
+
+.. _tril:
+
+.. function:: tril<T>(a[, k])
+
+    :param T: type parameter, implements ``Number``
+    :param a: Matrix<T>, the original matrix
+    :param k: Int64, index of the sub-diagonal. Optional, default to 0.
+    :return: Matrix<T>
+
+    Return a copy of the given matrix, with elements above the diagonal ``k`` set to zero.
+
+.. _triu:
+
+.. function:: triu<T>(a[, k])
+
+    :param T: type parameter, implements ``Number``
+    :param a: Matrix<T>, the original matrix
+    :param k: Int64, index of the sub-diagonal. Optional, default to 0.
+    :return: Matrix<T>
+
+    Return a copy of the given matrix, with elements below the diagonal ``k`` set to zero.
 
 .. _trace:
 
