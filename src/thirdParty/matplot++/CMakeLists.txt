@@ -52,6 +52,9 @@ add_library(cjmat SHARED
     PlotTypes/DataDistribution/parallelplotwrapper.h
     PlotTypes/DataDistribution/wordcloud.cpp
     PlotTypes/DataDistribution/wordcloud.h
+
+    PlotTypes/DiscreteData/barwrapper.cpp
+    PlotTypes/DiscreteData/barwrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)
