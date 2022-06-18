@@ -270,6 +270,26 @@ public func fsurf(fx: (Float64, Float64) -> Float64, fy: (Float64, Float64) -> F
     return surf(X, Y, Z)
 }
 
+public func fmesh(f: (Float64, Float64) -> Float64, xmin!: Float64 = -5.0, xmax!: Float64 = 5.0,
+    ymin!: Float64 = -5.0, ymax!: Float64 = 5.0, mesh_density!: Int64 = 40): Surface {
+    let x = linspace(xmin, xmax, num: mesh_density)
+    let y = linspace(ymin, ymax, num: mesh_density)
+    let (X, Y, Z) = meshgrid(x, y, f)
+    return mesh(X, Y, Z)
+}
+
+public func fmesh(fx: (Float64, Float64) -> Float64, fy: (Float64, Float64) -> Float64,
+    fz: (Float64, Float64) -> Float64, smin!: Float64 = -5.0, smax!: Float64 = 5.0,
+    tmin!: Float64 = -5.0, tmax!: Float64 = 5.0, mesh_density!: Int64 = 40): Surface {
+    let s = linspace(smin, smax, num: mesh_density)
+    let t = linspace(tmin, tmax, num: mesh_density)
+    let (S, T) = meshgrid(s, t)
+    let X = apply2(S, T, fx)
+    let Y = apply2(S, T, fy)
+    let Z = apply2(S, T, fz)
+    return mesh(X, Y, Z)
+}
+
 public func testSurface1() {
     let x = linspace(-5.0, 5.0, num: 40)
     let y = linspace(-5.0, 5.0, num: 40)
@@ -555,6 +575,37 @@ public func testFunctionSurface8() {
     clear()
 }
 
+public func testFunctionMesh1() {
+    fmesh({x, y => sin(x) + cos(y)})
+    save("./tests/imgs/function_mesh/function_mesh_1.svg", "svg")
+    clear()
+}
+
+public func testFunctionMesh2() {
+    let r = {u: Float64, v: Float64 => 2.0 + sin(7.0 * u + 5.0 * v)}
+    let fx = {u: Float64, v: Float64 => r(u, v) * cos(u) * sin(v)}
+    let fy = {u: Float64, v: Float64 => r(u, v) * sin(u) * sin(v)}
+    let fz = {u: Float64, v: Float64 => r(u, v) * cos(v)}
+    fmesh(fx, fy, fz, smin: 0.0, smax: 2.0 * PI64, tmin: 0.0, tmax: PI64)
+    save("./tests/imgs/function_mesh/function_mesh_2.svg", "svg")
+    clear()
+}
+
+public func testFunctionMesh3() {
+    fmesh({x, y => erf(x) + cos(y)}, xmin:-5.0, xmax:0.0, ymin:-5.0, ymax:5.0)
+    hold(true)
+    fmesh({x, y => sin(x) + cos(y)}, xmin:0.0, xmax:5.0, ymin:-5.0, ymax:5.0)
+    hold(false)
+    save("./tests/imgs/function_mesh/function_mesh_3.svg", "svg")
+    clear()
+}
+
+public func testFunctionMesh4() {
+    fmesh({x, y => sin(x) + cos(y)}).edge_color("red")
+    save("./tests/imgs/function_mesh/function_mesh_4.svg", "svg")
+    clear()
+}
+
 public func testSurface() {
     testSurface1()
     testSurface2()
@@ -599,4 +650,11 @@ public func testFunctionSurface() {
     testFunctionSurface6()
     testFunctionSurface7()
     testFunctionSurface8()
+}
+
+public func testFunctionMesh() {
+    testFunctionMesh1()
+    testFunctionMesh2()
+    testFunctionMesh3()
+    testFunctionMesh4()
 }
