@@ -3,6 +3,7 @@ package matplot
 from std import ffi.c.*
 
 import linear.apply2
+import linear.gradient
 
 /* Surface */
 foreign func c_surf(
@@ -57,6 +58,15 @@ foreign func c_meshc(
     row: Int64, col: Int64): CPointer<Unit>
 
 foreign func c_meshc_color(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+/* Mesh with curtain */
+foreign func c_meshz(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+foreign func c_meshz_color(
     X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
     row: Int64, col: Int64): CPointer<Unit>
 
@@ -211,6 +221,26 @@ public func meshc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c:
     let row = x.getRows()
     let col = x.getCols()
     let handle = unsafe { c_meshc_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func meshz(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape()) {
+        throw IllegalArgumentException("surf: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_meshz(x.ptr, y.ptr, z.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func meshz(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
+        throw IllegalArgumentException("surf: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_meshz_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
     return Surface(handle)
 }
 
@@ -387,6 +417,32 @@ public func testMeshContour3() {
     clear()
 }
 
+public func testMeshCurtain1() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    meshz(X, Y, Z)
+    save("./tests/imgs/mesh_curtain/mesh_curtain_1.svg", "svg")
+    clear()
+}
+
+public func testMeshCurtain2() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    let (FX, FY) = gradient(Z, spacing_x: 6.0 / 49.0, spacing_y: 6.0 / 49.0)
+    meshz(X, Y, Z, FX)
+    colorbar()
+    save("./tests/imgs/mesh_curtain/mesh_curtain_2.svg", "svg")
+    clear()
+}
+
+public func testMeshCurtain3() {
+    let x = linspace(-5.0, 5.0, num: 30)
+    let (X, Y, Z) = meshgrid(x, x, {x: Float64, y: Float64 => y * sin(x) - x * cos(y)})
+    meshz(X, Y, Z).edge_color("b")
+    save("./tests/imgs/mesh_curtain/mesh_curtain_3.svg", "svg")
+    clear()
+}
+
 public func testSurface() {
     testSurface1()
     testSurface2()
@@ -414,4 +470,10 @@ public func testMeshContour() {
     testMeshContour1()
     testMeshContour2()
     testMeshContour3()
+}
+
+public func testMeshCurtain() {
+    testMeshCurtain1()
+    testMeshCurtain2()
+    testMeshCurtain3()
 }

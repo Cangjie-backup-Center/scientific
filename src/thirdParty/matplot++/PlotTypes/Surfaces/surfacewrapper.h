@@ -51,6 +51,11 @@ class matplot::surface* c_meshc(double* X, double* Y, double* Z, size_t row, siz
 
 class matplot::surface* c_meshc_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
 
+/* Mesh with curtain */
+class matplot::surface* c_meshz(double* X, double* Y, double* Z, size_t row, size_t col);
+
+class matplot::surface* c_meshz_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
+
 #ifdef __cplusplus
 }
 #endif
