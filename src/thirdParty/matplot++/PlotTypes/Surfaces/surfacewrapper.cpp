@@ -91,6 +91,10 @@ class matplot::surface* c_palette_map_at_surface(class matplot::surface* s, bool
     return &s->palette_map_at_surface(b);
 }
 
+class matplot::surface* c_contour_base(class matplot::surface* s, bool b) {
+    return &s->contour_base(b);
+}
+
 class matplot::surface* c_hidden_3d(class matplot::surface* s, bool b) {
     return &s->hidden_3d(b);
 }

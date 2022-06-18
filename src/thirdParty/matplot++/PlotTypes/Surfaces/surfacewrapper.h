@@ -34,6 +34,8 @@ class matplot::surface* c_lighting(class matplot::surface* s, bool lighting);
 
 class matplot::surface* c_palette_map_at_surface(class matplot::surface* s, bool b);
 
+class matplot::surface* c_contour_base(class matplot::surface* s, bool b);
+
 class matplot::surface* c_hidden_3d(class matplot::surface* s, bool b);
 
 class matplot::line_spec* c_contour_line_spec(class matplot::surface* s);

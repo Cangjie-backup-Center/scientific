@@ -237,7 +237,6 @@ public func show(): Unit {
 }
 
 public func clear(): Unit {
-    unsafe { c_clear() }
     // Additionally clear hold, tiled layout, title, xlabel and ylabel
     hold(false)
     tiledlayout(1, 1)
@@ -245,6 +244,7 @@ public func clear(): Unit {
     title("")
     xlabel("")
     ylabel("")
+    unsafe { c_clear() }
 }
 
 public func subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType {

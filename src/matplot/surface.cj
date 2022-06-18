@@ -35,6 +35,7 @@ foreign func c_edge_color(s: CPointer<Unit>, c: CString): CPointer<Unit>
 foreign func c_edge_color_f4(s: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): CPointer<Unit>
 foreign func c_lighting(s: CPointer<Unit>, lighting: Bool): CPointer<Unit>
 foreign func c_palette_map_at_surface(s: CPointer<Unit>, b: Bool): CPointer<Unit>
+foreign func c_contour_base(s: CPointer<Unit>, b: Bool): CPointer<Unit>
 foreign func c_hidden_3d(s: CPointer<Unit>, b: Bool): CPointer<Unit>
 
 /* Obtain contour line-spec for Surface */
@@ -121,6 +122,11 @@ public class Surface {
 
     public func palette_map_at_surface(b: Bool): Surface {
         this.ptr = unsafe { c_palette_map_at_surface(this.ptr, b) }
+        return this
+    }
+
+    public func contour_base(b: Bool): Surface {
+        this.ptr = unsafe { c_contour_base(this.ptr, b) }
         return this
     }
 
@@ -242,6 +248,26 @@ public func meshz(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c:
     let col = x.getCols()
     let handle = unsafe { c_meshz_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
     return Surface(handle)
+}
+
+public func fsurf(f: (Float64, Float64) -> Float64, xmin!: Float64 = -5.0, xmax!: Float64 = 5.0,
+    ymin!: Float64 = -5.0, ymax!: Float64 = 5.0, mesh_density!: Int64 = 40): Surface {
+    let x = linspace(xmin, xmax, num: mesh_density)
+    let y = linspace(ymin, ymax, num: mesh_density)
+    let (X, Y, Z) = meshgrid(x, y, f)
+    return surf(X, Y, Z)
+}
+
+public func fsurf(fx: (Float64, Float64) -> Float64, fy: (Float64, Float64) -> Float64,
+    fz: (Float64, Float64) -> Float64, smin!: Float64 = -5.0, smax!: Float64 = 5.0,
+    tmin!: Float64 = -5.0, tmax!: Float64 = 5.0, mesh_density!: Int64 = 40): Surface {
+    let s = linspace(smin, smax, num: mesh_density)
+    let t = linspace(tmin, tmax, num: mesh_density)
+    let (S, T) = meshgrid(s, t)
+    let X = apply2(S, T, fx)
+    let Y = apply2(S, T, fy)
+    let Z = apply2(S, T, fz)
+    return surf(X, Y, Z)
 }
 
 public func testSurface1() {
@@ -443,6 +469,92 @@ public func testMeshCurtain3() {
     clear()
 }
 
+public func testFunctionSurface1() {
+    fsurf({x, y => sin(x) + cos(y)})
+    save("./tests/imgs/function_surface/function_surface_1.svg", "svg")
+    clear()
+}
+
+public func testFunctionSurface2() {
+    fsurf({x, y => erf(x) + cos(y)}, xmin:-5.0, xmax:0.0, ymin:-5.0, ymax:5.0)
+    hold(true)
+    fsurf({x, y => sin(x) + cos(y)}, xmin:0.0, xmax:5.0, ymin:-5.0, ymax:5.0)
+    hold(false)
+    save("./tests/imgs/function_surface/function_surface_2.svg", "svg")
+    clear()
+}
+
+public func testFunctionSurface3() {
+    let r = {u: Float64, v: Float64 => 2.0 + sin(7.0 * u + 5.0 * v)}
+    let fx = {u: Float64, v: Float64 => r(u, v) * cos(u) * sin(v)}
+    let fy = {u: Float64, v: Float64 => r(u, v) * sin(u) * sin(v)}
+    let fz = {u: Float64, v: Float64 => r(u, v) * cos(v)}
+    fsurf(fx, fy, fz, smin: 0.0, smax: 2.0 * PI64, tmin: 0.0, tmax: PI64).lighting(true)
+    save("./tests/imgs/function_surface/function_surface_3.svg", "svg")
+    clear()
+}
+
+public func testFunctionSurface4() {
+    fsurf({x, y => y * sin(x) - x * cos(y)}, xmin:-2.0*PI64, xmax:2.0*PI64, ymin:-2.0*PI64, ymax:2.0*PI64)
+    title("ysin(x) - xcos(y) for x and y in [-2π,2π]")
+    xlabel("x")
+    ylabel("y")
+    zlabel("z")
+    box(true)
+
+    xticks(linspace(-2.0 * PI64, 2.0 * PI64, num: 9))
+    xticklabels(["-2π", "-3π/2", "-π", "-π/2", "0", "π/2", "π", "3π/2", "2π"])
+    yticks(linspace(-2.0 * PI64, 2.0 * PI64, num: 9))
+    yticklabels(["-2π", "-3π/2", "-π", "-π/2", "0", "π/2", "π", "3π/2", "2π"])
+    save("./tests/imgs/function_surface/function_surface_4.svg", "svg")
+    clear()
+}
+
+public func testFunctionSurface5() {
+    let fx = {u: Float64, v: Float64 => u * sin(v)}
+    let fy = {u: Float64, v: Float64 => -u * cos(v)}
+    let fz = {u: Float64, v: Float64 => v}
+    fsurf(fx, fy, fz, smin:-5.0, smax:5.0, tmin:-5.0, tmax:-2.0).edge_color("g")
+    hold(true)
+    fsurf(fx, fy, fz, smin:-5.0, smax:5.0, tmin:-2.0, tmax:2.0).edge_color("none")
+    hold(false)
+    save("./tests/imgs/function_surface/function_surface_5.svg", "svg")
+    clear()
+}
+
+public func testFunctionSurface6() {
+    let fx = {u: Float64, v: Float64 => exp(-abs(u) / 10.0) * sin(5.0 * abs(v))}
+    let fy = {u: Float64, v: Float64 => exp(-abs(u) / 10.0) * cos(5.0 * abs(v))}
+    let fz = {u: Float64, v: Float64 => u}
+    fsurf(fx, fy, fz, smin:-30.0, smax:30.0, tmin:-30.0, tmax:30.0).face_alpha(0.5)
+    save("./tests/imgs/function_surface/function_surface_6.svg", "svg")
+    clear()
+}
+
+public func testFunctionSurface7() {
+    fsurf(peaks, xmin:-3.0, xmax:3.0, ymin:-3.0, ymax:3.0).contour_base(true)
+    save("./tests/imgs/function_surface/function_surface_7.svg", "svg")
+    clear()
+}
+
+public func testFunctionSurface8() {
+    let fx = {s: Float64, t: Float64 => sin(s)}
+    let fy = {s: Float64, t: Float64 => cos(s)}
+    let fz = {s: Float64, t: Float64 => t / 10.0 * sin(1.0 / s)}
+    tiledlayout(2, 1)
+    nexttile()
+    fsurf(fx, fy, fz, smin:-5.0, smax:5.0, tmin:-5.0, tmax:5.0, mesh_density:20)
+    view(-172.0, 25.0)
+    title("Decreased Mesh Density")
+
+    nexttile()
+    fsurf(fx, fy, fz, smin:-5.0, smax:5.0, tmin:-5.0, tmax:5.0, mesh_density:50)
+    view(-172.0, 25.0)
+    title("Increased Mesh Density")
+    save("./tests/imgs/function_surface/function_surface_8.svg", "svg")
+    clear()
+}
+
 public func testSurface() {
     testSurface1()
     testSurface2()
@@ -476,4 +588,15 @@ public func testMeshCurtain() {
     testMeshCurtain1()
     testMeshCurtain2()
     testMeshCurtain3()
+}
+
+public func testFunctionSurface() {
+    testFunctionSurface1()
+    testFunctionSurface2()
+    testFunctionSurface3()
+    testFunctionSurface4()
+    testFunctionSurface5()
+    testFunctionSurface6()
+    testFunctionSurface7()
+    testFunctionSurface8()
 }
