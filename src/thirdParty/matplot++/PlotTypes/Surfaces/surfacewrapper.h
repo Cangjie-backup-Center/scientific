@@ -34,6 +34,8 @@ class matplot::surface* c_lighting(class matplot::surface* s, bool lighting);
 
 class matplot::surface* c_palette_map_at_surface(class matplot::surface* s, bool b);
 
+class matplot::surface* c_contour_base(class matplot::surface* s, bool b);
+
 class matplot::surface* c_hidden_3d(class matplot::surface* s, bool b);
 
 class matplot::line_spec* c_contour_line_spec(class matplot::surface* s);
@@ -55,6 +57,21 @@ class matplot::surface* c_meshc_color(double* X, double* Y, double* Z, double* C
 class matplot::surface* c_meshz(double* X, double* Y, double* Z, size_t row, size_t col);
 
 class matplot::surface* c_meshz_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
+
+/* Waterfall */
+class matplot::surface* c_waterfall(double* X, double* Y, double* Z, size_t row, size_t col);
+
+class matplot::surface* c_waterfall_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
+
+/* Fence */
+class matplot::surface* c_fence(double* X, double* Y, double* Z, size_t row, size_t col);
+
+class matplot::surface* c_fence_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
+
+/* Ribbon */
+class matplot::surface* c_ribbon(double* X, double* Y, double* Z, size_t row, size_t col, double width);
+
+class matplot::surface* c_ribbon_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col, double width);
 
 #ifdef __cplusplus
 }

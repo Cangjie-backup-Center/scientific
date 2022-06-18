@@ -75,6 +75,12 @@ import matplot.testSurfaceContour
 import matplot.testMesh
 import matplot.testMeshContour
 import matplot.testMeshCurtain
+import matplot.testFunctionSurface
+import matplot.testFunctionMesh
+import matplot.testWaterfall
+import matplot.testFence
+import matplot.testRibbon
+import matplot.testContour
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -213,7 +219,13 @@ func runUnitTests() {
     // testSurfaceContour()
     // testMesh()
     // testMeshContour()
-    testMeshCurtain()
+    // testMeshCurtain()
+    // testFunctionSurface()
+    // testFunctionMesh()
+    // testWaterfall()
+    // testFence()
+    // testRibbon()
+    testContour()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
