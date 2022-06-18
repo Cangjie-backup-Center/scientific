@@ -2,6 +2,7 @@
 #include <matplot/matplot.h>
 #include <cmath>
 #include "lineplotwrapper.h"
+#include "../../common.h"
 
 using namespace matplot;
 using namespace std;
@@ -37,14 +38,9 @@ class matplot::line* c_fimplicit(double* x, double* y, double* z, size_t row, si
     vector<vector<double>> vec_x;
     vector<vector<double>> vec_y;
     vector<vector<double>> vec_z;
-    for (size_t i = 0; i < row; i++) {
-        vector<double> row_x(x + i * col, x + (i + 1) * col);
-        vec_x.push_back(row_x);
-        vector<double> row_y(y + i * col, y + (i + 1) * col);
-        vec_y.push_back(row_y);
-        vector<double> row_z(z + i * col, z + (i + 1) * col);
-        vec_z.push_back(row_z);
-    }
+    copy_matrix(x, row, col, &vec_x);
+    copy_matrix(y, row, col, &vec_y);
+    copy_matrix(z, row, col, &vec_z);
     auto c = contourc(vec_x, vec_y, vec_z, vector<double>{0.});
     if (!c.empty()) {
         auto handle = plot(c[0].first, c[0].second, line_spec);

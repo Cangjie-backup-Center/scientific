@@ -17,6 +17,9 @@ endif()
 
 add_library(cjmat SHARED
 
+    common.h
+    common.cpp
+
     PlotTypes/LinePlots/lineplotwrapper.cpp
     PlotTypes/LinePlots/lineplotwrapper.h
     PlotTypes/LinePlots/lineplot3dwrapper.cpp

@@ -8,7 +8,7 @@ using namespace matplot;
 extern "C" {
 #endif
 
-extern std::vector<matplot::bars_handle> bars_handles;
+std::vector<matplot::bars_handle> bars_handles;
 
 class matplot::bars* c_bar_y(double* y, size_t len_y) {
     vector<double> vec_y(y, y + len_y);
