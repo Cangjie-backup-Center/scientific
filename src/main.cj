@@ -71,6 +71,7 @@ import matplot.testHeatMap
 import matplot.testParallelPlot
 import matplot.testWordCloud
 import matplot.testSurface
+import matplot.testSurfaceContour
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -199,7 +200,8 @@ func runUnitTests() {
     // testHeatMap()
     // testParallelPlot()
     // testWordCloud()
-    testSurface()
+    // testSurface()
+    testSurfaceContour()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

@@ -12,14 +12,32 @@ foreign func c_surf_color(
     X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
     row: Int64, col: Int64): CPointer<Unit>
 
+foreign func c_surfc(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+foreign func c_surfc_color(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
 /* Returns pointer to AxisType */
 foreign func c_colorbar(): CPointer<Unit>
+
+foreign func c_colormap(r: Float32, g: Float32, b: Float32): Unit
 
 /* Takes and returns pointer to Surface */
 foreign func c_face_alpha(s: CPointer<Unit>, face_alpha: Float32): CPointer<Unit>
 foreign func c_edge_color(s: CPointer<Unit>, c: CString): CPointer<Unit>
+foreign func c_edge_color_f4(s: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): CPointer<Unit>
 foreign func c_lighting(s: CPointer<Unit>, lighting: Bool): CPointer<Unit>
 
+/* Special test function */
+public func peaks(x: Float64, y: Float64): Float64 {
+    return 3.0 * pow(1.0 - x, 2.0) * exp(-pow(x, 2.0) - pow(y + 1.0, 2.0)) -
+           10.0 * (x / 5.0 - pow(x, 3.0) - pow(y, 5.0)) *
+                exp(-pow(x, 2.0) - pow(y, 2.0)) -
+           1.0 / 3.0 * exp(-pow(x + 1.0, 2.0) - pow(y, 2.0))
+}
 
 public class Surface {
     var ptr: CPointer<Unit> = CPointer<Unit>()
@@ -39,6 +57,11 @@ public class Surface {
         return this
     }
 
+    public func edge_color(r: Float32, g: Float32, b: Float32, a: Float32) {
+        this.ptr = unsafe { c_edge_color_f4(this.ptr, r, g, b, a) }
+        return this
+    }
+
     public func lighting(lighting: Bool) {
         this.ptr = unsafe { c_lighting(this.ptr, lighting) }
         return this
@@ -48,6 +71,10 @@ public class Surface {
 public func colorbar(): AxisType {
     let handle = unsafe { c_colorbar() }
     return AxisType(handle)
+}
+
+public func colormap(r: Float32, g: Float32, b: Float32): Unit {
+    unsafe { c_colormap(r, g, b) }
 }
 
 public func surf(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
@@ -67,6 +94,26 @@ public func surf(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: 
     let row = x.getRows()
     let col = x.getCols()
     let handle = unsafe { c_surf_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func surfc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape()) {
+        throw IllegalArgumentException("surf: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_surfc(x.ptr, y.ptr, z.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func surfc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
+        throw IllegalArgumentException("surf: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_surfc_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
     return Surface(handle)
 }
 
@@ -127,6 +174,45 @@ public func testSurface6() {
     clear()
 }
 
+public func testSurfaceContour1() {
+    let x = linspace(-5.0, 5.0, num: 70)
+    let y = linspace(-5.0, 5.0, num: 70)
+    let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 =>
+        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * PI64 * x) +
+               pow(y, 2.0) - 10.0 * cos(2.0 * PI64 * y)})
+    surfc(X, Y, Z)
+    save("./tests/imgs/surface_contour/surface_contour_1.svg", "svg")
+    clear()
+}
+
+public func testSurfaceContour2() {
+    let x = linspace(1.0, 10.0, num: 30)
+    let y = linspace(1.0, 20.0, num: 30)
+    let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 => sin(x) + cos(y)})
+    surfc(X, Y, Z)
+    save("./tests/imgs/surface_contour/surface_contour_2.svg", "svg")
+    clear()
+}
+
+public func testSurfaceContour3() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    let C = apply2(X, Y, {x: Float64, y: Float64 => x * y})
+    surfc(X, Y, Z, C)
+    colorbar()
+    save("./tests/imgs/surface_contour/surface_contour_3.svg", "svg")
+    clear()
+}
+
+public func testSurfaceContour4() {
+    let x = linspace(-5.0, 5.0, num: 30)
+    let (X, Y, Z) = meshgrid(x, x, {x: Float64, y: Float64 => y * sin(x) - x * cos(y)})
+    surfc(X, Y, Z).edge_color(0.0, 1.0, 0.0, 0.0)
+    colormap(0.0, 0.0, 1.0)
+    save("./tests/imgs/surface_contour/surface_contour_4.svg", "svg")
+    clear()
+}
+
 public func testSurface() {
     testSurface1()
     testSurface2()
@@ -134,4 +220,11 @@ public func testSurface() {
     testSurface4()
     testSurface5()
     testSurface6()
+}
+
+public func testSurfaceContour() {
+    testSurfaceContour1()
+    testSurfaceContour2()
+    testSurfaceContour3()
+    testSurfaceContour4()
 }
