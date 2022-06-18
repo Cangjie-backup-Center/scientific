@@ -13,14 +13,17 @@ class matplot::axis_type* c_colorbar();
 
 void c_colormap(float r, float g, float b);
 
+/* Surface */
 class matplot::surface* c_surf(double* X, double* Y, double* Z, size_t row, size_t col);
 
 class matplot::surface* c_surf_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
 
+/* Surface with contour */
 class matplot::surface* c_surfc(double* X, double* Y, double* Z, size_t row, size_t col);
 
 class matplot::surface* c_surfc_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
 
+/* Other functions for surfaces */
 class matplot::surface* c_face_alpha(class matplot::surface* s, float face_alpha);
 
 class matplot::surface* c_edge_color(class matplot::surface* s, char* c);
@@ -33,9 +36,20 @@ class matplot::surface* c_palette_map_at_surface(class matplot::surface* s, bool
 
 class matplot::surface* c_hidden_3d(class matplot::surface* s, bool b);
 
+class matplot::line_spec* c_contour_line_spec(class matplot::surface* s);
+
+/* Functions about line_spec */
+class matplot::line_spec* c_line_spec_color(class matplot::line_spec* line_spec, char* c);
+
+/* Mesh */
 class matplot::surface* c_mesh(double* X, double* Y, double* Z, size_t row, size_t col);
 
 class matplot::surface* c_mesh_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
+
+/* Mesh with contour */
+class matplot::surface* c_meshc(double* X, double* Y, double* Z, size_t row, size_t col);
+
+class matplot::surface* c_meshc_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
 
 #ifdef __cplusplus
 }

@@ -4,6 +4,7 @@ from std import ffi.c.*
 
 import linear.apply2
 
+/* Surface */
 foreign func c_surf(
     X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
     row: Int64, col: Int64): CPointer<Unit>
@@ -12,6 +13,7 @@ foreign func c_surf_color(
     X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
     row: Int64, col: Int64): CPointer<Unit>
 
+/* Surface with contour */
 foreign func c_surfc(
     X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
     row: Int64, col: Int64): CPointer<Unit>
@@ -23,6 +25,7 @@ foreign func c_surfc_color(
 /* Returns pointer to AxisType */
 foreign func c_colorbar(): CPointer<Unit>
 
+/* Set color map */
 foreign func c_colormap(r: Float32, g: Float32, b: Float32): Unit
 
 /* Takes and returns pointer to Surface */
@@ -33,11 +36,27 @@ foreign func c_lighting(s: CPointer<Unit>, lighting: Bool): CPointer<Unit>
 foreign func c_palette_map_at_surface(s: CPointer<Unit>, b: Bool): CPointer<Unit>
 foreign func c_hidden_3d(s: CPointer<Unit>, b: Bool): CPointer<Unit>
 
+/* Obtain contour line-spec for Surface */
+foreign func c_contour_line_spec(s: CPointer<Unit>): CPointer<Unit>
+
+/* Takes and returns pointer to Line spec */
+foreign func c_line_spec_color(line_spec: CPointer<Unit>, c: CString): CPointer<Unit>
+
+/* Mesh */
 foreign func c_mesh(
     X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
     row: Int64, col: Int64): CPointer<Unit>
 
 foreign func c_mesh_color(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+/* Mesh with contour */
+foreign func c_meshc(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+foreign func c_meshc_color(
     X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
     row: Int64, col: Int64): CPointer<Unit>
 
@@ -49,6 +68,19 @@ public func peaks(x: Float64, y: Float64): Float64 {
            1.0 / 3.0 * exp(-pow(x + 1.0, 2.0) - pow(y, 2.0))
 }
 
+public class LineSpec {
+    var ptr: CPointer<Unit> = CPointer<Unit>()
+
+    /* Input is a pointer to matplot::line_spec */
+    init(ptr: CPointer<Unit>) {
+        this.ptr = ptr
+    }
+
+    public func color(c: String) {
+        unsafe { c_line_spec_color(this.ptr, CString(c)) }
+    }
+}
+
 public class Surface {
     var ptr: CPointer<Unit> = CPointer<Unit>()
 
@@ -57,34 +89,39 @@ public class Surface {
         this.ptr = ptr
     }
 
-    public func face_alpha(face_alpha: Float32) {
+    public func face_alpha(face_alpha: Float32): Surface {
         this.ptr = unsafe { c_face_alpha(this.ptr, face_alpha) }
         return this
     }
 
-    public func edge_color(str: String) {
+    public func edge_color(str: String): Surface {
         this.ptr = unsafe { c_edge_color(this.ptr, CString(str)) }
         return this
     }
 
-    public func edge_color(r: Float32, g: Float32, b: Float32, a: Float32) {
+    public func edge_color(r: Float32, g: Float32, b: Float32, a: Float32): Surface {
         this.ptr = unsafe { c_edge_color_f4(this.ptr, r, g, b, a) }
         return this
     }
 
-    public func lighting(lighting: Bool) {
+    public func lighting(lighting: Bool): Surface {
         this.ptr = unsafe { c_lighting(this.ptr, lighting) }
         return this
     }
 
-    public func palette_map_at_surface(b: Bool) {
+    public func palette_map_at_surface(b: Bool): Surface {
         this.ptr = unsafe { c_palette_map_at_surface(this.ptr, b) }
         return this
     }
 
-    public func hidden_3d(b: Bool) {
+    public func hidden_3d(b: Bool): Surface {
         this.ptr = unsafe { c_hidden_3d(this.ptr, b) }
         return this
+    }
+
+    public func contour_line_spec(): LineSpec {
+        let handle = unsafe { c_contour_line_spec(this.ptr) }
+        return LineSpec(handle)
     }
 }
 
@@ -154,6 +191,26 @@ public func mesh(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: 
     let row = x.getRows()
     let col = x.getCols()
     let handle = unsafe { c_mesh_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func meshc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape()) {
+        throw IllegalArgumentException("surf: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_meshc(x.ptr, y.ptr, z.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func meshc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
+        throw IllegalArgumentException("surf: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_meshc_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
     return Surface(handle)
 }
 
@@ -295,10 +352,38 @@ public func testMesh3() {
 }
 
 public func testMesh4() {
-    let x = linspace(-3.0, 3.0, num:50)
+    let x = linspace(-3.0, 3.0, num: 50)
     let (X, Y, Z) = meshgrid(x, x, peaks)
     mesh(X, Y, Z).hidden_3d(false)
     save("./tests/imgs/mesh/mesh_4.svg", "svg")
+    clear()
+}
+
+public func testMeshContour1() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    meshc(X, Y, Z)
+    save("./tests/imgs/mesh_contour/mesh_contour_1.svg", "svg")
+    clear()
+}
+
+public func testMeshContour2() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    let C = apply2(X, Y, {x: Float64, y: Float64 => x * y})
+    meshc(X, Y, Z, C)
+    colorbar()
+    save("./tests/imgs/mesh_contour/mesh_contour_2.svg", "svg")
+    clear()
+}
+
+public func testMeshContour3() {
+    let x = linspace(-5.0, 5.0, num: 30)
+    let (X, Y, Z) = meshgrid(x, x, {x: Float64, y: Float64 => y * sin(x) - x * cos(y)})
+    let s: Surface = meshc(X, Y, Z)
+    s.edge_color("r")
+    s.contour_line_spec().color("b")
+    save("./tests/imgs/mesh_contour/mesh_contour_3.svg", "svg")
     clear()
 }
 
@@ -323,4 +408,10 @@ public func testMesh() {
     testMesh2()
     testMesh3()
     testMesh4()
+}
+
+public func testMeshContour() {
+    testMeshContour1()
+    testMeshContour2()
+    testMeshContour3()
 }
