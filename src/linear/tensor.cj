@@ -322,6 +322,22 @@ public func vector<T>(a: Array<T>): Vector<T> where T <: Number<T> {
     return Vector<T>(a)
 }
 
+extend Vector<T> <: ToString where T <: Real<T> & ToString {
+    public func toString(): String {
+        let builder = StringBuilder()
+        builder.append("[")
+        let size = this.size()
+        for (i in 0..size) {
+            if (i != 0) {
+                builder.append(", ")
+            }
+            builder.append(this[i].toString())
+        }
+        builder.append("]")
+        return builder.toString()
+    }
+}
+
 extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
     public operator func ==(a: Vector<T>): Bool {
         var size = this.size()
@@ -676,6 +692,45 @@ public func matrix<T>(rows: Int64, cols: Int64, f: (Int64, Int64) -> T): Matrix<
 
 public func matrix<T>(a: Array<Array<T>>): Matrix<T> where T <: Number<T> {
     return Matrix<T>(a)
+}
+
+extend Matrix<T> <: ToString where T <: Real<T> & ToString {
+    public func toString(): String {
+        let builder = StringBuilder()
+        builder.append("[")
+        let rows = this.getRows()
+        let cols = this.getCols()
+        for (i in 0..rows) {
+            if (i != 0) {
+                builder.append(",\n ")
+            }
+            builder.append(this[i].toString())
+        }
+        builder.append("]")
+        return builder.toString()
+    }
+}
+
+extend Matrix<T> <: Equatable<Matrix<T>> where T <: Equatable<T> {
+    public operator func ==(a: Matrix<T>): Bool {
+        if (this.shape() != a.shape()) {
+            return false
+        }
+        let r = this.getRows()
+        let c = this.getCols()
+        for (i in 0..r) {
+            for (j in 0..c) {
+                if (this[i,j] != a[i,j]) {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    public operator func !=(a: Matrix<T>): Bool {
+        return !(this == a)
+    }
 }
 
 extend Matrix<T> where T <: Real<T> {
@@ -1111,6 +1166,46 @@ public func diag<T>(a: Vector<T>): Matrix<T> where T <: Number<T> {
     return res
 }
 
+public func tri<T>(rows: Int64, cols: Int64, k!:Int64 = 0): Matrix<T> where T <: Number<T> {
+    let res = zeros<T>(rows, cols)
+    for (i in 0..rows) {
+        for (j in 0..cols) {
+            if (j - i <= k) {
+                res[i,j] = T.fromInt(1)
+            }
+        }
+    }
+    return res
+}
+
+public func tril<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: Number<T> {
+    let rows = a.getRows()
+    let cols = a.getCols()
+    let res = zeros<T>(rows, cols)
+    for (i in 0..rows) {
+        for (j in 0..cols) {
+            if (j - i <= k) {
+                res[i,j] = a[i,j]
+            }
+        }
+    }
+    return res
+}
+
+public func triu<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: Number<T> {
+    let rows = a.getRows()
+    let cols = a.getCols()
+    let res = zeros<T>(rows, cols)
+    for (i in 0..rows) {
+        for (j in 0..cols) {
+            if (j - i >= k) {
+                res[i,j] = a[i,j]
+            }
+        }
+    }
+    return res
+}
+
 public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
     if (a.getRows() != a.getCols()) {
         throw IllegalArgumentException("trace: dimension mismatch")
@@ -1380,6 +1475,40 @@ public func testMeshgrid2() {
     ]))
 }
 
+public func testTri() {
+    let X = tri<Int64>(3, 5, k: 2)
+    assertEqual(X, matrix<Int64>([
+        [1, 1, 1, 0, 0],
+        [1, 1, 1, 1, 0],
+        [1, 1, 1, 1, 1]
+    ]))
+
+    let Y = tri<Float64>(3, 5, k: -1)
+    assertApproxEqual(Y, matrix<Float64>([
+        [0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 0.0, 0.0],
+        [1.0, 1.0, 0.0, 0.0, 0.0]
+    ]))
+}
+
+public func testTril() {
+    let X = tril(matrix<Int64>([
+        [1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]
+    ]), k: -1)
+    assertEqual(X, matrix<Int64>([
+        [0, 0, 0], [4, 0, 0], [7, 8, 0], [10, 11, 12]
+    ]))
+}
+
+public func testTriu() {
+    let X = triu(matrix<Int64>([
+        [1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]
+    ]), k: -1)
+    assertEqual(X, matrix<Int64>([
+        [1, 2, 3], [4, 5, 6], [0, 8, 9], [0, 0, 12]
+    ]))
+}
+
 public func testDotProduct() {
     var a1 = vector<Int64>([1, 2, 3, 4])
     var a2 = vector<Int64>([2, 3, -1, 0])
@@ -1426,6 +1555,9 @@ public func testTensor() {
     testGeomspace()
     testMeshgrid()
     testMeshgrid2()
+    testTri()
+    testTril()
+    testTriu()
     testDotProduct()
     testNorm()
     testSort()
