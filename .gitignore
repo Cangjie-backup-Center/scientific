@@ -10,6 +10,7 @@ module-resolve.json
 
 src/thirdParty/solib
 src/thirdParty/open-blas
+src/thirdParty/cephes
 
 bin
 build
