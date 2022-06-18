@@ -1026,6 +1026,47 @@ public func apply2<T>(x: Matrix<T>, y: Matrix<T>, f: (T, T) -> T): Matrix<T> whe
     return res
 }
 
+/*
+ * Compute estimated gradient on a vector using centered differencing.
+ */
+public func gradient<T>(v: Vector<T>, spacing!: T): Vector<T> where T <: Float<T> {
+    let size = v.size()
+    let res = empty<T>(size)
+    res[0] = (v[1] - v[0]) / spacing
+    res[size-1] = (v[size-1] - v[size-2]) / spacing
+    for (i in 1..size-1) {
+        res[i] = (v[i+1] - v[i-1]) / spacing / T.fromInt(2)
+    }
+    return res
+}
+
+/*
+ * Compute estimated gradient on a matrix using centered differencing.
+ */
+public func gradient<T>(m: Matrix<T>, spacing_x!: T, spacing_y!: T): (Matrix<T>, Matrix<T>) where T <: Float<T> {
+    let r = m.getRows()
+    let c = m.getCols()
+    let dx = empty<T>(r, c)
+    for (i in 0..r) {
+        // Compute for each row
+        dx[i,0] = (m[i,1] - m[i,0]) / spacing_x
+        dx[i,c-1] = (m[i,c-1] - m[i,c-2]) / spacing_x
+        for (j in 1..c-1) {
+            dx[i,j] = (m[i,j+1] - m[i,j-1]) / spacing_x / T.fromInt(2)
+        }
+    }
+    let dy = empty<T>(r, c)
+    for (j in 0..c) {
+        // Compute for each column
+        dy[0,j] = (m[1,j] - m[0,j]) / spacing_y
+        dy[r-1,j] = (m[r-1,j] - m[r-2,j]) / spacing_y
+        for (i in 1..r-1) {
+            dy[i,j] = (m[i+1,j] - m[i-1,j]) / spacing_y / T.fromInt(2)
+        }
+    }
+    return (dx, dy)
+}
+
 public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
     let a: Array<T> = v.toArray()
     a.sort()
@@ -1491,6 +1532,29 @@ public func testMeshgrid2() {
     ]))
 }
 
+public func testGradient() {
+    let x = vector([1.0, 4.0, 9.0])
+    let dx = gradient(x, spacing: 1.0)
+    assertApproxEqual(dx, vector([3.0, 4.0, 5.0]))
+}
+
+public func testGradient2() {
+    let m = matrix([[1.0, 4.0, 9.0],
+                    [4.0, 9.0, 16.0],
+                    [9.0, 16.0, 25.0]])
+    let (dx, dy) = gradient(m, spacing_x: 1.0, spacing_y: 1.0)
+    assertApproxEqual(dx, matrix([
+        [3.0, 4.0, 5.0],
+        [5.0, 6.0, 7.0],
+        [7.0, 8.0, 9.0]
+    ]))
+    assertApproxEqual(dy, matrix([
+        [3.0, 5.0, 7.0],
+        [4.0, 6.0, 8.0],
+        [5.0, 7.0, 9.0]
+    ]))
+}
+
 public func testTri() {
     let X = tri<Int64>(3, 5, k: 2)
     assertEqual(X, matrix<Int64>([
@@ -1571,6 +1635,8 @@ public func testTensor() {
     testGeomspace()
     testMeshgrid()
     testMeshgrid2()
+    testGradient()
+    testGradient2()
     testTri()
     testTril()
     testTriu()
