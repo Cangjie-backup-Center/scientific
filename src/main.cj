@@ -72,6 +72,7 @@ import matplot.testParallelPlot
 import matplot.testWordCloud
 import matplot.testSurface
 import matplot.testSurfaceContour
+import matplot.testMesh
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -201,7 +202,8 @@ func runUnitTests() {
     // testParallelPlot()
     // testWordCloud()
     // testSurface()
-    testSurfaceContour()
+    // testSurfaceContour()
+    testMesh()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

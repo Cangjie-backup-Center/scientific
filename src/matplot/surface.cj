@@ -30,6 +30,16 @@ foreign func c_face_alpha(s: CPointer<Unit>, face_alpha: Float32): CPointer<Unit
 foreign func c_edge_color(s: CPointer<Unit>, c: CString): CPointer<Unit>
 foreign func c_edge_color_f4(s: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): CPointer<Unit>
 foreign func c_lighting(s: CPointer<Unit>, lighting: Bool): CPointer<Unit>
+foreign func c_palette_map_at_surface(s: CPointer<Unit>, b: Bool): CPointer<Unit>
+foreign func c_hidden_3d(s: CPointer<Unit>, b: Bool): CPointer<Unit>
+
+foreign func c_mesh(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+foreign func c_mesh_color(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
 
 /* Special test function */
 public func peaks(x: Float64, y: Float64): Float64 {
@@ -64,6 +74,16 @@ public class Surface {
 
     public func lighting(lighting: Bool) {
         this.ptr = unsafe { c_lighting(this.ptr, lighting) }
+        return this
+    }
+
+    public func palette_map_at_surface(b: Bool) {
+        this.ptr = unsafe { c_palette_map_at_surface(this.ptr, b) }
+        return this
+    }
+
+    public func hidden_3d(b: Bool) {
+        this.ptr = unsafe { c_hidden_3d(this.ptr, b) }
         return this
     }
 }
@@ -114,6 +134,26 @@ public func surfc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c:
     let row = x.getRows()
     let col = x.getCols()
     let handle = unsafe { c_surfc_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func mesh(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape()) {
+        throw IllegalArgumentException("surf: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_mesh(x.ptr, y.ptr, z.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func mesh(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
+        throw IllegalArgumentException("surf: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_mesh_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
     return Surface(handle)
 }
 
@@ -213,6 +253,55 @@ public func testSurfaceContour4() {
     clear()
 }
 
+public func testMesh1() {
+    let x = linspace(-8.0, 8.0, num: 40)
+    let (X, Y) = meshgrid(x, x)
+    let size = x.size()
+    let Z = empty<Float64>(size, size)
+    for (i in 0..size) {
+        for (j in 0..size) {
+            let R = sqrt(pow(X[i,j], 2.0) + pow(Y[i,j], 2.0)) + 1e-10
+            Z[i,j] = sin(R) / R
+        }
+    }
+    mesh(X, Y, Z)
+    save("./tests/imgs/mesh/mesh_1.svg", "svg")
+    clear()
+}
+
+public func testMesh2() {
+    let x = linspace(-8.0, 8.0, num: 40)
+    let (X, Y) = meshgrid(x, x)
+    let size = x.size()
+    let Z = empty<Float64>(size, size)
+    for (i in 0..size) {
+        for (j in 0..size) {
+            let R = sqrt(pow(X[i,j], 2.0) + pow(Y[i,j], 2.0)) + 1e-10
+            Z[i,j] = sin(R) / R
+        }
+    }
+    let C = apply2(X, Y, {x: Float64, y: Float64 => x * y})
+    mesh(X, Y, Z, C)
+    save("./tests/imgs/mesh/mesh_2.svg", "svg")
+    clear()
+}
+
+public func testMesh3() {
+    let x = linspace(-5.0, 5.0, num: 30)
+    let (X, Y, Z) = meshgrid(x, x, {x: Float64, y: Float64 => y * sin(x) - x * cos(y)})
+    mesh(X, Y, Z).palette_map_at_surface(true).face_alpha(0.5)
+    save("./tests/imgs/mesh/mesh_3.svg", "svg")
+    clear()
+}
+
+public func testMesh4() {
+    let x = linspace(-3.0, 3.0, num:50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    mesh(X, Y, Z).hidden_3d(false)
+    save("./tests/imgs/mesh/mesh_4.svg", "svg")
+    clear()
+}
+
 public func testSurface() {
     testSurface1()
     testSurface2()
@@ -227,4 +316,11 @@ public func testSurfaceContour() {
     testSurfaceContour2()
     testSurfaceContour3()
     testSurfaceContour4()
+}
+
+public func testMesh() {
+    testMesh1()
+    testMesh2()
+    testMesh3()
+    testMesh4()
 }

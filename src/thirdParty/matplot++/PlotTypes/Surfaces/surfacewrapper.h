@@ -29,6 +29,14 @@ class matplot::surface* c_edge_color_f4(class matplot::surface* s, float r, floa
 
 class matplot::surface* c_lighting(class matplot::surface* s, bool lighting);
 
+class matplot::surface* c_palette_map_at_surface(class matplot::surface* s, bool b);
+
+class matplot::surface* c_hidden_3d(class matplot::surface* s, bool b);
+
+class matplot::surface* c_mesh(double* X, double* Y, double* Z, size_t row, size_t col);
+
+class matplot::surface* c_mesh_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
+
 #ifdef __cplusplus
 }
 #endif
