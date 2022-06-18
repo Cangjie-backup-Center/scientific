@@ -1,0 +1,20 @@
+#ifndef _SURFACE_WRAPPER_H
+#define _SURFACE_WRAPPER_H
+
+typedef unsigned long size_t;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern std::vector<matplot::surface_handle> surface_handles;
+
+class matplot::surface* c_surf(double* X, double* Y, double* Z, size_t row, size_t col);
+
+class matplot::surface* c_surf_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

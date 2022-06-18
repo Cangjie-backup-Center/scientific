@@ -58,6 +58,9 @@ add_library(cjmat SHARED
 
     PlotTypes/DiscreteData/barwrapper.cpp
     PlotTypes/DiscreteData/barwrapper.h
+
+    PlotTypes/Surfaces/surfacewrapper.cpp
+    PlotTypes/Surfaces/surfacewrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)

@@ -70,6 +70,7 @@ import matplot.testPie
 import matplot.testHeatMap
 import matplot.testParallelPlot
 import matplot.testWordCloud
+import matplot.testSurface
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -195,9 +196,10 @@ func runUnitTests() {
     // testFunctionPlot3d()
     // testBinnedScatter()
     // testPlotMatrix()
-    testHeatMap()
+    // testHeatMap()
     // testParallelPlot()
     // testWordCloud()
+    testSurface()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
