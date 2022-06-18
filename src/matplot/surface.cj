@@ -358,6 +358,7 @@ public func fence(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c:
     return Surface(handle)
 }
 
+// TODO: still has bugs
 public func ribbon(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, width!:Float64 = 0.75): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape()) {
         throw IllegalArgumentException("waterfall: dimension mismatch")
@@ -368,6 +369,7 @@ public func ribbon(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, w
     return Surface(handle)
 }
 
+// TODO: still has bugs
 public func ribbon(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>, width!:Float64 = 0.75): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
         throw IllegalArgumentException("waterfall: dimension mismatch")
