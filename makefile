@@ -1,4 +1,4 @@
-all: rnglib ranlib pdflib cdflib besselj linpackd asa111 mt19937 utils lapack openblas
+all: rnglib ranlib pdflib cdflib besselj linpackd asa111 mt19937 utils lapack openblas cephes
 
 rnglib: src/thirdParty/rnglib/rnglib.c
 	gcc -O3 src/thirdParty/rnglib/rnglib.c -shared -fPIC -o src/thirdParty/solib/librng.so
@@ -34,3 +34,6 @@ lapack: src/thirdParty/lapack
 openblas:
 	cd src/thirdParty; git clone https://gitee.com/wxyMoscow/open-blas.git; cd open-blas; make -j4;
 	cd src/thirdParty/open-blas; cp libopenblas.so ../solib/libopenblas.so; cp libopenblas.so.0 ../solib/libopenblas.so.0;
+
+cephes:	src/thirdParty/cephes
+	cd src/thirdParty/cephes; make libmd.a; gcc *.o -fPIC -shared -o /home/xiongjing/scientific/src/thirdParty/solib/libcephes.so;rm -f *.o
