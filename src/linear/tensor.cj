@@ -1010,6 +1010,22 @@ public func meshgrid<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T):
     return (X, Y, Z)
 }
 
+public func apply2<T>(x: Matrix<T>, y: Matrix<T>, f: (T, T) -> T): Matrix<T> where T <: Number<T> {
+    if (x.shape() != y.shape()) {
+        throw IllegalArgumentException("apply2: dimension mismatch")
+    }
+
+    let row = x.getRows()
+    let col = y.getCols()
+    let res = Matrix<T>(row, col)
+    for (i in 0..row) {
+        for (j in 0..col) {
+            res[i,j] = f(x[i,j], y[i,j])
+        }
+    }
+    return res
+}
+
 public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
     let a: Array<T> = v.toArray()
     a.sort()

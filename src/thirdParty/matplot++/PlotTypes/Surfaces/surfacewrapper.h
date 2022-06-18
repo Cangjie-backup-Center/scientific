@@ -9,6 +9,8 @@ extern "C" {
 
 extern std::vector<matplot::surface_handle> surface_handles;
 
+class matplot::axis_type* c_colorbar();
+
 class matplot::surface* c_surf(double* X, double* Y, double* Z, size_t row, size_t col);
 
 class matplot::surface* c_surf_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
