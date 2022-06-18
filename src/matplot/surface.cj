@@ -4,6 +4,7 @@ from std import ffi.c.*
 
 import linear.apply2
 import linear.gradient
+import stats.summary.mean
 
 /* Surface */
 foreign func c_surf(
@@ -70,6 +71,33 @@ foreign func c_meshz(
 foreign func c_meshz_color(
     X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
     row: Int64, col: Int64): CPointer<Unit>
+    
+/* Waterfall */
+foreign func c_waterfall(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+foreign func c_waterfall_color(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+/* Fence */
+foreign func c_fence(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+foreign func c_fence_color(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
+    row: Int64, col: Int64): CPointer<Unit>
+
+/* Ribbon */
+foreign func c_ribbon(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>,
+    row: Int64, col: Int64, width: Float64): CPointer<Unit>
+
+foreign func c_ribbon_color(
+    X: CPointer<Float64>, Y: CPointer<Float64>, Z: CPointer<Float64>, C: CPointer<Float64>,
+    row: Int64, col: Int64, width: Float64): CPointer<Unit>
 
 /* Special test function */
 public func peaks(x: Float64, y: Float64): Float64 {
@@ -172,7 +200,7 @@ public func surf(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: 
 
 public func surfc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape()) {
-        throw IllegalArgumentException("surf: dimension mismatch")
+        throw IllegalArgumentException("surfc: dimension mismatch")
     }
     let row = x.getRows()
     let col = x.getCols()
@@ -182,7 +210,7 @@ public func surfc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): S
 
 public func surfc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
-        throw IllegalArgumentException("surf: dimension mismatch")
+        throw IllegalArgumentException("surfc: dimension mismatch")
     }
     let row = x.getRows()
     let col = x.getCols()
@@ -192,7 +220,7 @@ public func surfc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c:
 
 public func mesh(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape()) {
-        throw IllegalArgumentException("surf: dimension mismatch")
+        throw IllegalArgumentException("mesh: dimension mismatch")
     }
     let row = x.getRows()
     let col = x.getCols()
@@ -202,7 +230,7 @@ public func mesh(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Su
 
 public func mesh(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
-        throw IllegalArgumentException("surf: dimension mismatch")
+        throw IllegalArgumentException("mesh: dimension mismatch")
     }
     let row = x.getRows()
     let col = x.getCols()
@@ -212,7 +240,7 @@ public func mesh(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: 
 
 public func meshc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape()) {
-        throw IllegalArgumentException("surf: dimension mismatch")
+        throw IllegalArgumentException("meshc: dimension mismatch")
     }
     let row = x.getRows()
     let col = x.getCols()
@@ -222,7 +250,7 @@ public func meshc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): S
 
 public func meshc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
-        throw IllegalArgumentException("surf: dimension mismatch")
+        throw IllegalArgumentException("meshc: dimension mismatch")
     }
     let row = x.getRows()
     let col = x.getCols()
@@ -232,7 +260,7 @@ public func meshc(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c:
 
 public func meshz(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape()) {
-        throw IllegalArgumentException("surf: dimension mismatch")
+        throw IllegalArgumentException("meshz: dimension mismatch")
     }
     let row = x.getRows()
     let col = x.getCols()
@@ -242,7 +270,7 @@ public func meshz(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): S
 
 public func meshz(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
     if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
-        throw IllegalArgumentException("surf: dimension mismatch")
+        throw IllegalArgumentException("meshz: dimension mismatch")
     }
     let row = x.getRows()
     let col = x.getCols()
@@ -288,6 +316,66 @@ public func fmesh(fx: (Float64, Float64) -> Float64, fy: (Float64, Float64) -> F
     let Y = apply2(S, T, fy)
     let Z = apply2(S, T, fz)
     return mesh(X, Y, Z)
+}
+
+public func waterfall(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape()) {
+        throw IllegalArgumentException("waterfall: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_waterfall(x.ptr, y.ptr, z.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func waterfall(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
+        throw IllegalArgumentException("waterfall: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_waterfall_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func fence(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape()) {
+        throw IllegalArgumentException("fence: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_fence(x.ptr, y.ptr, z.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func fence(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Vector<Float64>): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape() || x.getRows() != c.size()) {
+        throw IllegalArgumentException("fence: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_fence_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col) }
+    return Surface(handle)
+}
+
+public func ribbon(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, width!:Float64 = 0.75): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape()) {
+        throw IllegalArgumentException("waterfall: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_ribbon(x.ptr, y.ptr, z.ptr, row, col, width) }
+    return Surface(handle)
+}
+
+public func ribbon(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>, c: Matrix<Float64>, width!:Float64 = 0.75): Surface {
+    if (x.shape() != y.shape() || x.shape() != z.shape() || x.shape() != c.shape()) {
+        throw IllegalArgumentException("waterfall: dimension mismatch")
+    }
+    let row = x.getRows()
+    let col = x.getCols()
+    let handle = unsafe { c_ribbon_color(x.ptr, y.ptr, z.ptr, c.ptr, row, col, width) }
+    return Surface(handle)
 }
 
 public func testSurface1() {
@@ -606,6 +694,98 @@ public func testFunctionMesh4() {
     clear()
 }
 
+public func testWaterfall1() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    waterfall(X, Y, Z)
+    save("./tests/imgs/waterfall/waterfall_1.svg", "svg")
+    clear()
+}
+
+public func testWaterfall2() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    let (FX, FY) = gradient(Z, spacing_x: 6.0 / 49.0, spacing_y: 6.0 / 49.0)
+    waterfall(X, Y, Z, FX)
+    colorbar()
+    save("./tests/imgs/waterfall/waterfall_2.svg", "svg")
+    clear()
+}
+
+public func testWaterfall3() {
+    let x = linspace(-5.0, 5.0, num:30)
+    let (X, Y, Z) = meshgrid(x, x, {x: Float64, y: Float64 => y * sin(x) - x * cos(y)})
+    waterfall(X, Y, Z).edge_color("b")
+    save("./tests/imgs/waterfall/waterfall_3.svg", "svg")
+    clear()
+}
+
+public func testFence1() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    fence(X, Y, Z)
+    save("./tests/imgs/fence/fence_1.svg", "svg")
+    clear()
+}
+
+public func testFence2() {
+    let x = linspace(-3.0, 3.0, num: 50)
+    let (X, Y, Z) = meshgrid(x, x, peaks)
+    let row = Z.getRows()
+    let c = vector<Float64>(row, {i => mean(Z[i])})
+    fence(X, Y, Z, c)
+    save("./tests/imgs/fence/fence_2.svg", "svg")
+    clear()
+}
+
+public func testFence3() {
+    let x = linspace(-5.0, 5.0, num:30)
+    let (X, Y, Z) = meshgrid(x, x, {x: Float64, y: Float64 => y * sin(x) - x * cos(y)})
+    fence(X, Y, Z).edge_color("b").face_alpha(0.5)
+    save("./tests/imgs/fence/fence_3.svg", "svg")
+    clear()
+}
+
+public func testRibbon1() {
+    let x = linspace(-3.0, 3.0, num:13)
+    let y = linspace(-3.0, 3.0, num:61)
+    let (X, Y, Z) = meshgrid(x, y, peaks)
+    ribbon(X, Y, Z)
+    save("./tests/imgs/ribbon/ribbon_1.svg", "svg")
+    clear()
+}
+
+public func testRibbon2() {
+    let x = linspace(-3.0, 3.0, num:13)
+    let y = linspace(-3.0, 3.0, num:61)
+    let (X, Y, Z) = meshgrid(x, y, peaks)
+    let (FX, FY) = gradient(Z, spacing_x: 6.0 / 49.0, spacing_y: 6.0 / 49.0)
+    ribbon(X, Y, Z, FX, width:1.0)
+    colorbar()
+    save("./tests/imgs/ribbon/ribbon_2.svg", "svg")
+    clear()
+}
+
+public func testRibbon3() {
+    let x = linspace(-5.0, 5.0, num:30)
+    let (X, Y, Z) = meshgrid(x, x, {x: Float64, y: Float64 => y * sin(x) - x * cos(y)})
+    ribbon(X, Y, Z).edge_color("green").face_alpha(0.5)
+    save("./tests/imgs/ribbon/ribbon_3.svg", "svg")
+    clear()
+}
+
+public func testRibbon4() {
+    let rastrigin = {x: Float64, y: Float64 =>
+        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * PI64 * x) +
+               pow(y, 2.0) - 10.0 * cos(2.0 * PI64 * y)}
+    let x = linspace(-5.0, 5.0, num:11)
+    let y = linspace(-5.0, 5.0, num:40)
+    let (X, Y, Z) = meshgrid(x, y, rastrigin)
+    ribbon(X, Y, Z).face_alpha(0.8)
+    save("./tests/imgs/ribbon/ribbon_4.svg", "svg")
+    clear()
+}
+
 public func testSurface() {
     testSurface1()
     testSurface2()
@@ -657,4 +837,23 @@ public func testFunctionMesh() {
     testFunctionMesh2()
     testFunctionMesh3()
     testFunctionMesh4()
+}
+
+public func testWaterfall() {
+    testWaterfall1()
+    testWaterfall2()
+    testWaterfall3()
+}
+
+public func testFence() {
+    testFence1()
+    testFence2()
+    testFence3()
+}
+
+public func testRibbon() {
+    testRibbon1()
+    testRibbon2()
+    testRibbon3()
+    testRibbon4()
 }

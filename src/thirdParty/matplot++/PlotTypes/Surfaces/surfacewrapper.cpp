@@ -185,6 +185,84 @@ class matplot::surface* c_meshz_color(double* X, double* Y, double* Z, double* C
     return handle.get();
 }
 
+class matplot::surface* c_waterfall(double* X, double* Y, double* Z, size_t row, size_t col) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    copy_matrix(X, row, col, &vec_x);
+    copy_matrix(Y, row, col, &vec_y);
+    copy_matrix(Z, row, col, &vec_z);
+    auto handle = waterfall(vec_x, vec_y, vec_z);
+    surface_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::surface* c_waterfall_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    vector<vector<double>> vec_c;
+    copy_matrix(X, row, col, &vec_x);
+    copy_matrix(Y, row, col, &vec_y);
+    copy_matrix(Z, row, col, &vec_z);
+    copy_matrix(C, row, col, &vec_c);
+    auto handle = waterfall(vec_x, vec_y, vec_z, vec_c);
+    surface_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::surface* c_fence(double* X, double* Y, double* Z, size_t row, size_t col) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    copy_matrix(X, row, col, &vec_x);
+    copy_matrix(Y, row, col, &vec_y);
+    copy_matrix(Z, row, col, &vec_z);
+    auto handle = fence(vec_x, vec_y, vec_z);
+    surface_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::surface* c_fence_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    vector<double> vec_c(C, C + row);
+    copy_matrix(X, row, col, &vec_x);
+    copy_matrix(Y, row, col, &vec_y);
+    copy_matrix(Z, row, col, &vec_z);
+    auto handle = fence(vec_x, vec_y, vec_z, vec_c);
+    surface_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::surface* c_ribbon(double* X, double* Y, double* Z, size_t row, size_t col, double width) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    vector<vector<double>> vec_c;
+    copy_matrix(X, row, col, &vec_x);
+    copy_matrix(Y, row, col, &vec_y);
+    copy_matrix(Z, row, col, &vec_z);
+    auto handle = ribbon(vec_x, vec_y, vec_z, vec_c, width);
+    surface_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::surface* c_ribbon_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col, double width) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    vector<vector<double>> vec_c;
+    copy_matrix(X, row, col, &vec_x);
+    copy_matrix(Y, row, col, &vec_y);
+    copy_matrix(Z, row, col, &vec_z);
+    copy_matrix(C, row, col, &vec_c);
+    auto handle = ribbon(vec_x, vec_y, vec_z, vec_c, width);
+    surface_handles.push_back(handle);
+    return handle.get();
+}
+
 #ifdef __cplusplus
 };
 #endif
