@@ -41,6 +41,18 @@ class matplot::surface* c_surf_color(double* X, double* Y, double* Z, double* C,
     return handle.get();
 }
 
+class matplot::surface* c_face_alpha(class matplot::surface* s, float face_alpha) {
+    return &s->face_alpha(face_alpha);
+}
+
+class matplot::surface* c_edge_color(class matplot::surface* s, char* c) {
+    return &s->edge_color(c);
+}
+
+class matplot::surface* c_lighting(class matplot::surface* s, bool lighting) {
+    return &s->lighting(lighting);
+}
+
 #ifdef __cplusplus
 };
 #endif

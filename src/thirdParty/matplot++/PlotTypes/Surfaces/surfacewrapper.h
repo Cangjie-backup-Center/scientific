@@ -15,6 +15,12 @@ class matplot::surface* c_surf(double* X, double* Y, double* Z, size_t row, size
 
 class matplot::surface* c_surf_color(double* X, double* Y, double* Z, double* C, size_t row, size_t col);
 
+class matplot::surface* c_face_alpha(class matplot::surface* s, float face_alpha);
+
+class matplot::surface* c_edge_color(class matplot::surface* s, char* c);
+
+class matplot::surface* c_lighting(class matplot::surface* s, bool lighting);
+
 #ifdef __cplusplus
 }
 #endif
