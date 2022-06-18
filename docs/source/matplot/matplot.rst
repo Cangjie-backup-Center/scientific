@@ -19,6 +19,7 @@ which is itself a wrapper of matplotlib in Python.
    function plot
    function plot 3d
    implicit function
+
    hist
    box plot
    scatter plot
@@ -30,13 +31,19 @@ which is itself a wrapper of matplotlib in Python.
    heatmap
    wordcloud
 
+   surface
+   surface contour
+   mesh
+   mesh contour
+   mesh curtain
+
 Coverage (plot types)
 ---------------------
 
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-Total: plot types 21/55, examples 102/320
+Total: plot types 26/55, examples 122/324
 
 Line Plots (11/11)
 ******************
@@ -145,23 +152,23 @@ PolarPlot        /8
 PlotScatter      /6
 ================ ======
 
-Surfaces (/10)
-**************
+Surfaces (5/10)
+***************
 
-================ ======
-Type             /39
-================ ======
-Fence            /3
-Fmesh            /4
-Fsurf            /8
-Mesh             /4
-Meshc            /3
-Meshz            /3
-Ribbon           /4
-Surf             /7
-Surfc            /4
-Waterfall        /3
-================ ======
+==================== ====== ==========
+Type                 20/43  Link
+==================== ====== ==========
+Surface              6/7    :doc:`surface`
+Surface with Contour 4/4    :doc:`surface contour`
+Mesh                 4/4    :doc:`mesh`
+Mesh with Contour    3/3    :doc:`mesh contour`
+Mesh with Curtain    3/3    :doc:`mesh curtain`
+Function Surface     /8
+Function Mesh        /4
+Waterfall            /3
+Fence                /3
+Ribbon               /4
+==================== ====== ==========
 
 Vector Fields (/3)
 ******************
