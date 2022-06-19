@@ -46,13 +46,15 @@ which is itself a wrapper of matplotlib in Python.
    filled contour
    function contour
 
+   imshow
+
 Coverage (plot types)
 ---------------------
 
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-**Total:** plot types 34/55, examples 170/324
+**Total:** plot types 35/55, examples 174/324
 
 Line Plots (11/11)
 ******************
@@ -61,8 +63,8 @@ Line Plots (11/11)
 Plot Type         72/72  Link
 ================= ====== ========================
 Line Plot         12/12  :doc:`line plot`
-Line Plot 3D      10/10   :doc:`line plot 3d`
-Stairs            10/10   :doc:`stairs`
+Line Plot 3D      10/10  :doc:`line plot 3d`
+Stairs            10/10  :doc:`stairs`
 Error Bars        10/10  :doc:`errorbars`
 Area              4/4    :doc:`area`
 Loglog Plot       9/9    :doc:`loglog`
@@ -137,16 +139,16 @@ Digraph          /3
 Graph            /6
 ================ ======
 
-Images (/3)
-***********
+Images (1/3)
+************
 
-================ ======
-Type             /20
-================ ======
-Image            /3
-Imagesc          /6
-Imshow           /11
-================ ======
+================ ====== ==========
+Type             4/20   Link
+================ ====== ==========
+Image Show       4/11   :doc:`imshow`
+Image Matrix     /3
+Scaled Image     /6
+================ ====== ==========
 
 Polar Plots (/5)
 ****************
