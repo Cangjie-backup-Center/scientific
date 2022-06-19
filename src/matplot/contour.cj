@@ -281,7 +281,7 @@ public func testContour8() {
 
 public func testFilledContour1() {
     print("Test filled contour 1")
-    let x = linspace(-3.0, 3.0, num: 5)
+    let x = linspace(-3.0, 3.0, num: 50)
     let (X, Y, Z) = meshgrid(x, x, peaks)
     contourf(X, Y, Z)
     save("./tests/imgs/contourf/contourf_1.svg", "svg")
@@ -384,7 +384,7 @@ public func testFunctionContour5() {
 public func testFunctionContour6() {
     let f = {x: Float64, y: Float64 =>
         erf(pow(y + 2.0, 3.0)) -
-        exp(-0.65 * pow(x - 2.0, 2.0) + pow(y - 2.0, 2.0))
+        exp(-0.65 * (pow(x - 2.0, 2.0) + pow(y - 2.0, 2.0)))
     }
     fcontour(f).filled(true).colormap_line_when_filled(true)
     save("./tests/imgs/fcontour/fcontour_6.svg", "svg")
@@ -394,7 +394,7 @@ public func testFunctionContour6() {
 public func testFunctionContour7() {
     let f = {x: Float64, y: Float64 =>
         erf(pow(y + 2.0, 3.0)) -
-        exp(-0.65 * pow(x - 2.0, 2.0) + pow(y - 2.0, 2.0))
+        exp(-0.65 * (pow(x - 2.0, 2.0) + pow(y - 2.0, 2.0)))
     }
     fcontour(f, n_levels:25).filled(true).colormap_line_when_filled(true)
     save("./tests/imgs/fcontour/fcontour_7.svg", "svg")
@@ -422,7 +422,7 @@ public func testFunctionContour10() {
         -20.0 * exp(-0.2 * sqrt(0.5 * (pow(x, 2.0) + pow(y, 2.0)))) -
         exp(0.5 * (cos(2.0 * PI64 * x) + cos(2.0 * PI64 * y))) + exp(1.0) + 20.0
     }
-    fcontour(ackley).n_levels(50).filled(true)
+    fcontour(ackley).n_levels(10).filled(true)
     save("./tests/imgs/fcontour/fcontour_10.svg", "svg")
     clear()
 }
@@ -448,12 +448,12 @@ public func testContour() {
 }
 
 public func testFilledContour() {
-    // testFilledContour1()
-    // testFilledContour2()
-    // testFilledContour3()
-    // testFilledContour4()
-    // testFilledContour5()
-    // testFilledContour6()
+    testFilledContour1()
+    testFilledContour2()
+    testFilledContour3()
+    testFilledContour4()
+    testFilledContour5()
+    testFilledContour6()
 }
 
 public func testFunctionContour() {
@@ -462,10 +462,10 @@ public func testFunctionContour() {
     testFunctionContour3()
     testFunctionContour4()
     testFunctionContour5()
-    // testFunctionContour6()
-    // testFunctionContour7()
+    testFunctionContour6()
+    testFunctionContour7()
     testFunctionContour8()
-    // testFunctionContour9()
-    // testFunctionContour10()
-    // testFunctionContour11()
+    testFunctionContour9()
+    testFunctionContour10()
+    testFunctionContour11()
 }
