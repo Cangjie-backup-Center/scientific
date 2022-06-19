@@ -36,4 +36,4 @@ openblas:
 	cd src/thirdParty/open-blas; cp libopenblas.so ../solib/libopenblas.so; cp libopenblas.so.0 ../solib/libopenblas.so.0;
 
 cephes:	src/thirdParty/cephes
-	cd src/thirdParty; git clone https://gitee.com/xiongjinggitee/cephes; cd cephes; make libmd.a; gcc *.o -fPIC -shared -o /home/xiongjing/scientific/src/thirdParty/solib/libcephes.so;rm -f *.o
+	cd src/thirdParty; git clone https://gitee.com/xiongjinggitee/cephes; cd cephes; make libmd.a; gcc *.o -fPIC -shared -o libcephes.so; cp libcephes.so ../solib/libcephes.so; rm -f *.o
