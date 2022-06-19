@@ -280,7 +280,6 @@ public func testContour8() {
 }
 
 public func testFilledContour1() {
-    print("Test filled contour 1")
     let x = linspace(-3.0, 3.0, num: 50)
     let (X, Y, Z) = meshgrid(x, x, peaks)
     contourf(X, Y, Z)
@@ -289,7 +288,6 @@ public func testFilledContour1() {
 }
 
 public func testFilledContour2() {
-    print("Test filled contour 2")
     let x = linspace(-2.0 * PI64, 2.0 * PI64, num: 50)
     let y = linspace(0.0, 4.0 * PI64, num: 50)
     let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 => sin(x) + cos(y)})
@@ -299,7 +297,6 @@ public func testFilledContour2() {
 }
 
 public func testFilledContour3() {
-    print("Test filled contour 3")
     let x = linspace(-3.0, 3.0, num: 50)
     let (X, Y, Z) = meshgrid(x, x, peaks)
     contourf(X, Y, Z, vector([2.0, 3.0])).contour_text(true)
@@ -308,7 +305,6 @@ public func testFilledContour3() {
 }
 
 public func testFilledContour4() {
-    print("Test filled contour 4")
     let x = linspace(-3.0, 3.0, num: 50)
     let (X, Y, Z) = meshgrid(x, x, peaks)
     contourf(X, Y, Z, vector([2.0]))
@@ -317,7 +313,6 @@ public func testFilledContour4() {
 }
 
 public func testFilledContour5() {
-    print("Test filled contour 5")
     let x = linspace(-3.0, 3.0, num: 50)
     let (X, Y, Z) = meshgrid(x, x, peaks)
     contourf(X, Y, Z, line_spec:"--")
@@ -326,7 +321,6 @@ public func testFilledContour5() {
 }
 
 public func testFilledContour6() {
-    print("Test filled contour 6")
     let x = linspace(-3.0, 3.0, num: 50)
     let (X, Y, Z) = meshgrid(x, x, peaks)
     contourf(X, Y, Z).line_width(3.0)

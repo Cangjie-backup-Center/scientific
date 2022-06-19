@@ -71,6 +71,34 @@ Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_5.svg
 
+6. Plot filled function contour.
+
+::
+
+    let f = {x: Float64, y: Float64 =>
+        erf(pow(y + 2.0, 3.0)) -
+        exp(-0.65 * (pow(x - 2.0, 2.0) + pow(y - 2.0, 2.0)))
+    }
+    fcontour(f).filled(true).colormap_line_when_filled(true)
+
+Result:
+
+.. image:: ../../../tests/imgs/fcontour/fcontour_6.svg
+
+7. Plot filled function contour with a custom number of levels.
+
+::
+
+    let f = {x: Float64, y: Float64 =>
+        erf(pow(y + 2.0, 3.0)) -
+        exp(-0.65 * (pow(x - 2.0, 2.0) + pow(y - 2.0, 2.0)))
+    }
+    fcontour(f, n_levels:25).filled(true).colormap_line_when_filled(true)
+
+Result:
+
+.. image:: ../../../tests/imgs/fcontour/fcontour_7.svg
+
 8. Plot function :math:`sin(x)+cos(y)` with custom levels.
 
 ::
@@ -80,3 +108,44 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_8.svg
+
+9. Plot filled function contour of the Rastrigin function.
+
+::
+
+    let rastrigin = {x: Float64, y: Float64 =>
+        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * PI64 * x) + pow(y, 2.0) -
+        10.0 * cos(2.0 * PI64 * y)
+    }
+    fcontour(rastrigin).filled(true)
+
+Result:
+
+.. image:: ../../../tests/imgs/fcontour/fcontour_9.svg
+
+10. Plot filled function contour of the Ackley function.
+
+::
+
+    let ackley = {x: Float64, y: Float64 =>
+        -20.0 * exp(-0.2 * sqrt(0.5 * (pow(x, 2.0) + pow(y, 2.0)))) -
+        exp(0.5 * (cos(2.0 * PI64 * x) + cos(2.0 * PI64 * y))) + exp(1.0) + 20.0
+    }
+    fcontour(ackley).n_levels(10).filled(true)
+
+Result:
+
+.. image:: ../../../tests/imgs/fcontour/fcontour_10.svg
+
+11. Plot filled function contour of the Rosenbrock function.
+
+::
+
+    let rosenbrock = {x: Float64, y: Float64 =>
+        100.0 * pow(y - pow(x, 2.0), 2.0) + pow(1.0 - x, 2.0)
+    }
+    fcontour(rosenbrock).n_levels(10).filled(true)
+
+Result:
+
+.. image:: ../../../tests/imgs/fcontour/fcontour_11.svg

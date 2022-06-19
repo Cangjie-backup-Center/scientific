@@ -40,8 +40,10 @@ which is itself a wrapper of matplotlib in Python.
    function mesh
    waterfall
    fence
+   ribbon
 
    contour
+   filled contour
    function contour
 
 Coverage (plot types)
@@ -50,7 +52,7 @@ Coverage (plot types)
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-Total: plot types 32/55, examples 154/324
+**Total:** plot types 34/55, examples 170/324
 
 Line Plots (11/11)
 ******************
@@ -101,15 +103,15 @@ Stem Plot        /9
 Stem Plot 3D     /11
 ================ ======
 
-Contour Plots (2/3)
+Contour Plots (3/3)
 *******************
 
 ================ ====== ============
-Type             14/25  Link
+Type             25/25  Link
 ================ ====== ============
 Contour          8/8    :doc:`contour`
-Filled Contour   /6
-Function Contour 6/11   :doc:`function contour`
+Filled Contour   6/6    :doc:`filled contour`
+Function Contour 11/11  :doc:`function contour`
 ================ ====== ============
 
 Geography (/4)
@@ -159,11 +161,11 @@ PolarPlot        /8
 PlotScatter      /6
 ================ ======
 
-Surfaces (9/10)
-***************
+Surfaces (10/10)
+****************
 
 ==================== ====== ==========
-Type                 38/43  Link
+Type                 43/43  Link
 ==================== ====== ==========
 Surface              6/7    :doc:`surface`
 Surface with Contour 4/4    :doc:`surface contour`
@@ -174,7 +176,7 @@ Function Surface     8/8    :doc:`function surface`
 Function Mesh        4/4    :doc:`function mesh`
 Waterfall            3/3    :doc:`waterfall`
 Fence                3/3    :doc:`fence`
-Ribbon               /4
+Ribbon               4/4    :doc:`ribbon`
 ==================== ====== ==========
 
 Vector Fields (/3)

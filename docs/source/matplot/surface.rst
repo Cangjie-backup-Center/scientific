@@ -84,3 +84,16 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface/surface_6.svg
+
+7. This example shows the effect of drawing a flat surface.
+
+::
+
+    let x = linspace(1.0, 10.0, num: 19)
+    let y = linspace(1.0, 20.0, num: 20)
+    let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 => 5.0})
+    surf(X, Y, Z)
+
+Result:
+
+.. image:: ../../../tests/imgs/surface/surface_7.svg
