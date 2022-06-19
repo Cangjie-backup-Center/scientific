@@ -41,13 +41,16 @@ which is itself a wrapper of matplotlib in Python.
    waterfall
    fence
 
+   contour
+   function contour
+
 Coverage (plot types)
 ---------------------
 
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-Total: plot types 30/55, examples 140/324
+Total: plot types 32/55, examples 154/324
 
 Line Plots (11/11)
 ******************
@@ -98,16 +101,16 @@ Stem Plot        /9
 Stem Plot 3D     /11
 ================ ======
 
-Contour Plots (/3)
-******************
+Contour Plots (2/3)
+*******************
 
-================ ======
-Type             /25
-================ ======
-Contour          /8
-Contourf         /6
-Contourf         /11
-================ ======
+================ ====== ============
+Type             14/25  Link
+================ ====== ============
+Contour          8/8    :doc:`contour`
+Filled Contour   /6
+Function Contour 6/11   :doc:`function contour`
+================ ====== ============
 
 Geography (/4)
 **************
