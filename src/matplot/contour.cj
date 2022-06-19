@@ -182,7 +182,7 @@ public func fcontour(
     let x = linspace(xmin, xmax)
     let y = linspace(ymin, ymax)
     let (X, Y, Z) = meshgrid(x, y, f)
-    return contour(X, Y, Z)
+    return contour(X, Y, Z, line_spec:line_spec)
 }
 
 public func fcontour(
@@ -192,7 +192,7 @@ public func fcontour(
     let x = linspace(xmin, xmax)
     let y = linspace(ymin, ymax)
     let (X, Y, Z) = meshgrid(x, y, f)
-    return contour(X, Y, Z, n_levels)
+    return contour(X, Y, Z, n_levels, line_spec:line_spec)
 }
 
 public func fcontour(
@@ -202,7 +202,7 @@ public func fcontour(
     let x = linspace(xmin, xmax)
     let y = linspace(ymin, ymax)
     let (X, Y, Z) = meshgrid(x, y, f)
-    return contour(X, Y, Z, levels)
+    return contour(X, Y, Z, levels, line_spec:line_spec)
 }
 
 public func testContour1() {
