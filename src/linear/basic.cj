@@ -2,7 +2,7 @@ package linear
 import utils.*
 
 public func orthogonal_procrustes(a: Matrix<Float64>, b: Matrix<Float64>) {
-    var (u, w, vt) = cj_dgesvd((cj_dgemm(b.transpose(), a)).transpose())
+    var (u, w, vt) = svd((cj_dgemm(b.transpose(), a)).transpose())
     let R = cj_dgemm(u, vt)
     let scale = sum(w)
     return (R, scale)

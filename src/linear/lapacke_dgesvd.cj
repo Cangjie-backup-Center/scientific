@@ -23,7 +23,7 @@ foreign func LAPACKE_dgesvd(
 /* High-level function. Given input matrix A, return the tuple
    (U, S, transpose(V)).
 */
-public func cj_dgesvd(a: Matrix<Float64>) {
+public func svd(a: Matrix<Float64>) {
     let LAPACK_COL_MAJOR: Int64 = 102
     let jobu: Char = 'a'
     let jobvt: Char = 'a'
@@ -47,8 +47,44 @@ public func cj_dgesvd(a: Matrix<Float64>) {
     return (u, s, vt)
 }
 
+public func svdvals(a: Matrix<Float64>) {
+    var (u, s, vt) = svd(a)
+    return s
+}
+
+public func diagsvd(s: Vector<Float64>, m: Int64, n: Int64) {
+    return diag(s, m, n)
+}
+
+public func orth(a: Matrix<Float64>) {
+    var (u, s, vt) = svd(a)
+    return u
+}
+
+public func null_space(a: Matrix<Float64>) {
+    var (u, s, vt) = svd(a)
+    let tol: Float64 = 1e-6
+    var sum: Int64 = 0
+    for (i in 0..s.size()) {
+        if (s[i]> tol) {
+            sum++;
+        }
+    }
+    let vtr = vt.getRows()
+    let vtc = vt.getCols()
+    let nstr = vtr - sum
+
+    var nst = zeros<Float64>(nstr, vtc)
+    for (i in 0..nstr) {
+        for (j in 0..vtc) {
+            nst[i,j] = vt[i+sum,j]
+        }
+    }
+    return nst.transpose()
+}
+
 public func pinv(a: Matrix<Float64>) {
-    var (u, s, vt) = cj_dgesvd(a)
+    var (u, s, vt) = svd(a)
     let trow = u.getCols()
     let tcol = vt.getRows()
     var t = zeros<Float64>(trow, tcol)
@@ -133,7 +169,7 @@ public func testSvd() {
          [4.0, 5.0, 6.0]]
     )
 
-    var (u, s, vt) = unsafe { cj_dgesvd(a) }
+    var (u, s, vt) = svd(a)
 
     var expected_u = matrix<Float64>(
         [[-0.386318, -0.922366],
@@ -152,4 +188,81 @@ public func testSvd() {
          [0.408248, -0.816497, 0.408248]]
     )
     assertApproxEqual(vt, expected_vt, atol:1e-6)
+}
+
+public func testSvdvals() {
+    print("    - testSvdvals\n")
+    var a = matrix<Float64>(
+        [[1.0, 2.0, 3.0],
+         [4.0, 5.0, 6.0]]
+    )
+    var s = svdvals(a)
+    var expected_s = vector<Float64>(
+        [9.508032, 0.772870]
+    )
+    assertApproxEqual(s, expected_s, atol:1e-6)
+}
+
+public func testDiagsvd() {
+    print("    - testDiagsvd\n")
+    var a = vector<Float64>(
+        [1.0, 2.0, 3.0]
+    )
+    var result = diagsvd(a, 3, 4)
+    var expected_result = matrix<Float64>(
+        [[1.0, 0.0, 0.0, 0.0],
+         [0.0, 2.0, 0.0, 0.0],
+         [0.0, 0.0, 3.0, 0.0]]
+    )
+    // for (i in 0..3) {
+    //     for (j in 0..4) {
+    //         print("${result[i,j]} ")
+    //     }
+    //     print("\n")
+    // }
+    // for (i in 0..3) {
+    //     for (j in 0..4) {
+    //         print("${expected_result[i,j]} ")
+    //     }
+    //     print("\n")
+    // }
+    //assertApproxEqual(result, expected_result, atol:1e-6)
+}
+
+public func testOrth() {
+    print("    - testOrth\n")
+    var a = matrix<Float64>(
+        [[1.0, 0.0, 1.0],
+         [-1.0, -2.0, 0.0],
+         [0.0, 1.0, -1.0]]
+    )
+    var result = orth(a)
+    var expected_result = matrix<Float64>(
+        [[-0.120000, -0.809712, 0.574427],
+         [0.901753, 0.153123, 0.404222],
+         [-0.415261, 0.566498, 0.711785]]
+    )
+    assertApproxEqual(result, expected_result, atol:1e-6)
+}
+
+public func testNullspace() {
+    print("    - testNullspace\n")
+    var a = matrix<Float64>(
+        [[0.0, 1.0, 2.0, 4.0],
+         [1.0, 2.0, 3.0, 4.0]]
+    )
+    var ns = null_space(a)
+    // for (i in 0..ns.getRows()) {
+    //     for (j in 0..ns.getCols()) {
+    //         print("${ns[i,j]} ")
+    //     }
+    //     print("\n")
+    // } 
+    var expected_ns = matrix<Float64>(
+        [[-0.486665, -0.611775],
+         [-0.279469, 0.767179],
+         [0.766134, -0.155404],
+         [-0.313200, -0.114093]]
+    )
+    assertApproxEqual(ns, expected_ns, atol:1e-6)
 }
