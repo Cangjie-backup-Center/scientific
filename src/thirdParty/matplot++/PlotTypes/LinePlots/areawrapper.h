@@ -21,8 +21,6 @@ class matplot::filled_area** c_area(double* y, size_t row, size_t col, double ba
 
 matplot::filled_area* c_face_color(matplot::filled_area* area, float r, float g, float b, float a);
 
-std::vector<std::vector<double>> p_tensor_to_vec(double* p, int row, int col);
-
 #ifdef __cplusplus
 }
 #endif

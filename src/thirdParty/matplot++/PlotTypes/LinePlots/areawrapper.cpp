@@ -2,6 +2,7 @@
 #include "../DataDistribution/scatterwrapper.h"
 #include "lineplotwrapper.h"
 #include "areawrapper.h"
+#include "../../common.h"
 
 using namespace std;
 using namespace matplot;
@@ -9,30 +10,6 @@ using namespace matplot;
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-vector<vector<double>> p_to_vec(double* p, int row, int col) {
-    vector<vector<double>> vec_y{};
-    for (int i = 0; i < row; i ++) {
-        auto p_next = p + col;
-        vector<double> temp(p, p_next);
-        vec_y.push_back(temp);
-        p = p_next;
-    }
-    return vec_y;
-}
-
-// The element in Tensor Matrix is stored by colomns.
-vector<vector<double>> p_tensor_to_vec(double* p, int row, int col) {
-    vector<vector<double>> vec_y(row, vector<double>(col, 0));
-    for(int j = 0; j < col; j ++) {
-        for (int i = 0; i < row; i ++) {
-            vec_y[i][j] = *p;
-            ++ p;
-        }
-    }
-    return vec_y;
-}
-
 class matplot::figure_type* c_gcf() {
     auto f = gcf();
     return f.get();

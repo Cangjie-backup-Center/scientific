@@ -1,7 +1,7 @@
 #include <matplot/matplot.h>
 #include "stairswrapper.h"
 #include "lineplotwrapper.h"
-#include "areawrapper.h"
+#include "../../common.h"
 
 using namespace std;
 using namespace matplot;

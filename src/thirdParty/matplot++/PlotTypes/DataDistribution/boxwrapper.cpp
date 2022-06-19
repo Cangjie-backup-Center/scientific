@@ -2,7 +2,7 @@
 #include <matplot/matplot.h>
 #include <cmath>
 #include "boxwrapper.h"
-#include "../LinePlots/areawrapper.h"
+#include "../../common.h"
 
 using namespace matplot;
 using namespace std;
