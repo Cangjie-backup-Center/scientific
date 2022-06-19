@@ -421,7 +421,7 @@ public func approxEqual<T>(a: T, b: T, atol!:Float64 = 1e-7): Bool where T <: Fl
 
 /* Test function */
 public func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
-    var res = T.fromFloat(0.0)
+    var res = T.fromInt(0)
     for (val in a) {
         res = res + power(val, T.fromFloat(0.5))
     }

@@ -8,7 +8,7 @@ public func skew<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.size()
     let m = mean(a)
     let v = variance(a)
-    var s = T.fromFloat(0.0)
+    var s = T.fromInt(0)
     var diff: T
     for(i in 0..len) {
         diff = a[i] - m
@@ -16,8 +16,8 @@ public func skew<T>(a: Vector<T>): T where T <: Float<T> {
     }
     let n = T.fromInt(len)
 
-    return power(n * (n - T.fromFloat(1.0)) / (n - T.fromFloat(2.0)), T.fromFloat(0.5)) *
-           (T.fromFloat(1.0) / n * s / power(v, T.fromFloat(1.5)))
+    return power(n * (n - T.fromInt(1)) / (n - T.fromInt(2)), T.fromFloat(0.5)) *
+           (T.fromInt(1) / n * s / power(v, T.fromFloat(1.5)))
 }
 
 /*

@@ -12,14 +12,14 @@ public func kurtosis<T>(a: Vector<T>): T where T <: Float<T> {
 
     var diff: T
     var diffsq: T
-    var s = T.fromFloat(0.0)
+    var s = T.fromInt(0)
     for (i in 0..len) {
         diff = a[i] - m
         diffsq = diff * diff
         s = s + diffsq * diffsq
     }
 
-    return (s / T.fromInt(len)) / (v * v) - T.fromFloat(3.0)
+    return (s / T.fromInt(len)) / (v * v) - T.fromInt(3)
 }
 
 // python的pandas库和stats库计算偏度与峰度的公式不同，pandas使用的样本无偏估计，

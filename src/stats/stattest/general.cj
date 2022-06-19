@@ -1,6 +1,7 @@
 package stats.stattest
 
 import stats.normal.normalCDF
+import stats.continuous.tCDF
 
 public func norm_finish(z: Float64, alternative: String) {
     var prob: Float64
@@ -12,6 +13,20 @@ public func norm_finish(z: Float64, alternative: String) {
         prob = 2.0 * (1.0 - normalCDF(abs(z)))
     } else {
         throw IllegalArgumentException("norm_finish: unknown alternative")
+    }
+    return prob
+}
+
+public func ttest_finish(df: Int64, t: Float64, alternative: String) {
+    var prob: Float64
+    if (alternative == "less") {
+        prob = tCDF(t, df)
+    } else if (alternative == "greater") {
+        prob = tCDF(-t, df)
+    } else if (alternative == "two-sided") {
+        prob = tCDF(-abs(t), df) * 2.0
+    } else {
+        throw IllegalArgumentException("ttest_finish: unknown alternative")
     }
     return prob
 }

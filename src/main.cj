@@ -42,6 +42,7 @@ import stats.summary.testKurtosis
 import stats.correlation.testPearsonR
 import stats.stattest.testChisquare
 import stats.stattest.testRanktest
+import stats.stattest.testTTest
 import stats.random.*
 import stats.continuous.betaCDF
 import numbers.testNumbers
@@ -159,6 +160,7 @@ func runUnitTests() {
     print("* Test statistical tests\n")
     testChisquare()
     testRanktest()
+    testTTest()
 
     print("* Test linear algebra\n")
     print("  + Test LAPACK functions\n")

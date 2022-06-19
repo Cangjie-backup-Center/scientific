@@ -1303,7 +1303,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
     }
     
     let n = a.dims[0]
-    var res = T.fromFloat(0.0)
+    var res = T.fromInt(0)
     for (i in 0..n) {
         res += a[i, i]
     }
