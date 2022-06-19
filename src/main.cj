@@ -85,6 +85,8 @@ import matplot.testContour
 import matplot.testFilledContour
 import matplot.testFunctionContour
 import matplot.testImageShow
+
+import matplot.testTCDF
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -240,6 +242,7 @@ func runUnitTests() {
     // testFilledContour()
     // testFunctionContour()
     // testImageShow()
+    testTCDF()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

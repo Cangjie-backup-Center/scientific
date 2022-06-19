@@ -151,3 +151,9 @@ public func testFImplicitPlot() {
     testFImplicitPlot3()
     testFImplicitPlot4()
 }
+
+public func testTCDF() {
+    fplot({x => tCDF(x, 5)})
+    save("./tests/imgs/func_plot/tcdf.svg", "svg")
+    clear()
+}
