@@ -47,6 +47,35 @@ public func svd(a: Matrix<Float64>) {
     return (u, s, vt)
 }
 
+public func svd(a: Matrix<Float64>, full_matrices: Bool) {
+    if (full_matrices == false) {
+        let LAPACK_COL_MAJOR: Int64 = 102
+        let jobu: Char = 's'
+        let jobvt: Char = 's'
+        let cjobu: UInt32 = ord(jobu)
+        let cjobvt: UInt32 = ord(jobvt)
+        var acopy = a.copy()
+        let m = acopy.getRows()
+        let n = acopy.getCols()
+        let minmn = min(m,n)
+        let lda: Int64 = m
+        var s = zeros<Float64>(minmn)
+        let ldu: Int64 = m
+        var u = zeros<Float64>(ldu,minmn)
+        let ldvt: Int64 = minmn
+        var vt = zeros<Float64>(minmn,n)
+        var superb = zeros<Float64>(minmn)
+        let info = unsafe {
+        LAPACKE_dgesvd(IntNative(LAPACK_COL_MAJOR), UInt8(cjobu), UInt8(cjobvt), IntNative(m),
+            IntNative(n), acopy.ptr, IntNative(lda), s.ptr, u.ptr, IntNative(ldu), vt.ptr,
+            IntNative(ldvt), superb.ptr)}
+        return (u, s, vt)
+    }
+    else {
+        return svd(a)
+    }
+}
+
 public func svdvals(a: Matrix<Float64>) {
     var (u, s, vt) = svd(a)
     return s
@@ -81,6 +110,25 @@ public func null_space(a: Matrix<Float64>) {
         }
     }
     return nst.transpose()
+}
+
+public func polar(a: Matrix<Float64>) {
+    var (w, s, vh) = svd(a, false)
+    var u = cj_dgemm(w, vh)
+
+    var p = cj_dgemm(mat_multiply_vec(vh.transpose(), s), vh)
+    
+    return (u, p)
+}
+
+public func mat_multiply_vec(a: Matrix<Float64>, b: Vector<Float64>) {
+    var acopy = a.copy()
+    for (i in 0..acopy.getRows()) {
+        for (j in 0..acopy.getCols()) {
+            acopy[i,j] = acopy[i,j] * b[j]
+        }
+    }
+    return acopy
 }
 
 public func pinv(a: Matrix<Float64>) {
@@ -190,6 +238,29 @@ public func testSvd() {
     assertApproxEqual(vt, expected_vt, atol:1e-6)
 }
 
+public func testSvd2() {
+    print("    - testSvd2\n")
+    var a = matrix<Float64>(
+        [[0.5, 1.0, 2.0],
+         [1.5, 3.0, 4.0]]
+    )
+    var (u, s, vt) = svd(a, false)
+    var expected_u = matrix<Float64>(
+        [[-0.397854, -0.917449],
+         [-0.917449, 0.397854]]
+    )
+    var expected_s = vector<Float64>(
+        [5.687303, 0.393168]
+    )
+    var expected_vt = matrix<Float64>(
+        [[-0.276950, -0.553901, -0.785171],
+         [0.351139, 0.702278, -0.619280]]
+    )
+    assertApproxEqual(u, expected_u, atol:1e-6)
+    assertApproxEqual(s, expected_s, atol:1e-6)
+    assertApproxEqual(vt, expected_vt, atol:1e-6)
+}
+
 public func testSvdvals() {
     print("    - testSvdvals\n")
     var a = matrix<Float64>(
@@ -252,12 +323,6 @@ public func testNullspace() {
          [1.0, 2.0, 3.0, 4.0]]
     )
     var ns = null_space(a)
-    // for (i in 0..ns.getRows()) {
-    //     for (j in 0..ns.getCols()) {
-    //         print("${ns[i,j]} ")
-    //     }
-    //     print("\n")
-    // } 
     var expected_ns = matrix<Float64>(
         [[-0.486665, -0.611775],
          [-0.279469, 0.767179],
@@ -265,4 +330,25 @@ public func testNullspace() {
          [-0.313200, -0.114093]]
     )
     assertApproxEqual(ns, expected_ns, atol:1e-6)
+}
+
+public func testPolar() {
+    print("    - testPolar\n")
+    var a = matrix<Float64>(
+        [[0.5, 1.0, 2.0],
+         [1.5, 3.0, 4.0]]
+    )
+    var (u, p) = polar(a)
+    var expected_u = matrix<Float64>(
+        [[-0.211966, -0.423932, 0.880541],
+         [0.393790, 0.787579, 0.473971]]
+    )
+    var expected_p = matrix<Float64>(
+        [[0.484701, 0.969403, 1.151226],
+         [0.969403, 1.938806, 2.302453],
+         [1.151226, 2.302453, 3.656964]]
+    )
+    assertApproxEqual(u, expected_u, atol:1e-6)
+    assertApproxEqual(p, expected_p, atol:1e-6)
+
 }
