@@ -244,6 +244,7 @@ public func clear(): Unit {
     title("")
     xlabel("")
     ylabel("")
+    colorbar(false)
     unsafe { c_clear() }
 }
 

@@ -61,8 +61,9 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public var ptr: CPointer<T> = CPointer<T>()
 
-    public init(ptr: CPointer<T>) {
+    init(ptr: CPointer<T>, size: UIntNative) {
         this.ptr = ptr
+        this.dims = [Int64(size)]
     }
 
     /*
@@ -322,6 +323,10 @@ public func vector<T>(a: Array<T>): Vector<T> where T <: Number<T> {
     return Vector<T>(a)
 }
 
+public func vector<T>(ptr: CPointer<T>, size: Int64): Vector<T> where T <: Number<T> {
+    return Vector<T>(ptr, UIntNative(size))
+}
+
 extend Vector<T> <: ToString where T <: Real<T> & ToString {
     public func toString(): String {
         let builder = StringBuilder()
@@ -419,6 +424,11 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = [rows, cols]
         this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+    }
+
+    init(ptr: CPointer<T>, rows: UIntNative, cols: UIntNative) {
+        this.ptr = ptr
+        this.dims = [Int64(rows), Int64(cols)]
     }
 
     /*
@@ -694,6 +704,10 @@ public func matrix<T>(a: Array<Array<T>>): Matrix<T> where T <: Number<T> {
     return Matrix<T>(a)
 }
 
+public func matrix<T>(ptr: CPointer<T>, rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
+    return Matrix<T>(ptr, UIntNative(rows), UIntNative(cols))
+}
+
 extend Matrix<T> <: ToString where T <: Real<T> & ToString {
     public func toString(): String {
         let builder = StringBuilder()
@@ -765,6 +779,11 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         this.dims = dims
         let size = this.size()
         this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
+    }
+
+    init(ptr: CPointer<T>, dims: Array<UIntNative>) {
+        this.ptr = ptr
+        this.dims = Array<Int64>(dims.size(), {i => Int64(dims[i])})
     }
 
     init(dims: Array<Int64>, x: T) {
@@ -911,6 +930,10 @@ public func tensor<T>(dims: Array<Int64>, x: T): Tensor<T> where T <: Number<T> 
 
 public func tensor<T>(dims: Array<Int64>, f: (Array<Int64>) -> T): Tensor<T> where T <: Number<T> {
     return Tensor<T>(dims, f)
+}
+
+public func tensor<T>(ptr: CPointer<T>, dims: Array<Int64>): Tensor<T> where T <: Number<T> {
+    return Tensor<T>(ptr, Array<UIntNative>(dims.size(), {i => UIntNative(dims[i])}))
 }
 
 extend Tensor<T> where T <: Real<T> {

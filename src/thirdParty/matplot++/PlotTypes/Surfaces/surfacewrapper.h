@@ -9,7 +9,7 @@ extern "C" {
 
 extern std::vector<matplot::surface_handle> surface_handles;
 
-class matplot::axis_type* c_colorbar();
+class matplot::axis_type* c_colorbar(bool b);
 
 void c_colormap(float r, float g, float b);
 

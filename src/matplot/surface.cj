@@ -25,7 +25,7 @@ foreign func c_surfc_color(
     row: Int64, col: Int64): CPointer<Unit>
 
 /* Returns pointer to AxisType */
-foreign func c_colorbar(): CPointer<Unit>
+foreign func c_colorbar(b: Bool): CPointer<Unit>
 
 /* Set color map */
 foreign func c_colormap(r: Float32, g: Float32, b: Float32): Unit
@@ -169,9 +169,13 @@ public class Surface {
     }
 }
 
-public func colorbar(): AxisType {
-    let handle = unsafe { c_colorbar() }
+public func colorbar(b: Bool): AxisType {
+    let handle = unsafe { c_colorbar(b) }
     return AxisType(handle)
+}
+
+public func colorbar(): AxisType {
+    return colorbar(true)
 }
 
 public func colormap(r: Float32, g: Float32, b: Float32): Unit {
