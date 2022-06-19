@@ -11,6 +11,7 @@ extern "C" {
 
 std::vector<matplot::contours_handle> contours_handles;
 
+/* Contours */
 class matplot::contours* c_contour(double* x, double* y, double* z, size_t row, size_t col, char* line_spec) {
     vector<vector<double>> vec_x;
     vector<vector<double>> vec_y;
@@ -55,6 +56,52 @@ class matplot::contours* c_contour_levels(
     return handle.get();
 }
 
+/* Filled contours */
+class matplot::contours* c_contourf(double* x, double* y, double* z, size_t row, size_t col, char* line_spec) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    copy_matrix(x, row, col, &vec_x);
+    copy_matrix(y, row, col, &vec_y);
+    copy_matrix(z, row, col, &vec_z);
+    string_view str_line_spec(line_spec);
+    auto handle = contourf(vec_x, vec_y, vec_z, str_line_spec);
+    contours_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::contours* c_contourf_nlevels(
+    double* x, double* y, double* z, size_t row, size_t col,
+    size_t n_levels, char* line_spec) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    copy_matrix(x, row, col, &vec_x);
+    copy_matrix(y, row, col, &vec_y);
+    copy_matrix(z, row, col, &vec_z);
+    string_view str_line_spec(line_spec);
+    auto handle = contourf(vec_x, vec_y, vec_z, n_levels, str_line_spec);
+    contours_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::contours* c_contourf_levels(
+    double* x, double* y, double* z, size_t row, size_t col,
+    double* levels, size_t n_levels, char* line_spec) {
+    vector<vector<double>> vec_x;
+    vector<vector<double>> vec_y;
+    vector<vector<double>> vec_z;
+    copy_matrix(x, row, col, &vec_x);
+    copy_matrix(y, row, col, &vec_y);
+    copy_matrix(z, row, col, &vec_z);
+    vector<double> vec_levels(levels, levels + n_levels);
+    string_view str_line_spec(line_spec);
+    auto handle = contourf(vec_x, vec_y, vec_z, vec_levels, str_line_spec, n_levels);
+    contours_handles.push_back(handle);
+    return handle.get();
+}
+
+/* Other functions on contour objects */
 class matplot::contours* c_contour_text(class matplot::contours* contour, bool b) {
     return &contour->contour_text(b);
 }

@@ -81,6 +81,7 @@ import matplot.testWaterfall
 import matplot.testFence
 import matplot.testRibbon
 import matplot.testContour
+import matplot.testFilledContour
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -225,7 +226,8 @@ func runUnitTests() {
     // testWaterfall()
     // testFence()
     // testRibbon()
-    testContour()
+    // testContour()
+    // testFilledContour()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
