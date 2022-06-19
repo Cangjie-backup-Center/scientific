@@ -80,6 +80,7 @@ public func testT() {
     assertApproxEqual(tPDF(1.0, 2, loc: 1.0, scale: 2.0),    0.1767766952966369,  atol:1e-10)
     assertApproxEqual(tCDF(1.0, 2, loc: 1.0, scale: 2.0),    0.5,                 atol:1e-10)
     assertApproxEqual(tCDF(1.5, 2, loc: 1.0, scale: 2.0),    0.5870388279778489,  atol:1e-10)
+    print("tCDF(-2.236068, 5) = ${tCDF(-2.236068, 5)}\n")  // this result appears wrong
     assertApproxEqual(tMean(4, loc: 3.0, scale: 2.0),        3.0,                 atol:1e-10)
     assertApproxEqual(tVar(4, loc: 3.0, scale: 2.0),         8.0,                 atol:1e-10)
 }

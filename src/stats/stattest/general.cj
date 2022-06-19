@@ -19,6 +19,9 @@ public func norm_finish(z: Float64, alternative: String) {
 
 public func ttest_finish(df: Int64, t: Float64, alternative: String) {
     var prob: Float64
+    print("df = ${df}\n")
+    print("t = ${t}\n")
+    print("alternative = ${alternative}\n")
     if (alternative == "less") {
         prob = tCDF(t, df)
     } else if (alternative == "greater") {
@@ -28,5 +31,6 @@ public func ttest_finish(df: Int64, t: Float64, alternative: String) {
     } else {
         throw IllegalArgumentException("ttest_finish: unknown alternative")
     }
+    print("prob = ${prob}\n")
     return prob
 }
