@@ -22,9 +22,9 @@ Coverage
 
 The following tables show coverage with respect to ``scipy.stat`` library.
 
-Total: 59/218 (target: 80 by June, 130 by September)
+Total: 64/218 (target: 80 by June, 130 by September)
 
-Continuous distributions (28/102)
+Continuous distributions (29/102)
 *********************************
 
 ====================== ===============================
@@ -56,6 +56,7 @@ laplace                :doc:`continuous/laplace`
 lognorm                :doc:`continuous/lognormal`
 norm                   :doc:`normal`
 rayleigh               :doc:`continuous/rayleigh`
+t                      :doc:`continuous/t`
 truncnorm              :doc:`normal`
 uniform                :doc:`continuous/uniform`
 ====================== ===============================
@@ -180,16 +181,16 @@ theilslopes
 multiscale_graphcorr
 ======================== ===============
 
-Statistical tests (9/38)
-************************
+Statistical tests (13/38)
+*************************
 
 ======================== ===============
 Python Function          Link
 ======================== ===============
-ttest_1samp
-ttest_ind
-ttest_ind_from_stats
-ttest_rel
+ttest_1samp              :ref:`ttest_1samp <ttest_1samp>`
+ttest_ind                :ref:`ttest_ind <ttest_ind>`
+ttest_ind_from_stats     :ref:`ttest_ind_from_stats <ttest_ind_from_stats>`
+ttest_rel                :ref:`ttest_rel <ttest_rel>`
 chisquare                :ref:`chisquare <chisquare>`
 cramervonmises
 cramervonmises_2samp

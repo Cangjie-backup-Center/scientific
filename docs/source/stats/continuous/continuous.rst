@@ -30,4 +30,5 @@ Continuous distributions
    laplace
    lognormal
    rayleigh
+   t
    uniform

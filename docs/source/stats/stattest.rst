@@ -9,6 +9,10 @@ Methods
 ================================================= ===========
 Method                                            Description
 ================================================= ===========
+ttest_1samp_ (a, popmean[, alternative])          T-test on one sample
+ttest_ind_from_stats_ (...)                       T-test from descriptive statistics
+ttest_ind_ (a, b[, equal_var, alternative])       T-test on two independent samples
+ttest_rel_ (a, b[, alternative])                  T-test on two related samples
 chisquare_ (f_obs[, f_exp, ddof]                  Chi-square test
 power_divergence_ (f_obs[, f_exp, ddof, method])  Cressie-Read power divergence test
 rankdata_ (a[, method])                           Compute rank in data
@@ -22,6 +26,63 @@ mannwhitneyu_ (x, y[, alternative, continuity])   Mann-Whitney U rank test
 
 Description
 -----------
+
+.. _ttest_1samp:
+
+.. function:: ttest_1samp(a, popmean[, alternative])
+
+    :module: stats.stattest
+    :param T: type parameter, implements Float
+    :param a: Vector<T>, sample to be analyzed
+    :param popmean: T, hypothesis mean
+    :param alternative: String, one of "two-sided" (default), "greater" or "less"
+    :return: (Float64, Float64)
+
+    Compute T-test on one sample.
+
+.. _ttest_ind_from_stats:
+
+.. function:: ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2[, equal_var, alternative])
+
+    :module: stats.stattest
+    :param mean1: Float64, mean of first sample
+    :param std1: Float64, standard deviation of first sample
+    :param nobs1: Int64, number of observation of first sample
+    :param mean2: Float64, mean of second sample
+    :param std2: Float64, standard deviation of second sample
+    :param nobs2: Int64, number of observation of second sample
+    :param equal_var: Bool, whether variances of two samples are assumed to be equal
+    :param alternative: String, one of "two-sided" (default), "greater" or "less"
+    :return: (Float64, Float64)
+
+    Compute T-test from descriptive statistics.
+
+.. _ttest_ind:
+
+.. function:: ttest_ind(a, b[, equal_var, alternative])
+
+    :module: stats.stattest
+    :param T: type parameter, implements Float
+    :param a: Vector<T>, first sample
+    :param b: Vector<T>, second sample
+    :param equal_var: Bool, whether variances of two samples are assumed to be equal
+    :param alternative: String, one of "two-sided" (default), "greater" or "less"
+    :return: (Float64, Float64)
+
+    Compute T-test from two independent samples.
+
+.. _ttest_rel:
+
+.. function:: ttest_rel(a, b[, alternative])
+
+    :module: stats.stattest
+    :param T: type parameter, implements Float
+    :param a: Vector<T>, first sample
+    :param b: Vector<T>, second sample
+    :param alternative: String, one of "two-sided" (default), "greater" or "less"
+    :return: (Float64, Float64)
+
+    Compute T-test from two related samples.
 
 .. _chisquare:
 
