@@ -235,7 +235,7 @@ func runUnitTests() {
     // testContour()
     // testFilledContour()
     // testFunctionContour()
-    testImageShow()
+    // testImageShow()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

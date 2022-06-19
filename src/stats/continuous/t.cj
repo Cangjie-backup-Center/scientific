@@ -5,6 +5,7 @@ from std import unittest.testmacro.*
 
 import numbers.assertApproxEqual
 
+foreign func stdtr(k: Int32, t: Float64): Float64
 
 /*
  * Log of Probability density function
@@ -40,8 +41,12 @@ public func tPDF(x: Float64, df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1
     }
 
     return exp(tLogPDF(x, df, loc: loc, scale: scale))
-}     
+}
 
+public func tCDF(x: Float64, df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+    let y = (x - loc) / scale
+    return unsafe { stdtr(Int32(df), y) }
+}
 
 /*
  * Mean of the distribution.
@@ -71,9 +76,10 @@ public func tVar(df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64
 
 public func testT() {
     print("    - testStudent's t\n")
-    assertApproxEqual(tLogPDF(1.0, 2, loc: 1.0, scale: 2.0), -1.732867951399863,   atol:1e-6)
-    assertApproxEqual(tPDF(1.0, 2, loc: 1.0, scale: 2.0),    0.1767766952966369,  atol:1e-6)
-    assertApproxEqual(tMean(4, loc: 3.0, scale: 2.0),        3.0,                 atol:1e-6)
-    assertApproxEqual(tVar(4, loc: 3.0, scale: 2.0),         8.0,                 atol:1e-6)
-
+    assertApproxEqual(tLogPDF(1.0, 2, loc: 1.0, scale: 2.0), -1.732867951399863,  atol:1e-10)
+    assertApproxEqual(tPDF(1.0, 2, loc: 1.0, scale: 2.0),    0.1767766952966369,  atol:1e-10)
+    assertApproxEqual(tCDF(1.0, 2, loc: 1.0, scale: 2.0),    0.5,                 atol:1e-10)
+    assertApproxEqual(tCDF(1.5, 2, loc: 1.0, scale: 2.0),    0.5870388279778489,  atol:1e-10)
+    assertApproxEqual(tMean(4, loc: 3.0, scale: 2.0),        3.0,                 atol:1e-10)
+    assertApproxEqual(tVar(4, loc: 3.0, scale: 2.0),         8.0,                 atol:1e-10)
 }

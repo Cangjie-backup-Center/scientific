@@ -95,8 +95,8 @@ public func testImageShow4() {
 }
 
 public func testImageShow() {
-    // testImageShow1()
-    // testImageShow2()
-    // testImageShow3()
+    testImageShow1()
+    testImageShow2()
+    testImageShow3()
     testImageShow4()
 }
