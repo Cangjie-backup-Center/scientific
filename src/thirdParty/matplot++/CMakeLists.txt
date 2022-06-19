@@ -64,6 +64,9 @@ add_library(cjmat SHARED
 
     PlotTypes/Contour/contourwrapper.cpp
     PlotTypes/Contour/contourwrapper.h
+
+    PlotTypes/Images/imagewrapper.cpp
+    PlotTypes/Images/imagewrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)

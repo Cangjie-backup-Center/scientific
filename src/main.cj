@@ -83,6 +83,7 @@ import matplot.testRibbon
 import matplot.testContour
 import matplot.testFilledContour
 import matplot.testFunctionContour
+import matplot.testImageShow
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -217,7 +218,7 @@ func runUnitTests() {
     // testHeatMap()
     // testParallelPlot()
     // testWordCloud()
-    testSurface()
+    // testSurface()
     // testSurfaceContour()
     // testMesh()
     // testMeshContour()
@@ -230,6 +231,7 @@ func runUnitTests() {
     // testContour()
     // testFilledContour()
     // testFunctionContour()
+    testImageShow()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
