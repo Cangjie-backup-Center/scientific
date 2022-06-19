@@ -437,6 +437,15 @@ public func testSurface6() {
     clear()
 }
 
+public func testSurface7() {
+    let x = linspace(1.0, 10.0, num: 19)
+    let y = linspace(1.0, 20.0, num: 20)
+    let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 => 5.0})
+    surf(X, Y, Z)
+    save("./tests/imgs/surface/surface_7.svg", "svg")
+    clear()
+}
+
 public func testSurfaceContour1() {
     let x = linspace(-5.0, 5.0, num: 70)
     let y = linspace(-5.0, 5.0, num: 70)
@@ -795,6 +804,7 @@ public func testSurface() {
     testSurface4()
     testSurface5()
     testSurface6()
+    testSurface7()
 }
 
 public func testSurfaceContour() {
