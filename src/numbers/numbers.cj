@@ -39,7 +39,13 @@ public func abs<T>(a: T): T where T <: Real<T> {
 public interface Integer<T> <: Real<T> {
 }
 
-extend Int8 <: Integer<Int8> {
+public interface UnsignedInteger<T> <: Integer<T> {
+}
+
+public interface SignedInteger<T> <: Integer<T> {
+}
+
+extend Int8 <: SignedInteger<Int8> {
     public static func fromInt(n: Int64): Int8 {
         return Int8(n)
     }
@@ -61,7 +67,7 @@ extend Int8 <: Integer<Int8> {
     }
 }
 
-extend Int16 <: Integer<Int16> {
+extend Int16 <: SignedInteger<Int16> {
     public static func fromInt(n:Int64): Int16 {
         return Int16(n)
     }
@@ -83,59 +89,147 @@ extend Int16 <: Integer<Int16> {
     }
 }
 
-extend Int32 <: Integer<Int32> {
-  public static func fromInt(n:Int64): Int32 {
-    return Int32(n)
-  }
+extend Int32 <: SignedInteger<Int32> {
+    public static func fromInt(n:Int64): Int32 {
+        return Int32(n)
+    }
 
-  public func toFloat64(): Float64 {
-    return Float64(this)
-  }
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
 
-  public static func getSize(): UInt64 {
-    return 4
-  }
+    public static func getSize(): UInt64 {
+        return 4
+    }
 
-  public static func getType(): String {
-    return "Int32"
-  }
+    public static func getType(): String {
+        return "Int32"
+    }
 
-  public static func abs(n: Int32): Int32 {
-    return mabs(n)
-  }
+    public static func abs(n: Int32): Int32 {
+        return mabs(n)
+    }
 }
 
-extend Int64 <: Integer<Int64> {
-  public static func fromInt(n:Int64): Int64 {
-    return n
-  }
+extend Int64 <: SignedInteger<Int64> {
+    public static func fromInt(n:Int64): Int64 {
+        return n
+    }
 
-  public func toFloat64(): Float64 {
-    return Float64(this)
-  }
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
 
-  public static func getSize(): UInt64 {
-    return 8
-  }
+    public static func getSize(): UInt64 {
+        return 8
+    }
 
-  public static func getType(): String {
-    return "Int64"
-  }
+    public static func getType(): String {
+        return "Int64"
+    }
 
-  public static func abs(n: Int64): Int64 {
-    return mabs(n)
-  }
+    public static func abs(n: Int64): Int64 {
+        return mabs(n)
+    }
+}
+
+extend UInt8 <: UnsignedInteger<UInt8> {
+    public static func fromInt(n: Int64): UInt8 {
+        return UInt8(n)
+    }
+
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
+
+    public static func getSize(): UInt64 {
+        return 1
+    }
+
+    public static func getType(): String {
+        return "UInt8"
+    }
+
+    public static func abs(n: UInt8): UInt8 {
+        return n
+    }
+}
+
+extend UInt16 <: UnsignedInteger<UInt16> {
+    public static func fromInt(n:Int64): UInt16 {
+        return UInt16(n)
+    }
+
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
+
+    public static func getSize(): UInt64 {
+        return 2
+    }
+
+    public static func getType(): String {
+        return "UInt16"
+    }
+
+    public static func abs(n: UInt16): UInt16 {
+        return n
+    }
+}
+
+extend UInt32 <: UnsignedInteger<UInt32> {
+    public static func fromInt(n:Int64): UInt32 {
+        return UInt32(n)
+    }
+
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
+
+    public static func getSize(): UInt64 {
+        return 4
+    }
+
+    public static func getType(): String {
+        return "UInt32"
+    }
+
+    public static func abs(n: UInt32): UInt32 {
+        return n
+    }
+}
+
+extend UInt64 <: SignedInteger<UInt64> {
+    public static func fromInt(n:Int64): UInt64 {
+        return UInt64(n)
+    }
+
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
+
+    public static func getSize(): UInt64 {
+        return 8
+    }
+
+    public static func getType(): String {
+        return "UInt64"
+    }
+
+    public static func abs(n: UInt64): UInt64 {
+        return n
+    }
 }
 
 public interface Float<T> <: Real<T> {
-  static func fromFloat(a: Float64): T
-  static func sqrt(n: T): T
-  static func power(base: T, exponent: T): T
-  static func log(a: T): T
-  static func log2(a: T): T
-  static func log10(a: T): T
-  static func exp(a: T): T
-  operator func /(right: T): T
+    static func fromFloat(a: Float64): T
+    static func sqrt(n: T): T
+    static func power(base: T, exponent: T): T
+    static func log(a: T): T
+    static func log2(a: T): T
+    static func log10(a: T): T
+    static func exp(a: T): T
+    operator func /(right: T): T
 }
 
 public func sqrt<T>(a: T): T where T <: Float<T> {
