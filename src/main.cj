@@ -82,6 +82,7 @@ import matplot.testFence
 import matplot.testRibbon
 import matplot.testContour
 import matplot.testFilledContour
+import matplot.testFunctionContour
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -228,6 +229,7 @@ func runUnitTests() {
     // testRibbon()
     // testContour()
     // testFilledContour()
+    testFunctionContour()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

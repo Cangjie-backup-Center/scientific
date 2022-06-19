@@ -36,9 +36,14 @@ class matplot::contours* c_contourf_levels(
 /* Other functions on contour objects */
 class matplot::contours* c_contour_text(class matplot::contours* contour, bool b);
 class matplot::contours* c_contour_line_width(class matplot::contours* contour, float width);
+class matplot::contours* c_contour_line_style(class matplot::contours* contour, char* style);
 class matplot::contours* c_contour_font_size(class matplot::contours* contour, float font_size);
 class matplot::contours* c_contour_font_color(class matplot::contours* contour, char* color);
 class matplot::contours* c_contour_font_weight(class matplot::contours* contour, char* weight);
+class matplot::contours* c_contour_set_levels(class matplot::contours* contour, double* levels, size_t n_levels);
+class matplot::contours* c_contour_set_nlevels(class matplot::contours* contour, size_t n_levels);
+class matplot::contours* c_contour_filled(class matplot::contours* contour, bool filled);
+class matplot::contours* c_contour_colormap_line_when_filled(class matplot::contours* contour, bool b);
 
 #ifdef __cplusplus
 }
