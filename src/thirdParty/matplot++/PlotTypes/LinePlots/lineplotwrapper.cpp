@@ -35,12 +35,9 @@ class matplot::line* c_plot(double* x, size_t x_len, double* y, size_t y_len, ch
 }
 
 class matplot::line* c_fimplicit(double* x, double* y, double* z, size_t row, size_t col, char* line_spec) {
-    vector<vector<double>> vec_x;
-    vector<vector<double>> vec_y;
-    vector<vector<double>> vec_z;
-    copy_matrix(x, row, col, &vec_x);
-    copy_matrix(y, row, col, &vec_y);
-    copy_matrix(z, row, col, &vec_z);
+    vector<vector<double>> vec_x = p_tensor_to_vec(x, row, col);
+    vector<vector<double>> vec_y = p_tensor_to_vec(y, row, col);
+    vector<vector<double>> vec_z = p_tensor_to_vec(z, row, col);
     auto c = contourc(vec_x, vec_y, vec_z, vector<double>{0.});
     if (!c.empty()) {
         auto handle = plot(c[0].first, c[0].second, line_spec);

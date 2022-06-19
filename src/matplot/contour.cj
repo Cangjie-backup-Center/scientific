@@ -448,12 +448,12 @@ public func testContour() {
 }
 
 public func testFilledContour() {
-    testFilledContour1()
-    testFilledContour2()
-    testFilledContour3()
-    testFilledContour4()
-    testFilledContour5()
-    testFilledContour6()
+    // testFilledContour1()
+    // testFilledContour2()
+    // testFilledContour3()
+    // testFilledContour4()
+    // testFilledContour5()
+    // testFilledContour6()
 }
 
 public func testFunctionContour() {

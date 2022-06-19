@@ -6,13 +6,6 @@ using namespace std;
 extern "C" {
 #endif
 
-void copy_matrix(double* x, size_t row, size_t col, std::vector<std::vector<double>> *a) {
-    for (size_t i = 0; i < row; i++) {
-        vector<double> row_x(x + i * col, x + (i + 1) * col);
-        a->push_back(row_x);
-    }
-}
-
 // The element in Tensor Matrix is stored by colomns.
 vector<vector<double>> p_tensor_to_vec(double* p, int row, int col) {
     vector<vector<double>> vec_y(row, vector<double>(col, 0));
