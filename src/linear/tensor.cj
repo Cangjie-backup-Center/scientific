@@ -1246,6 +1246,17 @@ public func diag<T>(a: Vector<T>): Matrix<T> where T <: Number<T> {
     return res
 }
 
+public func diag<T>(a: Vector<T>, m: Int64, n: Int64): Matrix<T> where T <: Number<T> {
+    let n = a.size()
+    let res = zeros<T>(m, n)
+    for (i in 0..m) {
+        for (j in 0..n) {
+            res[i,i] = a[i]
+        }   
+    }
+    return res
+}
+
 public func tri<T>(rows: Int64, cols: Int64, k!:Int64 = 0): Matrix<T> where T <: Number<T> {
     let res = zeros<T>(rows, cols)
     for (i in 0..rows) {
