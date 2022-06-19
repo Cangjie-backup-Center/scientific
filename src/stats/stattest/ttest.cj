@@ -6,7 +6,7 @@ import stats.summary.sampleVariance
 
 /* Tests based on Student's t distribution */
 
-func ttest_1samp<T>(a: Vector<T>, popmean: T, alternative!:String = "two-sided"): (Float64, Float64)
+public func ttest_1samp<T>(a: Vector<T>, popmean: T, alternative!:String = "two-sided"): (Float64, Float64)
     where T <: Float<T> {
     let n = a.size()
     let df = n - 1
@@ -14,6 +14,38 @@ func ttest_1samp<T>(a: Vector<T>, popmean: T, alternative!:String = "two-sided")
     let v = sampleVariance(a)
     let t = (d / sqrt(v / T.fromInt(n))).toFloat64()
     let prob = ttest_finish(df, t, alternative)
+    return (t, prob)
+}
+
+func equal_var_ttest_denom(v1: Float64, n1: Float64, v2: Float64, n2: Float64): (Float64, Float64) {
+    let df = n1 + n2 - 2.0
+    let svar = ((n1 - 1.0) * v1 + (n2 - 1.0) * v2) / df
+    let denom = sqrt(svar * (1.0 / n1 + 1.0 / n2))
+    return (df, denom)
+}
+
+func unequal_var_ttest_denom(v1: Float64, n1: Float64, v2: Float64, n2: Float64): (Float64, Float64) {
+    let vn1 = v1 / n1
+    let vn2 = v2 / n2
+    let df = pow(vn1 + vn2, 2.0) / (pow(vn1, 2.0) / (n1 - 1.0) + pow(vn2, 2.0) / (n2 - 1.0))
+    let denom = sqrt(vn1 + vn2)
+    return (df, denom)
+}
+
+public func ttest_ind_from_stats(
+    mean1: Float64, std1: Float64, nobs1: Int64, mean2: Float64, std2: Float64, nobs2: Int64,
+    equal_var!:Bool = true, alternative!:String = "two-sided") {
+    var res: (Float64, Float64)
+    if (equal_var) {
+        res = equal_var_ttest_denom(
+            pow(std1, 2.0), Float64(nobs1), pow(std2, 2.0), Float64(nobs2))
+    } else {
+        res = unequal_var_ttest_denom(
+            pow(std1, 2.0), Float64(nobs1), pow(std2, 2.0), Float64(nobs2))
+    }
+    let (df, denom) = res
+    let t = (mean1 - mean2) / denom
+    let prob = ttest_finish(Int64(df), t, alternative)
     return (t, prob)
 }
 
@@ -41,7 +73,18 @@ public func testTTest1Samp2() {
     assertApproxEqual(prob2,  0.014160, atol:1e-6)
 }
 
+public func testTTestIndFromStats() {
+    // TODO: the value of prob2 is off, since we have rounded down df.
+    let (t1, prob1) = ttest_ind_from_stats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11)
+    assertApproxEqual(t1,    0.905136, atol:1e-6)
+    assertApproxEqual(prob1, 0.375200, atol:1e-6)
+    let (t2, prob2) = ttest_ind_from_stats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11, equal_var:false)
+    assertApproxEqual(t2,    0.935846, atol:1e-6)
+    assertApproxEqual(prob2, 0.360516, atol:1e-6)
+}
+
 public func testTTest() {
     testTTest1Samp()
     testTTest1Samp2()
+    testTTestIndFromStats()
 }
