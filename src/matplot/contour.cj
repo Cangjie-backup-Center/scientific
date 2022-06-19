@@ -343,10 +343,10 @@ public func testFunctionContour1() {
 
 public func testFunctionContour2() {
     fcontour({x, y => erf(x) + cos(y)}, xmin:-5.0, xmax:0.0, ymin:-5.0, ymax:5.0,
-             levels: linspace(-2.0, 2.0, num: 5))
+             levels: linspace(-2.0, 2.0, num: 9))
     hold(true)
     fcontour({x, y => sin(x) + cos(y)}, xmin:0.0, xmax:5.0, ymin:-5.0, ymax:5.0,
-             levels: linspace(-2.0, 2.0, num: 5))
+             levels: linspace(-2.0, 2.0, num: 9))
     hold(false)
     axis(-5.0, 5.0, -5.0, 5.0)
     grid(true)
