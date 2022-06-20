@@ -50,7 +50,10 @@ norm(a, norm)                    Norm of a matrix
 lstsq_ (A, b[, cond])            Least-squares solution
 pinv_ (A)                        Moore-Penrose pseudoinverse
 kron(a, b)                       Kronecker product
+orthogonal_procrustes_ (A, B)    Solution to the orthogonal Procrustes problem
 subspace_angles_ (A, B)          Subspace angles
+bandwidth_ (A)                   Lower and upper bandwidth
+issymmetric_ (A[, atol])         Check symmetric condition
 ================================ ============
 
 Eigenvalue Problems
@@ -461,6 +464,52 @@ Description
         )
         let pinvA = pinv(A)
 
+.. _orthogonal_procrustes:
+
+.. function:: orthogonal_procrustes(A, B)
+
+    :param A: Matrix<Float64>
+    :param B: Matrix<Float64>
+    :return: (Matrix<Float64>, Float64)
+
+    Compute the solution to the orthogonal Procrustes problem.
+
+    Find the orthogonal matrix :math:`R` that minimizes the Frobenius norm
+    of :math:`AR-B`. Let :math:`A^TB=USV^T` be the singular value decomposition
+    of :math:`A^TB`. Then :math:`R=UV^T`. The returned scale is the sum of
+    singular values in :math:`S`.
+
+    Example:
+
+    1. The following problem has an exact solution. Consider two matrices as follows:
+
+    .. math::
+
+        A = \begin{bmatrix} 2 & 0 & 1 \\ -2 & 0 & 0 \end{bmatrix}
+
+        B = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 0 & -2 \end{bmatrix}
+
+    Then :math:`A` can be transformed to :math:`B` by swapping the first and third
+    coordinates. This can be verified as follows:
+
+    ::
+
+        var a = matrix<Float64>(
+            [[ 2.0, 0.0, 1.0],
+            [-2.0, 0.0, 0.0]]
+        )
+        var b = matrix<Float64>(
+            [[1.0, 0.0,  2.0],
+            [0.0, 0.0, -2.0]]
+        )
+        var (R, sca) = orthogonal_procrustes(a, b)
+
+    Result: sca = 9.0 and
+
+    .. math::
+
+        R = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{bmatrix}
+
 .. _subspace_angles:
 
 .. function:: subspace_angles(A, B)
@@ -509,6 +558,26 @@ Description
         let angles = subspace_angles(A, A)
 
     Result: :math:`[0.0, 0.0]`
+
+.. _bandwidth:
+
+.. function:: bandwidth(A)
+
+    :param A: Matrix<Float64>
+    :return: (Int64, Int64), the lower and upper bandwidth.
+
+    Compute the lower and upper bandwidth of :math:`A`. This is the number of
+    non-zero subdiagonals below and above the main diagonal in :math:`A`.
+
+.. _issymmetric:
+
+.. function:: issymmetric(A[, atol])
+
+    :param A: Matrix<Float64>
+    :param atol: Float64, absolute tolerance. Optional, default to 0.
+    :return: Bool
+
+    Return whether the matrix :math:`A` is symmetric up to the given tolerance.
 
 .. _svd:
 

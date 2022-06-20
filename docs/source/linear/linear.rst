@@ -24,7 +24,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 43/118 (target: 50 by June, 85 by September)
+**Total**: 46/118 (target: 50 by June, 85 by September)
 
 NumPy array creation (14/15)
 ****************************
@@ -72,7 +72,7 @@ hsplit
 vsplit
 ====================== ===============================
 
-SciPy Basics (11/22)
+SciPy Basics (14/22)
 ********************
 
 ====================== ===============================
@@ -94,11 +94,11 @@ pinv2                  deprecated
 pinvh
 kron                   :ref:`kron <kron>`
 khatri_rao
-orthogonal_procrustes
+orthogonal_procrustes  :ref:`orthogonal_procrustes <orthogonal_procrustes>`
 matrix_balance
 subspace_angles        :ref:`subspace_angles <subspace_angles>`
-bandwidth
-issymmetric
+bandwidth              :ref:`bandwidth <bandwidth>`
+issymmetric            :ref:`issymmetric <issymmetric>`
 ishermitian
 ====================== ===============================
 
