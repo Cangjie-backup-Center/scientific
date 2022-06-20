@@ -23,7 +23,7 @@ foreign func LAPACKE_dgesvd(
 /* High-level function. Given input matrix A, return the tuple
    (U, S, transpose(V)).
 */
-public func svd(a: Matrix<Float64>, full_matrices!:Bool = true) {
+public func svd(a: Matrix<Float64>, full_matrices!:Bool = true): (Matrix<Float64>, Vector<Float64>, Matrix<Float64>) {
     let LAPACK_COL_MAJOR: Int64 = 102
     var jobu: UInt32
     var jobvt: UInt32
@@ -62,16 +62,16 @@ public func svd(a: Matrix<Float64>, full_matrices!:Bool = true) {
     return (u, s, vt)
 }
 
-public func svdvals(a: Matrix<Float64>) {
+public func svdvals(a: Matrix<Float64>): Vector<Float64> {
     var (u, s, vt) = svd(a)
     return s
 }
 
-public func diagsvd(s: Vector<Float64>, m: Int64, n: Int64) {
+public func diagsvd(s: Vector<Float64>, m: Int64, n: Int64): Matrix<Float64> {
     return diag(s, m, n)
 }
 
-public func orth(a: Matrix<Float64>, rcond!:Float64 = 0.0) {
+public func orth(a: Matrix<Float64>, rcond!:Float64 = 0.0): Matrix<Float64> {
     let m = a.getRows()
     let n = a.getCols()
 
@@ -106,7 +106,7 @@ public func orth(a: Matrix<Float64>, rcond!:Float64 = 0.0) {
     return res
 }
 
-public func null_space(a: Matrix<Float64>, rcond!:Float64 = 0.0) {
+public func null_space(a: Matrix<Float64>, rcond!:Float64 = 0.0): Matrix<Float64> {
     let m = a.getRows()
     let n = a.getCols()
 
@@ -160,7 +160,7 @@ public func mat_multiply_vec(a: Matrix<Float64>, b: Vector<Float64>) {
     return acopy
 }
 
-public func pinv(a: Matrix<Float64>, atol!:Float64 = 0.0, rtol!:Float64 = 0.0) {
+public func pinv(a: Matrix<Float64>, atol!:Float64 = 0.0, rtol!:Float64 = 0.0): Matrix<Float64> {
     let m = a.getRows()
     let n = a.getCols()
     let minmn = min(m, n)
@@ -185,6 +185,41 @@ public func pinv(a: Matrix<Float64>, atol!:Float64 = 0.0, rtol!:Float64 = 0.0) {
 
     // Final result is (u * t * v^T)^T
     return cj_dgemm(cj_dgemm(u, t), vt).transpose()
+}
+
+public func subspace_angles(A: Matrix<Float64>, B: Matrix<Float64>): Vector<Float64> {
+    if (A.getRows() != B.getRows()) {
+        throw IllegalArgumentException("subspace_angles: A and B must have the same number of rows")
+    }
+
+    // Compute orthonormal bases of column-spaces
+    let QA = orth(A)
+    let QB = orth(B)
+
+    // Compute SVD for cosine
+    let QA_H_QB = cj_dgemm(QA.transpose(), QB)
+    let sigma: Vector<Float64> = svdvals(QA_H_QB).clip(-1.0, 1.0)
+
+    // Compute matrix B2
+    var B2: Matrix<Float64>
+    if (A.getCols() >= B.getCols()) {
+        B2 = QB - cj_dgemm(QA, QA_H_QB)
+    } else {
+        B2 = QA - cj_dgemm(QB, QA_H_QB.transpose())
+    }
+    let sigma2: Vector<Float64> = svdvals(B2).clip(-1.0, 1.0)
+
+    // Compute final answer
+    let c = min(A.getCols(), B.getCols())
+    let res = empty<Float64>(c)
+    for (i in 0..c) {
+        if (pow(sigma[i], 2.0) >= 0.5) {
+            res[i] = asin(sigma2[i])
+        } else {
+            res[i] = acos(sigma[c-i-1])
+        }
+    }
+    return res
 }
 
 /* Test low-level function */
@@ -470,4 +505,38 @@ public func testPolar() {
     testPolar1()
     testPolar2()
     testPolar3()
+}
+
+public func testSubspaceAngles1() {
+    var A = matrix<Float64>(
+        [[1.0,  1.0],
+         [1.0, -1.0],
+         [1.0,  1.0],
+         [1.0, -1.0]]
+    )
+    var B = matrix<Float64>(
+        [[ 1.0,  1.0],
+         [ 1.0, -1.0],
+         [-1.0, -1.0],
+         [-1.0,  1.0]]
+    )
+    let angles = subspace_angles(A, B)
+    assertApproxEqual(angles, vector([1.570796, 1.570796]), atol:1e-6)
+}
+
+public func testSubspaceAngles2() {
+    var A = matrix<Float64>(
+        [[1.0,  1.0],
+         [1.0, -1.0],
+         [1.0,  1.0],
+         [1.0, -1.0]]
+    )
+    let angles = subspace_angles(A, A)
+    assertApproxEqual(angles, vector([0.0, 0.0]), atol:1e-6)
+}
+
+public func testSubspaceAngles() {
+    print("    - testSubspaceAngles\n")
+    testSubspaceAngles1()
+    testSubspaceAngles2()
 }

@@ -397,6 +397,24 @@ extend Vector<T> where T <: Real<T> {
         let size = this.size()
         return Vector<Float64>(size, {i => this[i].toFloat64()})
     }
+
+    /*
+     * Clip content of a vector.
+     */
+    public func clip(min: T, max: T): Vector<T> {
+        let size = this.size()
+        let res = empty<T>(size)
+        for (i in 0..size) {
+            if (this[i] < min) {
+                res[i] = min
+            } else if (this[i] > max) {
+                res[i] = max
+            } else {
+                res[i] = this[i]
+            }
+        }
+        return res
+    }
 }
 
 public func abs<T>(x: Vector<T>): Vector<T> where T <: Real<T> {
