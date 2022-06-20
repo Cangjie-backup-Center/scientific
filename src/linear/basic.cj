@@ -1,26 +1,15 @@
 package linear
+
 import utils.*
 
-public func orthogonal_procrustes(a: Matrix<Float64>, b: Matrix<Float64>) {
+public func orthogonal_procrustes(a: Matrix<Float64>, b: Matrix<Float64>): (Matrix<Float64>, Float64) {
     var (u, w, vt) = svd((cj_dgemm(b.transpose(), a)).transpose())
     let R = cj_dgemm(u, vt)
     let scale = sum(w)
     return (R, scale)
 }
 
-// public func matrixSum(a: Matrix<Float64>) {
-//     let row = a.getRows()
-//     let col = a.getCols()
-//     var sum: Float64 = 0.0
-//     for (i in 0..row) {
-//         for (j in 0..col) {
-//             sum += a[i,j]
-//         }
-//     }
-//     return sum
-// }
-
-public func bandwidth(a: Matrix<Float64>) {
+public func bandwidth(a: Matrix<Float64>): (Int64, Int64) {
     let row = a.getRows()
     let col = a.getCols()
     var lb: Int64 = 0
@@ -28,36 +17,41 @@ public func bandwidth(a: Matrix<Float64>) {
     for (i in 0..row) {
         for (j in 0..col) {
             if (a[i,j] != 0.0) {
-                var tmp = abs(i-j)
-                if (i-j>0 && tmp>lb) {
-                    lb = tmp
+                if (i > j && i - j > lb) {
+                    lb = i - j
                 }
-                if (j-i>0 && tmp>ub) {
-                    ub = tmp
+                if (i < j && j - i > ub) {
+                    ub = j - i
                 }
             }
         }
     }
     return (lb, ub)
-    
 }
 
-public func issymmetric(a: Matrix<Float64>) {
-    if(a.transpose() == a) {
-        return true
-    } else {
+public func issymmetric(a: Matrix<Float64>, atol!:Float64 = 0.0): Bool {
+    if (!a.isSquare()) {
         return false
     }
+    let n = a.getRows()
+    for (i in 0..n) {
+        for (j in i+1..n) {
+            if (abs(a[i,j] - a[j,i]) > atol) {
+                return false
+            }
+        }
+    }
+    return true
 }
 
 public func testProcrustes() {
     print("    - testProcrustes\n")
     var a = matrix<Float64>(
-        [[2.0, 0.0, 1.0],
+        [[ 2.0, 0.0, 1.0],
          [-2.0, 0.0, 0.0]]
     )
     var b = matrix<Float64>(
-        [[1.0, 0.0, 2.0],
+        [[1.0, 0.0,  2.0],
          [0.0, 0.0, -2.0]]
     )
     var (R, sca) = orthogonal_procrustes(a, b)
@@ -81,10 +75,8 @@ public func testBandwidth() {
          [0.0, 9.0, 0.0, 0.0, 7.0]]
     )
     var (lb, ub) = bandwidth(a)
-    var expected_lb: Int64 = 3
-    var expected_ub: Int64 = 1
-    assertEqual(lb, expected_lb)
-    assertEqual(ub, expected_ub)
+    assertEqual(lb, 3)
+    assertEqual(ub, 1)
 }
 
 public func testSymmetric() {
