@@ -184,7 +184,7 @@ public func testQr() {
     let m = a.getRows()
     let n = a.getCols()
 
-    var d = prod(q, a)
+    var d = q * a
     var expected_factor = matrix<Float64>(
         [[1.000000, 0.000000, 0.000000],
          [1.000000, 1.000000, 1.000000],

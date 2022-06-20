@@ -143,9 +143,9 @@ public func null_space(a: Matrix<Float64>, rcond!:Float64 = 0.0): Matrix<Float64
 
 public func polar(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     var (w, s, vh) = svd(a, full_matrices: false)
-    var u = prod(w, vh)
+    var u = w * vh
 
-    var p = prod(mat_multiply_vec(vh.transpose(), s), vh)
+    var p = mat_multiply_vec(vh.transpose(), s) * vh
     return (u, p)
 }
 
@@ -183,7 +183,7 @@ public func pinv(a: Matrix<Float64>, atol!:Float64 = 0.0, rtol!:Float64 = 0.0): 
     }
 
     // Final result is (u * t * v^T)^T
-    return (prod(prod(u, t), vt)).transpose()
+    return (u * t * vt).transpose()
 }
 
 public func subspace_angles(A: Matrix<Float64>, B: Matrix<Float64>): Vector<Float64> {
@@ -196,15 +196,15 @@ public func subspace_angles(A: Matrix<Float64>, B: Matrix<Float64>): Vector<Floa
     let QB = orth(B)
 
     // Compute SVD for cosine
-    let QA_H_QB = prod(QA.transpose(), QB)
+    let QA_H_QB = QA.transpose() * QB
     let sigma: Vector<Float64> = svdvals(QA_H_QB).clip(-1.0, 1.0)
 
     // Compute matrix B2
     var B2: Matrix<Float64>
     if (A.getCols() >= B.getCols()) {
-        B2 = QB - prod(QA, QA_H_QB)
+        B2 = QB - QA * QA_H_QB
     } else {
-        B2 = QA - prod(QB, QA_H_QB.transpose())
+        B2 = QA - QB * QA_H_QB.transpose()
     }
     let sigma2: Vector<Float64> = svdvals(B2).clip(-1.0, 1.0)
 
@@ -287,7 +287,7 @@ public func testPinv1() {
          [0.722222, -0.222222]]
     )
     assertApproxEqual(pinvA, expected_pinvA, atol:1e-6)
-    assertApproxEqual(A, prod(prod(A, pinvA), A), atol:1e-6)
+    assertApproxEqual(A, A * pinvA * A, atol:1e-6)
 }
 
 public func testPinv2() {

@@ -31,7 +31,7 @@ public func testInv() {
          [-1.11, -0.66, -0.59, 0.80]]
     )
     var inva = cj_inv(a)
-    var result = prod(a, inva)
+    var result = a * inva
     var expected_result = matrix<Float64>(
         [[1.0, 0.0, 0.0, 0.0],
          [0.0, 1.0, 0.0, 0.0],

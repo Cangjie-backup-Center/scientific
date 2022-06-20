@@ -704,34 +704,26 @@ public func matrix<T>(ptr: CPointer<T>, rows: Int64, cols: Int64): Matrix<T> whe
     return Matrix<T>(ptr, UIntNative(rows), UIntNative(cols))
 }
 
-public func prod<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
-    // print("calling default prod\n")
-    if (a.getCols() != b.getRows()) {
-        throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
-    }
-
-    let r = a.getRows()
-    let c = b.getCols()
-    let n = a.getCols()
-    let res = zeros<T>(r, c)
-    for (i in 0..r) {
-        for (j in 0..c) {
-            for (k in 0..n) {
-                res[i,j] = res[i,j] + a[i,k] * b[k,j]
-            }
-        }
-    }
-    return res
+public interface NumberOp<T> where T <: Number<T> {
+    static func matprod(a: Matrix<T>, b: Matrix<T>): Matrix<T>
 }
 
-public func prod(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
-    // print("calling cj_dgemm\n")
-    return cj_dgemm(a, b)
+extend Matrix<T> where T <: NumberOp<T> {
+    public operator func *(right: Matrix<T>): Matrix<T> {
+        return T.matprod(this, right)
+    }
 }
 
-public func prod(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
-    // print("calling cj_sgemm\n")
-    return cj_sgemm(a, b)
+extend Float32 <: NumberOp<Float32> {
+    public static func matprod(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
+        return cj_sgemm(a, b)
+    }
+}
+
+extend Float64 <: NumberOp<Float64> {
+    public static func matprod(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
+        return cj_dgemm(a, b)
+    }
 }
 
 extend Matrix<T> <: ToString where T <: Real<T> & ToString {
@@ -1806,7 +1798,7 @@ public func testTensorLarge() {
         let b = randn(m, dim, dim, 0.0, 1.0)
 
         let start = Time.now()
-        let c = prod(a, b)
+        let c = a * b
         let exectime = Time.since(start)
         let ms = Float64(exectime.microseconds()) / 1000.0
         print("Dimension ${dim}, time taken: ${ms} ms\n")

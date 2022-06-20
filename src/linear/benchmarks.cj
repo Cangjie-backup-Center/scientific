@@ -66,7 +66,7 @@ public func dgemmPerformance() {
             
             let b = randn(m, dim, dim, 0.0, 1.0)
             let start = Time.now()
-            let c = prod(a, b)
+            let c = a * b
             let exectime = Time.since(start)
             total_ms += Float64(exectime.microseconds()) / 1000.0
         }
