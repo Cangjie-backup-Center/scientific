@@ -1,5 +1,10 @@
 package numbers
 
+
+foreign func c_writeComplex(ptr: Int64, real: Float64, imag: Float64): Unit
+foreign func c_getComplexReal(ptr: Int64): Float64
+foreign func c_getComplexImag(ptr: Int64): Float64
+
 public class Complex64 {
     public var real: Float64
     public var imag: Float64
@@ -20,6 +25,16 @@ public class Complex64 {
     public func conjugate(): Complex64 {
         return Complex64(this.real, -this.imag)
     }
+}
+
+public func readComplex(ptr: CPointer<Unit>): Complex64 {
+    let real = unsafe { c_getComplexReal(ptr.getAddress()) }
+    let imag = unsafe { c_getComplexImag(ptr.getAddress()) }
+    return Complex64(real, imag)
+}
+
+public func writeComplex(ptr: CPointer<Unit>, x: Complex64): Unit {
+    unsafe { c_writeComplex(ptr.getAddress(), x.real, x.imag) }
 }
 
 extend Complex64 <: Number<Complex64> {

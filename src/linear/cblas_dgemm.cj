@@ -1,5 +1,8 @@
 package linear
 
+import numbers.readComplex
+import numbers.writeComplex
+
 /* Compute the product of two matrices alpha * A * B and add the result
    to beta * C. Either of A or B may be taken transpose.
 */
@@ -38,6 +41,24 @@ foreign func cblas_sgemm(
     ldc: Int64):            // leading dimension of C
     Unit
 
+/* Complex64 version */
+foreign func cblas_zgemm(
+    matrix_layout: Int64,   // row or column major
+    transpose_a: Int64,     // whether A is taken transpose ('n' or 't')
+    transpose_b: Int64,     // whether B is taken transpose ('n' or 't')
+    m: Int64,               // number of rows of A (or transpose(A))
+    n: Int64,               // number of columns of B (or transpose(B))
+    k: Int64,               // number of columns of A (or transpose(A))
+    alpha: CPointer<Unit>,  // scalar factor alpha
+    a: CPointer<Unit>,      // matrix A
+    lda: Int64,             // leading dimension of A
+    b: CPointer<Unit>,      // matrix B
+    ldb: Int64,             // leading dimension of B
+    beta: CPointer<Unit>,   // scalar factor beta
+    c: CPointer<Unit>,      // matrix C
+    ldc: Int64):            // leading dimension of C
+    Unit
+
 public func cj_dgemm(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
@@ -52,7 +73,7 @@ public func cj_dgemm(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     let ldc = m
     let c = empty<Float64>(m, n)
     unsafe {cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha,
-                        a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)}
+                        a.ptr, lda, b.ptr, ldb, beta, c.ptr, ldc)}
     return c
 }
 
@@ -70,7 +91,29 @@ public func cj_sgemm(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
     let ldc = m
     let c = empty<Float32>(m, n)
     unsafe {cblas_sgemm(CblasColMajor, transa, transb, m, n, k, alpha,
-                        a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)}
+                        a.ptr, lda, b.ptr, ldb, beta, c.ptr, ldc)}
+    return c
+}
+
+public func cj_zgemm(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex64> {
+    let CblasColMajor: Int64 = 102
+    let transa: Int64 = 111
+    let transb: Int64 = 111
+    let m = a.getRows()
+    let n = b.getCols()
+    let k = a.getCols()
+    let alpha = Complex64(1.0, 0.0)
+    let beta = Complex64(0.0, 0.0)
+    var alpha_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
+    var beta_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
+    writeComplex(alpha_ptr, alpha)
+    writeComplex(beta_ptr, beta)
+    let lda = m
+    let ldb = k
+    let ldc = m
+    let c = empty<Complex64>(m, n)
+    unsafe {cblas_zgemm(CblasColMajor, transa, transb, m, n, k, alpha_ptr,
+                        a.ptr, lda, b.ptr, ldb, beta_ptr, c.ptr, ldc)}
     return c
 }
 
@@ -156,4 +199,18 @@ public func testSgemm() {
          [250.0, 290.0, 330.0, 540.0, 580.0]]
     )
     assertApproxEqual(c, expected_result, atol:1e-3)
+}
+
+public func testZgemm() {
+    print("    - testZgemm\n")
+    var a = matrix<Complex64>(
+        [[Complex64(1.0, 1.0), Complex64(0.0, 3.0)],
+         [Complex64(0.0, 3.0), Complex64(2.0, 0.0)]]
+    )
+    var b = matrix<Complex64>(
+        [[Complex64(1.0, 0.0), Complex64(2.0, 3.0)],
+         [Complex64(2.0, -3.0), Complex64(4.0, 0.0)]]
+    )
+    var c = cj_zgemm(a, b)
+    println(c.toString())
 }

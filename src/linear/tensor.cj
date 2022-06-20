@@ -327,7 +327,7 @@ public func vector<T>(ptr: CPointer<T>, size: Int64): Vector<T> where T <: Numbe
     return Vector<T>(ptr, UIntNative(size))
 }
 
-extend Vector<T> <: ToString where T <: Real<T> & ToString {
+extend Vector<T> <: ToString where T <: ToString {
     public func toString(): String {
         let builder = StringBuilder()
         builder.append("[")
@@ -726,7 +726,7 @@ extend Float64 <: NumberOp<Float64> {
     }
 }
 
-extend Matrix<T> <: ToString where T <: Real<T> & ToString {
+extend Matrix<T> <: ToString where T <: ToString {
     public func toString(): String {
         let builder = StringBuilder()
         builder.append("[")
