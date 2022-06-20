@@ -729,6 +729,11 @@ public func prod(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     return cj_dgemm(a, b)
 }
 
+public func prod(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
+    // print("calling cj_sgemm\n")
+    return cj_sgemm(a, b)
+}
+
 extend Matrix<T> <: ToString where T <: Real<T> & ToString {
     public func toString(): String {
         let builder = StringBuilder()

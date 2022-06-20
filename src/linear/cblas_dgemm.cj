@@ -20,6 +20,23 @@ foreign func cblas_dgemm(
     ldc: Int64):            // leading dimension of C
     Unit
 
+/* Float32 version */
+foreign func cblas_sgemm(
+    matrix_layout: Int64,   // row or column major
+    transpose_a: Int64,     // whether A is taken transpose ('n' or 't')
+    transpose_b: Int64,     // whether B is taken transpose ('n' or 't')
+    m: Int64,               // number of rows of A (or transpose(A))
+    n: Int64,               // number of columns of B (or transpose(B))
+    k: Int64,               // number of columns of A (or transpose(A))
+    alpha: Float32,         // scalar factor alpha
+    a: CPointer<Float32>,   // matrix A
+    lda: Int64,             // leading dimension of A
+    b: CPointer<Float32>,   // matrix B
+    ldb: Int64,             // leading dimension of B
+    beta: Float32,          // scalar factor beta
+    c: CPointer<Float32>,   // matrix C
+    ldc: Int64):            // leading dimension of C
+    Unit
 
 public func cj_dgemm(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     let CblasColMajor: Int64 = 102
@@ -34,10 +51,26 @@ public func cj_dgemm(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     let ldb = k
     let ldc = m
     let c = empty<Float64>(m, n)
-    unsafe {
-        cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha,
-            a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)
-    }
+    unsafe {cblas_dgemm(CblasColMajor, transa, transb, m, n, k, alpha,
+                        a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)}
+    return c
+}
+
+public func cj_sgemm(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
+    let CblasColMajor: Int64 = 102
+    let transa: Int64 = 111
+    let transb: Int64 = 111
+    let m = a.getRows()
+    let n = b.getCols()
+    let k = a.getCols()
+    let alpha = Float32(1.0)
+    let beta = Float32(0.0)
+    let lda = m
+    let ldb = k
+    let ldc = m
+    let c = empty<Float32>(m, n)
+    unsafe {cblas_sgemm(CblasColMajor, transa, transb, m, n, k, alpha,
+                        a.ptr, lda, b.ptr, ldb, beta ,c.ptr, ldc)}
     return c
 }
 
@@ -101,4 +134,26 @@ public func testDgemm() {
          [250.0, 290.0, 330.0, 540.0, 580.0]]
     )
     assertApproxEqual(c, expected_result, atol:1e-6)
+}
+
+public func testSgemm() {
+    print("    - testSgemm\n")
+    var a = matrix<Float32>(
+        [[1.0, 2.0, 4.0, 6.0],
+         [4.0, 6.0, 8.0, 10.0],
+         [7.0, 9.0, 11.0, 13.0]]
+    )
+    var b = matrix<Float32>(
+        [[1.0, 2.0, 3.0, 10.0, 11.0],
+         [4.0, 5.0, 6.0, 12.0, 13.0],
+         [7.0, 8.0, 9.0, 14.0, 15.0],
+         [10.0, 11.0, 12.0, 16.0, 17.0]]
+    )
+    var c = cj_sgemm(a, b)
+    let expected_result = matrix<Float32>(
+        [[ 97.0, 110.0, 123.0, 186.0, 199.0],
+         [184.0, 212.0, 240.0, 384.0, 412.0],
+         [250.0, 290.0, 330.0, 540.0, 580.0]]
+    )
+    assertApproxEqual(c, expected_result, atol:1e-3)
 }

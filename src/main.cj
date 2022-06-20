@@ -174,6 +174,7 @@ func runUnitTests() {
     testDgesl()
     testDpodi()
     testDgemm()
+    testSgemm()
     testDgesv()
     testDgeqrf()
     testDormqr()
