@@ -47,8 +47,10 @@ solve_banded(kl, ku, ab, b)      Solve equation for banded matrix
 solve_triangular(a, b, lower)    Solve equation for triangular matrix
 matDet(a)                        Determinant
 norm(a, norm)                    Norm of a matrix
-pinv_ (a)                        Moore-Penrose pseudoinverse
+lstsq_ (A, b[, cond])            Least-squares solution
+pinv_ (A)                        Moore-Penrose pseudoinverse
 kron(a, b)                       Kronecker product
+subspace_angles_ (A, B)          Subspace angles
 ================================ ============
 
 Eigenvalue Problems
@@ -382,6 +384,48 @@ Description
 
 .. _eigvals:
 
+.. _lstsq:
+
+.. function:: lstsq(A, b[, cond])
+
+    :param A: Matrix<Float64>
+    :param b: Vector<Float64>
+    :param cond: Float64. Cutoff for singular values. Optional, default to 0.0. 
+    :return: Vector<Float64>
+
+    Compute least-squares solution to the equation :math:`Ax=b`.
+
+    Let :math:`A` be the Moore-Penrose pseudoinverse of :math:`A` (computed by
+    :ref:`pinv <pinv>`), then the least-squares is :math:`x=A^+b`.
+
+    Example:
+
+    1. Suppose we wish to fit the following two vectors:
+
+    .. math::
+
+        x = [1.0, 2.5, 3.5, 4.0, 5.0, 7.0, 8.5]
+
+        y = [0.3, 1.1, 1.5, 2.0, 3.2, 6.6, 8.6]
+
+    to the equation :math:`y=a+bx^2`. Construct the 7-by-2 matrix :math:`M`, whose
+    first column are 1's, and second column are squares of :math:`x`. Then the
+    least-squares solution to the equation :math:`Mp=y` gives the coefficients as
+    vector :math:`p`.
+
+    ::
+
+        let x = vector([1.0, 2.5, 3.5, 4.0, 5.0, 7.0, 8.5])
+        let y = vector([0.3, 1.1, 1.5, 2.0, 3.2, 6.6, 8.6])
+        let M = empty<Float64>(x.size(), 2)
+        for (i in 0..x.size()) {
+            M[i,0] = 1.0
+            M[i,1] = pow(x[i], 2.0)
+        }
+        let p = lstsq(M, y)
+
+    Result: :math:`[0.209258, 0.120139]`
+
 .. _pinv:
 
 .. function:: pinv(A[, atol, rtol])
@@ -416,6 +460,55 @@ Description
              [0.0, 0.0, 0.0]]
         )
         let pinvA = pinv(A)
+
+.. _subspace_angles:
+
+.. function:: subspace_angles(A, B)
+
+    :param A: Matrix<Float64>
+    :param B: Matrix<Float64>
+    :return: Vector<Float64>, the list of angles between subspaces.
+
+    Compute the subspace angles between :math:`A` and :math:`B`. The two
+    input matrices should have the same number of rows.
+
+    Example:
+
+    1. The angles between first two columns and last two columns of size-4
+    Hadamard matrix should be :math:`\frac{\pi}{2}`.
+
+    ::
+
+        var A = matrix<Float64>(
+            [[1.0,  1.0],
+             [1.0, -1.0],
+             [1.0,  1.0],
+             [1.0, -1.0]]
+        )
+        var B = matrix<Float64>(
+            [[ 1.0,  1.0],
+             [ 1.0, -1.0],
+             [-1.0, -1.0],
+             [-1.0,  1.0]]
+        )
+        let angles = subspace_angles(A, B)
+
+    Result: :math:`[1.570796, 1.570796]`
+
+    2. The angles between first two columns of size-4 Hadamard matrix and itself
+    should be zero.
+
+    ::
+
+        var A = matrix<Float64>(
+            [[1.0,  1.0],
+             [1.0, -1.0],
+             [1.0,  1.0],
+             [1.0, -1.0]]
+        )
+        let angles = subspace_angles(A, A)
+
+    Result: :math:`[0.0, 0.0]`
 
 .. _svd:
 
