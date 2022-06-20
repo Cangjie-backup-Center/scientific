@@ -21,7 +21,7 @@ public func wishartLogPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): 
     let cov_inv = matInv(cov)
 
     return (d - p - 1.0) * 0.5 * log(x_det) - d * p * 0.5 * log(2.0) - d * 0.5 * log(cov_det) 
-        - multiGammaLog(d * 0.5, Int64(p)) - trace(cov_inv * x) * 0.5
+        - multiGammaLog(d * 0.5, Int64(p)) - trace(prod(cov_inv, x)) * 0.5
 }
 
 public func wishartPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): Float64 {

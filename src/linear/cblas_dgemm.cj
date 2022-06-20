@@ -94,7 +94,7 @@ public func testDgemm() {
          [7.0, 8.0, 9.0, 14.0, 15.0],
          [10.0, 11.0, 12.0, 16.0, 17.0]]
     )
-    var c = cj_dgemm(a,b)
+    var c = cj_dgemm(a, b)
     let expected_result = matrix<Float64>(
         [[ 97.0, 110.0, 123.0, 186.0, 199.0],
          [184.0, 212.0, 240.0, 384.0, 412.0],

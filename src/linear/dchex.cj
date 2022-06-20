@@ -79,7 +79,7 @@ public func testDchex() {
     )
     assertApproxEqual(a, expected_shift, atol:1e-6)
 
-    let c = a.transpose() * a
+    let c = prod(a.transpose(), a)
 
     var expected_prod = matrix<Float64>(
         [[ 2.0, -1.0,  0.0, -1.0,  0.0],

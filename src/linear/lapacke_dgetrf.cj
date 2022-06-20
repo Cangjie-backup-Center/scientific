@@ -91,8 +91,7 @@ public func testLu() {
          [6.0, 8.0, 4.0, 9.0]]
     )
     var (p, l, u) = unsafe { lu(a) }
-    var pl = cj_dgemm(p,l)
-    var plu = cj_dgemm(pl,u)
+    var plu = prod(prod(p, l), u)
     var expected_plu = matrix<Float64>(
         [[4.0, 2.0, 1.0, 5.0],
          [8.0, 7.0, 2.0, 10.0],
@@ -150,11 +149,7 @@ public func testDgetrf() {
         p[arr[i]-1,i] =1.0
     }
 
-
-    var pl = cj_dgemm(p,l)
-    
-    var plu = cj_dgemm(pl,u)
-
+    var plu = prod(prod(p, l), u)
     var expected_plu = matrix<Float64>(
         [[2.0, 5.0, 8.0, 7.0],
          [5.0, 2.0, 2.0, 8.0],

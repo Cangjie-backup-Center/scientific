@@ -41,7 +41,7 @@ public func testLuSolve() {
     )
     var (l_u, piv) = lu_factor(a)
     var x = lu_solve(l_u, piv, b)
-    var ax = cj_dgemm(a, x.transpose())
+    var ax = prod(a, x.transpose())
     assertApproxEqual(ax, b.transpose(), atol:1e-6)
 }
 

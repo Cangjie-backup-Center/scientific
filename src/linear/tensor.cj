@@ -601,28 +601,6 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         let c = this.getCols()
         return Matrix<T>(r, c, {i, j => this[i,j] - a[i,j]})
     }
-    
-    /*
-     * Multiplication of two matrices.
-     */
-    public operator func *(a: Matrix<T>): Matrix<T> {
-        if (this.getCols() != a.getRows()) {
-            throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
-        }
-
-        let r = this.getRows()
-        let c = a.getCols()
-        let n = this.getCols()
-        let res = zeros<T>(r, c)
-        for (i in 0..r) {
-            for (j in 0..c) {
-                for (k in 0..n) {
-                    res[i,j] = res[i,j] + this[i,k] * a[k,j]
-                }
-            }
-        }
-        return res
-    }
 
     /*
      * Multiplication of a matrix with a vector.
@@ -724,6 +702,31 @@ public func matrix<T>(a: Array<Array<T>>): Matrix<T> where T <: Number<T> {
 
 public func matrix<T>(ptr: CPointer<T>, rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
     return Matrix<T>(ptr, UIntNative(rows), UIntNative(cols))
+}
+
+public func prod<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
+    // print("calling default prod\n")
+    if (a.getCols() != b.getRows()) {
+        throw IllegalArgumentException("Matrix multiplication: dimension mismatch")
+    }
+
+    let r = a.getRows()
+    let c = b.getCols()
+    let n = a.getCols()
+    let res = zeros<T>(r, c)
+    for (i in 0..r) {
+        for (j in 0..c) {
+            for (k in 0..n) {
+                res[i,j] = res[i,j] + a[i,k] * b[k,j]
+            }
+        }
+    }
+    return res
+}
+
+public func prod(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
+    // print("calling cj_dgemm\n")
+    return cj_dgemm(a, b)
 }
 
 extend Matrix<T> <: ToString where T <: Real<T> & ToString {
@@ -1734,7 +1737,7 @@ public func testTensorLarge() {
         let b = randn(m, dim, dim, 0.0, 1.0)
 
         let start = Time.now()
-        let c = a * b
+        let c = prod(a, b)
         let exectime = Time.since(start)
         let ms = Float64(exectime.microseconds()) / 1000.0
         print("Dimension ${dim}, time taken: ${ms} ms\n")

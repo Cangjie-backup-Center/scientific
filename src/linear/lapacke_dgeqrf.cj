@@ -168,31 +168,6 @@ public func testDormqr() {
          [0.000000, 0.000000, 1.000000]]
     )
     assertApproxEqual(a, expected_factor, atol:1e-6)
-    // print("the matrix R: \n")
-    // for (i in 0..m) {
-    //     for (j in 0..n) {
-    //         print("${a[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
-
-    // print("the matrix Q: \n")
-    // for (i in 0..m) {
-    //     for (j in 0..n) {
-    //         print("${c[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
-
-    // var d = cj_dgemm(c, a)
-
-    // print("the result Q*R: \n")
-    // for (i in 0..m) {
-    //     for (j in 0..n) {
-    //         print("${d[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
 }
 
 
@@ -209,37 +184,11 @@ public func testQr() {
     let m = a.getRows()
     let n = a.getCols()
 
-    // print("the matrix R: \n")
-    // for (i in 0..m) {
-    //     for (j in 0..n) {
-    //         print("${a[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
-
-    // print("the matrix Q: \n")
-    // for (i in 0..m) {
-    //     for (j in 0..n) {
-    //         print("${q[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
-
-    var d = cj_dgemm(q, a)
-
-    // print("the result Q*R: \n")
-    // for (i in 0..m) {
-    //     for (j in 0..n) {
-    //         print("${d[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
-
+    var d = prod(q, a)
     var expected_factor = matrix<Float64>(
         [[1.000000, 0.000000, 0.000000],
          [1.000000, 1.000000, 1.000000],
          [0.000000, 0.000000, 1.000000]]
     )
-
     assertApproxEqual(d, expected_factor, atol:1e-6)
 }

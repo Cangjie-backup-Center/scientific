@@ -134,7 +134,7 @@ func multinorm(x: Vector<Float64>, mu: Vector<Float64>, step_size: Float64, sigm
 
     var temp = (x - mu).toMatrix()
     var res = const_term - 0.5 * (log(pow(step_size, 2.0*Float64(n))) +
-        (temp.transpose() * (scaprod(1.0 / step_size / step_size, sigma)) * temp)[0,0])
+        prod(prod(temp.transpose(), scaprod(1.0 / step_size / step_size, sigma)), temp)[0,0])
 
     return res
 }   

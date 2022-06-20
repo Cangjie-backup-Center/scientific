@@ -31,7 +31,7 @@ public func testInv() {
          [-1.11, -0.66, -0.59, 0.80]]
     )
     var inva = cj_inv(a)
-    var result = cj_dgemm(a, inva)
+    var result = prod(a, inva)
     var expected_result = matrix<Float64>(
         [[1.0, 0.0, 0.0, 0.0],
          [0.0, 1.0, 0.0, 0.0],
@@ -39,7 +39,6 @@ public func testInv() {
          [0.0, 0.0, 0.0, 1.0]]
     )
     assertApproxEqual(result, expected_result, atol:1e-6)
-
 }
 
 public func testDgetri() {

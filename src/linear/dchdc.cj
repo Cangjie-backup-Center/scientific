@@ -53,6 +53,6 @@ public func testDchdc() {
     assertApproxEqual(a, expected_factor, atol:1e-6)
 
     /* Check the product. */
-    let c = a.transpose() * a
+    let c = prod(a.transpose(), a)
     assertApproxEqual(c, original, atol:1e-6)
 }
