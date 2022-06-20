@@ -24,7 +24,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 46/118 (target: 50 by June, 85 by September)
+**Total**: 47/118 (target: 50 by June, 85 by September)
 
 NumPy array creation (14/15)
 ****************************
@@ -72,7 +72,7 @@ hsplit
 vsplit
 ====================== ===============================
 
-SciPy Basics (14/22)
+SciPy Basics (15/22)
 ********************
 
 ====================== ===============================
@@ -99,7 +99,7 @@ matrix_balance
 subspace_angles        :ref:`subspace_angles <subspace_angles>`
 bandwidth              :ref:`bandwidth <bandwidth>`
 issymmetric            :ref:`issymmetric <issymmetric>`
-ishermitian
+ishermitian            :ref:`ishermitian <ishermitian>`
 ====================== ===============================
 
 Eigenvalue Problems (2/8)

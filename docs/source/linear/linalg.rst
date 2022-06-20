@@ -54,6 +54,7 @@ orthogonal_procrustes_ (A, B)    Solution to the orthogonal Procrustes problem
 subspace_angles_ (A, B)          Subspace angles
 bandwidth_ (A)                   Lower and upper bandwidth
 issymmetric_ (A[, atol])         Check symmetric condition
+ishermitian_ (A[, atol])         Check hermitian condition
 ================================ ============
 
 Eigenvalue Problems
@@ -578,6 +579,16 @@ Description
     :return: Bool
 
     Return whether the matrix :math:`A` is symmetric up to the given tolerance.
+
+.. _ishermitian:
+
+.. function:: ishermitian(A[, atol])
+
+    :param A: Matrix<Complex64>
+    :param atol: Float64, absolute tolerance. Optional, default to 0.
+    :return: Bool
+
+    Return whether the matrix :math:`A` is hermitian up to the given tolerance.
 
 .. _svd:
 
