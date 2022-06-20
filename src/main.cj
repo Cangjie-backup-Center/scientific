@@ -208,6 +208,7 @@ func runUnitTests() {
     testDgetrs()
     testLuSolve()
     testSubspaceAngles()
+    testLstsq()
     print("* Test plotting functions\n")
     // testPlot()
     // testHist()

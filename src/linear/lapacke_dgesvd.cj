@@ -222,6 +222,15 @@ public func subspace_angles(A: Matrix<Float64>, B: Matrix<Float64>): Vector<Floa
     return res
 }
 
+public func lstsq(A: Matrix<Float64>, b: Vector<Float64>, cond!:Float64 = 0.0): Vector<Float64> {
+    if (A.getRows() != b.size()) {
+        throw IllegalArgumentException("lstsq: dimension mismatch")
+    }
+    let pinvA = pinv(A, rtol:cond)
+    return pinvA * b
+}
+
+
 /* Test low-level function */
 public func testDgesvd() {
     print("    - testDgesvd\n")
@@ -539,4 +548,21 @@ public func testSubspaceAngles() {
     print("    - testSubspaceAngles\n")
     testSubspaceAngles1()
     testSubspaceAngles2()
+}
+
+public func testLstsq1() {
+    let x = vector([1.0, 2.5, 3.5, 4.0, 5.0, 7.0, 8.5])
+    let y = vector([0.3, 1.1, 1.5, 2.0, 3.2, 6.6, 8.6])
+    let M = empty<Float64>(x.size(), 2)
+    for (i in 0..x.size()) {
+        M[i,0] = 1.0
+        M[i,1] = pow(x[i], 2.0)
+    }
+    let p = lstsq(M, y)
+    let expected_p = vector([0.209258, 0.120139])
+    assertApproxEqual(p, expected_p, atol:1e-6)
+}
+
+public func testLstsq() {
+    testLstsq1()
 }
