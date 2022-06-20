@@ -205,6 +205,7 @@ func runUnitTests() {
     testProcrustes()
     testBandwidth()
     testSymmetric()
+    testHermitian()
     testLuFactor()
     testDgetrs()
     testLuSolve()

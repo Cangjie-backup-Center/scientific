@@ -8,7 +8,7 @@ import numbers.Number
 import numbers.Real
 import numbers.Integer
 import numbers.Float
-import numbers.Complex
+import numbers.Complex64
 import numbers.sqrt
 import numbers.power
 import numbers.abs
@@ -986,7 +986,30 @@ public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-
     }
 }
 
+public func assertApproxEqual(a: Vector<Complex64>, b: Vector<Complex64>, atol!:Float64 = 1e-7): Unit {
+    if (a.size() != b.size()) {
+        throw AssertionException("assertApproxEqual: vector dimension is not same.")
+    }
+    var size = a.size()
+    for (i in 0..size) {
+        assertApproxEqual(a[i], b[i], atol:atol)
+    }
+}
+
 public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> {
+    if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
+        throw AssertionException("assertApproxEqual: matrix dimension is not same.")
+    }
+    var row = a.getRows()
+    var col = a.getCols()
+    for (i in 0..row) {
+        for (j in 0..col) {
+            assertApproxEqual(a[i,j], b[i,j], atol:atol)
+        }
+    }
+}
+
+public func assertApproxEqual(a: Matrix<Complex64>, b: Matrix<Complex64>, atol!:Float64 = 1e-7): Unit {
     if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
         throw AssertionException("assertApproxEqual: matrix dimension is not same.")
     }
@@ -1332,10 +1355,8 @@ public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
     for (i in 0..n) {
         res += a[i, i]
     }
-
     return res
 }
-
 
 /*
  *  用于将矩阵展开，b=true按行展开，b=false按列展开
@@ -1496,6 +1517,20 @@ public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
         }
     }
     return b
+}
+
+public func conjugate(a: Vector<Complex64>): Vector<Complex64> {
+    return a.apply({x => x.conjugate()})
+}
+
+public func conjugate(a: Matrix<Complex64>): Matrix<Complex64> {
+    return a.apply({x => x.conjugate()})
+}
+
+public func htranspose(a: Matrix<Complex64>): Matrix<Complex64> {
+    let r = a.getRows()
+    let c = a.getCols()
+    return matrix<Complex64>(c, r, {i, j => a[j,i].conjugate()})
 }
 
 public func testVectorBasic() {
@@ -1705,8 +1740,36 @@ public func testSort() {
     assertEqual(b3, vector<Float64>([9.0, 7.0, 5.0, 3.0, 1.0]))
 }
 
-public func testComplexTensor() {
-    // let x = Complex<Float64>(2.0, 1.0)
+public func testComplexVector() {
+    let a = vector<Complex64>([
+        Complex64(1.0, 2.0), Complex64(2.0, 1.0)
+    ])
+    let b = vector<Complex64>([
+        Complex64(1.0, 1.0), Complex64(2.0, 2.0)
+    ])
+    assertApproxEqual(a + b, vector<Complex64>([
+        Complex64(2.0, 3.0), Complex64(4.0, 3.0)
+    ]))
+    assertApproxEqual(conjugate(a), vector<Complex64>([
+        Complex64(1.0, -2.0), Complex64(2.0, -1.0)
+    ]))
+}
+
+public func testComplexMatrix() {
+    let a = matrix<Complex64>([
+        [Complex64(1.0, 2.0), Complex64(2.0, 1.0)],
+        [Complex64(1.0, 1.0), Complex64(2.0, 2.0)]
+    ])
+    let expected_conjugate = matrix<Complex64>([
+        [Complex64(1.0, -2.0), Complex64(2.0, -1.0)],
+        [Complex64(1.0, -1.0), Complex64(2.0, -2.0)]
+    ])
+    let expected_htranspose = matrix<Complex64>([
+        [Complex64(1.0, -2.0), Complex64(1.0, -1.0)],
+        [Complex64(2.0, -1.0), Complex64(2.0, -2.0)]
+    ])
+    assertApproxEqual(conjugate(a), expected_conjugate)
+    assertApproxEqual(htranspose(a), expected_htranspose)
 }
 
 public func testTensor() {
@@ -1730,7 +1793,8 @@ public func testTensor() {
     testDotProduct()
     testNorm()
     testSort()
-    testComplexTensor()
+    testComplexVector()
+    testComplexMatrix()
 }
 
 public func testTensorLarge() {

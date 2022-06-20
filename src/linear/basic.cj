@@ -44,6 +44,25 @@ public func issymmetric(a: Matrix<Float64>, atol!:Float64 = 0.0): Bool {
     return true
 }
 
+public func ishermitian(a: Matrix<Complex64>, atol!:Float64 = 0.0): Bool {
+    if (!a.isSquare()) {
+        return false
+    }
+    let n = a.getRows()
+    for (i in 0..n) {
+        if (abs(a[i,i].imag) > atol) {
+            return false
+        }
+        for (j in i+1..n) {
+            if (abs(a[i,j].real - a[j,i].real) > atol ||
+                abs(a[i,j].imag + a[j,i].imag) > atol) {
+                return false
+            }
+        }
+    }
+    return true
+}
+
 public func testProcrustes() {
     print("    - testProcrustes\n")
     var a = matrix<Float64>(
@@ -87,4 +106,18 @@ public func testSymmetric() {
          [1.0, 0.0, 0.0]]
     )
     assertTrue(issymmetric(a))
+}
+
+public func testHermitian() {
+    print("    - testHermitian\n")
+    var A = matrix<Complex64>(
+        [[Complex64(1.0, 0.0), Complex64(2.0, 3.0)],
+         [Complex64(2.0, -3.0), Complex64(4.0, 0.0)]]
+    )
+    assertTrue(ishermitian(A))
+    var B = matrix<Complex64>(
+        [[Complex64(1.0, 1.0), Complex64(0.0, 3.0)],
+         [Complex64(0.0, 3.0), Complex64(2.0, 0.0)]]
+    )
+    assertFalse(ishermitian(B))
 }
