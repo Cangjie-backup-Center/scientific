@@ -1,3 +1,16 @@
 Anglit distribution
 ===================
 
+The probability density function for `Anglit distribution` is:
+
+.. math::
+
+    f(x) = \sin(2x+\pi/2) = \cos(2x)
+
+for :math:`-\pi/4 \le x\le \pi/4`.
+
+The cumulative distribution function is:
+
+.. math::
+
+    F(x) = \frac{1}{2} + \frac{1}{2}\sin(2x)
