@@ -249,6 +249,9 @@ void c_axes_ylabel(matplot::axes_type* axes, char* str) {
     ylabel(find_handle(axes), s_str);
 }
 
+class matplot::axis_type* c_x_axis(class matplot::axes_type* ptr) {
+    return &(ptr->x_axis());
+}
 
 #ifdef __cplusplus
 };

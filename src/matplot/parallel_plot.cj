@@ -24,6 +24,8 @@ foreign func c_axis_type_tick_values(
 foreign func c_axis_type_ticklabels(
     axis: CPointer<Unit>, ticklabels: CPointer<CString>, len: Int64): CPointer<Unit>
 
+foreign func c_zero_axis(ptr: CPointer<Unit>, zero_axis: Bool): CPointer<Unit>
+
 public func parallelplot(x: Matrix<Float64>): ParallelLines {
     let handle = unsafe { c_parallelplot(x.ptr, x.getRows(), x.getCols()) }
     let pline = ParallelLines(handle)
@@ -58,6 +60,11 @@ public class AxisType {
             unsafe { labels_ptr.write(i, CString(ticklabels[i])) }
         }
         this.ptr = unsafe { c_axis_type_ticklabels(this.ptr, labels_ptr, size) }
+        return this
+    }
+
+    public func zero_axis(zero_axis: Bool): AxisType {
+        this.ptr = unsafe { c_zero_axis(this.ptr, zero_axis) }
         return this
     }
 }

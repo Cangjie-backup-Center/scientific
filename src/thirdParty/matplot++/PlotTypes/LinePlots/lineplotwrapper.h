@@ -87,7 +87,7 @@ void c_axes_xlabel(matplot::axes_type* axes, char* str);
 
 void c_axes_ylabel(matplot::axes_type* axes, char* str);
 
-
+class matplot::axis_type* c_x_axis(class matplot::axes_type* ptr);
 #ifdef __cplusplus
 };
 #endif

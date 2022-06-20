@@ -55,7 +55,8 @@ foreign func c_axes_plot(axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int6
 foreign func c_axes_title(axes: CPointer<Unit>, str: CString): Unit
 foreign func c_axes_xlabel(axes: CPointer<Unit>, str: CString): Unit
 foreign func c_axes_ylabel(axes: CPointer<Unit>, str: CString): Unit
-
+/* Return pointer to matplot::axis_type. */
+foreign func c_x_axis(ptr: CPointer<Unit>): CPointer<Unit>
 
 public enum MarkerStyle {
     | None
@@ -121,6 +122,11 @@ public class AxesType {
 
     func grid(v: Bool) {
         unsafe { c_axes_grid(this.ptr, v) }
+    }
+
+    public func x_axis(): AxisType {
+        let handle = unsafe { c_x_axis(this.ptr) }
+        return AxisType(handle)
     }
 }
 

@@ -58,6 +58,8 @@ add_library(cjmat SHARED
 
     PlotTypes/DiscreteData/barwrapper.cpp
     PlotTypes/DiscreteData/barwrapper.h
+    PlotTypes/DiscreteData/stemplotwrapper.cpp
+    PlotTypes/DiscreteData/stemplotwrapper.h
 
     PlotTypes/Surfaces/surfacewrapper.cpp
     PlotTypes/Surfaces/surfacewrapper.h

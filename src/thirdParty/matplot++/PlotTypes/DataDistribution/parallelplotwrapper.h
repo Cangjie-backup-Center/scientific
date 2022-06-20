@@ -17,6 +17,8 @@ class matplot::axis_type* c_axis_type_tick_values(class matplot::axis_type* axis
 
 class matplot::axis_type* c_axis_type_ticklabels(class matplot::axis_type* axis, char** ticklabels, size_t len);
 
+class matplot::axis_type* c_zero_axis(class matplot::axis_type* ptr, bool zero_axis);
+
 #ifdef __cplusplus
 };
 #endif

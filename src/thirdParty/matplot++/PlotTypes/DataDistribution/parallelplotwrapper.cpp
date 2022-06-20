@@ -62,6 +62,10 @@ class axis_type* c_axis_type_ticklabels(class axis_type* axis, char** ticklabels
     return &axis->ticklabels(labels);
 }
 
+class matplot::axis_type* c_zero_axis(class matplot::axis_type* ptr, bool zero_axis) {
+    return  &ptr->zero_axis(zero_axis);
+}
+
 #ifdef __cplusplus
 };
 #endif
