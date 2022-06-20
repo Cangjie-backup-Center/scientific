@@ -229,6 +229,7 @@ public interface Float<T> <: Real<T> {
     static func log2(a: T): T
     static func log10(a: T): T
     static func exp(a: T): T
+    static func eps(): T
     operator func /(right: T): T
 }
 
@@ -297,6 +298,10 @@ extend Float16 <: Float<Float16> {
         return mexp(a)
     }
 
+    public static func eps(): Float16 {
+        return Float16(0.000977)
+    }
+
     public static func getSize(): UInt64 {
         return 2
     }
@@ -347,6 +352,10 @@ extend Float32 <: Float<Float32> {
         return mexp(a)
     }
 
+    public static func eps(): Float32 {
+        return Float32(1.1920929e-07)
+    }
+
     public static func getSize(): UInt64 {
         return 4
     }
@@ -395,6 +404,10 @@ extend Float64 <: Float<Float64> {
 
     public static func exp(a: Float64): Float64 {
         return mexp(a)
+    }
+
+    public static func eps(): Float64 {
+        return Float64(2.220446049250313e-16)
     }
 
     public static func getSize(): UInt64 {

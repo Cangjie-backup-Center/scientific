@@ -1247,7 +1247,6 @@ public func diag<T>(a: Vector<T>): Matrix<T> where T <: Number<T> {
 }
 
 public func diag<T>(a: Vector<T>, m: Int64, n: Int64): Matrix<T> where T <: Number<T> {
-    let n = a.size()
     let res = zeros<T>(m, n)
     for (i in 0..m) {
         for (j in 0..n) {
@@ -1391,6 +1390,34 @@ public func sumCol<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
         }
     }
     return res
+}
+
+/*
+ *  Compute the minimum.
+ */
+public func min<T>(a: Vector<T>): T where T <: Real<T> {
+    var res = a[0]
+    let n = a.size()
+    for (i in 1..n) {
+        if (res > a[i]) {
+            res = a[i]
+        }
+    }
+    return res 
+}
+
+/*
+ *  Compute the maximum.
+ */
+public func max<T>(a: Vector<T>): T where T <: Real<T> {
+    var res = a[0]
+    let n = a.size()
+    for (i in 1..n) {
+        if (res < a[i]) {
+            res = a[i]
+        }
+    }
+    return res 
 }
 
 /*

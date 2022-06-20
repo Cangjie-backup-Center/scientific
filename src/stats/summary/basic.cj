@@ -9,6 +9,8 @@ import numbers.exp
 import numbers.assertApproxEqual
 import linear.empty
 import linear.Vector
+import linear.max
+import linear.min
 
 public func mean<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.size()
@@ -209,7 +211,7 @@ public func tmin<T>(a: Vector<T>, lowerlimit: T, inclusive: Bool): T where T <: 
         }
     }
 
-    return minValue(temp)
+    return min(temp)
 }
 
 public func tmin<T>(a: Vector<T>, lowerlimit: T): T where T <: Float<T> {
@@ -217,7 +219,7 @@ public func tmin<T>(a: Vector<T>, lowerlimit: T): T where T <: Float<T> {
 }
 
 public func tmin<T>(a: Vector<T>): T where T <: Float<T> {
-    return minValue(a)
+    return min(a)
 }
 
 
@@ -249,7 +251,7 @@ public func tmax<T>(a: Vector<T>, upperlimit: T, inclusive: Bool): T where T <: 
         }
     }
 
-    return maxValue(temp)
+    return max(temp)
 }
 
 public func tmax<T>(a: Vector<T>, upperlimit: T): T where T <: Float<T> { 
@@ -257,7 +259,7 @@ public func tmax<T>(a: Vector<T>, upperlimit: T): T where T <: Float<T> {
 }
 
 public func tmax<T>(a: Vector<T>): T where T <: Float<T> { 
-    return maxValue(a)
+    return max(a)
 }
 
 
@@ -417,38 +419,6 @@ public func sampleVariance<T>(a: Vector<T>): T where T <: Float<T> {
         sum = sum + diff * diff
     }
     return sum / T.fromInt(len - 1)
-}
-
-/*
- *  Compute the minimum.
- */
-public func minValue<T>(a: Vector<T>): T where T <: Float<T> {
-    var res = a[0]
-    let n = a.size()
-
-    for (i in 1..n) {
-        if (res > a[i]) {
-            res = a[i]
-        }
-    }
-
-    return res 
-}
-
-/*
- *  Compute the maximum.
- */
-public func maxValue<T>(a: Vector<T>): T where T <: Float<T> {
-    var res = a[0]
-    let n = a.size()
-
-    for (i in 1..n) {
-        if (res < a[i]) {
-            res = a[i]
-        }
-    }
-
-    return res 
 }
 
 public func variance<T>(a: Vector<T>): T where T <: Float<T> {
