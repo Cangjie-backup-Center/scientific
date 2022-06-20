@@ -4,7 +4,7 @@ Linear algebra
 Methods
 -------
 
-Array creation
+Array Creation
 ^^^^^^^^^^^^^^
 
 ================================ ============
@@ -27,7 +27,7 @@ tril_ (a[, k])                   Lower triangle of a matrix
 triu_ (a[, k])                   Upper triangle of a matrix
 ================================ ============
 
-Array operation
+Array Operation
 ^^^^^^^^^^^^^^^
 
 ================================ ============
@@ -35,16 +35,44 @@ Method                           Description
 ================================ ============
 trace(a)                         Trace of a matrix
 flatten(a[, order])              Flatten a matrix into a vector
-matDet(a)                        Determinant
+================================ ============
+
+Solving Equations
+^^^^^^^^^^^^^^^^^
+================================ ============
+Method                           Description
+================================ ============
 matInv(a)                        Inverse
-kron(a, b)                       Kronecker product
-norm(a, norm)                    Norm of a matrix
-cholesky(a)                      Cholesky decomposition
 solve_banded(kl, ku, ab, b)      Solve equation for banded matrix
 solve_triangular(a, b, lower)    Solve equation for triangular matrix
+matDet(a)                        Determinant
+norm(a, norm)                    Norm of a matrix
+pinv_ (a)                        Moore-Penrose pseudoinverse
+kron(a, b)                       Kronecker product
+================================ ============
+
+Eigenvalue Problems
+^^^^^^^^^^^^^^^^^^^
+
+================================ ============
+Method                           Description
+================================ ============
 eig(a)                           Eigenvalue and eigenvectors
 eigvals(a)                       Eigenvalues
-pinv(a)                          Moore-Penrose pseudoinverse
+================================ ============
+
+Decompositions
+^^^^^^^^^^^^^^
+================================ ============
+Method                           Description
+================================ ============
+svd_ (a[, full_matrices])        Singular value decomposition
+svdvals_ (a)                     Compute singular values of a matrix
+diagsvd_ (s, M, N)               Construct sigma matrix from singular values
+orth_ (a)                        Construct orthonormal basis for range of A using SVD
+null_space_ (a)                  Construct orthonormal basis for null space of A using SVD
+cholesky(a)                      Cholesky decomposition
+polar_ (a)                       Compute the polar decomposition
 ================================ ============
 
 Description
@@ -52,7 +80,7 @@ Description
 
 .. _empty:
 
-.. function:: empty<T>(size)
+.. function:: empty(size)
 
     :param T: type parameter, implements ``Number``
     :param size: Int64, size of the vector
@@ -61,7 +89,7 @@ Description
     Create an empty vector with the given size. Note the vector is *not*
     initialized, hence may contain arbitrary content.
 
-.. function:: empty<T>(rows, cols)
+.. function::noindex:: empty(rows, cols)
 
     :param T: type parameter, implements ``Number``
     :param rows: Int64, number of rows of the matrix
@@ -71,7 +99,7 @@ Description
     Create an empty matrix with the given number of rows and columns. Note
     the matrix is *not* initialized, hence may contain arbitrary content.
 
-.. function:: empty<T>(dims)
+.. function::noindex:: empty(dims)
 
     :param T: type parameter, implements ``Number``
     :param dims: Array<Int64>, list of dimensions of the tensor
@@ -82,7 +110,7 @@ Description
 
 .. _zeros:
 
-.. function:: zeros<T>(size)
+.. function:: zeros(size)
 
     :param T: type parameter, implements ``Number``
     :param size: Int64, size of the vector
@@ -90,7 +118,7 @@ Description
 
     Create a vector with the given size, initialized to zeros.
 
-.. function:: zeros<T>(rows, cols)
+.. function::noindex:: zeros(rows, cols)
 
     :param T: type parameter, implements ``Number``
     :param rows: Int64, number of rows of the matrix
@@ -100,7 +128,7 @@ Description
     Create a matrix with the given number of rows and columns,
     initialized to zeros.
     
-.. function:: zeros<T>(dims)
+.. function::noindex:: zeros(dims)
 
     :param T: type parameter, implements ``Number``
     :param dims: Array<Int64>, list of dimensions of the tensor
@@ -110,7 +138,7 @@ Description
 
 .. _vector:
 
-.. function:: vector<T>(size, x)
+.. function:: vector(size, x)
 
     :param T: type parameter, implements ``Number``
     :param size: Int64, size of the vector
@@ -119,7 +147,7 @@ Description
     Create a vector with the given size, with each element initialized
     to the given value.
 
-.. function:: vector<T>(size, f)
+.. function::noindex:: vector(size, f)
 
     :param T: type parameter, implements ``Number``
     :param size: Int64, size of the vector
@@ -128,7 +156,7 @@ Description
     Create a vector with the given size, with each element initialized
     according to the provided function.
 
-.. function:: vector<T>(a)
+.. function::noindex:: vector(a)
 
     :param T: type parameter, implements ``Number``
     :param a: Array<T>, initialization array.
@@ -137,7 +165,7 @@ Description
 
 .. _matrix:
 
-.. function:: matrix<T>(rows, cols, x)
+.. function:: matrix(rows, cols, x)
 
     :param T: type paramter, implements ``Number``
     :param rows: Int64, number of rows of the matrix
@@ -147,7 +175,7 @@ Description
     Create a matrix with the given number of rows and columns, with each
     element initialized to the given value.
 
-.. function:: matrix<T>(rows, cols, f)
+.. function::noindex:: matrix(rows, cols, f)
 
     :param T: type parameter, implements ``Number``
     :param rows: Int64, number of rows of the matrix
@@ -158,7 +186,7 @@ Description
     Create a matrix with the given number of rows and columns, with each
     element initialized according to the provided function.
 
-.. function:: matrix<T>(a)
+.. function::noindex:: matrix(a)
 
     :param T: type parameter, implements ``Number``
     :param a: Array<Array<T>>, initialization array
@@ -167,7 +195,7 @@ Description
 
 .. _tensor:
 
-.. function:: tensor<T>(dims, x)
+.. function:: tensor(dims, x)
 
     :param T: type parameter, implements ``Number``
     :param dims: Array<Int64>, list of dimensions of the tensor
@@ -176,7 +204,7 @@ Description
     Create a tensor with the given size, with each element initialized
     to the given value.
 
-.. function:: tensor<T>(dims, f)
+.. function::noindex:: tensor(dims, f)
 
     :param T: type parameter, implements ``Number``
     :param dims: Array<Int64>, list of dimensions of the tensor
@@ -188,7 +216,7 @@ Description
 
 .. _eye:
 
-.. function:: eye<T>(size)
+.. function:: eye(size)
 
     :param T: type parameter, implements ``Number``
     :param size: Int64, number of rows (and columns) of the matrix
@@ -197,7 +225,7 @@ Description
 
 .. _diag:
 
-.. function:: diag<T>(a)
+.. function:: diag(a)
 
     :param T: type parameter, implements ``Number``
     :param a: Vector<T>, values on the diagonal
@@ -207,7 +235,7 @@ Description
 
 .. _arange:
 
-.. function:: arange<T>(start, stop, step)
+.. function:: arange(start, stop, step)
 
     :param T: type parameter, implements ``Real``
     :param start: T, starting value
@@ -224,7 +252,7 @@ Description
 
 .. _linspace:
 
-.. function:: linspace<T>(start, stop[, num])
+.. function:: linspace(start, stop[, num])
 
     :param T: type parameter, implements ``Float``
     :param start: T, starting value
@@ -238,7 +266,7 @@ Description
 
 .. _logspace:
 
-.. function:: logspace<T>(start, stop[, num])
+.. function:: logspace(start, stop[, num])
 
     :param T: type parameter, implements ``Float``
     :param start: T, base-10 logarithm of the starting value
@@ -256,7 +284,7 @@ Description
 
 .. _geomspace:
 
-.. function:: geomspace<T>(start, stop[, num])
+.. function:: geomspace(start, stop[, num])
 
     :param T: type parameter, implements ``Float``
     :param start: T, starting value
@@ -273,7 +301,7 @@ Description
 
 .. _meshgrid:
 
-.. function:: meshgrid<T>(x, y)
+.. function:: meshgrid(x, y)
 
     :param T: type parameter, implements ``Number``
     :param x: Vector<T>, values on the :math:`x`-axis
@@ -286,7 +314,7 @@ Description
     in :math:`X` is constant, corresponding to a value in ``x``. Each row in :math:`Y`
     is constant, corresponding to a value in ``y``.
 
-.. function:: meshgrid<T>(x, y, f)
+.. function::noindex:: meshgrid(x, y, f)
 
     :param T: type parameter, implements ``Number``
     :param x: Vector<T>, values on the :math:`x`-axis
@@ -300,7 +328,7 @@ Description
 
 .. _tri:
 
-.. function:: tri<T>(rows, cols[, k])
+.. function:: tri(rows, cols[, k])
 
     :param T: type parameter, implements ``Number``
     :param rows: Int64, number of rows of the matrix
@@ -312,7 +340,7 @@ Description
 
 .. _tril:
 
-.. function:: tril<T>(a[, k])
+.. function:: tril(a[, k])
 
     :param T: type parameter, implements ``Number``
     :param a: Matrix<T>, the original matrix
@@ -323,7 +351,7 @@ Description
 
 .. _triu:
 
-.. function:: triu<T>(a[, k])
+.. function:: triu(a[, k])
 
     :param T: type parameter, implements ``Number``
     :param a: Matrix<T>, the original matrix
@@ -355,3 +383,156 @@ Description
 .. _eigvals:
 
 .. _pinv:
+
+.. function:: pinv(A[, atol, rtol])
+
+    :param A: Matrix<Float64>
+    :param atol: absolute tolerance
+    :param rtol: relative tolerance
+    :return: Matrix<Float64>, the Moore-Penrose pseudoinverse of :math:`A`.
+
+    Compute the Moore-Penrose pseudoinverse of :math:`A`.
+
+    First, compute the singular value decomposition :math:`A=USV^T`, then
+    take the :math:`T` to be the diagonal matrix that inverts every nonzero
+    value on the diagonal of :math:`S`. Here a singular value is determined
+    to be nonzero if it is greater than ``atol + max(s) * rtol``. If ``rtol``
+    is set to zero, it is considered to be floating point eps multiplied by
+    the maximum dimension of :math:`A`.
+
+    Example:
+
+    1. The pseudoinverse of the following matrix :math:`A` is itself:
+
+    .. math::
+
+        \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}
+
+    ::
+
+        var A = matrix<Float64>(
+            [[1.0, 0.0, 0.0],
+             [0.0, 1.0, 0.0],
+             [0.0, 0.0, 0.0]]
+        )
+        let pinvA = pinv(A)
+
+.. _svd:
+
+.. function:: svd(A[, full_matrices])
+
+    :param A: Matrix<Float64>
+    :param full_matrices: Bool
+    :return: (Matrix<Float64>, Vector<Float64>, Matrix<Float64>), the triple :math:`(U,s,V^T)`
+        for the singular value decomposition.
+
+    Compute the singular value decomposition :math:`A=USV^T` of :math:`A`.
+
+    Let :math:`A` has dimension :math:`M\times N` and let :math:`K=\min(M,N)`.
+    If ``full_matrices`` is true, then both :math:`U` and :math:`V` are unitary,
+    with dimensions :math:`M\times M` and :math:`N\times N`, respectively.
+    If ``full_matrices`` is false, then :math:`U` has dimension :math:`M\times K`,
+    with columns orthonormal, and :math:`V` has dimension :math:`K\times N`, with
+    rows orthonormal. The singular values real and non-positive.
+
+.. _svdvals:
+
+.. function:: svdvals(A)
+
+    :param A: Matrix<Float64>
+    :return: Vector<Float64>, singular values of the matrix.
+
+    Return the singular values of the matrix :math:`A`.
+
+.. _diagsvd:
+
+.. function:: diagsvd(s, m, n)
+
+    :param s: Vector<Float64>, the singular values
+    :param m: Int64, number of rows
+    :param n: Int64, number of columns
+    :return: Matrix<Float64>, sigma matrix in SVD
+
+    Construct the sigma matrix in SVD from the vector of singular values, as well
+    as the dimensions :math:`m` and :math:`n`.
+
+    This is simply an :math:`m\times n` matrix with singular values on the diagonal.
+
+.. _orth:
+
+.. function:: orth(A[, rcond])
+
+    :param A: Matrix<Float64>
+    :param rcond: Float64, the relative condition number. Optional, default
+        value 0.0 to be explained below.
+    :return: Matrix<Float64>, the columns form an orthonormal basis for the
+        range of :math:`A`.
+
+    Compute an orthonormal basis for the range of :math:`A`.
+
+    This is done by first taking singular value decomposition :math:`A=USV^T`,
+    then take the columns of :math:`U` corresponding to "zero" singular
+    values. Singular values ``s`` smaller than ``rcond * max(s)`` are considered
+    zero. If ``rcond`` is set to zero, it is considered to be floating point eps
+    multiplied by the maximum dimension of :math:`A`.
+
+.. _null_space:
+
+.. function:: null_space(A[, rcond])
+
+    :param A: Matrix<Float64>
+    :param rcond: Float64, the relative condition number. Optional, default
+        value 0.0 to be explained below.
+    :return: Matrix<Float64>, the columns form an orthonormal basis for the
+        null space of :math:`A`.
+
+    Compute an orthonormal basis for the null space of :math:`A`.
+    
+    This is done by first taking singular value decomposition :math:`A=USV^T`,
+    then take the rows of :math:`V` corresponding to "zero" singular
+    values. Singular values ``s`` smaller than ``rcond * max(s)`` are considered
+    zero. If ``rcond`` is set to zero, it is considered to be floating point eps
+    multiplied by the maximum dimension of :math:`A`.
+    
+.. _polar:
+
+.. function:: polar(A)
+
+    :param A: Matrix<Float64>
+    :return: (Matrix<Float64>, Matrix<Float64>), the pair of matrices U and P.
+
+    Compute the polar decomposition of a matrix :math:`A=UP`. Suppose :math:`A`
+    has dimension :math:`m\times n`, then :math:`U` has dimension :math:`m\times n`
+    and :math:`P` has dimension :math:`n\times n`. If :math:`A` is a square matrix,
+    then :math:`U` is unitary. If :math:`m > n`, then the columns of :math:`U` are
+    orthonormal. If :math:`m < n`, then the rows of :math:`U` are orthonormal. The
+    matrix :math:`P` is positive semi-definite. If :math:`A` is nonsingular, then
+    :math:`P` is positive definite.
+
+    Let :math:`A=WSV^T` be the singular value decomposition of :math:`A`, then the
+    polar decomposition is given by :math:`U=WV^T` and :math:`P=VSV^T`.
+
+    Example:
+
+    1. Compute polar decomposition of the following square matrix.
+
+    .. math::
+        
+        A = \begin{bmatrix} 1 & -1 \\ 2 & 4 \end{bmatrix}
+
+    ::
+
+        var A = matrix<Float64>([[1.0, -1.0], [2.0, 4.0]])
+        var (U, P) = polar(A)
+
+    The result is:
+
+    .. math::
+
+        U = \begin{bmatrix} 0.857493 & -0.514496 \\ 0.514496 & 0.857493 \end{bmatrix}
+
+        P = \begin{bmatrix} 1.886484 & 1.200490 \\ 1.200490 & 3.944467 \end{bmatrix}
+
+    2. Case when the input matrix has :math:`m < n`.
+
+    3. Case when the input matrix has :math:`m > n`.
