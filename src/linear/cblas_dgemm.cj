@@ -255,7 +255,7 @@ public func test_zgemm() {
         [[Complex64(10.0, 7.0), Complex64(-1.0, 17.0)],
          [Complex64(4.0, -3.0), Complex64(-1.0, 6.0)]]
     )
-    assertApproxEqual(c, expected_c)
+    assertApproxEqualC(c, expected_c)
 }
 
 public func test_cgemm() {
@@ -272,7 +272,7 @@ public func test_cgemm() {
         [[Complex32(10.0, 7.0), Complex32(-1.0, 17.0)],
          [Complex32(4.0, -3.0), Complex32(-1.0, 6.0)]]
     )
-    assertApproxEqual(c, expected_c)
+    assertApproxEqualC(c, expected_c)
 }
 
 public func testCBlasLevel3() {

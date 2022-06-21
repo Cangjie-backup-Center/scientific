@@ -13,12 +13,12 @@ public interface Complex<T> <: Number<T> {
     func approxEqual(right: T, atol: Float64): Bool
 }
 
-public func approxEqual<T>(a: T, b: T, atol!:Float64 = 1e-7): Bool where T <: Complex<T> {
+public func approxEqualC<T>(a: T, b: T, atol!:Float64 = 1e-7): Bool where T <: Complex<T> {
     return a.approxEqual(b, atol)
 }
 
-public func assertApproxEqual<T>(a: T, b: T, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
-    if (approxEqual<T>(a, b, atol:atol)) {
+public func assertApproxEqualC<T>(a: T, b: T, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
+    if (approxEqualC<T>(a, b, atol:atol)) {
         return ()
     } else {
         print("a = ${a}, b = ${b}\n")
@@ -187,10 +187,10 @@ public func testComplex64() {
     assertApproxEqual(x.norm(), 2.23606797749979, atol:1e-10)
 
     let y = Complex64(1.0, 1.0)
-    assertApproxEqual(x + y, Complex64(3.0, 2.0), atol:1e-10)
-    assertApproxEqual(x - y, Complex64(1.0, 0.0), atol:1e-10)
-    assertApproxEqual(x * y, Complex64(1.0, 3.0), atol:1e-10)
-    assertApproxEqual(x.conjugate(), Complex64(2.0, -1.0), atol:1e-10)
+    assertApproxEqualC(x + y, Complex64(3.0, 2.0), atol:1e-10)
+    assertApproxEqualC(x - y, Complex64(1.0, 0.0), atol:1e-10)
+    assertApproxEqualC(x * y, Complex64(1.0, 3.0), atol:1e-10)
+    assertApproxEqualC(x.conjugate(), Complex64(2.0, -1.0), atol:1e-10)
 }
 
 public func testComplex32() {
@@ -199,10 +199,10 @@ public func testComplex32() {
     assertApproxEqual(x.norm(), Float32(2.236068), atol:1e-5)
 
     let y = Complex32(1.0, 1.0)
-    assertApproxEqual(x + y, Complex32(3.0, 2.0), atol:1e-5)
-    assertApproxEqual(x - y, Complex32(1.0, 0.0), atol:1e-5)
-    assertApproxEqual(x * y, Complex32(1.0, 3.0), atol:1e-5)
-    assertApproxEqual(x.conjugate(), Complex32(2.0, -1.0), atol:1e-5)
+    assertApproxEqualC(x + y, Complex32(3.0, 2.0), atol:1e-5)
+    assertApproxEqualC(x - y, Complex32(1.0, 0.0), atol:1e-5)
+    assertApproxEqualC(x * y, Complex32(1.0, 3.0), atol:1e-5)
+    assertApproxEqualC(x.conjugate(), Complex32(2.0, -1.0), atol:1e-5)
 }
 
 public func testComplex() {

@@ -16,6 +16,7 @@ import numbers.power
 import numbers.abs
 import numbers.log10
 import numbers.assertApproxEqual
+import numbers.assertApproxEqualC
 import stats.random.Random
 import stats.normal.normalSampleFloat64
 import stats.normal.truncNormalSampleFloat64
@@ -988,17 +989,17 @@ public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-
     }
     var size = a.size()
     for (i in 0..size) {
-        assertApproxEqual(a[i], b[i], atol:atol)
+        assertApproxEqual<T>(a[i], b[i], atol:atol)
     }
 }
 
-public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
+public func assertApproxEqualC<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
     if (a.size() != b.size()) {
         throw AssertionException("assertApproxEqual: vector dimension is not same.")
     }
     var size = a.size()
     for (i in 0..size) {
-        assertApproxEqual(a[i], b[i], atol:atol)
+        assertApproxEqualC<T>(a[i], b[i], atol:atol)
     }
 }
 
@@ -1010,12 +1011,12 @@ public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-
     var col = a.getCols()
     for (i in 0..row) {
         for (j in 0..col) {
-            assertApproxEqual(a[i,j], b[i,j], atol:atol)
+            assertApproxEqual<T>(a[i,j], b[i,j], atol:atol)
         }
     }
 }
 
-public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
+public func assertApproxEqualC<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
     if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
         throw AssertionException("assertApproxEqual: matrix dimension is not same.")
     }
@@ -1023,7 +1024,7 @@ public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-
     var col = a.getCols()
     for (i in 0..row) {
         for (j in 0..col) {
-            assertApproxEqual(a[i,j], b[i,j], atol:atol)
+            assertApproxEqualC<T>(a[i,j], b[i,j], atol:atol)
         }
     }
 }
@@ -1753,10 +1754,10 @@ public func testComplexVector() {
     let b = vector<Complex64>([
         Complex64(1.0, 1.0), Complex64(2.0, 2.0)
     ])
-    assertApproxEqual(a + b, vector<Complex64>([
+    assertApproxEqualC(a + b, vector<Complex64>([
         Complex64(2.0, 3.0), Complex64(4.0, 3.0)
     ]))
-    assertApproxEqual(conjugate(a), vector<Complex64>([
+    assertApproxEqualC(conjugate(a), vector<Complex64>([
         Complex64(1.0, -2.0), Complex64(2.0, -1.0)
     ]))
 }
@@ -1774,8 +1775,8 @@ public func testComplexMatrix() {
         [Complex64(1.0, -2.0), Complex64(1.0, -1.0)],
         [Complex64(2.0, -1.0), Complex64(2.0, -2.0)]
     ])
-    assertApproxEqual(conjugate(a), expected_conjugate)
-    assertApproxEqual(htranspose(a), expected_htranspose)
+    assertApproxEqualC(conjugate(a), expected_conjugate)
+    assertApproxEqualC(htranspose(a), expected_htranspose)
 }
 
 public func testTensor() {
