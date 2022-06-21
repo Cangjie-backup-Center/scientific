@@ -136,6 +136,27 @@ public func gennormPlot() {
     clear()
 }
 
+public func genexponPlot() {
+
+    fplot({x => genexponPDF(x, 3.0, 5.0, 7.0)}, 0.01, 1.0).display_name("a = 3.0")
+    hold(true)
+    fplot({x => genexponPDF(x, 7.0, 5.0, 3.0)}, 0.01, 1.0).display_name("a = 7.0")
+    fplot({x => genexponPDF(x, 10.0, 15.0, 5.0)}, 0.01, 1.0).display_name("a = 10.0")
+    hold(false)
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/genexpon/genexponpdf.svg", "svg")
+    clear()
+
+    fplot({x => genexponCDF(x, 3.0, 5.0, 7.0)}, 0.01, 1.0).display_name("a = 3.0")
+    hold(true)
+    fplot({x => genexponCDF(x, 7.0, 5.0, 3.0)}, 0.01, 1.0).display_name("a = 7.0")
+    fplot({x => genexponCDF(x, 10.0, 15.0, 5.0)}, 0.01, 1.0).display_name("a = 10.0")
+    hold(false)
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/genexpon/genexponpdf.svg", "svg")
+    clear()
+}
+
 public func continuousPlot() {
     let f = gcf()
     f.height(f.height() / 2)
@@ -146,6 +167,6 @@ public func continuousPlot() {
     foldnormPlot()
     genlogisticPlot()
     gennormPlot()
-
+    genexponPlot()
     f.height(f.height() / 2)
 }
