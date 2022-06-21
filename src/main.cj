@@ -31,6 +31,7 @@ import stats.continuous.testExpon
 import stats.continuous.testExponnorm
 import stats.continuous.testExponweib
 import stats.continuous.testExponpow
+import stats.continuous.testFatiguelife
 import stats.continuous.testFisk
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
@@ -142,6 +143,7 @@ func runUnitTests() {
     testExponnorm()
     testExponweib()
     testExponpow()
+    testFatiguelife()
     testFisk()
     testWeibull_min()
 
