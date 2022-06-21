@@ -85,6 +85,23 @@ public func foldcauchyPlot() {
     clear()
 }
 
+public func foldnormPlot() {
+
+    fplot({x => foldnormPDF(x, 2.0)}, 0.1, 6.0)
+    title("Foldnorm PDF Plot")
+    xlabel("x")
+    ylabel("FoldnormPDF(x,2.0)")
+    save("./tests/imgs/stats/continuous/foldnorm/foldnormpdf.svg", "svg")
+    clear()
+
+    fplot({x => foldnormCDF(x, 2.0)}, 0.1, 6.0)
+    title("Foldnorm CDF Plot")
+    xlabel("x")
+    ylabel("FoldnormCDF(x,2.0)")
+    save("./tests/imgs/stats/continuous/foldnorm/foldnormcdf.svg", "svg")
+    clear()
+}
+
 public func continuousPlot() {
     let f = gcf()
     f.height(f.height() / 2)
@@ -92,5 +109,6 @@ public func continuousPlot() {
     exponpowPlot()
     fatiguelifePlot()
     foldcauchyPlot()
+    foldnormPlot()
     f.height(f.height() / 2)
 }

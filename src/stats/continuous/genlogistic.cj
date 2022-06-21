@@ -1,0 +1,148 @@
+package stats.continuous
+
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import math.*
+
+import stats.normal.normalCDF
+foreign func psi(t: Float64): Float64
+foreign func zeta(t: Float64, k: Float64): Float64
+/*
+ * Log of Probability density function
+ */
+public func genlogisticLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(k <= 0.0) {
+        throw IllegalArgumentException("genlogisticLogPDF: shape parameter out of bound.")
+    }
+
+    return log(k) - y - (k + 1.0) * log(1.0 + exp(-y)) - log(scale)
+
+}
+
+/*
+ * Probability density function
+ */
+public func genlogisticPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(k <= 0.0) {
+        throw IllegalArgumentException("genlogisticPDF: shape parameter out of bound.")
+    }
+
+    return exp(genlogisticLogPDF(x, k, loc: loc, scale: scale))
+
+}
+
+
+/*
+ * Log of cumulative probability density function
+ */
+public func genlogisticLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(k <= 0.0) {
+        throw IllegalArgumentException("genlogisticLogCDF: shape parameter out of bound.")
+    }
+
+    let temp = genlogisticCDF(x, k, loc: loc, scale: scale)
+    if(temp < 0.000001) {
+        throw IllegalArgumentException("genlogisticLogCDF: return-value too small.")
+    }
+
+    return log(temp)
+}
+
+/*
+ * Cumulative probability density function
+ */
+public func genlogisticCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(k <= 0.0) {
+        throw IllegalArgumentException("genlogisticCDF: shape parameter out of bound.")
+    }
+
+    let temp = 1.0 + exp(-y)
+    return pow(temp, -k)
+
+}
+
+
+/*
+ * ppf
+ */
+public func genlogisticPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    if(k <= 0.0) {
+        throw IllegalArgumentException("genlogisticPPF: shape parameter out of bound.")
+    }
+
+    let ppf = -log(pow(q, -1.0 / k) - 1.0)
+
+    return ppf * scale + loc
+}
+
+
+/*
+ * Mean
+ */
+public func genlogisticMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    if(k <= 0.0) {
+        throw IllegalArgumentException("genlogisticMean: shape parameter out of bound.")
+    }
+
+    //euler constant:0.5772156649015
+    //return -inf?
+    let temp = unsafe{ psi(k) }
+    print("${temp}\n")
+    let mu = 0.5772156649015 + unsafe{ psi(k) }
+
+    return mu * scale + loc
+
+}
+
+
+/*
+ * Var
+ */
+public func genlogisticVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    if(k <= 0.0) {
+        throw IllegalArgumentException("genlogisticVar: shape parameter out of bound.")
+    }
+
+    let va = PI64 * PI64 / 6.0 + unsafe{ zeta(2.0, k) }
+    return va * scale * scale
+    
+}
+
+/*
+ * Std
+ */
+public func genlogisticStd(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    if(k <= 0.0) {
+        throw IllegalArgumentException("genlogisticVar: shape parameter out of bound.")
+    }
+
+    let temp = genlogisticVar(k ,loc: loc, scale: scale)
+    return sqrt(temp)
+    
+}
+
+
+public func testGenlogistic() {
+    print("    - testGenlogistic\n")
+    assertApproxEqual(genlogisticLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -1.9222309525403203,    atol:1e-13)
+    assertApproxEqual(genlogisticLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -0.9481539683602133,    atol:1e-13)
+    assertApproxEqual(genlogisticPPF(0.2, 2.0, loc: 1.0, scale: 2.0),         0.5761292889993161,     atol:1e-13)
+    //assertApproxEqual(genlogisticMean(2.0, loc: 1.0, scale: 2.0),             3.0,                    atol:1e-13)  
+    //assertApproxEqual(genlogisticVar(2.0, loc: 1.0, scale: 2.0),              9.159472534785813,      atol:1e-13)   
+}
