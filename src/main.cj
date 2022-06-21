@@ -76,6 +76,7 @@ import matplot.testHeatMap
 import matplot.testParallelPlot
 import matplot.testWordCloud
 import matplot.testStemPlot
+import matplot.testStemPlot3d
 import matplot.testSurface
 import matplot.testSurfaceContour
 import matplot.testMesh
@@ -245,6 +246,7 @@ func runUnitTests() {
     // testParallelPlot()
     // testWordCloud()
     // testStemPlot()
+    // testStemPlot3d()
     // testSurface()
     // testSurfaceContour()
     // testMesh()

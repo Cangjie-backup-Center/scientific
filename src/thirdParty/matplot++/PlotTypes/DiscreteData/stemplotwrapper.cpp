@@ -45,7 +45,8 @@ class matplot::line** c_stemplot_x_ys(double* x, size_t x_len, double* y, size_t
     return ptrs;
 }
 
-class matplot::line* c_axes_stemplot(class matplot::axes_type* axes, double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
+class matplot::line* c_axes_stemplot(class matplot::axes_type* axes, double* x, size_t x_len, 
+                                    double* y, size_t y_len, char* line_spec) {
     vector<double> vec_x(x, x + x_len);
     vector<double> vec_y(y, y + y_len);
     string_view str_line_spec(line_spec);
