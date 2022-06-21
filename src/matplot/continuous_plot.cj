@@ -1,35 +1,52 @@
 package matplot
 
 public func exponweibPlot() {
-
-    fplot({x => exponweibPDF(x, 3.0, 2.0)}, 0.5, 3.0)
+    fplot({x => exponweibPDF(x, 0.5, 2.0)}, 0.01, 3.0).display_name("a = 0.5")
+    hold(true)
+    fplot({x => exponweibPDF(x, 1.0, 2.0)}, 0.01, 3.0).display_name("a = 1.0")
+    fplot({x => exponweibPDF(x, 3.0, 2.0)}, 0.01, 3.0).display_name("a = 3.0")
+    hold(false)
     title("Exponweib PDF Plot")
     xlabel("x")
-    ylabel("ExponweibPDF(x,3.0,2.0)")
+    ylabel("f(x)")
+    legend(true)
     save("./tests/imgs/stats/continuous/exponweib/exponweibpdf.svg", "svg")
     clear()
 
-    fplot({x => exponweibCDF(x, 3.0, 2.0)}, 0.5, 3.0)
+    fplot({x => exponweibCDF(x, 0.5, 2.0)}, 0.01, 3.0).display_name("a = 0.5")
+    hold(true)
+    fplot({x => exponweibCDF(x, 1.0, 2.0)}, 0.01, 3.0).display_name("a = 1.0")
+    fplot({x => exponweibCDF(x, 3.0, 2.0)}, 0.01, 3.0).display_name("a = 3.0")
+    hold(false)
     title("Exponweib CDF Plot")
     xlabel("x")
-    ylabel("ExponweibCDF(x,3.0,2.0)")
+    ylabel("F(x)")
+    legend(true)
     save("./tests/imgs/stats/continuous/exponweib/exponweibcdf.svg", "svg")
     clear()
 }
 
 public func exponpowPlot() {
-
-    fplot({x => exponpowPDF(x, 2.7)}, 0.2, 2.0)
+    fplot({x => exponpowPDF(x, 1.0)}, 0.01, 2.0).display_name("b = 1.0")
+    hold(true)
+    fplot({x => exponpowPDF(x, 2.0)}, 0.01, 2.0).display_name("b = 2.0")
+    fplot({x => exponpowPDF(x, 3.0)}, 0.01, 2.0).display_name("b = 3.0")
+    hold(false)
     title("Exponpow PDF Plot")
     xlabel("x")
-    ylabel("ExponpowPDF(x,2.7)")
+    ylabel("f(x)")
+    legend(true)
     save("./tests/imgs/stats/continuous/exponpow/exponpowpdf.svg", "svg")
     clear()
 
-    fplot({x => exponpowCDF(x, 2.7)}, 0.2, 2.0)
+    fplot({x => exponpowCDF(x, 1.0)}, 0.01, 2.0).display_name("b = 1.0")
+    hold(true)
+    fplot({x => exponpowCDF(x, 2.0)}, 0.01, 2.0).display_name("b = 2.0")
+    fplot({x => exponpowCDF(x, 3.0)}, 0.01, 2.0).display_name("b = 3.0")
     title("Exponpow CDF Plot")
     xlabel("x")
-    ylabel("ExponpowCDF(x,2.7)")
+    ylabel("F(x)")
+    legend(true)
     save("./tests/imgs/stats/continuous/exponpow/exponpowcdf.svg", "svg")
     clear()
 }
@@ -69,8 +86,11 @@ public func foldcauchyPlot() {
 }
 
 public func continuousPlot() {
+    let f = gcf()
+    f.height(f.height() / 2)
     exponweibPlot()
     exponpowPlot()
     fatiguelifePlot()
     foldcauchyPlot()
+    f.height(f.height() / 2)
 }

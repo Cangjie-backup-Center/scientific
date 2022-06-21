@@ -13,6 +13,10 @@ unsigned int c_get_figure_width(matplot::figure_type* f);
 
 void c_figure_width(matplot::figure_type* f, unsigned int w);
 
+unsigned int c_get_figure_height(matplot::figure_type* f);
+
+void c_figure_height(matplot::figure_type* f, unsigned int h);
+
 void c_x_position(matplot::figure_type* f, unsigned int x);
 
 void c_y_position(matplot::figure_type* f, unsigned int y);

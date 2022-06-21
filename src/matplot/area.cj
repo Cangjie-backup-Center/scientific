@@ -9,7 +9,9 @@ import linear.linspace
 
 foreign func c_gcf(): CPointer<Unit>
 foreign func c_get_figure_width(figure: Int64): UInt32
-foreign func c_figure_width(figure: Int64, w: UInt32): Unit
+foreign func c_figure_width(figure: Int64, h: UInt32): Unit
+foreign func c_get_figure_height(figure: Int64): UInt32
+foreign func c_figure_height(figure: Int64, h: UInt32): Unit
 foreign func c_x_position(figure: Int64, x: UInt32): Unit
 foreign func c_y_position(figure: Int64, y: UInt32): Unit
 foreign func c_area(
@@ -43,11 +45,19 @@ public class FigureType {
     }
 
     func width() {
-        return unsafe{ c_get_figure_width(this.ptr) }
+        return unsafe { c_get_figure_width(this.ptr) }
     }
 
     func width(w: UInt32) {
-        unsafe { c_figure_width(this.ptr, w)}
+        unsafe { c_figure_width(this.ptr, w) }
+    }
+
+    func height() {
+        return unsafe { c_get_figure_height(this.ptr) }
+    }
+
+    func height(w: UInt32) {
+        unsafe { c_figure_height(this.ptr, w) }
     }
 
     func x_position(x: UInt32) {

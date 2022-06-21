@@ -211,6 +211,10 @@ class matplot::line* c_marker_face(class matplot::line* line_handle, bool v) {
     return &line_handle->marker_face(v);
 }
 
+void c_display_name(class matplot::line* line_handle, char* display_name) {
+    line_handle->display_name(string_view(display_name));
+}
+
 bool c_save(char* filename, char* format) {
     return save(string(filename), string(format));
 }
@@ -251,6 +255,10 @@ void c_axes_ylabel(matplot::axes_type* axes, char* str) {
 
 class matplot::axis_type* c_x_axis(class matplot::axes_type* ptr) {
     return &(ptr->x_axis());
+}
+
+void c_legend(bool visible) {
+    legend(visible);
 }
 
 #ifdef __cplusplus

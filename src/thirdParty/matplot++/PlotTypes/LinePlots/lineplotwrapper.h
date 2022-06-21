@@ -73,6 +73,8 @@ class matplot::line* c_marker_face_color_str(class matplot::line* line_handle, c
 
 class matplot::line* c_marker_face_color_rgb(class matplot::line* line_handle, float r, float g, float b);
 
+void c_display_name(class matplot::line* line_handle, char* display_name);
+
 bool c_save(char* filename, char* format);
 
 void c_tiledlayout(size_t rows, size_t cols);
@@ -88,6 +90,9 @@ void c_axes_xlabel(matplot::axes_type* axes, char* str);
 void c_axes_ylabel(matplot::axes_type* axes, char* str);
 
 class matplot::axis_type* c_x_axis(class matplot::axes_type* ptr);
+
+void c_legend(bool visible);
+
 #ifdef __cplusplus
 };
 #endif

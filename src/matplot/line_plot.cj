@@ -33,6 +33,8 @@ foreign func c_marker_face(line: CPointer<Unit>, v: Bool): CPointer<Unit>
 foreign func c_marker_face_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
 foreign func c_marker_face_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 
+foreign func c_display_name(line: CPointer<Unit>, display_name: CString): Unit
+
 foreign func c_title(str: CString): Unit
 foreign func c_xlabel(str: CString): Unit
 foreign func c_ylabel(str: CString): Unit
@@ -57,6 +59,8 @@ foreign func c_axes_xlabel(axes: CPointer<Unit>, str: CString): Unit
 foreign func c_axes_ylabel(axes: CPointer<Unit>, str: CString): Unit
 /* Return pointer to matplot::axis_type. */
 foreign func c_x_axis(ptr: CPointer<Unit>): CPointer<Unit>
+
+foreign func c_legend(visible: Bool): Unit
 
 public enum MarkerStyle {
     | None
@@ -202,6 +206,10 @@ public open class Line {
         this.ptr = unsafe { c_marker_face_color_rgb(this.ptr, r, g, b) }
         return this
     }
+
+    public func display_name(display_name: String): Unit {
+        unsafe { c_display_name(this.ptr, CString(display_name)) }
+    }
 }
 
 public func save(filename: String, format: String): Bool {
@@ -250,6 +258,7 @@ public func clear(): Unit {
     title("")
     xlabel("")
     ylabel("")
+    legend(false)
     colorbar(false)
     unsafe { c_clear() }
 }
@@ -362,6 +371,10 @@ public func xlabel(axes: AxesType, str: String): Unit {
 
 public func ylabel(axes: AxesType, str: String): Unit {
     unsafe { c_axes_ylabel(axes.ptr, CString(str)) }
+}
+
+public func legend(visible: Bool): Unit {
+    unsafe { c_legend(visible) }
 }
 
 public func testPlot1() {
