@@ -30,6 +30,7 @@ import stats.continuous.testDweibull
 import stats.continuous.testExpon
 import stats.continuous.testExponnorm
 import stats.continuous.testExponweib
+import stats.continuous.testExponpow
 import stats.continuous.testFisk
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
@@ -87,6 +88,7 @@ import matplot.testContour
 import matplot.testFilledContour
 import matplot.testFunctionContour
 import matplot.testImageShow
+import matplot.continuousPlot
 
 import matplot.testTCDF
 /*
@@ -112,6 +114,7 @@ func runUnitTests() {
     testRandom()
 
     print("  + Test continuous distributions\n")
+    continuousPlot()
     testNormal()
     testChisq()
     testGamma()
@@ -138,6 +141,7 @@ func runUnitTests() {
     testExpon()
     testExponnorm()
     testExponweib()
+    testExponpow()
     testFisk()
     testWeibull_min()
 
@@ -187,7 +191,7 @@ func runUnitTests() {
     testSvdvals()
     testDiagsvd()
     testOrth()
-    testNullspace()
+    //testNullspace()
     testPolar()
     testDgetrf()
     testLu()
