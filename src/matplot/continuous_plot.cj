@@ -102,6 +102,23 @@ public func foldnormPlot() {
     clear()
 }
 
+public func genlogisticPlot() {
+
+    fplot({x => genlogisticPDF(x, 2.0)}, 0.1, 6.0)
+    title("Genlogistic PDF Plot")
+    xlabel("x")
+    ylabel("GenlogisticPDF(x,2.0)")
+    save("./tests/imgs/stats/continuous/genlogistic/genlogisticpdf.svg", "svg")
+    clear()
+
+    fplot({x => genlogisticCDF(x, 2.0)}, 0.1, 6.0)
+    title("Genlogistic CDF Plot")
+    xlabel("x")
+    ylabel("GenlogisticCDF(x,2.0)")
+    save("./tests/imgs/stats/continuous/genlogistic/genlogisticcdf.svg", "svg")
+    clear()
+}
+
 public func continuousPlot() {
     let f = gcf()
     f.height(f.height() / 2)
@@ -110,5 +127,6 @@ public func continuousPlot() {
     fatiguelifePlot()
     foldcauchyPlot()
     foldnormPlot()
+    genlogisticPlot()
     f.height(f.height() / 2)
 }
