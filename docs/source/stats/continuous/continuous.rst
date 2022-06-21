@@ -23,9 +23,12 @@ Continuous distributions
    dweibull
    erlang
    exponential
+   exponweib
    exponpow
    f
+   fatiguelife
    fisk
+   foldcauchy
    gamma
    laplace
    lognormal

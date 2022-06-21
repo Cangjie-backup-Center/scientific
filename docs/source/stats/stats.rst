@@ -22,9 +22,9 @@ Coverage
 
 The following tables show coverage with respect to ``scipy.stat`` library.
 
-Total: 64/218 (target: 80 by June, 130 by September)
+Total: 67/218 (target: 80 by June, 130 by September)
 
-Continuous distributions (29/102)
+Continuous distributions (32/102)
 *********************************
 
 ====================== ===============================
@@ -48,9 +48,13 @@ dgamma                 :doc:`continuous/dgamma`
 dweibull               :doc:`continuous/dweibull`
 erlang                 :doc:`continuous/erlang`
 expon                  :doc:`continuous/exponential`
+exponnorm
+exponweib              :doc:`continuous/exponweib`
 exponpow               :doc:`continuous/exponpow`
 f                      :doc:`continuous/f`
+fatiguelife            :doc:`continuous/fatiguelife`
 fisk                   :doc:`continuous/fisk`
+foldcauchy             :doc:`continuous/foldcauchy`
 gamma                  :doc:`continuous/gamma`
 laplace                :doc:`continuous/laplace`
 lognorm                :doc:`continuous/lognormal`

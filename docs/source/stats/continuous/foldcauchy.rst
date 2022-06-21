@@ -1,0 +1,2 @@
+Folded Cauchy distribution
+==========================
