@@ -29,6 +29,7 @@ import stats.continuous.testDgamma
 import stats.continuous.testDweibull
 import stats.continuous.testExpon
 import stats.continuous.testExponnorm
+import stats.continuous.testExponweib
 import stats.continuous.testFisk
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
@@ -136,6 +137,7 @@ func runUnitTests() {
     testDweibull()
     testExpon()
     testExponnorm()
+    testExponweib()
     testFisk()
     testWeibull_min()
 
