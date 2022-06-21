@@ -168,6 +168,7 @@ func runUnitTests() {
     print("* Test linear algebra\n")
     print("  + Test LAPACK functions\n")
     testCBlasLevel1()
+    testCBlasLevel2()
     testCBlasLevel3()
     testDchdc()
     testDchex()
@@ -248,7 +249,7 @@ func runUnitTests() {
     // testFilledContour()
     // testFunctionContour()
     // testImageShow()
-    testTCDF()
+    // testTCDF()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

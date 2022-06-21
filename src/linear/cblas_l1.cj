@@ -4,6 +4,7 @@ package linear
 
 foreign func cblas_sasum(n: Int64, a: CPointer<Float32>, incx: Int64): Float32
 foreign func cblas_dasum(n: Int64, a: CPointer<Float64>, incx: Int64): Float64
+foreign func cblas_scasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float32
 foreign func cblas_dzasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float64
 
 public func cj_sasum(a: Vector<Float32>): Float32 {
@@ -18,7 +19,13 @@ public func cj_dasum(a: Vector<Float64>): Float64 {
     return res
 }
 
-public func cj_dzasum(a: Vector<Complex64>) {
+public func cj_scasum(a: Vector<Complex32>): Float32 {
+    let n = a.size()
+    let res = unsafe { cblas_scasum(n, a.ptr, 1) }
+    return res
+}
+
+public func cj_dzasum(a: Vector<Complex64>): Float64 {
     let n = a.size()
     let res = unsafe { cblas_dzasum(n, a.ptr, 1) }
     return res
@@ -38,6 +45,13 @@ public func test_dasum() {
     assertApproxEqual(s, 3.0)
 }
 
+public func test_scasum() {
+    print("    - test_scasum\n")
+    let a = vector([Complex32(1.0, 2.0), Complex32(1.0, 3.0)])
+    let s = cj_scasum(a)
+    assertApproxEqual(s, Float32(7.0))
+}
+
 public func test_dzasum() {
     print("    - test_dzasum\n")
     let a = vector([Complex64(1.0, 2.0), Complex64(1.0, 3.0)])
@@ -48,5 +62,6 @@ public func test_dzasum() {
 public func testCBlasLevel1() {
     test_sasum()
     test_dasum()
+    test_scasum()
     test_dzasum()
 }

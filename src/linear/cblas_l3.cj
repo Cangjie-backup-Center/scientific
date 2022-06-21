@@ -1,3 +1,5 @@
+// CBLAS Level 3 functions
+
 package linear
 
 import numbers.readComplex64
@@ -22,8 +24,8 @@ foreign func cblas_dgemm(
     ldb: Int64,             // leading dimension of B
     beta: Float64,          // scalar factor beta
     c: CPointer<Float64>,   // matrix C
-    ldc: Int64):            // leading dimension of C
-    Unit
+    ldc: Int64              // leading dimension of C
+): Unit
 
 /* Float32 version */
 foreign func cblas_sgemm(
@@ -40,8 +42,8 @@ foreign func cblas_sgemm(
     ldb: Int64,             // leading dimension of B
     beta: Float32,          // scalar factor beta
     c: CPointer<Float32>,   // matrix C
-    ldc: Int64):            // leading dimension of C
-    Unit
+    ldc: Int64              // leading dimension of C
+): Unit
 
 /* Complex64 version */
 foreign func cblas_zgemm(
@@ -58,8 +60,8 @@ foreign func cblas_zgemm(
     ldb: Int64,             // leading dimension of B
     beta: CPointer<Unit>,   // scalar factor beta
     c: CPointer<Unit>,      // matrix C
-    ldc: Int64):            // leading dimension of C
-    Unit
+    ldc: Int64              // leading dimension of C
+): Unit
 
 /* Complex32 version */
 foreign func cblas_cgemm(
@@ -76,8 +78,8 @@ foreign func cblas_cgemm(
     ldb: Int64,             // leading dimension of B
     beta: CPointer<Unit>,   // scalar factor beta
     c: CPointer<Unit>,      // matrix C
-    ldc: Int64):            // leading dimension of C
-    Unit
+    ldc: Int64              // leading dimension of C
+): Unit
 
 public func cj_dgemm(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     let CblasColMajor: Int64 = 102
@@ -122,18 +124,18 @@ public func cj_zgemm(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex
     let m = a.getRows()
     let n = b.getCols()
     let k = a.getCols()
-    let alpha = Complex64(1.0, 0.0)
-    let beta = Complex64(0.0, 0.0)
-    var alpha_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    var beta_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    writeComplex64(alpha_ptr, alpha)
-    writeComplex64(beta_ptr, beta)
+    var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
+    var beta: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
+    writeComplex64(alpha, Complex64(1.0, 0.0))
+    writeComplex64(beta, Complex64(0.0, 0.0))
     let lda = m
     let ldb = k
     let ldc = m
     let c = empty<Complex64>(m, n)
-    unsafe {cblas_zgemm(CblasColMajor, transa, transb, m, n, k, alpha_ptr,
-                        a.ptr, lda, b.ptr, ldb, beta_ptr, c.ptr, ldc)}
+    unsafe {cblas_zgemm(CblasColMajor, transa, transb, m, n, k, alpha,
+                        a.ptr, lda, b.ptr, ldb, beta, c.ptr, ldc)}
+    unsafe { free(alpha) }
+    unsafe { free(beta) }
     return c
 }
 
@@ -144,18 +146,18 @@ public func cj_cgemm(a: Matrix<Complex32>, b: Matrix<Complex32>): Matrix<Complex
     let m = a.getRows()
     let n = b.getCols()
     let k = a.getCols()
-    let alpha = Complex32(1.0, 0.0)
-    let beta = Complex32(0.0, 0.0)
-    var alpha_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
-    var beta_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
-    writeComplex32(alpha_ptr, alpha)
-    writeComplex32(beta_ptr, beta)
+    var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
+    var beta: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
+    writeComplex32(alpha, Complex32(1.0, 0.0))
+    writeComplex32(beta, Complex32(0.0, 0.0))
     let lda = m
     let ldb = k
     let ldc = m
     let c = empty<Complex32>(m, n)
-    unsafe {cblas_cgemm(CblasColMajor, transa, transb, m, n, k, alpha_ptr,
-                        a.ptr, lda, b.ptr, ldb, beta_ptr, c.ptr, ldc)}
+    unsafe {cblas_cgemm(CblasColMajor, transa, transb, m, n, k, alpha,
+                        a.ptr, lda, b.ptr, ldb, beta, c.ptr, ldc)}
+    unsafe { free(alpha) }
+    unsafe { free(beta) }
     return c
 }
 

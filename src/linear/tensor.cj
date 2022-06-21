@@ -606,26 +606,6 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     /*
-     * Multiplication of a matrix with a vector.
-     */
-    public operator func *(a: Vector<T>): Vector<T> {
-        if (this.getCols() != a.size()) {
-            throw IllegalArgumentException("Matrix-vector multiplication: dimension mismatch")
-        }
-
-        let r = this.getRows()
-        let n = this.getCols()
-        let res = Vector<T>(r)
-        for (i in 0..r) {
-            res[i] = T.fromInt(0)
-            for (j in 0..n) {
-                res[i] = res[i] + this[i,j] * a[j]
-            }
-        }
-        return res
-    }
-
-    /*
      * Scalar multiplication of a matrix with a constant.
      */
     public operator func *(a: T): Matrix<T> {
@@ -708,12 +688,29 @@ public func matrix<T>(ptr: CPointer<T>, rows: Int64, cols: Int64): Matrix<T> whe
 }
 
 public interface TensorOp<T> where T <: Number<T> {
+    /* Matrix-matrix multiplication */
     static func matprod(a: Matrix<T>, b: Matrix<T>): Matrix<T>
+
+    /* Matrix-vector multiplication */
+    static func matvecprod(a: Matrix<T>, b: Vector<T>): Vector<T>
+
+    /* Vector-matrix multplication */
+    static func vecmatprod(a: Vector<T>, b: Matrix<T>): Vector<T>
+}
+
+extend Vector<T> where T <: TensorOp<T> {
+    public operator func *(right: Matrix<T>): Vector<T> {
+        return T.vecmatprod(this, right)
+    }
 }
 
 extend Matrix<T> where T <: TensorOp<T> {
     public operator func *(right: Matrix<T>): Matrix<T> {
         return T.matprod(this, right)
+    }
+
+    public operator func *(right: Vector<T>): Vector<T> {
+        return T.matvecprod(this, right)
     }
 }
 
@@ -721,11 +718,27 @@ extend Float32 <: TensorOp<Float32> {
     public static func matprod(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
         return cj_sgemm(a, b)
     }
+
+    public static func matvecprod(a: Matrix<Float32>, b: Vector<Float32>): Vector<Float32> {
+        return cj_sgemv(a, b)
+    }
+
+    public static func vecmatprod(a: Vector<Float32>, b: Matrix<Float32>): Vector<Float32> {
+        return cj_sgemv_trans(a, b)
+    }
 }
 
 extend Float64 <: TensorOp<Float64> {
     public static func matprod(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
         return cj_dgemm(a, b)
+    }
+
+    public static func matvecprod(a: Matrix<Float64>, b: Vector<Float64>): Vector<Float64> {
+        return cj_dgemv(a, b)
+    }
+
+    public static func vecmatprod(a: Vector<Float64>, b: Matrix<Float64>): Vector<Float64> {
+        return cj_dgemv_trans(a, b)
     }
 }
 
@@ -733,11 +746,27 @@ extend Complex64 <: TensorOp<Complex64> {
     public static func matprod(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex64> {
         return cj_zgemm(a, b)
     }
+
+    public static func matvecprod(a: Matrix<Complex64>, b: Vector<Complex64>): Vector<Complex64> {
+        return cj_zgemv(a, b)
+    }
+
+    public static func vecmatprod(a: Vector<Complex64>, b: Matrix<Complex64>): Vector<Complex64> {
+        return cj_zgemv_trans(a, b)
+    }
 }
 
 extend Complex32 <: TensorOp<Complex32> {
     public static func matprod(a: Matrix<Complex32>, b: Matrix<Complex32>): Matrix<Complex32> {
         return cj_cgemm(a, b)
+    }
+
+    public static func matvecprod(a: Matrix<Complex32>, b: Vector<Complex32>): Vector<Complex32> {
+        return cj_cgemv(a, b)
+    }
+
+    public static func vecmatprod(a: Vector<Complex32>, b: Matrix<Complex32>): Vector<Complex32> {
+        return cj_cgemv_trans(a, b)
     }
 }
 
