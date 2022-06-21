@@ -167,7 +167,7 @@ class McmcSample {
         var new_llv = current_llv
 
         // print("cov_mat pre......\n")
-        let cov_mat: Matrix<Float64> = scaprod(mcmc_params.scale, mcmc_params.cov_mat)
+        let cov_mat: Matrix<Float64> = mcmc_params.scale * mcmc_params.cov_mat
 
         for (i in 0..(n_draws + n_warmup)) {
             // print("new_draw pre......\n")

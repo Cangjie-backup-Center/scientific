@@ -39,7 +39,7 @@ public func dchdcPerformance() {
             let a = randn(m, dim, dim, 0.0, 1.0)
             let at = a.transpose()
             let b = a + at
-            let neyen = scaprod(Float64(dim), eye(dim))
+            let neyen = Float64(dim) * eye<Float64>(dim)
             let c = neyen + b
             let start = Time.now()
             let info = dchdc(c)

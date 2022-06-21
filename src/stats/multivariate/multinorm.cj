@@ -18,9 +18,9 @@ public func multiNormLogPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matr
     let cov_inv = matInv(cov)
     let cov_det = matDet(cov)
 
-    let temp = (x - mean).toMatrix()
+    let temp = x - mean
     let c = 2.0 * PI64
-    return - 0.5 * (temp.transpose() * cov_inv * temp)[0,0] - 0.5 * k * log(c) - 0.5 * log(cov_det)
+    return - 0.5 * temp.dot(cov_inv * temp) - 0.5 * k * log(c) - 0.5 * log(cov_det)
 }
 
 /*
