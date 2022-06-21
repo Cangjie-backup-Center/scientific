@@ -8,6 +8,8 @@ import numbers.Number
 import numbers.Real
 import numbers.Integer
 import numbers.Float
+import numbers.Complex
+import numbers.Complex32
 import numbers.Complex64
 import numbers.sqrt
 import numbers.power
@@ -704,31 +706,37 @@ public func matrix<T>(ptr: CPointer<T>, rows: Int64, cols: Int64): Matrix<T> whe
     return Matrix<T>(ptr, UIntNative(rows), UIntNative(cols))
 }
 
-public interface NumberOp<T> where T <: Number<T> {
+public interface TensorOp<T> where T <: Number<T> {
     static func matprod(a: Matrix<T>, b: Matrix<T>): Matrix<T>
 }
 
-extend Matrix<T> where T <: NumberOp<T> {
+extend Matrix<T> where T <: TensorOp<T> {
     public operator func *(right: Matrix<T>): Matrix<T> {
         return T.matprod(this, right)
     }
 }
 
-extend Float32 <: NumberOp<Float32> {
+extend Float32 <: TensorOp<Float32> {
     public static func matprod(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
         return cj_sgemm(a, b)
     }
 }
 
-extend Float64 <: NumberOp<Float64> {
+extend Float64 <: TensorOp<Float64> {
     public static func matprod(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
         return cj_dgemm(a, b)
     }
 }
 
-extend Complex64 <: NumberOp<Complex64> {
+extend Complex64 <: TensorOp<Complex64> {
     public static func matprod(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex64> {
         return cj_zgemm(a, b)
+    }
+}
+
+extend Complex32 <: TensorOp<Complex32> {
+    public static func matprod(a: Matrix<Complex32>, b: Matrix<Complex32>): Matrix<Complex32> {
+        return cj_cgemm(a, b)
     }
 }
 
@@ -974,7 +982,7 @@ extend Tensor<T> where T <: Real<T> {
     }
 }
 
-public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> {
+public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> & ToString {
     if (a.size() != b.size()) {
         throw AssertionException("assertApproxEqual: vector dimension is not same.")
     }
@@ -984,7 +992,7 @@ public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-
     }
 }
 
-public func assertApproxEqual(a: Vector<Complex64>, b: Vector<Complex64>, atol!:Float64 = 1e-7): Unit {
+public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
     if (a.size() != b.size()) {
         throw AssertionException("assertApproxEqual: vector dimension is not same.")
     }
@@ -994,7 +1002,7 @@ public func assertApproxEqual(a: Vector<Complex64>, b: Vector<Complex64>, atol!:
     }
 }
 
-public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> {
+public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> & ToString {
     if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
         throw AssertionException("assertApproxEqual: matrix dimension is not same.")
     }
@@ -1007,7 +1015,7 @@ public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-
     }
 }
 
-public func assertApproxEqual(a: Matrix<Complex64>, b: Matrix<Complex64>, atol!:Float64 = 1e-7): Unit {
+public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
     if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
         throw AssertionException("assertApproxEqual: matrix dimension is not same.")
     }
@@ -1517,18 +1525,18 @@ public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
     return b
 }
 
-public func conjugate(a: Vector<Complex64>): Vector<Complex64> {
+public func conjugate<T>(a: Vector<T>): Vector<T> where T <: Complex<T> {
     return a.apply({x => x.conjugate()})
 }
 
-public func conjugate(a: Matrix<Complex64>): Matrix<Complex64> {
+public func conjugate<T>(a: Matrix<T>): Matrix<T> where T <: Complex<T> {
     return a.apply({x => x.conjugate()})
 }
 
-public func htranspose(a: Matrix<Complex64>): Matrix<Complex64> {
+public func htranspose<T>(a: Matrix<T>): Matrix<T> where T <: Complex<T> {
     let r = a.getRows()
     let c = a.getCols()
-    return matrix<Complex64>(c, r, {i, j => a[j,i].conjugate()})
+    return matrix<T>(c, r, {i:Int64, j:Int64 => a[j,i].conjugate()})
 }
 
 public func testVectorBasic() {

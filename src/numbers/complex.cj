@@ -1,9 +1,30 @@
 package numbers
 
 
-foreign func c_writeComplex(ptr: Int64, real: Float64, imag: Float64): Unit
-foreign func c_getComplexReal(ptr: Int64): Float64
-foreign func c_getComplexImag(ptr: Int64): Float64
+foreign func c_writeComplex64(ptr: Int64, real: Float64, imag: Float64): Unit
+foreign func c_getComplex64Real(ptr: Int64): Float64
+foreign func c_getComplex64Imag(ptr: Int64): Float64
+foreign func c_writeComplex32(ptr: Int64, real: Float32, imag: Float32): Unit
+foreign func c_getComplex32Real(ptr: Int64): Float32
+foreign func c_getComplex32Imag(ptr: Int64): Float32
+
+public interface Complex<T> <: Number<T> {
+    func conjugate(): T
+    func approxEqual(right: T, atol: Float64): Bool
+}
+
+public func approxEqual<T>(a: T, b: T, atol!:Float64 = 1e-7): Bool where T <: Complex<T> {
+    return a.approxEqual(b, atol)
+}
+
+public func assertApproxEqual<T>(a: T, b: T, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
+    if (approxEqual<T>(a, b, atol:atol)) {
+        return ()
+    } else {
+        print("a = ${a}, b = ${b}\n")
+        throw AssertionException()
+    }
+}
 
 public record Complex64 {
     public var real: Float64
@@ -21,23 +42,19 @@ public record Complex64 {
     public func norm(): Float64 {
         return sqrt(this.normsq())
     }
-
-    public func conjugate(): Complex64 {
-        return Complex64(this.real, -this.imag)
-    }
 }
 
-public func readComplex(ptr: CPointer<Unit>): Complex64 {
-    let real = unsafe { c_getComplexReal(ptr.getAddress()) }
-    let imag = unsafe { c_getComplexImag(ptr.getAddress()) }
+public func readComplex64(ptr: CPointer<Unit>): Complex64 {
+    let real = unsafe { c_getComplex64Real(ptr.getAddress()) }
+    let imag = unsafe { c_getComplex64Imag(ptr.getAddress()) }
     return Complex64(real, imag)
 }
 
-public func writeComplex(ptr: CPointer<Unit>, x: Complex64): Unit {
-    unsafe { c_writeComplex(ptr.getAddress(), x.real, x.imag) }
+public func writeComplex64(ptr: CPointer<Unit>, x: Complex64): Unit {
+    unsafe { c_writeComplex64(ptr.getAddress(), x.real, x.imag) }
 }
 
-extend Complex64 <: Number<Complex64> {
+extend Complex64 <: Complex<Complex64> {
     public static func fromInt(n: Int64): Complex64 {
         return Complex64(Float64(n), 0.0)
     }
@@ -70,6 +87,14 @@ extend Complex64 <: Number<Complex64> {
     public operator func !=(x: Complex64): Bool {
         return this.real != x.real || this.imag != x.imag
     }
+
+    public func conjugate(): Complex64 {
+        return Complex64(this.real, -this.imag)
+    }
+
+    public func approxEqual(right: Complex64, atol: Float64) {
+        return abs(this.real - right.real) < atol && abs(this.imag - right.imag) < atol
+    }
 }
 
 extend Complex64 <: ToString {
@@ -78,16 +103,85 @@ extend Complex64 <: ToString {
     }
 }
 
-public func assertApproxEqual(a: Complex64, b: Complex64, atol!:Float64 = 1e-7): Unit {
-    if (abs(a.real - b.real) < atol || abs(a.imag - b.imag) < atol) {
-        return ()
-    } else {
-        print("a = ${a}, b = ${b}\n")
-        throw AssertionException()
+public record Complex32 {
+    public var real: Float32
+    public var imag: Float32
+
+    public init(real: Float32, imag: Float32) {
+        this.real = real
+        this.imag = imag
+    }
+
+    public func normsq(): Float32 {
+        return this.real * this.real + this.imag * this.imag
+    }
+
+    public func norm(): Float32 {
+        return sqrt(this.normsq())
     }
 }
 
-public func testComplex() {
+public func readComplex32(ptr: CPointer<Unit>): Complex32 {
+    let real = unsafe { c_getComplex32Real(ptr.getAddress()) }
+    let imag = unsafe { c_getComplex32Imag(ptr.getAddress()) }
+    return Complex32(real, imag)
+}
+
+public func writeComplex32(ptr: CPointer<Unit>, x: Complex32): Unit {
+    unsafe { c_writeComplex32(ptr.getAddress(), x.real, x.imag) }
+}
+
+extend Complex32 <: Complex<Complex32> {
+    public static func fromInt(n: Int64): Complex32 {
+        return Complex32(Float32(n), Float32(0.0))
+    }
+
+    public static func getSize(): UInt64 {
+        return 8
+    }
+
+    public static func getType(): String {
+        return "Complex32"
+    }
+
+    public operator func +(x: Complex32): Complex32 {
+        return Complex32(this.real + x.real, this.imag + x.imag)
+    }
+
+    public operator func -(x: Complex32): Complex32 {
+        return Complex32(this.real - x.real, this.imag - x.imag)
+    }
+
+    public operator func *(x: Complex32): Complex32 {
+        return Complex32(this.real * x.real - this.imag * x.imag,
+                         this.real * x.imag + this.imag * x.real)
+    }
+
+    public operator func ==(x: Complex32): Bool {
+        return this.real == x.real && this.imag == x.imag
+    }
+
+    public operator func !=(x: Complex32): Bool {
+        return this.real != x.real || this.imag != x.imag
+    }
+
+    public func conjugate(): Complex32 {
+        return Complex32(this.real, -this.imag)
+    }
+
+    public func approxEqual(right: Complex32, atol: Float64) {
+        return abs(this.real - right.real).toFloat64() < atol &&
+               abs(this.imag - right.imag).toFloat64() < atol
+    }
+}
+
+extend Complex32 <: ToString {
+    public func toString(): String {
+        return this.real.toString() + "+" + this.imag.toString() + "i"
+    }
+}
+
+public func testComplex64() {
     let x = Complex64(2.0, 1.0)
     assertApproxEqual(x.normsq(), 5.0, atol:1e-10)
     assertApproxEqual(x.norm(), 2.23606797749979, atol:1e-10)
@@ -97,4 +191,21 @@ public func testComplex() {
     assertApproxEqual(x - y, Complex64(1.0, 0.0), atol:1e-10)
     assertApproxEqual(x * y, Complex64(1.0, 3.0), atol:1e-10)
     assertApproxEqual(x.conjugate(), Complex64(2.0, -1.0), atol:1e-10)
+}
+
+public func testComplex32() {
+    let x = Complex32(2.0, 1.0)
+    assertApproxEqual(x.normsq(), Float32(5.0), atol:1e-5)
+    assertApproxEqual(x.norm(), Float32(2.236068), atol:1e-5)
+
+    let y = Complex32(1.0, 1.0)
+    assertApproxEqual(x + y, Complex32(3.0, 2.0), atol:1e-5)
+    assertApproxEqual(x - y, Complex32(1.0, 0.0), atol:1e-5)
+    assertApproxEqual(x * y, Complex32(1.0, 3.0), atol:1e-5)
+    assertApproxEqual(x.conjugate(), Complex32(2.0, -1.0), atol:1e-5)
+}
+
+public func testComplex() {
+    testComplex64()
+    testComplex32()
 }

@@ -1,7 +1,9 @@
 package linear
 
-import numbers.readComplex
-import numbers.writeComplex
+import numbers.readComplex64
+import numbers.writeComplex64
+import numbers.readComplex32
+import numbers.writeComplex32
 
 /* Compute the product of two matrices alpha * A * B and add the result
    to beta * C. Either of A or B may be taken transpose.
@@ -43,6 +45,24 @@ foreign func cblas_sgemm(
 
 /* Complex64 version */
 foreign func cblas_zgemm(
+    matrix_layout: Int64,   // row or column major
+    transpose_a: Int64,     // whether A is taken transpose ('n' or 't')
+    transpose_b: Int64,     // whether B is taken transpose ('n' or 't')
+    m: Int64,               // number of rows of A (or transpose(A))
+    n: Int64,               // number of columns of B (or transpose(B))
+    k: Int64,               // number of columns of A (or transpose(A))
+    alpha: CPointer<Unit>,  // scalar factor alpha
+    a: CPointer<Unit>,      // matrix A
+    lda: Int64,             // leading dimension of A
+    b: CPointer<Unit>,      // matrix B
+    ldb: Int64,             // leading dimension of B
+    beta: CPointer<Unit>,   // scalar factor beta
+    c: CPointer<Unit>,      // matrix C
+    ldc: Int64):            // leading dimension of C
+    Unit
+
+/* Complex32 version */
+foreign func cblas_cgemm(
     matrix_layout: Int64,   // row or column major
     transpose_a: Int64,     // whether A is taken transpose ('n' or 't')
     transpose_b: Int64,     // whether B is taken transpose ('n' or 't')
@@ -106,13 +126,35 @@ public func cj_zgemm(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex
     let beta = Complex64(0.0, 0.0)
     var alpha_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
     var beta_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    writeComplex(alpha_ptr, alpha)
-    writeComplex(beta_ptr, beta)
+    writeComplex64(alpha_ptr, alpha)
+    writeComplex64(beta_ptr, beta)
     let lda = m
     let ldb = k
     let ldc = m
     let c = empty<Complex64>(m, n)
     unsafe {cblas_zgemm(CblasColMajor, transa, transb, m, n, k, alpha_ptr,
+                        a.ptr, lda, b.ptr, ldb, beta_ptr, c.ptr, ldc)}
+    return c
+}
+
+public func cj_cgemm(a: Matrix<Complex32>, b: Matrix<Complex32>): Matrix<Complex32> {
+    let CblasColMajor: Int64 = 102
+    let transa: Int64 = 111
+    let transb: Int64 = 111
+    let m = a.getRows()
+    let n = b.getCols()
+    let k = a.getCols()
+    let alpha = Complex32(1.0, 0.0)
+    let beta = Complex32(0.0, 0.0)
+    var alpha_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
+    var beta_ptr: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
+    writeComplex32(alpha_ptr, alpha)
+    writeComplex32(beta_ptr, beta)
+    let lda = m
+    let ldb = k
+    let ldc = m
+    let c = empty<Complex32>(m, n)
+    unsafe {cblas_cgemm(CblasColMajor, transa, transb, m, n, k, alpha_ptr,
                         a.ptr, lda, b.ptr, ldb, beta_ptr, c.ptr, ldc)}
     return c
 }
@@ -157,8 +199,7 @@ public func testOriginalDgemm() {
     assertApproxEqual(c, expected_result, atol:1e-6)
 }
 
-public func testDgemm() {
-    print("    - testDgemm\n")
+public func test_dgemm() {
     var a = matrix<Float64>(
         [[1.0, 2.0, 4.0, 6.0],
          [4.0, 6.0, 8.0, 10.0],
@@ -179,8 +220,7 @@ public func testDgemm() {
     assertApproxEqual(c, expected_result, atol:1e-6)
 }
 
-public func testSgemm() {
-    print("    - testSgemm\n")
+public func test_sgemm() {
     var a = matrix<Float32>(
         [[1.0, 2.0, 4.0, 6.0],
          [4.0, 6.0, 8.0, 10.0],
@@ -201,8 +241,7 @@ public func testSgemm() {
     assertApproxEqual(c, expected_result, atol:1e-3)
 }
 
-public func testZgemm() {
-    print("    - testZgemm\n")
+public func test_zgemm() {
     var a = matrix<Complex64>(
         [[Complex64(1.0, 1.0), Complex64(0.0, 3.0)],
          [Complex64(0.0, 3.0), Complex64(2.0, 0.0)]]
@@ -217,4 +256,28 @@ public func testZgemm() {
          [Complex64(4.0, -3.0), Complex64(-1.0, 6.0)]]
     )
     assertApproxEqual(c, expected_c)
+}
+
+public func test_cgemm() {
+    var a = matrix<Complex32>(
+        [[Complex32(1.0, 1.0), Complex32(0.0, 3.0)],
+         [Complex32(0.0, 3.0), Complex32(2.0, 0.0)]]
+    )
+    var b = matrix<Complex32>(
+        [[Complex32(1.0, 0.0), Complex32(2.0, 3.0)],
+         [Complex32(2.0, -3.0), Complex32(4.0, 0.0)]]
+    )
+    var c = cj_cgemm(a, b)
+    let expected_c = matrix<Complex32>(
+        [[Complex32(10.0, 7.0), Complex32(-1.0, 17.0)],
+         [Complex32(4.0, -3.0), Complex32(-1.0, 6.0)]]
+    )
+    assertApproxEqual(c, expected_c)
+}
+
+public func testCBlasLevel3() {
+    test_dgemm()
+    test_sgemm()
+    test_zgemm()
+    test_cgemm()
 }

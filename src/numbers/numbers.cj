@@ -419,17 +419,17 @@ extend Float64 <: Float<Float64> {
     }
 }
 
-public func assertApproxEqual<T>(a:T, b:T, atol!:Float64 = 1e-7): Unit where T <: Float<T> {
-    if (abs(a - b).toFloat64() < atol) {
-        return ()
-    } else {
-        print("a = ${a.toFloat64()}, b = ${b.toFloat64()}\n")
-        throw AssertionException()
-    }
-}
-
 public func approxEqual<T>(a: T, b: T, atol!:Float64 = 1e-7): Bool where T <: Float<T> {
     return abs(a - b).toFloat64() < atol
+}
+
+public func assertApproxEqual<T>(a: T, b: T, atol!:Float64 = 1e-7): Unit where T <: Float<T> & ToString {
+    if (approxEqual<T>(a, b, atol:atol)) {
+        return ()
+    } else {
+        print("a = ${a}, b = ${b}\n")
+        throw AssertionException()
+    }
 }
 
 /* Test function */

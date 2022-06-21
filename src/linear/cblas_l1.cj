@@ -45,7 +45,7 @@ public func test_dzasum() {
     assertApproxEqual(s, 7.0)
 }
 
-public func testLevel1() {
+public func testCBlasLevel1() {
     test_sasum()
     test_dasum()
     test_dzasum()
