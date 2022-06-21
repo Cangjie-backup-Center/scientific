@@ -51,8 +51,26 @@ public func fatiguelifePlot() {
     clear()
 }
 
+public func foldcauchyPlot() {
+
+    fplot({x => foldcauchyPDF(x, 2.0)}, 0.1, 10.0)
+    title("Foldcauchy PDF Plot")
+    xlabel("x")
+    ylabel("FoldcauchyPDF(x,2.0)")
+    save("./tests/imgs/stats/continuous/foldcauchy/foldcauchypdf.svg", "svg")
+    clear()
+
+    fplot({x => foldcauchyCDF(x, 2.0)}, 0.1, 10.0)
+    title("Foldcauchy CDF Plot")
+    xlabel("x")
+    ylabel("FoldcauchyCDF(x,2.0)")
+    save("./tests/imgs/stats/continuous/foldcauchy/foldcauchycdf.svg", "svg")
+    clear()
+}
+
 public func continuousPlot() {
     exponweibPlot()
     exponpowPlot()
     fatiguelifePlot()
+    foldcauchyPlot()
 }
