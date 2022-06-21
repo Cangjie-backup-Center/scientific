@@ -5,7 +5,7 @@ foreign func c_writeComplex(ptr: Int64, real: Float64, imag: Float64): Unit
 foreign func c_getComplexReal(ptr: Int64): Float64
 foreign func c_getComplexImag(ptr: Int64): Float64
 
-public class Complex64 {
+public record Complex64 {
     public var real: Float64
     public var imag: Float64
 

@@ -212,5 +212,9 @@ public func testZgemm() {
          [Complex64(2.0, -3.0), Complex64(4.0, 0.0)]]
     )
     var c = cj_zgemm(a, b)
-    println(c.toString())
+    let expected_c = matrix<Complex64>(
+        [[Complex64(10.0, 7.0), Complex64(-1.0, 17.0)],
+         [Complex64(4.0, -3.0), Complex64(-1.0, 6.0)]]
+    )
+    assertApproxEqual(c, expected_c)
 }

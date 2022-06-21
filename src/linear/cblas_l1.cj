@@ -1,0 +1,52 @@
+// CBLAS Level 1 functions
+
+package linear
+
+foreign func cblas_sasum(n: Int64, a: CPointer<Float32>, incx: Int64): Float32
+foreign func cblas_dasum(n: Int64, a: CPointer<Float64>, incx: Int64): Float64
+foreign func cblas_dzasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float64
+
+public func cj_sasum(a: Vector<Float32>): Float32 {
+    let n = a.size()
+    let res = unsafe { cblas_sasum(n, a.ptr, 1) }
+    return res
+}
+
+public func cj_dasum(a: Vector<Float64>): Float64 {
+    let n = a.size()
+    let res = unsafe { cblas_dasum(n, a.ptr, 1) }
+    return res
+}
+
+public func cj_dzasum(a: Vector<Complex64>) {
+    let n = a.size()
+    let res = unsafe { cblas_dzasum(n, a.ptr, 1) }
+    return res
+}
+
+public func test_sasum() {
+    print("    - test_sasum\n")
+    let a = vector<Float32>([1.0, 2.0])
+    let s = cj_sasum(a)
+    assertApproxEqual(s, Float32(3.0))
+}
+
+public func test_dasum() {
+    print("    - test_dasum\n")
+    let a = vector<Float64>([1.0, 2.0])
+    let s = cj_dasum(a)
+    assertApproxEqual(s, 3.0)
+}
+
+public func test_dzasum() {
+    print("    - test_dzasum\n")
+    let a = vector([Complex64(1.0, 2.0), Complex64(1.0, 3.0)])
+    let s = cj_dzasum(a)
+    assertApproxEqual(s, 7.0)
+}
+
+public func testLevel1() {
+    test_sasum()
+    test_dasum()
+    test_dzasum()
+}

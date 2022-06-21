@@ -726,6 +726,12 @@ extend Float64 <: NumberOp<Float64> {
     }
 }
 
+extend Complex64 <: NumberOp<Complex64> {
+    public static func matprod(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex64> {
+        return cj_zgemm(a, b)
+    }
+}
+
 extend Matrix<T> <: ToString where T <: ToString {
     public func toString(): String {
         let builder = StringBuilder()

@@ -167,6 +167,7 @@ func runUnitTests() {
 
     print("* Test linear algebra\n")
     print("  + Test LAPACK functions\n")
+    testLevel1()
     testDchdc()
     testDchex()
     testDpbsl()
@@ -175,7 +176,7 @@ func runUnitTests() {
     testDpodi()
     testDgemm()
     testSgemm()
-    // testZgemm()
+    testZgemm()
     testDgesv()
     testDgeqrf()
     testDormqr()
