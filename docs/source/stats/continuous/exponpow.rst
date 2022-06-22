@@ -15,7 +15,7 @@ The cumulative distribution function is
 
     F(x,b) = 1-\exp(1-\exp(x^k))
 
-The following plots shown the pdf and cdf:
+The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/exponpow/exponpowpdf.svg
 
