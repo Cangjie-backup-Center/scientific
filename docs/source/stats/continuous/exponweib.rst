@@ -13,7 +13,7 @@ The cumulative distribution function is:
 
     F(x,a,c) = [1-\exp(-x^c)]^a
 
-The following plots shown the pdf and cdf:
+The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/exponweib/exponweibpdf.svg
 
