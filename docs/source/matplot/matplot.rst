@@ -42,6 +42,10 @@ which is itself a wrapper of matplotlib in Python.
    fence
    ribbon
 
+   pareto
+   stem
+   stem 3d
+
    contour
    filled contour
    function contour
@@ -54,7 +58,7 @@ Coverage (plot types)
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-**Total:** plot types 35/55, examples 174/324
+**Total:** plot types 38/55, examples 197/314
 
 Line Plots (11/11)
 ******************
@@ -93,17 +97,17 @@ Heatmap              2/7   :doc:`heatmap`
 Word Cloud           1/4   :doc:`wordcloud`
 ==================== ===== ============
 
-Discrete Data (/4)
-******************
+Discrete Data (3/4)
+*******************
 
-================ ======
-Plot Type        /47
-================ ======
+================ ====== ============
+Plot Type        23/37  Link
+================ ====== ============
 Bar Plot         /13
-Pareto Chart     /4
-Stem Plot        /9
-Stem Plot 3D     /11
-================ ======
+Pareto Chart     3/4    :doc:`pareto`
+Stem Plot        9/9    :doc:`stem`
+Stem Plot 3D     11/11  :doc:`stem 3d`
+================ ====== ============
 
 Contour Plots (3/3)
 *******************
