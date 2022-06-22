@@ -1194,6 +1194,19 @@ public func apply2<T>(x: Matrix<T>, y: Matrix<T>, f: (T, T) -> T): Matrix<T> whe
     return res
 }
 
+public func apply2<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T): Vector<T> where T <: Number<T> {
+    if (x.size() != y.size()) {
+        throw IllegalArgumentException("apply2: dimension mismatch")
+    }
+
+    let size = x.size()
+    let res = Vector<T>(size)
+    for (i in 0..size) {
+        res[i] = f(x[i], y[i])
+    }
+    return res
+}
+
 /*
  * Compute estimated gradient on a vector using centered differencing.
  */

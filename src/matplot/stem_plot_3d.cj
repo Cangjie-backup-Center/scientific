@@ -184,7 +184,7 @@ public func testStemPlot3d10() {
 public func testStemPlot3d11() {
     let x = linspace<Float64>(0.0, 2.0)
     let y = x.apply({x => pow(x, 3.0)})
-    let z = apply2(x.toMatrix(), y.toMatrix(), {x: Float64, y: Float64 => exp(x) * cos(y)}).toVector()
+    let z = apply2(x, y, {x: Float64, y: Float64 => exp(x) * cos(y)})
     
     stem3(x, y, z, line_spec: "filled").color("m").marker_face_color("y")
     view(-10.0, 35.0)
