@@ -100,8 +100,7 @@ public func genlogisticMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1
 
     //euler constant:0.5772156649015
     //return -inf?
-    let temp = unsafe{ psi(k) }
-    print("${temp}\n")
+    print("psi(2.0): ${ unsafe{ psi(2.0) }}\n")
     let mu = 0.5772156649015 + unsafe{ psi(k) }
 
     return mu * scale + loc
@@ -143,6 +142,7 @@ public func testGenlogistic() {
     assertApproxEqual(genlogisticLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -1.9222309525403203,    atol:1e-13)
     assertApproxEqual(genlogisticLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -0.9481539683602133,    atol:1e-13)
     assertApproxEqual(genlogisticPPF(0.2, 2.0, loc: 1.0, scale: 2.0),         0.5761292889993161,     atol:1e-13)
-    //assertApproxEqual(genlogisticMean(2.0, loc: 1.0, scale: 2.0),             3.0,                    atol:1e-13)  
-    //assertApproxEqual(genlogisticVar(2.0, loc: 1.0, scale: 2.0),              9.159472534785813,      atol:1e-13)   
+    genlogisticMean(2.0, loc: 1.0, scale: 2.0)
+    // assertApproxEqual(genlogisticMean(2.0, loc: 1.0, scale: 2.0),             3.0,                    atol:1e-13)  
+    assertApproxEqual(genlogisticVar(2.0, loc: 1.0, scale: 2.0),              9.159472534785813,      atol:1e-13)   
 }

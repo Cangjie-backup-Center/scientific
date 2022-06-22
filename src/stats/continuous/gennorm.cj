@@ -76,7 +76,7 @@ public func gennormCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Floa
     }
     // igamc error
     let temp = 0.5 + t - t * unsafe { igamc(1.0 / k, pow(abs(y), k)) }
-    return temp / scale
+    return temp
 
 }
 
@@ -146,7 +146,7 @@ public func gennormStd(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
 public func testGennorm() {
     print("    - testGennorm\n")
     assertApproxEqual(gennormLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -1.5155121234846454,    atol:1e-13)
-    //assertApproxEqual(gennormLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -0.2741080327843856,    atol:1e-13)
+    assertApproxEqual(gennormLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -0.2741080327843856,    atol:1e-13)
     assertApproxEqual(gennormMean(2.0, loc: 1.0, scale: 2.0),             1.0,                    atol:1e-13)  
     assertApproxEqual(gennormVar(2.0, loc: 1.0, scale: 2.0),              2.0000000000000004,     atol:1e-13)   
 }
