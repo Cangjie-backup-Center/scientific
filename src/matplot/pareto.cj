@@ -92,8 +92,17 @@ public func testPareto3() {
     clear()
 }
 
+public func testPareto4() {
+    let y = vector<Float64>([10.0, 23.0, 7.0, 16.0, 3.0])
+
+    pareto(y)
+    save("./tests/imgs/pareto/pareto_4.svg", "svg")
+    clear()
+}
+
 public func testPareto(){
     testPareto1()
     testPareto2()
     testPareto3()
+    testPareto4()
 }
