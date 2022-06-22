@@ -12,19 +12,21 @@ Methods
 Method                             Description
 ================================== ===========
 mean_ (a)                          Mean
-variance(a[, ddof])                Variance
-std(a[, ddof])                     Standard deviation
-covariance(a, b)                   Covariance
+variance_ (a[, ddof])              Variance
+std_ (a[, ddof])                   Standard deviation
+covariance_ (a, b)                 Covariance
 gmean_ (a[, b])                    Geometric mean
 hmean_ (a[, b])                    Harmonic mean
 tmean(a[, limits, inclusive])      Trimmed mean
 moment(a, K)                       nth moment
 kstat(a, k)                        nth k-statistic
+kstatvar(a, k)                     Unbiased estimator for variance of k-statistic
 tmin(a[, lowerlimit, inclusive])   Trimmed minimum
 tmax(a[, upperlimit, inclusive])   Trimmed maximum
 tvar(a[, limits, inclusive])       Trimmed variance
 tstd(a[, limits, inclusive])       Trimmed standard deviation
 tsem(a[, limits, inclusive])       Trimmed standard error of the mean
+variation(a[, ddof])               Coefficient of variation
 skew(a)                            Skewness
 kurtosis(a)                        Kurtosis
 middle(a, begin, end)              Median
@@ -44,6 +46,12 @@ Description
     :return: T
 
     Compute the mean (average) of a vector.
+
+.. _variance:
+
+.. _std:
+
+.. _covariance:
 
 .. _gmean:
 
@@ -65,7 +73,7 @@ Description
 
     Result: :math:`3.3800151591412964`
 
-.. function:: gmean(a, b)
+.. function::noindex:: gmean(a, b)
 
     :module: stats.summary
     :param a: Vector<Float64>
@@ -108,6 +116,8 @@ Description
 
 .. _kstat:
 
+.. _kstatvar:
+
 .. _tmin:
 
 .. _tmax:
@@ -118,17 +128,7 @@ Description
 
 .. _tsem:
 
-.. _sampleVariance:
-
-.. _minValue:
-
-.. _maxValue:
-
-.. _variance:
-
-.. _covariance:
-
-.. _std:
+.. _variation:
 
 .. _skew:
 

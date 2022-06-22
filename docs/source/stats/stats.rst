@@ -20,9 +20,11 @@ generation, probability distributions, and summary statistics.
 Coverage
 --------
 
-The following tables show coverage with respect to ``scipy.stat`` library.
+The following tables show coverage with respect to ``numpy`` and
+``scipy.stat`` library. Functions in ``numpy`` are preceded by ``np.``.
+Other functions are from ``scipy.stat``.
 
-Total: 67/218 (target: 80 by June, 130 by September)
+Total: 73/222 (target: 80 by June, 130 by September)
 
 Continuous distributions (32/102)
 *********************************
@@ -113,12 +115,16 @@ zipfian
 ======================== ===============
 
 
-Summary statistics (12/27)
+Summary statistics (18/31)
 **************************
 
 ======================== ===============
 Python Function          Link
 ======================== ===============
+np.mean                  :ref:`mean <mean>`
+np.variance              :ref:`variance <variance>`
+np.std                   :ref:`std <std>`
+np.covariance            :ref:`covariance <covariance>`
 describe
 gmean                    :ref:`gmean <gmean>`
 hmean                    :ref:`hmean <hmean>`
@@ -127,14 +133,14 @@ mode
 moment                   :ref:`moment <moment>`
 skew                     :ref:`skew <skew>`
 kstat                    :ref:`kstat <kstat>`
-kstatvar
+kstatvar                 :ref:`kstatvar <kstatvar>`
 tmean                    :ref:`tmean <tmean>`
 tvar                     :ref:`tvar <tvar>`
 tmin                     :ref:`tmin <tmin>`
 tmax                     :ref:`tmax <tmax>`
 tstd                     :ref:`tstd <tstd>`
 tsem                     :ref:`tsem <tsem>`
-variation
+variation                :ref:`variation <variation>`
 find_repeats
 trim_mean
 gstd
