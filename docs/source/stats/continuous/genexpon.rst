@@ -1,0 +1,2 @@
+Generalized exponential distribution
+====================================

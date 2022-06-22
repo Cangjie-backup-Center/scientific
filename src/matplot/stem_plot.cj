@@ -181,13 +181,13 @@ public func testStemPlot9() {
 }
 
 public func testStemPlot(){
-    // testStemPlot1()
-    // testStemPlot2()
-    // testStemPlot3()
-    // testStemPlot4()
-    // testStemPlot5()
-    // testStemPlot6()
-    // testStemPlot7()
-    // testStemPlot8()
+    testStemPlot1()
+    testStemPlot2()
+    testStemPlot3()
+    testStemPlot4()
+    testStemPlot5()
+    testStemPlot6()
+    testStemPlot7()
+    testStemPlot8()
     testStemPlot9()
 }

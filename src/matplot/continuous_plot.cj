@@ -299,5 +299,5 @@ public func continuousPlot() {
     genextremePlot()
     gumbel_rPlot()
     // gengammaPlot()
-    f.height(f.height() / 2)
+    f.height(f.height() * 2)
 }

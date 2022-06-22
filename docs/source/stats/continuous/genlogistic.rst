@@ -1,0 +1,2 @@
+Generalized logistic distribution
+=================================

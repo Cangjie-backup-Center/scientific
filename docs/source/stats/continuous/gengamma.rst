@@ -1,0 +1,2 @@
+Generalized gamma distribution
+==============================

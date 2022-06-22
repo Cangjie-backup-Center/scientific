@@ -29,7 +29,15 @@ Continuous distributions
    fatiguelife
    fisk
    foldcauchy
+   foldnorm
+   genlogistic
+   gennorm
+   genexpon
+   genextreme
+   gausshyper
    gamma
+   gengamma
+   gumbel_r
    laplace
    lognormal
    rayleigh

@@ -93,7 +93,7 @@ public func testPareto3() {
 }
 
 public func testPareto(){
-    // testPareto1()
-    // testPareto2()
+    testPareto1()
+    testPareto2()
     testPareto3()
 }
