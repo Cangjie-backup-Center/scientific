@@ -43,6 +43,7 @@ import stats.continuous.testGenextreme
 import stats.continuous.testGumbel_r
 import stats.continuous.testGausshyper
 import stats.continuous.testGengamma
+import stats.continuous.testGenhalflogistic
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
 import stats.continuous.testUniform
@@ -170,6 +171,7 @@ func runUnitTests() {
     testGumbel_r()
     testGausshyper()
     testGengamma()
+    testGenhalflogistic()
     testWeibull_min()
     testUniform()
 
