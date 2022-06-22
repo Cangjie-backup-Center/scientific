@@ -6,6 +6,7 @@ import numbers.sqrt
 import numbers.power
 import numbers.log
 import numbers.exp
+import numbers.power
 import numbers.assertApproxEqual
 import linear.empty
 import linear.Vector
@@ -33,7 +34,7 @@ public func variance<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
 }
 
 public func std<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
-    return sqrt(variance(a))
+    return sqrt(variance(a, ddof:ddof))
 }
 
 public func covariance<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
@@ -198,23 +199,32 @@ public func moment<T>(a: Vector<T>, K: Int64): T where T <: Float<T> {
     return res / T.fromInt(n)
 }
 
-public func kstat<T>(a: Vector<T>, k:Int64): T where T <: Float<T> {
-    if (k < 1 || k > 4) {
-        throw IllegalArgumentException("kstat: k illegal.")
-    }
-
+public func kstat<T>(a: Vector<T>, k: Int64): T where T <: Float<T> {
     let m = T.fromInt(a.size())
-
     if (k == 1) {
         return mean(a)
     } else if (k == 2) {
         return m / (m - T.fromInt(1)) * moment(a, 2)
     } else if (k == 3) {
         return m * m / (m - T.fromInt(1)) / (m - T.fromInt(2)) * moment(a, 3)
-    } else {
+    } else if (k == 4) {
         let temp2 = moment(a, 2)
         let temp4 = moment(a, 4)
         return m * m * ((m + T.fromInt(1)) * temp4 - T.fromInt(3) * (m - T.fromInt(1)) * (temp2 * temp2)) / ((m - T.fromInt(1)) * (m - T.fromInt(2)) * (m - T.fromInt(3)))
+    } else {
+        throw IllegalArgumentException("kstat: k is illegal.")
+    }
+}
+
+public func kstatvar<T>(a: Vector<T>, k: Int64): T where T <: Float<T> {
+    let m = T.fromInt(a.size())
+    if (k == 1) {
+        return kstat(a, 2) / m
+    } else if (k == 2) {
+        return kstat(a, 4) * (m - T.fromInt(1)) / m / (m + T.fromInt(1)) +
+               T.fromInt(2) * power(kstat<T>(a, 2), T.fromInt(2)) / (m + T.fromInt(1))
+    } else {
+        throw IllegalArgumentException("kstatvar: k is illegal.")
     }
 }
 
@@ -437,6 +447,10 @@ public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
     return tstd(a, limits, inclusive) / sqrt(T.fromInt(k))
 }
 
+public func variation<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
+    return std(a, ddof:ddof) / mean(a)
+}
+
 public func testMean(): Unit {
     print("    - testMean\n")
     let a1 = vector<Float32>(10, { i => Float32(i) })
@@ -491,14 +505,14 @@ public func testStd() {
 public func tesGmean() {
     print("    - testGmean\n")
     let a1 = vector([1.0, 4.0])
-    assertApproxEqual(gmean(a1), 2.0, atol:1e-6)
+    assertApproxEqual(gmean(a1), 2.0, atol:1e-10)
     
     let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
-    assertApproxEqual(gmean(a2), 3.3800151591412964, atol:1e-6)
+    assertApproxEqual(gmean(a2), 3.3800151591412964, atol:1e-10)
 
     let a3 = vector([1.0, 4.0, 7.0])
     let weight3 = vector([3.0, 1.0, 3.0])
-    assertApproxEqual(gmean(a3, weight3), 2.80668351922014, atol:1e-6)
+    assertApproxEqual(gmean(a3, weight3), 2.80668351922014, atol:1e-10)
 
     let a4 = vector<Float32>([1.0, 4.0, 7.0])
     let weight4 = vector<Float32>([3.0, 1.0, 3.0])
@@ -508,49 +522,64 @@ public func tesGmean() {
 public func tesHmean() {
     print("    - testHmean\n")
     let a1 = vector([1.0, 4.0])
-    assertApproxEqual(hmean(a1), 1.6, atol:1e-6)
+    assertApproxEqual(hmean(a1), 1.6, atol:1e-10)
     
     let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
-    assertApproxEqual(hmean(a2), 2.6997245179063363, atol:1e-6)
+    assertApproxEqual(hmean(a2), 2.6997245179063363, atol:1e-10)
 
     let a3 = vector([1.0, 4.0, 7.0])
     let weight = vector([3.0, 1.0, 3.0])
-    assertApproxEqual(hmean(a3, weight), 1.9029126213592233, atol:1e-6)
+    assertApproxEqual(hmean(a3, weight), 1.9029126213592233, atol:1e-10)
 }
 
 public func tesTmean() {
     print("    - testTmean\n")
     let a1 = vector<Float64>(20, { i => Float64(i) })
-    assertApproxEqual(tmean(a1), 9.5, atol:1e-6)
+    assertApproxEqual(tmean(a1), 9.5)
 
-    assertApproxEqual(tmean(a1, [3.0, 17.0]), 10.0, atol:1e-6)
+    assertApproxEqual(tmean(a1, [3.0, 17.0]), 10.0)
 
-    assertApproxEqual(tmean(a1, [3.0, 17.0], [true, false]), 9.5, atol:1e-6)
+    assertApproxEqual(tmean(a1, [3.0, 17.0], [true, false]), 9.5)
 }
 
 public func testMoment() {
     print("    - testMoment\n")
     let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
-    assertApproxEqual(moment(a1, 1), 0.0, atol:1e-6)
+    assertApproxEqual(moment(a1, 1), 0.0)
+    assertApproxEqual(moment(a1, 2), 2.0)
+}
 
-    assertApproxEqual(moment(a1, 2), 2.0, atol:1e-6)
+public func testKstat() {
+    print("    - testKstat\n")
+    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
+    assertApproxEqual(kstat(a1, 1), 3.0)
+    assertApproxEqual(kstat(a1, 2), 2.5)
+    assertApproxEqual(kstat(a1, 3), 0.0)
+    assertApproxEqual(kstat(a1, 4), -7.5)
+}
+
+public func testKstatvar() {
+    print("    - testKstatvar\n")
+    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
+    assertApproxEqual(kstatvar(a1, 1), 0.5)
+    assertApproxEqual(kstatvar(a1, 2), 1.0833333, atol:1e-6)
 }
 
 public func testTvar() {
     print("    - testTvar\n")
     let a1 = vector<Float64>(20, { i => Float64(i) })
-    assertApproxEqual(tvar(a1), 35.0, atol:1e-6)
+    assertApproxEqual(tvar(a1), 35.0)
 
-    assertApproxEqual(tvar(a1, [3.0, 17.0]), 20.0, atol:1e-6)
+    assertApproxEqual(tvar(a1, [3.0, 17.0]), 20.0)
 }
 
 public func testTmin() {
     print("    - testTmin\n")
     let a1 = vector<Float64>(20, { i => Float64(i) })
 
-    assertApproxEqual(tmin(a1), 0.0, atol:1e-6)
-    assertApproxEqual(tmin(a1, 13.0), 13.0, atol:1e-6)
-    assertApproxEqual(tmin(a1, 13.0, false), 14.0, atol:1e-6)
+    assertApproxEqual(tmin(a1), 0.0)
+    assertApproxEqual(tmin(a1, 13.0), 13.0)
+    assertApproxEqual(tmin(a1, 13.0, false), 14.0)
 }
 
 
@@ -558,25 +587,31 @@ public func testTmax() {
     print("    - testTmax\n")
     let a1 = vector<Float64>(20, { i => Float64(i) })
 
-    assertApproxEqual(tmax(a1), 19.0, atol:1e-6)
-    assertApproxEqual(tmax(a1, 13.0), 13.0, atol:1e-6)
-    assertApproxEqual(tmax(a1, 13.0, false), 12.0, atol:1e-6)
+    assertApproxEqual(tmax(a1), 19.0)
+    assertApproxEqual(tmax(a1, 13.0), 13.0)
+    assertApproxEqual(tmax(a1, 13.0, false), 12.0)
 }
 
 public func testTstd() {
     print("    - testTstd\n")
     let a1 = vector<Float64>(20, { i => Float64(i) })
 
-    assertApproxEqual(tstd(a1),              5.9160797830996161, atol:1e-6)
-    assertApproxEqual(tstd(a1, [3.0, 17.0]), 4.4721359549995796, atol:1e-6)
+    assertApproxEqual(tstd(a1),              5.9160797830996161, atol:1e-10)
+    assertApproxEqual(tstd(a1, [3.0, 17.0]), 4.4721359549995796, atol:1e-10)
 }
 
 public func testTsem() {
     print("    - testTsem\n")
     let a1 = vector<Float64>(20, { i => Float64(i) })
 
-    assertApproxEqual(tsem(a1),              1.3228756555322954, atol:1e-6)
-    assertApproxEqual(tsem(a1, [3.0, 17.0]), 1.1547005383792515, atol:1e-6)
+    assertApproxEqual(tsem(a1),              1.3228756555322954, atol:1e-10)
+    assertApproxEqual(tsem(a1, [3.0, 17.0]), 1.1547005383792515, atol:1e-10)
+}
+
+public func testVariation() {
+    print("    - testVariation\n")
+    let a1 = vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0])
+    assertApproxEqual(variation(a1, ddof:1), 0.5270462766947299, atol:1e-10)
 }
 
 public func testSummaryBasic() {
@@ -589,9 +624,12 @@ public func testSummaryBasic() {
     tesHmean() 
     tesTmean() 
     testMoment() 
+    testKstat()
+    testKstatvar()
     testTvar()
     testTmin()
     testTmax()
     testTstd()
     testTsem()
+    testVariation()
 }
