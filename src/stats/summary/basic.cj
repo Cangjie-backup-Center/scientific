@@ -6,6 +6,7 @@ import numbers.sqrt
 import numbers.power
 import numbers.log
 import numbers.exp
+import numbers.power
 import numbers.assertApproxEqual
 import linear.empty
 import linear.Vector
@@ -198,23 +199,32 @@ public func moment<T>(a: Vector<T>, K: Int64): T where T <: Float<T> {
     return res / T.fromInt(n)
 }
 
-public func kstat<T>(a: Vector<T>, k:Int64): T where T <: Float<T> {
-    if (k < 1 || k > 4) {
-        throw IllegalArgumentException("kstat: k illegal.")
-    }
-
+public func kstat<T>(a: Vector<T>, k: Int64): T where T <: Float<T> {
     let m = T.fromInt(a.size())
-
     if (k == 1) {
         return mean(a)
     } else if (k == 2) {
         return m / (m - T.fromInt(1)) * moment(a, 2)
     } else if (k == 3) {
         return m * m / (m - T.fromInt(1)) / (m - T.fromInt(2)) * moment(a, 3)
-    } else {
+    } else if (k == 4) {
         let temp2 = moment(a, 2)
         let temp4 = moment(a, 4)
         return m * m * ((m + T.fromInt(1)) * temp4 - T.fromInt(3) * (m - T.fromInt(1)) * (temp2 * temp2)) / ((m - T.fromInt(1)) * (m - T.fromInt(2)) * (m - T.fromInt(3)))
+    } else {
+        throw IllegalArgumentException("kstat: k is illegal.")
+    }
+}
+
+public func kstatvar<T>(a: Vector<T>, k: Int64): T where T <: Float<T> {
+    let m = T.fromInt(a.size())
+    if (k == 1) {
+        return kstat(a, 2) / m
+    } else if (k == 2) {
+        return kstat(a, 4) * (m - T.fromInt(1)) / m / (m + T.fromInt(1)) +
+               T.fromInt(2) * power(kstat<T>(a, 2), T.fromInt(2)) / (m + T.fromInt(1))
+    } else {
+        throw IllegalArgumentException("kstatvar: k is illegal.")
     }
 }
 
@@ -539,6 +549,22 @@ public func testMoment() {
     assertApproxEqual(moment(a1, 2), 2.0)
 }
 
+public func testKstat() {
+    print("    - testKstat\n")
+    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
+    assertApproxEqual(kstat(a1, 1), 3.0)
+    assertApproxEqual(kstat(a1, 2), 2.5)
+    assertApproxEqual(kstat(a1, 3), 0.0)
+    assertApproxEqual(kstat(a1, 4), -7.5)
+}
+
+public func testKstatvar() {
+    print("    - testKstatvar\n")
+    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
+    assertApproxEqual(kstatvar(a1, 1), 0.5)
+    assertApproxEqual(kstatvar(a1, 2), 1.0833333, atol:1e-6)
+}
+
 public func testTvar() {
     print("    - testTvar\n")
     let a1 = vector<Float64>(20, { i => Float64(i) })
@@ -598,6 +624,8 @@ public func testSummaryBasic() {
     tesHmean() 
     tesTmean() 
     testMoment() 
+    testKstat()
+    testKstatvar()
     testTvar()
     testTmin()
     testTmax()
