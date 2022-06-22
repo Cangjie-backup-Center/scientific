@@ -79,6 +79,7 @@ import matplot.testPie
 import matplot.testHeatMap
 import matplot.testParallelPlot
 import matplot.testWordCloud
+import matplot.testPareto
 import matplot.testStemPlot
 import matplot.testStemPlot3d
 import matplot.testSurface
@@ -253,6 +254,7 @@ func runUnitTests() {
     // testHeatMap()
     // testParallelPlot()
     // testWordCloud()
+    // testPareto()
     // testStemPlot()
     // testStemPlot3d()
     // testSurface()

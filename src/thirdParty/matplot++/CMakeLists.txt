@@ -58,6 +58,8 @@ add_library(cjmat SHARED
 
     PlotTypes/DiscreteData/barwrapper.cpp
     PlotTypes/DiscreteData/barwrapper.h
+    PlotTypes/DiscreteData/paretowrapper.cpp
+    PlotTypes/DiscreteData/paretowrapper.h
     PlotTypes/DiscreteData/stemplotwrapper.cpp
     PlotTypes/DiscreteData/stemplotwrapper.h
     PlotTypes/DiscreteData/stemplot3dwrapper.cpp
