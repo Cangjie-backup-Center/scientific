@@ -257,6 +257,34 @@ public func genextremePlot() {
 }
 
 
+public func gengammaPlot() {
+
+    fplot({x => gengammaPDF(x, 5.0, -3.0)}, 0.05, 1.5).display_name("a = 5.0")
+    hold(true)
+    fplot({x => gengammaPDF(x, 3.0, -1.0)}, 0.05, 1.5).display_name("a = 3.0")
+    fplot({x => gengammaPDF(x, 1.0, 3.0)},  0.05, 1.5).display_name("a = 1.0")
+    hold(false)
+    title("Gengamma PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gengamma/gengammapdf.svg", "svg")
+    clear()
+
+    fplot({x => gengammaCDF(x, 5.0, -3.0)}, 0.05, 1.5).display_name("a = 5.0")
+    hold(true)
+    fplot({x => gengammaCDF(x, 3.0, -1.0)}, 0.05, 1.5).display_name("a = 3.0")
+    fplot({x => gengammaCDF(x, 1.0, 3.0)},  0.05, 1.5).display_name("a = 1.0")
+    hold(false)
+    title("Gengamma CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gengamma/gengammacdf.svg", "svg")
+    clear()
+}
+
+
 public func continuousPlot() {
     let f = gcf()
     f.height(f.height() / 2)
@@ -270,5 +298,6 @@ public func continuousPlot() {
     genexponPlot()
     genextremePlot()
     gumbel_rPlot()
+    // gengammaPlot()
     f.height(f.height() / 2)
 }
