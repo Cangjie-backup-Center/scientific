@@ -12,24 +12,23 @@ import linear.Vector
 foreign func c_pareto(
     y: CPointer<Float64>, y_len: Int64, 
     names: CPointer<CString>, names_len: Int64,
-    p_threshold: Float64, item_threshold: Int64): CPointer<Unit>
+    p_threshold: Float64, item_threshold: Int64): Unit
 foreign func c_pareto_y(
-    y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
+    y: CPointer<Float64>, y_len: Int64): Unit
 foreign func c_pareto_y_name(
     y: CPointer<Float64>, y_len: Int64, 
-    names: CPointer<CString>, names_len: Int64): CPointer<Unit>
+    names: CPointer<CString>, names_len: Int64): Unit
 foreign func c_pareto_y_name_p(
     y: CPointer<Float64>, y_len: Int64, 
     names: CPointer<CString>, names_len: Int64,
-    p_threshold: Float64): CPointer<Unit>
+    p_threshold: Float64): Unit
 
-func pareto(y: Vector<Float64>): Pareto {
+func pareto(y: Vector<Float64>) {
     let size = y.size()
-    let handle = unsafe { c_pareto_y(y.ptr, size) }
-    return Pareto(handle)
+    unsafe { c_pareto_y(y.ptr, size) }
 }
 
-func pareto(y: Vector<Float64>, names: Array<String>): Pareto {
+func pareto(y: Vector<Float64>, names: Array<String>) {
     let y_len = y.size()
     let names_len = names.size()
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
@@ -37,11 +36,10 @@ func pareto(y: Vector<Float64>, names: Array<String>): Pareto {
     for (i in 0..names_len) {
         unsafe { names_ptr.write(i, CString(names[i])) }
     }
-    let handle = unsafe{ c_pareto_y_name(y.ptr, y_len, names_ptr, names_len) }
-    return Pareto(handle)
+    unsafe{ c_pareto_y_name(y.ptr, y_len, names_ptr, names_len) }
 }
 
-func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64): Pareto {
+func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64) {
     let y_len = y.size()
     let names_len = names.size()
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
@@ -49,11 +47,10 @@ func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64): Par
     for (i in 0..names_len) {
         unsafe { names_ptr.write(i, CString(names[i])) }
     }
-    let handle = unsafe{ c_pareto_y_name_p(y.ptr, y_len, names_ptr, names_len, p_threshold) }
-    return Pareto(handle)
+    unsafe{ c_pareto_y_name_p(y.ptr, y_len, names_ptr, names_len, p_threshold) }
 }
 
-func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64, item_threshold: Int64): Pareto {
+func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64, item_threshold: Int64) {
     let y_len = y.size()
     let names_len = names.size()
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
@@ -61,17 +58,7 @@ func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64, item
     for (i in 0..names_len) {
         unsafe { names_ptr.write(i, CString(names[i])) }
     }
-    let handle = unsafe{ c_pareto(y.ptr, y_len, names_ptr, names_len, p_threshold, item_threshold) }
-    return Pareto(handle)
-}
-
-public class Pareto {
-    var ptr: CPointer<Unit> = CPointer<Unit>()
-
-    /* Input is a pointer to pair<matplot::bars*, matplot::line*>. */
-    init(ptr: CPointer<Unit>) {
-        this.ptr = ptr
-    }
+    unsafe{ c_pareto(y.ptr, y_len, names_ptr, names_len, p_threshold, item_threshold) }
 }
 
 public func testPareto1() {
