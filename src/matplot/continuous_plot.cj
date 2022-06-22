@@ -207,6 +207,56 @@ public func genexponPlot() {
     clear()
 }
 
+public func gumbel_rPlot() {
+
+    fplot({x => gumbel_rPDF(x)}, -3.0, 6.0)
+    hold(true)
+    title("Gumbel_r PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gumbel_r/gumbel_rpdf.svg", "svg")
+    clear()
+
+    fplot({x => gumbel_rCDF(x)}, -3.0, 6.0)
+    hold(true)
+    title("Gumbel_r CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gumbel_r/gumbel_rcdf.svg", "svg")
+    clear()
+}
+
+
+public func genextremePlot() {
+
+    fplot({x => genextremePDF(x, -0.1)}, -1.99, 6.0).display_name("a = -0.1")
+    hold(true)
+    fplot({x => genextremePDF(x, -0.2)}, -1.99, 6.0).display_name("a = -0.2")
+    fplot({x => genextremePDF(x, -0.5)}, -1.99, 6.0).display_name("a = -0.5")
+    hold(false)
+    title("Genextreme PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/genextreme/genextremepdf.svg", "svg")
+    clear()
+
+    fplot({x => genextremeCDF(x, -0.1)}, -1.99, 6.0).display_name("a = -0.1")
+    hold(true)
+    fplot({x => genextremeCDF(x, -0.2)}, -1.99, 6.0).display_name("a = -0.2")
+    fplot({x => genextremeCDF(x, -0.5)}, -1.99, 6.0).display_name("a = -0.5")
+    hold(false)
+    title("Genextreme CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/genextreme/genextremecdf.svg", "svg")
+    clear()
+}
+
+
 public func continuousPlot() {
     let f = gcf()
     f.height(f.height() / 2)
@@ -218,5 +268,7 @@ public func continuousPlot() {
     genlogisticPlot()
     gennormPlot()
     genexponPlot()
+    genextremePlot()
+    gumbel_rPlot()
     f.height(f.height() / 2)
 }

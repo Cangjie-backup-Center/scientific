@@ -38,6 +38,8 @@ import stats.continuous.testFoldnorm
 import stats.continuous.testGenlogistic
 import stats.continuous.testGennorm
 import stats.continuous.testGenexpon
+import stats.continuous.testGenextreme
+import stats.continuous.testGumbel_r
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
 import stats.multivariate.testMultiNorm
@@ -157,6 +159,8 @@ func runUnitTests() {
     testGenlogistic()
     testGennorm()
     testGenexpon()
+    testGenextreme()
+    testGumbel_r()
     testWeibull_min()
 
     print("  + Test discrete distributions\n")
