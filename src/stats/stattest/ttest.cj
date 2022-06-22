@@ -2,7 +2,7 @@ package stats.stattest
 
 import linear.randn
 import stats.summary.mean
-import stats.summary.sampleVariance
+import stats.summary.variance
 
 /* Tests based on Student's t distribution */
 
@@ -11,7 +11,7 @@ public func ttest_1samp<T>(a: Vector<T>, popmean: T, alternative!:String = "two-
     let n = a.size()
     let df = n - 1
     let d = mean(a) - popmean
-    let v = sampleVariance(a)
+    let v = variance(a, ddof:1)
     let t = (d / sqrt(v / T.fromInt(n))).toFloat64()
     let prob = ttest_finish(df, t, alternative)
     return (t, prob)
@@ -52,8 +52,8 @@ public func ttest_ind_from_stats(
 public func ttest_ind<T>(a: Vector<T>, b: Vector<T>, equal_var!:Bool = true,
                          alternative!:String = "two-sided"): (Float64, Float64)
                         where T <: Float<T> {
-    let v1 = sampleVariance(a)
-    let v2 = sampleVariance(b)
+    let v1 = variance(a, ddof:1)
+    let v2 = variance(b, ddof:1)
     let m1 = mean(a)
     let m2 = mean(b)
     var res: (Float64, Float64)
@@ -78,7 +78,7 @@ public func ttest_rel<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-
     let n = a.size()
     let df = n - 1
     let d = a - b
-    let v = sampleVariance(d)
+    let v = variance(d, ddof:1)
     let dm = mean(d)
     let t = (dm / sqrt(v / T.fromInt(n))).toFloat64()
     let prob = ttest_finish(df, t, alternative)

@@ -21,6 +21,40 @@ public func mean<T>(a: Vector<T>): T where T <: Float<T> {
     return sum / T.fromInt(len)
 }
 
+public func variance<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
+    let len = a.size()
+    var avg = mean(a)
+    var sum = T.fromInt(0)
+    for (i in 0..len) {
+        var diff = a[i] - avg
+        sum = sum + diff * diff
+    }
+    return sum / T.fromInt(len - ddof)
+}
+
+public func std<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
+    return sqrt(variance(a))
+}
+
+public func covariance<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
+    if (a.size() != b.size()) {
+        throw IllegalArgumentException("covariance: input must be vectors of same size.")
+    }
+
+    let len = a.size()
+    var sa = T.fromInt(0)
+    var sb = T.fromInt(0)
+    var sab = T.fromInt(0)
+    for (i in 0..len) {
+        sa = sa + a[i]
+        sb = sb + b[i]
+        sab = sab + a[i] * b[i]
+    }
+
+    var n = T.fromInt(len)
+    return sab / n - (sa / n) * (sb / n)
+}
+
 public func gmean<T>(a: Vector<T>): T where T <: Float<T> {
     var res = T.fromInt(1)
     let n = a.size()
@@ -267,7 +301,7 @@ public func tmax<T>(a: Vector<T>): T where T <: Float<T> {
  *  Compute the trimmed variance.
  */
 public func tvar<T>(a: Vector<T>): T where T <: Float<T> { 
-    return sampleVariance(a)
+    return variance(a, ddof:1)
 }
 
 public func tvar<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> { 
@@ -295,7 +329,7 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
         }
     }
 
-    return sampleVariance(temp)
+    return variance(temp, ddof:1)
 }
 
 public func tvar<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> { 
@@ -332,9 +366,8 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
         }
     }
 
-    return sampleVariance(temp)
+    return variance(temp, ddof:1)
 }
-
 
 /*
  *  Compute the trimmed sample standard deviation.
@@ -351,7 +384,6 @@ public func tstd<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
     return sqrt(tvar(a, limits, inclusive))
 }   
 
-
 /*
  * Compute the trimmed standard error of the mean.
  */
@@ -359,7 +391,6 @@ public func tsem<T>(a: Vector<T>): T where T <: Float<T>  {
     let n = a.size()
     return tstd(a) / sqrt(T.fromInt(n))
 }
-
 
 public func tsem<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T>  { 
     let n = a.size()
@@ -404,55 +435,6 @@ public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
     }
 
     return tstd(a, limits, inclusive) / sqrt(T.fromInt(k))
-}
-
-
-/*
- *  Compute the sample variance.
- */
-public func sampleVariance<T>(a: Vector<T>): T where T <: Float<T> {
-    let len = a.size()
-    var avg = mean(a)
-    var sum = T.fromInt(0)
-    for (i in 0..len) {
-        var diff = a[i] - avg
-        sum = sum + diff * diff
-    }
-    return sum / T.fromInt(len - 1)
-}
-
-public func variance<T>(a: Vector<T>): T where T <: Float<T> {
-    let len = a.size()
-    var avg = mean(a)
-    var sum = T.fromInt(0)
-    for (i in 0..len) {
-        var diff = a[i] - avg
-        sum = sum + diff * diff
-    }
-    return sum / T.fromInt(len)
-}
-
-public func covariance<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
-    if (!(a.size() == b.size())) {
-        throw IllegalArgumentException("covariance: input must be vectors of same size.")
-    }
-
-    let len = a.size()
-    var sa = T.fromInt(0)
-    var sb = T.fromInt(0)
-    var sab = T.fromInt(0)
-    for (i in 0..len) {
-        sa = sa + a[i]
-        sb = sb + b[i]
-        sab = sab + a[i] * b[i]
-    }
-
-    var n = T.fromInt(len)
-    return sab / n - (sa / n) * (sb / n)
-}
-
-public func std<T>(a: Vector<T>): T where T <: Float<T> {
-    return sqrt(variance(a))
 }
 
 public func testMean(): Unit {

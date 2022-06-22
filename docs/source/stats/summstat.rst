@@ -12,6 +12,9 @@ Methods
 Method                             Description
 ================================== ===========
 mean_ (a)                          Mean
+variance(a[, ddof])                Variance
+std(a[, ddof])                     Standard deviation
+covariance(a, b)                   Covariance
 gmean_ (a[, b])                    Geometric mean
 hmean_ (a[, b])                    Harmonic mean
 tmean(a[, limits, inclusive])      Trimmed mean
@@ -22,12 +25,6 @@ tmax(a[, upperlimit, inclusive])   Trimmed maximum
 tvar(a[, limits, inclusive])       Trimmed variance
 tstd(a[, limits, inclusive])       Trimmed standard deviation
 tsem(a[, limits, inclusive])       Trimmed standard error of the mean
-sampleVariance(a)                  Sample variance
-minValue(a)                        Minimum
-maxValue(a)                        Maximum
-variance(a)                        Variance
-covariance(a, b)                   Covariance
-std(a)                             Standard deviation
 skew(a)                            Skewness
 kurtosis(a)                        Kurtosis
 middle(a, begin, end)              Median
