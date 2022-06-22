@@ -82,6 +82,7 @@ import matplot.testPlotMatrix
 import matplot.testPie
 import matplot.testHeatMap
 import matplot.testParallelPlot
+import matplot.testBarPlot
 import matplot.testWordCloud
 import matplot.testPareto
 import matplot.testStemPlot
@@ -280,6 +281,7 @@ func runUnitTests() {
     // testFunctionContour()
     // testImageShow()
     // testTCDF()
+    testBarPlot()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
