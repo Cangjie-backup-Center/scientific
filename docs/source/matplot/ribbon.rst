@@ -15,7 +15,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/ribbon/ribbon_1.svg
+.. image:: ../../../tests/imgs/ribbon/ribbon_1.png
 
 2. Plot ribbon graph with custom coloring and full width.
 
@@ -30,7 +30,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/ribbon/ribbon_2.svg
+.. image:: ../../../tests/imgs/ribbon/ribbon_2.png
 
 3. Plot ribbon graph with custom edge color and face alpha.
 
@@ -42,7 +42,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/ribbon/ribbon_3.svg
+.. image:: ../../../tests/imgs/ribbon/ribbon_3.png
 
 4. Plot the Rastrigin function as a ribbon graph.
 
@@ -58,4 +58,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/ribbon/ribbon_4.svg
+.. image:: ../../../tests/imgs/ribbon/ribbon_4.png

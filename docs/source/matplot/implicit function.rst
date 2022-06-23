@@ -14,7 +14,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot1.svg
+.. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot1.png
 
 2. Plotting a contour with user-defined x and y limits.
 
@@ -25,7 +25,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot2.svg
+.. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot2.png
 
 3. Plotting two contours.
 
@@ -38,7 +38,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot3.svg
+.. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot3.png
 
 4. Plotting the contour of a complicated function.
 
@@ -49,4 +49,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot4.svg
+.. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot4.png

@@ -20,7 +20,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/histogram/histogram_1.svg
+.. image:: ../../../tests/imgs/histogram/histogram_1.png
 
 2. Comparison of different binning algorithms.
 
@@ -55,7 +55,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/histogram/histogram_2.svg
+.. image:: ../../../tests/imgs/histogram/histogram_2.png
 
 3. Comparison of different normalization methods.
 
@@ -90,7 +90,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/histogram/histogram_3.svg
+.. image:: ../../../tests/imgs/histogram/histogram_3.png
 
 Methods
 -------

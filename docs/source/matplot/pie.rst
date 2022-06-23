@@ -14,7 +14,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/pie/pie_1.svg
+.. image:: ../../../tests/imgs/pie/pie_1.png
 
 2. Pie chart with custom explode.
 
@@ -28,7 +28,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/pie/pie_2.svg
+.. image:: ../../../tests/imgs/pie/pie_2.png
 
 3. Pie chart with custom labels.
 
@@ -41,7 +41,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/pie/pie_3.svg
+.. image:: ../../../tests/imgs/pie/pie_3.png
 
 4. Pie chart with a gap.
 
@@ -53,7 +53,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/pie/pie_4.svg
+.. image:: ../../../tests/imgs/pie/pie_4.png
 
 5. Two pie charts with different titles.
 
@@ -76,7 +76,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/pie/pie_5.svg
+.. image:: ../../../tests/imgs/pie/pie_5.png
 
 6. Pie chart with custom explode and labels.
 
@@ -93,4 +93,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/pie/pie_6.svg
+.. image:: ../../../tests/imgs/pie/pie_6.png

@@ -16,7 +16,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/scatter3_plot/scatter3Plot_4.svg
+.. image:: ../../../tests/imgs/scatter3_plot/scatter3Plot_4.png
 
 5. Make scattered plot with x-markers.
 
@@ -30,7 +30,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/scatter3_plot/scatter3Plot_5.svg
+.. image:: ../../../tests/imgs/scatter3_plot/scatter3Plot_5.png
 
 Methods
 -------

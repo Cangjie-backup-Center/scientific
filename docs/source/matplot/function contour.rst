@@ -13,7 +13,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_1.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_1.png
 
 2. Plotting two function contours side-by-side in the same axis.
 
@@ -30,7 +30,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_2.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_2.png
 
 3. Plotting function contours with custom line spec and line width.
 
@@ -41,7 +41,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_3.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_3.png
 
 4. Plot two function contours superimposed onto each other.
 
@@ -54,7 +54,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_4.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_4.png
 
 5. Plot function contour with custom line width, line style and level sets.
 
@@ -69,7 +69,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_5.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_5.png
 
 6. Plot filled function contour.
 
@@ -83,7 +83,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_6.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_6.png
 
 7. Plot filled function contour with a custom number of levels.
 
@@ -97,7 +97,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_7.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_7.png
 
 8. Plot function :math:`sin(x)+cos(y)` with custom levels.
 
@@ -107,7 +107,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_8.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_8.png
 
 9. Plot filled function contour of the Rastrigin function.
 
@@ -121,7 +121,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_9.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_9.png
 
 10. Plot filled function contour of the Ackley function.
 
@@ -135,7 +135,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_10.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_10.png
 
 11. Plot filled function contour of the Rosenbrock function.
 
@@ -148,4 +148,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/fcontour/fcontour_11.svg
+.. image:: ../../../tests/imgs/fcontour/fcontour_11.png

@@ -14,7 +14,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh_contour/mesh_contour_1.svg
+.. image:: ../../../tests/imgs/mesh_contour/mesh_contour_1.png
 
 2. Plotting the peaks function as a mesh, with contour below,
 with custom coloring and color-bar shown.
@@ -29,7 +29,7 @@ with custom coloring and color-bar shown.
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh_contour/mesh_contour_2.svg
+.. image:: ../../../tests/imgs/mesh_contour/mesh_contour_2.png
 
 3. Plotting with custom edge color and contour line color.
 
@@ -43,4 +43,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh_contour/mesh_contour_3.svg
+.. image:: ../../../tests/imgs/mesh_contour/mesh_contour_3.png

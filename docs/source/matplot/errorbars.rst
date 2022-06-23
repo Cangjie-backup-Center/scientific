@@ -16,7 +16,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_1.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_1.png
 
 2. Plotting error bars in the filled-curve style.
 
@@ -27,11 +27,11 @@ Result:
     let err = Vector<Float64>(y.getSize(), { x => 10.0 })
     errorbar(x, y, err).filled_curve(true)
     axis(0.0, 100.0, 0.0, 110.0)
-    save("./tests/imgs/errorbar/errorbar_2.svg", "svg")
+    save("./tests/imgs/errorbar/errorbar_2.png", "svg")
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_2.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_2.png
 
 3. Plotting error bars with different error sizes.
 
@@ -45,7 +45,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_3.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_3.png
 
 4. Plotting error bars in the horizontal style.
 
@@ -59,7 +59,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_4.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_4.png
 
 5. Plotting error bars with both horizontal and vertical errors. Note
 we set axis to Equal in order to align horizontal and vertical lengths.
@@ -75,7 +75,7 @@ we set axis to Equal in order to align horizontal and vertical lengths.
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_5.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_5.png
 
 6. Plotting error bars with both horizontal and vertical errors, as well as
 custom line style (circle).
@@ -91,7 +91,7 @@ custom line style (circle).
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_6.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_6.png
 
 7. Plotting error bars with different errors in :math:`x` and :math:`y`-components,
 and with different upper and lower errors.
@@ -109,7 +109,7 @@ and with different upper and lower errors.
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_7.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_7.png
 
 8. Customize the marker size, marker color, and marker face color of error bars.
 
@@ -124,7 +124,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_8.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_8.png
 
 9. Customize the cap-size of error bars.
 
@@ -137,7 +137,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_9.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_9.png
 
 10. Customize the cap-size as well as other styles for error bars.
 
@@ -151,7 +151,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/errorbar/errorbar_10.svg
+.. image:: ../../../tests/imgs/errorbar/errorbar_10.png
 
 Methods
 -------

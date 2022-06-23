@@ -26,4 +26,4 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/wordcloud/wordcloud_1.svg
+.. image:: ../../../tests/imgs/wordcloud/wordcloud_1.png

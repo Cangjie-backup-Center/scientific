@@ -17,7 +17,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_1.svg
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_1.png
 
 2. Scatter plot with changing size
 
@@ -31,7 +31,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_2.svg
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_2.png
 
 3. Scatter plot with fixed size and changing color.
 
@@ -45,7 +45,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_3.svg
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_3.png
 
 4. Scatter plot with fixed size and changing color, each marker is a
 filled circle.
@@ -61,7 +61,7 @@ filled circle.
 
 Result:
 
-.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_4.svg
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_4.png
 
 5. Scatter plot with large diamond-style markers.
 
@@ -74,7 +74,7 @@ Result:
     let line = scatter(x, y, 23.0)
     line.marker(MarkerStyle.Diamond)
 
-.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_5.svg
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_5.png
 
 6. Scatter plot with setting of marker color and marker face color.
 
@@ -88,7 +88,7 @@ Result:
     line.marker_color(0.0, 0.5, 0.5)
     line.marker_face_color(0.0, 0.7, 0.7)
 
-.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_6.svg
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_6.png
 
 7. Scatter plot with tiling.
 
@@ -108,7 +108,7 @@ Result:
     line2.marker_face(true)
     line2.marker(MarkerStyle.Diamond)
 
-.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_7.svg
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_7.png
 
 8. Scatter plot showing a spiral.
 
@@ -123,7 +123,7 @@ Result:
     s.marker_color("b")
     s.marker_face_color(0.0, 0.5, 0.5)
 
-.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_8.svg
+.. image:: ../../../tests/imgs/scatter_plot/scatterPlot_8.png
 
 
 Methods

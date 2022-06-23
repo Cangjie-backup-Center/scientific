@@ -14,7 +14,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/waterfall/waterfall_1.svg
+.. image:: ../../../tests/imgs/waterfall/waterfall_1.png
 
 2. Plotting the peaks function as a waterfall, with custom coloring and color-bar shown.
 
@@ -28,7 +28,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/waterfall/waterfall_2.svg
+.. image:: ../../../tests/imgs/waterfall/waterfall_2.png
 
 3. Plotting the waterfall with custom edge color.
 
@@ -40,4 +40,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/waterfall/waterfall_3.svg
+.. image:: ../../../tests/imgs/waterfall/waterfall_3.png

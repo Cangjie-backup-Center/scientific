@@ -25,7 +25,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/area/area_1.svg
+.. image:: ../../../tests/imgs/area/area_1.png
 
 2. Area plot with specified base.
 
@@ -48,7 +48,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/area/area_2.svg
+.. image:: ../../../tests/imgs/area/area_2.png
 
 3. Customize line style and face color using handles.
 
@@ -77,7 +77,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/area/area_3.svg
+.. image:: ../../../tests/imgs/area/area_3.png
 
 4. This example shows the effect for a different set of data.
 
@@ -100,7 +100,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/area/area_4.svg
+.. image:: ../../../tests/imgs/area/area_4.png
 
 Methods
 -------

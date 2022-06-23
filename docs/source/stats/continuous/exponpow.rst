@@ -17,6 +17,6 @@ The cumulative distribution function is
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/exponpow/exponpowpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/exponpow/exponpowpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/exponpow/exponpowcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/exponpow/exponpowcdf.png

@@ -15,7 +15,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_1.svg 
+.. image:: ../../../tests/imgs/stairs/stairs_1.png 
 
 2. Plotting stairs for two functions, ignoring the :math:`x`-component.
 
@@ -30,7 +30,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_2.svg 
+.. image:: ../../../tests/imgs/stairs/stairs_2.png 
 
 3. Plotting stairs for a single function.
 
@@ -43,7 +43,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_3.svg
+.. image:: ../../../tests/imgs/stairs/stairs_3.png
 
 4. Plotting stairs for two functions.
 
@@ -58,7 +58,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_4.svg
+.. image:: ../../../tests/imgs/stairs/stairs_4.png
 
 5. Plotting two functions, each with different :math:`x`-components.
 
@@ -77,7 +77,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_5.svg
+.. image:: ../../../tests/imgs/stairs/stairs_5.png
 
 6. Plotting stairs with custom line style (dashed line, red circles).
 
@@ -90,7 +90,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_6.svg
+.. image:: ../../../tests/imgs/stairs/stairs_6.png
 
 7. Customize the line width, marker, and marker face color of a stairs plot.
 
@@ -102,7 +102,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_7.svg
+.. image:: ../../../tests/imgs/stairs/stairs_7.png
 
 8. Plot stairs in different tiles.
 
@@ -120,7 +120,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_8.svg
+.. image:: ../../../tests/imgs/stairs/stairs_8.png
 
 9. Use the returned line handles to customize style for each stair plot.
 
@@ -136,7 +136,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_9.svg
+.. image:: ../../../tests/imgs/stairs/stairs_9.png
 
 10. Test for different stair styles.
 
@@ -157,7 +157,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stairs/stairs_10.svg
+.. image:: ../../../tests/imgs/stairs/stairs_10.png
 
 Methods
 -------

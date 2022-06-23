@@ -14,7 +14,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d1.svg
+.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d1.png
 
 2. Plotting three functions with custom range.
 
@@ -26,7 +26,7 @@ Result:
      
 Result:
 
-.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d2.svg
+.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d2.png
 
 3. Plotting with different t-range.
 
@@ -40,7 +40,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d3.svg
+.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d3.png
 
 4. Plotting a complicated function (note: animation not included).
 
@@ -57,7 +57,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d4.svg
+.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d4.png
 
 5. Plotting with custom view, ticks and tick labels.
 
@@ -82,7 +82,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d5.svg
+.. image:: ../../../tests/imgs/func_plot_3d/func_plot3d5.png
 
 Methods
 -------

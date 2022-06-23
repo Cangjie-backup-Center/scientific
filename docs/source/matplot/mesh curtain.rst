@@ -14,7 +14,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_1.svg
+.. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_1.png
 
 2. Plotting the peaks function with color set by gradient in the :math:`x`-direction,
 with color-bar shown.
@@ -29,7 +29,7 @@ with color-bar shown.
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_2.svg
+.. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_2.png
 
 3. Plotting with custom edge color.
 
@@ -41,4 +41,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_3.svg
+.. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_3.png

@@ -12,7 +12,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/function_mesh/function_mesh_1.svg
+.. image:: ../../../tests/imgs/function_mesh/function_mesh_1.png
 
 2. Plotting a parameterized surface as a mesh.
 
@@ -26,7 +26,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_mesh/function_mesh_2.svg
+.. image:: ../../../tests/imgs/function_mesh/function_mesh_2.png
 
 3. Plotting two surfaces side-by-side in a single axis as a mesh.
 
@@ -39,7 +39,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_mesh/function_mesh_3.svg
+.. image:: ../../../tests/imgs/function_mesh/function_mesh_3.png
 
 4. Plotting a surface as a mesh with custom edge color.
 
@@ -49,4 +49,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_mesh/function_mesh_4.svg
+.. image:: ../../../tests/imgs/function_mesh/function_mesh_4.png

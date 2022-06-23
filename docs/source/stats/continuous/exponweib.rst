@@ -15,6 +15,6 @@ The cumulative distribution function is:
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/exponweib/exponweibpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/exponweib/exponweibpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/exponweib/exponweibcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/exponweib/exponweibcdf.png

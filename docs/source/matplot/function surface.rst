@@ -12,7 +12,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/function_surface/function_surface_1.svg
+.. image:: ../../../tests/imgs/function_surface/function_surface_1.png
 
 2. Plotting two functions side-by-side in the same axis.
 
@@ -25,7 +25,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_surface/function_surface_2.svg
+.. image:: ../../../tests/imgs/function_surface/function_surface_2.png
 
 3. Plotting a parameterized surface.
 
@@ -39,7 +39,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_surface/function_surface_3.svg
+.. image:: ../../../tests/imgs/function_surface/function_surface_3.png
 
 4. Plotting with custom title, label, ticks, and tick-labels.
 
@@ -59,7 +59,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_surface/function_surface_4.svg
+.. image:: ../../../tests/imgs/function_surface/function_surface_4.png
 
 5. Plotting a parameterized surface with custom edge color.
 
@@ -75,7 +75,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_surface/function_surface_5.svg
+.. image:: ../../../tests/imgs/function_surface/function_surface_5.png
 
 6. Plotting a parameterized surface with custom face alpha.
 
@@ -88,7 +88,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_surface/function_surface_6.svg
+.. image:: ../../../tests/imgs/function_surface/function_surface_6.png
 
 7. Plotting a surface with contour base.
 
@@ -98,7 +98,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_surface/function_surface_7.svg
+.. image:: ../../../tests/imgs/function_surface/function_surface_7.png
 
 8. Comparison of different settings of mesh density.
 
@@ -120,4 +120,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/function_surface/function_surface_8.svg
+.. image:: ../../../tests/imgs/function_surface/function_surface_8.png

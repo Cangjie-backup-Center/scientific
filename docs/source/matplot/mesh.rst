@@ -22,7 +22,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh/mesh_1.svg
+.. image:: ../../../tests/imgs/mesh/mesh_1.png
 
 2. Plotting the :math:`sin(R)/R` function using a mesh, with custom coloring.
 
@@ -43,7 +43,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh/mesh_2.svg
+.. image:: ../../../tests/imgs/mesh/mesh_2.png
 
 3. Plotting with custom palette map and face alpha.
 
@@ -55,7 +55,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh/mesh_3.svg
+.. image:: ../../../tests/imgs/mesh/mesh_3.png
 
 4. Plotting with hidden-3d set to false.
 
@@ -67,4 +67,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/mesh/mesh_4.svg
+.. image:: ../../../tests/imgs/mesh/mesh_4.png

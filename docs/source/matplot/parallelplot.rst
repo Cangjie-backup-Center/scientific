@@ -24,7 +24,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/parallel_plot/parallel_plot1.svg
+.. image:: ../../../tests/imgs/parallel_plot/parallel_plot1.png
 
 2. Parallel plot with four axes, setting custom labels on the second and fourth axes.
 
@@ -51,4 +51,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/parallel_plot/parallel_plot2.svg
+.. image:: ../../../tests/imgs/parallel_plot/parallel_plot2.png

@@ -16,7 +16,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_1.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_1.png
 
 2. Stem plot of a single function (:math:`x` against :math:`y`).
 
@@ -28,7 +28,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_2.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_2.png
 
 3. Stem plot of two functions (:math:`x` against :math:`y`).
 
@@ -42,7 +42,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_3.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_3.png
 
 4. Two stem plots superimposed onto each other.
 
@@ -58,7 +58,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_4.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_4.png
 
 5. Stem plot with custom style (filled circle).
 
@@ -70,7 +70,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_5.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_5.png
 
 6. Stem plot with custom style (red diamond).
 
@@ -82,7 +82,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_6.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_6.png
 
 7. Stem plot with dashed lines, red solid circle and green borders.
 
@@ -95,7 +95,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_7.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_7.png
 
 8. Two stem plots in a tiled layout.
 
@@ -114,7 +114,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_8.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_8.png
 
 9. Stem plot with the :math:`x`-axis hidden.
 
@@ -127,4 +127,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/stem_plot/stem_plot_9.svg
+.. image:: ../../../tests/imgs/stem_plot/stem_plot_9.png

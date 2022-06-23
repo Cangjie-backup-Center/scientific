@@ -28,7 +28,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_1.svg
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_1.png
 
 2. Comparison between different bin scatter styles.
 
@@ -67,7 +67,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_2.svg
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_2.png
 
 
 Methods
