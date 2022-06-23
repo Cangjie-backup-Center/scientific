@@ -38,8 +38,8 @@ public func laplaceCDF(x: Float64, lambda: Float64, mu: Float64): Float64{
  * Sampling from the laplace distribution
  */
 public func laplaceSample(m: Random, lambda: Float64, mu: Float64): Float64{
-  var u1 = uniformSample(m)
-  var u2 = uniformSample(m)
+  var u1 = m.nextFloat64()
+  var u2 = m.nextFloat64()
   var x: Float64 = 0.0
   if (u1 <= 0.5) {
     x = -lambda * log(1.0 - u2)

@@ -1,6 +1,5 @@
 package stats.discrete
 
-import stats.continuous.uniformSample
 import numbers.assertApproxEqual
 import stats.utils.*
 from std import math.*
@@ -37,7 +36,7 @@ public func poissonSample(m: Random, k: Float64): Int64{
   var i: Int64 = 0
 
   do {
-    u = uniformSample(m) //u为0-1之间的随机数
+    u = m.nextFloat64()
     b *= u
     i++
   } while (b >= a)

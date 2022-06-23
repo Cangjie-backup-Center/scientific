@@ -283,7 +283,7 @@ public func plotMmd_linear(draws: Matrix<Float64>, beta_0: Float64, beta_1: Floa
     var data_sample = empty<Float64>(num)
 
     for (i in 0..num) {
-        data_comp[i,0] = nextUniformFloat64(r, 0.0, 4.0)
+        data_comp[i,0] = uniformSample(r, 0.0, 4.0)
         data_comp[i,1] = normalSampleFloat64(r, beta_0 + beta_1 * data_comp[i,0], tau)   
         data_sample[i] = normalSampleFloat64(r, beta_0_s + beta_1_s * data_comp[i,0], tau_s)
     }

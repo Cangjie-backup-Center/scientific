@@ -2,6 +2,7 @@ package stats.random
 
 from std import time.*
 
+import utils.assertEqual
 import linear.empty
 import linear.vector
 import linear.assertApproxEqual
@@ -54,35 +55,38 @@ public record Random {
         unsafe { mt19937_seed(pc, UInt32(t.nanosecond() % 10000)) }
     }
 
-    public func gen() {
+    func gen() {
         unsafe { mt19937_gen(pc) }
     }
 
-    public func next64(): UInt64 {
+    public func nextUInt64(): UInt64 {
         return unsafe { mt19937_next64(pc) }
     }
 
-    public func next32(): UInt32 {
+    public func nextUInt32(): UInt32 {
         return unsafe { mt19937_next32(pc) }
     }
 
-    public func nextDouble(): Float64 {
+    public func nextFloat64(): Float64 {
         return unsafe { mt19937_next_double(pc) }
+    }
+
+    public func nextFloat32(): Float32 {
+        return Float32(nextUInt32()) / 4294967295.0
     }
 }
 
 
 public func testRandom1() {
-    print("  + testRandom1\n")
     /*
      * import numpy as np
      * np.random.seed(2)
      * print(np.random.rand(10))
      */
-    var m: Random = Random(2)
+    let m: Random = Random(2)
     let a = empty<Float64>(10)
     for (i in 0..10) {
-        a[i] = m.nextDouble()
+        a[i] = m.nextFloat64()
     }
     assertApproxEqual(a, vector<Float64>([
         0.4359949, 0.02592623, 0.54966248, 0.43532239,
@@ -91,6 +95,37 @@ public func testRandom1() {
     ), atol:1e-7)
 }
 
+public func testRandom2() {
+    let m: Random = Random(2)
+    let a = empty<UInt64>(10)
+    for (i in 0..10) {
+        a[i] = m.nextUInt64()
+    }
+    assertEqual(a, vector<UInt64>([
+        8042686386972756495, 478254495130285640, 10139483024654235947,
+        8030280778952246347, 7754417253617937671, 6093601889722073521,
+        3775101017224948299, 11423533102773113903, 5527653144310611231,
+        4922094483131799956
+    ]))
+    // print(a)  // opening print statement results in core dump
+}
+
+public func testRandom3() {
+    let m: Random = Random(2)
+    let a = empty<UInt32>(10)
+    for (i in 0..10) {
+        a[i] = m.nextUInt32()
+    }
+    assertEqual(a, vector<UInt32>([
+        1872583848, 794921487, 111352301, 4000937544, 2360782358,
+        4070471979, 1869695442, 2081981515, 1805465960, 1376693511
+    ]))
+    // print(a)  // opening print statement results in core dump
+}
+
 public func testRandom() {
+    print("  + testRandom\n")
     testRandom1()
+    testRandom2()
+    testRandom3()
 }

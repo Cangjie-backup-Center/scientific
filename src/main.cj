@@ -45,6 +45,7 @@ import stats.continuous.testGausshyper
 import stats.continuous.testGengamma
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
+import stats.continuous.testUniform
 import stats.multivariate.testMultiNorm
 import stats.multivariate.testMatrixNorm
 import stats.multivariate.testWishart
@@ -170,6 +171,7 @@ func runUnitTests() {
     testGausshyper()
     testGengamma()
     testWeibull_min()
+    testUniform()
 
     print("  + Test discrete distributions\n")
     testBinom()

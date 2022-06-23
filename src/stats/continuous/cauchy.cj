@@ -21,7 +21,7 @@ public func cauchyCDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
  * Sampling from the cauchy distribution
  */
 public func cauchySample(m: Random, alpha: Float64, beta: Float64): Float64 {
-  var u: Float64 = m.nextDouble()
+  var u: Float64 = m.nextFloat64()
   var x = (alpha - beta) / tan(PI64 * u)
   return x
 }

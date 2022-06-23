@@ -49,7 +49,7 @@ public func normalPPF(x: Float64): Float64 {
  * Sampling from the normal distribution
  */
 public func normalSampleFloat64(m: Random): Float64 {
-    let p = m.nextDouble()
+    let p = m.nextFloat64()
     return normalPPF(p)
 }
 
@@ -94,7 +94,7 @@ public func normalPPF(x: Float64, mean: Float64, std: Float64): Float64 {
  * Sampling from the general normal distribution
  */
 public func normalSampleFloat64(m: Random, mean: Float64, std: Float64): Float64 {
-    let p = m.nextDouble()
+    let p = m.nextFloat64()
     return normalPPF(p, mean, std)
 }
 
@@ -149,14 +149,14 @@ public func truncNormalPPF(x: Float64, mean: Float64, std: Float64, start: Float
  * Sampling from the truncated normal distribution
  */
 public func truncNormalSampleFloat64(m: Random, mean: Float64, std: Float64, start: Float64, end: Float64): Float64 {
-    let p = m.nextDouble()
+    let p = m.nextFloat64()
     return truncNormalPPF(p, mean, std, start, end)
 }
 
 public func rand(r: Random, size: Int64): Vector<Float64> {
     let x = empty<Float64>(size)
     for (i in 0..size) {
-        x[i] = r.nextDouble()
+        x[i] = r.nextFloat64()
     }
     return x
 }
@@ -164,7 +164,7 @@ public func rand(r: Random, size: Int64): Vector<Float64> {
 public func rand(r: Random, size: Int64, lower: Float64, upper: Float64): Vector<Float64> {
     let x = empty<Float64>(size)
     for (i in 0..size) {
-        x[i] = r.nextDouble() * (upper - lower) + lower
+        x[i] = r.nextFloat64() * (upper - lower) + lower
     }
     return x
 }
@@ -173,7 +173,7 @@ public func rand(r: Random, rows: Int64, cols: Int64): Matrix<Float64> {
     let x = empty<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
-            x[i,j] = r.nextDouble()
+            x[i,j] = r.nextFloat64()
         }
     }
     return x
@@ -183,7 +183,7 @@ public func rand(r: Random, rows: Int64, cols: Int64, lower: Float64, upper: Flo
     let x = empty<Float64>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
-            x[i,j] = r.nextDouble() * (upper - lower) + lower
+            x[i,j] = r.nextFloat64() * (upper - lower) + lower
         }
     }
     return x

@@ -3,7 +3,6 @@
 
 package stats.discrete
 
-import stats.continuous.uniformSample
 import stats.utils.*
 import numbers.assertApproxEqual
 
@@ -34,7 +33,7 @@ public func geomSample(m: Random, p: Float64): Int64{
   var ans = 0
   var u:Float64 = 0.0
   do {
-    u = uniformSample(m)  //0-1之间随机数
+    u = m.nextFloat64()  //0-1之间随机数
     ans++
   } while (u > p)
 

@@ -1,7 +1,6 @@
 package stats.mcmc.rwmc
 from std import math.*
 
-import stats.continuous.uniformSample
 import linear.*
 import matplot.*
 import stats.mcmc.plotTrace
@@ -176,7 +175,7 @@ class McmcSample {
             // print("new_llv pre......\n")
             new_llv = target_prob(new_draw, data, module)
 
-            var alpha:Float64 = uniformSample(r)
+            var alpha:Float64 = r.nextFloat64()
             var comp_val = min(0.0, new_llv - current_llv)
             
             if(alpha < pow(E64, comp_val)) { 
@@ -263,7 +262,7 @@ public func testRwmcLinear() {
     // Generate input data: y = -2.0 * x + 3.0 + err
     var input_data = empty<Float64>(N, 2)
     for (i in 0..N) {
-        input_data[i,0] = nextUniformFloat64(r, 0.0, 4.0)
+        input_data[i,0] = uniformSample(r, 0.0, 4.0)
         input_data[i,1] = normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i,0], tau_true)
     }
 

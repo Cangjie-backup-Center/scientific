@@ -116,7 +116,7 @@ public func dweibullSample(r: Random, c: Float64, loc!: Float64 = 0.0, scale!: F
         throw IllegalArgumentException("dweibullPPF: shape parameter out of bound.")
     }
 
-    let r1 = uniformSample(r)
+    let r1 = r.nextFloat64()
     let r2 = weibull_minSample(r, c)
     var res = 0.0
     if(r1 >= 0.5) {

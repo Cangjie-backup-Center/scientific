@@ -18,7 +18,7 @@ public func erlangSample(r: Random, m: Int64, beta: Float64): Float64{
     var u:Float64 = 1.0
     var x:Float64 = 0.0
     for(i in 0..UInt32(m)) {
-			u *= uniformSample(r)
+			u *= r.nextFloat64()
 		}
 		x = -beta * log(u)
 		return x

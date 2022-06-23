@@ -1,6 +1,5 @@
 package stats.discrete
 
-import stats.continuous.uniformSample
 import stats.utils.*
 import stats.random.*
 import numbers.assertApproxEqual
@@ -40,7 +39,7 @@ public func binomCDF(x: Int64, n: Int64, p: Float64): Float64{
 public func binomSample(m: Random, p: Float64, n: Int64) {
   var ans = 0
   for (i in 0..n) {
-    let u:Float64 = uniformSample(m)
+    let u = m.nextFloat64()
     if (u < p) {
       ans++
     }

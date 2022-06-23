@@ -1,7 +1,6 @@
 package stats.mcmc.mala
 from std import math.*
 
-import stats.continuous.uniformSample
 import linear.*
 import matplot.*
 import stats.mcmc.*
@@ -261,7 +260,7 @@ class McmcSample {
             // print("new_val ${new_val}\n")
             // printTensor(new_draw)
 
-            var alpha:Float64 = uniformSample(r)
+            var alpha:Float64 = r.nextFloat64()
 
             var comp_val = min(0.0, new_val - current_val + prop_adjustment(current_draw, new_draw, step_size, pre_matrix, data, module))
 
@@ -351,7 +350,7 @@ public func testMalaLinear() {
 
     var input_data = empty<Float64>(N, 2)
     for (i in 0..N) {
-        input_data[i,0] = nextUniformFloat64(r, 0.0, 4.0)
+        input_data[i,0] = uniformSample(r, 0.0, 4.0)
         input_data[i,1] = normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i,0], tau_true)
     }
 

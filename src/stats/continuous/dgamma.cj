@@ -44,7 +44,7 @@ public func dgammaSample(r: Random, a: Float64, loc!: Float64 = 0.0, scale!: Flo
         throw IllegalArgumentException("betaprimeLogPDF: shape parameter out of bound.")
     }
 
-    let r1 = uniformSample(r)
+    let r1 = r.nextFloat64()
     let r2 = gamSample(a, 1.0)
 
     var res = 0.0

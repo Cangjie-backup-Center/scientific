@@ -92,8 +92,8 @@ public func gennormSample(r: Random, k: Float64, loc!: Float64 = 0.0, scale!: Fl
 
     let r1 = gamSample(1.0 / k, 1.0)
     let t = pow(r1, 1.0 / k)
-    var r2 = uniformSample(r)
-    if(r2 < 0.5) {
+    var r2 = r.nextFloat64()
+    if (r2 < 0.5) {
         r2 = -r2
     }
     return r2 * scale + loc

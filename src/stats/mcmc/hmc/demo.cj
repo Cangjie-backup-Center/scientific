@@ -2,7 +2,6 @@ package stats.mcmc.hmc
 from std import math.*
 from std import time.*
 
-import stats.continuous.uniformSample
 import linear.*
 import matplot.*
 import stats.mcmc.plotTrace
@@ -177,7 +176,7 @@ class McmcSample<T> where T <: Likelihood {
             prop_K =  new_mntm.dot(matprod(inv_pre_matrix, new_mntm)) / 2.0
 
 
-            var alpha:Float64 = uniformSample(r)
+            var alpha:Float64 = r.nextFloat64()
             var comp_val = min(0.0, - prop_K + prev_K - prop_U + prev_U)
             // print("${prop_K}, ${prop_U}, ${prev_K}, ${prev_U}, ${comp_val}\n")
             if(alpha < pow(E64, comp_val)) { 
@@ -283,7 +282,7 @@ public func testHmcLinear() {
     var input_data: Array<Vector<Float64>> = Array<Vector<Float64>>(N, item: vector<Float64>(2))
     for (i in 0..N) {
         input_data[i] = vector<Float64>(2)  // Construct separate tensor for each i
-        input_data[i][0] =  nextUniformFloat64(r, 0.0, 4.0)
+        input_data[i][0] =  uniformSample(r, 0.0, 4.0)
         input_data[i][1] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i][0], tau_true)
     }
 

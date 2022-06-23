@@ -113,7 +113,7 @@ public func weibull_minSample(r: Random, c: Float64, loc!: Float64 = 0.0, scale!
         throw IllegalArgumentException("weibull_minPPF: shape parameter out of bound.")
     }
 
-    let r1 = uniformSample(r)
+    let r1 = r.nextFloat64()
     let temp = log(-log(1.0 - r1)) / c
 
     return pow(E64, temp) * scale + loc

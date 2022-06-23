@@ -5,38 +5,43 @@ import stats.random.*
 import stats.utils.*
 
 
-/**
-*这个或许直接可以用nextDouble替代？
-*/
-public func uniformSample(m: Random): Float64 {
-  return Float64(m.next32()) / 4294967295.0
+public func uniformPDF(x: Float64, start: Float64, end: Float64) {
+    if (end <= start) {
+        throw IllegalArgumentException("uniform: must have end > start")
+    }
+    if (x < start || x > end) {
+        return 0.0
+    } else {
+        return 1.0 / (end - start)
+    }
 }
 
-
-/**
-* Random暂时没有nextFloat16()和nextFloat32()方法
-*/
-// public func nextUniformFloat16(m: Random, start: Float16, end: Float16) {
-//   var r = m.nextFloat16()
-//   return start + r * (end - start)
-// }
-
-// public func nextUniformFloat32(m: Random, start: Float32, end: Float32) {
-//   var r = m.nextFloat32()
-//   return start + r * (end - start)
-// }
-public func nextUniformFloat64(m: Random, start: Float64, end: Float64) {
-  var r = m.nextDouble()
-  return start + r * (end - start)
+public func uniformCDF(x: Float64, start: Float64, end: Float64) {
+    if (end <= start) {
+        throw IllegalArgumentException("uniform: must have end > start")
+    }
+    if (x < start) {
+        return 0.0
+    } else if (x > end) {
+        return 1.0
+    } else {
+        return (x - start) / (end - start)
+    }
 }
 
-// func testUniform() {
-//   //Uniform分布的密度函数测试
-//   print("uniformPDF test:\n")
-//   print("rayleigh(1) pdf in python: 0.6065306597126334,    in cangjie: ${rayleighPDF(1.0, 1.0)}\n")
-//   print("rayleigh(2) pdf in python: 0.2706705664732254,    in cangjie: ${rayleighPDF(1.0, 2.0)}\n")
-//   print("rayleigh(3) pdf in python: 0.03332698961472693,   in cangjie: ${rayleighPDF(1.0, 3.0)}\n")
-//   print("rayleigh(4) pdf in python: 0.0013418505116100476, in cangjie: ${rayleighPDF(1.0, 4.0)}\n")
-//   print("rayleigh(5) pdf in python: 1.863326586039334e-05, in cangjie: ${rayleighPDF(1.0, 5.0)}\n")
-// }
+public func uniformSample(m: Random, start: Float64, end: Float64): Float64 {
+    let r = m.nextFloat64()
+    return start + r * (end - start)
+}
 
+public func testUniform() {
+    print("    - test Uniform:\n")
+    assertApproxEqual(uniformPDF(0.0, 1.0, 3.0), 0.0)
+    assertApproxEqual(uniformPDF(2.0, 1.0, 3.0), 0.5)
+    assertApproxEqual(uniformPDF(2.5, 1.0, 3.0), 0.5)
+    assertApproxEqual(uniformPDF(4.0, 1.0, 3.0), 0.0)
+    assertApproxEqual(uniformCDF(0.0, 1.0, 3.0), 0.0)
+    assertApproxEqual(uniformCDF(2.0, 1.0, 3.0), 0.5)
+    assertApproxEqual(uniformCDF(2.5, 1.0, 3.0), 0.75)
+    assertApproxEqual(uniformCDF(4.0, 1.0, 3.0), 1.0)
+}
