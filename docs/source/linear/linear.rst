@@ -9,9 +9,6 @@ matrices.
    :maxdepth: 2
    :caption: Contents:
 
-   abstract tensor
-   vector
-   matrix
    tensor
    linalg
    blas
