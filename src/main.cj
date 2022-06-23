@@ -1,6 +1,7 @@
 from std import io.*
 from encoding import json.*
 
+import special.testSpecial
 import stats.normal.testNormal
 import stats.normal.testTruncNormal
 import stats.discrete.testBinom
@@ -128,6 +129,11 @@ func runUnitTests() {
     print("* Test foundations\n")
     testNumbers()
     testComplex()
+
+    print("* Test special functions\n")
+    testSpecial()
+
+    print("* Test tensor\n")
     testTensor()
 
     print("* Test distributions\n")

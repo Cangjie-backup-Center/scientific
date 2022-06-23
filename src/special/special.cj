@@ -1,7 +1,8 @@
 package special
 
 from std import math.*
-// from std import util.*
+
+import numbers.assertApproxEqual
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func rjbesl(x: Float64, alpha: Float64, nb: IntNative, b: CPointer<Float64>,
@@ -10,49 +11,49 @@ foreign func rjbesl(x: Float64, alpha: Float64, nb: IntNative, b: CPointer<Float
 /*
  * BesselJ function.
  */
-func besselJ(x: Float64, n: Int64): Float64 {
-  var p1 = unsafe { malloc(4) }
-  var ncalc = unsafe { CPointer<IntNative>(p1) }
+public func besselJ(x: Float64, n: Int64): Float64 {
+    var p1 = unsafe { malloc(4) }
+    var ncalc = unsafe { CPointer<IntNative>(p1) }
 
-  var p2 = unsafe { malloc(UIntNative(8*(n+1))) }
-  var pb = unsafe { CPointer<Float64>(p2) }
+    var p2 = unsafe { malloc(UIntNative(8*(n+1))) }
+    var pb = unsafe { CPointer<Float64>(p2) }
 
-  unsafe { rjbesl(x, 0.0, IntNative(n)+1, pb, ncalc) }
-  let ncalcVal = unsafe { ncalc.read() }
-  if (ncalcVal < 0) {
-    throw IllegalArgumentException("besselJ: argument out of range")
-  }
-  if (ncalcVal < IntNative(n)) {
-    throw IllegalArgumentException("besselJ: insufficient accuracy of result")
-  }
+    unsafe { rjbesl(x, 0.0, IntNative(n)+1, pb, ncalc) }
+    let ncalcVal = unsafe { ncalc.read() }
+    if (ncalcVal < 0) {
+        throw IllegalArgumentException("besselJ: argument out of range")
+    }
+    if (ncalcVal < IntNative(n)) {
+        throw IllegalArgumentException("besselJ: insufficient accuracy of result")
+    }
 
-  let pb_last = unsafe { pb + n }
-  let b = unsafe { pb_last.read() }
-  return b
+    let pb_last = unsafe { pb + n }
+    let b = unsafe { pb_last.read() }
+    return b
 }
 
-func testSpecial() {
-  /* n = 0 */
-  print("besselJ(0.0, 0) = ${besselJ(0.0, 0)}\n")
-  print("besselJ(1.0, 0) = ${besselJ(1.0, 0)}\n")
-  print("besselJ(2.0, 0) = ${besselJ(2.0, 0)}\n")
-  print("besselJ(3.0, 0) = ${besselJ(3.0, 0)}\n")
+public func testSpecial() {
+    /* n = 0 */
+    assertApproxEqual(besselJ(0.0, 0), 1.000000, atol:1e-6)
+    assertApproxEqual(besselJ(1.0, 0), 0.765198, atol:1e-6)
+    assertApproxEqual(besselJ(2.0, 0), 0.223891, atol:1e-6)
+    assertApproxEqual(besselJ(3.0, 0), -0.260052, atol:1e-6)
 
-  /* n = 1 */
-  print("besselJ(0.0, 1) = ${besselJ(0.0, 1)}\n")
-  print("besselJ(1.0, 1) = ${besselJ(1.0, 1)}\n")
-  print("besselJ(2.0, 1) = ${besselJ(2.0, 1)}\n")
-  print("besselJ(3.0, 1) = ${besselJ(3.0, 1)}\n")
+    /* n = 1 */
+    assertApproxEqual(besselJ(0.0, 1), 0.000000, atol:1e-6)
+    assertApproxEqual(besselJ(1.0, 1), 0.440051, atol:1e-6)
+    assertApproxEqual(besselJ(2.0, 1), 0.576725, atol:1e-6)
+    assertApproxEqual(besselJ(3.0, 1), 0.339059, atol:1e-6)
 
-  /* n = 2 */
-  print("besselJ(0.0, 2) = ${besselJ(0.0, 2)}\n")
-  print("besselJ(1.0, 2) = ${besselJ(1.0, 2)}\n")
-  print("besselJ(2.0, 2) = ${besselJ(2.0, 2)}\n")
-  print("besselJ(3.0, 2) = ${besselJ(3.0, 2)}\n")
+    /* n = 2 */
+    assertApproxEqual(besselJ(0.0, 2), 0.000000, atol:1e-6)
+    assertApproxEqual(besselJ(1.0, 2), 0.114903, atol:1e-6)
+    assertApproxEqual(besselJ(2.0, 2), 0.352834, atol:1e-6)
+    assertApproxEqual(besselJ(3.0, 2), 0.486091, atol:1e-6)
 
-  /* n = 3 */
-  print("besselJ(0.0, 3) = ${besselJ(0.0, 3)}\n")
-  print("besselJ(1.0, 3) = ${besselJ(1.0, 3)}\n")
-  print("besselJ(2.0, 3) = ${besselJ(2.0, 3)}\n")
-  print("besselJ(3.0, 3) = ${besselJ(3.0, 3)}\n")
+    /* n = 3 */
+    assertApproxEqual(besselJ(0.0, 3), 0.000000, atol:1e-6)
+    assertApproxEqual(besselJ(1.0, 3), 0.019563, atol:1e-6)
+    assertApproxEqual(besselJ(2.0, 3), 0.128943, atol:1e-6)
+    assertApproxEqual(besselJ(3.0, 3), 0.309063, atol:1e-6)
 }

@@ -1,5 +1,22 @@
 package matplot
 
+import special.*
+
+public func besselJPlot() {
+    fplot({x => besselJ(x, 0)}, 0.0, 10.0).display_name("n = 0")
+    hold(true)
+    fplot({x => besselJ(x, 1)}, 0.0, 10.0).display_name("n = 1")
+    fplot({x => besselJ(x, 2)}, 0.0, 10.0).display_name("n = 2")
+    fplot({x => besselJ(x, 3)}, 0.0, 10.0).display_name("n = 3")
+    hold(false)
+    title("Bessel function of the first kind")
+    xlabel("x")
+    ylabel("J_n(x)")
+    legend(true)
+    save("./tests/imgs/special/besselj.png", "png")
+    clear()
+}
+
 public func exponweibPlot() {
     fplot({x => exponweibPDF(x, 0.5, 2.0)}, 0.01, 3.0).display_name("a = 0.5")
     hold(true)
@@ -385,20 +402,21 @@ public func gompertzPlot() {
 public func continuousPlot() {
     let f = gcf()
     f.height(f.height() / 2)
-    exponweibPlot()
-    exponpowPlot()
-    fatiguelifePlot()
-    foldcauchyPlot()
-    foldnormPlot()
-    genlogisticPlot()
-    gennormPlot()
-    genexponPlot()
-    genextremePlot()
-    gumbel_lPlot()
-    gumbel_rPlot()
-    gengammaPlot()
-    genhalflogisticPlot()
-    gilbratPlot()
-    gompertzPlot()
+    besselJPlot()
+    // exponweibPlot()
+    // exponpowPlot()
+    // fatiguelifePlot()
+    // foldcauchyPlot()
+    // foldnormPlot()
+    // genlogisticPlot()
+    // gennormPlot()
+    // genexponPlot()
+    // genextremePlot()
+    // gumbel_lPlot()
+    // gumbel_rPlot()
+    // gengammaPlot()
+    // genhalflogisticPlot()
+    // gilbratPlot()
+    // gompertzPlot()
     f.height(f.height() / 2)
 }
