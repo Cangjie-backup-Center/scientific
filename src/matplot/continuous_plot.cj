@@ -207,6 +207,27 @@ public func genexponPlot() {
     clear()
 }
 
+public func gumbel_lPlot() {
+
+    fplot({x => gumbel_lPDF(x)}, -6.0, 3.0)
+    hold(true)
+    title("Gumbel_l PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gumbel_l/gumbel_lpdf.svg", "svg")
+    clear()
+
+    fplot({x => gumbel_lCDF(x)}, -6.0, 3.0)
+    hold(true)
+    title("Gumbel_l CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gumbel_l/gumbel_lcdf.svg", "svg")
+    clear()
+}
+
 public func gumbel_rPlot() {
 
     fplot({x => gumbel_rPDF(x)}, -3.0, 6.0)
@@ -373,6 +394,7 @@ public func continuousPlot() {
     gennormPlot()
     genexponPlot()
     genextremePlot()
+    gumbel_lPlot()
     gumbel_rPlot()
     gengammaPlot()
     genhalflogisticPlot()

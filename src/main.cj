@@ -40,6 +40,7 @@ import stats.continuous.testGenlogistic
 import stats.continuous.testGennorm
 import stats.continuous.testGenexpon
 import stats.continuous.testGenextreme
+import stats.continuous.testGumbel_l
 import stats.continuous.testGumbel_r
 import stats.continuous.testGausshyper
 import stats.continuous.testGengamma
@@ -170,6 +171,7 @@ func runUnitTests() {
     testGennorm()
     testGenexpon()
     testGenextreme()
+    testGumbel_l()
     testGumbel_r()
     testGausshyper()
     testGengamma()
