@@ -126,5 +126,5 @@ public func testCrystalball() {
     print("    - testCrystalball\n")
     assertApproxEqual(crystalballLogPDF(1.0, 2.0, 3.0, loc: 2.0, scale: 3.0),        -2.0906938992051,    atol:1e-13)
     assertApproxEqual(crystalballLogCDF(1.0, 2.0, 3.0, loc: 2.0, scale: 3.0),        -0.9664416498876,    atol:1e-13)  
-    //assertApproxEqual(crystalballPPF(0.2, 2.0, 3.0, loc: 2.0, scale: 3.0),           -0.6803790611051,    atol:1e-13)  assertApproxEqual()函数有问题？
+    assertApproxEqual(crystalballPPF(0.2, 2.0, 3.0, loc: 2.0, scale: 3.0),           -0.6803790611051,    atol:1e-6)
 }

@@ -207,6 +207,27 @@ public func genexponPlot() {
     clear()
 }
 
+public func gumbel_lPlot() {
+
+    fplot({x => gumbel_lPDF(x)}, -6.0, 3.0)
+    hold(true)
+    title("Gumbel_l PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gumbel_l/gumbel_lpdf.svg", "svg")
+    clear()
+
+    fplot({x => gumbel_lCDF(x)}, -6.0, 3.0)
+    hold(true)
+    title("Gumbel_l CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gumbel_l/gumbel_lcdf.svg", "svg")
+    clear()
+}
+
 public func gumbel_rPlot() {
 
     fplot({x => gumbel_rPDF(x)}, -3.0, 6.0)
@@ -259,10 +280,10 @@ public func genextremePlot() {
 
 public func gengammaPlot() {
 
-    fplot({x => gengammaPDF(x, 5.0, -3.0)}, 0.05, 1.5).display_name("a = 5.0")
+    fplot({x => gengammaPDF(x, 5.0, -3.0)}, 0.2, 1.5).display_name("a = 5.0")
     hold(true)
-    fplot({x => gengammaPDF(x, 3.0, -1.0)}, 0.05, 1.5).display_name("a = 3.0")
-    fplot({x => gengammaPDF(x, 1.0, 3.0)},  0.05, 1.5).display_name("a = 1.0")
+    fplot({x => gengammaPDF(x, 3.0, -1.0)}, 0.2, 1.5).display_name("a = 3.0")
+    fplot({x => gengammaPDF(x, 1.0, 3.0)},  0.2, 1.5).display_name("a = 1.0")
     hold(false)
     title("Gengamma PDF Plot")
     xlabel("x")
@@ -271,16 +292,92 @@ public func gengammaPlot() {
     save("./tests/imgs/stats/continuous/gengamma/gengammapdf.svg", "svg")
     clear()
 
-    fplot({x => gengammaCDF(x, 5.0, -3.0)}, 0.05, 1.5).display_name("a = 5.0")
+    fplot({x => gengammaCDF(x, 5.0, -3.0)}, 0.2, 1.5).display_name("a = 5.0")
     hold(true)
-    fplot({x => gengammaCDF(x, 3.0, -1.0)}, 0.05, 1.5).display_name("a = 3.0")
-    fplot({x => gengammaCDF(x, 1.0, 3.0)},  0.05, 1.5).display_name("a = 1.0")
+    fplot({x => gengammaCDF(x, 3.0, -1.0)}, 0.2, 1.5).display_name("a = 3.0")
+    fplot({x => gengammaCDF(x, 1.0, 3.0)},  0.2, 1.5).display_name("a = 1.0")
     hold(false)
     title("Gengamma CDF Plot")
     xlabel("x")
     ylabel("F(x)")
     legend(true)
     save("./tests/imgs/stats/continuous/gengamma/gengammacdf.svg", "svg")
+    clear()
+}
+
+public func genhalflogisticPlot() {
+
+    fplot({x => genhalflogisticPDF(x, 0.5)}, 0.01, 1.99).display_name("a = 0.5")
+    hold(true)
+    fplot({x => genhalflogisticPDF(x, 1.0)}, 0.01, 0.99).display_name("a = 1.0")
+    fplot({x => genhalflogisticPDF(x, 2.0)}, 0.01, 0.49).display_name("a = 2.0")
+    hold(false)
+    title("Genhalflogistic PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/genhalflogistic/genhalflogisticpdf.svg", "svg")
+    clear()
+
+    fplot({x => genhalflogisticCDF(x, 0.5)}, 0.01, 1.99).display_name("a = 0.5")
+    hold(true)
+    fplot({x => genhalflogisticCDF(x, 1.0)}, 0.01, 0.99).display_name("a = 1.0")
+    fplot({x => genhalflogisticCDF(x, 2.0)}, 0.01, 0.49).display_name("a = 2.0")
+    hold(false)
+    title("Genhalflogistic CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/genhalflogistic/genhalflogisticcdf.svg", "svg")
+    clear()
+}
+
+public func gilbratPlot() {
+
+    fplot({x => gilbratPDF(x)}, 0.01, 10.0)
+    hold(true)
+    title("gilbrat PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gilbrat/gilbratpdf.svg", "svg")
+    clear()
+
+    fplot({x => gilbratCDF(x)}, 0.01, 10.0)
+    hold(true)
+    title("gilbrat CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gilbrat/gilbratcdf.svg", "svg")
+    clear()
+}
+
+
+public func gompertzPlot() {
+
+    fplot({x => gompertzPDF(x, 1.0)}, 0.01, 10.0).display_name("a = 1.0")
+    hold(true)
+    fplot({x => gompertzPDF(x, 3.0)}, 0.01, 10.0).display_name("a = 3.0")
+    fplot({x => gompertzPDF(x, 5.0)}, 0.01, 10.0).display_name("a = 5.0")
+    hold(false)
+    title("Gompertz PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gompertz/gompertzpdf.svg", "svg")
+    clear()
+
+    fplot({x => gompertzCDF(x, 1.0)}, 0.01, 10.0).display_name("a = 1.0")
+    hold(true)
+    fplot({x => gompertzCDF(x, 3.0)}, 0.01, 10.0).display_name("a = 3.0")
+    fplot({x => gompertzCDF(x, 5.0)}, 0.01, 10.0).display_name("a = 5.0")
+    hold(false)
+    title("Gompertz CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gompertz/gompertzcdf.svg", "svg")
     clear()
 }
 
@@ -297,7 +394,11 @@ public func continuousPlot() {
     gennormPlot()
     genexponPlot()
     genextremePlot()
+    gumbel_lPlot()
     gumbel_rPlot()
-    // gengammaPlot()
-    f.height(f.height() * 2)
+    gengammaPlot()
+    genhalflogisticPlot()
+    gilbratPlot()
+    gompertzPlot()
+    f.height(f.height() / 2)
 }
