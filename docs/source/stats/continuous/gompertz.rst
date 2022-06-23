@@ -8,6 +8,7 @@ The probability density function for the `gompertz distribution` is:
     f(x, k) = \exp(-(x + e^{-x}))
 
 where :math:`x \ge 0, k > 0`. 
+
 The cumulative distribution function is:
 
 .. math::
