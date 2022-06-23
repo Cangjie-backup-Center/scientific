@@ -134,7 +134,7 @@ func runUnitTests() {
     testRandom()
 
     print("  + Test continuous distributions\n")
-    // continuousPlot()
+    continuousPlot()
     testNormal()
     testTruncNormal()
     testChisq()
