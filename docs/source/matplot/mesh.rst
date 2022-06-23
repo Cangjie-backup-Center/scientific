@@ -23,6 +23,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/mesh/mesh_1.png
+    :align: center
+    :width: 360
 
 2. Plotting the :math:`sin(R)/R` function using a mesh, with custom coloring.
 
@@ -44,6 +46,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/mesh/mesh_2.png
+    :align: center
+    :width: 360
 
 3. Plotting with custom palette map and face alpha.
 
@@ -56,6 +60,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/mesh/mesh_3.png
+    :align: center
+    :width: 360
 
 4. Plotting with hidden-3d set to false.
 
@@ -68,3 +74,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/mesh/mesh_4.png
+    :align: center
+    :width: 360

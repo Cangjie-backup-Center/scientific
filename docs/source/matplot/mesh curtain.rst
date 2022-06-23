@@ -15,6 +15,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_1.png
+    :align: center
+    :width: 360
 
 2. Plotting the peaks function with color set by gradient in the :math:`x`-direction,
 with color-bar shown.
@@ -30,6 +32,8 @@ with color-bar shown.
 Result:
 
 .. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_2.png
+    :align: center
+    :width: 360
 
 3. Plotting with custom edge color.
 
@@ -42,3 +46,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/mesh_curtain/mesh_curtain_3.png
+    :align: center
+    :width: 360

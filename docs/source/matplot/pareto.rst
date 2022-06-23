@@ -18,6 +18,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/pareto/pareto_1.png
+    :align: center
+    :width: 360
 
 2. Pareto chart with labels and title.
 
@@ -32,6 +34,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/pareto/pareto_2.png
+    :align: center
+    :width: 360
 
 3. Pareto chart with y-axis.
 
@@ -45,3 +49,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/pareto/pareto_3.png
+    :align: center
+    :width: 360

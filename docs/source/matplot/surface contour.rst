@@ -18,6 +18,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/surface_contour/surface_contour_1.png
+    :align: center
+    :width: 360
 
 2. Plotting the :math:`sin(x)+cos(x)` function with contour below.
 
@@ -31,6 +33,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface_contour/surface_contour_2.png
+    :align: center
+    :width: 360
 
 3. Plotting the peaks function with contour below.
 
@@ -45,6 +49,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface_contour/surface_contour_3.png
+    :align: center
+    :width: 360
 
 4. Plotting with custom edge color and color map.
 
@@ -58,3 +64,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface_contour/surface_contour_4.png
+    :align: center
+    :width: 360

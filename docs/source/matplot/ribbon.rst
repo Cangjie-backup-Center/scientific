@@ -16,6 +16,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/ribbon/ribbon_1.png
+    :align: center
+    :width: 360
 
 2. Plot ribbon graph with custom coloring and full width.
 
@@ -31,6 +33,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/ribbon/ribbon_2.png
+    :align: center
+    :width: 360
 
 3. Plot ribbon graph with custom edge color and face alpha.
 
@@ -43,6 +47,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/ribbon/ribbon_3.png
+    :align: center
+    :width: 360
 
 4. Plot the Rastrigin function as a ribbon graph.
 
@@ -59,3 +65,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/ribbon/ribbon_4.png
+    :align: center
+    :width: 360

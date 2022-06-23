@@ -17,6 +17,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_1.png
+    :align: center
+    :width: 360
 
 2. Stem plot of a single function (:math:`x` against :math:`y`).
 
@@ -29,6 +31,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_2.png
+    :align: center
+    :width: 360
 
 3. Stem plot of two functions (:math:`x` against :math:`y`).
 
@@ -43,6 +47,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_3.png
+    :align: center
+    :width: 360
 
 4. Two stem plots superimposed onto each other.
 
@@ -59,6 +65,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_4.png
+    :align: center
+    :width: 360
 
 5. Stem plot with custom style (filled circle).
 
@@ -71,6 +79,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_5.png
+    :align: center
+    :width: 360
 
 6. Stem plot with custom style (red diamond).
 
@@ -83,6 +93,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_6.png
+    :align: center
+    :width: 360
 
 7. Stem plot with dashed lines, red solid circle and green borders.
 
@@ -96,6 +108,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_7.png
+    :align: center
+    :width: 360
 
 8. Two stem plots in a tiled layout.
 
@@ -115,6 +129,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_8.png
+    :align: center
+    :width: 360
 
 9. Stem plot with the :math:`x`-axis hidden.
 
@@ -128,3 +144,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot/stem_plot_9.png
+    :align: center
+    :width: 360

@@ -19,6 +19,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/heatmap/heatmap_1.png
+    :align: center
+    :width: 360
 
 2. Heatmap with title and labels.
 
@@ -40,3 +42,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/heatmap/heatmap_2.png
+    :align: center
+    :width: 360

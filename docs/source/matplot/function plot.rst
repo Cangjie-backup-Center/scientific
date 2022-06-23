@@ -18,6 +18,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/func_plot/func_plot1.png
+    :align: center
+    :width: 360
 
 2. Plotting two functions against each other.
 
@@ -28,6 +30,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/func_plot/func_plot2.png
+    :align: center
+    :width: 360
 
 3. Plotting two functions with different x-range.
 
@@ -42,6 +46,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/func_plot/func_plot3.png
+    :align: center
+    :width: 360
 
 4. Plotting with different line style.
 
@@ -56,6 +62,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/func_plot/func_plot4.png
+    :align: center
+    :width: 360
 
 5. Plotting with different line style, color, and marker.
 
@@ -70,6 +78,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/func_plot/func_plot5.png
+    :align: center
+    :width: 360
 
 6. Plotting with user-defined ticks and tick labels.
 
@@ -84,6 +94,8 @@ Result:
     xticklabels(["-2π", "-3π/2", "-π", "-π/2", "0", "π/2", "π", "3π/2", "2π"])
 
 .. image:: ../../../tests/imgs/func_plot/func_plot6.png
+    :align: center
+    :width: 360
 
 Methods
 -------

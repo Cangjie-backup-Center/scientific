@@ -25,6 +25,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/parallel_plot/parallel_plot1.png
+    :align: center
+    :width: 360
 
 2. Parallel plot with four axes, setting custom labels on the second and fourth axes.
 
@@ -52,3 +54,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/parallel_plot/parallel_plot2.png
+    :align: center
+    :width: 360

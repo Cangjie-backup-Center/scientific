@@ -13,6 +13,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/function_surface/function_surface_1.png
+    :align: center
+    :width: 360
 
 2. Plotting two functions side-by-side in the same axis.
 
@@ -26,6 +28,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/function_surface/function_surface_2.png
+    :align: center
+    :width: 360
 
 3. Plotting a parameterized surface.
 
@@ -40,6 +44,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/function_surface/function_surface_3.png
+    :align: center
+    :width: 360
 
 4. Plotting with custom title, label, ticks, and tick-labels.
 
@@ -60,6 +66,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/function_surface/function_surface_4.png
+    :align: center
+    :width: 360
 
 5. Plotting a parameterized surface with custom edge color.
 
@@ -76,6 +84,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/function_surface/function_surface_5.png
+    :align: center
+    :width: 360
 
 6. Plotting a parameterized surface with custom face alpha.
 
@@ -89,6 +99,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/function_surface/function_surface_6.png
+    :align: center
+    :width: 360
 
 7. Plotting a surface with contour base.
 
@@ -99,6 +111,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/function_surface/function_surface_7.png
+    :align: center
+    :width: 360
 
 8. Comparison of different settings of mesh density.
 
@@ -121,3 +135,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/function_surface/function_surface_8.png
+    :align: center
+    :width: 360

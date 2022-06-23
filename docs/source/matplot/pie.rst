@@ -15,6 +15,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/pie/pie_1.png
+    :align: center
+    :width: 360
 
 2. Pie chart with custom explode.
 
@@ -29,6 +31,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/pie/pie_2.png
+    :align: center
+    :width: 360
 
 3. Pie chart with custom labels.
 
@@ -42,6 +46,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/pie/pie_3.png
+    :align: center
+    :width: 360
 
 4. Pie chart with a gap.
 
@@ -54,6 +60,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/pie/pie_4.png
+    :align: center
+    :width: 360
 
 5. Two pie charts with different titles.
 
@@ -77,6 +85,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/pie/pie_5.png
+    :align: center
+    :width: 360
 
 6. Pie chart with custom explode and labels.
 
@@ -94,3 +104,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/pie/pie_6.png
+    :align: center
+    :width: 360

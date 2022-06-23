@@ -15,6 +15,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/contourf/contourf_1.png
+    :align: center
+    :width: 360
 
 2. Plot filled contour with 10 level sets.
 
@@ -28,6 +30,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contourf/contourf_2.png
+    :align: center
+    :width: 360
 
 3. Plot filled contour with labels for level sets.
 
@@ -40,6 +44,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contourf/contourf_3.png
+    :align: center
+    :width: 360
 
 4. Plot filled contour with a single level set.
 
@@ -52,6 +58,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contourf/contourf_4.png
+    :align: center
+    :width: 360
 
 5. Plot filled contour with dashed lines.
 
@@ -64,6 +72,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contourf/contourf_5.png
+    :align: center
+    :width: 360
 
 6. Plot filled contour with custom line width.
 
@@ -76,3 +86,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contourf/contourf_6.png
+    :align: center
+    :width: 360

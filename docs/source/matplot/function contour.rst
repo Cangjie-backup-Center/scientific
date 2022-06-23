@@ -14,6 +14,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_1.png
+    :align: center
+    :width: 360
 
 2. Plotting two function contours side-by-side in the same axis.
 
@@ -31,6 +33,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_2.png
+    :align: center
+    :width: 360
 
 3. Plotting function contours with custom line spec and line width.
 
@@ -42,6 +46,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_3.png
+    :align: center
+    :width: 360
 
 4. Plot two function contours superimposed onto each other.
 
@@ -55,6 +61,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_4.png
+    :align: center
+    :width: 360
 
 5. Plot function contour with custom line width, line style and level sets.
 
@@ -70,6 +78,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_5.png
+    :align: center
+    :width: 360
 
 6. Plot filled function contour.
 
@@ -84,6 +94,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_6.png
+    :align: center
+    :width: 360
 
 7. Plot filled function contour with a custom number of levels.
 
@@ -98,6 +110,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_7.png
+    :align: center
+    :width: 360
 
 8. Plot function :math:`sin(x)+cos(y)` with custom levels.
 
@@ -108,6 +122,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_8.png
+    :align: center
+    :width: 360
 
 9. Plot filled function contour of the Rastrigin function.
 
@@ -122,6 +138,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_9.png
+    :align: center
+    :width: 360
 
 10. Plot filled function contour of the Ackley function.
 
@@ -136,6 +154,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_10.png
+    :align: center
+    :width: 360
 
 11. Plot filled function contour of the Rosenbrock function.
 
@@ -149,3 +169,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fcontour/fcontour_11.png
+    :align: center
+    :width: 360

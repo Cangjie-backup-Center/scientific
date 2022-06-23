@@ -27,3 +27,5 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/wordcloud/wordcloud_1.png
+    :align: center
+    :width: 360

@@ -18,6 +18,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/surface/surface_1.png
+    :align: center
+    :width: 360
 
 2. Plotting the :math:`sin(x)+cos(x)` function.
 
@@ -31,6 +33,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface/surface_2.png
+    :align: center
+    :width: 360
 
 3. Plotting the :math:`sin(x)+cos(x)` function, with custom coloring, and color-bar shown.
 
@@ -46,6 +50,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface/surface_3.png
+    :align: center
+    :width: 360
 
 4. Plotting with custom face alpha and edge color.
 
@@ -58,6 +64,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface/surface_4.png
+    :align: center
+    :width: 360
 
 5. Plotting with lighting on.
 
@@ -71,6 +79,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface/surface_5.png
+    :align: center
+    :width: 360
 
 6. Plotting with lighting on and no edge color.
 
@@ -84,6 +94,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface/surface_6.png
+    :align: center
+    :width: 360
 
 7. This example shows the effect of drawing a flat surface.
 
@@ -97,3 +109,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/surface/surface_7.png
+    :align: center
+    :width: 360

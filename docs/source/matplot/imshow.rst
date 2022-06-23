@@ -14,6 +14,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/imshow/imshow_1.png
+    :align: center
+    :width: 360
 
 2. Showing a color image.
 
@@ -25,6 +27,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/imshow/imshow_2.png
+    :align: center
+    :width: 360
 
 3. This example illustrates simple computing on image data: converting a
 gray-scale image to a black-and-white image.
@@ -56,6 +60,8 @@ gray-scale image to a black-and-white image.
 Result:
 
 .. image:: ../../../tests/imgs/imshow/imshow_3.png
+    :align: center
+    :width: 360
 
 4. ``imshow`` can be used directly on a file name.
 
@@ -66,3 +72,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/imshow/imshow_4.png
+    :align: center
+    :width: 360

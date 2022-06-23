@@ -15,6 +15,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/fence/fence_1.png
+    :align: center
+    :width: 360
 
 2. Plotting the peaks function as a fence, with the color of each row set
 according to the mean value of that row.
@@ -30,6 +32,8 @@ according to the mean value of that row.
 Result:
 
 .. image:: ../../../tests/imgs/fence/fence_2.png
+    :align: center
+    :width: 360
 
 3. Plotting a fence with custom edge color and face alpha.
 
@@ -42,3 +46,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/fence/fence_3.png
+    :align: center
+    :width: 360

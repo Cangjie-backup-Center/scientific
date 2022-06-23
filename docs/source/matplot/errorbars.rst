@@ -17,6 +17,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_1.png
+    :align: center
+    :width: 360
 
 2. Plotting error bars in the filled-curve style.
 
@@ -32,6 +34,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_2.png
+    :align: center
+    :width: 360
 
 3. Plotting error bars with different error sizes.
 
@@ -46,6 +50,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_3.png
+    :align: center
+    :width: 360
 
 4. Plotting error bars in the horizontal style.
 
@@ -60,6 +66,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_4.png
+    :align: center
+    :width: 360
 
 5. Plotting error bars with both horizontal and vertical errors. Note
 we set axis to Equal in order to align horizontal and vertical lengths.
@@ -76,6 +84,8 @@ we set axis to Equal in order to align horizontal and vertical lengths.
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_5.png
+    :align: center
+    :width: 360
 
 6. Plotting error bars with both horizontal and vertical errors, as well as
 custom line style (circle).
@@ -92,6 +102,8 @@ custom line style (circle).
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_6.png
+    :align: center
+    :width: 360
 
 7. Plotting error bars with different errors in :math:`x` and :math:`y`-components,
 and with different upper and lower errors.
@@ -110,6 +122,8 @@ and with different upper and lower errors.
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_7.png
+    :align: center
+    :width: 360
 
 8. Customize the marker size, marker color, and marker face color of error bars.
 
@@ -125,6 +139,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_8.png
+    :align: center
+    :width: 360
 
 9. Customize the cap-size of error bars.
 
@@ -138,6 +154,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_9.png
+    :align: center
+    :width: 360
 
 10. Customize the cap-size as well as other styles for error bars.
 
@@ -152,6 +170,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/errorbar/errorbar_10.png
+    :align: center
+    :width: 360
 
 Methods
 -------

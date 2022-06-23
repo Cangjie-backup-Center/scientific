@@ -16,6 +16,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_1.png 
+    :align: center
+    :width: 360
 
 2. Plotting stairs for two functions, ignoring the :math:`x`-component.
 
@@ -31,6 +33,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_2.png 
+    :align: center
+    :width: 360
 
 3. Plotting stairs for a single function.
 
@@ -44,6 +48,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_3.png
+    :align: center
+    :width: 360
 
 4. Plotting stairs for two functions.
 
@@ -59,6 +65,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_4.png
+    :align: center
+    :width: 360
 
 5. Plotting two functions, each with different :math:`x`-components.
 
@@ -78,6 +86,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_5.png
+    :align: center
+    :width: 360
 
 6. Plotting stairs with custom line style (dashed line, red circles).
 
@@ -91,6 +101,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_6.png
+    :align: center
+    :width: 360
 
 7. Customize the line width, marker, and marker face color of a stairs plot.
 
@@ -103,6 +115,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_7.png
+    :align: center
+    :width: 360
 
 8. Plot stairs in different tiles.
 
@@ -121,6 +135,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_8.png
+    :align: center
+    :width: 360
 
 9. Use the returned line handles to customize style for each stair plot.
 
@@ -137,6 +153,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_9.png
+    :align: center
+    :width: 360
 
 10. Test for different stair styles.
 
@@ -158,6 +176,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stairs/stairs_10.png
+    :align: center
+    :width: 360
 
 Methods
 -------

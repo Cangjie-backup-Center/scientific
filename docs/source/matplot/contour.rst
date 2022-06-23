@@ -16,6 +16,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/contour/contour_1.png
+    :align: center
+    :width: 360
 
 2. Plot contour of the peaks function.
 
@@ -28,6 +30,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contour/contour_2.png
+    :align: center
+    :width: 360
 
 3. Plot contour of the peaks function, with single level set at 1.0.
 
@@ -40,6 +44,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contour/contour_3.png
+    :align: center
+    :width: 360
 
 4. Plot contour of the peaks function, with dashed level sets.
 
@@ -52,6 +58,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contour/contour_4.png
+    :align: center
+    :width: 360
 
 5. Plot contour with labels for each level set.
 
@@ -66,6 +74,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contour/contour_5.png
+    :align: center
+    :width: 360
 
 6. Plot contour with custom line width.
 
@@ -78,6 +88,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contour/contour_6.png
+    :align: center
+    :width: 360
 
 7. Plot contour with labels for each level set, custom font size, color, and weight.
 
@@ -94,6 +106,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contour/contour_7.png
+    :align: center
+    :width: 360
 
 8. This example shows the effect of NaN in the data.
 
@@ -109,3 +123,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/contour/contour_8.png
+    :align: center
+    :width: 360

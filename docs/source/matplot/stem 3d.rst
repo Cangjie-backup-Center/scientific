@@ -15,6 +15,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_1.png
+    :align: center
+    :width: 360
 
 2. Basic 3D stem plot (providing :math:`x,y,z` values).
 
@@ -28,6 +30,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_2.png
+    :align: center
+    :width: 360
 
 3. Stem plot for two functions (providing :math:`z` values as a matrix).
 
@@ -42,6 +46,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_3.png
+    :align: center
+    :width: 360
 
 4. Stem plot with varying :math:`y` and :math:`z`.
 
@@ -56,6 +62,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_4.png
+    :align: center
+    :width: 360
 
 5. Stem plot showing a surface.
 
@@ -80,6 +88,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_5.png
+    :align: center
+    :width: 360
 
 6. Stem plot with filled circles.
 
@@ -92,6 +102,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_6.png
+    :align: center
+    :width: 360
 
 7. Stem plot with magenta crosses.
 
@@ -104,6 +116,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_7.png
+    :align: center
+    :width: 360
 
 8. Stem plot with dotted lines and magenta crosses.
 
@@ -118,6 +132,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_8.png
+    :align: center
+    :width: 360
 
 9. Stem plot with custom marker, marker color, and marker face color.
 
@@ -130,6 +146,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_9.png
+    :align: center
+    :width: 360
 
 10. Stem plots in a tiled layout.
 
@@ -150,6 +168,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_10.png
+    :align: center
+    :width: 360
 
 11. Stem plot with filled circles, custom color and marker face color.
 
@@ -166,3 +186,5 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/stem_plot_3d/stem_plot_3d_11.png
+    :align: center
+    :width: 360
