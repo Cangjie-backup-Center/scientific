@@ -24,7 +24,6 @@ public record mt19937_state {
 
 
 foreign func mt19937_seed(state: CPointer<mt19937_state>, s: UInt32): Unit
-foreign func mt19937_gen(state: CPointer<mt19937_state>): Unit
 foreign func mt19937_next64(state: CPointer<mt19937_state>): UInt64
 foreign func mt19937_next32(state: CPointer<mt19937_state>): UInt32
 foreign func mt19937_next_double(state: CPointer<mt19937_state>): Float64
@@ -46,17 +45,13 @@ public record Random {
         this.setSeed(s)
     }
 
-    public func setSeed(s: UInt32) {
+    public func setSeed(s: UInt32): Unit {
         unsafe { mt19937_seed(pc, s) }
     }
 
-    public func setSeed() {
+    public func setSeed(): Unit {
         var t = Time.now()
         unsafe { mt19937_seed(pc, UInt32(t.nanosecond() % 10000)) }
-    }
-
-    func gen() {
-        unsafe { mt19937_gen(pc) }
     }
 
     public func nextUInt64(): UInt64 {
