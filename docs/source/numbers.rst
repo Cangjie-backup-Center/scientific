@@ -40,8 +40,8 @@ operator <(right)        Less-than
 operator <=(right)       Less-than or equal
 operator >(right)        Greater-than
 operator >=(right)       Greater-than or equal
-func abs(n)              Absolute value
-func toFloat64()         Conversion to Float64
+abs(n)                   Absolute value
+toFloat64()              Conversion to Float64
 ======================== =================================
 
 interface ``Integer`` <: ``Real``
@@ -121,4 +121,65 @@ log2(x)                    Base-2 logarithm (Float)
 log10(x)                   Base-10 logarithm (Float)
 exp(x)                     Exponential
 approxEqual(a, b[, atol])  Approximate equality
+========================== =================================
+
+interface ``Complex`` <: ``Number``
+-----------------------------------
+
+Interface ``Complex`` contains all types that correspond to complex numbers.
+
+Methods
+^^^^^^^
+
+========================== =================================
+Method                     Description
+========================== =================================
+conjugate()                Conjugate
+approxEqual(right[, atol]) Approximate equality
+========================== =================================
+
+class ``Complex64`` <: ``Complex``
+----------------------------------
+
+Member variables
+^^^^^^^^^^^^^^^^
+
+========================== =================================
+Member variables           Description
+========================== =================================
+real: Float64              Real part
+imag: Float64              Imaginary part
+========================== =================================
+
+Methods
+^^^^^^^
+
+========================== =================================
+Member variables           Description
+========================== =================================
+normsq()                   Squared-norm
+norm()                     Norm
+========================== =================================
+
+class ``Complex32`` <: ``Complex``
+----------------------------------
+
+Member variables
+^^^^^^^^^^^^^^^^
+
+========================== =================================
+Member variables           Description
+========================== =================================
+real: Float32              Real part
+imag: Float32              Imaginary part
+========================== =================================
+
+Methods
+^^^^^^^
+
+========================== =================================
+Member variables           Description
+========================== =================================
+normsq()                   Squared-norm
+norm()                     Norm
 ========================== =================================
