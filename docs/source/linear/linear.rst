@@ -24,7 +24,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 47/118 (target: 50 by June, 85 by September)
+**Total**: 49/118 (target: 50 by June, 85 by September)
 
 NumPy array creation (14/15)
 ****************************
@@ -118,7 +118,7 @@ eigh_tridiagonal
 eigvalsh_tridiagonal
 ====================== ===============================
 
-Decompositions (11/28)
+Decompositions (13/28)
 **********************
 
 ====================== ===============================
@@ -131,13 +131,13 @@ svd                    :ref:`svd <svd>`
 svdvals                :ref:`svdvals <svdvals>`
 diagsvd                :ref:`diagsvd <diagsvd>`
 orth                   :ref:`orth <orth>`
-nullSpace             :ref:`nullSpace <nullSpace>`
+nullSpace              :ref:`nullSpace <nullSpace>`
 ldl
 cholesky               :ref:`cholesky <cholesky>`
 cholesky_banded
-cho_factor
-cho_solve
-cho_solve_banded
+choFactor              :ref:`choFactor <choFactor>`
+choSolve               :ref:`choSolve <choSolve>`
+choSolve_banded
 polar                  :ref:`polar <polar>`
 qr                     :ref:`dgeqrf <dgeqrf>`
 qr_multiply            :ref:`dormqr <dormqr>`

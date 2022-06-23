@@ -17,7 +17,7 @@ foreign func LAPACKE_dpotrf(
  * entries not used by the decomposition.
  */
 public func cholesky(a: Matrix<Float64>, lower!:Bool = false) {
-    let res = cho_factor(a, lower:lower)
+    let res = choFactor(a, lower:lower)
     let n = a.getRows()
     if (lower) {
         /* Zero out the upper diagonal. */
@@ -40,9 +40,9 @@ public func cholesky(a: Matrix<Float64>, lower!:Bool = false) {
 /*
  * Compute Cholesky decomposition of a matrix. This function does *not*
  * zero out entries not used by the decomposition, and should be used
- * for cho_solve only.
+ * for choSolve only.
  */
-public func cho_factor(a: Matrix<Float64>, lower!:Bool = false) {
+public func choFactor(a: Matrix<Float64>, lower!:Bool = false) {
     if (!a.isSquare()) {
         throw IllegalArgumentException("cholesky: input must be a square matrix")
     }
@@ -75,9 +75,9 @@ foreign func LAPACKE_dpotrs(
     ldb: IntNative             // leading dimension of B
 ): Int64
 
-public func cho_solve(a: Matrix<Float64>, b: Matrix<Float64>, lower!:Bool = false) {
+public func choSolve(a: Matrix<Float64>, b: Matrix<Float64>, lower!:Bool = false) {
     if (!a.isSquare() || a.getRows() != b.getCols()) {
-        throw IllegalArgumentException("cho_solve: dimension mismatch")
+        throw IllegalArgumentException("choSolve: dimension mismatch")
     }
 
     var uplo: UInt8
@@ -132,7 +132,7 @@ public func testDpotrs() {
     var bcopy = b.copy()
     let n = a0.getCols()
     let nrhs = b.getRows()
-    var a = cho_factor(a0)
+    var a = choFactor(a0)
     let info = unsafe { LAPACKE_dpotrs(LAPACK_COL_MAJOR, LAPACK_UPPER_TRIANGULAR, IntNative(n),
                         IntNative(nrhs), a.ptr, IntNative(n), b.ptr, IntNative(n)) }
     
@@ -161,7 +161,7 @@ public func testChoFactor() {
          [ 0.0, -1.0,  2.0, -1.0],
          [ 0.0,  0.0, -1.0,  2.0]]
     )
-    var b = cho_factor(a, lower: false)
+    var b = choFactor(a, lower: false)
     /* Zero out the lower diagonal. */
     for (i in 1..4) {
         for (j in 0..i) {
@@ -183,8 +183,8 @@ public func testChoSolve() {
     var b = matrix<Float64>(
         [[ 1.0, 1.0, 1.0, 1.0]]
     )
-    var a = cho_factor(a0)
-    var x = cho_solve(a, b)
+    var a = choFactor(a0)
+    var x = choSolve(a, b)
     var ax = a0 * x.transpose()
     assertApproxEqual(ax, b.transpose(), atol:1e-6)
 }

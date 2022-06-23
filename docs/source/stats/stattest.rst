@@ -9,12 +9,12 @@ Methods
 ================================================= ===========
 Method                                            Description
 ================================================= ===========
-ttest1Samp_ (a, popmean[, alternative])          T-test on one sample
-ttestIndFromStats_ (...)                       T-test from descriptive statistics
-ttestInd_ (a, b[, equal_var, alternative])       T-test on two independent samples
-ttestRel_ (a, b[, alternative])                  T-test on two related samples
+ttest1Samp_ (a, popmean[, alternative])           T-test on one sample
+ttestIndFromStats_ (...)                          T-test from descriptive statistics
+ttestInd_ (a, b[, equal_var, alternative])        T-test on two independent samples
+ttestRel_ (a, b[, alternative])                   T-test on two related samples
 chisquare_ (f_obs[, f_exp, ddof]                  Chi-square test
-powerDivergence_ (f_obs[, f_exp, ddof, method])  Cressie-Read power divergence test
+powerDivergence_ (f_obs[, f_exp, ddof, method])   Cressie-Read power divergence test
 rankdata_ (a[, method])                           Compute rank in data
 tiecorrect_ (a)                                   Compute adjustment due to ties
 kruskal_ (samples)                                Kruskal-Wallis H-test

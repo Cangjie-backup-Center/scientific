@@ -50,8 +50,8 @@ norm(a, norm)                    Norm of a matrix
 lstsq_ (A, b[, cond])            Least-squares solution
 pinv_ (A)                        Moore-Penrose pseudoinverse
 kron(a, b)                       Kronecker product
-orthogonalProcrustes_ (A, B)    Solution to the orthogonal Procrustes problem
-subspaceAngles_ (A, B)          Subspace angles
+orthogonalProcrustes_ (A, B)     Solution to the orthogonal Procrustes problem
+subspaceAngles_ (A, B)           Subspace angles
 bandwidth_ (A)                   Lower and upper bandwidth
 issymmetric_ (A[, atol])         Check symmetric condition
 ishermitian_ (A[, atol])         Check hermitian condition
@@ -76,8 +76,10 @@ svd_ (a[, full_matrices])        Singular value decomposition
 svdvals_ (a)                     Compute singular values of a matrix
 diagsvd_ (s, M, N)               Construct sigma matrix from singular values
 orth_ (a)                        Construct orthonormal basis for range of A using SVD
-nullSpace_ (a)                  Construct orthonormal basis for null space of A using SVD
-cholesky(a)                      Cholesky decomposition
+nullSpace_ (a)                   Construct orthonormal basis for null space of A using SVD
+cholesky_ (a[, lower])           Cholesky decomposition
+choFactor_ (a[, lower])          Cholesky factor for solving equations
+choSolve_ (a, b[, lower])        Solve equations using Cholesky decomposition
 polar_ (a)                       Compute the polar decomposition
 ================================ ============
 
@@ -378,8 +380,6 @@ Description
 
 .. _norm:
 
-.. _cholesky:
-
 .. _solve_banded:
 
 .. _solve_triangular:
@@ -667,6 +667,12 @@ Description
     zero. If ``rcond`` is set to zero, it is considered to be floating point eps
     multiplied by the maximum dimension of :math:`A`.
     
+.. _cholesky:
+
+.. _choFactor:
+
+.. _choSolve:
+
 .. _polar:
 
 .. function:: polar(A)
