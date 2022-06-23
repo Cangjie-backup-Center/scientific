@@ -42,22 +42,22 @@ public func invwishartPDF(x: Vector<Float64>, df: Int64, cov: Float64): Vector<F
  */
 public func invwishartLogPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): Float64 {
 
-    if (cov.getRows() != cov.getCols() || matDet(cov) <= 0.0) {
+    if (cov.getRows() != cov.getCols() || det(cov) <= 0.0) {
         throw IllegalArgumentException("invwishartLogPDF: cov is not a positive symmetric matrix.")
     }
 
     let n = x.getRows()
     let d = Float64(df)
     let p = Float64(n)
-    let x_det = matDet(x)
-    let cov_det = matDet(cov)
+    let x_det = det(x)
+    let cov_det = det(cov)
 
     let res1 = d * p * 0.5 * log(2.0)
     let res2 = multiGammaLog(d * 0.5, Int64(p))
     let res3 = d * 0.5 * log(cov_det)
     let res4 = - res1 - res2 + res3
 
-    let res = - (d + p + 1.0) * 0.5 * log(x_det) - trace(cov * matInv(x)) * 0.5 + res4
+    let res = - (d + p + 1.0) * 0.5 * log(x_det) - trace(cov * inv(x)) * 0.5 + res4
 
     return res
 }

@@ -16,8 +16,8 @@ public func multiNormLogPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matr
         throw IllegalArgumentException("multiNormLogPDF: parameters dimensions incompatible.")
     }
     let k = Float64(mean.size())
-    let cov_inv = matInv(cov)
-    let cov_det = matDet(cov)
+    let cov_inv = inv(cov)
+    let cov_det = det(cov)
 
     let temp = x - mean
     let c = 2.0 * PI64

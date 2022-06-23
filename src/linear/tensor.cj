@@ -1481,7 +1481,7 @@ public func max<T>(a: Vector<T>): T where T <: Real<T> {
 /*
  *  a must be symmetrical
  */
-public func matDet(a: Matrix<Float64>): Float64 {
+public func det(a: Matrix<Float64>): Float64 {
     let temp = a.copy()
 
     let det = zeros<Float64>(2)
@@ -1495,7 +1495,7 @@ public func matDet(a: Matrix<Float64>): Float64 {
 }
 
 
-public func matInv(a: Matrix<Float64>): Matrix<Float64> {
+public func inv(a: Matrix<Float64>): Matrix<Float64> {
     let temp = a.copy()
 
     let det = zeros<Float64>(2)

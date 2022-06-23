@@ -13,7 +13,7 @@ public func besselJPlot() {
     xlabel("x")
     ylabel("J_n(x)")
     legend(true)
-    save("./tests/imgs/special/besselj.png", "png")
+    save("./tests/imgs/special/besselj.svg", "svg")
     clear()
 }
 

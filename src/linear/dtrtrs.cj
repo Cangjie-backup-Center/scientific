@@ -7,7 +7,7 @@ foreign func LAPACKE_dtrtrs(
     b: CPointer<Float64>, ldb: IntNative): Int64
 
 
-public func solve_triangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool) {
+public func solveTriangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool) {
     let LAPACK_COL_MAJOR: Int64 = 102
     let N: Int64 = a.getCols()
     let lda = N
@@ -45,12 +45,13 @@ public func testSolveTriangular() {
         [[4.0, 2.0, 4.0, 2.0]]
     )
     var lower: Bool = true
-    let x = solve_triangular(a, b, lower)
+    let x = solveTriangular(a, b, lower)
     let expected_x = matrix<Float64>(
         [[1.333333, -0.666667, 2.666667, -1.333333]]
     )
     assertApproxEqual(x, expected_x, atol:1e-6)
 }
+
 public func testDtrtrs() {
     print("    - testDtrtrs\n")
     let LAPACK_COL_MAJOR: Int64 = 102
@@ -74,9 +75,9 @@ public func testDtrtrs() {
     let cuplo: UInt32 = ord(uplo)
     let ctrans: UInt32 = ord(trans)
     let cdiag: UInt32 = ord(diag)
-    let info = unsafe{ LAPACKE_dtrtrs(IntNative(LAPACK_COL_MAJOR), 
+    let info = unsafe { LAPACKE_dtrtrs(IntNative(LAPACK_COL_MAJOR), 
                         UInt8(cuplo),UInt8(ctrans),UInt8(cdiag),IntNative(N), 
-                         IntNative(nrhs), a.ptr, 
+                        IntNative(nrhs), a.ptr, 
                         IntNative(lda), b.ptr, IntNative(ldb)) }
     assertEqual(info, 0)
 }

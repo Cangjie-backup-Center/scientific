@@ -42,14 +42,14 @@ Solving Equations
 ================================ ============
 Method                           Description
 ================================ ============
-matInv(a)                        Inverse
-solve_banded(kl, ku, ab, b)      Solve equation for banded matrix
-solve_triangular(a, b, lower)    Solve equation for triangular matrix
-matDet(a)                        Determinant
-norm(a, norm)                    Norm of a matrix
+inv_ (A)                         Inverse
+solveBanded_ (kl, ku, ab, b)     Solve equation for banded matrix
+solveTriangular_ (A, A, lower)   Solve equation for triangular matrix
+det_ (A)                         Determinant
+norm_ (A, norm)                  Norm of a matrix
 lstsq_ (A, b[, cond])            Least-squares solution
 pinv_ (A)                        Moore-Penrose pseudoinverse
-kron(a, b)                       Kronecker product
+kron_ (A, B)                     Kronecker product
 orthogonalProcrustes_ (A, B)     Solution to the orthogonal Procrustes problem
 subspaceAngles_ (A, B)           Subspace angles
 bandwidth_ (A)                   Lower and upper bandwidth
@@ -63,8 +63,8 @@ Eigenvalue Problems
 ================================ ============
 Method                           Description
 ================================ ============
-eig(a)                           Eigenvalue and eigenvectors
-eigvals(a)                       Eigenvalues
+eig_ (A)                         Eigenvalue and eigenvectors
+eigvals_ (A)                     Eigenvalues
 ================================ ============
 
 Decompositions
@@ -372,21 +372,15 @@ Description
 
 .. _flatten:
 
-.. _matDet:
+.. _inv:
 
-.. _matInv:
+.. _solveBanded:
 
-.. _kron:
+.. _solveTriangular:
+
+.. _det:
 
 .. _norm:
-
-.. _solve_banded:
-
-.. _solve_triangular:
-
-.. _eig:
-
-.. _eigvals:
 
 .. _lstsq:
 
@@ -464,6 +458,8 @@ Description
              [0.0, 0.0, 0.0]]
         )
         let pinvA = pinv(A)
+
+.. _kron:
 
 .. _orthogonalProcrustes:
 
@@ -589,6 +585,10 @@ Description
     :return: Bool
 
     Return whether the matrix :math:`A` is hermitian up to the given tolerance.
+
+.. _eig:
+
+.. _eigvals:
 
 .. _svd:
 

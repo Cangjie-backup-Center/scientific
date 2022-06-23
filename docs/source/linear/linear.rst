@@ -78,15 +78,15 @@ SciPy Basics (15/22)
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-inv                    :ref:`matInv <matInv>` :ref:`dgetri <dgetri>`
+inv                    :ref:`inv <inv>`
 solve                  :ref:`dgesl <dgesl>` :ref:`dgesv <dgesv>`
-solve_banded           :ref:`solve_banded <solve_banded>`
+solve_banded           :ref:`solveBanded <solveBanded>`
 solveh_banded          :ref:`dpbsl <dpbsl>`
 solve_circulant
-solve_triangular       :ref:`solve_triangular <solve_triangular>`
+solve_triangular       :ref:`solveTriangular <solveTriangular>`
 solve_toeplitz
 matmul_toeplitz
-det                    :ref:`matDet <matDet>`
+det                    :ref:`det <det>`
 norm                   :ref:`norm <norm>`
 lstsq                  :ref:`lstsq <lstsq>`
 pinv                   :ref:`pinv <pinv>`

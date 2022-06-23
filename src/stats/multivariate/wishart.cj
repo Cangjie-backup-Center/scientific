@@ -10,22 +10,22 @@ import linear.empty
  *  df为自由度，p为维度大小
  */
 public func wishartLogPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): Float64 {
-    if (cov.getRows() != cov.getCols() || matDet(cov) <= 0.0) {
+    if (cov.getRows() != cov.getCols() || det(cov) <= 0.0) {
         throw IllegalArgumentException("wishartLogPDF: cov is not a positive symmetric matrix.")
     }
 
     let d = Float64(df)
     let p = Float64(cov.getRows())
-    let x_det = matDet(x)
-    let cov_det = matDet(cov)
-    let cov_inv = matInv(cov)
+    let x_det = det(x)
+    let cov_det = det(cov)
+    let cov_inv = inv(cov)
 
     return (d - p - 1.0) * 0.5 * log(x_det) - d * p * 0.5 * log(2.0) - d * 0.5 * log(cov_det) 
         - multiGammaLog(d * 0.5, Int64(p)) - trace(cov_inv * x) * 0.5
 }
 
 public func wishartPDF(x: Matrix<Float64>, df: Int64, cov: Matrix<Float64>): Float64 {
-    if (cov.getRows() != cov.getCols() || matDet(cov) <= 0.0) {
+    if (cov.getRows() != cov.getCols() || det(cov) <= 0.0) {
         throw IllegalArgumentException("wishartPDF: cov is not a positive symmetric matrix.")
     }
 
