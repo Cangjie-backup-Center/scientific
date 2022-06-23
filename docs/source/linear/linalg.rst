@@ -33,8 +33,10 @@ Array Operation
 ================================ ============
 Method                           Description
 ================================ ============
-trace(a)                         Trace of a matrix
-flatten(a[, order])              Flatten a matrix into a vector
+trace_ (a)                       Trace of a matrix
+flatten_ (a[, order])            Flatten a matrix into a vector
+conjugate_ (a)                   Conjugate of a vector or matrix
+htranspose_ (a)                  Hermitian transpose of a matrix
 ================================ ============
 
 Solving Equations
@@ -370,17 +372,104 @@ Description
 
 .. _trace:
 
+.. function:: trace(a)
+
+    :param T: type parameter, implements ``Number``
+    :param a: Matrix<T>
+    :return: T
+
+    Return the trace of the matrix.
+
 .. _flatten:
+
+.. function:: flatten(a[, order])
+
+    :param T: type parameter, implements ``Number``
+    :param a: Matrix<T>
+    :param order: Bool, default to true
+    :return: Vector<T>
+
+    Flatten a matrix into a vector. If ``order`` is true, flattening
+    is by row. Otherwise it is by column.
+
+.. _conjugate:
+
+.. function:: conjugate(a)
+
+    :param T: type parameter, implements ``Complex``
+    :param a: Vector<T>
+    :return: Vector<T>
+
+    Compute conjugate of a vector.
+
+.. function::noindex:: conjugate(a)
+
+    :param T: type parameter, implements ``Complex``
+    :param a: Matrix<T>
+    :return: Matrix<T>
+
+    Compute conjugate of a matrix.
+
+.. _htranspose:
+
+.. function:: htranspose(a)
+
+    :param T: type parameter, implements ``Complex``
+    :param a: Matrix<T>
+    :return: Matrix<T>
+
+    Compute the hermitian transpose of a matrix.
 
 .. _inv:
 
+.. function:: inv(a)
+
+    :param a: Matrix<Float64>
+    :return: Matrix<Float64>
+
+    Compute the inverse of a matrix.
+
 .. _solveBanded:
+
+.. function:: solveBanded(kl, ku, A, b)
+
+    :param kl: Int64, Number of sub-diagonals in the lower-triangle
+    :param ku: Int64, Number of sub-diagonals in the upper-triangle
+    :param A: Matrix<Float64>
+    :param b: Matrix<Float64>
+    :return: Matrix<Float64>
+
+    Solve the equation :math:`Ax=b`, where :math:`A` is a banded matrix.
 
 .. _solveTriangular:
 
+.. function:: solveTriangular(A, b, lower)
+
+    :param A: Matrix<Float64>
+    :param b: Matrix<Float64>
+    :param lower: Bool
+    :return: Matrix<Float64>
+
+    Solve the equation :math:`Ax=b`, where :math:`A` is a triangular matrix.
+
 .. _det:
 
+.. function:: det(A)
+
+    :param A: Matrix<Float64>
+    :return: Float64
+
+    Compute the determinant of a matrix.
+
 .. _norm:
+
+.. function:: norm(A, norm)
+
+    :param A: Matrix<Float64>
+    :param norm: Char, type of norm to compute. One of `F`, `I`, `1` and `M`.
+    :return: Float64
+
+    Compute the norm of a matrix.
 
 .. _lstsq:
 
@@ -460,6 +549,15 @@ Description
         let pinvA = pinv(A)
 
 .. _kron:
+
+.. function:: kron(A, B)
+
+    :param T: type parameter, implements ``Number``
+    :param A: Matrix<T>
+    :param B: Matrix<T>
+    :return: Matrix<T>
+
+    Compute the Kronecker product of two matrices.
 
 .. _orthogonalProcrustes:
 
@@ -588,7 +686,55 @@ Description
 
 .. _eig:
 
+.. function:: eig(A[, right])
+
+    :param A: Matrix<Float64>
+    :param right: Bool, whether to find right or left eigenvectors. Default to true.
+    :return: (Vector<Complex64>, Matrix<Complex64>)
+
+    Compute eigenvalues and eigenvectors of a matrix.
+
+.. function::noindex:: eig(A[, right])
+
+    :param A: Matrix<Float32>
+    :param right: Bool, whether to find right or left eigenvectors. Default to true.
+    :return: (Vector<Complex32>, Matrix<Complex32>)
+
+.. function::noindex:: eig(A[, right])
+
+    :param A: Matrix<Complex64>
+    :param right: Bool, whether to find right or left eigenvectors. Default to true.
+    :return: (Vector<Complex64>, Matrix<Complex64>)
+
+.. function::noindex:: eig(A[, right])
+
+    :param A: Matrix<Complex32>
+    :param right: Bool, whether to find right or left eigenvectors. Default to true.
+    :return: (Vector<Complex32>, Matrix<Complex32>)
+
 .. _eigvals:
+
+.. function:: eigvals(A)
+
+    :param A: Matrix<Float64>
+    :return: Vector<Complex64>
+
+    Compute eigenvalues of a matrix.
+
+.. function::noindex:: eigvals(A)
+
+    :param A: Matrix<Float32>
+    :return: Vector<Complex32>
+
+.. function::noindex:: eigvals(A)
+
+    :param A: Matrix<Complex64>
+    :return: Vector<Complex64>
+
+.. function::noindex:: eigvals(A)
+
+    :param A: Matrix<Complex32>
+    :return: Vector<Complex32>
 
 .. _svd:
 
@@ -669,9 +815,46 @@ Description
     
 .. _cholesky:
 
+.. function:: cholesky(A[, lower])
+
+    :param A: Matrix<Float64>
+    :param lower: Bool, whether to compute upper- or lower-triangular Cholesky
+        decomposition. Default to false for upper-triangular.
+    :return: Matrix<Float64>
+
+    Compute the Cholesky factorization of a symmetric/Hermitian positive-definite
+    matrix. If ``lower`` is true, the decomposition is :math:`A=LL^*`, Otherwise
+    the decomposition is :math:`A=U^*U`.
+
 .. _choFactor:
 
+.. function:: choFactor(A[, lower])
+
+    :param A: Matrix<Float64>
+    :param lower: Bool, whether to compute upper- or lower-triangular Cholesky
+        decomposition. Default to false for upper-triangular.
+    :return: Matrix<Float64>
+
+    Compute the Cholesky factorization of a symmetric/Hermitian positive-definite
+    matrix. If ``lower`` is true, the decomposition is :math:`A=LL^*`, Otherwise
+    the decomposition is :math:`A=U^*U`.
+
+    This function *does not* zero-out the part of the result that is unused. That part
+    may contain arbitrary data. Hence the result should only be used as input to
+    :ref:`choSolve <choSolve>`.
+
 .. _choSolve:
+
+.. function:: choSolve(C, b, [, lower])
+
+    :param C: Matrix<Float64>, the Cholesky factor obtained from
+        :ref:`choFactor <choFactor>`.
+    :param b: Matrix<Float64>, right side of the equation.
+    :param lower: Bool, whether the Cholesky factor is lower-triangular or
+        upper triangular.
+    :return: Matrix<Float64>
+
+    Solve equation :math:`Ax=b` using the Cholesky factor :math:`C` of :math:`A`.
 
 .. _polar:
 

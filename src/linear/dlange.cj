@@ -9,7 +9,7 @@ foreign func LAPACKE_dlange_work(
     matrix_layout: IntNative, norm: UInt8, m: IntNative, n: IntNative,
     a: CPointer<Float64>, lda: IntNative, work: CPointer<Float64>): Float64
 
-public func norm(a: Matrix<Float64>, norm: Char) {
+public func norm(a: Matrix<Float64>, norm: Char): Float64 {
     let LAPACK_COL_MAJOR: Int64 = 102
     let cnorm: UInt32 = ord(norm)
     let m = a.getRows()
