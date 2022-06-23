@@ -212,14 +212,14 @@ Statistical tests (13/38)
 ======================== ===============
 Python Function          Link
 ======================== ===============
-ttest1Samp              :ref:`ttest1Samp <ttest1Samp>`
-ttestInd                :ref:`ttestInd <ttestInd>`
-ttestIndFromStats     :ref:`ttestIndFromStats <ttestIndFromStats>`
-ttestRel                :ref:`ttestRel <ttestRel>`
+ttest_1samp              :ref:`ttest1Samp <ttest1Samp>`
+ttest_ind                :ref:`ttestInd <ttestInd>`
+ttest_ind_from_stats     :ref:`ttestIndFromStats <ttestIndFromStats>`
+ttest_rel                :ref:`ttestRel <ttestRel>`
 chisquare                :ref:`chisquare <chisquare>`
 cramervonmises
 cramervonmises_2samp
-powerDivergence         :ref:`powerDivergence <powerDivergence>`
+power_divergence         :ref:`powerDivergence <powerDivergence>`
 kstest
 ks_1samp
 ks_2samp
