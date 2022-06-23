@@ -1,3 +1,5 @@
+// LAPACK: functions for computing eigenvalues and eigenvectors.
+
 package linear
 
 /* Compute eigenvalue and eigenvectors of a general matrix. */
