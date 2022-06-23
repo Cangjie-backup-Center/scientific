@@ -13,7 +13,7 @@ The cumulative distribution function is
 
 .. math::
 
-    F(x,b) = 1-\exp(1-\exp(x^k))
+    F(x,b) = 1-\exp(1-\exp(x^b))
 
 The following plots show the pdf and cdf:
 

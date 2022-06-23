@@ -37,6 +37,9 @@ Continuous distributions
    gausshyper
    gamma
    gengamma
+   gilbrat
+   gompertz
+   gumbel_l
    gumbel_r
    laplace
    lognormal

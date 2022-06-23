@@ -373,10 +373,10 @@ public func gilbratPlot() {
 
 public func gompertzPlot() {
 
-    fplot({x => gompertzPDF(x, 1.0)}, 0.01, 10.0).display_name("a = 1.0")
+    fplot({x => gompertzPDF(x, 1.0)}, 0.01, 3.0).display_name("a = 1.0")
     hold(true)
-    fplot({x => gompertzPDF(x, 3.0)}, 0.01, 10.0).display_name("a = 3.0")
-    fplot({x => gompertzPDF(x, 5.0)}, 0.01, 10.0).display_name("a = 5.0")
+    fplot({x => gompertzPDF(x, 3.0)}, 0.01, 3.0).display_name("a = 3.0")
+    fplot({x => gompertzPDF(x, 5.0)}, 0.01, 3.0).display_name("a = 5.0")
     hold(false)
     title("Gompertz PDF Plot")
     xlabel("x")
@@ -385,10 +385,10 @@ public func gompertzPlot() {
     save("./tests/imgs/stats/continuous/gompertz/gompertzpdf.svg", "svg")
     clear()
 
-    fplot({x => gompertzCDF(x, 1.0)}, 0.01, 10.0).display_name("a = 1.0")
+    fplot({x => gompertzCDF(x, 1.0)}, 0.01, 3.0).display_name("a = 1.0")
     hold(true)
-    fplot({x => gompertzCDF(x, 3.0)}, 0.01, 10.0).display_name("a = 3.0")
-    fplot({x => gompertzCDF(x, 5.0)}, 0.01, 10.0).display_name("a = 5.0")
+    fplot({x => gompertzCDF(x, 3.0)}, 0.01, 3.0).display_name("a = 3.0")
+    fplot({x => gompertzCDF(x, 5.0)}, 0.01, 3.0).display_name("a = 5.0")
     hold(false)
     title("Gompertz CDF Plot")
     xlabel("x")
