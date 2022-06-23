@@ -7,7 +7,7 @@ foreign func LAPACKE_dgeev(
     matrix_layout: IntNative,  // row or column major
     jobvl: UInt8,              // whether to compute left eigenvectors
     jobvr: UInt8,              // whether to compute right eigenvectors
-    n: IntNative,              // size of square A
+    n: IntNative,              // size of A
     a: CPointer<Float64>,      // matrix A (over-written)
     lda: IntNative,            // leading dimension of A
     wr: CPointer<Float64>,     // real part of eigenvalues
@@ -23,7 +23,7 @@ foreign func LAPACKE_sgeev(
     matrix_layout: IntNative,  // row or column major
     jobvl: UInt8,              // whether to compute left eigenvectors
     jobvr: UInt8,              // whether to compute right eigenvectors
-    n: IntNative,              // size of square A
+    n: IntNative,              // size of A
     a: CPointer<Float32>,      // matrix A (over-written)
     lda: IntNative,            // leading dimension of A
     wr: CPointer<Float32>,     // real part of eigenvalues
@@ -39,7 +39,7 @@ foreign func LAPACKE_zgeev(
     matrix_layout: IntNative,  // row or column major
     jobvl: UInt8,              // whether to compute left eigenvectors
     jobvr: UInt8,              // whether to compute right eigenvectors
-    n: IntNative,              // size of square A
+    n: IntNative,              // size of A
     a: CPointer<Unit>,         // matrix A (over-written)
     lda: IntNative,            // leading dimension of A
     w: CPointer<Unit>,         // eigenvalues
@@ -54,7 +54,7 @@ foreign func LAPACKE_cgeev(
     matrix_layout: IntNative,  // row or column major
     jobvl: UInt8,              // whether to compute left eigenvectors
     jobvr: UInt8,              // whether to compute right eigenvectors
-    n: IntNative,              // size of square A
+    n: IntNative,              // size of A
     a: CPointer<Unit>,         // matrix A (over-written)
     lda: IntNative,            // leading dimension of A
     w: CPointer<Unit>,         // eigenvalues

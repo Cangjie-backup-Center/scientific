@@ -1515,21 +1515,6 @@ public func matInv(a: Matrix<Float64>): Matrix<Float64> {
     return temp
 }
 
-/*
- * cholesky分解
- */
-public func cholesky(a: Matrix<Float64>): Matrix<Float64> {
-    let b = a.copy()
-    dchdc(b)
-    let n = a.getRows()
-    for (i in 1..n) {
-        for (j in (i+1)..n) {
-            b[i,j] = 0.0
-        }
-    }
-    return b
-}
-
 public func conjugate<T>(a: Vector<T>): Vector<T> where T <: Complex<T> {
     return a.apply({x => x.conjugate()})
 }
