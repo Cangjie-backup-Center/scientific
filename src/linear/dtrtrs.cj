@@ -7,7 +7,7 @@ foreign func LAPACKE_dtrtrs(
     b: CPointer<Float64>, ldb: IntNative): Int64
 
 
-public func solveTriangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool) {
+public func solveTriangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool): Matrix<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
     let N: Int64 = a.getCols()
     let lda = N

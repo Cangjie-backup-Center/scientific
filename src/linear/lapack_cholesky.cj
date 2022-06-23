@@ -16,7 +16,7 @@ foreign func LAPACKE_dpotrf(
  * Compute Cholesky decomposition of a matrix. This function zeros
  * entries not used by the decomposition.
  */
-public func cholesky(a: Matrix<Float64>, lower!:Bool = false) {
+public func cholesky(a: Matrix<Float64>, lower!:Bool = false): Matrix<Float64> {
     let res = choFactor(a, lower:lower)
     let n = a.getRows()
     if (lower) {
@@ -42,7 +42,7 @@ public func cholesky(a: Matrix<Float64>, lower!:Bool = false) {
  * zero out entries not used by the decomposition, and should be used
  * for choSolve only.
  */
-public func choFactor(a: Matrix<Float64>, lower!:Bool = false) {
+public func choFactor(a: Matrix<Float64>, lower!:Bool = false): Matrix<Float64> {
     if (!a.isSquare()) {
         throw IllegalArgumentException("cholesky: input must be a square matrix")
     }
@@ -75,7 +75,7 @@ foreign func LAPACKE_dpotrs(
     ldb: IntNative             // leading dimension of B
 ): Int64
 
-public func choSolve(a: Matrix<Float64>, b: Matrix<Float64>, lower!:Bool = false) {
+public func choSolve(a: Matrix<Float64>, b: Matrix<Float64>, lower!:Bool = false): Matrix<Float64> {
     if (!a.isSquare() || a.getRows() != b.getCols()) {
         throw IllegalArgumentException("choSolve: dimension mismatch")
     }

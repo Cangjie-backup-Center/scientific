@@ -1356,7 +1356,7 @@ public func triu<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: Number<T>
     return res
 }
 
-public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
+public func trace<T>(a: Matrix<T>): T where T <: Number<T> {
     if (a.getRows() != a.getCols()) {
         throw IllegalArgumentException("trace: dimension mismatch")
     }
@@ -1364,7 +1364,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
     let n = a.dims[0]
     var res = T.fromInt(0)
     for (i in 0..n) {
-        res += a[i, i]
+        res = res + a[i,i]
     }
     return res
 }
@@ -1372,7 +1372,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Float<T> {
 /*
  *  用于将矩阵展开，b=true按行展开，b=false按列展开
  */
-public func flatten<T>(a: Matrix<T>, order!: Bool = true): Vector<T> where T <: Float<T> {
+public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: Number<T> {
     let n = a.size()
     let res = zeros<T>(n)
     let row = a.getRows()
@@ -1398,7 +1398,7 @@ public func flatten<T>(a: Matrix<T>, order!: Bool = true): Vector<T> where T <: 
 /*
  * Compute the Kronecker product
  */
-public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Float<T> {
+public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
     let row_a = a.dims[0]
     let col_a = a.dims[1]
     let row_b = b.dims[0]
