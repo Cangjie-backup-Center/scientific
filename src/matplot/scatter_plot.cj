@@ -5,8 +5,8 @@ from std import math.*
 import numbers.Number
 import linear.Vector
 import linear.linspace
-import linear.rand
-import stats.random.*
+import stats.normal.rand
+import stats.random.Random
 
 foreign func c_scatter(
     x: CPointer<Float64>, x_len: Int64,

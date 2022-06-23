@@ -444,18 +444,10 @@ public func testNullspace2() {
     assertApproxEqual(ns, expected_ns, atol:1e-6)
 }
 
-public func testNullspace3() {
-    let r = Random(0)
-    let B = rand(r, 3, 5)
-    let Z = null_space(B)
-    assertEqual(Z.shape(), [5, 2])
-}
-
 public func testNullspace() {
     print("    - testNullspace\n")
     testNullspace1()
     testNullspace2()
-    testNullspace3()
 }
 
 public func testPolar1() {

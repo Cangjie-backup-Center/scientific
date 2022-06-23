@@ -5,8 +5,8 @@ from std import math.*
 import numbers.Number
 import linear.Vector
 import linear.Matrix
-import linear.randn
 import linear.linspace
+import stats.normal.randn
 
 foreign func c_bar_y(y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
 foreign func c_bar_x_y(x: CPointer<Float64>, y: CPointer<Float64>, len: Int64): CPointer<Unit>

@@ -1,9 +1,12 @@
 package stats.random
 
-import numbers.assertApproxEqual
 from std import time.*
 
-let RK_STATE_LEN = 624  
+import linear.empty
+import linear.vector
+import linear.assertApproxEqual
+
+let RK_STATE_LEN = 624
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
 @c
@@ -69,20 +72,25 @@ public record Random {
 }
 
 
-public func testRandom() {
-    // Test random
-    print("  + testRandom\n")
-    /**
-    * import numpy as np
-    * np.random.seed(2)
-    * print(np.random.rand(10))
-    */
+public func testRandom1() {
+    print("  + testRandom1\n")
+    /*
+     * import numpy as np
+     * np.random.seed(2)
+     * print(np.random.rand(10))
+     */
     var m: Random = Random(2)
-    let xs = [0.4359949, 0.02592623, 0.54966248, 0.43532239,
-              0.4203678, 0.33033482, 0.20464863, 0.61927097,
-              0.29965467, 0.26682728]
+    let a = empty<Float64>(10)
     for (i in 0..10) {
-        let y: Float64 = m.nextDouble()
-        assertApproxEqual(y, xs[i], atol:1e-6)
+        a[i] = m.nextDouble()
     }
+    assertApproxEqual(a, vector<Float64>([
+        0.4359949, 0.02592623, 0.54966248, 0.43532239,
+        0.4203678, 0.33033482, 0.20464863, 0.61927097,
+        0.29965467, 0.26682728]
+    ), atol:1e-7)
+}
+
+public func testRandom() {
+    testRandom1()
 }

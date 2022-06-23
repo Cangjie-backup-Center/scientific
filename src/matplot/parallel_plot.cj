@@ -8,7 +8,6 @@ import numbers.Number
 import linear.Vector
 import linear.Matrix
 import linear.empty
-import linear.randn
 import linear.concat
 
 foreign func c_parallelplot(x: CPointer<Float64>, x_row: Int64, x_col: Int64): CPointer<Unit>

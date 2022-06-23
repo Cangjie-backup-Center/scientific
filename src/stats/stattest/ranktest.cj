@@ -8,7 +8,6 @@ import numbers.Real
 import linear.assertApproxEqual
 import linear.sorted
 import linear.concat
-import linear.rand
 import linear.abs
 import linear.sumCol
 import linear.Vector
@@ -17,6 +16,7 @@ import linear.empty
 import linear.matrix
 import numbers.sqrt
 import stats.random.Random
+import stats.normal.rand
 import stats.continuous.chisqCDF
 
 public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float64> where T <: Real<T> & Comparable<T> & Hashable {

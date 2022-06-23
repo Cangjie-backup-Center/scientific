@@ -2,6 +2,7 @@ from std import io.*
 from encoding import json.*
 
 import stats.normal.testNormal
+import stats.normal.testTruncNormal
 import stats.discrete.testBinom
 import stats.discrete.testGeom
 import stats.discrete.testPoisson
@@ -62,6 +63,7 @@ import numbers.testComplex
 import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
 import linear.*
+import linear.benchmarks.*
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
@@ -127,8 +129,9 @@ func runUnitTests() {
     testRandom()
 
     print("  + Test continuous distributions\n")
-    continuousPlot()
+    // continuousPlot()
     testNormal()
+    testTruncNormal()
     testChisq()
     testGamma()
     testCauchy()
@@ -221,8 +224,6 @@ func runUnitTests() {
     testLu()
     testDgetri()
     testInv()
-    // dgesvPerformance()
-    // invPerformance()
     testDgbsv()
     testSolveBanded()
     testSolveTriangular()

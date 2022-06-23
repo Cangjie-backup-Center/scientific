@@ -5,7 +5,6 @@ from std import math.*
 import numbers.Number
 import linear.Vector
 import linear.Matrix
-import linear.randn
 
 foreign func c_boxplot(x: CPointer<Float64>, x_len: Int64): CPointer<Unit>
 foreign func c_boxplot_2d(x: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>

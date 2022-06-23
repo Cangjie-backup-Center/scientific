@@ -17,9 +17,6 @@ import numbers.abs
 import numbers.log10
 import numbers.assertApproxEqual
 import numbers.assertApproxEqualC
-import stats.random.Random
-import stats.normal.normalSampleFloat64
-import stats.normal.truncNormalSampleFloat64
 import utils.assertEqual
 import utils.AssertionException
 
@@ -1292,80 +1289,6 @@ public func concat<T>(a: Array<Vector<T>>): Vector<T> where T <: Number<T> {
     return res
 }
 
-public func rand(r: Random, size: Int64): Vector<Float64> {
-    let x = empty<Float64>(size)
-    for (i in 0..size) {
-        x[i] = r.nextDouble()
-    }
-    return x
-}
-
-public func rand(r: Random, size: Int64, lower: Float64, upper: Float64): Vector<Float64> {
-    let x = empty<Float64>(size)
-    for (i in 0..size) {
-        x[i] = r.nextDouble() * (upper - lower) + lower
-    }
-    return x
-}
-
-public func rand(r: Random, rows: Int64, cols: Int64): Matrix<Float64> {
-    let x = Matrix<Float64>(rows, cols)
-    for (i in 0..rows) {
-        for (j in 0..cols) {
-            x[i,j] = r.nextDouble()
-        }
-    }
-    return x
-}
-
-public func rand(r: Random, rows: Int64, cols: Int64, lower: Float64, upper: Float64): Matrix<Float64> {
-    let x = Matrix<Float64>(rows, cols)
-    for (i in 0..rows) {
-        for (j in 0..cols) {
-            x[i,j] = r.nextDouble() * (upper - lower) + lower
-        }
-    }
-    return x
-}
-
-public func randn(r: Random, size: Int64, mean: Float64, std: Float64): Vector<Float64> {
-    let x = Vector<Float64>(size)
-    for (i in 0..size) {
-        x[i] = normalSampleFloat64(r, mean, std)
-    }
-    return x
-}
-
-public func randn(r: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64): Matrix<Float64> {
-    let x = Matrix<Float64>(rows, cols)
-    for (i in 0..rows) {
-        for (j in 0..cols) {
-            x[i,j] = normalSampleFloat64(r, mean, std)      
-        }
-    }
-    return x
-}
-
-public func randn_trunc(r: Random, size: Int64, mean: Float64, std: Float64,
-                        start: Float64, end: Float64): Vector<Float64> {
-    let x = Vector<Float64>(size)
-    for (i in 0..size) {
-        x[i] = truncNormalSampleFloat64(r, mean, std, start, end)
-    }
-    return x
-}
-
-public func randn_trunc(r: Random, rows: Int64, cols: Int64, mean: Float64, std: Float64,
-                        start: Float64, end: Float64): Matrix<Float64> {
-    let x = Matrix<Float64>(rows, cols)
-    for (i in 0..rows) {
-        for (j in 0..cols) {
-            x[i,j] = truncNormalSampleFloat64(r, mean, std, start, end)
-        }
-    }
-    return x
-}
-
 public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
     let res = zeros<T>(size, size)
     for (i in 0..size) {
@@ -1883,20 +1806,4 @@ public func testTensor() {
     testSort()
     testComplexVector()
     testComplexMatrix()
-}
-
-public func testTensorLarge() {
-    let m = Random(2)
-    print("Multiplication of two random matrices\n")
-    let dims = [100, 200, 300, 400, 500]
-    for (dim in dims) {
-        let a = randn(m, dim, dim, 0.0, 1.0)
-        let b = randn(m, dim, dim, 0.0, 1.0)
-
-        let start = Time.now()
-        let c = a * b
-        let exectime = Time.since(start)
-        let ms = Float64(exectime.microseconds()) / 1000.0
-        print("Dimension ${dim}, time taken: ${ms} ms\n")
-    }
 }

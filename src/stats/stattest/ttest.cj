@@ -1,6 +1,6 @@
 package stats.stattest
 
-import linear.randn
+import stats.normal.randn
 import stats.summary.mean
 import stats.summary.variance
 

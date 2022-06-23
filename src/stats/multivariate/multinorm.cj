@@ -1,11 +1,12 @@
 package stats.multivariate
 
-import linear.*
 from std import math.*
+
 import utils.*
+import linear.*
 import numbers.assertApproxEqual
 import stats.random.*
-
+import stats.normal.randn
 
 /*
  *  Log of Probability density function.

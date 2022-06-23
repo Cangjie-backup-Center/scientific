@@ -6,9 +6,9 @@ from std import math.*
 
 import linear.Vector
 import linear.vector
-import linear.randn
 import numbers.Float
 import stats.random.Random
+import stats.normal.randn
 import stats.summary.mean
 import stats.continuous.betaCDF
 import numbers.assertApproxEqual

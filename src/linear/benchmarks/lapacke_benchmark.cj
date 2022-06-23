@@ -1,6 +1,12 @@
-package linear
-from std import format.*
+package linear.benchmarks
 
+from std import format.*
+from std import time.*
+
+import utils.assertEqual
+import stats.random.Random
+import stats.normal.randn
+import linear.*
 
 public func dgesvPerformance(dim: Int64, seed: Int64): Float64 {
     let m = Random(UInt32(seed))

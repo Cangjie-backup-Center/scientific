@@ -3,10 +3,9 @@ package matplot
 import numbers.Number
 import linear.Vector
 import linear.empty
-import linear.randn
-import linear.randn_trunc
 import stats.random.Random
 import stats.normal.truncNormalPDF
+import stats.normal.randn_trunc
 import stats.continuous.*
 import stats.discrete.*
 
