@@ -2,80 +2,100 @@ Number system
 =============
 
 The number module defines interfaces that unifies different kinds of numbers.
-Currently there is one root interface ``Number`` and two derived interfaces
-``Integer`` and ``Float``. This is expected to be significantly expanded in the
-future.
+Currently there is one root interface ``Number``, from which are derived
+interfaces ``Real``, ``Complex``, ``Integer`` and ``Float``.
 
 interface ``Number``
 --------------------
 
-``Number`` is intended to be the root interface of the number system. It contains
-conversion from integers and to floating-point numbers, as well as methods for
-working at pointer level.
+Interface ``Number`` is intended to be the root of the number system. It contains
+conversion from integers and to floating-point numbers.
 
 Methods
 ^^^^^^^
 
-=========================================================== =================================
-Method                                                      Description
-=========================================================== =================================
-static fromInt(n: Int64): T                                 Convert from Int64.
-toFloat64(): Float64                                        Convert to Float64.
-static getSize(): UInt64                                    Returns the number of bytes used by this type.
-static getType(): String                                    Returns the name of the type.
-static readFromPtr(ptr: Int64): T                           Read a value of this type from a pointer.
-static readFromPtr(ptr: Int64, offset: Int64): T            Read a value of this type from a pointer, plus an offset.
-static writeToPtr(ptr: Int64, data: T): Unit                Write a value of this type to a pointer.
-static writeToPtr(ptr: Int64, data: T, offset: Int64): Unit Write a value of this type to a pointer, plus an offset.
-=========================================================== =================================
+======================== =================================
+Method                   Description
+======================== =================================
+static fromInt(n)        Convert from Int64
+static getSize()         Number of bytes used by this type
+static getType()         Name of the type
+operator +(right)        Addition
+operator -(right)        Subtraction
+operator \*(right)       Multiplication
+operator ==(right)       Test for equality
+operator !=(right)       Test for inequality
+======================== =================================
 
-interface ``Integer`` <: ``Number``
------------------------------------
+interface ``Real`` <: ``Number``
+--------------------------------
 
-``Integer`` inherits from ``Number``, containing operations for addition, subtraction
-and multiplication.
+Interface ``Real`` contains all real numbers. It contains additionally comparison
+operators, taking absolute value, and conversion to Float64.
 
+======================== =================================
+Method                   Description
+======================== =================================
+operator <(right)        Less-than
+operator <=(right)       Less-than or equal
+operator >(right)        Greater-than
+operator >=(right)       Greater-than or equal
+func abs(n)              Absolute value
+func toFloat64()         Conversion to Float64
+======================== =================================
 
-Methods
-^^^^^^^
+interface ``Integer`` <: ``Real``
+---------------------------------
 
-=========================================================== =================================
-Method                                                      Description
-=========================================================== =================================
-static abs(n:T): T                                          Take absolute value.
-operator \+(right: T): T                                    Addition between integers.
-operator \-(right: T): T                                    Subtraction between integers.
-operator \*(right: T): T                                    Multiplication between integers.
-=========================================================== =================================
+Interface ``Integer`` contains all types that correspond to integers.
+
+interface ``UnsignedInteger`` <: ``Integer``
+--------------------------------------------
+
+Interface ``UnsignedInteger`` contains all types that correspond to unsigned
+integers.
 
 Types implementing this interface
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* ``Int8`` <: ``Integer``
-* ``Int16`` <: ``Integer``
-* ``Int32`` <: ``Integer``
-* ``Int64`` <: ``Integer``
+* ``UInt8`` <: ``UnsignedInteger``
+* ``UInt16`` <: ``UnsignedInteger``
+* ``UInt32`` <: ``UnsignedInteger``
+* ``UInt64`` <: ``UnsignedInteger``
+
+interface ``SignedInteger`` <: ``Integer``
+------------------------------------------
+
+Types implementing this interface
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* ``Int8`` <: ``SignedInteger``
+* ``Int16`` <: ``SignedInteger``
+* ``Int32`` <: ``SignedInteger``
+* ``Int64`` <: ``SignedInteger``
 
 interface ``Float`` <: ``Number``
 ---------------------------------
 
-``Float`` inherits from ``Number``, containing operations for all arithmetic and
-comparison operators.
+Interface ``Float`` contains all types that correspond to *Floating-point* (inexact)
+real numbers.
 
 Methods
 ^^^^^^^
 
-=========================================================== =================================
-Method                                                      Description
-=========================================================== =================================
-static fromFloat(n:Float64): T                              Conversion from Float64.
-static abs(n:T): T                                          Take absolute value.
-operator \+(right: T): T                                    Addition between floats.
-operator \-(right: T): T                                    Subtraction between floats.
-operator \*(right: T): T                                    Multiplication between floats.
-operator \/(right: T): T                                    Division between floats.
-operator \<(right: T): Bool                                 Less-than between floats.
-=========================================================== =================================
+================================ =================================
+Method                           Description
+================================ =================================
+static fromFloat(x)              Conversion from Float64
+static sqrt(x)                   Square root
+static power(base, exponent)     Power
+static log(x)                    Natural logarithm
+static log2(x)                   Base-2 logarithm
+static log10(x)                  Base-10 logarithm
+static exp(x)                    Exponential
+static eps()                     Epsilon value
+operator /(right)                Division
+================================ =================================
 
 Types implementing this interface
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -83,3 +103,22 @@ Types implementing this interface
 * ``Float16`` <: ``Float``
 * ``Float32`` <: ``Float``
 * ``Float64`` <: ``Float``
+
+Additional methods
+------------------
+
+The numbers package defines generic functions that can be used on all types
+implementing a particular interface.
+
+========================== =================================
+Method                     Description
+========================== =================================
+abs(x)                     Absolute value (Real)
+sqrt(x)                    Square root (Float)
+power(base, exponent)      Power (Float)
+log(x)                     Natural logarithm (Float)
+log2(x)                    Base-2 logarithm (Float)
+log10(x)                   Base-10 logarithm (Float)
+exp(x)                     Exponential
+approxEqual(a, b[, atol])  Approximate equality
+========================== =================================
