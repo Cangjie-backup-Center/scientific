@@ -311,6 +311,27 @@ public func genhalflogisticPlot() {
     clear()
 }
 
+public func gilbratPlot() {
+
+    fplot({x => gilbratPDF(x)}, 0.0, 10.0)
+    hold(true)
+    title("gilbrat PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gilbrat/gilbratpdf.svg", "svg")
+    clear()
+
+    fplot({x => gilbratCDF(x)}, 0.0, 10.0)
+    hold(true)
+    title("gilbrat CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/gilbrat/gilbratcdf.svg", "svg")
+    clear()
+}
+
 
 public func continuousPlot() {
     let f = gcf()
@@ -327,5 +348,6 @@ public func continuousPlot() {
     gumbel_rPlot()
     gengammaPlot()
     genhalflogisticPlot()
+    gilbratPlot()
     f.height(f.height() / 2)
 }
