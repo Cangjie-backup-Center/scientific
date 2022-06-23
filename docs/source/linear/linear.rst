@@ -94,9 +94,9 @@ pinv2                  deprecated
 pinvh
 kron                   :ref:`kron <kron>`
 khatri_rao
-orthogonal_procrustes  :ref:`orthogonal_procrustes <orthogonal_procrustes>`
+orthogonalProcrustes  :ref:`orthogonalProcrustes <orthogonalProcrustes>`
 matrix_balance
-subspace_angles        :ref:`subspace_angles <subspace_angles>`
+subspaceAngles        :ref:`subspaceAngles <subspaceAngles>`
 bandwidth              :ref:`bandwidth <bandwidth>`
 issymmetric            :ref:`issymmetric <issymmetric>`
 ishermitian            :ref:`ishermitian <ishermitian>`
@@ -131,7 +131,7 @@ svd                    :ref:`svd <svd>`
 svdvals                :ref:`svdvals <svdvals>`
 diagsvd                :ref:`diagsvd <diagsvd>`
 orth                   :ref:`orth <orth>`
-null_space             :ref:`null_space <null_space>`
+nullSpace             :ref:`nullSpace <nullSpace>`
 ldl
 cholesky               :ref:`cholesky <cholesky>`
 cholesky_banded

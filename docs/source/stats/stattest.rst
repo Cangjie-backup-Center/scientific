@@ -9,12 +9,12 @@ Methods
 ================================================= ===========
 Method                                            Description
 ================================================= ===========
-ttest_1samp_ (a, popmean[, alternative])          T-test on one sample
-ttest_ind_from_stats_ (...)                       T-test from descriptive statistics
-ttest_ind_ (a, b[, equal_var, alternative])       T-test on two independent samples
-ttest_rel_ (a, b[, alternative])                  T-test on two related samples
+ttest1Samp_ (a, popmean[, alternative])          T-test on one sample
+ttestIndFromStats_ (...)                       T-test from descriptive statistics
+ttestInd_ (a, b[, equal_var, alternative])       T-test on two independent samples
+ttestRel_ (a, b[, alternative])                  T-test on two related samples
 chisquare_ (f_obs[, f_exp, ddof]                  Chi-square test
-power_divergence_ (f_obs[, f_exp, ddof, method])  Cressie-Read power divergence test
+powerDivergence_ (f_obs[, f_exp, ddof, method])  Cressie-Read power divergence test
 rankdata_ (a[, method])                           Compute rank in data
 tiecorrect_ (a)                                   Compute adjustment due to ties
 kruskal_ (samples)                                Kruskal-Wallis H-test
@@ -27,9 +27,9 @@ mannwhitneyu_ (x, y[, alternative, continuity])   Mann-Whitney U rank test
 Description
 -----------
 
-.. _ttest_1samp:
+.. _ttest1Samp:
 
-.. function:: ttest_1samp(a, popmean[, alternative])
+.. function:: ttest1Samp(a, popmean[, alternative])
 
     :module: stats.stattest
     :param T: type parameter, implements Float
@@ -40,9 +40,9 @@ Description
 
     Compute T-test on one sample.
 
-.. _ttest_ind_from_stats:
+.. _ttestIndFromStats:
 
-.. function:: ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2[, equal_var, alternative])
+.. function:: ttestIndFromStats(mean1, std1, nobs1, mean2, std2, nobs2[, equal_var, alternative])
 
     :module: stats.stattest
     :param mean1: Float64, mean of first sample
@@ -57,9 +57,9 @@ Description
 
     Compute T-test from descriptive statistics.
 
-.. _ttest_ind:
+.. _ttestInd:
 
-.. function:: ttest_ind(a, b[, equal_var, alternative])
+.. function:: ttestInd(a, b[, equal_var, alternative])
 
     :module: stats.stattest
     :param T: type parameter, implements Float
@@ -71,9 +71,9 @@ Description
 
     Compute T-test from two independent samples.
 
-.. _ttest_rel:
+.. _ttestRel:
 
-.. function:: ttest_rel(a, b[, alternative])
+.. function:: ttestRel(a, b[, alternative])
 
     :module: stats.stattest
     :param T: type parameter, implements Float
@@ -129,9 +129,9 @@ Description
 
     Result: stat = :math:`2.0`, prob = :math:`0.73575888234288467`.
 
-.. _power_divergence:
+.. _powerDivergence:
 
-.. function:: power_divergence(f_obs[, f_exp, ddof, method])
+.. function:: powerDivergence(f_obs[, f_exp, ddof, method])
 
     :module: stats.stattest
     :param f_obs: Vector<Float64>, observed frequencies
@@ -148,7 +148,7 @@ Description
 
     ::
 
-        let (stat, prob) = power_divergence(
+        let (stat, prob) = powerDivergence(
             Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
             method:"log-likelihood"
         )
@@ -159,7 +159,7 @@ Description
 
     ::
 
-        let (stat, prob) = power_divergence(
+        let (stat, prob) = powerDivergence(
             Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
             Vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0]),
             method:"log-likelihood"

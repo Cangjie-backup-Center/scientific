@@ -106,7 +106,7 @@ public func orth(a: Matrix<Float64>, rcond!:Float64 = 0.0): Matrix<Float64> {
     return res
 }
 
-public func null_space(a: Matrix<Float64>, rcond!:Float64 = 0.0): Matrix<Float64> {
+public func nullSpace(a: Matrix<Float64>, rcond!:Float64 = 0.0): Matrix<Float64> {
     let m = a.getRows()
     let n = a.getCols()
 
@@ -186,9 +186,9 @@ public func pinv(a: Matrix<Float64>, atol!:Float64 = 0.0, rtol!:Float64 = 0.0): 
     return (u * t * vt).transpose()
 }
 
-public func subspace_angles(A: Matrix<Float64>, B: Matrix<Float64>): Vector<Float64> {
+public func subspaceAngles(A: Matrix<Float64>, B: Matrix<Float64>): Vector<Float64> {
     if (A.getRows() != B.getRows()) {
-        throw IllegalArgumentException("subspace_angles: A and B must have the same number of rows")
+        throw IllegalArgumentException("subspaceAngles: A and B must have the same number of rows")
     }
 
     // Compute orthonormal bases of column-spaces
@@ -424,7 +424,7 @@ public func testOrth() {
 
 public func testNullspace1() {
     var A = matrix<Float64>([[1.0, 1.0], [1.0, 1.0]])
-    var ns = null_space(A)
+    var ns = nullSpace(A)
     var expected_ns = matrix<Float64>([[0.707107], [-0.707107]])
     assertApproxEqual(ns, expected_ns, atol:1e-6)
 }
@@ -434,7 +434,7 @@ public func testNullspace2() {
         [[0.0, 1.0, 2.0, 4.0],
          [1.0, 2.0, 3.0, 4.0]]
     )
-    var ns = null_space(A)
+    var ns = nullSpace(A)
     var expected_ns = matrix<Float64>(
         [[-0.486665, -0.611775],
          [-0.279469,  0.767179],
@@ -520,7 +520,7 @@ public func testSubspaceAngles1() {
          [-1.0, -1.0],
          [-1.0,  1.0]]
     )
-    let angles = subspace_angles(A, B)
+    let angles = subspaceAngles(A, B)
     assertApproxEqual(angles, vector([1.570796, 1.570796]), atol:1e-6)
 }
 
@@ -531,7 +531,7 @@ public func testSubspaceAngles2() {
          [1.0,  1.0],
          [1.0, -1.0]]
     )
-    let angles = subspace_angles(A, A)
+    let angles = subspaceAngles(A, A)
     assertApproxEqual(angles, vector([0.0, 0.0]), atol:1e-6)
 }
 

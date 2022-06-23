@@ -2,7 +2,7 @@ package linear
 
 import utils.*
 
-public func orthogonal_procrustes(a: Matrix<Float64>, b: Matrix<Float64>): (Matrix<Float64>, Float64) {
+public func orthogonalProcrustes(a: Matrix<Float64>, b: Matrix<Float64>): (Matrix<Float64>, Float64) {
     var (u, w, vt) = svd(a.transpose() * b)
     let R = u * vt
     let scale = sum(w)
@@ -73,7 +73,7 @@ public func testProcrustes() {
         [[1.0, 0.0,  2.0],
          [0.0, 0.0, -2.0]]
     )
-    var (R, sca) = orthogonal_procrustes(a, b)
+    var (R, sca) = orthogonalProcrustes(a, b)
     var expected_R = matrix<Float64>(
         [[0.0, 0.0, 1.0],
          [0.0, 1.0, 0.0],

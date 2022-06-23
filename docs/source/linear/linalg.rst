@@ -50,8 +50,8 @@ norm(a, norm)                    Norm of a matrix
 lstsq_ (A, b[, cond])            Least-squares solution
 pinv_ (A)                        Moore-Penrose pseudoinverse
 kron(a, b)                       Kronecker product
-orthogonal_procrustes_ (A, B)    Solution to the orthogonal Procrustes problem
-subspace_angles_ (A, B)          Subspace angles
+orthogonalProcrustes_ (A, B)    Solution to the orthogonal Procrustes problem
+subspaceAngles_ (A, B)          Subspace angles
 bandwidth_ (A)                   Lower and upper bandwidth
 issymmetric_ (A[, atol])         Check symmetric condition
 ishermitian_ (A[, atol])         Check hermitian condition
@@ -76,7 +76,7 @@ svd_ (a[, full_matrices])        Singular value decomposition
 svdvals_ (a)                     Compute singular values of a matrix
 diagsvd_ (s, M, N)               Construct sigma matrix from singular values
 orth_ (a)                        Construct orthonormal basis for range of A using SVD
-null_space_ (a)                  Construct orthonormal basis for null space of A using SVD
+nullSpace_ (a)                  Construct orthonormal basis for null space of A using SVD
 cholesky(a)                      Cholesky decomposition
 polar_ (a)                       Compute the polar decomposition
 ================================ ============
@@ -465,9 +465,9 @@ Description
         )
         let pinvA = pinv(A)
 
-.. _orthogonal_procrustes:
+.. _orthogonalProcrustes:
 
-.. function:: orthogonal_procrustes(A, B)
+.. function:: orthogonalProcrustes(A, B)
 
     :param A: Matrix<Float64>
     :param B: Matrix<Float64>
@@ -503,7 +503,7 @@ Description
             [[1.0, 0.0,  2.0],
             [0.0, 0.0, -2.0]]
         )
-        var (R, sca) = orthogonal_procrustes(a, b)
+        var (R, sca) = orthogonalProcrustes(a, b)
 
     Result: sca = 9.0 and
 
@@ -511,9 +511,9 @@ Description
 
         R = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{bmatrix}
 
-.. _subspace_angles:
+.. _subspaceAngles:
 
-.. function:: subspace_angles(A, B)
+.. function:: subspaceAngles(A, B)
 
     :param A: Matrix<Float64>
     :param B: Matrix<Float64>
@@ -541,7 +541,7 @@ Description
              [-1.0, -1.0],
              [-1.0,  1.0]]
         )
-        let angles = subspace_angles(A, B)
+        let angles = subspaceAngles(A, B)
 
     Result: :math:`[1.570796, 1.570796]`
 
@@ -556,7 +556,7 @@ Description
              [1.0,  1.0],
              [1.0, -1.0]]
         )
-        let angles = subspace_angles(A, A)
+        let angles = subspaceAngles(A, A)
 
     Result: :math:`[0.0, 0.0]`
 
@@ -649,9 +649,9 @@ Description
     zero. If ``rcond`` is set to zero, it is considered to be floating point eps
     multiplied by the maximum dimension of :math:`A`.
 
-.. _null_space:
+.. _nullSpace:
 
-.. function:: null_space(A[, rcond])
+.. function:: nullSpace(A[, rcond])
 
     :param A: Matrix<Float64>
     :param rcond: Float64, the relative condition number. Optional, default

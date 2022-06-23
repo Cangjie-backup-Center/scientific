@@ -6,7 +6,7 @@ import stats.summary.variance
 
 /* Tests based on Student's t distribution */
 
-public func ttest_1samp<T>(a: Vector<T>, popmean: T, alternative!:String = "two-sided"): (Float64, Float64)
+public func ttest1Samp<T>(a: Vector<T>, popmean: T, alternative!:String = "two-sided"): (Float64, Float64)
     where T <: Float<T> {
     let n = a.size()
     let df = n - 1
@@ -32,7 +32,7 @@ func unequal_var_ttest_denom(v1: Float64, n1: Float64, v2: Float64, n2: Float64)
     return (df, denom)
 }
 
-public func ttest_ind_from_stats(
+public func ttestIndFromStats(
     mean1: Float64, std1: Float64, nobs1: Int64, mean2: Float64, std2: Float64, nobs2: Int64,
     equal_var!:Bool = true, alternative!:String = "two-sided") {
     var res: (Float64, Float64)
@@ -49,7 +49,7 @@ public func ttest_ind_from_stats(
     return (t, prob)
 }
 
-public func ttest_ind<T>(a: Vector<T>, b: Vector<T>, equal_var!:Bool = true,
+public func ttestInd<T>(a: Vector<T>, b: Vector<T>, equal_var!:Bool = true,
                          alternative!:String = "two-sided"): (Float64, Float64)
                         where T <: Float<T> {
     let v1 = variance(a, ddof:1)
@@ -70,10 +70,10 @@ public func ttest_ind<T>(a: Vector<T>, b: Vector<T>, equal_var!:Bool = true,
     return (t, prob)
 }
 
-public func ttest_rel<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
+public func ttestRel<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
                         where T <: Float<T> {
     if (a.size() != b.size()) {
-        throw IllegalArgumentException("ttest_rel: dimension mismatch")
+        throw IllegalArgumentException("ttestRel: dimension mismatch")
     }
     let n = a.size()
     let df = n - 1
@@ -87,13 +87,13 @@ public func ttest_rel<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-
 
 public func testTTest1Samp() {
     let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
-    let (t1, prob1) = ttest_1samp(a1, 3.0)
+    let (t1, prob1) = ttest1Samp(a1, 3.0)
     assertApproxEqual(t1,    0.654654, atol:1e-6)
     assertApproxEqual(prob1, 0.541605, atol:1e-6)
-    let (t2, prob2) = ttest_1samp(a1, 3.0, alternative:"less")
+    let (t2, prob2) = ttest1Samp(a1, 3.0, alternative:"less")
     assertApproxEqual(t2,    0.654654, atol:1e-6)
     assertApproxEqual(prob2, 0.729198, atol:1e-6)
-    let (t3, prob3) = ttest_1samp(a1, 3.0, alternative:"greater")
+    let (t3, prob3) = ttest1Samp(a1, 3.0, alternative:"greater")
     assertApproxEqual(t3,    0.654654, atol:1e-6)
     assertApproxEqual(prob3, 0.270802, atol:1e-6)
 }
@@ -101,20 +101,20 @@ public func testTTest1Samp() {
 public func testTTest1Samp2() {
     let r = Random(0)
     let a = randn(r, 100, 2.5, 4.0)
-    let (t1, prob1) = ttest_1samp(a, 2.5)
+    let (t1, prob1) = ttest1Samp(a, 2.5)
     assertApproxEqual(t1,    -0.931961, atol:1e-6)
     assertApproxEqual(prob1,  0.353624, atol:1e-6)
-    let (t2, prob2) = ttest_1samp(a, 3.0)
+    let (t2, prob2) = ttest1Samp(a, 3.0)
     assertApproxEqual(t2,    -2.179624, atol:1e-6)
     assertApproxEqual(prob2,  0.014160, atol:1e-6)
 }
 
 public func testTTestIndFromStats() {
     // TODO: the value of prob2 is off, since we have rounded down df.
-    let (t1, prob1) = ttest_ind_from_stats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11)
+    let (t1, prob1) = ttestIndFromStats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11)
     assertApproxEqual(t1,    0.905136, atol:1e-6)
     assertApproxEqual(prob1, 0.375200, atol:1e-6)
-    let (t2, prob2) = ttest_ind_from_stats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11, equal_var:false)
+    let (t2, prob2) = ttestIndFromStats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11, equal_var:false)
     assertApproxEqual(t2,    0.935846, atol:1e-6)
     assertApproxEqual(prob2, 0.360516, atol:1e-6)
 }
@@ -123,10 +123,10 @@ public func testTTestInd() {
     // TODO: the value of prob2 is off, since we have rounded down df.
     let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
     let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])
-    let (t1, prob1) = ttest_ind(a1, a2)
+    let (t1, prob1) = ttestInd(a1, a2)
     assertApproxEqual(t1,    -0.831551, atol:1e-6)
     assertApproxEqual(prob1,  0.421901, atol:1e-6)
-    let (t2, prob2) = ttest_ind(a1, a2, equal_var:false)
+    let (t2, prob2) = ttestInd(a1, a2, equal_var:false)
     assertApproxEqual(t2,    -0.866025, atol:1e-6)
     assertApproxEqual(prob2,  0.404970, atol:1e-6)
 }
@@ -135,7 +135,7 @@ public func testTTestRel() {
     // TODO: the second result is completely wrong.
     let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
     let a2 = vector([2.0, 2.0, 4.0, 4.0, 6.0, 6.0])
-    let (t1, prob1) = ttest_rel(a1, a2)
+    let (t1, prob1) = ttestRel(a1, a2)
     assertApproxEqual(t1,    -2.236068, atol:1e-6)
     // assertApproxEqual(prob1,  0.075587, atol:1e-6)
 }

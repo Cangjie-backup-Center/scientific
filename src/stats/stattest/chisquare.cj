@@ -16,13 +16,13 @@ import stats.continuous.chisqCDF
 /*
  * Cressie-Read power divergence statistic and goodness of fit.
  */
-public func power_divergence(
+public func powerDivergence(
     f_obs: Vector<Float64>, f_exp:Vector<Float64>, ddof!:Int64 = 0,
     lambda!:Float64 = 1.0): (Float64, Float64) {
 
     let n = f_obs.size()
     if (n != f_exp.size()) {
-        throw IllegalArgumentException("power_divergence: size do not match")
+        throw IllegalArgumentException("powerDivergence: size do not match")
     }
 
     var terms: Vector<Float64>
@@ -49,7 +49,7 @@ public func power_divergence(
 /*
  * Power divergence statistic with named lambdas.
  */
-public func power_divergence(
+public func powerDivergence(
     f_obs: Vector<Float64>, f_exp: Vector<Float64>, ddof!:Int64=0,
     method!:String="pearson"): (Float64, Float64) {
 
@@ -67,25 +67,25 @@ public func power_divergence(
     } else if (method == "cressie-read") {
         lambda = 2.0 / 3.0
     } else {
-        throw IllegalArgumentException("power_divergence: unknown method")
+        throw IllegalArgumentException("powerDivergence: unknown method")
     }
-    return power_divergence(f_obs, f_exp, ddof:ddof, lambda:lambda)
+    return powerDivergence(f_obs, f_exp, ddof:ddof, lambda:lambda)
 }
 
-public func power_divergence(
+public func powerDivergence(
     f_obs: Vector<Float64>, ddof!:Int64 = 0, lambda!:Float64 = 1.0): (Float64, Float64) {
     let n = f_obs.size()
     let obs_mean = mean(f_obs)
     let f_exp = vector<Float64>(n, obs_mean)
-    return power_divergence(f_obs, f_exp, ddof:ddof, lambda:lambda)
+    return powerDivergence(f_obs, f_exp, ddof:ddof, lambda:lambda)
 }
 
-public func power_divergence(
+public func powerDivergence(
     f_obs: Vector<Float64>, ddof!:Int64 = 0, method!:String = "pearson"): (Float64, Float64) {
     let n = f_obs.size()
     let obs_mean = mean(f_obs)
     let f_exp = vector<Float64>(n, obs_mean)
-    return power_divergence(f_obs, f_exp, ddof:ddof, method:method)
+    return powerDivergence(f_obs, f_exp, ddof:ddof, method:method)
 }
 
 /*
@@ -93,12 +93,12 @@ public func power_divergence(
  */
 public func chisquare(
     f_obs: Vector<Float64>, f_exp: Vector<Float64>, ddof!:Int64 = 0): (Float64, Float64) {
-    return power_divergence(f_obs, f_exp, ddof:ddof, method:"pearson")
+    return powerDivergence(f_obs, f_exp, ddof:ddof, method:"pearson")
 }
 
 public func chisquare(
     f_obs: Vector<Float64>, ddof!:Int64 = 0): (Float64, Float64) {
-    return power_divergence(f_obs, ddof:ddof, method:"pearson")
+    return powerDivergence(f_obs, ddof:ddof, method:"pearson")
 }
 
 public func testChisquare1() {
@@ -131,7 +131,7 @@ public func testChisquare3() {
 
 public func testPowerDivergence1() {
     // Test log-likelihood with expected frequency set to uniform.
-    let (stat, prob) = power_divergence(
+    let (stat, prob) = powerDivergence(
         vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
         method:"log-likelihood"
     )
@@ -141,7 +141,7 @@ public func testPowerDivergence1() {
 
 public func testPowerDivergence2() {
     // Test log-likelihood with expected frequencies.
-    let (stat, prob) = power_divergence(
+    let (stat, prob) = powerDivergence(
         vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
         vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0]),
         method:"log-likelihood"
