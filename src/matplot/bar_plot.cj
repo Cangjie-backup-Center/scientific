@@ -106,10 +106,31 @@ public func testBar4() {
     clear()
 }
 
+public func testBar5() {
+    let Y = matrix([[2.0, 2.0, 2.0, 2.0],
+                    [2.0, 5.0, 8.0, 11.0],
+                    [3.0, 6.0, 9.0, 12.0]])
+    barstacked(Y)
+    save("./tests/imgs/bar_plot/bar_5.svg", "svg")
+    clear()
+}
+
+public func testBar6() {
+    let x = vector<Float64>([1980.0, 1990.0, 2000.0])
+    let Y = matrix([[15.0, 10.0, -10.0],
+                    [20.0, -17.0, 5.0],
+                    [-5.0, 21.0, 15.0]])
+    barstacked(x, Y)
+    save("./tests/imgs/bar_plot/bar_6.png", "png")
+    clear()
+}
+
 public func testBarPlot() {
     print("  + testBarPlot\n")
-    testBar1()
-    testBar2()
-    testBar3()
-    testBar4()
+    // testBar1()
+    // testBar2()
+    // testBar3()
+    // testBar4()
+    testBar5()
+    testBar6()
 }
