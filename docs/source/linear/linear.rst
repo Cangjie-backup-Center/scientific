@@ -11,7 +11,7 @@ matrices.
 
    tensor
    linalg
-   blas
+   linpack
    lapack
    benchmarks
 

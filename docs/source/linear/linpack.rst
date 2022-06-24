@@ -1,7 +1,7 @@
-BLAS functions
-==============
+Linpack functions
+=================
 
-We provide ways to call BLAS functions through the linear algebra API in Cangjie.
+We provide ways to call Linpack functions through the linear algebra API in Cangjie.
 
 
 Methods

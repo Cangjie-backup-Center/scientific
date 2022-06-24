@@ -1,4 +1,4 @@
-LAPACK functions
+Lapack functions
 ================
 
 We provide ways to call LAPACK functions through the linear algebra API in Cangjie.
