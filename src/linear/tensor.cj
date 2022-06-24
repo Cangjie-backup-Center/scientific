@@ -1297,6 +1297,14 @@ public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
     return res
 }
 
+public func eye<T>(row: Int64, col: Int64): Matrix<T> where T <: Number<T> {
+    let res = zeros<T>(row, col)
+    for (i in 0..min(row, col)) {
+        res[i,i] = T.fromInt(1)
+    }
+    return res
+}
+
 public func diag<T>(a: Vector<T>): Matrix<T> where T <: Number<T> {
     let n = a.size()
     let res = zeros<T>(n, n)
