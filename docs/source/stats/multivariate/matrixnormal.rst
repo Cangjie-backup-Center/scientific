@@ -32,7 +32,7 @@ Examples
     let mean = Matrix.fromMatrix([[0.0, 1.0], [2.0, 3.0], [4.0, 5.0]])
     let u = diag(Vector.fromList([1.0, 2.0, 3.0]))
     let v = diag(Vector.fromList([0.3, 0.3]))
-    let res = matrixNormPDF(x, mean, u, v)
+    let res = matrixNormalPDF(x, mean, u, v)
 
 ::
 

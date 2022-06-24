@@ -11,9 +11,9 @@ import stats.normal.randn
 /*
  *  Log of Probability density function.
  */
-public func multiNormLogPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matrix<Float64>): Float64 {
+public func multiNormalLogPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matrix<Float64>): Float64 {
     if (x.size() != mean.size()) {
-        throw IllegalArgumentException("multiNormLogPDF: parameters dimensions incompatible.")
+        throw IllegalArgumentException("multiNormalLogPDF: parameters dimensions incompatible.")
     }
     let k = Float64(mean.size())
     let cov_inv = inv(cov)
@@ -27,18 +27,18 @@ public func multiNormLogPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matr
 /*
  *  Probability density function.
  */
-public func multiNormPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matrix<Float64>): Float64 {
+public func multiNormalPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Matrix<Float64>): Float64 {
     if (x.size() != mean.size()) {
-        throw IllegalArgumentException("multiNormPDF: parameters dimensions incompatible.")
+        throw IllegalArgumentException("multiNormalPDF: parameters dimensions incompatible.")
     }
     
-    return exp(multiNormLogPDF(x, mean, cov))
+    return exp(multiNormalLogPDF(x, mean, cov))
 }
 
 /*
  * sample
  */
-public func multiNormSample(r: Random, mean: Vector<Float64>, cov: Matrix<Float64>): Vector<Float64> {
+public func multiNormalSample(r: Random, mean: Vector<Float64>, cov: Matrix<Float64>): Vector<Float64> {
     let n = mean.size()
 
     let cov_chol = cholesky(cov)
@@ -48,13 +48,13 @@ public func multiNormSample(r: Random, mean: Vector<Float64>, cov: Matrix<Float6
 }
 
 
-public func testMultiNorm() {
-    print("  + testMultiNormPDF\n")
+public func testMultiNormal() {
+    print("  + testMultiNormalPDF\n")
 
     let x = vector([1.0, 1.0])
     let mean = vector([1.0, 2.0])
     let cov = matrix([[1.0, 1.0], [1.0, 2.0]])
-    let res = multiNormPDF(x, mean, cov)
+    let res = multiNormalPDF(x, mean, cov)
     assertApproxEqual(res, 0.09653235263005393, atol:1e-6)
 
 }

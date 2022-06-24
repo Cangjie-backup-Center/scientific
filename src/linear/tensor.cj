@@ -1494,27 +1494,6 @@ public func det(a: Matrix<Float64>): Float64 {
     return det[0] * pow(10.0, det[1])
 }
 
-
-public func inv(a: Matrix<Float64>): Matrix<Float64> {
-    let temp = a.copy()
-
-    let det = zeros<Float64>(2)
-    let info = dpofa(temp)
-    assertEqual(info, 0)
-
-    let job: Int64 = 11
-    dpodi(temp, det, job)
-
-    let n = a.dims[0]
-    for (i in 1..n) {
-        for (j in 0..i) {
-            temp[i,j] = temp[j,i]
-        }
-    }
-
-    return temp
-}
-
 public func conjugate<T>(a: Vector<T>): Vector<T> where T <: Complex<T> {
     return a.apply({x => x.conjugate()})
 }
@@ -1717,7 +1696,7 @@ public func testDotProduct() {
     assertEqual(a3.dot(a4), 5.0)
 }
 
-public func testNorm() {
+public func testVectorNorm() {
     var a1 = vector<Float64>([3.0, 4.0])
     assertEqual(a1.norm(), 5.0)
 }
@@ -1787,7 +1766,7 @@ public func testTensor() {
     testTril()
     testTriu()
     testDotProduct()
-    testNorm()
+    testVectorNorm()
     testSort()
     testComplexVector()
     testComplexMatrix()

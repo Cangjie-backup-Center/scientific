@@ -1,13 +1,17 @@
 package linear
 
-
+/*
+ * Compute the value of 1-norm, Frobenius norm, infinity-norm
+ * or the largest absolute value of a general rectangular matrix.
+ */
 foreign func LAPACKE_dlange(
-    matrix_layout: IntNative, norm: UInt8, m: IntNative, n: IntNative,
-    a: CPointer<Float64>, lda: IntNative): Float64
-
-foreign func LAPACKE_dlange_work(
-    matrix_layout: IntNative, norm: UInt8, m: IntNative, n: IntNative,
-    a: CPointer<Float64>, lda: IntNative, work: CPointer<Float64>): Float64
+    matrix_layout: IntNative,  // row or column major
+    norm: UInt8,               // type of norm, one of 'F', 'I', 'l', 'M'
+    m: IntNative,              // number of rows in A
+    n: IntNative,              // number of columns in A
+    a: CPointer<Float64>,      // matrix A
+    lda: IntNative             // leading dimension of A
+): Float64
 
 public func norm(a: Matrix<Float64>, norm: Char): Float64 {
     let LAPACK_COL_MAJOR: Int64 = 102
@@ -19,11 +23,10 @@ public func norm(a: Matrix<Float64>, norm: Char): Float64 {
     let DLANGE = unsafe{ LAPACKE_dlange(IntNative(LAPACK_COL_MAJOR), UInt8(cnorm),
                          IntNative(m), IntNative(n), a.ptr, IntNative(lda)) }
     return DLANGE
-
 }
 
-public func testLapackNorm() {
-    print("    - testNorm\n")
+public func testMatrixNorm() {
+    print("    - testMatrixNorm\n")
     var a = matrix<Float64>(
         [[-4.0, -3.0, -2.0],
          [-1.0, 0.0, 1.0],

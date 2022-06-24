@@ -51,8 +51,8 @@ import stats.continuous.testGompertz
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
 import stats.continuous.testUniform
-import stats.multivariate.testMultiNorm
-import stats.multivariate.testMatrixNorm
+import stats.multivariate.testMultiNormal
+import stats.multivariate.testMatrixNormal
 import stats.multivariate.testWishart
 import stats.multivariate.testDirichlet
 import stats.multivariate.testInvwishart
@@ -199,9 +199,9 @@ func runUnitTests() {
     testKurtosis()
 
     print("* Test multinorm distributions\n")
-    testMultiNorm()
+    testMultiNormal()
     testWishart()
-    testMatrixNorm()
+    testMatrixNormal()
     testDirichlet()
     testInvwishart()
 
@@ -245,7 +245,7 @@ func runUnitTests() {
     testSolveTriangular()
     testDtrtrs()
     testDlange()
-    testLapackNorm()
+    testMatrixNorm()
     testPinv()
     testDgeev()
     testEig()

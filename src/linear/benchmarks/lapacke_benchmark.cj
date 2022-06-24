@@ -40,7 +40,7 @@ public func invPerformance(dim: Int64, seed: Int64): Float64 {
     var total_ms = 0.0
     let A = randn(m, dim, dim, 0.0, 1.0)
     let start = Time.now()
-    var invA = cj_inv(A)
+    var invA = inv(A)
 
     let exectime = Time.since(start)
     total_ms += Float64(exectime.microseconds()) / 1000.0
