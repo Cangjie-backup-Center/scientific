@@ -45,8 +45,9 @@ Solving Equations
 Method                           Description
 ================================ ============
 inv_ (A)                         Inverse
+solve_ (A, b)                    Solve equation for general matrix
 solveBanded_ (kl, ku, ab, b)     Solve equation for banded matrix
-solveTriangular_ (A, A, lower)   Solve equation for triangular matrix
+solveTriangular_ (A, b, lower)   Solve equation for triangular matrix
 det_ (A)                         Determinant
 norm_ (A, norm)                  Norm of a matrix
 lstsq_ (A, b[, cond])            Least-squares solution
@@ -74,6 +75,9 @@ Decompositions
 ================================ ============
 Method                           Description
 ================================ ============
+lu_ (A)                          LU decomposition
+luFactor_ (A)                    LU factors for solving equations
+luSolve_ (lu, piv, b)            Solve equations using LU decomposition
 svd_ (a[, full_matrices])        Singular value decomposition
 svdvals_ (a)                     Compute singular values of a matrix
 diagsvd_ (s, M, N)               Construct sigma matrix from singular values
@@ -83,6 +87,8 @@ cholesky_ (a[, lower])           Cholesky decomposition
 choFactor_ (a[, lower])          Cholesky factor for solving equations
 choSolve_ (a, b[, lower])        Solve equations using Cholesky decomposition
 polar_ (a)                       Compute the polar decomposition
+qr_ (a)                          QR decomposition
+qrMultiply_ (a, c)               QR decomposition, with Q multiplied by a matrix
 ================================ ============
 
 Description
@@ -429,6 +435,16 @@ Description
 
     Compute the inverse of a matrix.
 
+.. _solve:
+
+.. function:: solve(A, b)
+
+    :param A: Matrix<Float64>
+    :param b: Matrix<Float64>
+    :return: Matrix<Float64>
+
+    Solve the equation :math:`Ax=b`, where :math:`A` is a general matrix.
+
 .. _solveBanded:
 
 .. function:: solveBanded(kl, ku, A, b)
@@ -736,6 +752,39 @@ Description
     :param A: Matrix<Complex32>
     :return: Vector<Complex32>
 
+.. _lu:
+
+.. function:: lu(A)
+
+    :param A: Matrix<Float64>
+    :return: (Matrix<Float64>, Matrix<Float64>, Matrix<Float64>)
+
+    Compute the LU decomposition :math:`A=PLU`. The three returned matrices
+    are :math:`P, L, U`, respectively.
+
+.. _luFactor:
+
+.. function:: luFactor(A)
+
+    :param A: Matrix<Float64>
+    :return: (Matrix<Float64>, Vector<Int32>)
+
+    Compute the LU decomposition. The first return value stores both :math:`L`
+    and :math:`U`. The second matrix stores the pivot information. The return
+    values can be sent to :ref:`luSolve <luSolve>` for equation solving.
+
+.. _luSolve:
+
+.. function:: luSolve(lu, piv, b)
+
+    :param lu: Matrix<Float64>
+    :param piv: Vector<Int32>
+    :param b: Matrix<Float64>
+    :return: Matrix<Float64>
+
+    Solve the equation :math:`Ax=b` using LU decomposition. The input arguments
+    should be obtained from :ref:`luFactor <luFactor>`.
+
 .. _svd:
 
 .. function:: svd(A[, full_matrices])
@@ -898,3 +947,26 @@ Description
     2. Case when the input matrix has :math:`m < n`.
 
     3. Case when the input matrix has :math:`m > n`.
+
+.. _qr:
+
+.. function:: qr(a)
+
+    :param a: Matrix<Float64>
+    :return: (Matrix<Float64>, Matrix<Float64>)
+
+    Compute the QR decomposition :math:`A=QR`, where :math:`Q` is unitary/orthogonal,
+    and :math:`R` is upper triangular. The two matrices :math:`Q` and :math:`R` are
+    returned.
+
+.. _qrMultiply:
+
+.. function:: qrMultiply(a, c)
+
+    :param a: Matrix<Float64>
+    :param c: Matrix<Float64>
+    :return: (Matrix<Float64>, Matrix<Float64>)
+
+    Compute the QR decomposition :math:`A=QR`, where :math:`Q` multiplied by
+    another matrix :math:`C` is returned. The two returned matrices are :math:`QC` and
+    :math:`R`.

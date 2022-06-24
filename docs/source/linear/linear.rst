@@ -21,7 +21,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 49/118 (target: 50 by June, 85 by September)
+**Total**: 50/118 (target: 50 by June, 85 by September)
 
 NumPy array creation (14/15)
 ****************************
@@ -76,7 +76,7 @@ SciPy Basics (15/22)
 Python Function        Link
 ====================== ===============================
 inv                    :ref:`inv <inv>`
-solve                  :ref:`dgesl <dgesl>` :ref:`dgesv <dgesv>`
+solve                  :ref:`solve <solve>`
 solve_banded           :ref:`solveBanded <solveBanded>`
 solveh_banded          :ref:`dpbsl <dpbsl>`
 solve_circulant
@@ -115,15 +115,15 @@ eigh_tridiagonal
 eigvalsh_tridiagonal
 ====================== ===============================
 
-Decompositions (13/28)
+Decompositions (14/28)
 **********************
 
 ====================== ===============================
 Python Function        Link
 ====================== ===============================
-lu                     :ref:`dgetrf <dgetrf>`
-lu_factor              :ref:`dgetrf <dgetrf>`
-lu_solve
+lu                     :ref:`lu <lu>`
+lu_factor              :ref:`luFactor <luFactor>`
+lu_solve               :ref:`luSolve <luSolve>`
 svd                    :ref:`svd <svd>`
 svdvals                :ref:`svdvals <svdvals>`
 diagsvd                :ref:`diagsvd <diagsvd>`
@@ -136,8 +136,8 @@ cho_factor             :ref:`choFactor <choFactor>`
 cho_solve              :ref:`choSolve <choSolve>`
 choSolve_banded
 polar                  :ref:`polar <polar>`
-qr                     :ref:`dgeqrf <dgeqrf>`
-qr_multiply            :ref:`dormqr <dormqr>`
+qr                     :ref:`qr <qr>`
+qr_multiply            :ref:`qrMultiply <qrMultiply>`
 qr_update
 qr_delete
 qr_insert
