@@ -1,5 +1,5 @@
 Multinomial distribution
-======================
+========================
 
 A multinomial random variable.
 
@@ -21,18 +21,6 @@ Examples
 --------
 ::
 
-    let x = Vector.fromList([1, 3, 4])
-    let p = Vector.fromList([0.3, 0.2, 0.5])
+    let x = vector([1, 3, 4])
+    let p = vector([0.3, 0.2, 0.5])
     multinomialLogPMF(x, 8, p)
-
-::
-
-Methods
--------
-
-======================================================================================================= =================================
-Method                                                                                                  Description
-======================================================================================================= =================================
-multinomialLogPMF(x: Vector<Int64>, n: Int64, p: Vector<Float64>): Float64                              Log of the probability mass function.
-multinomialPMF(x: Vector<Int64>, n: Int64, p: Vector<Float64>): Float64                                 Probability mass function.
-======================================================================================================= =================================

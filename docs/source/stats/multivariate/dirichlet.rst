@@ -29,8 +29,8 @@ Given quantile :math:`[0.2, 0.2, 0.6]` and concentration parameters
 
 ::
 
-    let quantiles = Vector([0.2, 0.2, 0.6])
-    let alpha = Vector([0.4, 5.0, 15.0])
+    let quantiles = vector([0.2, 0.2, 0.6])
+    let alpha = vector([0.4, 5.0, 15.0])
     dirichletLogPDF(quantiles, alpha)
 
 Result: :math:`-1.2574327653159187`
@@ -66,53 +66,8 @@ Methods
 ============================== ===================================
 Method                         Description
 ============================== ===================================
-dirichletLogPDF_ (x, alpha)    Log of probability density function
-dirichletPDF_ (x, alpha)       Probability density function
-dirichletMean_ (alpha)         Mean
-dirichletVar_ (alpha)          Variance
+dirichletLogPDF(x, alpha)      Log of probability density function
+dirichletPDF(x, alpha)         Probability density function
+dirichletMean(alpha)           Mean
+dirichletVar(alpha)            Variance
 ============================== ===================================
-
-Description
------------
-
-.. _dirichletLogPDF:
-
-.. function:: dirichletLogPDF(x, alpha)
-
-    :module: stats.multivariate
-    :param x: Vector<Float64>, quantiles
-    :param alpha: Vector<Float64>, concentration parameters
-    :return: Float64
-
-    Log of probability density function of dirichlet distribution.
-
-.. _dirichletPDF:
-
-.. function:: dirichletPDF(x, alpha)
-
-    :module: stats.multivariate
-    :param x: Vector<Float64>, quantiles
-    :param alpha: Vector<Float64>, concentration parameters
-    :return: Float64
-
-    Probability density function of dirichlet distribution.
-
-.. _dirichletMean:
-
-.. function:: dirichletMean(alpha)
-
-    :module: stats.multivariate
-    :param alpha: Vector<Float64>, concentration parameters
-    :return: Float64
-
-    Mean of dirichlet distribution.
-
-.. _dirichletVar:
-
-.. function:: dirichletVar(alpha)
-
-    :module: stats.multivariate
-    :param alpha: Vector<Float64>, concentration parameters
-    :return: Float64
-
-    Variance of dirichlet distribution.
