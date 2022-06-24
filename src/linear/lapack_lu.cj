@@ -11,6 +11,10 @@ foreign func LAPACKE_dgetrf(
 ): Int64
 
 public func lu(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>, Matrix<Float64>) {
+    if (!a.isSquare()) {
+        throw IllegalArgumentException("lu: input must be square matrix")
+    }
+
     let LAPACK_COL_MAJOR: Int64 = 102
     let m = a.getRows()
     let n = a.getCols()
@@ -48,6 +52,10 @@ public func lu(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>, Matrix<Fl
 }
 
 public func lu_factor(a: Matrix<Float64>): (Matrix<Float64>, Vector<Int32>) {
+    if (!a.isSquare()) {
+        throw IllegalArgumentException("lu_factor: input must be square matrix")
+    }
+
     let LAPACK_COL_MAJOR: Int64 = 102
     let m = a.getRows()
     let n = a.getCols()
@@ -73,19 +81,27 @@ foreign func LAPACKE_dgetrs(
     ldb: IntNative             // leading dimension of B
 ): Int64
 
-public func lu_solve(l_u: Matrix<Float64>, piv: Vector<Int32>, b: Matrix<Float64>): Matrix<Float64> {
+public func lu_solve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Matrix<Float64>): Matrix<Float64> {
+    if (!lu.isSquare() || lu.getRows() != piv.size() || lu.getRows() != b.getRows()) {
+        throw IllegalArgumentException("lu_solve: dimension mismatch")
+    }
+
     let LAPACK_COL_MAJOR: Int64 = 102
-    let n = l_u.getCols()
-    let nrhs = b.getRows()
+    let n = lu.getCols()
+    let nrhs = b.getCols()
     let lda: Int64 = n
     let ldb: Int64 = n
     
     let trans: Char = 'N'
     let ctrans: UInt32 = ord(trans)
     var bcopy = b.copy()
-    let info = unsafe { LAPACKE_dgetrs(IntNative(LAPACK_COL_MAJOR), UInt8(ctrans), IntNative(n), IntNative(nrhs), 
-                        l_u.ptr, IntNative(lda), piv.ptr, bcopy.ptr, IntNative(ldb))}
+    let info = unsafe { LAPACKE_dgetrs(IntNative(LAPACK_COL_MAJOR), UInt8(ctrans), IntNative(n), IntNative(nrhs),
+                        lu.ptr, IntNative(lda), piv.ptr, bcopy.ptr, IntNative(ldb))}
     return bcopy
+}
+
+public func lu_solve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Vector<Float64>): Vector<Float64> {
+    return lu_solve(lu, piv, b.toMatrix()).toVector()
 }
 
 /* Compute the inverse of an LU-factored general matrix. */
@@ -178,19 +194,19 @@ public func testDgetrs() {
          [5.0, 4.0, 4.0, 8.0]]
     )
     var b = matrix<Float64>(
-        [[1.0, 1.0, 1.0, 1.0]]
+        [[1.0], [1.0], [1.0], [1.0]]
     )
     let n = a.getCols()
-    let nrhs = b.getRows()
+    let nrhs = b.getCols()
     let lda: Int64 = n
     let ldb: Int64 = n
-    var (l_u, piv) = lu_factor(a)
+    var (lu_res, piv) = lu_factor(a)
     let trans: Char = 'N'
     let ctrans: UInt32 = ord(trans)
     let info = unsafe { LAPACKE_dgetrs(IntNative(LAPACK_COL_MAJOR), UInt8(ctrans), IntNative(n), IntNative(nrhs), 
-                        l_u.ptr, IntNative(lda), piv.ptr, b.ptr, IntNative(ldb))}
+                        lu_res.ptr, IntNative(lda), piv.ptr, b.ptr, IntNative(ldb))}
     var expected_x = matrix<Float64>(
-        [[0.051546, -0.082474, 0.082474, 0.092784]]
+        [[0.051546], [-0.082474], [0.082474], [0.092784]]
     )
     assertApproxEqual(b, expected_x, atol:1e-6)
 }
@@ -271,13 +287,13 @@ public func testLuSolve() {
          [7.0, 5.0, 6.0, 6.0],
          [5.0, 4.0, 4.0, 8.0]]
     )
-    var b = matrix<Float64>(
-        [[1.0, 1.0, 1.0, 1.0]]
+    var b = vector<Float64>(
+        [1.0, 1.0, 1.0, 1.0]
     )
     var (l_u, piv) = lu_factor(a)
     var x = lu_solve(l_u, piv, b)
-    var ax = a * x.transpose()
-    assertApproxEqual(ax, b.transpose(), atol:1e-6)
+    var ax = a * x
+    assertApproxEqual(ax, b, atol:1e-6)
 }
 
 public func testInv() {

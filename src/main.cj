@@ -224,7 +224,6 @@ func runUnitTests() {
     testDpbdi()
     testDgesl()
     testDpodi()
-    testDgesv()
     testDgeqrf()
     testDormqr()
     testQr()
@@ -240,10 +239,12 @@ func runUnitTests() {
     testLu()
     testDgetri()
     testInv()
+    testDgesv()
     testDgbsv()
+    testDtrtrs()
+    testSolve()
     testSolveBanded()
     testSolveTriangular()
-    testDtrtrs()
     testDlange()
     testMatrixNorm()
     testPinv()
@@ -340,8 +341,8 @@ main() {
 
             var jv_out = JsonObject()
             var time: Float64 = 0.0
-            if (testname == "dgesv") {
-                time = dgesvPerformance(testsize, testseed)
+            if (testname == "solve") {
+                time = solvePerformance(testsize, testseed)
             } else if (testname == "inv") {
                 time = invPerformance(testsize, testseed)
             } else {

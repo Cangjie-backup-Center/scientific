@@ -70,7 +70,7 @@ foreign func cblas_cgemv(
 
 public func cj_dgemv(a: Matrix<Float64>, x: Vector<Float64>): Vector<Float64> {
     if (a.getCols() != x.size()) {
-        throw IllegalArgumentException("cj_dgemv: dimension mismatch")
+        throw IllegalArgumentException("Matrix-vector multiply: dimension mismatch")
     }
     let m = a.getRows()
     let n = a.getCols()
@@ -83,7 +83,7 @@ public func cj_dgemv(a: Matrix<Float64>, x: Vector<Float64>): Vector<Float64> {
 
 public func cj_dgemv_trans(x: Vector<Float64>, a: Matrix<Float64>): Vector<Float64> {
     if (a.getRows() != x.size()) {
-        throw IllegalArgumentException("cj_dgemv_trans: dimension mismatch")
+        throw IllegalArgumentException("Vector-matrix multiply: dimension mismatch")
     }
     let m = a.getRows()
     let n = a.getCols()
@@ -96,7 +96,7 @@ public func cj_dgemv_trans(x: Vector<Float64>, a: Matrix<Float64>): Vector<Float
 
 public func cj_sgemv(a: Matrix<Float32>, x: Vector<Float32>): Vector<Float32> {
     if (a.getCols() != x.size()) {
-        throw IllegalArgumentException("cj_sgemv: dimension mismatch")
+        throw IllegalArgumentException("Matrix-vector multiply: dimension mismatch")
     }
     let m = a.getRows()
     let n = a.getCols()
@@ -109,7 +109,7 @@ public func cj_sgemv(a: Matrix<Float32>, x: Vector<Float32>): Vector<Float32> {
 
 public func cj_sgemv_trans(x: Vector<Float32>, a: Matrix<Float32>): Vector<Float32> {
     if (a.getRows() != x.size()) {
-        throw IllegalArgumentException("cj_sgemv_trans: dimension mismatch")
+        throw IllegalArgumentException("Vector-matrix multiply: dimension mismatch")
     }
     let m = a.getRows()
     let n = a.getCols()
@@ -122,7 +122,7 @@ public func cj_sgemv_trans(x: Vector<Float32>, a: Matrix<Float32>): Vector<Float
 
 public func cj_zgemv(a: Matrix<Complex64>, x: Vector<Complex64>): Vector<Complex64> {
     if (a.getCols() != x.size()) {
-        throw IllegalArgumentException("cj_zgemv: dimension mismatch")
+        throw IllegalArgumentException("Matrix-vector multiply: dimension mismatch")
     }
     let m = a.getRows()
     let n = a.getCols()
@@ -141,7 +141,7 @@ public func cj_zgemv(a: Matrix<Complex64>, x: Vector<Complex64>): Vector<Complex
 
 public func cj_zgemv_trans(x: Vector<Complex64>, a: Matrix<Complex64>): Vector<Complex64> {
     if (a.getRows() != x.size()) {
-        throw IllegalArgumentException("cj_zgemv_trans: dimension mismatch")
+        throw IllegalArgumentException("Vector-matrix multiply: dimension mismatch")
     }
     let m = a.getRows()
     let n = a.getCols()
@@ -160,7 +160,7 @@ public func cj_zgemv_trans(x: Vector<Complex64>, a: Matrix<Complex64>): Vector<C
 
 public func cj_cgemv(a: Matrix<Complex32>, x: Vector<Complex32>): Vector<Complex32> {
     if (a.getCols() != x.size()) {
-        throw IllegalArgumentException("cj_cgemv: dimension mismatch")
+        throw IllegalArgumentException("Matrix-vector multiply: dimension mismatch")
     }
     let m = a.getRows()
     let n = a.getCols()
@@ -179,7 +179,7 @@ public func cj_cgemv(a: Matrix<Complex32>, x: Vector<Complex32>): Vector<Complex
 
 public func cj_cgemv_trans(x: Vector<Complex32>, a: Matrix<Complex32>): Vector<Complex32> {
     if (a.getRows() != x.size()) {
-        throw IllegalArgumentException("cj_cgemv_trans: dimension mismatch")
+        throw IllegalArgumentException("Vector-matrix multiply: dimension mismatch")
     }
     let m = a.getRows()
     let n = a.getCols()

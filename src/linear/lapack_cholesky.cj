@@ -76,7 +76,7 @@ foreign func LAPACKE_dpotrs(
 ): Int64
 
 public func choSolve(a: Matrix<Float64>, b: Matrix<Float64>, lower!:Bool = false): Matrix<Float64> {
-    if (!a.isSquare() || a.getRows() != b.getCols()) {
+    if (!a.isSquare() || a.getRows() != b.getRows()) {
         throw IllegalArgumentException("choSolve: dimension mismatch")
     }
 
@@ -86,12 +86,16 @@ public func choSolve(a: Matrix<Float64>, b: Matrix<Float64>, lower!:Bool = false
     } else {
         uplo = LAPACK_UPPER_TRIANGULAR
     }
-    let n: Int64 = a.getCols()
-    let nrhs = b.getRows()
+    let n = a.getRows()
+    let nrhs = b.getCols()
     let bcopy = b.copy()
     let info = unsafe { LAPACKE_dpotrs(LAPACK_COL_MAJOR, uplo, IntNative(n), IntNative(nrhs), 
                         a.ptr, IntNative(n), bcopy.ptr, IntNative(n)) }
     return bcopy
+}
+
+public func choSolve(a: Matrix<Float64>, b: Vector<Float64>, lower!:Bool = false): Vector<Float64> {
+    return choSolve(a, b.toMatrix(), lower: lower).toVector()
 }
 
 public func testDpotrf() {
@@ -127,17 +131,17 @@ public func testDpotrs() {
          [ 5.0, 1.0, 2.0, 6.0]]
     )
     var b = matrix<Float64>(
-        [[ 1.0, 1.0, 1.0, 1.0]]
+        [[1.0], [1.0], [1.0], [1.0]]
     )
     var bcopy = b.copy()
     let n = a0.getCols()
-    let nrhs = b.getRows()
+    let nrhs = b.getCols()
     var a = choFactor(a0)
     let info = unsafe { LAPACKE_dpotrs(LAPACK_COL_MAJOR, LAPACK_UPPER_TRIANGULAR, IntNative(n),
                         IntNative(nrhs), a.ptr, IntNative(n), b.ptr, IntNative(n)) }
     
-    var ax = a0 * b.transpose()
-    assertApproxEqual(ax, bcopy.transpose(), atol:1e-6)
+    var ax = a0 * b
+    assertApproxEqual(ax, bcopy, atol:1e-6)
 }
 
 public func testCholesky() {
@@ -180,11 +184,11 @@ public func testChoSolve() {
          [ 1.0, 5.0, 9.0, 2.0],
          [ 5.0, 1.0, 2.0, 6.0]]
     )
-    var b = matrix<Float64>(
-        [[ 1.0, 1.0, 1.0, 1.0]]
+    var b = vector<Float64>(
+        [1.0, 1.0, 1.0, 1.0]
     )
     var a = choFactor(a0)
     var x = choSolve(a, b)
-    var ax = a0 * x.transpose()
-    assertApproxEqual(ax, b.transpose(), atol:1e-6)
+    var ax = a0 * x
+    assertApproxEqual(ax, b, atol:1e-6)
 }

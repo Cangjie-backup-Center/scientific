@@ -1,18 +1,60 @@
 package linear
 
+/* Solve a system of linear equations for general matrix. */
+foreign func LAPACKE_dgesv(
+    matrix_layout: IntNative,  // row or column major
+    n: IntNative,              // size of A
+    nrhs: IntNative,           // number of right-hand sides
+    a: CPointer<Float64>,      // matrix A
+    lda: IntNative,            // leading dimension of A
+    ipiv: CPointer<Int64>,     // pivot indices (output)
+    b: CPointer<Float64>,      // right side B
+    ldb: IntNative             // leading dimension of B
+): Int64
 
+public func solve(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
+    if (!a.isSquare() || a.getRows() != b.getRows()) {
+        throw IllegalArgumentException("solve: dimension mismatch")
+    }
+
+    let n: Int64 = a.getRows()
+    let nhrs: Int64 = b.getRows()
+    let ipiv = zeros<Int64>(n)
+    let acopy = a.copy()
+    let bcopy = b.copy()
+    let info = unsafe { LAPACKE_dgesv(LAPACK_COL_MAJOR, IntNative(n), IntNative(nhrs),
+                        acopy.ptr, IntNative(n), ipiv.ptr, bcopy.ptr, IntNative(n)) }
+    return bcopy
+}
+
+public func solve(a: Matrix<Float64>, b: Vector<Float64>): Vector<Float64> {
+    return solve(a, b.toMatrix()).toVector()
+}
+
+/* Solve a system of linear equations with triangular matrix. */
 foreign func LAPACKE_dtrtrs(
-    matrix_layout: IntNative, uplo: UInt8, trans: UInt8, diag: UInt8, 
-    n: IntNative, nrhs: IntNative, a: CPointer<Float64>, lda: IntNative,
-    b: CPointer<Float64>, ldb: IntNative): Int64
-
+    matrix_layout: IntNative,  // row or column layout
+    uplo: UInt8,               // upper or lower triangular
+    trans: UInt8,              // whether to take transpose (hermitian transpose)
+    diag: UInt8,               // whether diagonal is unit
+    n: IntNative,              // size of A
+    nrhs: IntNative,           // number of right-hand sides
+    a: CPointer<Float64>,      // matrix A
+    lda: IntNative,            // leading dimension of A
+    b: CPointer<Float64>,      // matrix B
+    ldb: IntNative             // leading dimension of B
+): Int64
 
 public func solveTriangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool): Matrix<Float64> {
+    if (!a.isSquare() || a.getRows() != b.getRows()) {
+        throw IllegalArgumentException("solve: dimension mismatch")
+    }
+
     let LAPACK_COL_MAJOR: Int64 = 102
-    let N: Int64 = a.getCols()
+    let N: Int64 = a.getRows()
     let lda = N
     let ldb = N
-    let nrhs: Int64 = b.getRows()
+    let nrhs: Int64 = b.getCols()
     var uplo: Char = 'U'
     if (lower) {
         uplo = 'L'
@@ -33,23 +75,107 @@ public func solveTriangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool)
     return bcopy
 }
 
-public func testSolveTriangular() {
-    print("    - testSolveTriangular\n")
-    var a = matrix<Float64>(
-        [[3.0, 0.0, 0.0, 0.0],
-         [2.0, 1.0, 0.0, 0.0],
-         [1.0, 0.0, 1.0, 0.0],
-         [1.0, 1.0, 1.0, 1.0]]
+public func solveTriangular(a: Matrix<Float64>, b: Vector<Float64>, lower: Bool): Vector<Float64> {
+    return solveTriangular(a, b.toMatrix(), lower).toVector()
+}
+
+/* Solve system of linear equations with banded matrix. */
+foreign func LAPACKE_dgbsv(
+    matrix_layout: IntNative,  // row or column major
+    n: IntNative,              // size of A
+    kl: IntNative,             // number of subdiagonals
+    ku: IntNative,             // number of superdiagonals
+    nrhs: IntNative,           // number of right-hand sides
+    ab: CPointer<Float64>,     // matrix A (band storage)
+    ldab: IntNative,           // leading dimension of A (band storage)
+    ipiv: CPointer<Int64>,     // pivot indices (output)
+    b: CPointer<Float64>,      // right-side B (overwritten)
+    ldb: IntNative             // leading dimension of B
+): Int64
+
+public func solveBanded(kl: Int64, ku: Int64, A: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
+    if (!A.isSquare() || A.getRows() != b.getRows()) {
+        throw IllegalArgumentException("solve: dimension mismatch")
+    }
+
+    let LAPACK_COL_MAJOR: Int64 = 102
+    let N: Int64 = A.getRows()
+    let nrhs: Int64 = b.getCols()
+    let ldA: Int64 = 2 * kl + ku + 1
+    let ldb = N
+    var ipiv = zeros<Int64>(N)
+    let Acopy = A.copy()
+    let bcopy = b.copy()
+    let info = unsafe { LAPACKE_dgbsv(IntNative(LAPACK_COL_MAJOR), IntNative(N), 
+                        IntNative(kl), IntNative(ku), IntNative(nrhs), Acopy.ptr, 
+                        IntNative(ldA), ipiv.ptr, bcopy.ptr, IntNative(ldb)) }
+    return bcopy
+}
+
+public func solveBanded(kl: Int64, ku: Int64, A: Matrix<Float64>, b: Vector<Float64>): Vector<Float64> {
+    return solveBanded(kl, ku, A, b.toMatrix()).toVector()
+}
+
+public func testDgesv() {
+    print("    - testDgesv\n")
+    let LAPACK_COL_MAJOR: Int64 = 102
+    let N: Int64 = 3
+    let lda = N
+    let ldb = N
+    let nrhs: Int64 = 1
+    var A = matrix<Float64>(
+        [[1.0, 2.0, 3.0],
+         [4.0, 5.0, 6.0],
+         [7.0, 8.0, 0.0]]
     )
-    var b = matrix<Float64>(
-        [[4.0, 2.0, 4.0, 2.0]]
+    var B = vector<Float64>(
+        [6.0, 15.0, 15.0]
     )
-    var lower: Bool = true
-    let x = solveTriangular(a, b, lower)
-    let expected_x = matrix<Float64>(
-        [[1.333333, -0.666667, 2.666667, -1.333333]]
+    var ipiv = zeros<Int64>(N)
+    let info = unsafe { LAPACKE_dgesv(IntNative(LAPACK_COL_MAJOR), IntNative(N), IntNative(nrhs),
+                        A.ptr, IntNative(lda), ipiv.ptr, B.ptr, IntNative(ldb)) }
+    assertEqual(info, 0)
+    
+    var expected = vector<Float64>(
+        [1.0, 1.0, 1.0]
     )
-    assertApproxEqual(x, expected_x, atol:1e-6)
+    assertApproxEqual(B, expected)
+}
+
+public func testDgbsv() {
+    print("    - testDgbsv\n")
+    let LAPACK_COL_MAJOR: Int64 = 102
+    var A = matrix<Float64>(
+        [[5.0, 2.0, -1.0, 0.0, 0.0],
+         [1.0, 4.0, 2.0, -1.0, 0.0],
+         [0.0, 1.0, 3.0, 2.0, -1.0],
+         [0.0, 0.0, 1.0, 2.0, 2.0],
+         [0.0, 0.0, 0.0, 1.0, 1.0]]
+    )
+
+    var AB = matrix<Float64>(
+        [[0.0, 0.0, 0.0, 0.0, 0.0],
+         [0.0, 0.0, -1.0, -1.0, -1.0],
+         [0.0, 2.0, 2.0, 2.0, 2.0],
+         [5.0, 4.0, 3.0, 2.0, 1.0],
+         [1.0, 1.0, 1.0, 1.0, 0.0]]
+    )
+    var B = matrix<Float64>(
+        [[0.0, 1.0, 2.0, 2.0, 3.0]]
+    )
+    
+    let kl: Int64 = 1
+    let ku: Int64 = 2
+    let N: Int64 = 5
+    var ipiv = zeros<Int64>(N)
+    let nrhs: Int64 = 1
+    let ldab: Int64 = 2 * kl + ku + 1
+    let ldb = N
+    let info = unsafe{ LAPACKE_dgbsv(IntNative(LAPACK_COL_MAJOR), IntNative(N), 
+                        IntNative(kl), IntNative(ku), IntNative(nrhs), AB.ptr, 
+                        IntNative(ldab), ipiv.ptr, B.ptr, IntNative(ldb)) }
+    
+    assertEqual(info, 0)
 }
 
 public func testDtrtrs() {
@@ -80,4 +206,60 @@ public func testDtrtrs() {
                         IntNative(nrhs), a.ptr, 
                         IntNative(lda), b.ptr, IntNative(ldb)) }
     assertEqual(info, 0)
+}
+
+public func testSolve() {
+    print("    - testSolve\n")
+    
+    var A = matrix<Float64>(
+        [[1.0, 2.0, 3.0],
+         [4.0, 5.0, 6.0],
+         [7.0, 8.0, 0.0]]
+    )
+    var b = vector<Float64>(
+        [6.0, 15.0, 15.0]
+    )
+    var x = solve(A, b)
+    var expected = vector<Float64>(
+        [1.0, 1.0, 1.0]
+    )
+    assertApproxEqual(x, expected)
+}
+
+public func testSolveBanded() {
+    print("    - testSolveBanded\n")
+    var A = matrix<Float64>(
+        [[0.0, 0.0, 0.0, 0.0, 0.0],
+         [0.0, 0.0, -1.0, -1.0, -1.0],
+         [0.0, 2.0, 2.0, 2.0, 2.0],
+         [5.0, 4.0, 3.0, 2.0, 1.0],
+         [1.0, 1.0, 1.0, 1.0, 0.0]]
+    )
+    var b = vector<Float64>(
+        [0.0, 1.0, 2.0, 2.0, 3.0]
+    )
+    let x = solveBanded(1, 2, A, b)
+    let expected_x = vector<Float64>(
+        [-2.372881, 3.932203, -4.000000, 4.355932, -1.355932]
+    )
+    assertApproxEqual(x, expected_x, atol:1e-6)
+}
+
+public func testSolveTriangular() {
+    print("    - testSolveTriangular\n")
+    var a = matrix<Float64>(
+        [[3.0, 0.0, 0.0, 0.0],
+         [2.0, 1.0, 0.0, 0.0],
+         [1.0, 0.0, 1.0, 0.0],
+         [1.0, 1.0, 1.0, 1.0]]
+    )
+    var b = vector<Float64>(
+        [4.0, 2.0, 4.0, 2.0]
+    )
+    var lower: Bool = true
+    let x = solveTriangular(a, b, lower)
+    let expected_x = vector<Float64>(
+        [1.333333, -0.666667, 2.666667, -1.333333]
+    )
+    assertApproxEqual(x, expected_x, atol:1e-6)
 }

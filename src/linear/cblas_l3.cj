@@ -82,6 +82,10 @@ foreign func cblas_cgemm(
 ): Unit
 
 public func cj_dgemm(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
+    if (a.getCols() != b.getRows()) {
+        throw IllegalArgumentException("Matrix multiply: dimension mismatch")
+    }
+
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
     let transb: Int64 = 111
@@ -100,6 +104,10 @@ public func cj_dgemm(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
 }
 
 public func cj_sgemm(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
+    if (a.getCols() != b.getRows()) {
+        throw IllegalArgumentException("Matrix multiply: dimension mismatch")
+    }
+
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
     let transb: Int64 = 111
@@ -118,6 +126,10 @@ public func cj_sgemm(a: Matrix<Float32>, b: Matrix<Float32>): Matrix<Float32> {
 }
 
 public func cj_zgemm(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex64> {
+    if (a.getCols() != b.getRows()) {
+        throw IllegalArgumentException("Matrix multiply: dimension mismatch")
+    }
+
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
     let transb: Int64 = 111
@@ -140,6 +152,10 @@ public func cj_zgemm(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex
 }
 
 public func cj_cgemm(a: Matrix<Complex32>, b: Matrix<Complex32>): Matrix<Complex32> {
+    if (a.getCols() != b.getRows()) {
+        throw IllegalArgumentException("Matrix multiply: dimension mismatch")
+    }
+
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
     let transb: Int64 = 111
