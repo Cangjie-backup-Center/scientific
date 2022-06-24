@@ -11,8 +11,6 @@ matrices.
 
    tensor
    linalg
-   linpack
-   lapack
    benchmarks
 
 Coverage
@@ -78,7 +76,7 @@ Python Function        Link
 inv                    :ref:`inv <inv>`
 solve                  :ref:`solve <solve>`
 solve_banded           :ref:`solveBanded <solveBanded>`
-solveh_banded          :ref:`dpbsl <dpbsl>`
+solveh_banded          :ref:`solveHBanded <solveHBanded>`
 solve_circulant
 solve_triangular       :ref:`solveTriangular <solveTriangular>`
 solve_toeplitz

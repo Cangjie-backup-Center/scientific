@@ -47,6 +47,7 @@ Method                           Description
 inv_ (A)                         Inverse
 solve_ (A, b)                    Solve equation for general matrix
 solveBanded_ (kl, ku, ab, b)     Solve equation for banded matrix
+solveHBanded_ (AB, b[, lower])   Solve equation for symmetric banded matrix
 solveTriangular_ (A, b, lower)   Solve equation for triangular matrix
 det_ (A)                         Determinant
 norm_ (A, norm)                  Norm of a matrix
@@ -456,6 +457,17 @@ Description
     :return: Matrix<Float64>
 
     Solve the equation :math:`Ax=b`, where :math:`A` is a banded matrix.
+
+.. _solveHBanded:
+
+.. function:: solveHBanded(AB, b[, lower])
+
+    :param AB: Matrix<Float64>
+    :param b: Matrix<Float64>
+    :param lower: Bool
+    :return: Matrix<Float64>
+
+    Solve the equation :math:`Ax=b`, where :math:`A` is a symmetric banded matrix.
 
 .. _solveTriangular:
 

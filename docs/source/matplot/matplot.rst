@@ -6,7 +6,7 @@ around `matplot++ library <https://alandefreitas.github.io/matplotplusplus/>`_,
 which is itself a wrapper of matplotlib in Python.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: Contents:
 
    line plot
@@ -63,62 +63,62 @@ of examples in the matplot++ library, categorized by plot types.
 Line Plots (11/11)
 ******************
 
-================= ====== ========================
-Plot Type         72/72  Link
-================= ====== ========================
-Line Plot         12/12  :doc:`line plot`
-Line Plot 3D      10/10  :doc:`line plot 3d`
-Stairs            10/10  :doc:`stairs`
-Error Bars        10/10  :doc:`errorbars`
-Area              4/4    :doc:`area`
-Loglog Plot       9/9    :doc:`loglog`
-Semilogx Plot     1/1    :doc:`semilog`
-Semilogy Plot     1/1    :doc:`semilog`
-Function Plot     6/6    :doc:`function plot`
-Function Plot 3D  5/5    :doc:`function plot 3d`
-Implicit function 4/4    :doc:`implicit function`
-================= ====== ========================
+================= ========= ====== ========================
+Plot Type         Method    72/72  Link                    
+================= ========= ====== ========================
+Line Plot         plot      12/12  :doc:`line plot`        
+Line Plot 3D      plot3     10/10  :doc:`line plot 3d`     
+Stairs            stairs    10/10  :doc:`stairs`           
+Error Bars        errorbar  10/10  :doc:`errorbars`        
+Area              area      4/4    :doc:`area`             
+Loglog Plot       loglog    9/9    :doc:`loglog`           
+Semilogx Plot     semilogx  1/1    :doc:`semilog`          
+Semilogy Plot     semilogy  1/1    :doc:`semilog`          
+Function Plot     fplot     6/6    :doc:`function plot`    
+Function Plot 3D  fplot3    5/5    :doc:`function plot 3d` 
+Implicit function fimplicit 4/4    :doc:`implicit function`
+================= ========= ====== ========================
 
 Data Distribution (10/10)
 *************************
 
-==================== ===== ============
-Plot Type            30/64 Link
-==================== ===== ============
-Histogram            3/15  :doc:`hist`
-Boxplot              3/3   :doc:`box plot`
-Scatter Plot         8/8   :doc:`scatter plot`
-Scatter Plot 3D      2/7   :doc:`scatter plot 3d`
-Binned Scatter Plots 2/7   :doc:`binned scatter`
-Plot Matrix          1/4   :doc:`plotmatrix`
-Parallel Coordinates 2/3   :doc:`parallelplot`
-Pie Chart            6/6   :doc:`pie`
-Heatmap              2/7   :doc:`heatmap`
-Word Cloud           1/4   :doc:`wordcloud`
-==================== ===== ============
+==================== ============ ===== ============
+Plot Type            Method       30/64 Link
+==================== ============ ===== ============
+Histogram            hist         3/15  :doc:`hist`
+Boxplot              boxplot      3/3   :doc:`box plot`
+Scatter Plot         scatter      8/8   :doc:`scatter plot`
+Scatter Plot 3D      scatter3     2/7   :doc:`scatter plot 3d`
+Binned Scatter Plots binscatter   2/7   :doc:`binned scatter`
+Plot Matrix          plotmatrix   1/4   :doc:`plotmatrix`
+Parallel Coordinates parallelplot 2/3   :doc:`parallelplot`
+Pie Chart            pie          6/6   :doc:`pie`
+Heatmap              heatmap      2/7   :doc:`heatmap`
+Word Cloud           wordcloud    1/4   :doc:`wordcloud`
+==================== ============ ===== ============
 
 Discrete Data (3/4)
 *******************
 
-================ ====== ============
-Plot Type        23/37  Link
-================ ====== ============
-Bar Plot         /13
-Pareto Chart     3/4    :doc:`pareto`
-Stem Plot        9/9    :doc:`stem`
-Stem Plot 3D     11/11  :doc:`stem 3d`
-================ ====== ============
+================ ========== ====== ============
+Plot Type        Method     23/37  Link
+================ ========== ====== ============
+Bar Plot         bar        /13
+Pareto Chart     pareto     3/4    :doc:`pareto`
+Stem Plot        stem       9/9    :doc:`stem`
+Stem Plot 3D     stem3      11/11  :doc:`stem 3d`
+================ ========== ====== ============
 
 Contour Plots (3/3)
 *******************
 
-================ ====== ============
-Type             25/25  Link
-================ ====== ============
-Contour          8/8    :doc:`contour`
-Filled Contour   6/6    :doc:`filled contour`
-Function Contour 11/11  :doc:`function contour`
-================ ====== ============
+================ ========= ====== ============
+Type             Method    25/25  Link
+================ ========= ====== ============
+Contour          contour   8/8    :doc:`contour`
+Filled Contour   contourf  6/6    :doc:`filled contour`
+Function Contour fcontour  11/11  :doc:`function contour`
+================ ========= ====== ============
 
 Geography (/4)
 **************
@@ -146,13 +146,13 @@ Graph            /6
 Images (1/3)
 ************
 
-================ ====== ==========
-Type             4/20   Link
-================ ====== ==========
-Image Show       4/11   :doc:`imshow`
-Image Matrix     /3
-Scaled Image     /6
-================ ====== ==========
+================ ========= ====== ==========
+Type             Method    4/20   Link
+================ ========= ====== ==========
+Image Show       imshow    4/11   :doc:`imshow`
+Image Matrix               /3
+Scaled Image               /6
+================ ========= ====== ==========
 
 Polar Plots (/5)
 ****************
@@ -170,20 +170,20 @@ PlotScatter      /6
 Surfaces (10/10)
 ****************
 
-==================== ====== ==========
-Type                 43/43  Link
-==================== ====== ==========
-Surface              6/7    :doc:`surface`
-Surface with Contour 4/4    :doc:`surface contour`
-Mesh                 4/4    :doc:`mesh`
-Mesh with Contour    3/3    :doc:`mesh contour`
-Mesh with Curtain    3/3    :doc:`mesh curtain`
-Function Surface     8/8    :doc:`function surface`
-Function Mesh        4/4    :doc:`function mesh`
-Waterfall            3/3    :doc:`waterfall`
-Fence                3/3    :doc:`fence`
-Ribbon               4/4    :doc:`ribbon`
-==================== ====== ==========
+==================== ========= ====== ==========
+Type                 Method    43/43  Link
+==================== ========= ====== ==========
+Surface              surf      6/7    :doc:`surface`
+Surface with Contour surfc     4/4    :doc:`surface contour`
+Mesh                 mesh      4/4    :doc:`mesh`
+Mesh with Contour    meshc     3/3    :doc:`mesh contour`
+Mesh with Curtain    meshz     3/3    :doc:`mesh curtain`
+Function Surface     fsurf     8/8    :doc:`function surface`
+Function Mesh        fmesh     4/4    :doc:`function mesh`
+Waterfall            waterfall 3/3    :doc:`waterfall`
+Fence                fence     3/3    :doc:`fence`
+Ribbon               ribbon    4/4    :doc:`ribbon`
+==================== ========= ====== ==========
 
 Vector Fields (/3)
 ******************
