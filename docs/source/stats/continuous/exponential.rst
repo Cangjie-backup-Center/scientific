@@ -20,4 +20,4 @@ The cumulative distribution function is:
 
 The following plot shows the pdf.
 
-.. image:: ../../../../tests/imgs/stats/continuous/expon/exponpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/expon/exponpdf.png

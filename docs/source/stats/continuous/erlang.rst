@@ -18,4 +18,4 @@ exponential distribution with parameter :math:`\beta`.
 
 The following plot shows the pdf.
 
-.. image:: ../../../../tests/imgs/stats/continuous/erlang/erlangpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/erlang/erlangpdf.png

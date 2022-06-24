@@ -18,6 +18,6 @@ The cumulative distribution function is:
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/alpha/alphapdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/alpha/alphapdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/alpha/alphacdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/alpha/alphacdf.png

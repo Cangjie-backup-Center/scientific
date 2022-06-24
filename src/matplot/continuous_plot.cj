@@ -27,7 +27,7 @@ public func alphaPlot() {
     xlabel("x")
     ylabel("f(x,a)")
     legend(true)
-    save("./tests/imgs/stats/continuous/alpha/alphapdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/alpha/alphapdf.png", "png")
     clear()
 
     fplot({x => alphaCDF(x, 1.0)}, 0.01, 3.0).display_name("a = 1.0")
@@ -39,7 +39,7 @@ public func alphaPlot() {
     xlabel("x")
     ylabel("F(x,a)")
     legend(true)
-    save("./tests/imgs/stats/continuous/alpha/alphacdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/alpha/alphacdf.png", "png")
     clear()
 }
 
@@ -48,14 +48,14 @@ public func anglitPlot() {
     title("Anglit PDF plot")
     xlabel("x")
     ylabel("f(x)")
-    save("./tests/imgs/stats/continuous/anglit/anglitpdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/anglit/anglitpdf.png", "png")
     clear()
 
     fplot({x => anglitCDF(x)}, -PI64/4.0, PI64/4.0)
     title("Anglit CDF plot")
     xlabel("x")
     ylabel("F(x)")
-    save("./tests/imgs/stats/continuous/anglit/anglitcdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/anglit/anglitcdf.png", "png")
     clear()
 }
 
@@ -64,14 +64,14 @@ public func arcsinePlot() {
     title("Arcsine PDF plot")
     xlabel("x")
     ylabel("f(x)")
-    save("./tests/imgs/stats/continuous/arcsine/arcsinepdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/arcsine/arcsinepdf.png", "png")
     clear()
 
     fplot({x => arcsineCDF(x)}, 0.01, 0.99)
     title("Arcsine CDF plot")
     xlabel("x")
     ylabel("F(x)")
-    save("./tests/imgs/stats/continuous/arcsine/arcsinecdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/arcsine/arcsinecdf.png", "png")
     clear()
 }
 
@@ -85,7 +85,7 @@ public func argusPlot() {
     xlabel("x")
     ylabel("f(x,k)")
     legend(true)
-    save("./tests/imgs/stats/continuous/argus/arguspdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/argus/arguspdf.png", "png")
     clear()
 
     fplot({x => argusCDF(x, 1.0)}, 0.01, 0.99).display_name("k = 1.0")
@@ -97,7 +97,7 @@ public func argusPlot() {
     xlabel("x")
     ylabel("F(x,k)")
     legend(true)
-    save("./tests/imgs/stats/continuous/argus/arguscdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/argus/arguscdf.png", "png")
     clear()
 }
 
@@ -113,7 +113,7 @@ public func betaPlot() {
     xlabel("x")
     ylabel("f(x,a,b)")
     legend(true)
-    save("./tests/imgs/stats/continuous/beta/betapdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/beta/betapdf.png", "png")
     clear()
 }
 
@@ -127,7 +127,7 @@ public func betaprimePlot() {
     xlabel("x")
     ylabel("f(x,a,b)")
     legend(true)
-    save("./tests/imgs/stats/continuous/betaprime/betaprimepdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/betaprime/betaprimepdf.png", "png")
     clear()
 }
 
@@ -141,7 +141,7 @@ public func bradfordPlot() {
     xlabel("x")
     ylabel("f(x,c)")
     legend(true)
-    save("./tests/imgs/stats/continuous/bradford/bradfordpdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/bradford/bradfordpdf.png", "png")
     clear()
 
     fplot({x => bradfordCDF(x, 1.0)}, 0.01, 0.99).display_name("c = 1.0")
@@ -153,7 +153,7 @@ public func bradfordPlot() {
     xlabel("x")
     ylabel("F(x,c)")
     legend(true)
-    save("./tests/imgs/stats/continuous/bradford/bradfordcdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/bradford/bradfordcdf.png", "png")
     clear()
 }
 
@@ -167,7 +167,7 @@ public func burrPlot() {
     xlabel("x")
     ylabel("f(x,c,d)")
     legend(true)
-    save("./tests/imgs/stats/continuous/burr/burrpdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/burr/burrpdf.png", "png")
     clear()
 
     fplot({x => burrCDF(x, 1.0, 1.0)}, 0.01, 5.0).display_name("c = 1.0, d = 1.0")
@@ -179,7 +179,7 @@ public func burrPlot() {
     xlabel("x")
     ylabel("F(x,c,d)")
     legend(true)
-    save("./tests/imgs/stats/continuous/burr/burrcdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/burr/burrcdf.png", "png")
     clear()
 }
 
@@ -193,7 +193,7 @@ public func burr12Plot() {
     xlabel("x")
     ylabel("f(x,c,d)")
     legend(true)
-    save("./tests/imgs/stats/continuous/burr12/burr12pdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/burr12/burr12pdf.png", "png")
     clear()
 
     fplot({x => burr12CDF(x, 1.0, 1.0)}, 0.01, 5.0).display_name("c = 1.0, d = 1.0")
@@ -205,7 +205,7 @@ public func burr12Plot() {
     xlabel("x")
     ylabel("F(x,c,d)")
     legend(true)
-    save("./tests/imgs/stats/continuous/burr12/burr12cdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/burr12/burr12cdf.png", "png")
     clear()
 }
 
@@ -214,14 +214,14 @@ public func cauchyPlot() {
     title("Cauchy PDF plot")
     xlabel("x")
     ylabel("f(x)")
-    save("./tests/imgs/stats/continuous/cauchy/cauchypdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/cauchy/cauchypdf.png", "png")
     clear()
 
     fplot({x => cauchyCDF(x, 0.0, 1.0)}, -5.0, 5.0)
     title("Cauchy CDF plot")
     xlabel("x")
     ylabel("F(x)")
-    save("./tests/imgs/stats/continuous/cauchy/cauchycdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/cauchy/cauchycdf.png", "png")
     clear()
 }
 
@@ -234,7 +234,7 @@ public func chiPlot() {
     title("Chi PDF plot")
     xlabel("x")
     ylabel("f(x,k)")
-    save("./tests/imgs/stats/continuous/chi/chipdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/chi/chipdf.png", "png")
     clear()
 }
 
@@ -247,7 +247,7 @@ public func chisqPlot() {
     title("Chi-square PDF plot")
     xlabel("x")
     ylabel("f(x,k)")
-    save("./tests/imgs/stats/continuous/chisq/chisqpdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/chisq/chisqpdf.png", "png")
     clear()
 }
 
@@ -256,7 +256,7 @@ public func cosinePlot() {
     title("Cosine PDF plot")
     xlabel("x")
     ylabel("f(x)")
-    save("./tests/imgs/stats/continuous/cosine/cosinepdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/cosine/cosinepdf.png", "png")
     clear()
 }
 
@@ -269,7 +269,7 @@ public func crystalballPlot() {
     xlabel("x")
     ylabel("f(x,b,m)")
     legend(true)
-    save("./tests/imgs/stats/continuous/crystalball/crystalballpdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/crystalball/crystalballpdf.png", "png")
     clear()
 }
 
@@ -282,7 +282,7 @@ public func dgammaPlot() {
     title("Double Gamma PDF plot")
     xlabel("x")
     ylabel("f(x,a)")
-    save("./tests/imgs/stats/continuous/dgamma/dgammapdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/dgamma/dgammapdf.png", "png")
     clear()
 }
 
@@ -295,7 +295,7 @@ public func dweibullPlot() {
     title("Double Weibull PDF plot")
     xlabel("x")
     ylabel("f(x,c)")
-    save("./tests/imgs/stats/continuous/dweibull/dweibullpdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/dweibull/dweibullpdf.png", "png")
     clear()
 }
 
@@ -309,7 +309,7 @@ public func erlangPlot() {
     xlabel("x")
     ylabel("f(x,m,b)")
     legend(true)
-    save("./tests/imgs/stats/continuous/erlang/erlangpdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/erlang/erlangpdf.png", "png")
     clear()
 }
 
@@ -318,9 +318,37 @@ public func exponPlot() {
     title("Exponential PDF plot")
     xlabel("x")
     ylabel("f(x)")
-    save("./tests/imgs/stats/continuous/expon/exponpdf.svg", "svg")
+    save("./tests/imgs/stats/continuous/expon/exponpdf.png", "png")
     clear()
 }
+
+
+public func exponnormPlot() {
+    fplot({x => exponnormPDF(x, 0.5)}, -2.0, 8.0).display_name("k = 0.5")
+    hold(true)
+    fplot({x => exponnormPDF(x, 1.0)}, -2.0, 8.0).display_name("k = 1.0")
+    fplot({x => exponnormPDF(x, 3.0)}, -2.0, 8.0).display_name("k = 3.0")
+    hold(false)
+    title("Exponnorm PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/exponnorm/exponnormpdf.png", "png")
+    clear()
+
+    fplot({x => exponnormCDF(x, 0.5)}, -2.0, 8.0).display_name("k = 0.5")
+    hold(true)
+    fplot({x => exponnormCDF(x, 1.0)}, -2.0, 8.0).display_name("k = 1.0")
+    fplot({x => exponnormCDF(x, 3.0)}, -2.0, 8.0).display_name("k = 3.0")
+    hold(false)
+    title("Exponnorm CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/exponnorm/exponnormcdf.png", "png")
+    clear()
+}
+
 
 public func exponweibPlot() {
     fplot({x => exponweibPDF(x, 0.5, 2.0)}, 0.01, 3.0).display_name("a = 0.5")
@@ -832,15 +860,16 @@ public func continuousPlot() {
     // bradfordPlot()
     // burrPlot()
     // burr12Plot()
-    cauchyPlot()
-    chiPlot()
-    chisqPlot()
-    cosinePlot()
-    crystalballPlot()
-    dgammaPlot()
-    dweibullPlot()
-    erlangPlot()
-    exponPlot()
+    // cauchyPlot()
+    // chiPlot()
+    // chisqPlot()
+    // cosinePlot()
+    // crystalballPlot()
+    // dgammaPlot()
+    // dweibullPlot()
+    // erlangPlot()
+    // exponPlot()
+    // exponnormPlot()
     // exponweibPlot()
     // exponpowPlot()
     // fPlot()

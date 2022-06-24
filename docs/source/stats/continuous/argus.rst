@@ -23,6 +23,6 @@ The cumulative density function is:
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/argus/arguspdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/argus/arguspdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/argus/arguscdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/argus/arguscdf.png

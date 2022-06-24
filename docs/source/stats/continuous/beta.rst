@@ -13,4 +13,4 @@ is the gamma function.
 
 The following plot shows the pdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/beta/betapdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/beta/betapdf.png

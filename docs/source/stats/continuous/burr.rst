@@ -18,7 +18,7 @@ The cumulative distribution function is:
 
 The following plots shows the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/burr/burrpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/burr/burrpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/burr/burrcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/burr/burrcdf.png
 

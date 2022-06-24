@@ -17,6 +17,6 @@ The cumulative distribution function is:
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/anglit/anglitpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/anglit/anglitpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/anglit/anglitcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/anglit/anglitcdf.png
