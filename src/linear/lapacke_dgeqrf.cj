@@ -27,7 +27,7 @@ foreign func LAPACKE_dormqr(
     ldc: IntNative             // leading dimension of C
 ): Int64
 
-public func cj_dgeqrf2(a: Matrix<Float64>): Vector<Float64> {
+public func cj_dgeqrf(a: Matrix<Float64>): Vector<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
     let m = a.getRows()
     let n = a.getCols() 
@@ -40,7 +40,7 @@ public func cj_dgeqrf2(a: Matrix<Float64>): Vector<Float64> {
     return tau      
 }
 
-public func cj_dormqr2(a: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64> {
+public func cj_dormqr(a: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
     let side: Char = 'l'
     let trans: Char = 'n'
@@ -59,21 +59,39 @@ public func cj_dormqr2(a: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64
     return c
 }
 
+public func cj_dormqr_c(a: Matrix<Float64>, c: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64> {
+    let LAPACK_COL_MAJOR: Int64 = 102
+    let side: Char = 'l'
+    let trans: Char = 'n'
+    let cside: UInt32 = ord(side)
+    let ctrans: UInt32 = ord(trans)
+    let m = a.getRows()
+    let n = a.getCols()
+    let lda: Int64 = m
+    let k: Int64 = m
+    let ldc: Int64 = m
+    let info = unsafe {
+        LAPACKE_dormqr(IntNative(LAPACK_COL_MAJOR), UInt8(cside), UInt8(ctrans), IntNative(m), 
+            IntNative(n), IntNative(k), a.ptr, IntNative(lda), tau.ptr, c.ptr, IntNative(ldc))
+    }
+    return c
+}
+
 public func qr(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     let m = a.getRows()
     let n = a.getCols()
 
     let acopy = a.copy()
-    let tau = cj_dgeqrf2(acopy)
-    var c = cj_dormqr2(acopy, tau)
+    let tau = cj_dgeqrf(acopy)
+    var res = cj_dormqr(acopy, tau)
 
     // change size of c to m * min(m, n)
-    var q = c
+    var q = res
     if (n != min(m, n)) {
         q = empty<Float64>(m, min(m, n))
         for (i in 0..m) {
             for (j in 0..min(m, n)) {
-                q[i,j] = c[i,j]
+                q[i,j] = res[i,j]
             }
         }
     }
@@ -92,6 +110,28 @@ public func qr(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     return (q, r)
 }
 
+public func qrMultiply(a: Matrix<Float64>, c: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
+    let m = a.getRows()
+    let n = a.getCols()
+
+    let acopy = a.copy()
+    let tau = cj_dgeqrf(acopy)
+    var qc = cj_dormqr_c(acopy, c, tau)
+
+    // change the lower to zero to show R
+    let r = empty<Float64>(min(m, n), n)
+    for (i in 0..min(m, n)) {
+        for (j in 0..n) {
+            if (i > j) {
+                r[i,j] = 0.0
+            } else {
+                r[i,j] = acopy[i,j]
+            }
+        }
+    }
+    return (qc, r)
+}
+
 public func testDgeqrf() {
     print("    - testDgeqrf\n")
 
@@ -104,7 +144,7 @@ public func testDgeqrf() {
     let m = a.getRows()
     let n = a.getCols() 
 
-    var info = cj_dgeqrf2(a)
+    var info = cj_dgeqrf(a)
 
     var expected_factor = matrix<Float64>(
         [[-2.000000, -1.000000, -2.000000],
@@ -234,9 +274,34 @@ public func testQr3() {
     assertApproxEqual(q * r, a, atol:1e-6)
 }
 
+public func testQrMultiply() {
+    var a = matrix<Float64>(
+        [[1.0, 3.0, 3.0],
+         [2.0, 3.0, 2.0],
+         [2.0, 3.0, 3.0],
+         [1.0, 3.0, 2.0]]
+    )
+
+    let (qc, r) = qrMultiply(a, 2.0 * eye(4, 3))
+    var expected_qc = matrix<Float64>(
+        [[-0.632456, 1.264911, -1.000000],
+         [-1.264911, -0.632456, 1.000000],
+         [-1.264911, -0.632456, -1.000000],
+         [-0.632456, 1.264911, 1.000000]]
+    )
+    var expected_r = matrix<Float64>(
+        [[-3.162278, -5.692100, -4.743416],
+         [0.000000, 1.897367, 1.581139],
+         [0.000000, 0.000000, -1.000000]]
+    )
+    assertApproxEqual(qc, expected_qc, atol:1e-6)
+    assertApproxEqual(r, expected_r, atol:1e-6)
+}
+
 public func testQr() {
     print("    - testQr\n")
     testQr1()
     testQr2()
     testQr3()
+    testQrMultiply()
 }
