@@ -596,9 +596,37 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Write i'th row of a matrix.
      */
     public operator func [](i: Int64, value!: Vector<T>): Unit {
+        if (value.size() != this.getCols()) {
+            throw IllegalArgumentException("dimension mismatch")
+        }
         if (0 <= i && i < this.getRows()) {
             for (j in 0..this.getCols()) {
                 this[i,j] = value[j]
+            }
+        } else {
+            throw IllegalArgumentException("Index out of range")
+        }
+    }
+
+    public func getCol(i: Int64): Vector<T> {
+        if (0 <= i && i < this.getCols()) {
+            var res = Vector<T>(this.getRows())
+            for (j in 0..this.getRows()) {
+                res[j] = this[j,i]
+            }
+            return res
+        } else {
+            throw IllegalArgumentException("Index out of range")
+        }
+    }
+
+    public func setCol(i: Int64, value: Vector<T>): Unit {
+        if (value.size() != this.getRows()) {
+            throw IllegalArgumentException("dimension mismatch")
+        }
+        if (0 <= i && i < this.getCols()) {
+            for (j in 0..this.getRows()) {
+                this[j,i] = value[j]
             }
         } else {
             throw IllegalArgumentException("Index out of range")

@@ -425,6 +425,9 @@ public func testOrth() {
 public func testNullspace1() {
     var A = matrix<Float64>([[1.0, 1.0], [1.0, 1.0]])
     var ns = nullSpace(A)
+    if (ns[0,0] < 0.0) {
+        ns = -1.0 * ns   // remove sign ambiguity
+    }
     var expected_ns = matrix<Float64>([[0.707107], [-0.707107]])
     assertApproxEqual(ns, expected_ns, atol:1e-6)
 }
@@ -435,11 +438,16 @@ public func testNullspace2() {
          [1.0, 2.0, 3.0, 4.0]]
     )
     var ns = nullSpace(A)
+    for (i in 0..ns.getCols()) {
+        if (ns[0,i] < 0.0) {
+            ns.setCol(i, -1.0 * ns.getCol(i))
+        }
+    }
     var expected_ns = matrix<Float64>(
-        [[-0.486665, -0.611775],
-         [-0.279469,  0.767179],
-         [ 0.766134, -0.155404],
-         [-0.313200, -0.114093]]
+        [[ 0.486665,  0.611775],
+         [ 0.279469, -0.767179],
+         [-0.766134,  0.155404],
+         [ 0.313200,  0.114093]]
     )
     assertApproxEqual(ns, expected_ns, atol:1e-6)
 }
