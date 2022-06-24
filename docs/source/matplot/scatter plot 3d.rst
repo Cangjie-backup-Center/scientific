@@ -45,3 +45,25 @@ Method                                                                          
 scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = ""):Line                       Plot a 3d scatter line with x, y, z.
 scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Vector<Float64>, line_spec!:String = ""):Line  Plot a 3d scatter line with x, y, z with size of every single point.
 ======================================================================================================================= ================================================================================================
+
+Description
+-----------
+
+.. function:: scatter3(x, y, z, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param z: Vector<Float64>
+    :line_spec: String
+
+    Plot a 3d scatter line with x, y, z.
+
+.. function:: scatter3(x, y, z, sz, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param z: Vector<Float64>
+    :param sz: ector<Float64>
+    :line_spec: String
+
+    Plot a 3d scatter line with x, y, z with size of every single point.
