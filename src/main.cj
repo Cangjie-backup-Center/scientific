@@ -224,7 +224,7 @@ func runUnitTests() {
     testDpbsl()
     testDpbdi()
     testDgesl()
-    // testDpodi()
+    testDpodi()
     testDgeqrf()
     testDormqr()
     testQr()

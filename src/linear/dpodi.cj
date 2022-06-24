@@ -46,10 +46,10 @@ public func testDpodi() {
     /* Set the matrix A. */
     for (i in 0..N) {
         a[i,i] = 2.0
-        if (1 < i) {
+        if (1 < i+1) {
             a[i,i-1] = -1.0
         }
-        if (i < N) {
+        if (i+1 < N) {
             a[i,i+1] = -1.0
         }
     }
