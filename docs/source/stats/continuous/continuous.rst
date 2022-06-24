@@ -24,6 +24,7 @@ Continuous distributions
    erlang
    exponential
    exponweib
+   exponnorm
    exponpow
    f
    fatiguelife

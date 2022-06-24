@@ -24,9 +24,9 @@ The following tables show coverage with respect to ``numpy`` and
 ``scipy.stat`` library. Functions in ``numpy`` are preceded by ``np.``.
 Other functions are from ``scipy.stat``.
 
-Total: 81/222 (target: 80 by June, 130 by September)
+Total: 86/222 (target: 80 by June, 130 by September)
 
-Continuous distributions (40/102)
+Continuous distributions (45/102)
 *********************************
 
 ====================== ===============================
@@ -50,7 +50,7 @@ dgamma                 :doc:`continuous/dgamma`
 dweibull               :doc:`continuous/dweibull`
 erlang                 :doc:`continuous/erlang`
 expon                  :doc:`continuous/exponential`
-exponnorm
+exponnorm              :doc:`continuous/exponnorm`
 exponweib              :doc:`continuous/exponweib`
 exponpow               :doc:`continuous/exponpow`
 f                      :doc:`continuous/f`
@@ -66,13 +66,13 @@ genextreme             :doc:`continuous/genextreme`
 gausshyper             :doc:`continuous/gausshyper`
 gamma                  :doc:`continuous/gamma`
 gengamma               :doc:`continuous/gengamma`
-genhalflogistic
+genhalflogistic        :doc:`continuous/genhalflogistic`
 genhypergolic
 geninvgauss
-gilbrat
-gompertz
+gilbrat                :doc:`continuous/gilbrat`
+gompertz               :doc:`continuous/gompertz`
 gumbel_r               :doc:`continuous/gumbel_r`
-gumbel_l
+gumbel_l               :doc:`continuous/gumbel_l`
 laplace                :doc:`continuous/laplace`
 lognorm                :doc:`continuous/lognormal`
 norm                   :doc:`normal`
