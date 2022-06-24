@@ -4,7 +4,7 @@ Exponential distribution
 Notes
 -----
 
-The probability density function for `exponential` is:
+The probability density function for `exponential distribution` is:
 
 .. math::
 
@@ -12,21 +12,12 @@ The probability density function for `exponential` is:
 
 for :math:`x \ge 0`, :math:`\lambda > 0`.
 
+The cumulative distribution function is:
 
+.. math::
 
-Examples
---------
+    F(x, \lambda) = 1 - \exp(-\lambda x)
 
+The following plot shows the pdf.
 
-
-Methods
--------
-
-=================================================================== =================================
-Method                                                              Description
-=================================================================== =================================
-exponentialPDF(x: Float64, lambda: Float64): Float64                Probability density function.
-exponentialCDF(x: Float64, lambda: Float64): Float64                Cumulative distribution function.
-exponentialCDF(x1: Float64, x2: Float64,  lambda: Float64): Float64 Cumulative distribution function between x1, x2.
-exponentialSample(r: Random, lambda: Float64): Float64              Random variates.
-=================================================================== =================================
+.. image:: ../../../../tests/imgs/stats/continuous/expon/exponpdf.svg

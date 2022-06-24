@@ -14,18 +14,14 @@ The probability density function for `cauchy` is:
 
 for a real number :math:`x`.
 
+The cumulative distribution function for `cauchy` is:
 
-Examples
---------
+.. math::
 
+    F(x, \alpha, \beta) = \frac{1}{2} + \frac{1}{\pi}\arctan(x-\alpha/\beta)
 
-Methods
--------
+The following plots show the pdf and cdf.
 
-========================================================  =================================
-Method                                                    Description
-========================================================  =================================
-cauchyPDF(x: Float64, a: Float64, b: Float64): Float64    Probability density function.
-cauchyCDF(x: Float64, a: Float64, b: Float64): Float64    Cumulative distribution function.
-cauchySample(r: Random, a: Float64, b: Float64): Float64  Random variates.
-========================================================  =================================
+.. image:: ../../../../tests/imgs/stats/continuous/cauchy/cauchypdf.svg
+
+.. image:: ../../../../tests/imgs/stats/continuous/cauchy/cauchycdf.svg
