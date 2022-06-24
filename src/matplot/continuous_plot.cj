@@ -17,6 +17,90 @@ public func besselJPlot() {
     clear()
 }
 
+public func alphaPlot() {
+    fplot({x => alphaPDF(x, 1.0)}, 0.01, 3.0).display_name("a = 1.0")
+    hold(true)
+    fplot({x => alphaPDF(x, 2.0)}, 0.01, 3.0).display_name("a = 2.0")
+    fplot({x => alphaPDF(x, 3.0)}, 0.01, 3.0).display_name("a = 3.0")
+    hold(false)
+    title("Alpha PDF plot")
+    xlabel("x")
+    ylabel("f(x,a)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/alpha/alphapdf.svg", "svg")
+    clear()
+
+    fplot({x => alphaCDF(x, 1.0)}, 0.01, 3.0).display_name("a = 1.0")
+    hold(true)
+    fplot({x => alphaCDF(x, 2.0)}, 0.01, 3.0).display_name("a = 2.0")
+    fplot({x => alphaCDF(x, 3.0)}, 0.01, 3.0).display_name("a = 3.0")
+    hold(false)
+    title("Alpha CDF plot")
+    xlabel("x")
+    ylabel("F(x,a)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/alpha/alphacdf.svg", "svg")
+    clear()
+}
+
+public func anglitPlot() {
+    fplot({x => anglitPDF(x)}, -PI64/4.0, PI64/4.0)
+    title("Anglit PDF plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/anglit/anglitpdf.svg", "svg")
+    clear()
+
+    fplot({x => anglitCDF(x)}, -PI64/4.0, PI64/4.0)
+    title("Anglit CDF plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/anglit/anglitcdf.svg", "svg")
+    clear()
+}
+
+public func arcsinePlot() {
+    fplot({x => arcsinePDF(x)}, 0.01, 0.99)
+    title("Arcsine PDF plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/arcsine/arcsinepdf.svg", "svg")
+    clear()
+
+    fplot({x => arcsineCDF(x)}, 0.01, 0.99)
+    title("Arcsine CDF plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/arcsine/arcsinecdf.svg", "svg")
+    clear()
+}
+
+public func argusPlot() {
+    fplot({x => argusPDF(x, 1.0)}, 0.01, 0.99).display_name("k = 1.0")
+    hold(true)
+    fplot({x => argusPDF(x, 2.0)}, 0.01, 0.99).display_name("k = 2.0")
+    fplot({x => argusPDF(x, 3.0)}, 0.01, 0.99).display_name("k = 3.0")
+    hold(false)
+    title("Argus PDF plot")
+    xlabel("x")
+    ylabel("f(x,k)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/argus/arguspdf.svg", "svg")
+    clear()
+
+    fplot({x => argusCDF(x, 1.0)}, 0.01, 0.99).display_name("k = 1.0")
+    hold(true)
+    fplot({x => argusCDF(x, 2.0)}, 0.01, 0.99).display_name("k = 2.0")
+    fplot({x => argusCDF(x, 3.0)}, 0.01, 0.99).display_name("k = 3.0")
+    hold(false)
+    title("Argus CDF plot")
+    xlabel("x")
+    ylabel("F(x,k)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/argus/arguscdf.svg", "svg")
+    clear()
+}
+
 public func exponweibPlot() {
     fplot({x => exponweibPDF(x, 0.5, 2.0)}, 0.01, 3.0).display_name("a = 0.5")
     hold(true)
@@ -402,7 +486,11 @@ public func gompertzPlot() {
 public func continuousPlot() {
     let f = gcf()
     f.height(f.height() / 2)
-    besselJPlot()
+    // besselJPlot()
+    alphaPlot()
+    anglitPlot()
+    arcsinePlot()
+    argusPlot()
     // exponweibPlot()
     // exponpowPlot()
     // fatiguelifePlot()

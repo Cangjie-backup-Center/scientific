@@ -53,7 +53,7 @@ public func arcsinePDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
         throw IllegalArgumentException("arcsinePDF: scale cannot be 0.")
     }
 
-    return exp(arcsinePDF(y, loc: loc, scale: scale))
+    return exp(arcsineLogPDF(y, loc: loc, scale: scale))
 }
 
 
