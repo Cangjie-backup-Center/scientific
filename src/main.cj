@@ -112,6 +112,7 @@ import matplot.testImageShow
 import matplot.continuousPlot
 
 import matplot.testTCDF
+import ode.testOde
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -322,6 +323,8 @@ func runUnitTests() {
     testMalaNorm()
     testMalaLinear()
     */
+    print("* Test plotting functions\n")
+    testOde()
     return
 }
 
