@@ -61,20 +61,51 @@ marker_face_color(r: Float32, g: Float32, b: Float32)  Set color of marker face.
 Description
 -----------
 
-.. function:: save(filename: String, format: String): Bool
+.. function:: save(filename, format): Bool
 
-    :param: filename: String
-    :param: format: String
+    :param filename: String
+    :param format: String
     :return: Bool
 
     Save the image with specified format.
 
-.. function:: plot(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line
-.. function:: plot(y: Vector<Float64>, line_spec!:String = ""): Line
-.. function:: hold(v: Bool): Unit
-.. function:: show(): Unit
-.. function:: clear(): Unit
+.. function:: plot(x,  y, line_spec!): Line
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param line_spec: String
+    :return: Line
+
+    Plot y versus x as lines.
+
+.. function:: plot(y, line_spec!)
+
+    :param y: Vector<Float64>
+    :param line_spec: String
+    :return: Line
+
+    Plot y as lines.
+
+.. function:: hold(v: Bool)
+
+    :param v: Bool
+
+
+.. function:: show()
+
+    Display all open figures.
+
+.. function:: clear()
+
 .. function:: subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType
+
+    :param rows: Int64
+    :param cols: Int64
+    :param plot_id: Int64
+    :return: AxesType
+
+    Get a handle of subplot.
+
 .. function:: title(str: String): Unit                  
 .. function:: xlabel(str: String): Unit 
 .. function:: ylabel(str: String): Unit
