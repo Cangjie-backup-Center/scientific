@@ -20,3 +20,9 @@ The cumulative density function is:
 .. math::
 
     F(x,\chi) = 1 - \frac{\Psi(\chi\sqrt{1-x^2})}{\Psi(\chi)}
+
+The following plots show the pdf and cdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/argus/arguspdf.svg
+
+.. image:: ../../../../tests/imgs/stats/continuous/argus/arguscdf.svg

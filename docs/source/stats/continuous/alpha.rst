@@ -15,3 +15,9 @@ The cumulative distribution function is:
 .. math::
 
     F(x,a) = \frac{\Theta(a - 1/x)}{\Theta(a)}
+
+The following plots show the pdf and cdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/alpha/alphapdf.svg
+
+.. image:: ../../../../tests/imgs/stats/continuous/alpha/alphacdf.svg

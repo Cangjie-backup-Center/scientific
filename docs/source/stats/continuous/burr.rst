@@ -16,4 +16,9 @@ The cumulative distribution function is:
 
     F(x, c, d) = (1 + y^{-c})^{-d}
 
+The following plots shows the pdf and cdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/burr/burrpdf.svg
+
+.. image:: ../../../../tests/imgs/stats/continuous/burr/burrcdf.svg
 

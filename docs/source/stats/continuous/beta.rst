@@ -10,3 +10,7 @@ The probability density function for `beta distribution` is:
 
 for :math:`0 \le x \le 1`, :math:`a > 0`, :math:`b > 0`, where :math:`\Gamma`
 is the gamma function.
+
+The following plot shows the pdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/beta/betapdf.svg

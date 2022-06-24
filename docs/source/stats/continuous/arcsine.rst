@@ -14,3 +14,9 @@ The cumulative distribution function is:
 .. math::
 
     F(x) = \frac{2}{\pi} \arcsin{\sqrt{x}}
+
+The following plots show the pdf and cdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/arcsine/arcsinepdf.svg
+
+.. image:: ../../../../tests/imgs/stats/continuous/arcsine/arcsinecdf.svg

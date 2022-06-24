@@ -14,3 +14,9 @@ The cumulative distribution function is:
 .. math::
 
     F(x) = \frac{1}{2} + \frac{1}{2}\sin(2x)
+
+The following plots show the pdf and cdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/anglit/anglitpdf.svg
+
+.. image:: ../../../../tests/imgs/stats/continuous/anglit/anglitcdf.svg

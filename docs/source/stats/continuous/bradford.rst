@@ -14,3 +14,9 @@ The cumulative distribution function is:
 .. math::
 
     F(x, c) = \frac{\log(1+cx)}{\log(1+c)}
+
+The following plots shows the pdf and cdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/bradford/bradfordpdf.svg
+
+.. image:: ../../../../tests/imgs/stats/continuous/bradford/bradfordcdf.svg
