@@ -106,3 +106,15 @@ Method                                                                          
 =========================================================================================================== =================================
 hist(x: Tensor<Float64>, algorithm!:BinningAlgorithm = Automatic, normalization_alg!:Normalization = Count) Plot a histogram.
 =========================================================================================================== =================================
+
+
+Description
+-----------
+
+.. function:: hist(x, algorithm!, normalization_alg!)
+    ::param x: Tensor<Float64>
+    ::param algorithm: BinningAlgorithm
+    ::normalization_alg: Normalization
+
+    Plot a histogram.
+
