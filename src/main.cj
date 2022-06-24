@@ -245,6 +245,8 @@ func runUnitTests() {
     testDtrtrs()
     testSolve()
     testSolveBanded()
+    testDpbsv()
+    testSolveHBanded()
     testSolveTriangular()
     testDlange()
     testMatrixNorm()

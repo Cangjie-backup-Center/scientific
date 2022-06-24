@@ -116,6 +116,45 @@ public func solveBanded(kl: Int64, ku: Int64, A: Matrix<Float64>, b: Vector<Floa
     return solveBanded(kl, ku, A, b.toMatrix()).toVector()
 }
 
+/* Solve system of linear equations with symmetric positive definite band matrix. */
+foreign func LAPACKE_dpbsv(
+    matrix_layout: IntNative,  // row or column major
+    uplo: UInt8,               // upper or lower triangular
+    n: IntNative,              // size of A
+    kd: IntNative,             // number of subdiagonals
+    nrhs: IntNative,           // number of right-hand sides
+    ab: CPointer<Float64>,     // matrix A (band storage)
+    ldab: IntNative,           // leading dimension of A (band storage)
+    b: CPointer<Float64>,      // right-side B (overwritten)
+    ldb: IntNative             // leading dimension of B
+): Int64
+
+public func solveHBanded(AB: Matrix<Float64>, b: Matrix<Float64>, lower!:Bool = false): Matrix<Float64> {
+
+    let LAPACK_COL_MAJOR: Int64 = 102
+    var uplo: UInt8
+    if (lower) {
+        uplo = LAPACK_LOWER_TRIANGULAR
+    } else {
+        uplo = LAPACK_UPPER_TRIANGULAR
+    }
+    let N: Int64 = AB.getCols()
+    let kd: Int64 = AB.getRows() - 1
+    let nrhs: Int64 = b.getCols()
+    let ldab: Int64 = kd + 1
+    let ldb = N
+    let ABcopy = AB.copy()
+    let bcopy = b.copy()
+    let info = unsafe { LAPACKE_dpbsv(IntNative(LAPACK_COL_MAJOR), uplo, IntNative(N), 
+                        IntNative(kd), IntNative(nrhs), ABcopy.ptr, 
+                        IntNative(ldab), bcopy.ptr, IntNative(ldb)) }
+    return bcopy
+}
+
+public func solveHBanded(A: Matrix<Float64>, b: Vector<Float64>, lower!:Bool = false): Vector<Float64> {
+    return solveHBanded(A, b.toMatrix(), lower:lower).toVector()
+}
+
 public func testDgesv() {
     print("    - testDgesv\n")
     let LAPACK_COL_MAJOR: Int64 = 102
@@ -262,4 +301,50 @@ public func testSolveTriangular() {
         [1.333333, -0.666667, 2.666667, -1.333333]
     )
     assertApproxEqual(x, expected_x, atol:1e-6)
+}
+
+public func testDpbsv() {
+    print("    - testDpbsv\n")
+    var AB = matrix<Float64>(
+        [[ 4.0,  5.0,  6.0,  7.0,  8.0,  9.0],
+         [ 2.0,  2.0,  2.0,  2.0,  2.0,  0.0],
+         [-1.0, -1.0, -1.0, -1.0,  0.0,  0.0]]
+    )
+    var B = vector<Float64>(
+        [1.0, 2.0, 2.0, 3.0, 3.0, 3.0]
+    )
+    
+    let kd: Int64 = 2
+    let N: Int64 = 6
+    let nrhs: Int64 = 1
+    let ldab: Int64 = kd + 1
+    let ldb = N
+    let info = unsafe{ LAPACKE_dpbsv(IntNative(LAPACK_COL_MAJOR), LAPACK_LOWER_TRIANGULAR, IntNative(N), 
+                        IntNative(kd), IntNative(nrhs), AB.ptr, 
+                        IntNative(ldab), B.ptr, IntNative(ldb)) }
+    
+    let expected_x = vector<Float64>(
+        [0.034314, 0.459384, 0.056022, 0.477591, 0.175770, 0.347339]
+    )
+    assertApproxEqual(B, expected_x, atol:1e-6)
+    
+}
+
+public func testSolveHBanded() {
+    print("    - testSolveHBanded\n")
+    var AB = matrix<Float64>(
+        [[ 4.0,  5.0,  6.0,  7.0,  8.0,  9.0],
+         [ 2.0,  2.0,  2.0,  2.0,  2.0,  0.0],
+         [-1.0, -1.0, -1.0, -1.0,  0.0,  0.0]]
+    )
+    var B = vector<Float64>(
+        [1.0, 2.0, 2.0, 3.0, 3.0, 3.0]
+    )
+    let x = solveHBanded(AB, B, lower:true)
+    
+    let expected_x = vector<Float64>(
+        [0.034314, 0.459384, 0.056022, 0.477591, 0.175770, 0.347339]
+    )
+    assertApproxEqual(x, expected_x, atol:1e-6)
+
 }
