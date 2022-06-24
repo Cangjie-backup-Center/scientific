@@ -112,9 +112,10 @@ Description
 -----------
 
 .. function:: hist(x, algorithm!, normalization_alg!)
-    ::param x: Tensor<Float64>
-    ::param algorithm: BinningAlgorithm
-    ::normalization_alg: Normalization
+
+    :param x: Tensor<Float64>
+    :param algorithm: BinningAlgorithm
+    :param normalization_alg: Normalization
 
     Plot a histogram.
 
