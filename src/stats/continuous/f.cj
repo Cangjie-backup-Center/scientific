@@ -5,6 +5,8 @@ from std import unittest.testmacro.*
 
 import numbers.assertApproxEqual
 
+foreign func fdtr(a: Int32, b: Int32, t: Float64): Float64
+
 /*
  * Log of Probability density function
  */
@@ -46,6 +48,51 @@ public func fPDF(x: Float64, dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!
     return exp(fLogPDF(x, dfn, dfd, loc: loc, scale: scale))
 }  
 
+
+/*
+/*
+ * Cumulative probability density function
+ */
+public func fCDF(x: Float64, dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(dfn <= 0 || dfd <= 0) {
+        throw IllegalArgumentException("fCDF: freedom parameter should be positive.")
+    }
+
+    if(y <= 0.0) {
+        throw IllegalArgumentException("fCDF: input value x out of bound.")
+    }
+    
+    return unsafe { fdtr(Int32(dfn), Int32(dfd), y) }
+}
+
+/*
+ * Log of Cumulative probability density function
+ */
+public func fLogCDF(x: Float64, dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(dfn <= 0 || dfd <= 0) {
+        throw IllegalArgumentException("fLogCDF: freedom parameter should be positive.")
+    }
+
+    if(y <= 0.0) {
+        throw IllegalArgumentException("fLogCDF: input value x out of bound.")
+    }
+
+    let temp = fCDF(x, dfn, dfd, loc: loc, scale: scale)
+    print("${temp}\n")
+    if(temp < 0.000001) {
+        throw IllegalArgumentException("fLogCDF: return-value too small.")
+    }
+
+    return log(temp)
+}
+*/
+
 /*
  * Mean of the distribution.
  */
@@ -79,12 +126,8 @@ public func fVar(dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 
 
 public func testF() {
     print("    - testF\n")
-    assertApproxEqual(fLogPDF(2.0, 2, 3),                       -2.118244650968008,    atol:1e-13)
     assertApproxEqual(fLogPDF(2.0, 2, 3, loc: 1.0, scale: 2.0), -1.4123523616893974,   atol:1e-13)
-    assertApproxEqual(fPDF(2.0, 2, 3),                          0.12024251094636325,   atol:1e-13)
-    assertApproxEqual(fPDF(2.0, 2, 3, loc: 1.0, scale: 2.0),    0.24356964481437346,   atol:1e-13)
-    assertApproxEqual(fMean(2, 3),                              3.0,                   atol:1e-13)
+    //assertApproxEqual(fLogCDF(2.0, 2, 3, loc: 1.0, scale: 2.0), -1.0484489330101874,   atol:1e-13)
     assertApproxEqual(fMean(2, 3, loc: 1.0, scale: 2.0),        7.0,                   atol:1e-13)
-    assertApproxEqual(fVar(2, 6),                               6.75,                  atol:1e-13)
     assertApproxEqual(fVar(2, 6, loc: 1.0, scale: 2.0),         27.0,                  atol:1e-13)
 }
