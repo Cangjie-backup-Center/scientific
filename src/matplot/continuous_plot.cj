@@ -226,10 +226,10 @@ public func cauchyPlot() {
 }
 
 public func chiPlot() {
-    fplot({x => chiPDF(x, 1.0)}, 0.01, 10.0).display_name("k = 1")
+    fplot({x => chiPDF(x, 1.0)}, 0.01, 5.0).display_name("k = 1")
     hold(true)
-    fplot({x => chiPDF(x, 2.0)}, 0.01, 10.0).display_name("k = 2")
-    fplot({x => chiPDF(x, 5.0)}, 0.01, 10.0).display_name("k = 5")
+    fplot({x => chiPDF(x, 2.0)}, 0.01, 5.0).display_name("k = 2")
+    fplot({x => chiPDF(x, 5.0)}, 0.01, 5.0).display_name("k = 5")
     hold(false)
     title("Chi PDF plot")
     xlabel("x")
@@ -239,10 +239,10 @@ public func chiPlot() {
 }
 
 public func chisqPlot() {
-    fplot({x => chisqPDF(x, 1.0)}, 0.01, 10.0).display_name("k = 1")
-    hold(true)
     fplot({x => chisqPDF(x, 2.0)}, 0.01, 10.0).display_name("k = 2")
+    hold(true)
     fplot({x => chisqPDF(x, 5.0)}, 0.01, 10.0).display_name("k = 5")
+    fplot({x => chisqPDF(x, 10.0)}, 0.01, 10.0).display_name("k = 10")
     hold(false)
     title("Chi-square PDF plot")
     xlabel("x")
@@ -264,7 +264,6 @@ public func crystalballPlot() {
     fplot({x => crystalballPDF(x, 1.0, 1.5)}, -5.0, 5.0).display_name("b = 1.0, m = 1.5")
     hold(true)
     fplot({x => crystalballPDF(x, 2.0, 3.0)}, -5.0, 5.0).display_name("b = 2.0, m = 3.0")
-    fplot({x => crystalballPDF(x, 3.0, 5.0)}, -5.0, 5.0).display_name("b = 3.0, m = 5.0")
     hold(false)
     title("Crystalball PDF plot")
     xlabel("x")
@@ -288,10 +287,10 @@ public func dgammaPlot() {
 }
 
 public func dweibullPlot() {
-    fplot({x => dweibullPDF(x, 1.0)}, -10.0, 10.0).display_name("c = 1")
+    fplot({x => dweibullPDF(x, 1.0)}, -5.0, 5.0).display_name("c = 1")
     hold(true)
-    fplot({x => dweibullPDF(x, 2.0)}, -10.0, 10.0).display_name("c = 2")
-    fplot({x => dweibullPDF(x, 5.0)}, -10.0, 10.0).display_name("c = 5")
+    fplot({x => dweibullPDF(x, 2.0)}, -5.0, 5.0).display_name("c = 2")
+    fplot({x => dweibullPDF(x, 5.0)}, -5.0, 5.0).display_name("c = 5")
     hold(false)
     title("Double Weibull PDF plot")
     xlabel("x")
@@ -301,10 +300,10 @@ public func dweibullPlot() {
 }
 
 public func erlangPlot() {
-    fplot({x => erlangPDF(x, 1, 1.0)}, 0.01, 10.0).display_name("b = 1.0, m = 1.0")
+    fplot({x => erlangPDF(x, 1, 2.0)}, 0.01, 10.0).display_name("b = 2.0, m = 1")
     hold(true)
-    fplot({x => erlangPDF(x, 2, 2.0)}, 0.01, 10.0).display_name("b = 2.0, m = 2.0")
-    fplot({x => erlangPDF(x, 5, 3.0)}, 0.01, 10.0).display_name("b = 3.0, m = 5.0")
+    fplot({x => erlangPDF(x, 2, 3.0)}, 0.01, 10.0).display_name("b = 3.0, m = 2")
+    fplot({x => erlangPDF(x, 3, 4.0)}, 0.01, 10.0).display_name("b = 4.0, m = 3")
     hold(false)
     title("Erlang PDF plot")
     xlabel("x")
