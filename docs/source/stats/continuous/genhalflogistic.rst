@@ -17,6 +17,6 @@ The cumulative distribution function is:
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/genhalflogistic/genhalflogisticpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/genhalflogistic/genhalflogisticpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/genhalflogistic/genhalflogisticcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/genhalflogistic/genhalflogisticcdf.png

@@ -13,11 +13,12 @@ The cumulative distribution function is:
 
 .. math::
 
-    F(x, c) = \NormCDF(x - c) + \NormCDF(x + c) - 1.0
+    F(x, c) = {\rm NormCDF}(x - c) + {\rm NormCDF}(x + c) - 1.0
 
 where NormCDF is the cumulative density function of the standard normal distribution.
+
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/gilbrat/gilbratpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/foldnorm/foldnormpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/gilbrat/gilbratcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/foldnorm/foldnormcdf.png

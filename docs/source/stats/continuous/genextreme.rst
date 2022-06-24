@@ -13,6 +13,6 @@ The probability density function for the `generalized extreme value distribution
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/genextreme/genextremepdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/genextreme/genextremepdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/genextreme/genextremecdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/genextreme/genextremecdf.png

@@ -11,11 +11,11 @@ The cumulative distribution function is:
 
 .. math::
 
-    F(x) = \NormCDF(\log(x))
+    F(x) = {\rm NormCDF}(\log(x))
 
 where NormCDF is the cumulative density function of the standard normal distribution.
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/gilbrat/gilbratpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/gilbrat/gilbratpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/gilbrat/gilbratcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/gilbrat/gilbratcdf.png

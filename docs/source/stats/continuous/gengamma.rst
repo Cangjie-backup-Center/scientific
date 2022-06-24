@@ -10,6 +10,6 @@ where :math:`x \ge 0, a > 0`, and :math:`c \ne 0`. :math:`\Gamma` is the gamma f
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/gengamma/gengammapdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/gengamma/gengammapdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/gengamma/gengammacdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/gengamma/gengammacdf.png

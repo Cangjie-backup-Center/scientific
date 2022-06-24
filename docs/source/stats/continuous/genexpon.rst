@@ -11,6 +11,6 @@ where :math:`x \ge 0`, :math:`a, b, c > 0`.
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/genexpon/genexponpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/genexpon/genexponpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/genexpon/genexponcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/genexpon/genexponcdf.png

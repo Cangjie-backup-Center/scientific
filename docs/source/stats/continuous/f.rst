@@ -11,8 +11,6 @@ The probability density function for the `F distribution` is:
 
 where :math:`x > 0`.
 
-The following plots show the pdf and cdf:
+The following plots show the pdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/f/fpdf.svg
-
-.. image:: ../../../../tests/imgs/stats/continuous/f/fcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/f/fpdf.png

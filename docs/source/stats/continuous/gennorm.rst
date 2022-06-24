@@ -10,6 +10,6 @@ where :math:`\Gamma` is the gamma function.
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/gennorm/gennormpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/gennorm/gennormpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/gennorm/gennormcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/gennorm/gennormcdf.png

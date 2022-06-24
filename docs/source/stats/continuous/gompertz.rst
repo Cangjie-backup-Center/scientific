@@ -17,6 +17,6 @@ The cumulative distribution function is:
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/gompertz/gompertzpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/gompertz/gompertzpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/gompertz/gompertzcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/gompertz/gompertzcdf.png

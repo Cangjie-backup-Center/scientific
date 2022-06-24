@@ -13,11 +13,12 @@ The cumulative distribution function is:
 
 .. math::
 
-    F(x, c) = \NormCDF(\frac{1}{c}(\sqrt{x} - \frac{1}{\sqrt{x}}))
+    F(x, c) = {\rm NormCDF}(\frac{1}{c}(\sqrt{x} - \frac{1}{\sqrt{x}}))
 
 where NormCDF is the cumulative density function of the standard normal distribution.
+
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/fatiguelife/fatiguelifepdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/fatiguelife/fatiguelifepdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/fatiguelife/fatiguelifecdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/fatiguelife/fatiguelifecdf.png

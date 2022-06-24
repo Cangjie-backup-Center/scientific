@@ -11,6 +11,6 @@ where :math:`x \ge 0, c > 0`.
 
 The following plots show the pdf and cdf:
 
-.. image:: ../../../../tests/imgs/stats/continuous/fisk/fiskpdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/fisk/fiskpdf.png
 
-.. image:: ../../../../tests/imgs/stats/continuous/fisk/fiskcdf.svg
+.. image:: ../../../../tests/imgs/stats/continuous/fisk/fiskcdf.png
