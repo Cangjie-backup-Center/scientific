@@ -118,7 +118,7 @@ open class RungeKutta <: OdeSolver {
     }
 
     public func step() {
-        println("step: ${t}")
+        //println("step: ${t}")
         h = min(step_size, abs(t_bound - t))
         var y_work = y
         for (i in 0..n_stages) {
@@ -126,10 +126,12 @@ open class RungeKutta <: OdeSolver {
                 K[i, j] = h * fun(t + C[i] * h, y_work, j)
             }
             y_work = y 
-            for (j in 0..n) {
-                for (l in 0..i) {
-                    y_work[j] = y_work[j] + A[l+1, i] * K[i, j]
-                }
+            if (i < n_stages - 1) {
+              for (j in 0..n) {
+                  for (l in 0..i) {
+                      y_work[j] = y_work[j] + A[l+1, i] * K[i, j]
+                  }
+              }
             }
         }
         t = t + h
