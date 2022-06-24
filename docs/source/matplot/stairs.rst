@@ -191,3 +191,39 @@ stairs(x: Matrix<Float64>, y: Matrix<Float64>, line_spec!:String = "")   Plot st
 stairs(y: Matrix<Float64>, line_spec!:String = "")                       Plot stair lines with y versus x.
 figure()
 ======================================================================== =============================================================
+
+Description
+-----------
+
+.. function:: stairs(x, y, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :line_spec: String
+
+    Plot a stair line with y versus x.
+
+.. function:: stairs(x, y, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Matrix<Float64>
+    :line_spec: String
+
+    Plot stair lines with y versus x.
+
+.. function:: stairs(x, y, line_spec!)
+
+    :param x: Matrix<Float64>
+    :param y: Matrix<Float64>
+    :line_spec: String
+
+    Plot stair lines with y versus x.
+
+.. function:: stairs(y, line_spec!)
+
+    :param y: Matrix<Float64>
+    :line_spec: String
+
+    Plot stair lines with y versus x.
+
+.. function:: figure()
