@@ -224,7 +224,7 @@ func runUnitTests() {
     testDpbsl()
     testDpbdi()
     testDgesl()
-    testDpodi()
+    // testDpodi()
     testDgeqrf()
     testDormqr()
     testQr()
@@ -323,7 +323,7 @@ func runUnitTests() {
     testMalaNorm()
     testMalaLinear()
     */
-    print("* Test plotting functions\n")
+    print("* Test ODE\n")
     testOde()
     return
 }

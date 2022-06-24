@@ -302,7 +302,9 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     ~init() {
-        unsafe { free(ptr) }
+        if (!ptr.isNull()) {
+            unsafe { free(ptr) }
+        }
     }
 }
 
@@ -440,11 +442,13 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Constructor given number of rows and columns.
      */
     init(rows: Int64, cols: Int64) {
-        if (rows <= 0 || cols <= 0) {
-            throw IllegalArgumentException("init: rows and cols must be positive.")
+        if (rows < 0 || cols < 0) {
+            throw IllegalArgumentException("init: rows and cols must be nonnegative.")
         }
         this.dims = [rows, cols]
-        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        if (rows * cols > 0) {
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        }
     }
 
     init(ptr: CPointer<T>, rows: UIntNative, cols: UIntNative) {
@@ -456,11 +460,13 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Constructor from dimensions and initial value.
      */
     init(rows: Int64, cols: Int64, x: T) {
-        if (rows <= 0 || cols <= 0) {
-            throw IllegalArgumentException("init: rows and cols must be positive.")
+        if (rows < 0 || cols < 0) {
+            throw IllegalArgumentException("init: rows and cols must be nonnegative.")
         }
         this.dims = [rows, cols]
-        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        if (rows * cols > 0) {
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        }
         for (i in 0..rows) {
             for (j in 0..cols) {
                 this[i,j] = x
@@ -472,11 +478,13 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Constructor from dimensions and initialization function.
      */
     init(rows: Int64, cols: Int64, f: (Int64, Int64) -> T) {
-        if (rows <= 0 || cols <= 0) {
-            throw IllegalArgumentException("init: rows and cols must be positive.")
+        if (rows < 0 || cols < 0) {
+            throw IllegalArgumentException("init: rows and cols must be nonnegative.")
         }
         this.dims = [rows, cols]
-        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        if (rows * cols > 0) {
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        }
         for (i in 0..rows) {
             for (j in 0..cols) {
                 this[i,j] = f(i, j)
@@ -501,7 +509,9 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         }
 
         this.dims = [rows, cols]
-        this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        if (rows * cols > 0) {
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+        }
         for (i in 0..rows) {
             for (j in 0..cols) {
                 this[i,j] = a[i][j]
@@ -549,33 +559,49 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Access i,j'th element of a matrix.
      */
     public operator func [](r: Int64, c: Int64): T {
-        return unsafe { this.ptr.read(r + c * this.dims[0]) }
+        if (0 <= r && r < this.getRows() && 0 <= c && c < this.getCols()) {
+            return unsafe { this.ptr.read(r + c * this.dims[0]) }
+        } else {
+            throw IllegalArgumentException("Index out of range")
+        }
     }
 
     /*
      * Write i,j'th element of a matrix.
      */
     public operator func [](r: Int64, c: Int64, value!: T): Unit {
-        unsafe { this.ptr.write(r + c * this.dims[0], value) }
+        if (0 <= r && r < this.getRows() && 0 <= c && c < this.getCols()) {
+            unsafe { this.ptr.write(r + c * this.dims[0], value) }
+        } else {
+            throw IllegalArgumentException("Index out of range")
+        }
     }
 
     /*
      * Read i'th row of a matrix.
      */
     public operator func [](i: Int64): Vector<T> {
-        var res = Vector<T>(this.getCols())
-        for (j in 0..this.getCols()) {
-            res[j] = this[i,j]
+        if (0 <= i && i < this.getRows()) {
+            var res = Vector<T>(this.getCols())
+            for (j in 0..this.getCols()) {
+                res[j] = this[i,j]
+            }
+            return res
+        } else {
+            throw IllegalArgumentException("Index out of range")
         }
-        return res
     }
 
     /*
      * Write i'th row of a matrix.
      */
     public operator func [](i: Int64, value!: Vector<T>): Unit {
-        for (j in 0..this.getCols()) {
-            this[i,j] = value[j]
+        if (0 <= i && i < this.getRows()) {
+            for (j in 0..this.getCols()) {
+                this[i,j] = value[j]
+            }
+        } else {
+            throw IllegalArgumentException("Index out of range")
         }
     }
 
@@ -659,7 +685,9 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     ~init() {
-        unsafe { free(ptr) }
+        if (!ptr.isNull()) {
+            unsafe { free(ptr) }
+        }
     }
 }
 
@@ -891,7 +919,9 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     ~init() {
-        unsafe { free(ptr) }
+        if (!ptr.isNull()) {
+            unsafe { free(ptr) }
+        }
     }
 }
 
