@@ -155,3 +155,62 @@ scatter(x: Vector<Float64>, y: Vector<Float64>, sz: Float64): Line              
 scatter(x: Vector<Float64>, y: Vector<Float64>, sz: Float64, color: Vector<Float64>): Line         Plot a scatter line with y versus x with size of all points and color of very single point.
 scatter(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>): Line                              Plot a scatter line with y versus x in the given axes.
 ================================================================================================== ================================================================================================
+
+
+Description
+-----------
+
+.. function:: scatter(x, y)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :return: Line
+
+    Plot a scatter line with y versus x.
+
+.. function:: scatter(x, y, sz)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param sz: Vector<Float64>
+    :return: Line
+
+    Plot a scatter line with y versus x with size of every single point.
+
+.. function:: scatter(x, y, sz, color)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param sz: Vector<Float64>
+    :param color: Vector<Float64>
+    :return: Line
+
+    Plot a scatter line with y versus x with size and color of every single point.
+
+.. function:: scatter(x, y, sz)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param sz: Float64
+    :return: Line
+
+    Plot a scatter line with y versus x with size of all points.
+
+.. function:: scatter(x, y, sz, color)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param sz: Float64
+    :param color: Vector<Float64>
+    :return: Line
+
+    Plot a scatter line with y versus x with size of all points and color of very single point.
+
+.. function:: scatter(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>)
+
+    :param axes: AxesType
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :return: Line
+
+    Plot a scatter line with y versus x in the given axes.
