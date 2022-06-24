@@ -103,3 +103,28 @@ Method                                                                          
 fplot3(fx: (Float64)->Float64, fy: (Float64)->Float64, fz: (Float64)->Float64, line_spec!:String = ""): Line                                                           Plot a line with given function; fx, fy, fz are functions with variable t.
 fplot3(fx: (Float64)->Float64, fy: (Float64)->Float64, fz: (Float64)->Float64, t_start: Float64, t_end: Float64, mesh_density!:Int64 = 500, line_spec!:String = "")    Plot a line with given function, given the range of t and the mesh density.
 ====================================================================================================================================================================== ===========================================================================
+
+
+Description
+-----------
+
+.. function:: fplot3(fx, fy, fz, line_spec!)
+
+    :param fx: (Float64)->Float64
+    :param fy: (Float64)->Float64
+    :param fz: (Float64)->Float64
+    :param line_spec: String
+
+    Plot a line with given function; fx, fy, fz are functions with variable t.
+
+.. function:: fplot3(fx, fy, fz, t_start, t_end, mesh_density!, line_spec!)
+
+    :param fx: (Float64)->Float64
+    :param fy: (Float64)->Float64
+    :param fz: (Float64)->Float64
+    :param t_start: Float64
+    :param t_end: Float64
+    :param mesh_density: Int64
+    :param line_spec: String
+
+    Plot a line with given function, given the range of t and the mesh density.

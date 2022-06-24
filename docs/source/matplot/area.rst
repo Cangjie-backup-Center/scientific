@@ -133,33 +133,38 @@ Description
 .. function:: gcf()
 
     :return: FigureType
-    Get current figure.
 
+    Get current figure.
 
 .. function:: area(x, base!, stacked!)
     
     :param x: Matrix<Float64>
     :param base: Float64
     :param stacked: Bool
+
     Plot an area figure.
 
 
 .. function:: FigureType.width()
 
     :return: Int32
+
     Get width of the figure.
 
 .. function:: FigureType.width(w)
 
     :param w: UInt32
+
     Set width of the figure.
 
 .. function:: FigureType.x_position(x)
 
     :param x_position: UInt32
+
     Set position of x in figure.
 
 .. function:: FigureType.y_position(x)
 
     :param y_position: UInt32
+    
     Set position of y in figure.
