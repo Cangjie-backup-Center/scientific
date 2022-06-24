@@ -209,6 +209,120 @@ public func burr12Plot() {
     clear()
 }
 
+public func cauchyPlot() {
+    fplot({x => cauchyPDF(x, 0.0, 1.0)}, -5.0, 5.0)
+    title("Cauchy PDF plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/cauchy/cauchypdf.svg", "svg")
+    clear()
+
+    fplot({x => cauchyCDF(x, 0.0, 1.0)}, -5.0, 5.0)
+    title("Cauchy CDF plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/cauchy/cauchycdf.svg", "svg")
+    clear()
+}
+
+public func chiPlot() {
+    fplot({x => chiPDF(x, 1.0)}, 0.01, 10.0).display_name("k = 1")
+    hold(true)
+    fplot({x => chiPDF(x, 2.0)}, 0.01, 10.0).display_name("k = 2")
+    fplot({x => chiPDF(x, 5.0)}, 0.01, 10.0).display_name("k = 5")
+    hold(false)
+    title("Chi PDF plot")
+    xlabel("x")
+    ylabel("f(x,k)")
+    save("./tests/imgs/stats/continuous/chi/chipdf.svg", "svg")
+    clear()
+}
+
+public func chisqPlot() {
+    fplot({x => chisqPDF(x, 1.0)}, 0.01, 10.0).display_name("k = 1")
+    hold(true)
+    fplot({x => chisqPDF(x, 2.0)}, 0.01, 10.0).display_name("k = 2")
+    fplot({x => chisqPDF(x, 5.0)}, 0.01, 10.0).display_name("k = 5")
+    hold(false)
+    title("Chi-square PDF plot")
+    xlabel("x")
+    ylabel("f(x,k)")
+    save("./tests/imgs/stats/continuous/chisq/chisqpdf.svg", "svg")
+    clear()
+}
+
+public func cosinePlot() {
+    fplot({x => cosinePDF(x)}, -PI64, PI64)
+    title("Cosine PDF plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/cosine/cosinepdf.svg", "svg")
+    clear()
+}
+
+public func crystalballPlot() {
+    fplot({x => crystalballPDF(x, 1.0, 1.5)}, -5.0, 5.0).display_name("b = 1.0, m = 1.5")
+    hold(true)
+    fplot({x => crystalballPDF(x, 2.0, 3.0)}, -5.0, 5.0).display_name("b = 2.0, m = 3.0")
+    fplot({x => crystalballPDF(x, 3.0, 5.0)}, -5.0, 5.0).display_name("b = 3.0, m = 5.0")
+    hold(false)
+    title("Crystalball PDF plot")
+    xlabel("x")
+    ylabel("f(x,b,m)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/crystalball/crystalballpdf.svg", "svg")
+    clear()
+}
+
+public func dgammaPlot() {
+    fplot({x => dgammaPDF(x, 1.0)}, -10.0, 10.0).display_name("a = 1")
+    hold(true)
+    fplot({x => dgammaPDF(x, 2.0)}, -10.0, 10.0).display_name("a = 2")
+    fplot({x => dgammaPDF(x, 5.0)}, -10.0, 10.0).display_name("a = 5")
+    hold(false)
+    title("Double Gamma PDF plot")
+    xlabel("x")
+    ylabel("f(x,a)")
+    save("./tests/imgs/stats/continuous/dgamma/dgammapdf.svg", "svg")
+    clear()
+}
+
+public func dweibullPlot() {
+    fplot({x => dweibullPDF(x, 1.0)}, -10.0, 10.0).display_name("c = 1")
+    hold(true)
+    fplot({x => dweibullPDF(x, 2.0)}, -10.0, 10.0).display_name("c = 2")
+    fplot({x => dweibullPDF(x, 5.0)}, -10.0, 10.0).display_name("c = 5")
+    hold(false)
+    title("Double Weibull PDF plot")
+    xlabel("x")
+    ylabel("f(x,c)")
+    save("./tests/imgs/stats/continuous/dweibull/dweibullpdf.svg", "svg")
+    clear()
+}
+
+public func erlangPlot() {
+    fplot({x => erlangPDF(x, 1, 1.0)}, 0.01, 10.0).display_name("b = 1.0, m = 1.0")
+    hold(true)
+    fplot({x => erlangPDF(x, 2, 2.0)}, 0.01, 10.0).display_name("b = 2.0, m = 2.0")
+    fplot({x => erlangPDF(x, 5, 3.0)}, 0.01, 10.0).display_name("b = 3.0, m = 5.0")
+    hold(false)
+    title("Erlang PDF plot")
+    xlabel("x")
+    ylabel("f(x,m,b)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/erlang/erlangpdf.svg", "svg")
+    clear()
+}
+
+public func exponPlot() {
+    fplot({x => exponPDF(x)}, 0.01, 5.0)
+    title("Exponential PDF plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/expon/exponpdf.svg", "svg")
+    clear()
+}
+
 public func exponweibPlot() {
     fplot({x => exponweibPDF(x, 0.5, 2.0)}, 0.01, 3.0).display_name("a = 0.5")
     hold(true)
@@ -714,11 +828,20 @@ public func continuousPlot() {
     // anglitPlot()
     // arcsinePlot()
     // argusPlot()
-    betaPlot()
-    betaprimePlot()
-    bradfordPlot()
-    burrPlot()
-    burr12Plot()
+    // betaPlot()
+    // betaprimePlot()
+    // bradfordPlot()
+    // burrPlot()
+    // burr12Plot()
+    cauchyPlot()
+    chiPlot()
+    chisqPlot()
+    cosinePlot()
+    crystalballPlot()
+    dgammaPlot()
+    dweibullPlot()
+    erlangPlot()
+    exponPlot()
     // exponweibPlot()
     // exponpowPlot()
     // fPlot()
