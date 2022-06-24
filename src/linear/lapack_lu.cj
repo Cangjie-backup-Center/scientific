@@ -51,9 +51,9 @@ public func lu(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>, Matrix<Fl
     return (p, l, u)
 }
 
-public func lu_factor(a: Matrix<Float64>): (Matrix<Float64>, Vector<Int32>) {
+public func luFactor(a: Matrix<Float64>): (Matrix<Float64>, Vector<Int32>) {
     if (!a.isSquare()) {
-        throw IllegalArgumentException("lu_factor: input must be square matrix")
+        throw IllegalArgumentException("luFactor: input must be square matrix")
     }
 
     let LAPACK_COL_MAJOR: Int64 = 102
@@ -81,9 +81,9 @@ foreign func LAPACKE_dgetrs(
     ldb: IntNative             // leading dimension of B
 ): Int64
 
-public func lu_solve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Matrix<Float64>): Matrix<Float64> {
+public func luSolve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Matrix<Float64>): Matrix<Float64> {
     if (!lu.isSquare() || lu.getRows() != piv.size() || lu.getRows() != b.getRows()) {
-        throw IllegalArgumentException("lu_solve: dimension mismatch")
+        throw IllegalArgumentException("luSolve: dimension mismatch")
     }
 
     let LAPACK_COL_MAJOR: Int64 = 102
@@ -100,8 +100,8 @@ public func lu_solve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Matrix<Float64>
     return bcopy
 }
 
-public func lu_solve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Vector<Float64>): Vector<Float64> {
-    return lu_solve(lu, piv, b.toMatrix()).toVector()
+public func luSolve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Vector<Float64>): Vector<Float64> {
+    return luSolve(lu, piv, b.toMatrix()).toVector()
 }
 
 /* Compute the inverse of an LU-factored general matrix. */
@@ -200,7 +200,7 @@ public func testDgetrs() {
     let nrhs = b.getCols()
     let lda: Int64 = n
     let ldb: Int64 = n
-    var (lu_res, piv) = lu_factor(a)
+    var (lu_res, piv) = luFactor(a)
     let trans: Char = 'N'
     let ctrans: UInt32 = ord(trans)
     let info = unsafe { LAPACKE_dgetrs(IntNative(LAPACK_COL_MAJOR), UInt8(ctrans), IntNative(n), IntNative(nrhs), 
@@ -265,7 +265,7 @@ public func testLuFactor() {
          [7.0, 5.0, 6.0, 6.0],
          [5.0, 4.0, 4.0, 8.0]]
     )
-    var (l_u, piv) = lu_factor(a)
+    var (l_u, piv) = luFactor(a)
     var expected_lu = matrix<Float64>(
         [[7.000000, 5.000000, 6.000000, 6.000000],
          [0.285714, 3.571429, 6.285714, 5.285714],
@@ -290,8 +290,8 @@ public func testLuSolve() {
     var b = vector<Float64>(
         [1.0, 1.0, 1.0, 1.0]
     )
-    var (l_u, piv) = lu_factor(a)
-    var x = lu_solve(l_u, piv, b)
+    var (l_u, piv) = luFactor(a)
+    var x = luSolve(l_u, piv, b)
     var ax = a * x
     assertApproxEqual(ax, b, atol:1e-6)
 }
