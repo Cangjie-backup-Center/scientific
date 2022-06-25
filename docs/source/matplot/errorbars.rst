@@ -172,6 +172,3 @@ Result:
 .. image:: ../../../tests/imgs/errorbar/errorbar_10.png
     :align: center
     :width: 360
-
-Methods
--------

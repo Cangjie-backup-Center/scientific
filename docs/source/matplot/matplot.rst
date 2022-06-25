@@ -9,6 +9,8 @@ which is itself a wrapper of matplotlib in Python.
    :maxdepth: 1
    :caption: Contents:
 
+   general
+
    line plot
    line plot 3d
    stairs
