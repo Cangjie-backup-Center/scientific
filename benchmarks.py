@@ -18,22 +18,32 @@ def runBenchmark(testname, testsize, seed):
 
 
 # Run all benchmarks
-# output = "dgesv\n"
+output = "mult\n"
+for testsize in [1000, 2000, 3000, 4000, 5000]:
+    total_ms = 0.0
+    for seed in [1, 2, 3, 4, 5]:
+        total_ms += runBenchmark("mult", testsize, seed)
+    total_ms = total_ms / 5
+    output += "%s: %.2f\n" % (testsize, total_ms)
+
+print(output)
+
+# output = "solve\n"
 # for testsize in [1000, 2000, 3000, 4000, 5000]:
 #     total_ms = 0.0
 #     for seed in [1, 2, 3, 4, 5]:
-#         total_ms += runBenchmark("dgesv", testsize, seed)
+#         total_ms += runBenchmark("solve", testsize, seed)
 #     total_ms = total_ms / 5
 #     output += "%s: %.2f\n" % (testsize, total_ms)
 
 # print(output)
 
-output = "inv\n"
-for testsize in [1000, 1500, 2000, 2500, 3000]:
-    total_ms = []
-    for seed in [1, 2, 3, 4, 5]:
-        total_ms.append(runBenchmark("inv", testsize, seed))
-    total_ms = (sum(total_ms) - min(total_ms) - max(total_ms)) / 3.0
-    output += "%s: %.2f\n" % (testsize, total_ms)
+# output = "inv\n"
+# for testsize in [1000, 1500, 2000, 2500, 3000]:
+#     total_ms = []
+#     for seed in [1, 2, 3, 4, 5]:
+#         total_ms.append(runBenchmark("inv", testsize, seed))
+#     total_ms = (sum(total_ms) - min(total_ms) - max(total_ms)) / 3.0
+#     output += "%s: %.2f\n" % (testsize, total_ms)
 
-print(output)
+# print(output)

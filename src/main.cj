@@ -346,7 +346,9 @@ main() {
 
             var jv_out = JsonObject()
             var time: Float64 = 0.0
-            if (testname == "solve") {
+            if (testname == "mult") {
+                time = multPerformance(testsize, testseed)
+            } else if (testname == "solve") {
                 time = solvePerformance(testsize, testseed)
             } else if (testname == "inv") {
                 time = invPerformance(testsize, testseed)
