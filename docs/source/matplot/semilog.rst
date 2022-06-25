@@ -4,12 +4,12 @@ SemiLog
 Methods
 -------
 
-=================================================================================== =============================================================
-Method                                                                              Description
-=================================================================================== =============================================================
-semilogx(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line      Plot a line with y versus x with logx axis.
-semilogy(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line      Plot a line with y versus x with logy axis.
-=================================================================================== =============================================================
+============================== ================================================
+Method                         Description
+============================== ================================================
+semilogx(x, y, line_spec)      Plot a line with y versus x with logx axis.
+semilogy(x, y, line_spec)      Plot a line with y versus x with logy axis.
+============================== ================================================
 
 
 Description

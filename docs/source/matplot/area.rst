@@ -105,36 +105,30 @@ Result:
 Methods
 -------
 
-========================================================================== =================================
-Method                                                                     Description
-========================================================================== =================================
-gcf():FigureType                                                           Get current figure.
-area(x: Matrix<Float64>, base!: Float64 = 0.0, stacked!: Bool = true)      Plot an area figure.
-========================================================================== =================================
+========================= =================================
+Method                    Description
+========================= =================================
+area(x, base, stacked)    Plot an area figure.
+========================= =================================
 
-Classes
--------
+Class FigureType
+----------------
 
-FigureType
+Methods
+^^^^^^^
 
-====================================================== =================================
-Method                                                 Description
-====================================================== =================================
-width()                                                Get width of the figure.
-width(w: UInt32)                                       Set width of the figure.
-x_position(x: UInt32)                                  Set position of x in figure.
-y_position(x: UInt32)                                  Set position of y in figure.
-====================================================== =================================
+==================== =================================
+Method               Description
+==================== =================================
+width()              Get width of the figure.
+width(w)             Set width of the figure.
+x_position(x)        Set position of x in figure.
+y_position(x)        Set position of y in figure.
+==================== =================================
 
 
 Description
------------
-
-.. function:: gcf()
-
-    :return: FigureType
-
-    Get current figure.
+^^^^^^^^^^^
 
 .. function:: area(x, base!, stacked!)
     
