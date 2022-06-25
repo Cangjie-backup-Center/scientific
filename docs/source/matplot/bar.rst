@@ -14,6 +14,6 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/bar_plot/bar_1.svg
+.. image:: ../../../tests/imgs/bar_plot/bar_1.png
     :align: center
     :width: 360
