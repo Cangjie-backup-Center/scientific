@@ -185,7 +185,7 @@ Description
 
     ::
 
-        let a1 = Vector<Int64>([0, 2, 3, 2])
+        let a1 = vector<Int64>([0, 2, 3, 2])
         let r1 = rankdata(a1)
         let r2 = rankdata(a1, method: "min")
         let r3 = rankdata(a1, method: "max")
@@ -219,7 +219,7 @@ Description
 
     ::
 
-        let a2 = Vector<Int64>([1, 3, 2, 4, 5, 7, 2, 8, 4])
+        let a2 = vector<Int64>([1, 3, 2, 4, 5, 7, 2, 8, 4])
         let r2 = rankdata(a2)
         tie_correct(r2)
 

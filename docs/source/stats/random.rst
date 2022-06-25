@@ -49,7 +49,7 @@ Methods
 ======================== ===========
 Method                   Description
 ======================== ===========
-Random([s])              Initialization.
+Random.init([s])         Initialization.
 setSeed([s]): Unit       Set random seed.
 nextUInt64(): UInt64     Generate random UInt64.
 nextUInt32(): UInt32     Generate random UInt32.
@@ -60,7 +60,7 @@ nextFloat32(): Float32   Generate random Float32.
 Description
 ^^^^^^^^^^^
 
-.. function:: Random([s])
+.. function:: Random.init([s])
 
     :param s: Optional, starting seed
 

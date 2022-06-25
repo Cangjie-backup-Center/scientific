@@ -69,8 +69,4 @@ Result:
 
     imshow("./tests/imgs/imshow/lena_color.tiff")
 
-Result:
-
-.. image:: ../../../tests/imgs/imshow/imshow_4.png
-    :align: center
-    :width: 360
+Result: same as Example 1.

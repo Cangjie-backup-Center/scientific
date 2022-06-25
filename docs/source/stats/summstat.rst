@@ -95,7 +95,7 @@ Description
 
     ::
 
-        gmean(Vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]))
+        gmean(vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]))
 
     Result: :math:`3.3800151591412964`
 
@@ -112,8 +112,8 @@ Description
 
     ::
 
-        let weight = Vector([3.0, 1.0, 3.0])
-        gmean(Vector([1.0, 4.0, 7.0]), weight)
+        let weight = vector([3.0, 1.0, 3.0])
+        gmean(vector([1.0, 4.0, 7.0]), weight)
 
     Result: :math:`2.80668351922014`
 
@@ -132,7 +132,7 @@ Description
 
     ::
 
-        hmean(Vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]))
+        hmean(vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]))
 
     Result: :math:`2.6997245179063363`
 
