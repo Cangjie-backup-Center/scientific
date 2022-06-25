@@ -233,12 +233,12 @@ public func solver_ivp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Flo
 }
 
 public func testOde() {
-    var solver_45 = solver_ivp(fun3, 0.0, 300.0, Array<Float64>([0.2]), "rk45", 1e-3, 1e-6)
+    var solver_45 = solver_ivp(fun3, 0.0, 100.0, Array<Float64>([0.2]), "rk45", 1e-3, 1e-6)
     plot(solver_45.X, solver_45.Y)
     save("./tests/imgs/ode/rk_45.svg", "svg")
     clear()
 
-    var solver_23 = solver_ivp(fun3, 0.0, 300.0, Array<Float64>([0.2]), "rk23", 1e-3, 1e-6)
+    var solver_23 = solver_ivp(fun3, 0.0, 100.0, Array<Float64>([0.2]), "rk23", 1e-3, 1e-6)
     plot(solver_23.X, solver_23.Y)
     save("./tests/imgs/ode/rk_23.svg", "svg")
     clear()
