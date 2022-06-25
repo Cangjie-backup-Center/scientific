@@ -18,13 +18,13 @@ foreign func c_scatter3_with_size(
     z: CPointer<Float64>, size: CPointer<Float64>,
     len: Int64, line_spec: CString): CPointer<Unit>
 
-func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = "") {
+public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = "") {
     let size = x.size()
     let handle = unsafe { c_scatter3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
-func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Vector<Float64>,
+public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Vector<Float64>,
             line_spec!:String = "") {
     let size = x.size()
     let handle = unsafe { c_scatter3_with_size(x.ptr, y.ptr, z.ptr, sz.ptr, size, CString(line_spec)) }

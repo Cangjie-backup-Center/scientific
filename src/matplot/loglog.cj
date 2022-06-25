@@ -22,9 +22,6 @@ foreign func c_axes_loglog(
     axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64,
     y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
-foreign func c_axis_range(
-    x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64): Unit
-
 public func loglog(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.size()
     let handle = unsafe { c_loglog(x.ptr, size, y.ptr, size, CString(line_spec)) }
@@ -54,10 +51,6 @@ public func loglog(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_
     let size = x.size()
     let handle = unsafe { c_axes_loglog(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
-}
-
-public func axis(x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64) {
-    unsafe { c_axis_range(x_start, x_end, y_start, y_end) }
 }
 
 public func testLogLogPlot1() {

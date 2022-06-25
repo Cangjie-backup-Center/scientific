@@ -29,8 +29,6 @@ foreign func c_axes_stairs(
 foreign func c_stair_style(
     stair: CPointer<Unit>, c_style: CString): CPointer<Unit>
 
-foreign func c_figure(): Unit
-
 public class Stair <: Line {
     /* Input is a pointer to matplot::line. */
     init(ptr: CPointer<Unit>) {
@@ -143,10 +141,6 @@ public func stairs(y: Matrix<Float64>, line_spec!:String = ""): Array<Stair> {
         res.append(Stair(unsafe {handles.read(i)}))
     }
     return res.toArray()
-}
-
-public func figure() {
-    unsafe { c_figure() }
 }
 
 public func testStairs1() {

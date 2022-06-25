@@ -7,13 +7,6 @@ import linear.Matrix
 import linear.matrix
 import linear.linspace
 
-foreign func c_gcf(): CPointer<Unit>
-foreign func c_get_figure_width(figure: Int64): UInt32
-foreign func c_figure_width(figure: Int64, h: UInt32): Unit
-foreign func c_get_figure_height(figure: Int64): UInt32
-foreign func c_figure_height(figure: Int64, h: UInt32): Unit
-foreign func c_x_position(figure: Int64, x: UInt32): Unit
-foreign func c_y_position(figure: Int64, y: UInt32): Unit
 foreign func c_area(
     y: CPointer<Float64>, row: Int64, col: Int64, base: Float64, stacked: Bool): CPointer<CPointer<Unit>>
 foreign func c_face_color(
@@ -34,44 +27,6 @@ public class Area <: Line {
         this.ptr = unsafe { c_line_style(this.ptr, CString(line_style)) }
         return this
     }
-}
-
-public class FigureType {
-    var ptr: Int64 = 0
-
-    /* Input is a pointer to matplot::figure_type. */
-    init(ptr: CPointer<Unit>) {
-        this.ptr = ptr.getAddress()
-    }
-
-    func width() {
-        return unsafe { c_get_figure_width(this.ptr) }
-    }
-
-    func width(w: UInt32) {
-        unsafe { c_figure_width(this.ptr, w) }
-    }
-
-    func height() {
-        return unsafe { c_get_figure_height(this.ptr) }
-    }
-
-    func height(w: UInt32) {
-        unsafe { c_figure_height(this.ptr, w) }
-    }
-
-    func x_position(x: UInt32) {
-        unsafe { c_x_position(this.ptr, x) }
-    }
-
-    func y_position(y: UInt32) {
-        unsafe { c_y_position(this.ptr, y) }
-    }
-}
-
-public func gcf(): FigureType {
-    let f = unsafe { c_gcf() }
-    return FigureType(f)
 }
 
 public func area(x: Matrix<Float64>, base!: Float64 = 0.0, stacked!: Bool = true): Array<Area> {

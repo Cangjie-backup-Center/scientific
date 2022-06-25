@@ -13,14 +13,6 @@ foreign func c_binscatter_algo_style(
     x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, 
     binning_algorithm: CString, bin_scatter_style: CString): CPointer<Unit>
 
-public class AxesObject {
-    var ptr: CPointer<Unit> = CPointer<Unit>()
-
-    init(ptr: CPointer<Unit>) {
-        this.ptr = ptr
-    }
-}
-
 public func binscatter(
     x: Vector<Float64>, y: Vector<Float64>,
     binning_algorithm!:BinningAlgorithm = Automatic,

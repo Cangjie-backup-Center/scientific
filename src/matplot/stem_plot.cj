@@ -28,8 +28,6 @@ foreign func c_axes_stemplot(
     x: CPointer<Float64>, x_len: Int64, 
     y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
-foreign func c_gca(): CPointer<Unit>
-
 public func stem(x: Vector<Float64>, y: Vector<Float64>, line_spec!: String = "-o"): Line {
     if (!(x.size() == y.size())) {
         throw IllegalArgumentException("stem plot: input are not vectors of the same size.")
@@ -70,11 +68,6 @@ public func stem(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_sp
     let size = x.size()
     let handle = unsafe { c_axes_stemplot(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
     return Line(handle)
-}
-
-public func gca(): AxesType {
-    let handle = unsafe { c_gca() }
-    return AxesType(handle)
 }
 
 public func testStemPlot1() {

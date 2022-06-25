@@ -9,15 +9,10 @@ import linear.linspace
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-foreign func c_save(filename: CString, format: CString): Bool
-
 /* Return pointer to matplot::line. */
 foreign func c_plot(x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
-foreign func c_hold(v: Bool): Unit
-foreign func c_show(): Unit
-foreign func c_clear(): Unit
-/* Return pointer to matplot::axes_type. */
-foreign func c_subplot(rows: Int64, cols: Int64, plot_id: Int64): CPointer<Unit>
+
+
 /* Return pointer to matplot::line. */
 foreign func c_marker_indices(line: CPointer<Unit>, indices: CPointer<Int64>, indices_len: Int64): CPointer<Unit>
 /* Return pointer to matplot::line. */
@@ -32,35 +27,6 @@ foreign func c_marker_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b:
 foreign func c_marker_face(line: CPointer<Unit>, v: Bool): CPointer<Unit>
 foreign func c_marker_face_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
 foreign func c_marker_face_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
-
-foreign func c_display_name(line: CPointer<Unit>, display_name: CString): Unit
-
-foreign func c_title(str: CString): Unit
-foreign func c_xlabel(str: CString): Unit
-foreign func c_ylabel(str: CString): Unit
-foreign func c_xrange(start: Float64, end: Float64): Unit
-foreign func c_yrange(start: Float64, end: Float64): Unit
-/* ticks is a pointer to doubles. */
-foreign func c_xticks(ticks: CPointer<Float64>, len: Int64): Unit
-foreign func c_xticklabels(ticks: CPointer<CString>, len: Int64): Unit
-/* ticks is a pointer to doubles. */
-foreign func c_yticks(ticks: CPointer<Float64>, len: Int64): Unit
-foreign func c_yticklabels(ticks: CPointer<CString>, len: Int64): Unit
-foreign func c_axis(str: CString): Unit
-foreign func c_view(azimuth: Float64, elevation: Float64): Unit
-
-foreign func c_tiledlayout(rows: Int64, cols: Int64): Unit
-/* Return pointer to matplot::axes_type. */
-foreign func c_nexttile(): CPointer<Unit>
-/* axes is a pointer to matplot::axes_type. Return pointer to matplot::line. */
-foreign func c_axes_plot(axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
-foreign func c_axes_title(axes: CPointer<Unit>, str: CString): Unit
-foreign func c_axes_xlabel(axes: CPointer<Unit>, str: CString): Unit
-foreign func c_axes_ylabel(axes: CPointer<Unit>, str: CString): Unit
-/* Return pointer to matplot::axis_type. */
-foreign func c_x_axis(ptr: CPointer<Unit>): CPointer<Unit>
-
-foreign func c_legend(visible: Bool): Unit
 
 public enum MarkerStyle {
     | None
@@ -112,27 +78,6 @@ public enum AxisStyle {
     }
 }
 
-public class AxesType {
-    var ptr: CPointer<Unit> = CPointer<Unit>()
-
-    /* Input is a pointer to matplot::axes_type. */
-    init(ptr: CPointer<Unit>) {
-        this.ptr = ptr
-    }
-
-    func box(box_ctrl: Bool) {
-        unsafe { c_axes_box(this.ptr, box_ctrl) }
-    }
-
-    func grid(v: Bool) {
-        unsafe { c_axes_grid(this.ptr, v) }
-    }
-
-    public func x_axis(): AxisType {
-        let handle = unsafe { c_x_axis(this.ptr) }
-        return AxisType(handle)
-    }
-}
 
 public open class Line {
     var ptr: CPointer<Unit> = CPointer<Unit>()
@@ -212,10 +157,6 @@ public open class Line {
     }
 }
 
-public func save(filename: String, format: String): Bool {
-    return unsafe { c_save(CString(filename), CString(format)) }
-}
-
 public func plot(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     if (!(x.size() == y.size())) {
         throw IllegalArgumentException("plot: input are not vectors of the same size.")
@@ -240,99 +181,6 @@ public func plot<T>(x: Vector<T>, y: Vector<T>, line_spec!:String = ""): Line wh
 public func plot<T>(y: Vector<T>, line_spec!:String = ""): Line where T <: Real<T> {
     let y2 = y.toFloat64()
     return plot(y2, line_spec:line_spec)
-}
-
-public func hold(v: Bool): Unit {
-    unsafe { c_hold(v) }
-}
-
-public func show(): Unit {
-    unsafe { c_show() }
-}
-
-public func clear(): Unit {
-    // Additionally clear hold, tiled layout, title, xlabel and ylabel
-    hold(false)
-    tiledlayout(1, 1)
-    nexttile()
-    title("")
-    xlabel("")
-    ylabel("")
-    legend(false)
-    colorbar(false)
-    unsafe { c_clear() }
-}
-
-public func subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType {
-    let handle = unsafe { c_subplot(rows, cols, plot_id) }
-    return AxesType(handle)
-}
-
-public func title(str: String): Unit {
-    unsafe { c_title(CString(str)) }
-}
-
-public func xlabel(str: String): Unit {
-    unsafe { c_xlabel(CString(str)) }
-}
-
-public func ylabel(str: String): Unit {
-    unsafe { c_ylabel(CString(str)) }
-}
-
-public func xrange(start: Float64, end: Float64): Unit {
-    unsafe { c_xrange(start, end) }
-}
-
-public func yrange(start: Float64, end: Float64): Unit {
-    unsafe { c_yrange(start, end) }
-}
-
-public func xticks(ticks: Vector<Float64>): Unit {
-    let size = ticks.size()
-    unsafe { c_xticks(ticks.ptr, size) }
-}
-
-public func xticklabels(ticks: Array<String>): Unit {
-    let size = ticks.size()
-    var a = unsafe { malloc(UIntNative(8 * size)) }
-    var ptr = CPointer<CString>(a)
-    for (i in 0..size) {
-        unsafe { ptr.write(i, CString(ticks[i])) }
-    }
-    unsafe { c_xticklabels(ptr, size) }
-}
-
-public func yticks(ticks: Vector<Float64>): Unit {
-    let size = ticks.size()
-    unsafe { c_yticks(ticks.ptr, size) }
-}
-
-public func yticklabels(ticks: Array<String>): Unit {
-    let size = ticks.size()
-    var a = unsafe { malloc(UIntNative(8 * size)) }
-    var ptr = CPointer<CString>(a)
-    for (i in 0..size) {
-        unsafe { ptr.write(i, CString(ticks[i])) }
-    }
-    unsafe { c_yticklabels(ptr, size) }
-}
-
-public func axis(style: AxisStyle): Unit {
-    unsafe { c_axis(CString(style.toString())) }
-}
-
-public func view(azimuth: Float64, elevation: Float64) {
-    unsafe { c_view(azimuth, elevation) }
-}
-
-public func tiledlayout(rows: Int64, cols: Int64): Unit {
-    unsafe { c_tiledlayout(rows, cols) }
-}
-
-public func nexttile(): AxesType {
-    let handle = unsafe { c_nexttile() }
-    return AxesType(handle)
 }
 
 public func plot(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
@@ -361,21 +209,6 @@ public func plot<T>(axes: AxesType, y: Vector<T>, line_spec!:String = ""): Line 
     return plot(axes, y2, line_spec:line_spec)
 }
 
-public func title(axes: AxesType, str: String): Unit {
-    unsafe { c_axes_title(axes.ptr, CString(str)) }
-}
-
-public func xlabel(axes: AxesType, str: String): Unit {
-    unsafe { c_axes_xlabel(axes.ptr, CString(str)) }
-}
-
-public func ylabel(axes: AxesType, str: String): Unit {
-    unsafe { c_axes_ylabel(axes.ptr, CString(str)) }
-}
-
-public func legend(visible: Bool): Unit {
-    unsafe { c_legend(visible) }
-}
 
 public func testPlot1() {
     print("    - testPlot1\n")

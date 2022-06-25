@@ -14,12 +14,6 @@ foreign func c_axes_plot3(
     axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64,
     z: CPointer<Float64>, z_len: Int64, line_spec: CString): CPointer<Unit>
 
-foreign func c_zlabel(str: CString): Unit
-foreign func c_axes_zlabel(axes: CPointer<Unit>, str: CString): Unit
-foreign func c_box(c_box: Bool): Unit
-foreign func c_axes_box(axes: CPointer<Unit>, c_box: Bool): Unit
-foreign func c_grid(v: Bool): Unit
-foreign func c_axes_grid(axes: CPointer<Unit>, v: Bool): Unit
 
 public func plot3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.size()
@@ -32,22 +26,6 @@ public func plot3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, z: Vec
     let size = x.size()
     let handle = unsafe { c_axes_plot3(axes.ptr, x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
-}
-
-public func zlabel(str: String): Unit {
-    unsafe { c_zlabel(CString(str)) }
-}
-
-public func zlabel(axes: AxesType, str: String): Unit {
-    unsafe { c_axes_zlabel(axes.ptr, CString(str)) }
-}
-
-public func box(v: Bool) {
-    unsafe { c_box(v) }
-}
-
-public func grid(v: Bool) {
-    unsafe { c_grid(v) }
 }
 
 public func testPlot3d1() {

@@ -1,0 +1,296 @@
+package matplot
+
+from std import ffi.c.*
+
+foreign func c_gcf(): CPointer<Unit>
+foreign func c_get_figure_width(figure: Int64): UInt32
+foreign func c_figure_width(figure: Int64, h: UInt32): Unit
+foreign func c_get_figure_height(figure: Int64): UInt32
+foreign func c_figure_height(figure: Int64, h: UInt32): Unit
+foreign func c_x_position(figure: Int64, x: UInt32): Unit
+foreign func c_y_position(figure: Int64, y: UInt32): Unit
+foreign func c_zlabel(str: CString): Unit
+foreign func c_axes_zlabel(axes: CPointer<Unit>, str: CString): Unit
+foreign func c_box(c_box: Bool): Unit
+foreign func c_axes_box(axes: CPointer<Unit>, c_box: Bool): Unit
+foreign func c_grid(v: Bool): Unit
+foreign func c_axes_grid(axes: CPointer<Unit>, v: Bool): Unit
+foreign func c_save(filename: CString, format: CString): Bool
+foreign func c_hold(v: Bool): Unit
+foreign func c_show(): Unit
+foreign func c_clear(): Unit
+foreign func c_subplot(rows: Int64, cols: Int64, plot_id: Int64): CPointer<Unit>
+foreign func c_display_name(line: CPointer<Unit>, display_name: CString): Unit
+foreign func c_title(str: CString): Unit
+foreign func c_xlabel(str: CString): Unit
+foreign func c_ylabel(str: CString): Unit
+foreign func c_xrange(start: Float64, end: Float64): Unit
+foreign func c_yrange(start: Float64, end: Float64): Unit
+/* ticks is a pointer to doubles. */
+foreign func c_xticks(ticks: CPointer<Float64>, len: Int64): Unit
+foreign func c_xticklabels(ticks: CPointer<CString>, len: Int64): Unit
+/* ticks is a pointer to doubles. */
+foreign func c_yticks(ticks: CPointer<Float64>, len: Int64): Unit
+foreign func c_yticklabels(ticks: CPointer<CString>, len: Int64): Unit
+foreign func c_axis(str: CString): Unit
+foreign func c_view(azimuth: Float64, elevation: Float64): Unit
+foreign func c_tiledlayout(rows: Int64, cols: Int64): Unit
+/* Return pointer to matplot::axes_type. */
+foreign func c_nexttile(): CPointer<Unit>
+/* axes is a pointer to matplot::axes_type. Return pointer to matplot::line. */
+foreign func c_axes_plot(axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_axes_title(axes: CPointer<Unit>, str: CString): Unit
+foreign func c_axes_xlabel(axes: CPointer<Unit>, str: CString): Unit
+foreign func c_axes_ylabel(axes: CPointer<Unit>, str: CString): Unit
+/* Return pointer to matplot::axis_type. */
+foreign func c_x_axis(ptr: CPointer<Unit>): CPointer<Unit>
+foreign func c_legend(visible: Bool): Unit
+foreign func c_axis_range(
+    x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64): Unit
+/* Input and output are AxisType. */
+foreign func c_axis_type_tick_values(
+    axis: CPointer<Unit>, tick_values: CPointer<Float64>, len: Int64): CPointer<Unit>
+foreign func c_axis_type_ticklabels(
+    axis: CPointer<Unit>, ticklabels: CPointer<CString>, len: Int64): CPointer<Unit>
+foreign func c_zero_axis(ptr: CPointer<Unit>, zero_axis: Bool): CPointer<Unit>
+foreign func c_figure(): Unit
+foreign func c_gca(): CPointer<Unit>
+
+public class AxesObject {
+    var ptr: CPointer<Unit> = CPointer<Unit>()
+
+    init(ptr: CPointer<Unit>) {
+        this.ptr = ptr
+    }
+}
+
+public class AxisType {
+    var ptr: CPointer<Unit> = CPointer<Unit>()
+
+    init(ptr: CPointer<Unit>) {
+        this.ptr = ptr
+    }
+
+    public func tick_values(tick_values: Vector<Float64>): AxisType {
+        this.ptr = unsafe { c_axis_type_tick_values(this.ptr, tick_values.ptr, tick_values.size()) }
+        return this
+    }
+
+    public func ticklabels(ticklabels: Array<String>): AxisType {
+        let size = ticklabels.size()
+        var a = unsafe { malloc(UIntNative(8 * size)) }
+        var labels_ptr = CPointer<CString>(a)
+        for (i in 0..size) {
+            unsafe { labels_ptr.write(i, CString(ticklabels[i])) }
+        }
+        this.ptr = unsafe { c_axis_type_ticklabels(this.ptr, labels_ptr, size) }
+        return this
+    }
+
+    public func zero_axis(zero_axis: Bool): AxisType {
+        this.ptr = unsafe { c_zero_axis(this.ptr, zero_axis) }
+        return this
+    }
+}
+
+public class FigureType {
+    var ptr: Int64 = 0
+
+    /* Input is a pointer to matplot::figure_type. */
+    init(ptr: CPointer<Unit>) {
+        this.ptr = ptr.getAddress()
+    }
+
+    func width() {
+        return unsafe { c_get_figure_width(this.ptr) }
+    }
+
+    func width(w: UInt32) {
+        unsafe { c_figure_width(this.ptr, w) }
+    }
+
+    func height() {
+        return unsafe { c_get_figure_height(this.ptr) }
+    }
+
+    func height(w: UInt32) {
+        unsafe { c_figure_height(this.ptr, w) }
+    }
+
+    func x_position(x: UInt32) {
+        unsafe { c_x_position(this.ptr, x) }
+    }
+
+    func y_position(y: UInt32) {
+        unsafe { c_y_position(this.ptr, y) }
+    }
+}
+
+public class AxesType {
+    var ptr: CPointer<Unit> = CPointer<Unit>()
+
+    /* Input is a pointer to matplot::axes_type. */
+    init(ptr: CPointer<Unit>) {
+        this.ptr = ptr
+    }
+
+    func box(box_ctrl: Bool) {
+        unsafe { c_axes_box(this.ptr, box_ctrl) }
+    }
+
+    func grid(v: Bool) {
+        unsafe { c_axes_grid(this.ptr, v) }
+    }
+
+    public func x_axis(): AxisType {
+        let handle = unsafe { c_x_axis(this.ptr) }
+        return AxisType(handle)
+    }
+}
+
+public func gcf(): FigureType {
+    let f = unsafe { c_gcf() }
+    return FigureType(f)
+}
+
+public func zlabel(str: String): Unit {
+    unsafe { c_zlabel(CString(str)) }
+}
+
+public func zlabel(axes: AxesType, str: String): Unit {
+    unsafe { c_axes_zlabel(axes.ptr, CString(str)) }
+}
+
+public func box(v: Bool) {
+    unsafe { c_box(v) }
+}
+
+public func grid(v: Bool) {
+    unsafe { c_grid(v) }
+}
+
+public func save(filename: String, format: String): Bool {
+    return unsafe { c_save(CString(filename), CString(format)) }
+}
+
+public func hold(v: Bool): Unit {
+    unsafe { c_hold(v) }
+}
+
+public func show(): Unit {
+    unsafe { c_show() }
+}
+
+public func clear(): Unit {
+    // Additionally clear hold, tiled layout, title, xlabel and ylabel
+    hold(false)
+    tiledlayout(1, 1)
+    nexttile()
+    title("")
+    xlabel("")
+    ylabel("")
+    legend(false)
+    colorbar(false)
+    unsafe { c_clear() }
+}
+
+public func subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType {
+    let handle = unsafe { c_subplot(rows, cols, plot_id) }
+    return AxesType(handle)
+}
+
+public func title(str: String): Unit {
+    unsafe { c_title(CString(str)) }
+}
+
+public func xlabel(str: String): Unit {
+    unsafe { c_xlabel(CString(str)) }
+}
+
+public func ylabel(str: String): Unit {
+    unsafe { c_ylabel(CString(str)) }
+}
+
+public func xrange(start: Float64, end: Float64): Unit {
+    unsafe { c_xrange(start, end) }
+}
+
+public func yrange(start: Float64, end: Float64): Unit {
+    unsafe { c_yrange(start, end) }
+}
+
+public func xticks(ticks: Vector<Float64>): Unit {
+    let size = ticks.size()
+    unsafe { c_xticks(ticks.ptr, size) }
+}
+
+public func xticklabels(ticks: Array<String>): Unit {
+    let size = ticks.size()
+    var a = unsafe { malloc(UIntNative(8 * size)) }
+    var ptr = CPointer<CString>(a)
+    for (i in 0..size) {
+        unsafe { ptr.write(i, CString(ticks[i])) }
+    }
+    unsafe { c_xticklabels(ptr, size) }
+}
+
+public func yticks(ticks: Vector<Float64>): Unit {
+    let size = ticks.size()
+    unsafe { c_yticks(ticks.ptr, size) }
+}
+
+public func yticklabels(ticks: Array<String>): Unit {
+    let size = ticks.size()
+    var a = unsafe { malloc(UIntNative(8 * size)) }
+    var ptr = CPointer<CString>(a)
+    for (i in 0..size) {
+        unsafe { ptr.write(i, CString(ticks[i])) }
+    }
+    unsafe { c_yticklabels(ptr, size) }
+}
+
+public func axis(style: AxisStyle): Unit {
+    unsafe { c_axis(CString(style.toString())) }
+}
+
+public func view(azimuth: Float64, elevation: Float64) {
+    unsafe { c_view(azimuth, elevation) }
+}
+
+public func tiledlayout(rows: Int64, cols: Int64): Unit {
+    unsafe { c_tiledlayout(rows, cols) }
+}
+
+public func nexttile(): AxesType {
+    let handle = unsafe { c_nexttile() }
+    return AxesType(handle)
+}
+
+public func title(axes: AxesType, str: String): Unit {
+    unsafe { c_axes_title(axes.ptr, CString(str)) }
+}
+
+public func xlabel(axes: AxesType, str: String): Unit {
+    unsafe { c_axes_xlabel(axes.ptr, CString(str)) }
+}
+
+public func ylabel(axes: AxesType, str: String): Unit {
+    unsafe { c_axes_ylabel(axes.ptr, CString(str)) }
+}
+
+public func legend(visible: Bool): Unit {
+    unsafe { c_legend(visible) }
+}
+
+public func axis(x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64) {
+    unsafe { c_axis_range(x_start, x_end, y_start, y_end) }
+}
+
+public func figure() {
+    unsafe { c_figure() }
+}
+
+public func gca(): AxesType {
+    let handle = unsafe { c_gca() }
+    return AxesType(handle)
+}

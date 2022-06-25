@@ -17,14 +17,6 @@ foreign func c_parallelplot_color(x: CPointer<Float64>, x_row: Int64, x_col: Int
 /* Input is ParallelLines, return an array of AxisType. */
 foreign func c_parallel_lines_axis(plines: CPointer<Unit>): CPointer<CPointer<Unit>>
 
-/* Input and output are AxisType. */
-foreign func c_axis_type_tick_values(
-    axis: CPointer<Unit>, tick_values: CPointer<Float64>, len: Int64): CPointer<Unit>
-foreign func c_axis_type_ticklabels(
-    axis: CPointer<Unit>, ticklabels: CPointer<CString>, len: Int64): CPointer<Unit>
-
-foreign func c_zero_axis(ptr: CPointer<Unit>, zero_axis: Bool): CPointer<Unit>
-
 public func parallelplot(x: Matrix<Float64>): ParallelLines {
     let handle = unsafe { c_parallelplot(x.ptr, x.getRows(), x.getCols()) }
     let pline = ParallelLines(handle)
@@ -37,35 +29,6 @@ public func parallelplot(x: Matrix<Float64>, color: Vector<Float64>): ParallelLi
     let pline = ParallelLines(handle)
     pline.num_axis = x.getRows()
     return pline
-}
-
-public class AxisType {
-    var ptr: CPointer<Unit> = CPointer<Unit>()
-
-    init(ptr: CPointer<Unit>) {
-        this.ptr = ptr
-    }
-
-    public func tick_values(tick_values: Vector<Float64>): AxisType {
-        this.ptr = unsafe { c_axis_type_tick_values(this.ptr, tick_values.ptr, tick_values.size()) }
-        return this
-    }
-
-    public func ticklabels(ticklabels: Array<String>): AxisType {
-        let size = ticklabels.size()
-        var a = unsafe { malloc(UIntNative(8 * size)) }
-        var labels_ptr = CPointer<CString>(a)
-        for (i in 0..size) {
-            unsafe { labels_ptr.write(i, CString(ticklabels[i])) }
-        }
-        this.ptr = unsafe { c_axis_type_ticklabels(this.ptr, labels_ptr, size) }
-        return this
-    }
-
-    public func zero_axis(zero_axis: Bool): AxisType {
-        this.ptr = unsafe { c_zero_axis(this.ptr, zero_axis) }
-        return this
-    }
 }
 
 public class ParallelLines {
