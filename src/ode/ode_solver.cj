@@ -10,16 +10,6 @@ let MIN_FACTOR: Float64 = 0.2
 let MAX_FACTOR: Float64 = 10.0
 let SAFETY: Float64 = 0.9
 
-public record PointPair {
-    var X: Vector<Float64> = empty(0)
-    var Y: Vector<Float64> = empty(0)
-
-    init(x: Array<Float64>, y: Array<Float64>) {
-        this.X = vector(x)
-        this.Y = vector(y)
-    }
-}
-
 public func fun1(x: Float64, y: Array<Float64>, j: Int64): Float64 {
     if (j == 1) {
         return 2.0 * y[1] - y[0]
@@ -194,59 +184,72 @@ class RK45 <: RungeKutta {
     }
 }
 
-public func solver_ivp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float64,
-                       t_bound: Float64, y0: Array<Float64>, method: String,
-                       atol: Float64, rtol: Float64): PointPair {
-    var list_x = ArrayList<Float64>()
-    var list_y = ArrayList<Float64>()
+public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float64,
+                     t_bound: Float64, y0: Array<Float64>, method: String,
+                     atol: Float64, rtol: Float64): (Vector<Float64>, Array<Vector<Float64>>) {
+    var solver: RungeKutta
     if (method == "rk45") {
-        println("rk45 start")
-        var solver = RK45(fun, t0, y0, t_bound, atol, rtol)
-        println("rk45 init done")
-        list_x.append(t0)
-        list_y.append(y0[0])
-        while (solver.t != t_bound) {
-            solver.step()
-            list_x.append(solver.t)
-            list_y.append(solver.y[0])
-        }
-        var list = PointPair(list_x.toArray(), list_y.toArray())
-        println("rk45 end")
-        return list
+        solver = RK45(fun, t0, y0, t_bound, atol, rtol)
+    } else if (method == "rk23") {
+        solver = RK23(fun, t0, y0, t_bound, atol, rtol)
+    } else {
+        throw IllegalArgumentException("solveIvp: no such method")
     }
-    if (method == "rk23") {
-        println("rk23 start")
-        var solver = RK23(fun, t0, y0, t_bound, atol, rtol)
-        println("rk23 init done")
-        list_x.append(t0)
-        list_y.append(y0[0])
-        while (solver.t != t_bound) {
-            solver.step()
-            list_x.append(solver.t)
-            list_y.append(solver.y[0])
-        }
-        var list = PointPair(list_x.toArray(), list_y.toArray())
-        println("rk23 end")
-        return list
+
+    let dim = y0.size()
+    var list_x = ArrayList<Float64>()
+    let list_y = Array<ArrayList<Float64>>(dim, {i => ArrayList<Float64>()})
+
+    list_x.append(t0)
+    for (i in 0..dim) {
+        list_y[i].append(y0[i])            
     }
-    throw IllegalArgumentException("No such method")
+    while (solver.t != t_bound) {
+        solver.step()
+        list_x.append(solver.t)
+        for (i in 0..dim) {
+            list_y[i].append(solver.y[i])
+        }
+    }
+    let vec_x = vector(list_x.toArray())
+    let vec_y = Array<Vector<Float64>>(dim, {i => vector<Float64>(list_y[i].toArray())})
+    return (vec_x, vec_y)
 }
 
-public func testOde() {
-
-    var solver_45 = solver_ivp(fun3, 0.0, 100.0, Array<Float64>([0.2]), "rk45", 1e-3, 1e-6)
-    plot(solver_45.X, solver_45.Y)
+public func testOde1() {
+    var (vec_x, vec_y) = solveIvp(fun3, 0.0, 100.0, Array<Float64>([0.2]), "rk45", 1e-3, 1e-6)
+    plot(vec_x, vec_y[0])
     xlabel("t")
     ylabel("y(t)")
     title("Solution to ODE y'=y^2cos(t+y)")
     save("./tests/imgs/ode/rk_45.svg", "svg")
     clear()
+}
 
-    var solver_23 = solver_ivp(fun3, 0.0, 100.0, Array<Float64>([0.2]), "rk23", 1e-3, 1e-6)
-    plot(solver_23.X, solver_23.Y)
+public func testOde2() {
+    var (vec_x, vec_y) = solveIvp(fun3, 0.0, 100.0, Array<Float64>([0.2]), "rk23", 1e-3, 1e-6)
+    plot(vec_x, vec_y[0])
     xlabel("t")
     ylabel("y(t)")
     title("Solution to ODE y'=y^2cos(t+y)")
     save("./tests/imgs/ode/rk_23.svg", "svg")
     clear()
+}
+
+public func testOde3() {
+    var (vec_x, vec_y) = solveIvp(fun1, 0.0, 2.0, Array<Float64>([1.0, 0.0]), "rk45", 1e-3, 1e-6)
+    plot(vec_x, vec_y[0])
+    hold(true)
+    plot(vec_x, vec_y[1])
+    xlabel("t")
+    ylabel("y(t)")
+    title("Solution to ODE y1'=y2, y2'=2*y2-y1")
+    save("./tests/imgs/ode/rk_45_fun1.svg", "svg")
+    clear()
+}
+
+public func testOde() {
+    testOde1()
+    testOde2()
+    testOde3()
 }
