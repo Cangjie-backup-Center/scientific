@@ -99,7 +99,7 @@ Description
 
     Result: :math:`3.3800151591412964`
 
-.. function::noindex:: gmean(a, b)
+.. function:: gmean(a, b)
 
     :module: stats.summary
     :param a: Vector<Float64>

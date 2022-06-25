@@ -107,7 +107,7 @@ Description
     Create an empty vector with the given size. Note the vector is *not*
     initialized, hence may contain arbitrary content.
 
-.. function::noindex:: empty(rows, cols)
+.. function:: empty(rows, cols)
 
     :param T: type parameter, implements ``Number``
     :param rows: Int64, number of rows of the matrix
@@ -117,7 +117,7 @@ Description
     Create an empty matrix with the given number of rows and columns. Note
     the matrix is *not* initialized, hence may contain arbitrary content.
 
-.. function::noindex:: empty(dims)
+.. function:: empty(dims)
 
     :param T: type parameter, implements ``Number``
     :param dims: Array<Int64>, list of dimensions of the tensor
@@ -136,7 +136,7 @@ Description
 
     Create a vector with the given size, initialized to zeros.
 
-.. function::noindex:: zeros(rows, cols)
+.. function:: zeros(rows, cols)
 
     :param T: type parameter, implements ``Number``
     :param rows: Int64, number of rows of the matrix
@@ -146,7 +146,7 @@ Description
     Create a matrix with the given number of rows and columns,
     initialized to zeros.
     
-.. function::noindex:: zeros(dims)
+.. function:: zeros(dims)
 
     :param T: type parameter, implements ``Number``
     :param dims: Array<Int64>, list of dimensions of the tensor
@@ -165,7 +165,7 @@ Description
     Create a vector with the given size, with each element initialized
     to the given value.
 
-.. function::noindex:: vector(size, f)
+.. function:: vector(size, f)
 
     :param T: type parameter, implements ``Number``
     :param size: Int64, size of the vector
@@ -174,7 +174,7 @@ Description
     Create a vector with the given size, with each element initialized
     according to the provided function.
 
-.. function::noindex:: vector(a)
+.. function:: vector(a)
 
     :param T: type parameter, implements ``Number``
     :param a: Array<T>, initialization array.
@@ -193,7 +193,7 @@ Description
     Create a matrix with the given number of rows and columns, with each
     element initialized to the given value.
 
-.. function::noindex:: matrix(rows, cols, f)
+.. function:: matrix(rows, cols, f)
 
     :param T: type parameter, implements ``Number``
     :param rows: Int64, number of rows of the matrix
@@ -204,7 +204,7 @@ Description
     Create a matrix with the given number of rows and columns, with each
     element initialized according to the provided function.
 
-.. function::noindex:: matrix(a)
+.. function:: matrix(a)
 
     :param T: type parameter, implements ``Number``
     :param a: Array<Array<T>>, initialization array
@@ -222,7 +222,7 @@ Description
     Create a tensor with the given size, with each element initialized
     to the given value.
 
-.. function::noindex:: tensor(dims, f)
+.. function:: tensor(dims, f)
 
     :param T: type parameter, implements ``Number``
     :param dims: Array<Int64>, list of dimensions of the tensor
@@ -332,7 +332,7 @@ Description
     in :math:`X` is constant, corresponding to a value in ``x``. Each row in :math:`Y`
     is constant, corresponding to a value in ``y``.
 
-.. function::noindex:: meshgrid(x, y, f)
+.. function:: meshgrid(x, y, f)
 
     :param T: type parameter, implements ``Number``
     :param x: Vector<T>, values on the :math:`x`-axis
@@ -429,7 +429,7 @@ Description
 
     Compute conjugate of a vector.
 
-.. function::noindex:: conjugate(a)
+.. function:: conjugate(a)
 
     :param T: type parameter, implements ``Complex``
     :param a: Matrix<T>
@@ -742,19 +742,19 @@ Description
 
     Compute eigenvalues and eigenvectors of a matrix.
 
-.. function::noindex:: eig(A[, right])
+.. function:: eig(A[, right])
 
     :param A: Matrix<Float32>
     :param right: Bool, whether to find right or left eigenvectors. Default to true.
     :return: (Vector<Complex32>, Matrix<Complex32>)
 
-.. function::noindex:: eig(A[, right])
+.. function:: eig(A[, right])
 
     :param A: Matrix<Complex64>
     :param right: Bool, whether to find right or left eigenvectors. Default to true.
     :return: (Vector<Complex64>, Matrix<Complex64>)
 
-.. function::noindex:: eig(A[, right])
+.. function:: eig(A[, right])
 
     :param A: Matrix<Complex32>
     :param right: Bool, whether to find right or left eigenvectors. Default to true.
@@ -769,17 +769,17 @@ Description
 
     Compute eigenvalues of a matrix.
 
-.. function::noindex:: eigvals(A)
+.. function:: eigvals(A)
 
     :param A: Matrix<Float32>
     :return: Vector<Complex32>
 
-.. function::noindex:: eigvals(A)
+.. function:: eigvals(A)
 
     :param A: Matrix<Complex64>
     :return: Vector<Complex64>
 
-.. function::noindex:: eigvals(A)
+.. function:: eigvals(A)
 
     :param A: Matrix<Complex32>
     :return: Vector<Complex32>

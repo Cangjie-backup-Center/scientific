@@ -1,5 +1,5 @@
 Multivariate distributions
-========================
+==========================
 
 .. toctree::
    :maxdepth: 1
