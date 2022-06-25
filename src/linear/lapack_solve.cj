@@ -20,8 +20,8 @@ public func solve(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     let n: Int64 = a.getRows()
     let nrhs: Int64 = b.getCols()
     let ipiv = zeros<Int64>(n)
-    let acopy = a.copy()
-    let bcopy = b.copy()
+    let acopy = cj_dcopy(a)
+    let bcopy = cj_dcopy(b)
     let info = unsafe { LAPACKE_dgesv(LAPACK_COL_MAJOR, IntNative(n), IntNative(nrhs),
                         acopy.ptr, IntNative(n), ipiv.ptr, bcopy.ptr, IntNative(n)) }
     return bcopy
