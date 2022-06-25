@@ -8,7 +8,7 @@ Examples
 
 ::
 
-    let x = Matrix<Float64>(3, 100)
+    let x = zeros<Float64>(3, 100)
     var r: Random = Random(0)
     x[0] = concat(rand(r, 50, 78.0, 100.0), rand(r, 50, 65.0, 91.0))
     x[1] = concat(vector<Float64>(50, 1.0), vector<Float64>(50, 0.0))
@@ -32,7 +32,7 @@ Result:
 
 ::
 
-    let x = Matrix<Float64>(4, 100)
+    let x = zeros<Float64>(4, 100)
     var r: Random = Random(0)
     x[0] = concat(rand(r, 50, 78.0, 200.0), rand(r, 50, 65.0, 91.0))
     x[1] = concat(vector<Float64>(50, 1.0), vector<Float64>(50, 0.0))

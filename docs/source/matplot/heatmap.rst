@@ -8,7 +8,7 @@ Examples
 
 ::
 
-    let data = Matrix<Float64>(4, 3)
+    let data = zeros<Float64>(4, 3)
     data[0] = vector([45.0, 60.0, 32.0])
     data[1] = vector([43.0, 54.0, 76.0])
     data[2] = vector([32.0, 94.0, 68.0])
@@ -26,7 +26,7 @@ Result:
 
 ::
     
-    let data = Matrix<Float64>(4, 2)
+    let data = zeros<Float64>(4, 2)
     data[0] = vector([24.0, 10.0])
     data[1] = vector([10.0, 5.0])
     data[2] = vector([24.0, 16.0])

@@ -24,7 +24,7 @@ Result:
 ::
 
     let x = linspace(0.0, 4.0 * PI64, num: 40)
-    let Y = Matrix<Float64>(2, 40)
+    let Y = zeros<Float64>(2, 40)
     Y[0] = x.apply({x => 0.5 * cos(x)})
     Y[1] = x.apply({x => 2.0 * cos(x)})
     figure()
@@ -56,7 +56,7 @@ Result:
 ::
 
     let x = linspace(0.0, 4.0 * PI64, num: 50)
-    let Y = Matrix<Float64>(2, 50)
+    let Y = zeros<Float64>(2, 50)
     Y[0] = x.apply({x => 0.5 * cos(x)})
     Y[1] = x.apply({x => 2.0 * cos(x)})
     figure()
@@ -72,11 +72,11 @@ Result:
 
 ::
 
-    let X = Matrix<Float64>(2, 100)
+    let X = zeros<Float64>(2, 100)
     X[0] = linspace(0.0, 2.0 * PI64)
     X[1] = linspace(0.0, PI64)
 
-    let Y = Matrix<Float64>(2, 100)
+    let Y = zeros<Float64>(2, 100)
     Y[0] = X[0].apply({x => sin(5.0 * x)})
     Y[1] = X[1].apply({x => exp(x) * sin(5.0 * x)})
 
@@ -143,7 +143,7 @@ Result:
 ::
 
     let x = linspace(0.0, 1.0, num:30)
-    let Y = Matrix<Float64>(2, 30);
+    let Y = zeros<Float64>(2, 30);
     Y[0] = x.apply({ x => cos(10.0 * x) })
     Y[1] = x.apply({ x => exp(x) * sin(10.0 * x) })
     let h: Array<Stair> = stairs(x, Y)
