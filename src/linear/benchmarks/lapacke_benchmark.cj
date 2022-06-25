@@ -13,11 +13,6 @@ public func multPerformance(dim: Int64, seed: Int64): Float64 {
     print("Testing multiplication with dimension ${dim} and seed ${seed}:\n")
 
     var total_ms = 0.0
-    let LAPACK_COL_MAJOR: Int64 = 102
-    let lda = dim
-    let ldb = dim
-    let nrhs: Int64 = 1
-
     let A = randn(m, dim, dim, 0.0, 1.0)
     let B = randn(m, dim, dim, 0.0, 1.0)
 
@@ -34,11 +29,6 @@ public func solvePerformance(dim: Int64, seed: Int64): Float64 {
     print("Testing solve with dimension ${dim} and seed ${seed}:\n")
 
     var total_ms = 0.0
-    let LAPACK_COL_MAJOR: Int64 = 102
-    let lda = dim
-    let ldb = dim
-    let nrhs: Int64 = 1
-
     let A = randn(m, dim, dim, 0.0, 1.0)
     let B = randn(m, dim, 0.0, 1.0)
 
