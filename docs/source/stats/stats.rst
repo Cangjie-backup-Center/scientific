@@ -24,7 +24,7 @@ The following tables show coverage with respect to ``numpy`` and
 ``scipy.stat`` library. Functions in ``numpy`` are preceded by ``np.``.
 Other functions are from ``scipy.stat``.
 
-Total: 86/222 (target: 80 by June, 130 by September)
+**Total**: 86/222 (target: 130 by September)
 
 Continuous distributions (45/102)
 *********************************

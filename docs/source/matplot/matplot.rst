@@ -33,6 +33,11 @@ which is itself a wrapper of matplotlib in Python.
    heatmap
    wordcloud
 
+   bar
+   pareto
+   stem
+   stem 3d
+
    surface
    surface contour
    mesh
@@ -44,23 +49,19 @@ which is itself a wrapper of matplotlib in Python.
    fence
    ribbon
 
-   pareto
-   stem
-   stem 3d
-
    contour
    filled contour
    function contour
 
    imshow
 
-Coverage (plot types)
----------------------
+Coverage
+--------
 
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-**Total:** plot types 38/55, examples 197/314
+**Total:** plot types 39/55, examples 204/314 (target: finish by September)
 
 Line Plots (11/11)
 ******************
@@ -99,14 +100,14 @@ Heatmap              heatmap      2/7   :doc:`heatmap`
 Word Cloud           wordcloud    1/4   :doc:`wordcloud`
 ==================== ============ ===== ============
 
-Discrete Data (3/4)
+Discrete Data (4/4)
 *******************
 
 ================ ========== ====== ============
-Plot Type        Method     23/37  Link
+Plot Type        Method     30/37  Link
 ================ ========== ====== ============
-Bar Plot         bar        /13
-Pareto Chart     pareto     3/4    :doc:`pareto`
+Bar Plot         bar        6/13   :doc:`bar`
+Pareto Chart     pareto     4/4    :doc:`pareto`
 Stem Plot        stem       9/9    :doc:`stem`
 Stem Plot 3D     stem3      11/11  :doc:`stem 3d`
 ================ ========== ====== ============
@@ -197,70 +198,3 @@ Feather          /1
 Quiver           /6
 Quiver3          /2
 ================ ======
-
-Coverage (plot settings)
-------------------------
-
-The following tables keep track of current progress with respect to collection
-of examples in the matplot++ library, categorized by plot settings.
-
-Annotations
-***********
-
-================ ======
-Type             /21
-================ ======
-Arrow            /2
-Ellipse          /1
-Fill             /1
-Line             /1
-Rectangle        /5
-Text             /8
-Textarrow        /2
-TextBox          /1
-================ ======
-
-Appearance
-**********
-
-================ ======
-Type             /202
-================ ======
-Axes             /4
-Axis             /8
-Box              /3
-Xlim             /6
-Ylim             /6
-Zlim             /6
-Lighting         /6
-View             /6
-Cla              /3
-Colorbar         /7
-Colormap         /9
-Rgbplot          /2
-Figure           /3
-Grid             /4
-Xtickangle       /3
-Xtickformat      /5
-Xticklabels      /4
-Xticks           /8
-Ytickangle       /3
-Ytickformat      /5
-Yticklabels      /4
-Yticks           /8
-Ztickformat      /5  
-Zticks           /6
-Legend           /9
-Sgtitle          /2
-Title            /8
-Xlabel           /8
-Ylabel           /8
-Zlabel           /3
-Line Spec        /1
-Colororder       /7
-Hold             /4
-SubPlot          /13
-Tiledlayout      /8
-Yyaxis           /7
-================ ======
-
