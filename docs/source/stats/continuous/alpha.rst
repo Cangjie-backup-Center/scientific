@@ -19,5 +19,9 @@ The cumulative distribution function is:
 The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/alpha/alphapdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/alpha/alphacdf.png
+    :align: center
+    :width: 480

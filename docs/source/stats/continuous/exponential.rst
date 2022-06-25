@@ -21,3 +21,5 @@ The cumulative distribution function is:
 The following plot shows the pdf.
 
 .. image:: ../../../../tests/imgs/stats/continuous/expon/exponpdf.png
+    :align: center
+    :width: 480

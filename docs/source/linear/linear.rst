@@ -19,7 +19,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 50/118 (target: 50 by June, 85 by September)
+**Total**: 51/118 (target: 85 by September)
 
 NumPy array creation (14/15)
 ****************************
@@ -44,7 +44,7 @@ triu                   :ref:`triu <triu>`
 vander
 ====================== ===============================
 
-NumPy array manipulation (5/15)
+NumPy array manipulation (6/15)
 *******************************
 
 ====================== ===============================
@@ -56,7 +56,7 @@ size                   :ref:`size <size>`
 reshape
 flatten                :ref:`flatten <flatten>`
 transpose              :ref:`transpose <transpose>`
-concatenate
+concatenate            :ref:`concat <concat>`
 stack
 vstack
 hstack

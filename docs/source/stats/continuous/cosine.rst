@@ -18,3 +18,5 @@ for :math:`-\pi \le x \le \pi`.
 The following plot shows the pdf.
 
 .. image:: ../../../../tests/imgs/stats/continuous/cosine/cosinepdf.png
+    :align: center
+    :width: 480

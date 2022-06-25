@@ -79,11 +79,8 @@ Method                                                                          
 binscatter_ (x, y, binning_algorithm, bin_scatter_style) Plot a binned scatter plot.
 ======================================================== ===========================
 
-Classes
--------
-
-AxesObject
-**********
+Class AxesObject
+----------------
 
 ====================================================== =================================
 Method                                                 Description

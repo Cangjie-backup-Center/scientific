@@ -12,3 +12,5 @@ The probability density function for the `Student's t distribution` is:
 The following plots show the pdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/t/tpdf.png
+    :align: center
+    :width: 480

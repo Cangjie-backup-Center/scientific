@@ -18,5 +18,9 @@ The cumulative distribution function is:
 The following plots shows the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/bradford/bradfordpdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/bradford/bradfordcdf.png
+    :align: center
+    :width: 480

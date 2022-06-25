@@ -19,3 +19,5 @@ for :math:`x > 1` and :math:`k > 0` (degrees of freedom).
 The following plot shows the pdf.
 
 .. image:: ../../../../tests/imgs/stats/continuous/chisq/chisqpdf.png
+    :align: center
+    :width: 480

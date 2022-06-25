@@ -14,3 +14,5 @@ is the gamma function.
 The following plot shows the pdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/beta/betapdf.png
+    :align: center
+    :width: 480

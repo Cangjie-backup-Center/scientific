@@ -35,6 +35,7 @@ Method                           Description
 ================================ ============
 trace_ (a)                       Trace of a matrix
 flatten_ (a[, order])            Flatten a matrix into a vector
+concat_ *2 methods*              Concatenation of vectors
 conjugate_ (a)                   Conjugate of a vector or matrix
 htranspose_ (a)                  Hermitian transpose of a matrix
 ================================ ============
@@ -398,6 +399,25 @@ Description
 
     Flatten a matrix into a vector. If ``order`` is true, flattening
     is by row. Otherwise it is by column.
+
+.. _concat:
+
+.. function:: concat(left, right)
+
+    :param T: type parameter, implements ``Number``
+    :param left: Vector<T>
+    :param right: Vector<T>
+    :return: Vector<T>
+
+    Concatenate two vectors.
+
+.. function:: concat(a)
+
+    :param T: type parameter, implements ``Number``
+    :param a: Array<Vector<T>>
+    :return: Vector<T>
+
+    Concatenate an array of vectors.
 
 .. _conjugate:
 

@@ -12,3 +12,5 @@ for :math:`c>0`. Here :math:`c` is a shape parameter.
 The following plot shows the pdf.
 
 .. image:: ../../../../tests/imgs/stats/continuous/dweibull/dweibullpdf.png
+    :align: center
+    :width: 480

@@ -23,5 +23,9 @@ The cumulative distribution function for `cauchy` is:
 The following plots show the pdf and cdf.
 
 .. image:: ../../../../tests/imgs/stats/continuous/cauchy/cauchypdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/cauchy/cauchycdf.png
+    :align: center
+    :width: 480
