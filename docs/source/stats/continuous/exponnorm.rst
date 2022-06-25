@@ -13,5 +13,9 @@ for :math:`k>0`. Here :math:`k` is a shape parameter.
 The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/exponnorm/exponnormpdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/exponnorm/exponnormcdf.png
+    :align: center
+    :width: 480

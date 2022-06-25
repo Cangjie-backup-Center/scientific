@@ -20,5 +20,9 @@ where NormCDF is the cumulative density function of the standard normal distribu
 The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/foldnorm/foldnormpdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/foldnorm/foldnormcdf.png
+    :align: center
+    :width: 480

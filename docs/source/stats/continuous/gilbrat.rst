@@ -17,5 +17,9 @@ where NormCDF is the cumulative density function of the standard normal distribu
 The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/gilbrat/gilbratpdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/gilbrat/gilbratcdf.png
+    :align: center
+    :width: 480

@@ -12,7 +12,7 @@ Examples
 
 ::
 
-    let y = vector<Float64>([90.0, 75.0, 30.0, 60.0, 5.0, 40.0, 40.0, 5.0])
+    let y = vector([90.0, 75.0, 30.0, 60.0, 5.0, 40.0, 40.0, 5.0])
     pareto(y)
 
 Result:
@@ -25,7 +25,7 @@ Result:
 
 ::
 
-    let codelines = vector<Float64>([200.0, 120.0, 555.0, 608.0, 1024.0, 101.0, 57.0, 687.0])
+    let codelines = vector([200.0, 120.0, 555.0, 608.0, 1024.0, 101.0, 57.0, 687.0])
     let coders = Array<String>(["Fred", "Ginger", "Norman", "Max", 
                                 "Julia", "Wally", "Heidi", "Pat"])
     pareto(codelines, coders)
@@ -41,7 +41,7 @@ Result:
 
 ::
 
-    let votes = vector<Float64>([35.0, 50.0, 30.0, 5.0, 80.0])
+    let votes = vector([35.0, 50.0, 30.0, 5.0, 80.0])
     let pies = Array<String>(["Chocolate", "Apple", "Pecan", "Cherry", "Pumpkin"])
     pareto(votes, pies, 1.0)
     ylabel("Votes")

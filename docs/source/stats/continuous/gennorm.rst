@@ -11,5 +11,9 @@ where :math:`\Gamma` is the gamma function.
 The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/gennorm/gennormpdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/gennorm/gennormcdf.png
+    :align: center
+    :width: 480

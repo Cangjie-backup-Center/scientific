@@ -19,3 +19,5 @@ exponential distribution with parameter :math:`\beta`.
 The following plot shows the pdf.
 
 .. image:: ../../../../tests/imgs/stats/continuous/erlang/erlangpdf.png
+    :align: center
+    :width: 480

@@ -16,3 +16,5 @@ where :math:`A=(m/|\beta|)^m \exp(-\beta^2/2)`, :math:`B=m/|\beta|-|\beta|` and
 The following plot shows the pdf.
 
 .. image:: ../../../../tests/imgs/stats/continuous/crystalball/crystalballpdf.png
+    :align: center
+    :width: 480

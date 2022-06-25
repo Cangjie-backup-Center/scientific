@@ -33,5 +33,7 @@ Description
     The functions are plotted as follows.
 
     .. image:: ../../../tests/imgs/special/besselj.png
+        :align: center
+        :width: 480
 
     Reference: https://mathworld.wolfram.com/BesselFunctionoftheFirstKind.html

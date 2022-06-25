@@ -103,7 +103,7 @@ Description
     ::
 
         let (stat, prob) = chisquare(
-            Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0])
+            vector([16.0, 18.0, 16.0, 14.0, 12.0, 12.0])
         )
 
     Result: stat = :math:`2.0`, prob = :math:`0.84914503608460956`.
@@ -113,8 +113,8 @@ Description
     ::
 
         let (stat, prob) = chisquare(
-            Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
-            Vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0])
+            vector([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+            vector([16.0, 16.0, 16.0, 16.0, 16.0, 8.0])
         )
 
     Result: stat = :math:`3.5`, prob = :math:`0.62338762774958223`.
@@ -124,7 +124,7 @@ Description
     ::
 
         let (stat, prob) = chisquare(
-            Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]), ddof:1
+            vector([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]), ddof:1
         )
 
     Result: stat = :math:`2.0`, prob = :math:`0.73575888234288467`.
@@ -149,7 +149,7 @@ Description
     ::
 
         let (stat, prob) = powerDivergence(
-            Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+            vector([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
             method:"log-likelihood"
         )
 
@@ -160,8 +160,8 @@ Description
     ::
 
         let (stat, prob) = powerDivergence(
-            Vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
-            Vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0]),
+            vector([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+            vector([16.0, 16.0, 16.0, 16.0, 16.0, 8.0]),
             method:"log-likelihood"
         )
 
@@ -212,7 +212,7 @@ Description
 
     ::
 
-        let a1 = Vector<Float64>([1.0, 2.5, 2.5, 4.0])
+        let a1 = vector([1.0, 2.5, 2.5, 4.0])
         tie_correct(a1)
 
     Result: :math:`0.9`.

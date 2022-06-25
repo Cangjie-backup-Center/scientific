@@ -11,5 +11,9 @@ where :math:`x \ge 0, a > 0`, and :math:`c \ne 0`. :math:`\Gamma` is the gamma f
 The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/gengamma/gengammapdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/gengamma/gengammacdf.png
+    :align: center
+    :width: 480

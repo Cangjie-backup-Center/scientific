@@ -18,3 +18,5 @@ The cumulative distribution function is:
 The following plot shows the pdf.
 
 .. image:: ../../../../tests/imgs/stats/continuous/chi/chipdf.png
+    :align: center
+    :width: 480

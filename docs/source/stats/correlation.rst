@@ -34,8 +34,8 @@ Description
     ::
 
         let (r, prob) = pearsonr(
-            Vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0]),
-            Vector<Float64>([10.0, 9.0, 2.5, 6.0, 4.0])
+            vector([1.0, 2.0, 3.0, 4.0, 5.0]),
+            vector([10.0, 9.0, 2.5, 6.0, 4.0])
         )
 
     Result: r = :math:`-0.7426106572325057`, prob = :math:`0.1505558088534455`.
@@ -53,4 +53,3 @@ Description
         let (pr, prob) = pearsonr(x, y)
 
     Result: r = :math:`0.894537`, prob = :math:`0.0`.
-

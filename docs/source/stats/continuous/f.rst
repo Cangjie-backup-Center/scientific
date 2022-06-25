@@ -14,3 +14,5 @@ where :math:`x > 0`.
 The following plots show the pdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/f/fpdf.png
+    :align: center
+    :width: 480

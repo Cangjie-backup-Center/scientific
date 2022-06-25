@@ -18,5 +18,9 @@ The cumulative distribution function is:
 The following plots show the pdf and cdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/foldcauchy/foldcauchypdf.png
+    :align: center
+    :width: 480
 
 .. image:: ../../../../tests/imgs/stats/continuous/foldcauchy/foldcauchycdf.png
+    :align: center
+    :width: 480

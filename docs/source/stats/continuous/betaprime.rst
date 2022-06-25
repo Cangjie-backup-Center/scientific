@@ -13,3 +13,5 @@ is the beta function.
 The following plot shows the pdf:
 
 .. image:: ../../../../tests/imgs/stats/continuous/betaprime/betaprimepdf.png
+    :align: center
+    :width: 480

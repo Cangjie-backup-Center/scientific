@@ -160,8 +160,8 @@ Result:
 
 ::
 
-    let x = Vector<Float64>([1.0, 3.0, 5.0, 7.0, 10.0])
-    let y = Vector<Float64>([2.0, 5.0, 6.0, 7.0, 11.0])
+    let x = vector([1.0, 3.0, 5.0, 7.0, 10.0])
+    let y = vector([2.0, 5.0, 6.0, 7.0, 11.0])
     let h1: Stair = stairs(x, y)
     let h2: Stair = stairs(x, y)
     let h3: Stair = stairs(x, y)
