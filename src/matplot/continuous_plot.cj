@@ -890,5 +890,5 @@ public func continuousPlot() {
     // gilbratPlot()
     // gompertzPlot()
     // tPlot()
-    f.height(f.height() / 2)
+    f.height(f.height() * 2)
 }
