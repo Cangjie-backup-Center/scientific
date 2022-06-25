@@ -47,6 +47,6 @@ Description
 
     Result:
 
-    .. image:: ../../tests/imgs/ode/rk_45.svg
+    .. image:: ../../tests/imgs/ode/rk_45.png
         :align: center
         :width: 480
