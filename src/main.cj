@@ -73,6 +73,7 @@ import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
 import linear.*
 import linear.benchmarks.*
+import fft.testFFT
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
@@ -270,6 +271,10 @@ func runUnitTests() {
     testCholesky()
     testChoFactor()
     testChoSolve()
+
+    print("* Test FFT\n")
+    testFFT()
+
     print("* Test plotting functions\n")
     // testPlot()
     // testHist()

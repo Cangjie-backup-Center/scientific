@@ -24,6 +24,9 @@ asa111: src/thirdParty/asa111/asa111.c
 mt19937: src/thirdParty/mt19937/mt19937.c src/thirdParty/mt19937/mt19937-jump.c
 	gcc -O2 src/thirdParty/mt19937/mt19937.c src/thirdParty/mt19937/mt19937-jump.c -shared -fPIC -o src/thirdParty/solib/libmt19937.so
 
+pocketfft: src/thirdParty/pocketfft/pocketfft.c src/thirdParty/pocketfft/pocketfft.h
+	gcc -O2 src/thirdParty/pocketfft/pocketfft.c src/thirdParty/pocketfft/pocketfft.h -shared -fPIC -o src/thirdParty/solib/libpocketfft.so
+
 utils: src/utils/utils.c
 	gcc -O2 src/utils/utils.c -shared -fPIC -o src/thirdParty/solib/libutils.so
 
