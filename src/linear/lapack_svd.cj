@@ -28,11 +28,11 @@ public func svd(a: Matrix<Float64>, full_matrices!:Bool = true): (Matrix<Float64
     var jobu: UInt32
     var jobvt: UInt32
     if (full_matrices) {
-        jobu = ord('a')
-        jobvt = ord('a')
+        jobu = UInt32('a')
+        jobvt = UInt32('a')
     } else {
-        jobu = ord('s')
-        jobvt = ord('s')
+        jobu = UInt32('s')
+        jobvt = UInt32('s')
     }
     let acopy = a.copy()
     let m = acopy.getRows()
@@ -240,8 +240,8 @@ public func testDgesvd() {
     )
     let jobu: Char = 'a'
     let jobvt: Char = 'a'
-    let cjobu: UInt32 = ord(jobu)
-    let cjobvt: UInt32 = ord(jobvt)
+    let cjobu: UInt32 = UInt32(jobu)
+    let cjobvt: UInt32 = UInt32(jobvt)
     let m = a.getRows()
     let n = a.getCols()
     let lda: Int64 = m

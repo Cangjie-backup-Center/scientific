@@ -63,9 +63,9 @@ public func solveTriangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool)
     }
     let trans: Char = 'N'
     let diag: Char = 'N'
-    let cuplo: UInt32 = ord(uplo)
-    let ctrans: UInt32 = ord(trans)
-    let cdiag: UInt32 = ord(diag)
+    let cuplo: UInt32 = UInt32(uplo)
+    let ctrans: UInt32 = UInt32(trans)
+    let cdiag: UInt32 = UInt32(diag)
     let acopy = a.copy()
     let bcopy = b.copy()
     let info = unsafe{ LAPACKE_dtrtrs(IntNative(LAPACK_COL_MAJOR), 
@@ -237,9 +237,9 @@ public func testDtrtrs() {
     let uplo: Char = 'L'
     let trans: Char = 'N'
     let diag: Char = 'N'
-    let cuplo: UInt32 = ord(uplo)
-    let ctrans: UInt32 = ord(trans)
-    let cdiag: UInt32 = ord(diag)
+    let cuplo: UInt32 = UInt32(uplo)
+    let ctrans: UInt32 = UInt32(trans)
+    let cdiag: UInt32 = UInt32(diag)
     let info = unsafe { LAPACKE_dtrtrs(IntNative(LAPACK_COL_MAJOR), 
                         UInt8(cuplo),UInt8(ctrans),UInt8(cdiag),IntNative(N), 
                         IntNative(nrhs), a.ptr, 

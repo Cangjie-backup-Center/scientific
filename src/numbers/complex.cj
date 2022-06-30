@@ -26,7 +26,7 @@ public func assertApproxEqualC<T>(a: T, b: T, atol!:Float64 = 1e-7): Unit where 
     }
 }
 
-public record Complex64 {
+public struct Complex64 {
     public var real: Float64
     public var imag: Float64
 
@@ -103,7 +103,7 @@ extend Complex64 <: ToString {
     }
 }
 
-public record Complex32 {
+public struct Complex32 {
     public var real: Float32
     public var imag: Float32
 

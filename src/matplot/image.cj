@@ -6,7 +6,7 @@ import linear.Tensor
 import linear.tensor
 
 @c
-record ImageInfo {
+struct ImageInfo {
     let data: CPointer<UInt8>
     let nchannel: Int64
     let row: Int64

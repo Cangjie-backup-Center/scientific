@@ -15,7 +15,7 @@ foreign func LAPACKE_dlange(
 
 public func norm(a: Matrix<Float64>, norm: Char): Float64 {
     let LAPACK_COL_MAJOR: Int64 = 102
-    let cnorm: UInt32 = ord(norm)
+    let cnorm: UInt32 = UInt32(norm)
     let m = a.getRows()
     let n = a.getCols()
     let lda = m
@@ -56,7 +56,7 @@ public func testDlange() {
          [2.0, 3.0, 4.0]]
     )
     let norm: Char = 'F'
-    let cnorm: UInt32 = ord(norm)
+    let cnorm: UInt32 = UInt32(norm)
     let m = a.getRows()
     let n = a.getCols()
     let lda = m

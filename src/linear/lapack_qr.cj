@@ -44,8 +44,8 @@ public func cj_dormqr(a: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64>
     let LAPACK_COL_MAJOR: Int64 = 102
     let side: Char = 'l'
     let trans: Char = 'n'
-    let cside: UInt32 = ord(side)
-    let ctrans: UInt32 = ord(trans)
+    let cside: UInt32 = UInt32(side)
+    let ctrans: UInt32 = UInt32(trans)
     let m = a.getRows()
     let n = a.getCols()
     let lda: Int64 = m
@@ -63,8 +63,8 @@ public func cj_dormqr_c(a: Matrix<Float64>, c: Matrix<Float64>, tau: Vector<Floa
     let LAPACK_COL_MAJOR: Int64 = 102
     let side: Char = 'l'
     let trans: Char = 'n'
-    let cside: UInt32 = ord(side)
-    let ctrans: UInt32 = ord(trans)
+    let cside: UInt32 = UInt32(side)
+    let ctrans: UInt32 = UInt32(trans)
     let m = a.getRows()
     let n = a.getCols()
     let lda: Int64 = m
@@ -172,8 +172,8 @@ public func testDormqr() {
 
     let side: Char = 'l'
     let trans: Char = 'n'
-    let cside: UInt32 = ord(side)
-    let ctrans: UInt32 = ord(trans)
+    let cside: UInt32 = UInt32(side)
+    let ctrans: UInt32 = UInt32(trans)
 
     let k: Int64 = m
     let ldc: Int64 = m

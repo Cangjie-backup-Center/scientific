@@ -2,14 +2,14 @@ public interface Evaluable {
     func eval(x: Float64): Float64
 }
 
-record Func <: Evaluable {
+struct Func <: Evaluable {
     @differentiable[except: [this]]
     public func eval(x: Float64): Float64 {
         return x
     }
 }
 
-record Func2 <: Evaluable {
+struct Func2 <: Evaluable {
     @differentiable[except: [this]]
     public func eval(x: Float64): Float64 {
         return x * x
