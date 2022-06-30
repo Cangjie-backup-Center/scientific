@@ -12,22 +12,16 @@ import utils.assertEqual
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
 
-public interface Number<T> {
+public interface Number<T> <: Equatable<T> {
     static func fromInt(n: Int64): T
     static func getSize(): UInt64
     static func getType(): String
     operator func +(right: T): T
     operator func -(right: T): T
     operator func *(right: T): T
-    operator func ==(right: T): Bool
-    operator func !=(right: T): Bool
 }
 
-public interface Real<T> <: Number<T> {
-    operator func <(right: T): Bool
-    operator func <=(right: T): Bool
-    operator func >(right: T): Bool
-    operator func >=(right: T): Bool
+public interface Real<T> <: Number<T> & Comparable<T> {
     static func abs(n: T): T
     func toFloat64(): Float64
 }

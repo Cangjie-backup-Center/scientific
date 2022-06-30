@@ -172,7 +172,7 @@ Description
 .. function:: rankdata(a[, method])
 
     :module: stats.stattest
-    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param T: type parameter, implements Real, Hashable.
     :param a: Vector<T>
     :param method: String, see below
     :return: Vector<Float64>, rank of each element in ``a``.
@@ -230,7 +230,7 @@ Description
 .. function:: kruskal(samples)
 
     :module: stats.stattest
-    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param T: type parameter, implements Real, Hashable.
     :param samples: Array<Vector<T>>
     :return: (Float64, Float64)
 
@@ -241,7 +241,7 @@ Description
 .. function:: ranksums(a, b)
 
     :module: stats.stattest
-    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param T: type parameter, implements Real, Hashable.
     :param a: Vector<T>
     :param b: Vector<T>
     :param alternative: String, one of "two-sided" (default), "greater" or "less"
@@ -254,7 +254,7 @@ Description
 .. function:: friedmanchisquare(samples)
 
     :module: stats.stattest
-    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param T: type parameter, implements Real, Hashable.
     :param samples: Matrix<T>
     :return: (Float64, Float64)
 
@@ -265,7 +265,7 @@ Description
 .. function:: wilcoxon(x, y[, alternative])
 
     :module: stats.stattest
-    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param T: type parameter, implements Real, Hashable.
     :param x: Vector<T>
     :param y: Vector<T>
     :param alternative: String, one of "two-sided" (default), "greater" or "less"
@@ -278,7 +278,7 @@ Description
 .. function:: mannwhitneyu(x, y[, alternative, continuity])
 
     :module: stats.stattest
-    :param T: type parameter, implements Real, Comparable, Hashable.
+    :param T: type parameter, implements Real, Hashable.
     :param x: Vector<T>
     :param y: Vector<T>
     :param alternative: String, one of "two-sided" (default), "greater" or "less"

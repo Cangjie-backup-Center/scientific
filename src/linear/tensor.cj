@@ -987,7 +987,7 @@ extend Tensor<T> where T <: Real<T> {
     }
 }
 
-public interface TensorOp<T> where T <: Number<T> {
+public interface TensorOp<T> <: Number<T> where T <: Number<T> {
     /* Matrix-matrix multiplication */
     static func matprod(a: Matrix<T>, b: Matrix<T>): Matrix<T>
 
@@ -1303,13 +1303,13 @@ public func gradient<T>(m: Matrix<T>, spacing_x!: T, spacing_y!: T): (Matrix<T>,
     return (dx, dy)
 }
 
-public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
+public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> {
     let a: Array<T> = v.toArray()
     a.sort()
     return Vector<T>(a)
 }
 
-public func sortedDescending<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
+public func sortedDescending<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> {
     let a: Array<T> = v.toArray()
     a.sortDescending()
     return Vector<T>(a)
