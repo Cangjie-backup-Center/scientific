@@ -25,7 +25,7 @@ public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float6
     let rank_map = HashMap<T, Float64>()
 
     // First, sort the vector
-    let sorted_a: Vector<T> = sorted<T>(a)
+    let sorted_a = sorted(a)
 
     // Now, go over sorted_a and obtain the ranks of each entry,
     // store them in rank_map.
@@ -96,8 +96,8 @@ public func tiecorrect(a: Vector<Float64>): Float64 {
 }
 
 public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
-    let alldata: Vector<T> = concat<T>(samples)
-    let ranked: Vector<Float64> = rankdata<T>(alldata)
+    let alldata = concat(samples)
+    let ranked = rankdata(alldata)
     let ties: Float64 = tiecorrect(ranked)
     var ssbn: Float64 = 0.0
     var totaln: Int64 = 0
@@ -120,8 +120,8 @@ public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <:
 }
 
 public func ranksums<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64) where T <: Real<T> & Comparable<T> & Hashable {
-    let alldata = concat<T>(a, b)
-    let ranked = rankdata<T>(alldata)
+    let alldata = concat(a, b)
+    let ranked = rankdata(alldata)
     let n1 = a.size()
     let n2 = b.size()
     var s: Float64 = 0.0
@@ -141,12 +141,12 @@ public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64) where T
     }
     let n = samples.getCols()
 
-    let samplesT: Matrix<T> = samples.transpose()
+    let samplesT = samples.transpose()
 
     // Collect all ranks in a matrix
     var ranks = empty<Float64>(n, k)
     for (i in 0..n) {
-        ranks[i] = rankdata<T>(samplesT[i])
+        ranks[i] = rankdata(samplesT[i])
     }
 
     // Compute tie correction
@@ -171,8 +171,8 @@ public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64) where T
 public func wilcoxon<T>(d: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
     where T <: Real<T> & Comparable<T> & Hashable {
     // First, remove all zeros from d
-    let d2: Vector<T> = d.filter({x => x != T.fromInt(0)})
-    let r = rankdata<T>(abs<T>(d2))
+    let d2 = d.filter({x => x != T.fromInt(0)})
+    let r = rankdata(abs(d2))
     var r_plus: Float64 = 0.0
     var r_minus: Float64 = 0.0
     let n = d2.size()
@@ -205,14 +205,14 @@ public func wilcoxon<T>(d: Vector<T>, alternative!:String = "two-sided"): (Float
 
 public func wilcoxon<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
     where T <: Real<T> & Comparable<T> & Hashable {
-    return wilcoxon<T>(x - y, alternative:alternative)
+    return wilcoxon(x - y, alternative:alternative)
 }
 
 public func mannwhitneyu<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided",
                             continuity!:Bool = true): (Float64, Float64)
     where T <: Real<T> & Comparable<T> & Hashable {
-    let xy = concat<T>(x, y)
-    let ranks = rankdata<T>(xy)
+    let xy = concat(x, y)
+    let ranks = rankdata(xy)
     let n1 = x.size()
     let n2 = y.size()
     var R1: Float64 = 0.0
