@@ -3,18 +3,15 @@ import os
 import subprocess
 
 def runBenchmark(testname, testsize, seed):
-    with open("testinfo.json", "w") as f:
-        info = {"testname": testname, "testsize": testsize, "testseed": seed}
-        json.dump(info, f, indent=4)
-    with open("testoutput.json", "w") as f:
-        f.write("")
-    
-    os.system("./bin/main")
-
-    with open("testoutput.json", "r") as f:
-        res = json.load(f)
-        if res['success']:
-            return res['time']
+    with subprocess.Popen(
+        ["./bin/main", "--test=%s" % testname, "--size=%d" % testsize,
+         "--seed=%d" % seed], stdout=subprocess.PIPE) as p:
+        output, _ = p.communicate()
+        output = output.decode('UTF-8').split('\n')
+        for line in output:
+            print(line)
+        output = float(output[2])
+    return output
 
 
 # Run all benchmarks

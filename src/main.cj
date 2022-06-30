@@ -1,4 +1,7 @@
 from std import io.*
+from std import os.*
+from std import argopt.*
+from std import convert.*
 from encoding import json.*
 
 import special.testSpecial
@@ -331,39 +334,29 @@ func runUnitTests() {
 }
 
 main() {
-    // First, check if test info is available
-    let testinfo: String = "./testinfo.json"
-    var fs: FileStream = FileStream(testinfo)
-    let testoutput: String = "./testoutput.json"
-    var fs_out: FileStream = FileStream(testoutput)
-    if (fs.openFile()) {
-        var data = fs.readAllText()
-        if (data != "") {
-            var jv: JsonObject = JsonValue.fromStr(data).asObject().getOrThrow()
-            let testname: String = jv.get("testname").asString().getOrThrow().getValue()
-            let testsize: Int64 = jv.get("testsize").asInt().getOrThrow().getValue()
-            let testseed: Int64 = jv.get("testseed").asInt().getOrThrow().getValue()
-
-            var jv_out = JsonObject()
+    // Check for system arguments
+    let args = os.getArgs()
+    let argOpt = ArgOpt(args, "", Array<String>(["size=", "seed=", "test="]))
+    let test: Option<String> = argOpt.getArg("--test")
+    match (test) {
+        case Some(v) =>
+            let size = parseInt64(argOpt.getArg("--size").getOrThrow()).getOrThrow()
+            let seed = parseInt64(argOpt.getArg("--seed").getOrThrow()).getOrThrow()
             var time: Float64 = 0.0
-            if (testname == "mult") {
-                time = multPerformance(testsize, testseed)
-            } else if (testname == "solve") {
-                time = solvePerformance(testsize, testseed)
-            } else if (testname == "inv") {
-                time = invPerformance(testsize, testseed)
+            if (test == "mult") {
+                time = multPerformance(size, seed)
+            } else if (test == "solve") {
+                time = solvePerformance(size, seed)
+            } else if (test == "inv") {
+                time = invPerformance(size, seed)
             } else {
                 throw IllegalArgumentException("Unrecognized testname.")
             }
-            jv_out.put("success", JsonBool(true))
-            jv_out.put("time", JsonFloat(time))
-            if (fs_out.openFile()) {
-                fs_out.write(jv_out.toJsonString())
-            }
-            fs_out.close()
-        } else {
-            runUnitTests()
-        }
+            println(time)
+            return
+        case None => ()
     }
-    fs.close()
+
+    // Otherwise, run unit tests
+    runUnitTests()
 }
