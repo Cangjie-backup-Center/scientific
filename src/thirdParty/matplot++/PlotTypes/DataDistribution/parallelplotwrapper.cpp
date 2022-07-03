@@ -66,6 +66,10 @@ class matplot::axis_type* c_zero_axis(class matplot::axis_type* ptr, bool zero_a
     return  &ptr->zero_axis(zero_axis);
 }
 
+class matplot::axis_type* c_axis_limits(class matplot::axis_type* ptr, double start ,double end) {
+    return  &ptr->limits({start, end});
+}
+
 #ifdef __cplusplus
 };
 #endif

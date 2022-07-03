@@ -44,6 +44,7 @@ foreign func c_axes_xlabel(axes: CPointer<Unit>, str: CString): Unit
 foreign func c_axes_ylabel(axes: CPointer<Unit>, str: CString): Unit
 /* Return pointer to matplot::axis_type. */
 foreign func c_x_axis(ptr: CPointer<Unit>): CPointer<Unit>
+foreign func c_r_axis(ptr: CPointer<Unit>): CPointer<Unit>
 foreign func c_legend(visible: Bool): Unit
 foreign func c_axis_range(
     x_start: Float64, x_end: Float64, y_start: Float64, y_end: Float64): Unit
@@ -53,6 +54,7 @@ foreign func c_axis_type_tick_values(
 foreign func c_axis_type_ticklabels(
     axis: CPointer<Unit>, ticklabels: CPointer<CString>, len: Int64): CPointer<Unit>
 foreign func c_zero_axis(ptr: CPointer<Unit>, zero_axis: Bool): CPointer<Unit>
+foreign func c_axis_limits(ptr: CPointer<Unit>, start: Float64, end: Float64): CPointer<Unit>
 foreign func c_figure(): Unit
 foreign func c_gca(): CPointer<Unit>
 
@@ -89,6 +91,11 @@ public class AxisType {
 
     public func zero_axis(zero_axis: Bool): AxisType {
         this.ptr = unsafe { c_zero_axis(this.ptr, zero_axis) }
+        return this
+    }
+
+    public func limits(start: Float64, end: Float64) {
+        this.ptr = unsafe{ c_axis_limits(this.ptr, start, end) }
         return this
     }
 }
@@ -144,6 +151,11 @@ public class AxesType {
 
     public func x_axis(): AxisType {
         let handle = unsafe { c_x_axis(this.ptr) }
+        return AxisType(handle)
+    }
+
+    public func r_axis(): AxisType {
+        let handle = unsafe { c_r_axis(this.ptr) }
         return AxisType(handle)
     }
 }

@@ -65,6 +65,9 @@ add_library(cjmat SHARED
     PlotTypes/DiscreteData/stemplot3dwrapper.cpp
     PlotTypes/DiscreteData/stemplot3dwrapper.h
 
+    PlotTypes/PolarPlots/polarlinewrapper.cpp
+    PlotTypes/PolarPlots/polarlinewrapper.h
+
     PlotTypes/Surfaces/surfacewrapper.cpp
     PlotTypes/Surfaces/surfacewrapper.h
 

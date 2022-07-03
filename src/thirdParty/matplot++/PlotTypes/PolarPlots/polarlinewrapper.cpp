@@ -1,0 +1,31 @@
+#include <matplot/matplot.h>
+#include "../LinePlots/lineplotwrapper.h"
+#include "../../common.h"
+
+using namespace std;
+using namespace matplot;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+class matplot::line* c_polarplot(double* theta, size_t theta_len, double* rho, size_t rho_len, char* line_spec) {
+    vector<double> vec_theta(theta, theta + theta_len);
+    vector<double> vec_rho(rho, rho + rho_len);
+    string_view str_line_spec(line_spec);
+    auto handle = polarplot(vec_theta, vec_rho, line_spec);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::line* c_polarplot_rho(double* rho, size_t rho_len, char* line_spec) {
+    vector<double> vec_rho(rho, rho + rho_len);
+    string_view str_line_spec(line_spec);
+    auto handle = polarplot(vec_rho, line_spec);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
+#ifdef __cplusplus
+};
+#endif

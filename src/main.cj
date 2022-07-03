@@ -114,6 +114,7 @@ import matplot.testFilledContour
 import matplot.testFunctionContour
 import matplot.testImageShow
 import matplot.continuousPlot
+import matplot.testPolarPlot
 
 import matplot.testTCDF
 import ode.testOde
@@ -315,7 +316,8 @@ func runUnitTests() {
     // testFunctionContour()
     // testImageShow()
     // testTCDF()
-    testBarPlot()
+    // testBarPlot()
+    testPolarPlot()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
