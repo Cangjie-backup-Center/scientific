@@ -1,4 +1,4 @@
-all: rnglib ranlib pdflib cdflib besselj linpackd asa111 mt19937 utils cephes
+all: rnglib ranlib pdflib cdflib besselj linpackd asa111 mt19937 pocketfft utils
 
 rnglib: src/thirdParty/rnglib/rnglib.c
 	gcc -O2 src/thirdParty/rnglib/rnglib.c -shared -fPIC -o src/thirdParty/solib/librng.so
@@ -29,6 +29,3 @@ pocketfft: src/thirdParty/pocketfft/pocketfft.c src/thirdParty/pocketfft/pocketf
 
 utils: src/utils/utils.c
 	gcc -O2 src/utils/utils.c -shared -fPIC -o src/thirdParty/solib/libutils.so
-
-cephes: src/thirdParty/cephes
-	cd src/thirdParty/cephes; git clone https://gitee.com/xiongjinggitee/cephes; cd cephes; make libmd.a; gcc *.o -fPIC -shared -o libcephes.so; cp libcephes.so ../../solib/libcephes.so; rm -f *.o

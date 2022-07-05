@@ -24,4 +24,14 @@ else
 fi
 cp libopenblas.so ../solib/libopenblas.so
 cp libopenblas.so.0 ../solib/libopenblas.so.0
+cd ../../..
+
+# cephes
+cd src/thirdParty/cephes
+git clone https://gitee.com/xiongjinggitee/cephes
+cd cephes
+make libmd.a
+gcc *.o -fPIC -shared -o libcephes.so
+cp libcephes.so ../../solib/libcephes.so
+rm -f *.o
 cd ../../../..
