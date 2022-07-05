@@ -4,7 +4,6 @@ from std import ffi.c.*
 from std import math.*
 import numbers.Number
 import linear.Vector
-import linear.Matrix
 import linear.linspace
 
 foreign func c_polarplot(

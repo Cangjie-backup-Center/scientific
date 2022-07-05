@@ -1,6 +1,5 @@
 #include <matplot/matplot.h>
 #include "../LinePlots/lineplotwrapper.h"
-#include "../../common.h"
 
 using namespace std;
 using namespace matplot;
