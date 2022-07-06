@@ -26,6 +26,18 @@ class matplot::line* c_polarscatter_sz(double* theta, size_t theta_len, double* 
     return handle.get();
 }
 
+class matplot::line* c_polarscatter_SZ_COL(double* theta, double* rho, double* sz, double* color, size_t len, char* line_spec) {
+    vector<double> vec_theta(theta, theta + len);
+    vector<double> vec_rho(rho, rho + len);
+    vector<double> vec_sz(sz, sz + len);
+    vector<double> vec_color(color, color + len);
+
+    string_view str_line_spec(line_spec);
+    auto handle = polarscatter(vec_theta, vec_rho, vec_sz, vec_color, line_spec);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
 #ifdef __cplusplus
 };
 #endif

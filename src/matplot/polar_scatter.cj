@@ -8,12 +8,26 @@ import linear.linspace
 
 foreign func c_polarscatter(theta: CPointer<Float64>, theta_len: Int64, rho: CPointer<Float64>, rho_len: Int64, line_spec: CString):CPointer<Unit>
 foreign func c_polarscatter_sz(theta: CPointer<Float64>, theta_len: Int64, rho: CPointer<Float64>, rho_len: Int64, sz: Float64, line_spec: CString):CPointer<Unit>
+foreign func c_polarscatter_SZ_COL(theta: CPointer<Float64>, rho: CPointer<Float64>, sz: CPointer<Float64>, colors: CPointer<Float64>, len: Int64, line_spec: CString):CPointer<Unit>
 
 public func polarscatter(theta: Vector<Float64>, rho: Vector<Float64>, line_spec!: String=""):Line {
     let size = theta.size()
     let handle = unsafe { c_polarscatter(theta.ptr, size, rho.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
+
+public func polarscatter(theta: Vector<Float64>, rho: Vector<Float64>, point_sz: Float64, line_spec!: String="") {
+    let size = theta.size()
+    let handle = unsafe { c_polarscatter_sz(theta.ptr, size, rho.ptr, size, point_sz, CString(line_spec)) }
+    return Line(handle)
+}
+
+public func polarscatter(theta: Vector<Float64>, rho: Vector<Float64>, sz: Vector<Float64>, color: Vector<Float64>, line_spec!: String="") {
+    let size = theta.size()
+    let handle = unsafe { c_polarscatter_SZ_COL(theta.ptr, rho.ptr, sz.ptr, color.ptr, size, CString(line_spec)) }
+    return Line(handle)
+}
+
 
 public func testPolarScatter1() {
     let theta = linspace(PI64/4.0, PI64*2.0, num:8)
@@ -24,6 +38,30 @@ public func testPolarScatter1() {
     clear()
 }
 
+public func testPolarScatter2() {
+    let theta = linspace(0.0, 2.0 * PI64, num:20)
+    var m: Random = Random(0)
+    let rho = randn(m, 20, 0.0, 1.0)
+    let size = 10.0
+
+    polarscatter(theta, rho, size, line_spec: "filled")
+    save("./tests/imgs/polar_scatter/polarScatter_2.svg", "svg")
+    clear()
+}
+
+public func testPolarScatter3() {
+    let theta = linspace(PI64 / 4.0, 2.0 * PI64, num: 8)
+    let rho = linspace(10.0, 20.0, num:8)
+    let sz = linspace(10.0, 30.0, num:8)
+    let colors = vector<Float64>([1.0, 2.0, 1.0, 2.0, 1.0, 2.0, 1.0, 2.0])
+
+    polarscatter(theta, rho, sz, colors, line_spec: "filled")
+    save("./tests/imgs/polar_scatter/polarScatter_3.svg", "svg")
+    clear()
+}
+
 public func testPolarScatter() {
     testPolarScatter1()
+    testPolarScatter2()
+    testPolarScatter3()
 }
