@@ -56,6 +56,7 @@ import stats.continuous.testHalflogistic
 import stats.continuous.testHalfnorm
 import stats.continuous.testHalfgennorm
 import stats.continuous.testHypsecant
+import stats.continuous.testInvgamma
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
 import stats.continuous.testUniform
@@ -201,6 +202,7 @@ func runUnitTests() {
     testHalfnorm()
     testHalfgennorm()
     testHypsecant()
+    testInvgamma()
     testWeibull_min()
     testUniform()
 /*
