@@ -74,7 +74,6 @@ public func gennormCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Floa
     } else if(x == 0.0) {
         t = 0.0
     }
-    // igamc error
     let temp = 0.5 + t - t * unsafe { igamc(1.0 / k, pow(abs(y), k)) }
     return temp
 
