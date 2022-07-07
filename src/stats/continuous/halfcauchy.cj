@@ -84,7 +84,7 @@ public func halfcauchyPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0
         throw IllegalArgumentException("halfcauchyPPF: quantile out of bound.")
     }
 
-    let temp = 2.0 / PI64 * q
+    let temp = 0.5 * PI64 * q
     let res = tan(temp)
     return res * scale + loc
 
@@ -117,7 +117,7 @@ public func testHalfcauchy() {
     print("    - testHalfcauchy\n")
     assertApproxEqual(halfcauchyLogPDF(3.0, loc: 2.0, scale: 1.0),    -1.1447298858494002,   atol:1e-13)
     assertApproxEqual(halfcauchyLogCDF(3.0, loc: 2.0, scale: 1.0),    -0.6931471805599453,   atol:1e-13)
-    assertApproxEqual(halfcauchyLogPPF(0.7, loc: 2.0, scale: 1.0),    3.9626105055051504,    atol:1e-13)
+    assertApproxEqual(halfcauchyPPF(0.7, loc: 2.0, scale: 1.0),       3.9626105055051504,    atol:1e-13)
 }
 
 
