@@ -51,6 +51,7 @@ import stats.continuous.testGengamma
 import stats.continuous.testGenhalflogistic
 import stats.continuous.testGilbrat
 import stats.continuous.testGompertz
+import stats.continuous.testHalfcauchy
 import stats.continuous.testWeibull_min
 import stats.continuous.lognormSample
 import stats.continuous.testUniform
@@ -191,6 +192,7 @@ func runUnitTests() {
     testGenhalflogistic()
     testGilbrat()
     testGompertz()
+    testHalfcauchy()
     testWeibull_min()
     testUniform()
 

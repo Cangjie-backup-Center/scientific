@@ -49,7 +49,7 @@ public func anglitCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
     let y = (x - loc) / scale
 
     if(y < (-PI64 * 0.25) || y > PI64 * 0.25) {
-        throw IllegalArgumentException("anglitPDF: input value out of bound.")
+        throw IllegalArgumentException("anglitCDF: input value out of bound.")
     }
 
     return 0.5 + 0.5 * sin(2.0 * y)
@@ -64,7 +64,7 @@ public func anglitLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
     let y = (x - loc) / scale
 
     if(y < (-PI64 * 0.25) || y > PI64 * 0.25) {
-        throw IllegalArgumentException("anglitLogPDF: input value out of bound.")
+        throw IllegalArgumentException("anglitLogCDF: input value out of bound.")
     }
 
     let temp = anglitCDF(x, loc: loc, scale: scale)
