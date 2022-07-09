@@ -124,6 +124,7 @@ import matplot.testImageShow
 import matplot.continuousPlot
 import matplot.testPolarPlot
 import matplot.testPolarScatter
+import matplot.testPolarHist
 
 import matplot.testTCDF
 import ode.testOde
@@ -335,7 +336,8 @@ func runUnitTests() {
     // testTCDF()
     // testBarPlot()
     // testPolarPlot()
-    testPolarScatter()
+    // testPolarScatter()
+    testPolarHist()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

@@ -11,8 +11,7 @@ using namespace std;
 extern "C" {
 #endif
 
-vector<histogram_handle> histogram_handles;
-
+std::vector<matplot::histogram_handle> histogram_handles;
 class matplot::histogram* c_hist(double* x, size_t x_len, char* binning_algorithm, char* normalization) {
     vector<double> vec_x(x, x + x_len);
     string_view str_algorithm(binning_algorithm);

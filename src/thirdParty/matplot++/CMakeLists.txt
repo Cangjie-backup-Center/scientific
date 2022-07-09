@@ -69,6 +69,8 @@ add_library(cjmat SHARED
     PlotTypes/PolarPlots/polarlinewrapper.h
     PlotTypes/PolarPlots/polarscatterwrapper.cpp
     PlotTypes/PolarPlots/polarscatterwrapper.h
+    PlotTypes/PolarPlots/polarhistwrapper.cpp
+    PlotTypes/PolarPlots/polarhistwrapper.h
 
     PlotTypes/Surfaces/surfacewrapper.cpp
     PlotTypes/Surfaces/surfacewrapper.h
