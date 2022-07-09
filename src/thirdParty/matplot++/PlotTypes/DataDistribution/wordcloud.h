@@ -7,11 +7,14 @@ typedef unsigned long size_t;
 extern "C" {
 #endif
 
+typedef struct {
+    char** tokens;
+    int64_t size;
+} Tokens;
+
+Tokens c_tokenize(char* text);
+
 void c_wordcloud(char* text, char** black_list, size_t len);
-
-char** c_tokenize(char* text);
-
-int64_t c_tokenize_sz(char* text);
 
 char** c_wordcount_tokens(char* text, char** black_list, size_t len);
 

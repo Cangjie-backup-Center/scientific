@@ -18,7 +18,7 @@ void c_wordcloud(char* text, char** black_list, size_t len) {
     wordcloud(str_text, vec_bl_lst);
 }
 
-char** c_tokenize(char* text) {
+Tokens c_tokenize(char* text) {
     string_view text_view(text);
     vector<string> tokens = tokenize(text_view);
     int sz = tokens.size();
@@ -26,14 +26,13 @@ char** c_tokenize(char* text) {
     for (int i = 0; i < sz; ++i) {
         ptr[i] = (char*)tokens[i].data();
     }
-    return ptr;
-}
+    Tokens res = {
+        ptr,
+        static_cast<int64_t>(tokens.size())
+    };
 
-int64_t c_tokenize_sz(char* text) {
-    string_view text_view(text);
-    return tokenize(text_view).size();
+    return res;
 }
-
 
 static std::pair<std::vector<std::string>, std::vector<size_t>>
     c_wordcount(char* text, char** black_list, size_t len) {

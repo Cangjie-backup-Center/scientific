@@ -9,8 +9,17 @@ import numbers.Number
 import linear.Vector
 
 foreign func c_wordcloud(text: CString, black_list: CPointer<CString>, len: Int64): Unit
-foreign func c_tokenize(text: CString): CPointer<CString>
-foreign func c_tokenize_sz(text: CString): Int64
+foreign func c_tokenize(text: CString): Tokens
+
+@c
+struct Tokens{
+    var tokens: CPointer<CString>
+    var size: Int64
+    init(tokens_: CPointer<CString>, size_: Int64) {
+        tokens = tokens_
+        size = size_
+    }
+}
 
 public func wordcloud(text: String, black_list: Array<String>) {
     let size = black_list.size()
@@ -23,12 +32,10 @@ public func wordcloud(text: String, black_list: Array<String>) {
 }
 
 public func tokenize(text: String): Array<String> {
-    let tokens = unsafe { c_tokenize(CString(text)) }
+    let tokens: Tokens = unsafe { c_tokenize(CString(text)) }
     let res = ArrayList<String>()
-    //an ugly way to get nums
-    let nums = unsafe{ c_tokenize_sz(CString(text)) }
-    for (i in 0..nums) {
-        res.append(unsafe{tokens.read(i)}.toString())
+    for (i in 0..tokens.size) {
+        res.append(unsafe{(tokens.tokens).read(i)}.toString())
     }
     return res.toArray()
 }
