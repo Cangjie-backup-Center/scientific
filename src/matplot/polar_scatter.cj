@@ -60,8 +60,33 @@ public func testPolarScatter3() {
     clear()
 }
 
+public func testPolarScatter4() {
+    let theta = linspace(0.0, 360.0, num:50)
+    let rho_deg = theta.apply({t => 0.0005 * t})
+    let rho_rad = rho_deg.apply({t => t * PI64 / 180.0})
+
+    polarscatter(theta, rho_rad)
+    save("./tests/imgs/polar_scatter/polarScatter_4.svg", "svg")
+    clear()
+}
+
+public func testPolarScatter5() {
+    let theta = linspace(PI64 / 6.0, 2.0 * PI64, num:12)
+    var m: Random = Random(0)
+    let rho = randn(m, 12, 0.0, 1.0)
+    let ps = polarscatter(theta, rho, line_spec:"filled")
+    ps.marker("square")
+    ps.marker_size(20.0)
+    ps.marker_color(0.5, 1.0, 0.0)
+
+    save("./tests/imgs/polar_scatter/polarScatter_5.svg", "svg")
+    clear()
+}
+
 public func testPolarScatter() {
     testPolarScatter1()
     testPolarScatter2()
     testPolarScatter3()
+    testPolarScatter4()
+    testPolarScatter5()
 }
