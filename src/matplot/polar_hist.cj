@@ -5,6 +5,7 @@ from std import math.*
 import numbers.Number
 import linear.Vector
 import linear.linspace
+import linear.apply2
 
 foreign func c_polarhistogram(theta: CPointer<Float64>, theta_len: Int64, nbins: Int64):CPointer<Unit>
 
@@ -22,6 +23,54 @@ public func testPolarHist1() {
     clear()
 }
 
+// different from example, do not know why, miss theta from 90 t0 270
+public func testPolarHist2() {
+    var m0: Random = Random(0)
+    var m1: Random = Random(1)
+    let r1 = rand(m0, 100000, 0.0, 1.0)
+    let r2 = rand(m1, 100000, 0.0, 1.0)
+
+    let theta = apply2(r1, r2, {x:Float64, y:Float64 => atan((x-0.5)/(2.0*(y-0.5)))})
+    polarhistogram(theta, 25)
+    save("./tests/imgs/polar_hist/polarHist_2.svg", "svg")
+    clear()
+}
+
+public func testPolarHist3() {
+    var m0: Random = Random(0)
+    var m1: Random = Random(1)
+    let r1 = rand(m0, 100000, 0.0, 1.0)
+    let r2 = rand(m1, 100000, 0.0, 1.0)
+
+    let theta = apply2(r1, r2, {x:Float64, y:Float64 => atan((x-0.5)/(2.0*(y-0.5)))})
+    let h = polarhistogram(theta, 25)
+    h.face_color("red")
+    h.face_alpha(0.7)
+    save("./tests/imgs/polar_hist/polarHist_3.svg", "svg")
+    clear()
+}
+
+public func testPolarHist4() {
+    var m0: Random = Random(0)
+    var m1: Random = Random(1)
+    let r1 = rand(m0, 100000, 0.0, 1.0)
+    let r2 = rand(m1, 100000, 0.0, 1.0)
+
+    let theta = apply2(r1, r2, {x:Float64, y:Float64 => atan((x-0.5)/(2.0*(y-0.5)))})
+    let h = polarhistogram(theta, 25)
+    h.stairs_only(true)
+    save("./tests/imgs/polar_hist/polarHist_4.svg", "svg")
+    clear()
+}
+
+// TODO: need randp
+public func testPolarHist5(){
+
+}
+
 public func testPolarHist() {
     testPolarHist1()
+    testPolarHist2()
+    testPolarHist3()
+    testPolarHist4()
 }

@@ -12,6 +12,9 @@ import stats.discrete.*
 foreign func c_hist(
     x: CPointer<Float64>, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
 
+foreign func c_hist_face_color(ptr: CPointer<Unit>, fc: CString): CPointer<Unit>
+foreign func c_hist_face_alpha(ptr: CPointer<Unit>, alpha: Float32): CPointer<Unit>
+foreign func c_hist_stairs_only(ptr: CPointer<Unit>, v: Bool): CPointer<Unit>
 
 public class Histogram {
     var ptr: CPointer<Unit> = CPointer<Unit>()
@@ -19,6 +22,21 @@ public class Histogram {
     /* Input is a pointer to matplot::histogram. */
     init(ptr: CPointer<Unit>) {
         this.ptr = ptr
+    }
+
+    public func face_color(fc: String): Histogram {
+        this.ptr = unsafe { c_hist_face_color(this.ptr, CString(fc)) }
+        return this
+    }
+
+    public func face_alpha(alpha: Float32): Histogram {
+        this.ptr = unsafe { c_hist_face_alpha(this.ptr, alpha) }
+        return this
+    }
+
+    public func stairs_only(v: Bool): Histogram {
+        this.ptr = unsafe { c_hist_stairs_only(this.ptr, v) }
+        return this
     }
 }
 
