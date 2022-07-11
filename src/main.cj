@@ -335,9 +335,9 @@ func runUnitTests() {
     // testImageShow()
     // testTCDF()
     // testBarPlot()
-    // testPolarPlot()
+    testPolarPlot()
     // testPolarScatter()
-    testPolarHist()
+    // testPolarHist()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

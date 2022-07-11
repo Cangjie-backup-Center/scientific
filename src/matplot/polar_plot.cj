@@ -12,6 +12,9 @@ foreign func c_polarplot(
 
 foreign func c_polarplot_rho(rho: CPointer<Float64>, rho_len: Int64, line_spec: CString): CPointer<Unit>
 
+foreign func c_compass(x: CPointer<Float64>, x_len: Int64,
+    y: CPointer<Float64>, y_len: Int64, line_spec: CString): Unit
+
 public func polarplot(theta: Vector<Float64>, rho: Vector<Float64>, line_spec!: String=""):Line {
     let size = theta.size()
     let handle = unsafe { c_polarplot(theta.ptr, size, rho.ptr, size, CString(line_spec)) }
@@ -20,6 +23,10 @@ public func polarplot(theta: Vector<Float64>, rho: Vector<Float64>, line_spec!: 
 
 public func polarplot(rho: Vector<Float64>, line_spec!: String=""):Line {
     return Line(unsafe{ c_polarplot_rho(rho.ptr, rho.size(), CString(line_spec)) })
+}
+
+public func compass(x: Vector<Float64>, y: Vector<Float64>, line_spec!: String="") {
+    unsafe { c_compass(x.ptr, x.size(), y.ptr, y.size(), CString(line_spec)) }
 }
 
 public func testPolarPlot1() {
@@ -77,6 +84,17 @@ public func testPolarPlot6() {
     clear()
 }
 
+public func testCompass1() {
+    var r1 = Random(0)
+    var r2 = Random(1)
+    let x = rand(r1, 20, -1.0, 1.0)
+    let y = rand(r2, 20, -1.0, 1.0)
+
+    compass(x, y)
+    save("./tests/imgs/polar/compass_1.svg", "svg")
+    clear()
+}
+
 public func testPolarPlot() {
     print("  + testPolarPlot\n")
     testPolarPlot1()
@@ -85,4 +103,5 @@ public func testPolarPlot() {
     testPolarPlot4()
     testPolarPlot5()
     testPolarPlot6()
+    testCompass1()
 }

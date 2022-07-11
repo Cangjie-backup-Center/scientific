@@ -25,6 +25,13 @@ class matplot::line* c_polarplot_rho(double* rho, size_t rho_len, char* line_spe
     return handle.get();
 }
 
+void c_compass(double* x, size_t x_len, double* y, size_t y_len, char* line_spec) {
+    vector<double> vec_x(x, x + x_len);
+    vector<double> vec_y(y, y + y_len);
+    string_view str_line_spec(line_spec);
+    compass(vec_x, vec_y, str_line_spec);
+}
+
 #ifdef __cplusplus
 };
 #endif
