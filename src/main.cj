@@ -58,6 +58,7 @@ import stats.continuous.testHalfgennorm
 import stats.continuous.testHypsecant
 import stats.continuous.testInvgamma
 import stats.continuous.testInvgauss
+import stats.continuous.testJohnsonsb
 import stats.continuous.testWeibull_min
 import stats.continuous.testInvweibull
 import stats.continuous.lognormSample
@@ -208,9 +209,10 @@ func runUnitTests() {
     testInvgamma()
     testInvgauss()
     testInvweibull()
+    testJohnsonsb()
     testWeibull_min()
     testUniform()
-
+/*
     print("  + Test discrete distributions\n")
     testBinom()
     testGeom()
@@ -357,7 +359,7 @@ func runUnitTests() {
     */
     print("* Test ODE\n")
     testOde()
-
+*/
     return
 }
 
