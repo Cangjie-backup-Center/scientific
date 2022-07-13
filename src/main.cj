@@ -62,6 +62,7 @@ import stats.continuous.testJohnsonsb
 import stats.continuous.testJohnsonsu
 import stats.continuous.testKappa4
 import stats.continuous.testKappa3
+import stats.continuous.testKlaplace_asymmetric
 import stats.continuous.testWeibull_min
 import stats.continuous.testInvweibull
 import stats.continuous.lognormSample
@@ -216,6 +217,7 @@ func runUnitTests() {
     testJohnsonsu()
     testKappa4()
     testKappa3()
+    testKlaplace_asymmetric()
     testWeibull_min()
     testUniform()
 /*
