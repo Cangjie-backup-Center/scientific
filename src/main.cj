@@ -228,7 +228,7 @@ func runUnitTests() {
     testLoggamma()
     testWeibull_min()
     testUniform()
-/*
+
     print("  + Test discrete distributions\n")
     testBinom()
     testGeom()
@@ -375,7 +375,7 @@ func runUnitTests() {
     */
     print("* Test ODE\n")
     testOde()
-*/
+
     return
 }
 
