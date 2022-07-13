@@ -97,7 +97,7 @@ public func klaplace_asymmetricPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, 
     }
 
     if(k <= 0.0) {
-        throw IllegalArgumentException("klaplace_asymmetricLogCDF: shape parameter out of bound.")
+        throw IllegalArgumentException("klaplace_asymmetricPPF: shape parameter out of bound.")
     }
     var res = 0.0
     let k_ = 1.0 / k

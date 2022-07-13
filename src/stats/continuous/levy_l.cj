@@ -49,7 +49,7 @@ public func levy_lCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
     let y = (x - loc) / scale
 
     if(y > 0.0) {
-        throw IllegalArgumentException("levy_lPDF: input value out of bound.")
+        throw IllegalArgumentException("levy_lCDF: input value out of bound.")
     }
 
     let y_ = abs(y)

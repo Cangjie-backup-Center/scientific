@@ -47,7 +47,7 @@ public func levyCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Flo
     let y = (x - loc) / scale
 
     if(y < 0.0) {
-        throw IllegalArgumentException("levyPDF: input value out of bound.")
+        throw IllegalArgumentException("levyCDF: input value out of bound.")
     }
 
     let res = unsafe{ erfc(sqrt(0.5 / y)) }

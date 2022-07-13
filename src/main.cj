@@ -65,6 +65,7 @@ import stats.continuous.testKappa3
 import stats.continuous.testKlaplace_asymmetric
 import stats.continuous.testLevy
 import stats.continuous.testLevy_l
+import stats.continuous.testLogistic
 import stats.continuous.testWeibull_min
 import stats.continuous.testInvweibull
 import stats.continuous.lognormSample
@@ -222,6 +223,7 @@ func runUnitTests() {
     testKlaplace_asymmetric()
     testLevy()
     testLevy_l()
+    testLogistic()
     testWeibull_min()
     testUniform()
 /*
