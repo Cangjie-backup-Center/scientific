@@ -67,11 +67,6 @@ void c_title(char* str) {
     title(s_str);
 }
 
-void f() {
-    auto ax = gca();
-    ax->x_origin();
-}
-
 void c_xlabel(char* str) {
     string_view s_str(str);
     xlabel(s_str);

@@ -6,7 +6,6 @@ import numbers.Number
 import linear.Vector
 import linear.Matrix
 import linear.empty
-import linear.linspace
 
 
 // Note: The same api and data generate different figures with original docs, maybe 'heatmap' api changed.
@@ -67,7 +66,6 @@ public func testHeatMap2() {
 
     heatmap(data)
     title("Conut of SelfAssessedHealthStatus vs. Smoker")
-    let ax = gca()
     xticklabels(["false", "true"])
     yticklabels(["Excellent", "Fair", "Good", "Poor"])
     xlabel("Smoker")
@@ -142,7 +140,6 @@ public func testHeatMap5() {
 }
 
 public func testHeatMap6() {
-    print("  + testHeatMap6\n")
     let data = empty<Float64>(10, 5)
     data[0] = vector<Float64>([12.0, 135.0, 20.0, 0.0, 127.0])
     data[1] = vector<Float64>([0.0, 1.0, 0.0, 0.0, 1.0])
@@ -171,7 +168,6 @@ public func testHeatMap6() {
 }
 
 public func testHeatMap7() {
-    print("  + testHeatMap7\n")
     let data = empty<Float64>(10, 5)
     data[0] = vector<Float64>([12.0, 135.0, 20.0, 0.0, 127.0])
     data[1] = vector<Float64>([0.0, 1.0, 0.0, 0.0, 1.0])
@@ -199,7 +195,6 @@ public func testHeatMap7() {
     clear()
 }
 
-// Because all examples only use one api `heatmap`, so we only show 2 examples.
 public func testHeatMap() {
     print("  + testHeatMap\n")
     testHeatMap1()
