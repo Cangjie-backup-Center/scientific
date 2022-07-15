@@ -32,6 +32,11 @@ void c_compass(double* x, size_t x_len, double* y, size_t y_len, char* line_spec
     compass(vec_x, vec_y, str_line_spec);
 }
 
+void c_ezpolar(char* func) {
+    string_view str_f(func);
+    ezpolar(str_f);
+}
+
 #ifdef __cplusplus
 };
 #endif

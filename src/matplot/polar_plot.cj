@@ -15,6 +15,8 @@ foreign func c_polarplot_rho(rho: CPointer<Float64>, rho_len: Int64, line_spec: 
 foreign func c_compass(x: CPointer<Float64>, x_len: Int64,
     y: CPointer<Float64>, y_len: Int64, line_spec: CString): Unit
 
+foreign func c_ezpolar(f: CString): Unit
+
 public func polarplot(theta: Vector<Float64>, rho: Vector<Float64>, line_spec!: String=""):Line {
     let size = theta.size()
     let handle = unsafe { c_polarplot(theta.ptr, size, rho.ptr, size, CString(line_spec)) }
@@ -27,6 +29,17 @@ public func polarplot(rho: Vector<Float64>, line_spec!: String=""):Line {
 
 public func compass(x: Vector<Float64>, y: Vector<Float64>, line_spec!: String="") {
     unsafe { c_compass(x.ptr, x.size(), y.ptr, y.size(), CString(line_spec)) }
+}
+
+public func ezpolar(function: String) {
+    unsafe { c_ezpolar(CString(function)) }
+}
+
+public func ezpolar(f: (Float64)->Float64) {
+    let theta = linspace(0.0, 2.0 * PI64, num: 628)
+    let rho = theta.apply(f)
+
+    polarplot(theta, rho)
 }
 
 public func testPolarPlot1() {
@@ -95,6 +108,18 @@ public func testCompass1() {
     clear()
 }
 
+public func testPolarFunc1() {
+    ezpolar("1+cos(t)")
+    save("./tests/imgs/polar/polarFunction_1.svg", "svg")
+    clear()
+}
+
+public func testPolarFunc2() {
+    ezpolar({t=>(1.0+cos(t))})
+    save("./tests/imgs/polar/polarFunction_2.svg", "svg")
+    clear()
+}
+
 public func testPolarPlot() {
     print("  + testPolarPlot\n")
     testPolarPlot1()
@@ -104,4 +129,6 @@ public func testPolarPlot() {
     testPolarPlot5()
     testPolarPlot6()
     testCompass1()
+    testPolarFunc1()
+    testPolarFunc2()
 }
