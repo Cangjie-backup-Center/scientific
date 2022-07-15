@@ -67,6 +67,11 @@ void c_title(char* str) {
     title(s_str);
 }
 
+void f() {
+    auto ax = gca();
+    ax->x_origin();
+}
+
 void c_xlabel(char* str) {
     string_view s_str(str);
     xlabel(s_str);
@@ -263,6 +268,22 @@ class matplot::axis_type* c_r_axis(class matplot::axes_type* ptr) {
 
 void c_legend(bool visible) {
     legend(visible);
+}
+
+float c_get_axes_x_origin(class matplot::axes_type* ptr) {
+    return ptr->x_origin();
+}
+
+void c_axes_x_origin(class matplot::axes_type* ptr, float x) {
+    ptr->x_origin(x);
+}
+
+float c_get_axes_width(class matplot::axes_type* ptr) {
+    return ptr->width();
+}
+
+void c_axes_width(class matplot::axes_type* ptr, float w) {
+    ptr->width(w);
 }
 
 #ifdef __cplusplus

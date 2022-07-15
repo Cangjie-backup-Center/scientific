@@ -91,7 +91,13 @@ void c_axes_ylabel(matplot::axes_type* axes, char* str);
 
 class matplot::axis_type* c_x_axis(class matplot::axes_type* ptr);
 
-void c_legend(bool visible);
+float c_get_axes_x_origin(class matplot::axes_type* ptr);
+
+void c_axes_x_origin(class matplot::axes_type* ptr, float x);
+
+float c_get_axes_width(class matplot::axes_type* ptr);
+
+void c_axes_width(class matplot::axes_type* ptr, float w);
 
 #ifdef __cplusplus
 };

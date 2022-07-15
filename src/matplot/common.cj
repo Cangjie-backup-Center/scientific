@@ -42,6 +42,10 @@ foreign func c_axes_plot(axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int6
 foreign func c_axes_title(axes: CPointer<Unit>, str: CString): Unit
 foreign func c_axes_xlabel(axes: CPointer<Unit>, str: CString): Unit
 foreign func c_axes_ylabel(axes: CPointer<Unit>, str: CString): Unit
+foreign func c_get_axes_width(axes: CPointer<Unit>): Float32
+foreign func c_axes_width(axes: CPointer<Unit>, w: Float32): Unit
+foreign func c_get_axes_x_origin(axes: CPointer<Unit>): Float32
+foreign func c_axes_x_origin(axes: CPointer<Unit>, f: Float32): Unit
 /* Return pointer to matplot::axis_type. */
 foreign func c_x_axis(ptr: CPointer<Unit>): CPointer<Unit>
 foreign func c_r_axis(ptr: CPointer<Unit>): CPointer<Unit>
@@ -157,6 +161,22 @@ public class AxesType {
     public func r_axis(): AxisType {
         let handle = unsafe { c_r_axis(this.ptr) }
         return AxisType(handle)
+    }
+    
+    public func x_origin(): Float32 {
+        return unsafe { c_get_axes_x_origin(this.ptr) }
+    }
+
+    public func x_origin(x: Float32): Unit {
+        unsafe { c_axes_x_origin(this.ptr, x) }
+    }
+
+    public func width(): Float32 {
+        return unsafe { c_get_axes_width(this.ptr) }
+    }
+
+    public func width(w: Float32): Unit {
+        unsafe { c_axes_width(this.ptr, w) }
     }
 }
 
