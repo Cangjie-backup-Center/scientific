@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="560" height="420"
+ viewBox="0 0 560 420"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 5.4 patchlevel 3 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="560" height="420" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.267' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.267' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.267' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.267' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.267' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.267' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.267' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.267' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="white" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,373.80 L78.42,373.80  '/>	<g transform="translate(65.80,377.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,305.34 L78.42,305.34  '/>	<g transform="translate(65.80,308.59)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0.5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,236.88 L78.42,236.88  '/>	<g transform="translate(65.80,240.13)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,168.43 L78.42,168.43  '/>	<g transform="translate(65.80,171.68)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >1.5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,99.97 L78.42,99.97  '/>	<g transform="translate(65.80,103.22)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,31.51 L78.42,31.51  '/>	<g transform="translate(65.80,34.76)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2.5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,373.80 L72.80,368.18  '/>	<g transform="translate(72.80,392.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M181.30,373.80 L181.30,368.18  '/>	<g transform="translate(181.30,392.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0.5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M289.80,373.80 L289.80,368.18  '/>	<g transform="translate(289.80,392.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M398.29,373.80 L398.29,368.18  '/>	<g transform="translate(398.29,392.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1.5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M506.79,373.80 L506.79,368.18  '/>	<g transform="translate(506.79,392.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,31.51 L72.80,373.80 L506.79,373.80 L506.79,31.51 L72.80,31.51 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0, 113, 188)'  d='M74.97,347.00 L77.14,346.42 L74.97,345.84 M72.80,346.42 L77.14,346.42 M118.37,346.72 L120.45,345.87 L118.22,345.58
+		M116.20,346.42 L120.45,345.87 M161.66,346.47 L163.60,345.35 L161.35,345.35 M159.60,346.42 L163.60,345.35 M204.82,346.26
+		L206.58,344.87 L204.36,345.19 M203.00,346.42 L206.58,344.87 M247.92,346.12 L249.42,344.45 L247.29,345.14 M246.40,346.42
+		L249.42,344.45 M291.01,346.05 L292.14,344.11 L290.19,345.22 M289.80,346.42 L292.14,344.11 M334.13,346.01 L334.77,343.86
+		L333.14,345.40 M333.19,346.42 L334.77,343.86 M377.32,345.96 L377.33,343.72 L376.20,345.66 M376.59,346.42 L377.33,343.72
+		M420.54,345.82 L419.87,343.68 L419.39,345.87 M419.99,346.42 L419.87,343.68 M463.70,345.58 L462.40,343.75 L462.60,345.99
+		M463.39,346.42 L462.40,343.75 M506.72,345.34 L504.98,343.93 L505.78,346.03 M506.79,346.42 L504.98,343.93 M78.97,319.70
+		L81.48,319.03 L78.97,318.36 M72.80,319.03 L81.48,319.03 M122.33,318.92 L124.71,317.95 L122.17,317.61 M116.20,319.03
+		L124.71,317.95 M165.45,318.13 L167.59,316.90 L165.11,316.90 M159.60,319.03 L167.59,316.90 M208.33,317.39 L210.16,315.94
+		L207.85,316.27 M203.00,319.03 L210.16,315.94 M250.94,316.77 L252.44,315.10 L250.31,315.79 M246.40,319.03 L252.44,315.10
+		M293.35,316.36 L294.48,314.42 L292.53,315.53 M289.80,319.03 L294.48,314.42 M335.70,316.08 L336.34,313.93 L334.71,315.47
+		M333.19,319.03 L336.34,313.93 M378.06,315.87 L378.07,313.63 L376.94,315.57 M376.59,319.03 L378.07,313.63 M420.42,315.70
+		L419.74,313.56 L419.26,315.75 M419.99,319.03 L419.74,313.56 M462.71,315.53 L461.42,313.70 L461.62,315.94 M463.39,319.03
+		L461.42,313.70 M504.92,315.46 L503.18,314.05 L503.98,316.15 M506.79,319.03 L503.18,314.05 M82.05,292.66 L85.82,291.65
+		L82.05,290.64 M72.80,291.65 L85.82,291.65 M125.39,291.48 L128.96,290.02 L125.14,289.51 M116.20,291.65 L128.96,290.02
+		M168.37,290.30 L171.59,288.45 L167.87,288.45 M159.60,291.65 L171.59,288.45 M210.99,289.18 L213.74,287.01 L210.27,287.52
+		M203.00,291.65 L213.74,287.01 M253.30,288.16 L255.47,285.75 L252.39,286.75 M246.40,291.65 L255.47,285.75 M295.34,287.28
+		L296.83,284.73 L294.26,286.18 M289.80,291.65 L296.83,284.73 M337.14,286.57 L337.91,283.99 L335.95,285.84 M333.19,291.65
+		L337.91,283.99 M378.80,286.06 L378.81,283.55 L377.54,285.72 M376.59,291.65 L378.81,283.55 M420.35,285.78 L419.61,283.44
+		L419.09,285.84 M419.99,291.65 L419.61,283.44 M461.90,285.73 L460.43,283.65 L460.66,286.19 M463.39,291.65 L460.43,283.65
+		M503.52,285.92 L501.37,284.18 L502.36,286.76 M506.79,291.65 L501.37,284.18 M85.13,265.61 L90.16,264.27 L85.13,262.93
+		M72.80,264.27 L90.16,264.27 M128.46,264.04 L133.21,262.09 L128.12,261.41 M116.20,264.27 L133.21,262.09 M171.29,262.47
+		L175.59,260.00 L170.63,260.00 M159.60,264.27 L175.59,260.00 M213.66,260.98 L217.32,258.08 L212.69,258.76 M203.00,264.27
+		L217.32,258.08 M255.60,259.62 L258.49,256.41 L254.38,257.74 M246.40,264.27 L258.49,256.41 M297.18,258.44 L299.17,255.05
+		L295.74,256.99 M289.80,264.27 L299.17,255.05 M338.46,257.49 L339.48,254.05 L336.87,256.52 M333.19,264.27 L339.48,254.05
+		M379.53,256.82 L379.54,253.47 L377.85,256.37 M376.59,264.27 L379.54,253.47 M420.48,256.44 L419.49,253.31 L418.79,256.52
+		M419.99,264.27 L419.49,253.31 M461.42,256.38 L459.45,253.60 L459.76,256.99 M463.39,264.27 L459.45,253.60 M502.43,256.62
+		L499.57,254.30 L500.88,257.74 M506.79,264.27 L499.57,254.30 M88.22,238.56 L94.50,236.88 L88.22,235.20 M72.80,236.88
+		L94.50,236.88 M131.52,236.59 L137.47,234.16 L131.10,233.30 M116.20,236.88 L137.47,234.16 M174.21,234.64 L179.58,231.55
+		L173.38,231.55 M159.60,236.88 L179.58,231.55 M216.33,232.78 L220.91,229.15 L215.12,229.99 M203.00,236.88 L220.91,229.15
+		M257.90,231.07 L261.51,227.06 L256.37,228.73 M246.40,236.88 L261.51,227.06 M299.02,229.60 L301.52,225.36 L297.23,227.78
+		M289.80,236.88 L301.52,225.36 M339.78,228.42 L341.06,224.12 L337.79,227.20 M333.19,236.88 L341.06,224.12 M380.26,227.58
+		L380.28,223.39 L378.17,227.01 M376.59,236.88 L380.28,223.39 M420.60,227.10 L419.36,223.19 L418.48,227.20 M419.99,236.88
+		L419.36,223.19 M460.92,227.02 L458.46,223.54 L458.85,227.78 M463.39,236.88 L458.46,223.54 M501.34,227.33 L497.76,224.43
+		L499.41,228.73 M506.79,236.88 L497.76,224.43 M91.30,211.52 L98.84,209.50 L91.30,207.48 M72.80,209.50 L98.84,209.50
+		M134.58,209.16 L141.72,206.24 L134.08,205.21 M116.20,209.50 L141.72,206.24 M177.13,206.81 L183.58,203.10 L176.14,203.10
+		M159.60,209.50 L183.58,203.10 M218.99,204.57 L224.49,200.22 L217.55,201.24 M203.00,209.50 L224.49,200.22 M260.20,202.53
+		L264.54,197.71 L258.37,199.71 M246.40,209.50 L264.54,197.71 M300.86,200.76 L303.86,195.67 L298.72,198.58 M289.80,209.50
+		L303.86,195.67 M341.09,199.35 L342.63,194.18 L338.71,197.88 M333.19,209.50 L342.63,194.18 M381.00,198.33 L381.02,193.30
+		L378.48,197.65 M376.59,209.50 L381.02,193.30 M420.72,197.77 L419.23,193.07 L418.18,197.89 M419.99,209.50 L419.23,193.07
+		M460.42,197.66 L457.47,193.49 L457.94,198.58 M463.39,209.50 L457.47,193.49 M500.25,198.04 L495.95,194.55 L497.93,199.72
+		M506.79,209.50 L495.95,194.55 M94.38,184.47 L103.18,182.12 L94.38,179.77 M72.80,182.12 L103.18,182.12 M137.64,181.72
+		L145.97,178.31 L137.05,177.11 M116.20,182.12 L145.97,178.31 M180.06,178.98 L187.58,174.65 L178.90,174.65 M159.60,182.12
+		L187.58,174.65 M221.65,176.37 L228.07,171.29 L219.97,172.48 M203.00,182.12 L228.07,171.29 M262.50,173.99 L267.56,168.36
+		L260.36,170.70 M246.40,182.12 L267.56,168.36 M302.71,171.93 L306.21,165.98 L300.21,169.38 M289.80,182.12 L306.21,165.98
+		M342.40,170.27 L344.20,164.24 L339.63,168.56 M333.19,182.12 L344.20,164.24 M381.73,169.09 L381.76,163.22 L378.80,168.29
+		M376.59,182.12 L381.76,163.22 M420.84,168.43 L419.10,162.95 L417.87,168.57 M419.99,182.12 L419.10,162.95 M459.93,168.31
+		L456.49,163.44 L457.03,169.38 M463.39,182.12 L456.49,163.44 M499.16,168.75 L494.15,164.68 L496.45,170.71 M506.79,182.12
+		L494.15,164.68 M97.46,157.42 L107.52,154.73 L97.46,152.04 M72.80,154.73 L107.52,154.73 M140.71,154.28 L150.23,150.38
+		L140.04,149.00 M116.20,154.73 L150.23,150.38 M182.98,151.15 L191.58,146.20 L181.66,146.19 M159.60,154.73 L191.58,146.20
+		M224.31,148.16 L231.65,142.36 L222.39,143.72 M203.00,154.73 L231.65,142.36 M264.81,145.44 L270.59,139.01 L262.36,141.68
+		M246.40,154.73 L270.59,139.01 M304.55,143.08 L308.55,136.29 L301.69,140.17 M289.80,154.73 L308.55,136.29 M343.72,141.20
+		L345.77,134.31 L340.54,139.25 M333.19,154.73 L345.77,134.31 M382.46,139.85 L382.49,133.14 L379.11,138.93 M376.59,154.73
+		L382.49,133.14 M420.97,139.09 L418.98,132.83 L417.58,139.25 M419.99,154.73 L418.98,132.83 M459.44,138.96 L455.50,133.39
+		L456.12,140.18 M463.39,154.73 L455.50,133.39 M498.07,139.46 L492.34,134.81 L494.98,141.70 M506.79,154.73 L492.34,134.81
+		M100.55,130.38 L111.86,127.35 L100.55,124.32 M72.80,127.35 L111.86,127.35 M143.77,126.84 L154.48,122.45 L143.01,120.90
+		M116.20,127.35 L154.48,122.45 M185.90,123.32 L195.57,117.75 L184.41,117.74 M159.60,127.35 L195.57,117.75 M226.98,119.96
+		L235.23,113.43 L224.81,114.96 M203.00,127.35 L235.23,113.43 M267.10,116.89 L273.61,109.66 L264.36,112.67 M246.40,127.35
+		L273.61,109.66 M306.40,114.25 L310.90,106.60 L303.18,110.97 M289.80,127.35 L310.90,106.60 M345.04,112.12 L347.35,104.37
+		L341.47,109.92 M333.19,127.35 L347.35,104.37 M383.20,110.60 L383.23,103.05 L379.42,109.57 M376.59,127.35 L383.23,103.05
+		M421.09,109.76 L418.85,102.71 L417.27,109.93 M419.99,127.35 L418.85,102.71 M458.95,109.60 L454.52,103.34 L455.22,110.98
+		M463.39,127.35 L454.52,103.34 M496.98,110.16 L490.54,104.93 L493.50,112.68 M506.79,127.35 L490.54,104.93 M103.63,103.33
+		L116.20,99.97 L103.63,96.61 M72.80,99.97 L116.20,99.97 M146.83,99.40 L158.73,94.53 L145.99,92.81 M116.20,99.97
+		L158.73,94.53 M188.82,95.49 L199.57,89.30 L187.16,89.29 M159.60,99.97 L199.57,89.30 M229.65,91.76 L238.82,84.50
+		L227.24,86.20  '/>	<path stroke='rgb(  0, 113, 188)'  d='M203.00,99.97 L238.82,84.50 M269.40,88.36 L276.63,80.32 L266.35,83.66 M246.40,99.97 L276.63,80.32 M308.24,85.41
+		L313.24,76.92 L304.66,81.77 M289.80,99.97 L313.24,76.92 M346.35,83.05 L348.92,74.43 L342.38,80.60 M333.19,99.97
+		L348.92,74.43 M383.93,81.36 L383.97,72.97 L379.74,80.22 M376.59,99.97 L383.97,72.97 M421.21,80.41 L418.72,72.58
+		L416.97,80.61 M419.99,99.97 L418.72,72.58 M458.45,80.25 L453.53,73.29 L454.31,81.78 M463.39,99.97 L453.53,73.29
+		M495.89,80.87 L488.73,75.06 L492.02,83.68 M506.79,99.97 L488.73,75.06  '/></g>
+	</g>
+<g fill="none" color="white" stroke="rgb(  0, 113, 188)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,31.51 L72.80,373.80 L506.79,373.80 L506.79,31.51 L72.80,31.51 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+
