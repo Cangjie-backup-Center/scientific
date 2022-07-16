@@ -308,7 +308,8 @@ func runUnitTests() {
     testCholesky()
     testChoFactor()
     testChoSolve()
-
+    testDgees()
+    testSchur()
     print("* Test FFT\n")
     testFFT()
 
