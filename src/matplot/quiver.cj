@@ -12,12 +12,18 @@ foreign func c_quiver(x: CPointer<Float64>, y: CPointer<Float64>,
                       u: CPointer<Float64>, v: CPointer<Float64>,
                       rows: Int64, cols: Int64, scale: Float64, line_spec: CString): Unit
 
+foreign func c_feather(u: CPointer<Float64>, v: CPointer<Float64>, len: Int64):Unit
+
 public func quiver(x: Matrix<Float64>, y: Matrix<Float64>,
                    u: Matrix<Float64>, v: Matrix<Float64>,
                    scale!: Float64 = 1.0, line_spec!: String = "") {
     let row = x.getRows()
     let col = x.getCols()
     unsafe{ c_quiver(x.ptr, y.ptr, u.ptr, v.ptr, row, col, scale, CString(line_spec)) }
+}
+
+public func feather(u: Vector<Float64>, v: Vector<Float64>) {
+    unsafe { c_feather(u.ptr, v.ptr, u.size()) }
 }
 
 public func testQuiver1() {
@@ -56,6 +62,18 @@ public func testQuiver3() {
     clear()
 }
 
+public func testFeather1() {
+    let theta = linspace(-PI64/2.0, PI64*2.0, num:17)
+    let rho = linspace(2.0, 2.0, num:17)
+
+    let u = apply2(rho, theta, {r:Float64, t:Float64 => r * cos(t)})
+    let v = apply2(rho, theta, {r:Float64, t:Float64 => r * sin(t)})
+
+    feather(u,v)
+    save("./tests/imgs/feather/feather_1.svg", "svg")
+    clear()
+}
+
 public func testQuiver() {
     testQuiver1()
     testQuiver2()
@@ -64,4 +82,5 @@ public func testQuiver() {
     // TODO: gradient() and return type
     // testQuiver4()
     // testQuiver5()
+    testFeather1()
 }

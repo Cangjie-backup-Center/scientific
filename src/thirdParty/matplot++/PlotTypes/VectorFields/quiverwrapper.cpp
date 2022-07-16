@@ -19,6 +19,13 @@ void c_quiver(double* x, double* y, double* u, double* v, size_t rows, size_t co
     quiver(X, Y, U, V, scale, str_line_spec);
 }
 
+void c_feather(double* u, double* v, size_t len) {
+    vector<double> vec_u(u, u + len);
+    vector<double> vec_v(v, v + len);
+
+    feather(vec_u, vec_v);
+}
+
 #ifdef __cplusplus
 };
 #endif
