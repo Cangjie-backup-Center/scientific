@@ -93,10 +93,10 @@ Boxplot              boxplot      3/3   :doc:`box plot`
 Scatter Plot         scatter      8/8   :doc:`scatter plot`
 Scatter Plot 3D      scatter3     2/7   :doc:`scatter plot 3d`
 Binned Scatter Plots binscatter   2/7   :doc:`binned scatter`
-Plot Matrix          plotmatrix   1/4   :doc:`plotmatrix`
+Plot Matrix          plotmatrix   3/4   :doc:`plotmatrix`
 Parallel Coordinates parallelplot 2/3   :doc:`parallelplot`
 Pie Chart            pie          6/6   :doc:`pie`
-Heatmap              heatmap      2/7   :doc:`heatmap`
+Heatmap              heatmap      7/7   :doc:`heatmap`
 Word Cloud           wordcloud    1/4   :doc:`wordcloud`
 ==================== ============ ===== ============
 

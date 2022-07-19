@@ -21,6 +21,14 @@ void c_plotmatrix(double* x, size_t x_row, size_t x_col,
     plotmatrix(X, Y, str_line_spec);
 }
 
+void c_plotmatrix_x(double* x, size_t x_row, size_t x_col, 
+                char* line_spec) {
+    auto X = p_tensor_to_vec(x, x_row, x_col);
+    string_view str_line_spec(line_spec);
+    plotmatrix(X, str_line_spec);
+}
+
+
 class matplot::matrix* c_heatmap(double* x, size_t x_row, size_t x_col) {
     auto data = p_tensor_to_vec(x, x_row, x_col);
     auto handle = heatmap(data);

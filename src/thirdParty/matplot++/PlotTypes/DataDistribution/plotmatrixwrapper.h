@@ -13,6 +13,9 @@ extern std::vector<matplot::matrix_handle> matrix_handles;
 void c_plotmatrix(double* x, size_t x_row, size_t x_col, 
                 double* y, size_t y_row, size_t y_col, char* line_spec);
 
+void c_plotmatrix_x(double* x, size_t x_row, size_t x_col, 
+                char* line_spec);
+
 class matplot::matrix* c_heatmap(double* x, size_t x_row, size_t x_col);
 
 void c_normalization(matplot::matrix* matrix, char* str_color_normalization);
