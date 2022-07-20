@@ -8,14 +8,15 @@ import stats.mcmc.plotTrace
 import utils.AssertionException
 
 import stats.mcmc.*
-// import stats.mcmc.plotTrace
-// import stats.mcmc.plotAcf
-// import stats.mcmc.ess
-// import stats.mcmc.mmd
-// import stats.mcmc.plotMmd_linear
-// import stats.mcmc.readDataIris
-
 /*
+import stats.mcmc.plotTrace
+import stats.mcmc.plotAcf
+import stats.mcmc.ess
+import stats.mcmc.mmd
+import stats.mcmc.plotMmd_linear
+import stats.mcmc.readDataIris
+
+
 public interface Likelihood {
     func eval(param1: Float64, param2: Float64, param3: Float64, data: Vector<Float64>): Float64
 }
@@ -65,7 +66,7 @@ class McmcModule<T> where T <: Likelihood {
 
     public func gradLogDensity(params: Vector<Float64>, data: Array<Vector<Float64>>): Vector<Float64> {
         let vals = grad(logDensity<T>, (params[0], params[1], params[2], data, data.size(), this))
-        var grad_out = vector<Float64>(3)
+        var grad_out = zeros<Float64>(3)
         grad_out[0] = vals[0]
         grad_out[1] = vals[1]
         grad_out[2] = vals[2]
@@ -126,13 +127,13 @@ class McmcSample<T> where T <: Likelihood {
         var n_accept: Int64 = 0
 
         //返回采样记录
-        var draws: Matrix<Float64> = matrix<Float64>(this.mcmc_params.draws, n_params)
+        var draws: Matrix<Float64> = zeros<Float64>(this.mcmc_params.draws, n_params)
 
         //当前采样
         var current_draw: Vector<Float64> = init_val
         var new_draw: Vector<Float64> = init_val
 
-        var new_mntm: Vector<Float64> = vector<Float64>(n_params)  
+        var new_mntm: Vector<Float64> = zeros<Float64>(n_params)  
 
         let n_draws = mcmc_params.draws //采样数量
         let n_warmup = mcmc_params.warmup
@@ -148,32 +149,32 @@ class McmcSample<T> where T <: Likelihood {
 
 
         for(i in 0..(n_draws + n_warmup)) {
-            new_mntm = matprod(pre_matrix, randn(r, n_params, 0.0, 1.0))   // SAMPLE RANDOM MOMENTUM new_mntm
+            new_mntm = pre_matrix * randn(r, n_params, 0.0, 1.0)   // SAMPLE RANDOM MOMENTUM new_mntm
 	    // printTensor("start_mntm", new_mntm)
-            prev_K = new_mntm.dot(matprod(inv_pre_matrix, new_mntm)) / 2.0
+            prev_K = 0.5 * new_mntm.dot(inv_pre_matrix * new_mntm)
             new_draw = current_draw
             // print("${i} ")
     	    // printTensor("start_draw", new_draw)
 
             for(j in 0..steps) {
                 var grad_out = module.gradLogDensity(new_draw, this.input_data)
-                new_mntm = new_mntm + scaprod(scale / 2.0, grad_out)
+                new_mntm = new_mntm + 0.5 * scale * grad_out
 
 		// printTensor("new_mntm", new_mntm)
 
                 // new_draw += scaprod(scale, matprod(inv_pre_matrix, new_mntm)).toTensor()
-                new_draw = new_draw + scaprod(scale, new_mntm)
+                new_draw = new_draw + scale * new_mntm
 		// printTensor("new_draw", new_draw)
 
                 grad_out = module.gradLogDensity(new_draw, this.input_data)
-                new_mntm = new_mntm + scaprod(scale / 2.0, grad_out)
+                new_mntm = new_mntm + 0.5 * scale * grad_out
 		// printTensor("new_mntm2", new_mntm)
             }
 
             // prop_U = -target_prob(new_draw[0], new_draw[1], data, module) //求prop势能U
             prop_U = -module.logDensity(new_draw, this.input_data) //求prop势能U
 
-            prop_K =  new_mntm.dot(matprod(inv_pre_matrix, new_mntm)) / 2.0
+            prop_K = 0.5 * new_mntm.dot(inv_pre_matrix * new_mntm)
 
 
             var alpha:Float64 = r.nextFloat64()
@@ -202,7 +203,7 @@ class McmcSample<T> where T <: Likelihood {
     }
 }
 
-record NormLikelihood <: Likelihood {
+class NormLikelihood <: Likelihood {
     @differentiable[except: [this, x]]
     public func eval(param1: Float64, param2: Float64, param3: Float64, x: Vector<Float64>): Float64 {
         return NormalMcmcDist.staticLogDensity(x[0], param1, param2)
@@ -219,10 +220,10 @@ public func testHmcNorm() {
 
     // Generate input data: normal distribution with mean 2.0 and std 1.0.
     let input_data_tensor: Matrix<Float64> = randn(r, N, mu, sigma).toMatrix()
-    let input_data = Array<Vector<Float64>>(N, item: vector<Float64>(1))
+    let input_data = Array<Vector<Float64>>(N, item: zeros<Float64>(1))
     for (i in 0..N) {
-        input_data[i] = vector<Float64>(1)  // Construct separate tensor for each i
-        input_data[i][0] =  input_data_tensor[(i, 0)]
+        input_data[i] = zeros<Float64>(1)  // Construct separate tensor for each i
+        input_data[i][0] =  input_data_tensor[i, 0]
     }
 
     // Plot input data.
@@ -262,7 +263,7 @@ public func testHmcNorm() {
 
 }
 
-record LinearLikelihood <: Likelihood {
+class LinearLikelihood <: Likelihood {
     @differentiable [except: [this, x]]
     public func eval(param1: Float64, param2: Float64, param3: Float64, x: Vector<Float64>) {
         return NormalMcmcDist.staticLogDensity(x[1], param1 + param2 * x[0], param3)
@@ -279,9 +280,9 @@ public func testHmcLinear() {
     let r = Random()
     r.setSeed(10)
 
-    var input_data: Array<Vector<Float64>> = Array<Vector<Float64>>(N, item: vector<Float64>(2))
+    var input_data: Array<Vector<Float64>> = Array<Vector<Float64>>(N, item: zeros<Float64>(2))
     for (i in 0..N) {
-        input_data[i] = vector<Float64>(2)  // Construct separate tensor for each i
+        input_data[i] = zeros<Float64>(2)  // Construct separate tensor for each i
         input_data[i][0] =  uniformSample(r, 0.0, 4.0)
         input_data[i][1] =  normalSampleFloat64(r, beta_0_true + beta_1_true * input_data[i][0], tau_true)
     }
@@ -312,7 +313,7 @@ public func testHmcLinear() {
 
     
     //设置采样参数：采样起点(init_val), 模型参数(ModuleParams)
-    var init_val: Vector<Float64> = Vector.fromList([0.0, 1.0, 2.0])
+    var init_val: Vector<Float64> = vector([0.0, 1.0, 2.0])
 
     // This test shows the gradient with respect to prior is not actually computed.
     let prior_grad = grad(logDensity<LinearLikelihood>, (-2.0, 1.0, 1.0, input_data, 0, module))
@@ -371,4 +372,5 @@ public func testHmcLinear() {
 
 //     // plotMmd_linear(draws_out, beta_0_true, beta_1_true, tau_true, "hmc/logistics", r)
 // }
+
 */
