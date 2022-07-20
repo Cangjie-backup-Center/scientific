@@ -68,6 +68,7 @@ import stats.continuous.testLevy_l
 import stats.continuous.testLogistic
 import stats.continuous.testLoggamma
 import stats.continuous.testLoglaplace
+import stats.continuous.testLoguniform
 import stats.continuous.testWeibull_min
 import stats.continuous.testInvweibull
 import stats.continuous.lognormSample
@@ -229,6 +230,7 @@ func runUnitTests() {
     testLogistic()
     testLoggamma()
     testLoglaplace()
+    testLoguniform()
     testWeibull_min()
     testUniform()
 
