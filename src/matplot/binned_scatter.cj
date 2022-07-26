@@ -11,17 +11,39 @@ foreign func c_binscatter(
     x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
 foreign func c_binscatter_algo_style(
     x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, 
-    binning_algorithm: CString, bin_scatter_style: CString): CPointer<Unit>
+    binning_algorithm: CString, bin_scatter_style: CString, 
+    normalization: CString): CPointer<Unit>
+foreign func c_binscatter_bins_style(
+    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, 
+    nbins_x: Int64, nbins_y: Int64,
+    bin_scatter_style: CString, normalization: CString): CPointer<Unit>
 
 public func binscatter(
     x: Vector<Float64>, y: Vector<Float64>,
-    binning_algorithm!:BinningAlgorithm = Automatic,
-    bin_scatter_style!:BinScatterStyle = Automatic): AxesObject
+    binning_algorithm!: BinningAlgorithm = Automatic,
+    bin_scatter_style!: BinScatterStyle = Automatic,
+    normalization_alg!: Normalization = Count): AxesObject
 {
     let size = x.size()
     let handle = unsafe {
         c_binscatter_algo_style(x.ptr, size, y.ptr, size, 
-            CString(binning_algorithm.toString()), CString(bin_scatter_style.toString()))
+            CString(binning_algorithm.toString()), CString(bin_scatter_style.toString()),
+            CString(normalization_alg.toString()))
+    }
+    return AxesObject(handle)
+}
+
+public func binscatter(
+    x: Vector<Float64>, y: Vector<Float64>,
+    nbins_x: Int64, nbins_y: Int64,
+    bin_scatter_style!: BinScatterStyle = Automatic,
+    normalization_alg!: Normalization = Count): AxesObject
+{
+    let size = x.size()
+    let handle = unsafe {
+        c_binscatter_bins_style(x.ptr, size, y.ptr, size, 
+            nbins_x, nbins_y, CString(bin_scatter_style.toString()),
+            CString(normalization_alg.toString()))
     }
     return AxesObject(handle)
 }
@@ -104,8 +126,177 @@ public func testBinScatter2() {
     clear()
 }
 
+public func testBinScatter3() {
+    let f = gcf()
+    f.width(f.width() * 2)
+    f.height(f.height() * 2)
+    f.x_position(200)
+    f.y_position(100)
+
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = x * 2.0 + rand(r, 100000)
+
+    var b = BinScatterStyle.Automatic
+
+    subplot(2,3,0)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Automatic, bin_scatter_style: b)
+    title("Automatic")
+
+    subplot(2,3,1)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Integers, bin_scatter_style: b)
+    axis(Tight)
+    title("Integers")
+
+    subplot(2,3,2)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Scott, bin_scatter_style: b)
+    axis(Tight)
+    title("Scott's rule")
+
+    subplot(2,3,3)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.FD, bin_scatter_style: b)
+    axis(Tight)
+    title("Freedman-Diaconis rule")
+
+    subplot(2,3,4)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Sqrt, bin_scatter_style: b)
+    axis(Tight)
+    title("Square root rule")
+
+    subplot(2,3,5)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Sturges, bin_scatter_style: b)
+    axis(Tight)
+    title("Sturges' rule")
+
+    save("./tests/imgs/bin_scatter/bin_scatter_3.png", "png")
+    clear()
+}
+
+public func testBinScatter4() {
+    let f = gcf()
+    f.width(f.width() * 2)
+    f.height(f.height() * 2)
+    f.x_position(200)
+    f.y_position(100)
+
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = x * 2.0 + rand(r, 100000)
+
+    var b = BinScatterStyle.Heatmap
+    var a = BinningAlgorithm.Automatic
+
+    subplot(2,3,0)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.Count)
+    axis(Tight)
+    title("Normalization: Count")
+
+    subplot(2,3,1)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.Probability)
+    axis(Tight)
+    title("Normalization: Probability")
+
+    subplot(2,3,2)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.CumulativeCount)
+    axis(Tight)
+    title("Normalization: Cumulative count")
+
+    subplot(2,3,3)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.CountDensity)
+    axis(Tight)
+    title("Normalization: Count density")
+
+    subplot(2,3,4)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.Pdf)
+    axis(Tight)
+    title("Normalization: PDF")
+
+    subplot(2,3,5)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.Cdf)
+    axis(Tight)
+    title("Normalization: CDF")
+
+    save("./tests/imgs/bin_scatter/bin_scatter_4.svg", "svg")
+    clear()
+}
+
+public func testBinScatter5() {
+    let f = gcf()
+    f.width(f.width() * 2)
+    f.height(f.height() * 2)
+    f.x_position(200)
+    f.y_position(100)
+    f.quiet_mode(true)
+
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 10000, 0.0, 1.0)
+    let y: Vector<Float64> = randn(r, 10000, 0.0, 1.0)
+
+    subplot(2,3,0)
+    scatter(x, y)
+    title("Scatter plot")
+
+    subplot(2,3,1)
+    binscatter(x, y, 30, 10, bin_scatter_style: Point_size)
+    title("Binned scatter plot: Point size")
+
+    subplot(2, 3, 2)
+    binscatter(x, y, 30, 10, bin_scatter_style: Point_alpha)
+    title("Binned scatter plot: Point alpha")
+
+    subplot(2, 3, 3)
+    binscatter(x, y, 30, 10, bin_scatter_style: Jitter)
+    title("Binned scatter plot: Jitter")
+
+    subplot(2, 3, 4)
+    binscatter(x, y, 30, 10, bin_scatter_style: Point_colormap)
+    title("Binned scatter plot: Colormap")
+
+    subplot(2, 3, 5)
+    binscatter(x, y, 30, 10, bin_scatter_style: Heatmap)
+    title("Binned scatter plot: Heatmap")
+    axis(Tight)
+
+    save("./tests/imgs/bin_scatter/bin_scatter_5.svg", "svg")
+    clear()
+}
+
+public func testBinScatter6() {
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+
+    binscatter(x, y, bin_scatter_style: Point_colormap)
+
+    save("./tests/imgs/bin_scatter/bin_scatter_6.svg", "svg")
+    clear()
+}
+
+public func testBinScatter7() {
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+
+    binscatter(x, y, 20, 30, bin_scatter_style: Heatmap)
+    axis(Tight)
+
+    save("./tests/imgs/bin_scatter/bin_scatter_7.svg", "svg")
+    clear()
+}
+
 public func testBinnedScatter() {
     print("  + testBinnedScatter\n")
-    testBinScatter1()
-    testBinScatter2()
+    // testBinScatter1()
+    // testBinScatter2()
+    // testBinScatter3()
+    // testBinScatter4()
+    // testBinScatter5()
+    testBinScatter6()
+    testBinScatter7()
 }

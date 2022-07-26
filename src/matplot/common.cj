@@ -9,6 +9,7 @@ foreign func c_get_figure_height(figure: Int64): UInt32
 foreign func c_figure_height(figure: Int64, h: UInt32): Unit
 foreign func c_x_position(figure: Int64, x: UInt32): Unit
 foreign func c_y_position(figure: Int64, y: UInt32): Unit
+foreign func c_figure_quiet_mode(figure: Int64, b: Bool): Unit
 foreign func c_zlabel(str: CString): Unit
 foreign func c_axes_zlabel(axes: CPointer<Unit>, str: CString): Unit
 foreign func c_box(c_box: Bool): Unit
@@ -134,6 +135,10 @@ public class FigureType {
 
     func y_position(y: UInt32) {
         unsafe { c_y_position(this.ptr, y) }
+    }
+
+    func quiet_mode(b: Bool) {
+        unsafe { c_figure_quiet_mode(this.ptr, b) }
     }
 }
 

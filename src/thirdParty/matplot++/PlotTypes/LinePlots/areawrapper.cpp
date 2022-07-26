@@ -39,6 +39,10 @@ void c_y_position(matplot::figure_type* f, unsigned int y) {
     f->y_position(y);
 }
 
+void c_figure_quiet_mode(matplot::figure_type* f, bool b) {
+    f->quiet_mode(b);
+}
+
 matplot::filled_area** c_area(double* y, size_t row, size_t col, double base, bool stacked) {
     auto vec_y = p_tensor_to_vec(y, row, col);
     auto handles = area(vec_y, base, stacked);

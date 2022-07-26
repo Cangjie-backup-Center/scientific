@@ -1,0 +1,1868 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="1120" height="840"
+ viewBox="0 0 1120 840"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 5.4 patchlevel 3 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="1120" height="840" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.267' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.267' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.267' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.267' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.267' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.267' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.267' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.267' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="white" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,337.82 L151.22,337.82  '/>	<g transform="translate(138.60,341.07)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,304.09 L151.22,304.09  '/>	<g transform="translate(138.60,307.34)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,270.37 L151.22,270.37  '/>	<g transform="translate(138.60,273.62)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,236.65 L151.22,236.65  '/>	<g transform="translate(138.60,239.90)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,202.92 L151.22,202.92  '/>	<g transform="translate(138.60,206.17)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,169.20 L151.22,169.20  '/>	<g transform="translate(138.60,172.45)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,135.48 L151.22,135.48  '/>	<g transform="translate(138.60,138.73)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,101.75 L151.22,101.75  '/>	<g transform="translate(138.60,105.00)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,68.03 L151.22,68.03  '/>	<g transform="translate(138.60,71.28)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M161.65,349.58 L161.65,343.96  '/>	<g transform="translate(161.65,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M186.59,349.58 L186.59,343.96  '/>	<g transform="translate(186.59,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M211.53,349.58 L211.53,343.96  '/>	<g transform="translate(211.53,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M236.47,349.58 L236.47,343.96  '/>	<g transform="translate(236.47,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M261.41,349.58 L261.41,343.96  '/>	<g transform="translate(261.41,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M286.35,349.58 L286.35,343.96  '/>	<g transform="translate(286.35,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M311.29,349.58 L311.29,343.96  '/>	<g transform="translate(311.29,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M336.23,349.58 L336.23,343.96  '/>	<g transform="translate(336.23,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,63.01 L145.60,349.58 L339.81,349.58 L339.81,63.01 L145.60,63.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+<image x='145.60' y='63.01' width='194.21' height='286.57' preserveAspectRatio='none' xlink:href='data:image/png;base64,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'/>
+</g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,63.01 L145.60,349.58 L339.81,349.58 L339.81,63.01 L145.60,63.01 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(247, 251, 255)' points = '344.67,349.58 354.38,349.58 354.38,347.34 344.67,347.34 '/>
+		<polygon fill = 'rgb(246, 250, 255)' points = '344.67,347.35 354.38,347.35 354.38,345.10 344.67,345.10 '/>
+		<polygon fill = 'rgb(244, 249, 254)' points = '344.67,345.11 354.38,345.11 354.38,342.86 344.67,342.86 '/>
+		<polygon fill = 'rgb(243, 248, 254)' points = '344.67,342.87 354.38,342.87 354.38,340.62 344.67,340.62 '/>
+		<polygon fill = 'rgb(242, 247, 253)' points = '344.67,340.63 354.38,340.63 354.38,338.38 344.67,338.38 '/>
+		<polygon fill = 'rgb(240, 247, 253)' points = '344.67,338.39 354.38,338.39 354.38,336.14 344.67,336.14 '/>
+		<polygon fill = 'rgb(239, 246, 252)' points = '344.67,336.15 354.38,336.15 354.38,333.90 344.67,333.90 '/>
+		<polygon fill = 'rgb(237, 245, 252)' points = '344.67,333.91 354.38,333.91 354.38,331.66 344.67,331.66 '/>
+		<polygon fill = 'rgb(236, 244, 251)' points = '344.67,331.67 354.38,331.67 354.38,329.43 344.67,329.43 '/>
+		<polygon fill = 'rgb(235, 243, 251)' points = '344.67,329.44 354.38,329.44 354.38,327.19 344.67,327.19 '/>
+		<polygon fill = 'rgb(233, 242, 251)' points = '344.67,327.20 354.38,327.20 354.38,324.95 344.67,324.95 '/>
+		<polygon fill = 'rgb(232, 241, 250)' points = '344.67,324.96 354.38,324.96 354.38,322.71 344.67,322.71 '/>
+		<polygon fill = 'rgb(231, 240, 250)' points = '344.67,322.72 354.38,322.72 354.38,320.47 344.67,320.47 '/>
+		<polygon fill = 'rgb(229, 240, 249)' points = '344.67,320.48 354.38,320.48 354.38,318.23 344.67,318.23 '/>
+		<polygon fill = 'rgb(228, 239, 249)' points = '344.67,318.24 354.38,318.24 354.38,315.99 344.67,315.99 '/>
+		<polygon fill = 'rgb(226, 238, 248)' points = '344.67,316.00 354.38,316.00 354.38,313.75 344.67,313.75 '/>
+		<polygon fill = 'rgb(225, 237, 248)' points = '344.67,313.76 354.38,313.76 354.38,311.51 344.67,311.51 '/>
+		<polygon fill = 'rgb(224, 236, 248)' points = '344.67,311.52 354.38,311.52 354.38,309.28 344.67,309.28 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '344.67,309.29 354.38,309.29 354.38,308.64 344.67,308.64 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '344.67,308.65 354.38,308.65 354.38,307.04 344.67,307.04 '/>
+		<polygon fill = 'rgb(221, 234, 247)' points = '344.67,307.05 354.38,307.05 354.38,304.80 344.67,304.80 '/>
+		<polygon fill = 'rgb(220, 233, 246)' points = '344.67,304.81 354.38,304.81 354.38,302.56 344.67,302.56 '/>
+		<polygon fill = 'rgb(218, 233, 246)' points = '344.67,302.57 354.38,302.57 354.38,300.32 344.67,300.32 '/>
+		<polygon fill = 'rgb(217, 232, 245)' points = '344.67,300.33 354.38,300.33 354.38,298.08 344.67,298.08 '/>
+		<polygon fill = 'rgb(216, 231, 245)' points = '344.67,298.09 354.38,298.09 354.38,295.84 344.67,295.84 '/>
+		<polygon fill = 'rgb(214, 230, 244)' points = '344.67,295.85 354.38,295.85 354.38,293.60 344.67,293.60 '/>
+		<polygon fill = 'rgb(213, 229, 244)' points = '344.67,293.61 354.38,293.61 354.38,291.37 344.67,291.37 '/>
+		<polygon fill = 'rgb(212, 228, 244)' points = '344.67,291.38 354.38,291.38 354.38,289.13 344.67,289.13 '/>
+		<polygon fill = 'rgb(211, 227, 243)' points = '344.67,289.14 354.38,289.14 354.38,286.89 344.67,286.89 '/>
+		<polygon fill = 'rgb(209, 226, 243)' points = '344.67,286.90 354.38,286.90 354.38,284.65 344.67,284.65 '/>
+		<polygon fill = 'rgb(208, 226, 242)' points = '344.67,284.66 354.38,284.66 354.38,282.41 344.67,282.41 '/>
+		<polygon fill = 'rgb(207, 225, 242)' points = '344.67,282.42 354.38,282.42 354.38,280.17 344.67,280.17 '/>
+		<polygon fill = 'rgb(205, 224, 241)' points = '344.67,280.18 354.38,280.18 354.38,277.93 344.67,277.93 '/>
+		<polygon fill = 'rgb(204, 223, 241)' points = '344.67,277.94 354.38,277.94 354.38,275.69 344.67,275.69 '/>
+		<polygon fill = 'rgb(203, 222, 241)' points = '344.67,275.70 354.38,275.70 354.38,273.45 344.67,273.45 '/>
+		<polygon fill = 'rgb(201, 221, 240)' points = '344.67,273.46 354.38,273.46 354.38,271.22 344.67,271.22 '/>
+		<polygon fill = 'rgb(200, 220, 240)' points = '344.67,271.23 354.38,271.23 354.38,268.98 344.67,268.98 '/>
+		<polygon fill = 'rgb(199, 219, 239)' points = '344.67,268.99 354.38,268.99 354.38,267.70 344.67,267.70 '/>
+		<polygon fill = 'rgb(198, 219, 239)' points = '344.67,267.71 354.38,267.71 354.38,266.74 344.67,266.74 '/>
+		<polygon fill = 'rgb(197, 219, 239)' points = '344.67,266.75 354.38,266.75 354.38,264.50 344.67,264.50 '/>
+		<polygon fill = 'rgb(195, 218, 238)' points = '344.67,264.51 354.38,264.51 354.38,262.26 344.67,262.26 '/>
+		<polygon fill = 'rgb(193, 217, 237)' points = '344.67,262.27 354.38,262.27 354.38,260.02 344.67,260.02 '/>
+		<polygon fill = 'rgb(190, 216, 236)' points = '344.67,260.03 354.38,260.03 354.38,257.78 344.67,257.78 '/>
+		<polygon fill = 'rgb(188, 215, 236)' points = '344.67,257.79 354.38,257.79 354.38,255.54 344.67,255.54 '/>
+		<polygon fill = 'rgb(186, 214, 235)' points = '344.67,255.55 354.38,255.55 354.38,253.31 344.67,253.31 '/>
+		<polygon fill = 'rgb(184, 213, 234)' points = '344.67,253.32 354.38,253.32 354.38,251.07 344.67,251.07 '/>
+		<polygon fill = 'rgb(182, 212, 233)' points = '344.67,251.08 354.38,251.08 354.38,248.83 344.67,248.83 '/>
+		<polygon fill = 'rgb(180, 211, 233)' points = '344.67,248.84 354.38,248.84 354.38,246.59 344.67,246.59 '/>
+		<polygon fill = 'rgb(177, 210, 232)' points = '344.67,246.60 354.38,246.60 354.38,244.35 344.67,244.35 '/>
+		<polygon fill = 'rgb(175, 209, 231)' points = '344.67,244.36 354.38,244.36 354.38,242.11 344.67,242.11 '/>
+		<polygon fill = 'rgb(173, 208, 230)' points = '344.67,242.12 354.38,242.12 354.38,239.87 344.67,239.87 '/>
+		<polygon fill = 'rgb(171, 207, 229)' points = '344.67,239.88 354.38,239.88 354.38,237.63 344.67,237.63 '/>
+		<polygon fill = 'rgb(169, 207, 229)' points = '344.67,237.64 354.38,237.64 354.38,235.39 344.67,235.39 '/>
+		<polygon fill = 'rgb(166, 206, 228)' points = '344.67,235.40 354.38,235.40 354.38,233.16 344.67,233.16 '/>
+		<polygon fill = 'rgb(164, 205, 227)' points = '344.67,233.17 354.38,233.17 354.38,230.92 344.67,230.92 '/>
+		<polygon fill = 'rgb(162, 204, 226)' points = '344.67,230.93 354.38,230.93 354.38,228.68 344.67,228.68 '/>
+		<polygon fill = 'rgb(160, 203, 226)' points = '344.67,228.69 354.38,228.69 354.38,226.76 344.67,226.76 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '344.67,226.77 354.38,226.77 354.38,226.44 344.67,226.44 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '344.67,226.45 354.38,226.45 354.38,224.20 344.67,224.20 '/>
+		<polygon fill = 'rgb(155, 200, 224)' points = '344.67,224.21 354.38,224.21 354.38,221.96 344.67,221.96 '/>
+		<polygon fill = 'rgb(152, 199, 224)' points = '344.67,221.97 354.38,221.97 354.38,219.72 344.67,219.72 '/>
+		<polygon fill = 'rgb(149, 197, 223)' points = '344.67,219.73 354.38,219.73 354.38,217.48 344.67,217.48 '/>
+		<polygon fill = 'rgb(146, 196, 223)' points = '344.67,217.49 354.38,217.49 354.38,215.25 344.67,215.25 '/>
+		<polygon fill = 'rgb(144, 194, 222)' points = '344.67,215.26 354.38,215.26 354.38,213.01 344.67,213.01 '/>
+		<polygon fill = 'rgb(141, 193, 221)' points = '344.67,213.02 354.38,213.02 354.38,210.77 344.67,210.77 '/>
+		<polygon fill = 'rgb(138, 191, 221)' points = '344.67,210.78 354.38,210.78 354.38,208.53 344.67,208.53 '/>
+		<polygon fill = 'rgb(135, 190, 220)' points = '344.67,208.54 354.38,208.54 354.38,206.29 344.67,206.29 '/>
+		<polygon fill = 'rgb(132, 188, 219)' points = '344.67,206.30 354.38,206.30 354.38,204.05 344.67,204.05 '/>
+		<polygon fill = 'rgb(130, 186, 219)' points = '344.67,204.06 354.38,204.06 354.38,201.81 344.67,201.81 '/>
+		<polygon fill = 'rgb(127, 185, 218)' points = '344.67,201.82 354.38,201.82 354.38,199.57 344.67,199.57 '/>
+		<polygon fill = 'rgb(124, 183, 218)' points = '344.67,199.58 354.38,199.58 354.38,197.33 344.67,197.33 '/>
+		<polygon fill = 'rgb(121, 182, 217)' points = '344.67,197.34 354.38,197.34 354.38,195.10 344.67,195.10 '/>
+		<polygon fill = 'rgb(119, 180, 216)' points = '344.67,195.11 354.38,195.11 354.38,192.86 344.67,192.86 '/>
+		<polygon fill = 'rgb(116, 179, 216)' points = '344.67,192.87 354.38,192.87 354.38,190.62 344.67,190.62 '/>
+		<polygon fill = 'rgb(113, 177, 215)' points = '344.67,190.63 354.38,190.63 354.38,188.38 344.67,188.38 '/>
+		<polygon fill = 'rgb(110, 176, 215)' points = '344.67,188.39 354.38,188.39 354.38,186.14 344.67,186.14 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '344.67,186.15 354.38,186.15 354.38,185.82 344.67,185.82 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '344.67,185.83 354.38,185.83 354.38,183.90 344.67,183.90 '/>
+		<polygon fill = 'rgb(105, 173, 213)' points = '344.67,183.91 354.38,183.91 354.38,181.66 344.67,181.66 '/>
+		<polygon fill = 'rgb(103, 171, 212)' points = '344.67,181.67 354.38,181.67 354.38,179.42 344.67,179.42 '/>
+		<polygon fill = 'rgb(101, 170, 211)' points = '344.67,179.43 354.38,179.43 354.38,177.19 344.67,177.19 '/>
+		<polygon fill = 'rgb( 98, 168, 211)' points = '344.67,177.20 354.38,177.20 354.38,174.95 344.67,174.95 '/>
+		<polygon fill = 'rgb( 96, 167, 210)' points = '344.67,174.96 354.38,174.96 354.38,172.71 344.67,172.71 '/>
+		<polygon fill = 'rgb( 94, 165, 209)' points = '344.67,172.72 354.38,172.72 354.38,170.47 344.67,170.47 '/>
+		<polygon fill = 'rgb( 92, 163, 208)' points = '344.67,170.48 354.38,170.48 354.38,168.23 344.67,168.23 '/>
+		<polygon fill = 'rgb( 89, 162, 207)' points = '344.67,168.24 354.38,168.24 354.38,165.99 344.67,165.99 '/>
+		<polygon fill = 'rgb( 87, 160, 206)' points = '344.67,166.00 354.38,166.00 354.38,163.75 344.67,163.75 '/>
+		<polygon fill = 'rgb( 85, 159, 205)' points = '344.67,163.76 354.38,163.76 354.38,161.51 344.67,161.51 '/>
+		<polygon fill = 'rgb( 83, 157, 204)' points = '344.67,161.52 354.38,161.52 354.38,159.27 344.67,159.27 '/>
+		<polygon fill = 'rgb( 80, 156, 204)' points = '344.67,159.28 354.38,159.28 354.38,157.04 344.67,157.04 '/>
+		<polygon fill = 'rgb( 78, 154, 203)' points = '344.67,157.05 354.38,157.05 354.38,154.80 344.67,154.80 '/>
+		<polygon fill = 'rgb( 76, 153, 202)' points = '344.67,154.81 354.38,154.81 354.38,152.56 344.67,152.56 '/>
+		<polygon fill = 'rgb( 74, 151, 201)' points = '344.67,152.57 354.38,152.57 354.38,150.32 344.67,150.32 '/>
+		<polygon fill = 'rgb( 71, 150, 200)' points = '344.67,150.33 354.38,150.33 354.38,148.08 344.67,148.08 '/>
+		<polygon fill = 'rgb( 69, 148, 199)' points = '344.67,148.09 354.38,148.09 354.38,145.84 344.67,145.84 '/>
+		<polygon fill = 'rgb( 67, 147, 198)' points = '344.67,145.85 354.38,145.85 354.38,144.88 344.67,144.88 '/>
+		<polygon fill = 'rgb( 66, 146, 198)' points = '344.67,144.89 354.38,144.89 354.38,143.60 344.67,143.60 '/>
+		<polygon fill = 'rgb( 65, 145, 197)' points = '344.67,143.61 354.38,143.61 354.38,141.36 344.67,141.36 '/>
+		<polygon fill = 'rgb( 63, 143, 197)' points = '344.67,141.37 354.38,141.37 354.38,139.13 344.67,139.13 '/>
+		<polygon fill = 'rgb( 61, 141, 196)' points = '344.67,139.14 354.38,139.14 354.38,136.89 344.67,136.89 '/>
+		<polygon fill = 'rgb( 60, 140, 195)' points = '344.67,136.90 354.38,136.90 354.38,134.65 344.67,134.65 '/>
+		<polygon fill = 'rgb( 58, 138, 194)' points = '344.67,134.66 354.38,134.66 354.38,132.41 344.67,132.41 '/>
+		<polygon fill = 'rgb( 56, 136, 193)' points = '344.67,132.42 354.38,132.42 354.38,130.17 344.67,130.17 '/>
+		<polygon fill = 'rgb( 54, 134, 192)' points = '344.67,130.18 354.38,130.18 354.38,127.93 344.67,127.93 '/>
+		<polygon fill = 'rgb( 52, 132, 191)' points = '344.67,127.94 354.38,127.94 354.38,125.69 344.67,125.69 '/>
+		<polygon fill = 'rgb( 51, 131, 190)' points = '344.67,125.70 354.38,125.70 354.38,123.45 344.67,123.45 '/>
+		<polygon fill = 'rgb( 49, 129, 189)' points = '344.67,123.46 354.38,123.46 354.38,121.21 344.67,121.21 '/>
+		<polygon fill = 'rgb( 47, 127, 188)' points = '344.67,121.22 354.38,121.22 354.38,118.98 344.67,118.98 '/>
+		<polygon fill = 'rgb( 45, 125, 187)' points = '344.67,118.99 354.38,118.99 354.38,116.74 344.67,116.74 '/>
+		<polygon fill = 'rgb( 43, 123, 186)' points = '344.67,116.75 354.38,116.75 354.38,114.50 344.67,114.50 '/>
+		<polygon fill = 'rgb( 42, 122, 185)' points = '344.67,114.51 354.38,114.51 354.38,112.26 344.67,112.26 '/>
+		<polygon fill = 'rgb( 40, 120, 184)' points = '344.67,112.27 354.38,112.27 354.38,110.02 344.67,110.02 '/>
+		<polygon fill = 'rgb( 38, 118, 184)' points = '344.67,110.03 354.38,110.03 354.38,107.78 344.67,107.78 '/>
+		<polygon fill = 'rgb( 36, 116, 183)' points = '344.67,107.79 354.38,107.79 354.38,105.54 344.67,105.54 '/>
+		<polygon fill = 'rgb( 34, 114, 182)' points = '344.67,105.55 354.38,105.55 354.38,103.94 344.67,103.94 '/>
+		<polygon fill = 'rgb( 33, 113, 181)' points = '344.67,103.95 354.38,103.95 354.38,103.30 344.67,103.30 '/>
+		<polygon fill = 'rgb( 33, 112, 180)' points = '344.67,103.31 354.38,103.31 354.38,101.07 344.67,101.07 '/>
+		<polygon fill = 'rgb( 31, 110, 179)' points = '344.67,101.08 354.38,101.08 354.38,98.83 344.67,98.83 '/>
+		<polygon fill = 'rgb( 30, 107, 177)' points = '344.67,98.84 354.38,98.84 354.38,96.59 344.67,96.59 '/>
+		<polygon fill = 'rgb( 29, 105, 175)' points = '344.67,96.60 354.38,96.60 354.38,94.35 344.67,94.35 '/>
+		<polygon fill = 'rgb( 27, 103, 173)' points = '344.67,94.36 354.38,94.36 354.38,92.11 344.67,92.11 '/>
+		<polygon fill = 'rgb( 26, 100, 171)' points = '344.67,92.12 354.38,92.12 354.38,89.87 344.67,89.87 '/>
+		<polygon fill = 'rgb( 24,  98, 170)' points = '344.67,89.88 354.38,89.88 354.38,87.63 344.67,87.63 '/>
+		<polygon fill = 'rgb( 23,  95, 168)' points = '344.67,87.64 354.38,87.64 354.38,85.39 344.67,85.39 '/>
+		<polygon fill = 'rgb( 22,  93, 166)' points = '344.67,85.40 354.38,85.40 354.38,83.15 344.67,83.15 '/>
+		<polygon fill = 'rgb( 20,  91, 164)' points = '344.67,83.16 354.38,83.16 354.38,80.92 344.67,80.92 '/>
+		<polygon fill = 'rgb( 19,  88, 162)' points = '344.67,80.93 354.38,80.93 354.38,78.68 344.67,78.68 '/>
+		<polygon fill = 'rgb( 18,  86, 161)' points = '344.67,78.69 354.38,78.69 354.38,76.44 344.67,76.44 '/>
+		<polygon fill = 'rgb( 16,  83, 159)' points = '344.67,76.45 354.38,76.45 354.38,74.20 344.67,74.20 '/>
+		<polygon fill = 'rgb( 15,  81, 157)' points = '344.67,74.21 354.38,74.21 354.38,71.96 344.67,71.96 '/>
+		<polygon fill = 'rgb( 13,  79, 155)' points = '344.67,71.97 354.38,71.97 354.38,69.72 344.67,69.72 '/>
+		<polygon fill = 'rgb( 12,  76, 153)' points = '344.67,69.73 354.38,69.73 354.38,67.48 344.67,67.48 '/>
+		<polygon fill = 'rgb( 11,  74, 152)' points = '344.67,67.49 354.38,67.49 354.38,65.24 344.67,65.24 '/>
+		<polygon fill = 'rgb(  9,  71, 150)' points = '344.67,65.25 354.38,65.25 354.38,63.01 344.67,63.01 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M344.67,349.58 L354.38,349.58 L354.38,63.01 L344.67,63.01 L344.67,349.58 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,349.58 L348.76,349.58  '/>	<g transform="translate(361.38,352.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,317.74 L348.76,317.74  '/>	<g transform="translate(361.38,320.99)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >100</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,285.90 L348.76,285.90  '/>	<g transform="translate(361.38,289.15)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >200</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,254.06 L348.76,254.06  '/>	<g transform="translate(361.38,257.31)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >300</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,222.22 L348.76,222.22  '/>	<g transform="translate(361.38,225.47)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >400</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,190.38 L348.76,190.38  '/>	<g transform="translate(361.38,193.63)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >500</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,158.54 L348.76,158.54  '/>	<g transform="translate(361.38,161.79)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >600</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,126.70 L348.76,126.70  '/>	<g transform="translate(361.38,129.95)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >700</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,94.86 L348.76,94.86  '/>	<g transform="translate(361.38,98.11)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >800</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,63.01 L348.76,63.01  '/>	<g transform="translate(361.38,66.26)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >900</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(242.70,42.59)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-weight="bold" >Normalization: Count</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,337.82 L465.71,337.82  '/>	<g transform="translate(453.09,341.07)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,304.09 L465.71,304.09  '/>	<g transform="translate(453.09,307.34)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,270.37 L465.71,270.37  '/>	<g transform="translate(453.09,273.62)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,236.65 L465.71,236.65  '/>	<g transform="translate(453.09,239.90)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,202.92 L465.71,202.92  '/>	<g transform="translate(453.09,206.17)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,169.20 L465.71,169.20  '/>	<g transform="translate(453.09,172.45)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,135.48 L465.71,135.48  '/>	<g transform="translate(453.09,138.73)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,101.75 L465.71,101.75  '/>	<g transform="translate(453.09,105.00)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,68.03 L465.71,68.03  '/>	<g transform="translate(453.09,71.28)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M476.14,349.58 L476.14,343.96  '/>	<g transform="translate(476.14,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M501.08,349.58 L501.08,343.96  '/>	<g transform="translate(501.08,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M526.02,349.58 L526.02,343.96  '/>	<g transform="translate(526.02,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M550.96,349.58 L550.96,343.96  '/>	<g transform="translate(550.96,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M575.90,349.58 L575.90,343.96  '/>	<g transform="translate(575.90,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M600.84,349.58 L600.84,343.96  '/>	<g transform="translate(600.84,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M625.78,349.58 L625.78,343.96  '/>	<g transform="translate(625.78,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M650.72,349.58 L650.72,343.96  '/>	<g transform="translate(650.72,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,63.01 L460.09,349.58 L654.30,349.58 L654.30,63.01 L460.09,63.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1b" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+<image x='460.09' y='63.01' width='194.21' height='286.57' preserveAspectRatio='none' xlink:href='data:image/png;base64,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'/>
+</g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,63.01 L460.09,349.58 L654.30,349.58 L654.30,63.01 L460.09,63.01 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(247, 251, 255)' points = '659.16,349.58 668.87,349.58 668.87,347.34 659.16,347.34 '/>
+		<polygon fill = 'rgb(246, 250, 255)' points = '659.16,347.35 668.87,347.35 668.87,345.10 659.16,345.10 '/>
+		<polygon fill = 'rgb(244, 249, 254)' points = '659.16,345.11 668.87,345.11 668.87,342.86 659.16,342.86 '/>
+		<polygon fill = 'rgb(243, 248, 254)' points = '659.16,342.87 668.87,342.87 668.87,340.62 659.16,340.62 '/>
+		<polygon fill = 'rgb(242, 247, 253)' points = '659.16,340.63 668.87,340.63 668.87,338.38 659.16,338.38 '/>
+		<polygon fill = 'rgb(240, 247, 253)' points = '659.16,338.39 668.87,338.39 668.87,336.14 659.16,336.14 '/>
+		<polygon fill = 'rgb(239, 246, 252)' points = '659.16,336.15 668.87,336.15 668.87,333.90 659.16,333.90 '/>
+		<polygon fill = 'rgb(237, 245, 252)' points = '659.16,333.91 668.87,333.91 668.87,331.66 659.16,331.66 '/>
+		<polygon fill = 'rgb(236, 244, 251)' points = '659.16,331.67 668.87,331.67 668.87,329.43 659.16,329.43 '/>
+		<polygon fill = 'rgb(235, 243, 251)' points = '659.16,329.44 668.87,329.44 668.87,327.19 659.16,327.19 '/>
+		<polygon fill = 'rgb(233, 242, 251)' points = '659.16,327.20 668.87,327.20 668.87,324.95 659.16,324.95 '/>
+		<polygon fill = 'rgb(232, 241, 250)' points = '659.16,324.96 668.87,324.96 668.87,322.71 659.16,322.71 '/>
+		<polygon fill = 'rgb(231, 240, 250)' points = '659.16,322.72 668.87,322.72 668.87,320.47 659.16,320.47 '/>
+		<polygon fill = 'rgb(229, 240, 249)' points = '659.16,320.48 668.87,320.48 668.87,318.23 659.16,318.23 '/>
+		<polygon fill = 'rgb(228, 239, 249)' points = '659.16,318.24 668.87,318.24 668.87,315.99 659.16,315.99 '/>
+		<polygon fill = 'rgb(226, 238, 248)' points = '659.16,316.00 668.87,316.00 668.87,313.75 659.16,313.75 '/>
+		<polygon fill = 'rgb(225, 237, 248)' points = '659.16,313.76 668.87,313.76 668.87,311.51 659.16,311.51 '/>
+		<polygon fill = 'rgb(224, 236, 248)' points = '659.16,311.52 668.87,311.52 668.87,309.28 659.16,309.28 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '659.16,309.29 668.87,309.29 668.87,308.64 659.16,308.64 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '659.16,308.65 668.87,308.65 668.87,307.04 659.16,307.04 '/>
+		<polygon fill = 'rgb(221, 234, 247)' points = '659.16,307.05 668.87,307.05 668.87,304.80 659.16,304.80 '/>
+		<polygon fill = 'rgb(220, 233, 246)' points = '659.16,304.81 668.87,304.81 668.87,302.56 659.16,302.56 '/>
+		<polygon fill = 'rgb(218, 233, 246)' points = '659.16,302.57 668.87,302.57 668.87,300.32 659.16,300.32 '/>
+		<polygon fill = 'rgb(217, 232, 245)' points = '659.16,300.33 668.87,300.33 668.87,298.08 659.16,298.08 '/>
+		<polygon fill = 'rgb(216, 231, 245)' points = '659.16,298.09 668.87,298.09 668.87,295.84 659.16,295.84 '/>
+		<polygon fill = 'rgb(214, 230, 244)' points = '659.16,295.85 668.87,295.85 668.87,293.60 659.16,293.60 '/>
+		<polygon fill = 'rgb(213, 229, 244)' points = '659.16,293.61 668.87,293.61 668.87,291.37 659.16,291.37 '/>
+		<polygon fill = 'rgb(212, 228, 244)' points = '659.16,291.38 668.87,291.38 668.87,289.13 659.16,289.13 '/>
+		<polygon fill = 'rgb(211, 227, 243)' points = '659.16,289.14 668.87,289.14 668.87,286.89 659.16,286.89 '/>
+		<polygon fill = 'rgb(209, 226, 243)' points = '659.16,286.90 668.87,286.90 668.87,284.65 659.16,284.65 '/>
+		<polygon fill = 'rgb(208, 226, 242)' points = '659.16,284.66 668.87,284.66 668.87,282.41 659.16,282.41 '/>
+		<polygon fill = 'rgb(207, 225, 242)' points = '659.16,282.42 668.87,282.42 668.87,280.17 659.16,280.17 '/>
+		<polygon fill = 'rgb(205, 224, 241)' points = '659.16,280.18 668.87,280.18 668.87,277.93 659.16,277.93 '/>
+		<polygon fill = 'rgb(204, 223, 241)' points = '659.16,277.94 668.87,277.94 668.87,275.69 659.16,275.69 '/>
+		<polygon fill = 'rgb(203, 222, 241)' points = '659.16,275.70 668.87,275.70 668.87,273.45 659.16,273.45 '/>
+		<polygon fill = 'rgb(201, 221, 240)' points = '659.16,273.46 668.87,273.46 668.87,271.22 659.16,271.22 '/>
+		<polygon fill = 'rgb(200, 220, 240)' points = '659.16,271.23 668.87,271.23 668.87,268.98 659.16,268.98 '/>
+		<polygon fill = 'rgb(199, 219, 239)' points = '659.16,268.99 668.87,268.99 668.87,267.70 659.16,267.70 '/>
+		<polygon fill = 'rgb(198, 219, 239)' points = '659.16,267.71 668.87,267.71 668.87,266.74 659.16,266.74 '/>
+		<polygon fill = 'rgb(197, 219, 239)' points = '659.16,266.75 668.87,266.75 668.87,264.50 659.16,264.50 '/>
+		<polygon fill = 'rgb(195, 218, 238)' points = '659.16,264.51 668.87,264.51 668.87,262.26 659.16,262.26 '/>
+		<polygon fill = 'rgb(193, 217, 237)' points = '659.16,262.27 668.87,262.27 668.87,260.02 659.16,260.02 '/>
+		<polygon fill = 'rgb(190, 216, 236)' points = '659.16,260.03 668.87,260.03 668.87,257.78 659.16,257.78 '/>
+		<polygon fill = 'rgb(188, 215, 236)' points = '659.16,257.79 668.87,257.79 668.87,255.54 659.16,255.54 '/>
+		<polygon fill = 'rgb(186, 214, 235)' points = '659.16,255.55 668.87,255.55 668.87,253.31 659.16,253.31 '/>
+		<polygon fill = 'rgb(184, 213, 234)' points = '659.16,253.32 668.87,253.32 668.87,251.07 659.16,251.07 '/>
+		<polygon fill = 'rgb(182, 212, 233)' points = '659.16,251.08 668.87,251.08 668.87,248.83 659.16,248.83 '/>
+		<polygon fill = 'rgb(180, 211, 233)' points = '659.16,248.84 668.87,248.84 668.87,246.59 659.16,246.59 '/>
+		<polygon fill = 'rgb(177, 210, 232)' points = '659.16,246.60 668.87,246.60 668.87,244.35 659.16,244.35 '/>
+		<polygon fill = 'rgb(175, 209, 231)' points = '659.16,244.36 668.87,244.36 668.87,242.11 659.16,242.11 '/>
+		<polygon fill = 'rgb(173, 208, 230)' points = '659.16,242.12 668.87,242.12 668.87,239.87 659.16,239.87 '/>
+		<polygon fill = 'rgb(171, 207, 229)' points = '659.16,239.88 668.87,239.88 668.87,237.63 659.16,237.63 '/>
+		<polygon fill = 'rgb(169, 207, 229)' points = '659.16,237.64 668.87,237.64 668.87,235.39 659.16,235.39 '/>
+		<polygon fill = 'rgb(166, 206, 228)' points = '659.16,235.40 668.87,235.40 668.87,233.16 659.16,233.16 '/>
+		<polygon fill = 'rgb(164, 205, 227)' points = '659.16,233.17 668.87,233.17 668.87,230.92 659.16,230.92 '/>
+		<polygon fill = 'rgb(162, 204, 226)' points = '659.16,230.93 668.87,230.93 668.87,228.68 659.16,228.68 '/>
+		<polygon fill = 'rgb(160, 203, 226)' points = '659.16,228.69 668.87,228.69 668.87,226.76 659.16,226.76 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '659.16,226.77 668.87,226.77 668.87,226.44 659.16,226.44 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '659.16,226.45 668.87,226.45 668.87,224.20 659.16,224.20 '/>
+		<polygon fill = 'rgb(155, 200, 224)' points = '659.16,224.21 668.87,224.21 668.87,221.96 659.16,221.96 '/>
+		<polygon fill = 'rgb(152, 199, 224)' points = '659.16,221.97 668.87,221.97 668.87,219.72 659.16,219.72 '/>
+		<polygon fill = 'rgb(149, 197, 223)' points = '659.16,219.73 668.87,219.73 668.87,217.48 659.16,217.48 '/>
+		<polygon fill = 'rgb(146, 196, 223)' points = '659.16,217.49 668.87,217.49 668.87,215.25 659.16,215.25 '/>
+		<polygon fill = 'rgb(144, 194, 222)' points = '659.16,215.26 668.87,215.26 668.87,213.01 659.16,213.01 '/>
+		<polygon fill = 'rgb(141, 193, 221)' points = '659.16,213.02 668.87,213.02 668.87,210.77 659.16,210.77 '/>
+		<polygon fill = 'rgb(138, 191, 221)' points = '659.16,210.78 668.87,210.78 668.87,208.53 659.16,208.53 '/>
+		<polygon fill = 'rgb(135, 190, 220)' points = '659.16,208.54 668.87,208.54 668.87,206.29 659.16,206.29 '/>
+		<polygon fill = 'rgb(132, 188, 219)' points = '659.16,206.30 668.87,206.30 668.87,204.05 659.16,204.05 '/>
+		<polygon fill = 'rgb(130, 186, 219)' points = '659.16,204.06 668.87,204.06 668.87,201.81 659.16,201.81 '/>
+		<polygon fill = 'rgb(127, 185, 218)' points = '659.16,201.82 668.87,201.82 668.87,199.57 659.16,199.57 '/>
+		<polygon fill = 'rgb(124, 183, 218)' points = '659.16,199.58 668.87,199.58 668.87,197.33 659.16,197.33 '/>
+		<polygon fill = 'rgb(121, 182, 217)' points = '659.16,197.34 668.87,197.34 668.87,195.10 659.16,195.10 '/>
+		<polygon fill = 'rgb(119, 180, 216)' points = '659.16,195.11 668.87,195.11 668.87,192.86 659.16,192.86 '/>
+		<polygon fill = 'rgb(116, 179, 216)' points = '659.16,192.87 668.87,192.87 668.87,190.62 659.16,190.62 '/>
+		<polygon fill = 'rgb(113, 177, 215)' points = '659.16,190.63 668.87,190.63 668.87,188.38 659.16,188.38 '/>
+		<polygon fill = 'rgb(110, 176, 215)' points = '659.16,188.39 668.87,188.39 668.87,186.14 659.16,186.14 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '659.16,186.15 668.87,186.15 668.87,185.82 659.16,185.82 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '659.16,185.83 668.87,185.83 668.87,183.90 659.16,183.90 '/>
+		<polygon fill = 'rgb(105, 173, 213)' points = '659.16,183.91 668.87,183.91 668.87,181.66 659.16,181.66 '/>
+		<polygon fill = 'rgb(103, 171, 212)' points = '659.16,181.67 668.87,181.67 668.87,179.42 659.16,179.42 '/>
+		<polygon fill = 'rgb(101, 170, 211)' points = '659.16,179.43 668.87,179.43 668.87,177.19 659.16,177.19 '/>
+		<polygon fill = 'rgb( 98, 168, 211)' points = '659.16,177.20 668.87,177.20 668.87,174.95 659.16,174.95 '/>
+		<polygon fill = 'rgb( 96, 167, 210)' points = '659.16,174.96 668.87,174.96 668.87,172.71 659.16,172.71 '/>
+		<polygon fill = 'rgb( 94, 165, 209)' points = '659.16,172.72 668.87,172.72 668.87,170.47 659.16,170.47 '/>
+		<polygon fill = 'rgb( 92, 163, 208)' points = '659.16,170.48 668.87,170.48 668.87,168.23 659.16,168.23 '/>
+		<polygon fill = 'rgb( 89, 162, 207)' points = '659.16,168.24 668.87,168.24 668.87,165.99 659.16,165.99 '/>
+		<polygon fill = 'rgb( 87, 160, 206)' points = '659.16,166.00 668.87,166.00 668.87,163.75 659.16,163.75 '/>
+		<polygon fill = 'rgb( 85, 159, 205)' points = '659.16,163.76 668.87,163.76 668.87,161.51 659.16,161.51 '/>
+		<polygon fill = 'rgb( 83, 157, 204)' points = '659.16,161.52 668.87,161.52 668.87,159.27 659.16,159.27 '/>
+		<polygon fill = 'rgb( 80, 156, 204)' points = '659.16,159.28 668.87,159.28 668.87,157.04 659.16,157.04 '/>
+		<polygon fill = 'rgb( 78, 154, 203)' points = '659.16,157.05 668.87,157.05 668.87,154.80 659.16,154.80 '/>
+		<polygon fill = 'rgb( 76, 153, 202)' points = '659.16,154.81 668.87,154.81 668.87,152.56 659.16,152.56 '/>
+		<polygon fill = 'rgb( 74, 151, 201)' points = '659.16,152.57 668.87,152.57 668.87,150.32 659.16,150.32 '/>
+		<polygon fill = 'rgb( 71, 150, 200)' points = '659.16,150.33 668.87,150.33 668.87,148.08 659.16,148.08 '/>
+		<polygon fill = 'rgb( 69, 148, 199)' points = '659.16,148.09 668.87,148.09 668.87,145.84 659.16,145.84 '/>
+		<polygon fill = 'rgb( 67, 147, 198)' points = '659.16,145.85 668.87,145.85 668.87,144.88 659.16,144.88 '/>
+		<polygon fill = 'rgb( 66, 146, 198)' points = '659.16,144.89 668.87,144.89 668.87,143.60 659.16,143.60 '/>
+		<polygon fill = 'rgb( 65, 145, 197)' points = '659.16,143.61 668.87,143.61 668.87,141.36 659.16,141.36 '/>
+		<polygon fill = 'rgb( 63, 143, 197)' points = '659.16,141.37 668.87,141.37 668.87,139.13 659.16,139.13 '/>
+		<polygon fill = 'rgb( 61, 141, 196)' points = '659.16,139.14 668.87,139.14 668.87,136.89 659.16,136.89 '/>
+		<polygon fill = 'rgb( 60, 140, 195)' points = '659.16,136.90 668.87,136.90 668.87,134.65 659.16,134.65 '/>
+		<polygon fill = 'rgb( 58, 138, 194)' points = '659.16,134.66 668.87,134.66 668.87,132.41 659.16,132.41 '/>
+		<polygon fill = 'rgb( 56, 136, 193)' points = '659.16,132.42 668.87,132.42 668.87,130.17 659.16,130.17 '/>
+		<polygon fill = 'rgb( 54, 134, 192)' points = '659.16,130.18 668.87,130.18 668.87,127.93 659.16,127.93 '/>
+		<polygon fill = 'rgb( 52, 132, 191)' points = '659.16,127.94 668.87,127.94 668.87,125.69 659.16,125.69 '/>
+		<polygon fill = 'rgb( 51, 131, 190)' points = '659.16,125.70 668.87,125.70 668.87,123.45 659.16,123.45 '/>
+		<polygon fill = 'rgb( 49, 129, 189)' points = '659.16,123.46 668.87,123.46 668.87,121.21 659.16,121.21 '/>
+		<polygon fill = 'rgb( 47, 127, 188)' points = '659.16,121.22 668.87,121.22 668.87,118.98 659.16,118.98 '/>
+		<polygon fill = 'rgb( 45, 125, 187)' points = '659.16,118.99 668.87,118.99 668.87,116.74 659.16,116.74 '/>
+		<polygon fill = 'rgb( 43, 123, 186)' points = '659.16,116.75 668.87,116.75 668.87,114.50 659.16,114.50 '/>
+		<polygon fill = 'rgb( 42, 122, 185)' points = '659.16,114.51 668.87,114.51 668.87,112.26 659.16,112.26 '/>
+		<polygon fill = 'rgb( 40, 120, 184)' points = '659.16,112.27 668.87,112.27 668.87,110.02 659.16,110.02 '/>
+		<polygon fill = 'rgb( 38, 118, 184)' points = '659.16,110.03 668.87,110.03 668.87,107.78 659.16,107.78 '/>
+		<polygon fill = 'rgb( 36, 116, 183)' points = '659.16,107.79 668.87,107.79 668.87,105.54 659.16,105.54 '/>
+		<polygon fill = 'rgb( 34, 114, 182)' points = '659.16,105.55 668.87,105.55 668.87,103.94 659.16,103.94 '/>
+		<polygon fill = 'rgb( 33, 113, 181)' points = '659.16,103.95 668.87,103.95 668.87,103.30 659.16,103.30 '/>
+		<polygon fill = 'rgb( 33, 112, 180)' points = '659.16,103.31 668.87,103.31 668.87,101.07 659.16,101.07 '/>
+		<polygon fill = 'rgb( 31, 110, 179)' points = '659.16,101.08 668.87,101.08 668.87,98.83 659.16,98.83 '/>
+		<polygon fill = 'rgb( 30, 107, 177)' points = '659.16,98.84 668.87,98.84 668.87,96.59 659.16,96.59 '/>
+		<polygon fill = 'rgb( 29, 105, 175)' points = '659.16,96.60 668.87,96.60 668.87,94.35 659.16,94.35 '/>
+		<polygon fill = 'rgb( 27, 103, 173)' points = '659.16,94.36 668.87,94.36 668.87,92.11 659.16,92.11 '/>
+		<polygon fill = 'rgb( 26, 100, 171)' points = '659.16,92.12 668.87,92.12 668.87,89.87 659.16,89.87 '/>
+		<polygon fill = 'rgb( 24,  98, 170)' points = '659.16,89.88 668.87,89.88 668.87,87.63 659.16,87.63 '/>
+		<polygon fill = 'rgb( 23,  95, 168)' points = '659.16,87.64 668.87,87.64 668.87,85.39 659.16,85.39 '/>
+		<polygon fill = 'rgb( 22,  93, 166)' points = '659.16,85.40 668.87,85.40 668.87,83.15 659.16,83.15 '/>
+		<polygon fill = 'rgb( 20,  91, 164)' points = '659.16,83.16 668.87,83.16 668.87,80.92 659.16,80.92 '/>
+		<polygon fill = 'rgb( 19,  88, 162)' points = '659.16,80.93 668.87,80.93 668.87,78.68 659.16,78.68 '/>
+		<polygon fill = 'rgb( 18,  86, 161)' points = '659.16,78.69 668.87,78.69 668.87,76.44 659.16,76.44 '/>
+		<polygon fill = 'rgb( 16,  83, 159)' points = '659.16,76.45 668.87,76.45 668.87,74.20 659.16,74.20 '/>
+		<polygon fill = 'rgb( 15,  81, 157)' points = '659.16,74.21 668.87,74.21 668.87,71.96 659.16,71.96 '/>
+		<polygon fill = 'rgb( 13,  79, 155)' points = '659.16,71.97 668.87,71.97 668.87,69.72 659.16,69.72 '/>
+		<polygon fill = 'rgb( 12,  76, 153)' points = '659.16,69.73 668.87,69.73 668.87,67.48 659.16,67.48 '/>
+		<polygon fill = 'rgb( 11,  74, 152)' points = '659.16,67.49 668.87,67.49 668.87,65.24 659.16,65.24 '/>
+		<polygon fill = 'rgb(  9,  71, 150)' points = '659.16,65.25 668.87,65.25 668.87,63.01 659.16,63.01 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M659.16,349.58 L668.87,349.58 L668.87,63.01 L659.16,63.01 L659.16,349.58 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,349.58 L663.25,349.58  '/>	<g transform="translate(675.87,352.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,317.74 L663.25,317.74  '/>	<g transform="translate(675.87,320.99)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.001</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,285.90 L663.25,285.90  '/>	<g transform="translate(675.87,289.15)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.002</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,254.06 L663.25,254.06  '/>	<g transform="translate(675.87,257.31)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.003</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,222.22 L663.25,222.22  '/>	<g transform="translate(675.87,225.47)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.004</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,190.38 L663.25,190.38  '/>	<g transform="translate(675.87,193.63)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.005</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,158.54 L663.25,158.54  '/>	<g transform="translate(675.87,161.79)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.006</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,126.70 L663.25,126.70  '/>	<g transform="translate(675.87,129.95)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.007</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,94.86 L663.25,94.86  '/>	<g transform="translate(675.87,98.11)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.008</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,63.01 L663.25,63.01  '/>	<g transform="translate(675.87,66.26)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.009</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(557.19,42.59)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-weight="bold" >Normalization: Probability</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,337.82 L780.20,337.82  '/>	<g transform="translate(767.58,341.07)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,304.09 L780.20,304.09  '/>	<g transform="translate(767.58,307.34)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,270.37 L780.20,270.37  '/>	<g transform="translate(767.58,273.62)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,236.65 L780.20,236.65  '/>	<g transform="translate(767.58,239.90)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,202.92 L780.20,202.92  '/>	<g transform="translate(767.58,206.17)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,169.20 L780.20,169.20  '/>	<g transform="translate(767.58,172.45)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,135.48 L780.20,135.48  '/>	<g transform="translate(767.58,138.73)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,101.75 L780.20,101.75  '/>	<g transform="translate(767.58,105.00)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,68.03 L780.20,68.03  '/>	<g transform="translate(767.58,71.28)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M790.63,349.58 L790.63,343.96  '/>	<g transform="translate(790.63,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M815.57,349.58 L815.57,343.96  '/>	<g transform="translate(815.57,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M840.51,349.58 L840.51,343.96  '/>	<g transform="translate(840.51,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M865.45,349.58 L865.45,343.96  '/>	<g transform="translate(865.45,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M890.39,349.58 L890.39,343.96  '/>	<g transform="translate(890.39,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M915.33,349.58 L915.33,343.96  '/>	<g transform="translate(915.33,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M940.27,349.58 L940.27,343.96  '/>	<g transform="translate(940.27,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M965.21,349.58 L965.21,343.96  '/>	<g transform="translate(965.21,367.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,63.01 L774.58,349.58 L968.79,349.58 L968.79,63.01 L774.58,63.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1c" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+<image x='774.58' y='63.01' width='194.21' height='286.57' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFkAAABXCAIAAADgY36IAAAABmJLR0QA/wD/AP+gvaeTAAAC5UlEQVR4nO2aXXfaMBBEZ1Ym///HNiUFS9MHGZa0tAFjy5Kje/g6vIAvs5KQlsez8CS6eRIEQPm1IEhCEiQlKSVEKSbFpDEpRo0xnZPGMZ2jPmL8GONxjMcx/hzjj1N8/5XeT/H9lI6n+HGOv/JtTKcxjWMcR8WYYkwxKiWlpExKACTlryHdu6C7b/6BPStix3QXTnfhdBdOd+EUd8HSH/g4PRfOd3HBB/I4rP81auFLHd8lF4/QXTjdhdNdON2Fsz8XfGT6vMs+59R5OnbpYmYwdlUj5MxEZPaQCxISr3uP33m8mCzMHzMv7MAF8EIWblnGhQe0ICSkbGGZTZG2c0Eu+Ss06eIyX2QRrw8UE6u4KFAyORGLaQDQYi5I5lw8chT2FC25yApImOU4LLyP3JALkjLjeiXYhgtOoaAZzLDSyUIDLrIIM17W2mtRvQvSjEEkeb+bYDlqd2FEMBJWYF1br4tcF0FGSiVUbOriP6VPwsjByDUWEv+gxlzkRAzBSA6lRKBCFyQCOZiROhQUgdpcZBGHACNUvD2hIhcGBOMhcBMR2MzFX1dKIhjfAoxWtjKcKnKRS+Mt0EhtsEM2sb2LPH0ejEZ728wDsLkLAoE8mNn6S+wv2dhFMA4w294DsKGLPEbIzIqtK7/idRczd1ZIDGYmqZpjzA1yQcBIEDSEmvo9t3BBGMlQ5H/4M5R2cU1EhR3A5VxMW3UgrNJOh4IuOE2eVl8iMoVc5EQsdwy8CiVcZBFCFlGvjJVdEMStiKpZ1QUJGbOIyubPe6zo4noGzutD3azlgre9EQ14ANZyQVD53hLLu7gkAs3k4cKiLgiKgtjKCPGZJV0QaLAynIVrpMHKcBb6l8R2DTiv5uKmDbt5HQvkon0JE0v1QO9Bxwu52MPlf2JOLm7HiD1R527bNswcL/YViImeC6e7cLoLp7twugunu3C6C6e7cLoLp7twugunu3C6C6e7cLoLp7twugvnN9Rh0hXFkfp0AAAAAElFTkSuQmCC'/>
+</g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,63.01 L774.58,349.58 L968.79,349.58 L968.79,63.01 L774.58,63.01 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(247, 251, 255)' points = '973.65,349.58 983.36,349.58 983.36,347.34 973.65,347.34 '/>
+		<polygon fill = 'rgb(246, 250, 255)' points = '973.65,347.35 983.36,347.35 983.36,345.10 973.65,345.10 '/>
+		<polygon fill = 'rgb(244, 249, 254)' points = '973.65,345.11 983.36,345.11 983.36,342.86 973.65,342.86 '/>
+		<polygon fill = 'rgb(243, 248, 254)' points = '973.65,342.87 983.36,342.87 983.36,340.62 973.65,340.62 '/>
+		<polygon fill = 'rgb(242, 247, 253)' points = '973.65,340.63 983.36,340.63 983.36,338.38 973.65,338.38 '/>
+		<polygon fill = 'rgb(240, 247, 253)' points = '973.65,338.39 983.36,338.39 983.36,336.14 973.65,336.14 '/>
+		<polygon fill = 'rgb(239, 246, 252)' points = '973.65,336.15 983.36,336.15 983.36,333.90 973.65,333.90 '/>
+		<polygon fill = 'rgb(237, 245, 252)' points = '973.65,333.91 983.36,333.91 983.36,331.66 973.65,331.66 '/>
+		<polygon fill = 'rgb(236, 244, 251)' points = '973.65,331.67 983.36,331.67 983.36,329.43 973.65,329.43 '/>
+		<polygon fill = 'rgb(235, 243, 251)' points = '973.65,329.44 983.36,329.44 983.36,327.19 973.65,327.19 '/>
+		<polygon fill = 'rgb(233, 242, 251)' points = '973.65,327.20 983.36,327.20 983.36,324.95 973.65,324.95 '/>
+		<polygon fill = 'rgb(232, 241, 250)' points = '973.65,324.96 983.36,324.96 983.36,322.71 973.65,322.71 '/>
+		<polygon fill = 'rgb(231, 240, 250)' points = '973.65,322.72 983.36,322.72 983.36,320.47 973.65,320.47 '/>
+		<polygon fill = 'rgb(229, 240, 249)' points = '973.65,320.48 983.36,320.48 983.36,318.23 973.65,318.23 '/>
+		<polygon fill = 'rgb(228, 239, 249)' points = '973.65,318.24 983.36,318.24 983.36,315.99 973.65,315.99 '/>
+		<polygon fill = 'rgb(226, 238, 248)' points = '973.65,316.00 983.36,316.00 983.36,313.75 973.65,313.75 '/>
+		<polygon fill = 'rgb(225, 237, 248)' points = '973.65,313.76 983.36,313.76 983.36,311.51 973.65,311.51 '/>
+		<polygon fill = 'rgb(224, 236, 248)' points = '973.65,311.52 983.36,311.52 983.36,309.28 973.65,309.28 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '973.65,309.29 983.36,309.29 983.36,308.64 973.65,308.64 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '973.65,308.65 983.36,308.65 983.36,307.04 973.65,307.04 '/>
+		<polygon fill = 'rgb(221, 234, 247)' points = '973.65,307.05 983.36,307.05 983.36,304.80 973.65,304.80 '/>
+		<polygon fill = 'rgb(220, 233, 246)' points = '973.65,304.81 983.36,304.81 983.36,302.56 973.65,302.56 '/>
+		<polygon fill = 'rgb(218, 233, 246)' points = '973.65,302.57 983.36,302.57 983.36,300.32 973.65,300.32 '/>
+		<polygon fill = 'rgb(217, 232, 245)' points = '973.65,300.33 983.36,300.33 983.36,298.08 973.65,298.08 '/>
+		<polygon fill = 'rgb(216, 231, 245)' points = '973.65,298.09 983.36,298.09 983.36,295.84 973.65,295.84 '/>
+		<polygon fill = 'rgb(214, 230, 244)' points = '973.65,295.85 983.36,295.85 983.36,293.60 973.65,293.60 '/>
+		<polygon fill = 'rgb(213, 229, 244)' points = '973.65,293.61 983.36,293.61 983.36,291.37 973.65,291.37 '/>
+		<polygon fill = 'rgb(212, 228, 244)' points = '973.65,291.38 983.36,291.38 983.36,289.13 973.65,289.13 '/>
+		<polygon fill = 'rgb(211, 227, 243)' points = '973.65,289.14 983.36,289.14 983.36,286.89 973.65,286.89 '/>
+		<polygon fill = 'rgb(209, 226, 243)' points = '973.65,286.90 983.36,286.90 983.36,284.65 973.65,284.65 '/>
+		<polygon fill = 'rgb(208, 226, 242)' points = '973.65,284.66 983.36,284.66 983.36,282.41 973.65,282.41 '/>
+		<polygon fill = 'rgb(207, 225, 242)' points = '973.65,282.42 983.36,282.42 983.36,280.17 973.65,280.17 '/>
+		<polygon fill = 'rgb(205, 224, 241)' points = '973.65,280.18 983.36,280.18 983.36,277.93 973.65,277.93 '/>
+		<polygon fill = 'rgb(204, 223, 241)' points = '973.65,277.94 983.36,277.94 983.36,275.69 973.65,275.69 '/>
+		<polygon fill = 'rgb(203, 222, 241)' points = '973.65,275.70 983.36,275.70 983.36,273.45 973.65,273.45 '/>
+		<polygon fill = 'rgb(201, 221, 240)' points = '973.65,273.46 983.36,273.46 983.36,271.22 973.65,271.22 '/>
+		<polygon fill = 'rgb(200, 220, 240)' points = '973.65,271.23 983.36,271.23 983.36,268.98 973.65,268.98 '/>
+		<polygon fill = 'rgb(199, 219, 239)' points = '973.65,268.99 983.36,268.99 983.36,267.70 973.65,267.70 '/>
+		<polygon fill = 'rgb(198, 219, 239)' points = '973.65,267.71 983.36,267.71 983.36,266.74 973.65,266.74 '/>
+		<polygon fill = 'rgb(197, 219, 239)' points = '973.65,266.75 983.36,266.75 983.36,264.50 973.65,264.50 '/>
+		<polygon fill = 'rgb(195, 218, 238)' points = '973.65,264.51 983.36,264.51 983.36,262.26 973.65,262.26 '/>
+		<polygon fill = 'rgb(193, 217, 237)' points = '973.65,262.27 983.36,262.27 983.36,260.02 973.65,260.02 '/>
+		<polygon fill = 'rgb(190, 216, 236)' points = '973.65,260.03 983.36,260.03 983.36,257.78 973.65,257.78 '/>
+		<polygon fill = 'rgb(188, 215, 236)' points = '973.65,257.79 983.36,257.79 983.36,255.54 973.65,255.54 '/>
+		<polygon fill = 'rgb(186, 214, 235)' points = '973.65,255.55 983.36,255.55 983.36,253.31 973.65,253.31 '/>
+		<polygon fill = 'rgb(184, 213, 234)' points = '973.65,253.32 983.36,253.32 983.36,251.07 973.65,251.07 '/>
+		<polygon fill = 'rgb(182, 212, 233)' points = '973.65,251.08 983.36,251.08 983.36,248.83 973.65,248.83 '/>
+		<polygon fill = 'rgb(180, 211, 233)' points = '973.65,248.84 983.36,248.84 983.36,246.59 973.65,246.59 '/>
+		<polygon fill = 'rgb(177, 210, 232)' points = '973.65,246.60 983.36,246.60 983.36,244.35 973.65,244.35 '/>
+		<polygon fill = 'rgb(175, 209, 231)' points = '973.65,244.36 983.36,244.36 983.36,242.11 973.65,242.11 '/>
+		<polygon fill = 'rgb(173, 208, 230)' points = '973.65,242.12 983.36,242.12 983.36,239.87 973.65,239.87 '/>
+		<polygon fill = 'rgb(171, 207, 229)' points = '973.65,239.88 983.36,239.88 983.36,237.63 973.65,237.63 '/>
+		<polygon fill = 'rgb(169, 207, 229)' points = '973.65,237.64 983.36,237.64 983.36,235.39 973.65,235.39 '/>
+		<polygon fill = 'rgb(166, 206, 228)' points = '973.65,235.40 983.36,235.40 983.36,233.16 973.65,233.16 '/>
+		<polygon fill = 'rgb(164, 205, 227)' points = '973.65,233.17 983.36,233.17 983.36,230.92 973.65,230.92 '/>
+		<polygon fill = 'rgb(162, 204, 226)' points = '973.65,230.93 983.36,230.93 983.36,228.68 973.65,228.68 '/>
+		<polygon fill = 'rgb(160, 203, 226)' points = '973.65,228.69 983.36,228.69 983.36,226.76 973.65,226.76 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '973.65,226.77 983.36,226.77 983.36,226.44 973.65,226.44 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '973.65,226.45 983.36,226.45 983.36,224.20 973.65,224.20 '/>
+		<polygon fill = 'rgb(155, 200, 224)' points = '973.65,224.21 983.36,224.21 983.36,221.96 973.65,221.96 '/>
+		<polygon fill = 'rgb(152, 199, 224)' points = '973.65,221.97 983.36,221.97 983.36,219.72 973.65,219.72 '/>
+		<polygon fill = 'rgb(149, 197, 223)' points = '973.65,219.73 983.36,219.73 983.36,217.48 973.65,217.48 '/>
+		<polygon fill = 'rgb(146, 196, 223)' points = '973.65,217.49 983.36,217.49 983.36,215.25 973.65,215.25 '/>
+		<polygon fill = 'rgb(144, 194, 222)' points = '973.65,215.26 983.36,215.26 983.36,213.01 973.65,213.01 '/>
+		<polygon fill = 'rgb(141, 193, 221)' points = '973.65,213.02 983.36,213.02 983.36,210.77 973.65,210.77 '/>
+		<polygon fill = 'rgb(138, 191, 221)' points = '973.65,210.78 983.36,210.78 983.36,208.53 973.65,208.53 '/>
+		<polygon fill = 'rgb(135, 190, 220)' points = '973.65,208.54 983.36,208.54 983.36,206.29 973.65,206.29 '/>
+		<polygon fill = 'rgb(132, 188, 219)' points = '973.65,206.30 983.36,206.30 983.36,204.05 973.65,204.05 '/>
+		<polygon fill = 'rgb(130, 186, 219)' points = '973.65,204.06 983.36,204.06 983.36,201.81 973.65,201.81 '/>
+		<polygon fill = 'rgb(127, 185, 218)' points = '973.65,201.82 983.36,201.82 983.36,199.57 973.65,199.57 '/>
+		<polygon fill = 'rgb(124, 183, 218)' points = '973.65,199.58 983.36,199.58 983.36,197.33 973.65,197.33 '/>
+		<polygon fill = 'rgb(121, 182, 217)' points = '973.65,197.34 983.36,197.34 983.36,195.10 973.65,195.10 '/>
+		<polygon fill = 'rgb(119, 180, 216)' points = '973.65,195.11 983.36,195.11 983.36,192.86 973.65,192.86 '/>
+		<polygon fill = 'rgb(116, 179, 216)' points = '973.65,192.87 983.36,192.87 983.36,190.62 973.65,190.62 '/>
+		<polygon fill = 'rgb(113, 177, 215)' points = '973.65,190.63 983.36,190.63 983.36,188.38 973.65,188.38 '/>
+		<polygon fill = 'rgb(110, 176, 215)' points = '973.65,188.39 983.36,188.39 983.36,186.14 973.65,186.14 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '973.65,186.15 983.36,186.15 983.36,185.82 973.65,185.82 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '973.65,185.83 983.36,185.83 983.36,183.90 973.65,183.90 '/>
+		<polygon fill = 'rgb(105, 173, 213)' points = '973.65,183.91 983.36,183.91 983.36,181.66 973.65,181.66 '/>
+		<polygon fill = 'rgb(103, 171, 212)' points = '973.65,181.67 983.36,181.67 983.36,179.42 973.65,179.42 '/>
+		<polygon fill = 'rgb(101, 170, 211)' points = '973.65,179.43 983.36,179.43 983.36,177.19 973.65,177.19 '/>
+		<polygon fill = 'rgb( 98, 168, 211)' points = '973.65,177.20 983.36,177.20 983.36,174.95 973.65,174.95 '/>
+		<polygon fill = 'rgb( 96, 167, 210)' points = '973.65,174.96 983.36,174.96 983.36,172.71 973.65,172.71 '/>
+		<polygon fill = 'rgb( 94, 165, 209)' points = '973.65,172.72 983.36,172.72 983.36,170.47 973.65,170.47 '/>
+		<polygon fill = 'rgb( 92, 163, 208)' points = '973.65,170.48 983.36,170.48 983.36,168.23 973.65,168.23 '/>
+		<polygon fill = 'rgb( 89, 162, 207)' points = '973.65,168.24 983.36,168.24 983.36,165.99 973.65,165.99 '/>
+		<polygon fill = 'rgb( 87, 160, 206)' points = '973.65,166.00 983.36,166.00 983.36,163.75 973.65,163.75 '/>
+		<polygon fill = 'rgb( 85, 159, 205)' points = '973.65,163.76 983.36,163.76 983.36,161.51 973.65,161.51 '/>
+		<polygon fill = 'rgb( 83, 157, 204)' points = '973.65,161.52 983.36,161.52 983.36,159.27 973.65,159.27 '/>
+		<polygon fill = 'rgb( 80, 156, 204)' points = '973.65,159.28 983.36,159.28 983.36,157.04 973.65,157.04 '/>
+		<polygon fill = 'rgb( 78, 154, 203)' points = '973.65,157.05 983.36,157.05 983.36,154.80 973.65,154.80 '/>
+		<polygon fill = 'rgb( 76, 153, 202)' points = '973.65,154.81 983.36,154.81 983.36,152.56 973.65,152.56 '/>
+		<polygon fill = 'rgb( 74, 151, 201)' points = '973.65,152.57 983.36,152.57 983.36,150.32 973.65,150.32 '/>
+		<polygon fill = 'rgb( 71, 150, 200)' points = '973.65,150.33 983.36,150.33 983.36,148.08 973.65,148.08 '/>
+		<polygon fill = 'rgb( 69, 148, 199)' points = '973.65,148.09 983.36,148.09 983.36,145.84 973.65,145.84 '/>
+		<polygon fill = 'rgb( 67, 147, 198)' points = '973.65,145.85 983.36,145.85 983.36,144.88 973.65,144.88 '/>
+		<polygon fill = 'rgb( 66, 146, 198)' points = '973.65,144.89 983.36,144.89 983.36,143.60 973.65,143.60 '/>
+		<polygon fill = 'rgb( 65, 145, 197)' points = '973.65,143.61 983.36,143.61 983.36,141.36 973.65,141.36 '/>
+		<polygon fill = 'rgb( 63, 143, 197)' points = '973.65,141.37 983.36,141.37 983.36,139.13 973.65,139.13 '/>
+		<polygon fill = 'rgb( 61, 141, 196)' points = '973.65,139.14 983.36,139.14 983.36,136.89 973.65,136.89 '/>
+		<polygon fill = 'rgb( 60, 140, 195)' points = '973.65,136.90 983.36,136.90 983.36,134.65 973.65,134.65 '/>
+		<polygon fill = 'rgb( 58, 138, 194)' points = '973.65,134.66 983.36,134.66 983.36,132.41 973.65,132.41 '/>
+		<polygon fill = 'rgb( 56, 136, 193)' points = '973.65,132.42 983.36,132.42 983.36,130.17 973.65,130.17 '/>
+		<polygon fill = 'rgb( 54, 134, 192)' points = '973.65,130.18 983.36,130.18 983.36,127.93 973.65,127.93 '/>
+		<polygon fill = 'rgb( 52, 132, 191)' points = '973.65,127.94 983.36,127.94 983.36,125.69 973.65,125.69 '/>
+		<polygon fill = 'rgb( 51, 131, 190)' points = '973.65,125.70 983.36,125.70 983.36,123.45 973.65,123.45 '/>
+		<polygon fill = 'rgb( 49, 129, 189)' points = '973.65,123.46 983.36,123.46 983.36,121.21 973.65,121.21 '/>
+		<polygon fill = 'rgb( 47, 127, 188)' points = '973.65,121.22 983.36,121.22 983.36,118.98 973.65,118.98 '/>
+		<polygon fill = 'rgb( 45, 125, 187)' points = '973.65,118.99 983.36,118.99 983.36,116.74 973.65,116.74 '/>
+		<polygon fill = 'rgb( 43, 123, 186)' points = '973.65,116.75 983.36,116.75 983.36,114.50 973.65,114.50 '/>
+		<polygon fill = 'rgb( 42, 122, 185)' points = '973.65,114.51 983.36,114.51 983.36,112.26 973.65,112.26 '/>
+		<polygon fill = 'rgb( 40, 120, 184)' points = '973.65,112.27 983.36,112.27 983.36,110.02 973.65,110.02 '/>
+		<polygon fill = 'rgb( 38, 118, 184)' points = '973.65,110.03 983.36,110.03 983.36,107.78 973.65,107.78 '/>
+		<polygon fill = 'rgb( 36, 116, 183)' points = '973.65,107.79 983.36,107.79 983.36,105.54 973.65,105.54 '/>
+		<polygon fill = 'rgb( 34, 114, 182)' points = '973.65,105.55 983.36,105.55 983.36,103.94 973.65,103.94 '/>
+		<polygon fill = 'rgb( 33, 113, 181)' points = '973.65,103.95 983.36,103.95 983.36,103.30 973.65,103.30 '/>
+		<polygon fill = 'rgb( 33, 112, 180)' points = '973.65,103.31 983.36,103.31 983.36,101.07 973.65,101.07 '/>
+		<polygon fill = 'rgb( 31, 110, 179)' points = '973.65,101.08 983.36,101.08 983.36,98.83 973.65,98.83 '/>
+		<polygon fill = 'rgb( 30, 107, 177)' points = '973.65,98.84 983.36,98.84 983.36,96.59 973.65,96.59 '/>
+		<polygon fill = 'rgb( 29, 105, 175)' points = '973.65,96.60 983.36,96.60 983.36,94.35 973.65,94.35 '/>
+		<polygon fill = 'rgb( 27, 103, 173)' points = '973.65,94.36 983.36,94.36 983.36,92.11 973.65,92.11 '/>
+		<polygon fill = 'rgb( 26, 100, 171)' points = '973.65,92.12 983.36,92.12 983.36,89.87 973.65,89.87 '/>
+		<polygon fill = 'rgb( 24,  98, 170)' points = '973.65,89.88 983.36,89.88 983.36,87.63 973.65,87.63 '/>
+		<polygon fill = 'rgb( 23,  95, 168)' points = '973.65,87.64 983.36,87.64 983.36,85.39 973.65,85.39 '/>
+		<polygon fill = 'rgb( 22,  93, 166)' points = '973.65,85.40 983.36,85.40 983.36,83.15 973.65,83.15 '/>
+		<polygon fill = 'rgb( 20,  91, 164)' points = '973.65,83.16 983.36,83.16 983.36,80.92 973.65,80.92 '/>
+		<polygon fill = 'rgb( 19,  88, 162)' points = '973.65,80.93 983.36,80.93 983.36,78.68 973.65,78.68 '/>
+		<polygon fill = 'rgb( 18,  86, 161)' points = '973.65,78.69 983.36,78.69 983.36,76.44 973.65,76.44 '/>
+		<polygon fill = 'rgb( 16,  83, 159)' points = '973.65,76.45 983.36,76.45 983.36,74.20 973.65,74.20 '/>
+		<polygon fill = 'rgb( 15,  81, 157)' points = '973.65,74.21 983.36,74.21 983.36,71.96 973.65,71.96 '/>
+		<polygon fill = 'rgb( 13,  79, 155)' points = '973.65,71.97 983.36,71.97 983.36,69.72 973.65,69.72 '/>
+		<polygon fill = 'rgb( 12,  76, 153)' points = '973.65,69.73 983.36,69.73 983.36,67.48 973.65,67.48 '/>
+		<polygon fill = 'rgb( 11,  74, 152)' points = '973.65,67.49 983.36,67.49 983.36,65.24 973.65,65.24 '/>
+		<polygon fill = 'rgb(  9,  71, 150)' points = '973.65,65.25 983.36,65.25 983.36,63.01 973.65,63.01 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M973.65,349.58 L983.36,349.58 L983.36,63.01 L973.65,63.01 L973.65,349.58 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,349.58 L977.74,349.58  '/>	<g transform="translate(990.36,352.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,301.82 L977.74,301.82  '/>	<g transform="translate(990.36,305.07)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >20000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,254.06 L977.74,254.06  '/>	<g transform="translate(990.36,257.31)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >40000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,206.30 L977.74,206.30  '/>	<g transform="translate(990.36,209.55)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >60000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,158.54 L977.74,158.54  '/>	<g transform="translate(990.36,161.79)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >80000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,110.78 L977.74,110.78  '/>	<g transform="translate(990.36,114.03)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >100000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,63.01 L977.74,63.01  '/>	<g transform="translate(990.36,66.26)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >120000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(871.68,42.59)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-weight="bold" >Normalization: Cumulative count</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,735.84 L151.22,735.84  '/>	<g transform="translate(138.60,739.09)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,702.11 L151.22,702.11  '/>	<g transform="translate(138.60,705.36)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,668.39 L151.22,668.39  '/>	<g transform="translate(138.60,671.64)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,634.67 L151.22,634.67  '/>	<g transform="translate(138.60,637.92)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,600.94 L151.22,600.94  '/>	<g transform="translate(138.60,604.19)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,567.22 L151.22,567.22  '/>	<g transform="translate(138.60,570.47)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,533.50 L151.22,533.50  '/>	<g transform="translate(138.60,536.75)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,499.77 L151.22,499.77  '/>	<g transform="translate(138.60,503.02)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,466.05 L151.22,466.05  '/>	<g transform="translate(138.60,469.30)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M161.65,747.60 L161.65,741.98  '/>	<g transform="translate(161.65,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M186.59,747.60 L186.59,741.98  '/>	<g transform="translate(186.59,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M211.53,747.60 L211.53,741.98  '/>	<g transform="translate(211.53,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M236.47,747.60 L236.47,741.98  '/>	<g transform="translate(236.47,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M261.41,747.60 L261.41,741.98  '/>	<g transform="translate(261.41,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M286.35,747.60 L286.35,741.98  '/>	<g transform="translate(286.35,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M311.29,747.60 L311.29,741.98  '/>	<g transform="translate(311.29,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M336.23,747.60 L336.23,741.98  '/>	<g transform="translate(336.23,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,461.03 L145.60,747.60 L339.81,747.60 L339.81,461.03 L145.60,461.03 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1d" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+<image x='145.60' y='461.03' width='194.21' height='286.57' preserveAspectRatio='none' xlink:href='data:image/png;base64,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'/>
+</g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M145.60,461.03 L145.60,747.60 L339.81,747.60 L339.81,461.03 L145.60,461.03 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(247, 251, 255)' points = '344.67,747.60 354.38,747.60 354.38,745.36 344.67,745.36 '/>
+		<polygon fill = 'rgb(246, 250, 255)' points = '344.67,745.37 354.38,745.37 354.38,743.12 344.67,743.12 '/>
+		<polygon fill = 'rgb(244, 249, 254)' points = '344.67,743.13 354.38,743.13 354.38,740.88 344.67,740.88 '/>
+		<polygon fill = 'rgb(243, 248, 254)' points = '344.67,740.89 354.38,740.89 354.38,738.64 344.67,738.64 '/>
+		<polygon fill = 'rgb(242, 247, 253)' points = '344.67,738.65 354.38,738.65 354.38,736.40 344.67,736.40 '/>
+		<polygon fill = 'rgb(240, 247, 253)' points = '344.67,736.41 354.38,736.41 354.38,734.16 344.67,734.16 '/>
+		<polygon fill = 'rgb(239, 246, 252)' points = '344.67,734.17 354.38,734.17 354.38,731.92 344.67,731.92 '/>
+		<polygon fill = 'rgb(237, 245, 252)' points = '344.67,731.93 354.38,731.93 354.38,729.68 344.67,729.68 '/>
+		<polygon fill = 'rgb(236, 244, 251)' points = '344.67,729.69 354.38,729.69 354.38,727.45 344.67,727.45 '/>
+		<polygon fill = 'rgb(235, 243, 251)' points = '344.67,727.46 354.38,727.46 354.38,725.21 344.67,725.21 '/>
+		<polygon fill = 'rgb(233, 242, 251)' points = '344.67,725.22 354.38,725.22 354.38,722.97 344.67,722.97 '/>
+		<polygon fill = 'rgb(232, 241, 250)' points = '344.67,722.98 354.38,722.98 354.38,720.73 344.67,720.73 '/>
+		<polygon fill = 'rgb(231, 240, 250)' points = '344.67,720.74 354.38,720.74 354.38,718.49 344.67,718.49 '/>
+		<polygon fill = 'rgb(229, 240, 249)' points = '344.67,718.50 354.38,718.50 354.38,716.25 344.67,716.25 '/>
+		<polygon fill = 'rgb(228, 239, 249)' points = '344.67,716.26 354.38,716.26 354.38,714.01 344.67,714.01 '/>
+		<polygon fill = 'rgb(226, 238, 248)' points = '344.67,714.02 354.38,714.02 354.38,711.77 344.67,711.77 '/>
+		<polygon fill = 'rgb(225, 237, 248)' points = '344.67,711.78 354.38,711.78 354.38,709.53 344.67,709.53 '/>
+		<polygon fill = 'rgb(224, 236, 248)' points = '344.67,709.54 354.38,709.54 354.38,707.30 344.67,707.30 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '344.67,707.31 354.38,707.31 354.38,706.66 344.67,706.66 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '344.67,706.67 354.38,706.67 354.38,705.06 344.67,705.06 '/>
+		<polygon fill = 'rgb(221, 234, 247)' points = '344.67,705.07 354.38,705.07 354.38,702.82 344.67,702.82 '/>
+		<polygon fill = 'rgb(220, 233, 246)' points = '344.67,702.83 354.38,702.83 354.38,700.58 344.67,700.58 '/>
+		<polygon fill = 'rgb(218, 233, 246)' points = '344.67,700.59 354.38,700.59 354.38,698.34 344.67,698.34 '/>
+		<polygon fill = 'rgb(217, 232, 245)' points = '344.67,698.35 354.38,698.35 354.38,696.10 344.67,696.10 '/>
+		<polygon fill = 'rgb(216, 231, 245)' points = '344.67,696.11 354.38,696.11 354.38,693.86 344.67,693.86 '/>
+		<polygon fill = 'rgb(214, 230, 244)' points = '344.67,693.87 354.38,693.87 354.38,691.62 344.67,691.62 '/>
+		<polygon fill = 'rgb(213, 229, 244)' points = '344.67,691.63 354.38,691.63 354.38,689.39 344.67,689.39 '/>
+		<polygon fill = 'rgb(212, 228, 244)' points = '344.67,689.40 354.38,689.40 354.38,687.15 344.67,687.15 '/>
+		<polygon fill = 'rgb(211, 227, 243)' points = '344.67,687.16 354.38,687.16 354.38,684.91 344.67,684.91 '/>
+		<polygon fill = 'rgb(209, 226, 243)' points = '344.67,684.92 354.38,684.92 354.38,682.67 344.67,682.67 '/>
+		<polygon fill = 'rgb(208, 226, 242)' points = '344.67,682.68 354.38,682.68 354.38,680.43 344.67,680.43 '/>
+		<polygon fill = 'rgb(207, 225, 242)' points = '344.67,680.44 354.38,680.44 354.38,678.19 344.67,678.19 '/>
+		<polygon fill = 'rgb(205, 224, 241)' points = '344.67,678.20 354.38,678.20 354.38,675.95 344.67,675.95 '/>
+		<polygon fill = 'rgb(204, 223, 241)' points = '344.67,675.96 354.38,675.96 354.38,673.71 344.67,673.71 '/>
+		<polygon fill = 'rgb(203, 222, 241)' points = '344.67,673.72 354.38,673.72 354.38,671.47 344.67,671.47 '/>
+		<polygon fill = 'rgb(201, 221, 240)' points = '344.67,671.48 354.38,671.48 354.38,669.24 344.67,669.24 '/>
+		<polygon fill = 'rgb(200, 220, 240)' points = '344.67,669.25 354.38,669.25 354.38,667.00 344.67,667.00 '/>
+		<polygon fill = 'rgb(199, 219, 239)' points = '344.67,667.01 354.38,667.01 354.38,665.72 344.67,665.72 '/>
+		<polygon fill = 'rgb(198, 219, 239)' points = '344.67,665.73 354.38,665.73 354.38,664.76 344.67,664.76 '/>
+		<polygon fill = 'rgb(197, 219, 239)' points = '344.67,664.77 354.38,664.77 354.38,662.52 344.67,662.52 '/>
+		<polygon fill = 'rgb(195, 218, 238)' points = '344.67,662.53 354.38,662.53 354.38,660.28 344.67,660.28 '/>
+		<polygon fill = 'rgb(193, 217, 237)' points = '344.67,660.29 354.38,660.29 354.38,658.04 344.67,658.04 '/>
+		<polygon fill = 'rgb(190, 216, 236)' points = '344.67,658.05 354.38,658.05 354.38,655.80 344.67,655.80 '/>
+		<polygon fill = 'rgb(188, 215, 236)' points = '344.67,655.81 354.38,655.81 354.38,653.56 344.67,653.56 '/>
+		<polygon fill = 'rgb(186, 214, 235)' points = '344.67,653.57 354.38,653.57 354.38,651.33 344.67,651.33 '/>
+		<polygon fill = 'rgb(184, 213, 234)' points = '344.67,651.34 354.38,651.34 354.38,649.09 344.67,649.09 '/>
+		<polygon fill = 'rgb(182, 212, 233)' points = '344.67,649.10 354.38,649.10 354.38,646.85 344.67,646.85 '/>
+		<polygon fill = 'rgb(180, 211, 233)' points = '344.67,646.86 354.38,646.86 354.38,644.61 344.67,644.61 '/>
+		<polygon fill = 'rgb(177, 210, 232)' points = '344.67,644.62 354.38,644.62 354.38,642.37 344.67,642.37 '/>
+		<polygon fill = 'rgb(175, 209, 231)' points = '344.67,642.38 354.38,642.38 354.38,640.13 344.67,640.13 '/>
+		<polygon fill = 'rgb(173, 208, 230)' points = '344.67,640.14 354.38,640.14 354.38,637.89 344.67,637.89 '/>
+		<polygon fill = 'rgb(171, 207, 229)' points = '344.67,637.90 354.38,637.90 354.38,635.65 344.67,635.65 '/>
+		<polygon fill = 'rgb(169, 207, 229)' points = '344.67,635.66 354.38,635.66 354.38,633.41 344.67,633.41 '/>
+		<polygon fill = 'rgb(166, 206, 228)' points = '344.67,633.42 354.38,633.42 354.38,631.18 344.67,631.18 '/>
+		<polygon fill = 'rgb(164, 205, 227)' points = '344.67,631.19 354.38,631.19 354.38,628.94 344.67,628.94 '/>
+		<polygon fill = 'rgb(162, 204, 226)' points = '344.67,628.95 354.38,628.95 354.38,626.70 344.67,626.70 '/>
+		<polygon fill = 'rgb(160, 203, 226)' points = '344.67,626.71 354.38,626.71 354.38,624.78 344.67,624.78 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '344.67,624.79 354.38,624.79 354.38,624.46 344.67,624.46 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '344.67,624.47 354.38,624.47 354.38,622.22 344.67,622.22 '/>
+		<polygon fill = 'rgb(155, 200, 224)' points = '344.67,622.23 354.38,622.23 354.38,619.98 344.67,619.98 '/>
+		<polygon fill = 'rgb(152, 199, 224)' points = '344.67,619.99 354.38,619.99 354.38,617.74 344.67,617.74 '/>
+		<polygon fill = 'rgb(149, 197, 223)' points = '344.67,617.75 354.38,617.75 354.38,615.50 344.67,615.50 '/>
+		<polygon fill = 'rgb(146, 196, 223)' points = '344.67,615.51 354.38,615.51 354.38,613.27 344.67,613.27 '/>
+		<polygon fill = 'rgb(144, 194, 222)' points = '344.67,613.28 354.38,613.28 354.38,611.03 344.67,611.03 '/>
+		<polygon fill = 'rgb(141, 193, 221)' points = '344.67,611.04 354.38,611.04 354.38,608.79 344.67,608.79 '/>
+		<polygon fill = 'rgb(138, 191, 221)' points = '344.67,608.80 354.38,608.80 354.38,606.55 344.67,606.55 '/>
+		<polygon fill = 'rgb(135, 190, 220)' points = '344.67,606.56 354.38,606.56 354.38,604.31 344.67,604.31 '/>
+		<polygon fill = 'rgb(132, 188, 219)' points = '344.67,604.32 354.38,604.32 354.38,602.07 344.67,602.07 '/>
+		<polygon fill = 'rgb(130, 186, 219)' points = '344.67,602.08 354.38,602.08 354.38,599.83 344.67,599.83 '/>
+		<polygon fill = 'rgb(127, 185, 218)' points = '344.67,599.84 354.38,599.84 354.38,597.59 344.67,597.59 '/>
+		<polygon fill = 'rgb(124, 183, 218)' points = '344.67,597.60 354.38,597.60 354.38,595.35 344.67,595.35 '/>
+		<polygon fill = 'rgb(121, 182, 217)' points = '344.67,595.36 354.38,595.36 354.38,593.12 344.67,593.12 '/>
+		<polygon fill = 'rgb(119, 180, 216)' points = '344.67,593.13 354.38,593.13 354.38,590.88 344.67,590.88 '/>
+		<polygon fill = 'rgb(116, 179, 216)' points = '344.67,590.89 354.38,590.89 354.38,588.64 344.67,588.64 '/>
+		<polygon fill = 'rgb(113, 177, 215)' points = '344.67,588.65 354.38,588.65 354.38,586.40 344.67,586.40 '/>
+		<polygon fill = 'rgb(110, 176, 215)' points = '344.67,586.41 354.38,586.41 354.38,584.16 344.67,584.16 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '344.67,584.17 354.38,584.17 354.38,583.84 344.67,583.84 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '344.67,583.85 354.38,583.85 354.38,581.92 344.67,581.92 '/>
+		<polygon fill = 'rgb(105, 173, 213)' points = '344.67,581.93 354.38,581.93 354.38,579.68 344.67,579.68 '/>
+		<polygon fill = 'rgb(103, 171, 212)' points = '344.67,579.69 354.38,579.69 354.38,577.44 344.67,577.44 '/>
+		<polygon fill = 'rgb(101, 170, 211)' points = '344.67,577.45 354.38,577.45 354.38,575.21 344.67,575.21 '/>
+		<polygon fill = 'rgb( 98, 168, 211)' points = '344.67,575.22 354.38,575.22 354.38,572.97 344.67,572.97 '/>
+		<polygon fill = 'rgb( 96, 167, 210)' points = '344.67,572.98 354.38,572.98 354.38,570.73 344.67,570.73 '/>
+		<polygon fill = 'rgb( 94, 165, 209)' points = '344.67,570.74 354.38,570.74 354.38,568.49 344.67,568.49 '/>
+		<polygon fill = 'rgb( 92, 163, 208)' points = '344.67,568.50 354.38,568.50 354.38,566.25 344.67,566.25 '/>
+		<polygon fill = 'rgb( 89, 162, 207)' points = '344.67,566.26 354.38,566.26 354.38,564.01 344.67,564.01 '/>
+		<polygon fill = 'rgb( 87, 160, 206)' points = '344.67,564.02 354.38,564.02 354.38,561.77 344.67,561.77 '/>
+		<polygon fill = 'rgb( 85, 159, 205)' points = '344.67,561.78 354.38,561.78 354.38,559.53 344.67,559.53 '/>
+		<polygon fill = 'rgb( 83, 157, 204)' points = '344.67,559.54 354.38,559.54 354.38,557.29 344.67,557.29 '/>
+		<polygon fill = 'rgb( 80, 156, 204)' points = '344.67,557.30 354.38,557.30 354.38,555.06 344.67,555.06 '/>
+		<polygon fill = 'rgb( 78, 154, 203)' points = '344.67,555.07 354.38,555.07 354.38,552.82 344.67,552.82 '/>
+		<polygon fill = 'rgb( 76, 153, 202)' points = '344.67,552.83 354.38,552.83 354.38,550.58 344.67,550.58 '/>
+		<polygon fill = 'rgb( 74, 151, 201)' points = '344.67,550.59 354.38,550.59 354.38,548.34 344.67,548.34 '/>
+		<polygon fill = 'rgb( 71, 150, 200)' points = '344.67,548.35 354.38,548.35 354.38,546.10 344.67,546.10 '/>
+		<polygon fill = 'rgb( 69, 148, 199)' points = '344.67,546.11 354.38,546.11 354.38,543.86 344.67,543.86 '/>
+		<polygon fill = 'rgb( 67, 147, 198)' points = '344.67,543.87 354.38,543.87 354.38,542.90 344.67,542.90 '/>
+		<polygon fill = 'rgb( 66, 146, 198)' points = '344.67,542.91 354.38,542.91 354.38,541.62 344.67,541.62 '/>
+		<polygon fill = 'rgb( 65, 145, 197)' points = '344.67,541.63 354.38,541.63 354.38,539.38 344.67,539.38 '/>
+		<polygon fill = 'rgb( 63, 143, 197)' points = '344.67,539.39 354.38,539.39 354.38,537.15 344.67,537.15 '/>
+		<polygon fill = 'rgb( 61, 141, 196)' points = '344.67,537.16 354.38,537.16 354.38,534.91 344.67,534.91 '/>
+		<polygon fill = 'rgb( 60, 140, 195)' points = '344.67,534.92 354.38,534.92 354.38,532.67 344.67,532.67 '/>
+		<polygon fill = 'rgb( 58, 138, 194)' points = '344.67,532.68 354.38,532.68 354.38,530.43 344.67,530.43 '/>
+		<polygon fill = 'rgb( 56, 136, 193)' points = '344.67,530.44 354.38,530.44 354.38,528.19 344.67,528.19 '/>
+		<polygon fill = 'rgb( 54, 134, 192)' points = '344.67,528.20 354.38,528.20 354.38,525.95 344.67,525.95 '/>
+		<polygon fill = 'rgb( 52, 132, 191)' points = '344.67,525.96 354.38,525.96 354.38,523.71 344.67,523.71 '/>
+		<polygon fill = 'rgb( 51, 131, 190)' points = '344.67,523.72 354.38,523.72 354.38,521.47 344.67,521.47 '/>
+		<polygon fill = 'rgb( 49, 129, 189)' points = '344.67,521.48 354.38,521.48 354.38,519.23 344.67,519.23 '/>
+		<polygon fill = 'rgb( 47, 127, 188)' points = '344.67,519.24 354.38,519.24 354.38,517.00 344.67,517.00 '/>
+		<polygon fill = 'rgb( 45, 125, 187)' points = '344.67,517.01 354.38,517.01 354.38,514.76 344.67,514.76 '/>
+		<polygon fill = 'rgb( 43, 123, 186)' points = '344.67,514.77 354.38,514.77 354.38,512.52 344.67,512.52 '/>
+		<polygon fill = 'rgb( 42, 122, 185)' points = '344.67,512.53 354.38,512.53 354.38,510.28 344.67,510.28 '/>
+		<polygon fill = 'rgb( 40, 120, 184)' points = '344.67,510.29 354.38,510.29 354.38,508.04 344.67,508.04 '/>
+		<polygon fill = 'rgb( 38, 118, 184)' points = '344.67,508.05 354.38,508.05 354.38,505.80 344.67,505.80 '/>
+		<polygon fill = 'rgb( 36, 116, 183)' points = '344.67,505.81 354.38,505.81 354.38,503.56 344.67,503.56 '/>
+		<polygon fill = 'rgb( 34, 114, 182)' points = '344.67,503.57 354.38,503.57 354.38,501.96 344.67,501.96 '/>
+		<polygon fill = 'rgb( 33, 113, 181)' points = '344.67,501.97 354.38,501.97 354.38,501.32 344.67,501.32 '/>
+		<polygon fill = 'rgb( 33, 112, 180)' points = '344.67,501.33 354.38,501.33 354.38,499.09 344.67,499.09 '/>
+		<polygon fill = 'rgb( 31, 110, 179)' points = '344.67,499.10 354.38,499.10 354.38,496.85 344.67,496.85 '/>
+		<polygon fill = 'rgb( 30, 107, 177)' points = '344.67,496.86 354.38,496.86 354.38,494.61 344.67,494.61 '/>
+		<polygon fill = 'rgb( 29, 105, 175)' points = '344.67,494.62 354.38,494.62 354.38,492.37 344.67,492.37 '/>
+		<polygon fill = 'rgb( 27, 103, 173)' points = '344.67,492.38 354.38,492.38 354.38,490.13 344.67,490.13 '/>
+		<polygon fill = 'rgb( 26, 100, 171)' points = '344.67,490.14 354.38,490.14 354.38,487.89 344.67,487.89 '/>
+		<polygon fill = 'rgb( 24,  98, 170)' points = '344.67,487.90 354.38,487.90 354.38,485.65 344.67,485.65 '/>
+		<polygon fill = 'rgb( 23,  95, 168)' points = '344.67,485.66 354.38,485.66 354.38,483.41 344.67,483.41 '/>
+		<polygon fill = 'rgb( 22,  93, 166)' points = '344.67,483.42 354.38,483.42 354.38,481.17 344.67,481.17 '/>
+		<polygon fill = 'rgb( 20,  91, 164)' points = '344.67,481.18 354.38,481.18 354.38,478.94 344.67,478.94 '/>
+		<polygon fill = 'rgb( 19,  88, 162)' points = '344.67,478.95 354.38,478.95 354.38,476.70 344.67,476.70 '/>
+		<polygon fill = 'rgb( 18,  86, 161)' points = '344.67,476.71 354.38,476.71 354.38,474.46 344.67,474.46 '/>
+		<polygon fill = 'rgb( 16,  83, 159)' points = '344.67,474.47 354.38,474.47 354.38,472.22 344.67,472.22 '/>
+		<polygon fill = 'rgb( 15,  81, 157)' points = '344.67,472.23 354.38,472.23 354.38,469.98 344.67,469.98 '/>
+		<polygon fill = 'rgb( 13,  79, 155)' points = '344.67,469.99 354.38,469.99 354.38,467.74 344.67,467.74 '/>
+		<polygon fill = 'rgb( 12,  76, 153)' points = '344.67,467.75 354.38,467.75 354.38,465.50 344.67,465.50 '/>
+		<polygon fill = 'rgb( 11,  74, 152)' points = '344.67,465.51 354.38,465.51 354.38,463.26 344.67,463.26 '/>
+		<polygon fill = 'rgb(  9,  71, 150)' points = '344.67,463.27 354.38,463.27 354.38,461.03 344.67,461.03 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M344.67,747.60 L354.38,747.60 L354.38,461.03 L344.67,461.03 L344.67,747.60 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,747.60 L348.76,747.60  '/>	<g transform="translate(361.38,750.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,715.76 L348.76,715.76  '/>	<g transform="translate(361.38,719.01)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >5000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,683.92 L348.76,683.92  '/>	<g transform="translate(361.38,687.17)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >10000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,652.08 L348.76,652.08  '/>	<g transform="translate(361.38,655.33)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >15000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,620.24 L348.76,620.24  '/>	<g transform="translate(361.38,623.49)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >20000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,588.40 L348.76,588.40  '/>	<g transform="translate(361.38,591.65)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >25000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,556.56 L348.76,556.56  '/>	<g transform="translate(361.38,559.81)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >30000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,524.72 L348.76,524.72  '/>	<g transform="translate(361.38,527.97)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >35000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,492.88 L348.76,492.88  '/>	<g transform="translate(361.38,496.13)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >40000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M354.38,461.03 L348.76,461.03  '/>	<g transform="translate(361.38,464.28)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >45000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(242.70,440.61)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-weight="bold" >Normalization: Count density</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,735.84 L465.71,735.84  '/>	<g transform="translate(453.09,739.09)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,702.11 L465.71,702.11  '/>	<g transform="translate(453.09,705.36)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,668.39 L465.71,668.39  '/>	<g transform="translate(453.09,671.64)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,634.67 L465.71,634.67  '/>	<g transform="translate(453.09,637.92)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,600.94 L465.71,600.94  '/>	<g transform="translate(453.09,604.19)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,567.22 L465.71,567.22  '/>	<g transform="translate(453.09,570.47)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,533.50 L465.71,533.50  '/>	<g transform="translate(453.09,536.75)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,499.77 L465.71,499.77  '/>	<g transform="translate(453.09,503.02)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,466.05 L465.71,466.05  '/>	<g transform="translate(453.09,469.30)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M476.14,747.60 L476.14,741.98  '/>	<g transform="translate(476.14,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M501.08,747.60 L501.08,741.98  '/>	<g transform="translate(501.08,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M526.02,747.60 L526.02,741.98  '/>	<g transform="translate(526.02,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M550.96,747.60 L550.96,741.98  '/>	<g transform="translate(550.96,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M575.90,747.60 L575.90,741.98  '/>	<g transform="translate(575.90,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M600.84,747.60 L600.84,741.98  '/>	<g transform="translate(600.84,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M625.78,747.60 L625.78,741.98  '/>	<g transform="translate(625.78,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M650.72,747.60 L650.72,741.98  '/>	<g transform="translate(650.72,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,461.03 L460.09,747.60 L654.30,747.60 L654.30,461.03 L460.09,461.03 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1e" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+<image x='460.09' y='461.03' width='194.21' height='286.57' preserveAspectRatio='none' xlink:href='data:image/png;base64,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'/>
+</g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M460.09,461.03 L460.09,747.60 L654.30,747.60 L654.30,461.03 L460.09,461.03 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(247, 251, 255)' points = '659.16,747.60 668.87,747.60 668.87,745.36 659.16,745.36 '/>
+		<polygon fill = 'rgb(246, 250, 255)' points = '659.16,745.37 668.87,745.37 668.87,743.12 659.16,743.12 '/>
+		<polygon fill = 'rgb(244, 249, 254)' points = '659.16,743.13 668.87,743.13 668.87,740.88 659.16,740.88 '/>
+		<polygon fill = 'rgb(243, 248, 254)' points = '659.16,740.89 668.87,740.89 668.87,738.64 659.16,738.64 '/>
+		<polygon fill = 'rgb(242, 247, 253)' points = '659.16,738.65 668.87,738.65 668.87,736.40 659.16,736.40 '/>
+		<polygon fill = 'rgb(240, 247, 253)' points = '659.16,736.41 668.87,736.41 668.87,734.16 659.16,734.16 '/>
+		<polygon fill = 'rgb(239, 246, 252)' points = '659.16,734.17 668.87,734.17 668.87,731.92 659.16,731.92 '/>
+		<polygon fill = 'rgb(237, 245, 252)' points = '659.16,731.93 668.87,731.93 668.87,729.68 659.16,729.68 '/>
+		<polygon fill = 'rgb(236, 244, 251)' points = '659.16,729.69 668.87,729.69 668.87,727.45 659.16,727.45 '/>
+		<polygon fill = 'rgb(235, 243, 251)' points = '659.16,727.46 668.87,727.46 668.87,725.21 659.16,725.21 '/>
+		<polygon fill = 'rgb(233, 242, 251)' points = '659.16,725.22 668.87,725.22 668.87,722.97 659.16,722.97 '/>
+		<polygon fill = 'rgb(232, 241, 250)' points = '659.16,722.98 668.87,722.98 668.87,720.73 659.16,720.73 '/>
+		<polygon fill = 'rgb(231, 240, 250)' points = '659.16,720.74 668.87,720.74 668.87,718.49 659.16,718.49 '/>
+		<polygon fill = 'rgb(229, 240, 249)' points = '659.16,718.50 668.87,718.50 668.87,716.25 659.16,716.25 '/>
+		<polygon fill = 'rgb(228, 239, 249)' points = '659.16,716.26 668.87,716.26 668.87,714.01 659.16,714.01 '/>
+		<polygon fill = 'rgb(226, 238, 248)' points = '659.16,714.02 668.87,714.02 668.87,711.77 659.16,711.77 '/>
+		<polygon fill = 'rgb(225, 237, 248)' points = '659.16,711.78 668.87,711.78 668.87,709.53 659.16,709.53 '/>
+		<polygon fill = 'rgb(224, 236, 248)' points = '659.16,709.54 668.87,709.54 668.87,707.30 659.16,707.30 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '659.16,707.31 668.87,707.31 668.87,706.66 659.16,706.66 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '659.16,706.67 668.87,706.67 668.87,705.06 659.16,705.06 '/>
+		<polygon fill = 'rgb(221, 234, 247)' points = '659.16,705.07 668.87,705.07 668.87,702.82 659.16,702.82 '/>
+		<polygon fill = 'rgb(220, 233, 246)' points = '659.16,702.83 668.87,702.83 668.87,700.58 659.16,700.58 '/>
+		<polygon fill = 'rgb(218, 233, 246)' points = '659.16,700.59 668.87,700.59 668.87,698.34 659.16,698.34 '/>
+		<polygon fill = 'rgb(217, 232, 245)' points = '659.16,698.35 668.87,698.35 668.87,696.10 659.16,696.10 '/>
+		<polygon fill = 'rgb(216, 231, 245)' points = '659.16,696.11 668.87,696.11 668.87,693.86 659.16,693.86 '/>
+		<polygon fill = 'rgb(214, 230, 244)' points = '659.16,693.87 668.87,693.87 668.87,691.62 659.16,691.62 '/>
+		<polygon fill = 'rgb(213, 229, 244)' points = '659.16,691.63 668.87,691.63 668.87,689.39 659.16,689.39 '/>
+		<polygon fill = 'rgb(212, 228, 244)' points = '659.16,689.40 668.87,689.40 668.87,687.15 659.16,687.15 '/>
+		<polygon fill = 'rgb(211, 227, 243)' points = '659.16,687.16 668.87,687.16 668.87,684.91 659.16,684.91 '/>
+		<polygon fill = 'rgb(209, 226, 243)' points = '659.16,684.92 668.87,684.92 668.87,682.67 659.16,682.67 '/>
+		<polygon fill = 'rgb(208, 226, 242)' points = '659.16,682.68 668.87,682.68 668.87,680.43 659.16,680.43 '/>
+		<polygon fill = 'rgb(207, 225, 242)' points = '659.16,680.44 668.87,680.44 668.87,678.19 659.16,678.19 '/>
+		<polygon fill = 'rgb(205, 224, 241)' points = '659.16,678.20 668.87,678.20 668.87,675.95 659.16,675.95 '/>
+		<polygon fill = 'rgb(204, 223, 241)' points = '659.16,675.96 668.87,675.96 668.87,673.71 659.16,673.71 '/>
+		<polygon fill = 'rgb(203, 222, 241)' points = '659.16,673.72 668.87,673.72 668.87,671.47 659.16,671.47 '/>
+		<polygon fill = 'rgb(201, 221, 240)' points = '659.16,671.48 668.87,671.48 668.87,669.24 659.16,669.24 '/>
+		<polygon fill = 'rgb(200, 220, 240)' points = '659.16,669.25 668.87,669.25 668.87,667.00 659.16,667.00 '/>
+		<polygon fill = 'rgb(199, 219, 239)' points = '659.16,667.01 668.87,667.01 668.87,665.72 659.16,665.72 '/>
+		<polygon fill = 'rgb(198, 219, 239)' points = '659.16,665.73 668.87,665.73 668.87,664.76 659.16,664.76 '/>
+		<polygon fill = 'rgb(197, 219, 239)' points = '659.16,664.77 668.87,664.77 668.87,662.52 659.16,662.52 '/>
+		<polygon fill = 'rgb(195, 218, 238)' points = '659.16,662.53 668.87,662.53 668.87,660.28 659.16,660.28 '/>
+		<polygon fill = 'rgb(193, 217, 237)' points = '659.16,660.29 668.87,660.29 668.87,658.04 659.16,658.04 '/>
+		<polygon fill = 'rgb(190, 216, 236)' points = '659.16,658.05 668.87,658.05 668.87,655.80 659.16,655.80 '/>
+		<polygon fill = 'rgb(188, 215, 236)' points = '659.16,655.81 668.87,655.81 668.87,653.56 659.16,653.56 '/>
+		<polygon fill = 'rgb(186, 214, 235)' points = '659.16,653.57 668.87,653.57 668.87,651.33 659.16,651.33 '/>
+		<polygon fill = 'rgb(184, 213, 234)' points = '659.16,651.34 668.87,651.34 668.87,649.09 659.16,649.09 '/>
+		<polygon fill = 'rgb(182, 212, 233)' points = '659.16,649.10 668.87,649.10 668.87,646.85 659.16,646.85 '/>
+		<polygon fill = 'rgb(180, 211, 233)' points = '659.16,646.86 668.87,646.86 668.87,644.61 659.16,644.61 '/>
+		<polygon fill = 'rgb(177, 210, 232)' points = '659.16,644.62 668.87,644.62 668.87,642.37 659.16,642.37 '/>
+		<polygon fill = 'rgb(175, 209, 231)' points = '659.16,642.38 668.87,642.38 668.87,640.13 659.16,640.13 '/>
+		<polygon fill = 'rgb(173, 208, 230)' points = '659.16,640.14 668.87,640.14 668.87,637.89 659.16,637.89 '/>
+		<polygon fill = 'rgb(171, 207, 229)' points = '659.16,637.90 668.87,637.90 668.87,635.65 659.16,635.65 '/>
+		<polygon fill = 'rgb(169, 207, 229)' points = '659.16,635.66 668.87,635.66 668.87,633.41 659.16,633.41 '/>
+		<polygon fill = 'rgb(166, 206, 228)' points = '659.16,633.42 668.87,633.42 668.87,631.18 659.16,631.18 '/>
+		<polygon fill = 'rgb(164, 205, 227)' points = '659.16,631.19 668.87,631.19 668.87,628.94 659.16,628.94 '/>
+		<polygon fill = 'rgb(162, 204, 226)' points = '659.16,628.95 668.87,628.95 668.87,626.70 659.16,626.70 '/>
+		<polygon fill = 'rgb(160, 203, 226)' points = '659.16,626.71 668.87,626.71 668.87,624.78 659.16,624.78 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '659.16,624.79 668.87,624.79 668.87,624.46 659.16,624.46 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '659.16,624.47 668.87,624.47 668.87,622.22 659.16,622.22 '/>
+		<polygon fill = 'rgb(155, 200, 224)' points = '659.16,622.23 668.87,622.23 668.87,619.98 659.16,619.98 '/>
+		<polygon fill = 'rgb(152, 199, 224)' points = '659.16,619.99 668.87,619.99 668.87,617.74 659.16,617.74 '/>
+		<polygon fill = 'rgb(149, 197, 223)' points = '659.16,617.75 668.87,617.75 668.87,615.50 659.16,615.50 '/>
+		<polygon fill = 'rgb(146, 196, 223)' points = '659.16,615.51 668.87,615.51 668.87,613.27 659.16,613.27 '/>
+		<polygon fill = 'rgb(144, 194, 222)' points = '659.16,613.28 668.87,613.28 668.87,611.03 659.16,611.03 '/>
+		<polygon fill = 'rgb(141, 193, 221)' points = '659.16,611.04 668.87,611.04 668.87,608.79 659.16,608.79 '/>
+		<polygon fill = 'rgb(138, 191, 221)' points = '659.16,608.80 668.87,608.80 668.87,606.55 659.16,606.55 '/>
+		<polygon fill = 'rgb(135, 190, 220)' points = '659.16,606.56 668.87,606.56 668.87,604.31 659.16,604.31 '/>
+		<polygon fill = 'rgb(132, 188, 219)' points = '659.16,604.32 668.87,604.32 668.87,602.07 659.16,602.07 '/>
+		<polygon fill = 'rgb(130, 186, 219)' points = '659.16,602.08 668.87,602.08 668.87,599.83 659.16,599.83 '/>
+		<polygon fill = 'rgb(127, 185, 218)' points = '659.16,599.84 668.87,599.84 668.87,597.59 659.16,597.59 '/>
+		<polygon fill = 'rgb(124, 183, 218)' points = '659.16,597.60 668.87,597.60 668.87,595.35 659.16,595.35 '/>
+		<polygon fill = 'rgb(121, 182, 217)' points = '659.16,595.36 668.87,595.36 668.87,593.12 659.16,593.12 '/>
+		<polygon fill = 'rgb(119, 180, 216)' points = '659.16,593.13 668.87,593.13 668.87,590.88 659.16,590.88 '/>
+		<polygon fill = 'rgb(116, 179, 216)' points = '659.16,590.89 668.87,590.89 668.87,588.64 659.16,588.64 '/>
+		<polygon fill = 'rgb(113, 177, 215)' points = '659.16,588.65 668.87,588.65 668.87,586.40 659.16,586.40 '/>
+		<polygon fill = 'rgb(110, 176, 215)' points = '659.16,586.41 668.87,586.41 668.87,584.16 659.16,584.16 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '659.16,584.17 668.87,584.17 668.87,583.84 659.16,583.84 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '659.16,583.85 668.87,583.85 668.87,581.92 659.16,581.92 '/>
+		<polygon fill = 'rgb(105, 173, 213)' points = '659.16,581.93 668.87,581.93 668.87,579.68 659.16,579.68 '/>
+		<polygon fill = 'rgb(103, 171, 212)' points = '659.16,579.69 668.87,579.69 668.87,577.44 659.16,577.44 '/>
+		<polygon fill = 'rgb(101, 170, 211)' points = '659.16,577.45 668.87,577.45 668.87,575.21 659.16,575.21 '/>
+		<polygon fill = 'rgb( 98, 168, 211)' points = '659.16,575.22 668.87,575.22 668.87,572.97 659.16,572.97 '/>
+		<polygon fill = 'rgb( 96, 167, 210)' points = '659.16,572.98 668.87,572.98 668.87,570.73 659.16,570.73 '/>
+		<polygon fill = 'rgb( 94, 165, 209)' points = '659.16,570.74 668.87,570.74 668.87,568.49 659.16,568.49 '/>
+		<polygon fill = 'rgb( 92, 163, 208)' points = '659.16,568.50 668.87,568.50 668.87,566.25 659.16,566.25 '/>
+		<polygon fill = 'rgb( 89, 162, 207)' points = '659.16,566.26 668.87,566.26 668.87,564.01 659.16,564.01 '/>
+		<polygon fill = 'rgb( 87, 160, 206)' points = '659.16,564.02 668.87,564.02 668.87,561.77 659.16,561.77 '/>
+		<polygon fill = 'rgb( 85, 159, 205)' points = '659.16,561.78 668.87,561.78 668.87,559.53 659.16,559.53 '/>
+		<polygon fill = 'rgb( 83, 157, 204)' points = '659.16,559.54 668.87,559.54 668.87,557.29 659.16,557.29 '/>
+		<polygon fill = 'rgb( 80, 156, 204)' points = '659.16,557.30 668.87,557.30 668.87,555.06 659.16,555.06 '/>
+		<polygon fill = 'rgb( 78, 154, 203)' points = '659.16,555.07 668.87,555.07 668.87,552.82 659.16,552.82 '/>
+		<polygon fill = 'rgb( 76, 153, 202)' points = '659.16,552.83 668.87,552.83 668.87,550.58 659.16,550.58 '/>
+		<polygon fill = 'rgb( 74, 151, 201)' points = '659.16,550.59 668.87,550.59 668.87,548.34 659.16,548.34 '/>
+		<polygon fill = 'rgb( 71, 150, 200)' points = '659.16,548.35 668.87,548.35 668.87,546.10 659.16,546.10 '/>
+		<polygon fill = 'rgb( 69, 148, 199)' points = '659.16,546.11 668.87,546.11 668.87,543.86 659.16,543.86 '/>
+		<polygon fill = 'rgb( 67, 147, 198)' points = '659.16,543.87 668.87,543.87 668.87,542.90 659.16,542.90 '/>
+		<polygon fill = 'rgb( 66, 146, 198)' points = '659.16,542.91 668.87,542.91 668.87,541.62 659.16,541.62 '/>
+		<polygon fill = 'rgb( 65, 145, 197)' points = '659.16,541.63 668.87,541.63 668.87,539.38 659.16,539.38 '/>
+		<polygon fill = 'rgb( 63, 143, 197)' points = '659.16,539.39 668.87,539.39 668.87,537.15 659.16,537.15 '/>
+		<polygon fill = 'rgb( 61, 141, 196)' points = '659.16,537.16 668.87,537.16 668.87,534.91 659.16,534.91 '/>
+		<polygon fill = 'rgb( 60, 140, 195)' points = '659.16,534.92 668.87,534.92 668.87,532.67 659.16,532.67 '/>
+		<polygon fill = 'rgb( 58, 138, 194)' points = '659.16,532.68 668.87,532.68 668.87,530.43 659.16,530.43 '/>
+		<polygon fill = 'rgb( 56, 136, 193)' points = '659.16,530.44 668.87,530.44 668.87,528.19 659.16,528.19 '/>
+		<polygon fill = 'rgb( 54, 134, 192)' points = '659.16,528.20 668.87,528.20 668.87,525.95 659.16,525.95 '/>
+		<polygon fill = 'rgb( 52, 132, 191)' points = '659.16,525.96 668.87,525.96 668.87,523.71 659.16,523.71 '/>
+		<polygon fill = 'rgb( 51, 131, 190)' points = '659.16,523.72 668.87,523.72 668.87,521.47 659.16,521.47 '/>
+		<polygon fill = 'rgb( 49, 129, 189)' points = '659.16,521.48 668.87,521.48 668.87,519.23 659.16,519.23 '/>
+		<polygon fill = 'rgb( 47, 127, 188)' points = '659.16,519.24 668.87,519.24 668.87,517.00 659.16,517.00 '/>
+		<polygon fill = 'rgb( 45, 125, 187)' points = '659.16,517.01 668.87,517.01 668.87,514.76 659.16,514.76 '/>
+		<polygon fill = 'rgb( 43, 123, 186)' points = '659.16,514.77 668.87,514.77 668.87,512.52 659.16,512.52 '/>
+		<polygon fill = 'rgb( 42, 122, 185)' points = '659.16,512.53 668.87,512.53 668.87,510.28 659.16,510.28 '/>
+		<polygon fill = 'rgb( 40, 120, 184)' points = '659.16,510.29 668.87,510.29 668.87,508.04 659.16,508.04 '/>
+		<polygon fill = 'rgb( 38, 118, 184)' points = '659.16,508.05 668.87,508.05 668.87,505.80 659.16,505.80 '/>
+		<polygon fill = 'rgb( 36, 116, 183)' points = '659.16,505.81 668.87,505.81 668.87,503.56 659.16,503.56 '/>
+		<polygon fill = 'rgb( 34, 114, 182)' points = '659.16,503.57 668.87,503.57 668.87,501.96 659.16,501.96 '/>
+		<polygon fill = 'rgb( 33, 113, 181)' points = '659.16,501.97 668.87,501.97 668.87,501.32 659.16,501.32 '/>
+		<polygon fill = 'rgb( 33, 112, 180)' points = '659.16,501.33 668.87,501.33 668.87,499.09 659.16,499.09 '/>
+		<polygon fill = 'rgb( 31, 110, 179)' points = '659.16,499.10 668.87,499.10 668.87,496.85 659.16,496.85 '/>
+		<polygon fill = 'rgb( 30, 107, 177)' points = '659.16,496.86 668.87,496.86 668.87,494.61 659.16,494.61 '/>
+		<polygon fill = 'rgb( 29, 105, 175)' points = '659.16,494.62 668.87,494.62 668.87,492.37 659.16,492.37 '/>
+		<polygon fill = 'rgb( 27, 103, 173)' points = '659.16,492.38 668.87,492.38 668.87,490.13 659.16,490.13 '/>
+		<polygon fill = 'rgb( 26, 100, 171)' points = '659.16,490.14 668.87,490.14 668.87,487.89 659.16,487.89 '/>
+		<polygon fill = 'rgb( 24,  98, 170)' points = '659.16,487.90 668.87,487.90 668.87,485.65 659.16,485.65 '/>
+		<polygon fill = 'rgb( 23,  95, 168)' points = '659.16,485.66 668.87,485.66 668.87,483.41 659.16,483.41 '/>
+		<polygon fill = 'rgb( 22,  93, 166)' points = '659.16,483.42 668.87,483.42 668.87,481.17 659.16,481.17 '/>
+		<polygon fill = 'rgb( 20,  91, 164)' points = '659.16,481.18 668.87,481.18 668.87,478.94 659.16,478.94 '/>
+		<polygon fill = 'rgb( 19,  88, 162)' points = '659.16,478.95 668.87,478.95 668.87,476.70 659.16,476.70 '/>
+		<polygon fill = 'rgb( 18,  86, 161)' points = '659.16,476.71 668.87,476.71 668.87,474.46 659.16,474.46 '/>
+		<polygon fill = 'rgb( 16,  83, 159)' points = '659.16,474.47 668.87,474.47 668.87,472.22 659.16,472.22 '/>
+		<polygon fill = 'rgb( 15,  81, 157)' points = '659.16,472.23 668.87,472.23 668.87,469.98 659.16,469.98 '/>
+		<polygon fill = 'rgb( 13,  79, 155)' points = '659.16,469.99 668.87,469.99 668.87,467.74 659.16,467.74 '/>
+		<polygon fill = 'rgb( 12,  76, 153)' points = '659.16,467.75 668.87,467.75 668.87,465.50 659.16,465.50 '/>
+		<polygon fill = 'rgb( 11,  74, 152)' points = '659.16,465.51 668.87,465.51 668.87,463.26 659.16,463.26 '/>
+		<polygon fill = 'rgb(  9,  71, 150)' points = '659.16,463.27 668.87,463.27 668.87,461.03 659.16,461.03 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M659.16,747.60 L668.87,747.60 L668.87,461.03 L659.16,461.03 L659.16,747.60 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,747.60 L663.25,747.60  '/>	<g transform="translate(675.87,750.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,715.76 L663.25,715.76  '/>	<g transform="translate(675.87,719.01)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.05</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,683.92 L663.25,683.92  '/>	<g transform="translate(675.87,687.17)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,652.08 L663.25,652.08  '/>	<g transform="translate(675.87,655.33)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.15</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,620.24 L663.25,620.24  '/>	<g transform="translate(675.87,623.49)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,588.40 L663.25,588.40  '/>	<g transform="translate(675.87,591.65)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.25</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,556.56 L663.25,556.56  '/>	<g transform="translate(675.87,559.81)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,524.72 L663.25,524.72  '/>	<g transform="translate(675.87,527.97)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.35</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,492.88 L663.25,492.88  '/>	<g transform="translate(675.87,496.13)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M668.87,461.03 L663.25,461.03  '/>	<g transform="translate(675.87,464.28)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.45</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(557.19,440.61)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-weight="bold" >Normalization: PDF</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,735.84 L780.20,735.84  '/>	<g transform="translate(767.58,739.09)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,702.11 L780.20,702.11  '/>	<g transform="translate(767.58,705.36)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,668.39 L780.20,668.39  '/>	<g transform="translate(767.58,671.64)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,634.67 L780.20,634.67  '/>	<g transform="translate(767.58,637.92)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,600.94 L780.20,600.94  '/>	<g transform="translate(767.58,604.19)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,567.22 L780.20,567.22  '/>	<g transform="translate(767.58,570.47)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,533.50 L780.20,533.50  '/>	<g transform="translate(767.58,536.75)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,499.77 L780.20,499.77  '/>	<g transform="translate(767.58,503.02)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,466.05 L780.20,466.05  '/>	<g transform="translate(767.58,469.30)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M790.63,747.60 L790.63,741.98  '/>	<g transform="translate(790.63,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M815.57,747.60 L815.57,741.98  '/>	<g transform="translate(815.57,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M840.51,747.60 L840.51,741.98  '/>	<g transform="translate(840.51,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M865.45,747.60 L865.45,741.98  '/>	<g transform="translate(865.45,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M890.39,747.60 L890.39,741.98  '/>	<g transform="translate(890.39,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M915.33,747.60 L915.33,741.98  '/>	<g transform="translate(915.33,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M940.27,747.60 L940.27,741.98  '/>	<g transform="translate(940.27,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M965.21,747.60 L965.21,741.98  '/>	<g transform="translate(965.21,765.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,461.03 L774.58,747.60 L968.79,747.60 L968.79,461.03 L774.58,461.03 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1f" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+<image x='774.58' y='461.03' width='194.21' height='286.57' preserveAspectRatio='none' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFkAAABXCAIAAADgY36IAAAABmJLR0QA/wD/AP+gvaeTAAADDklEQVR4nO3b3XLTMBRF4b2OHXj/R4WhJa4lHS6URgEKJI5/ZKN1kfaiM3G/ObJT2eX76Howv/nicknu8vzq7q7knlwpeXSPyUPyGD3ENEYfYxpjegvpNcTXMbyE+DKGr+f45Ry/nuO3IbwO4eUcXodwHsIwhGGIb29xHOM4hDiO8S3EMaYQUkwpJo/JU3J3T+6Xt78e1O0B3pU9CnHgmkWpWZSaRalZlJpFqVmUmkWpWZSaRek/sODeH+yXPIpquo/jyBZIfv9UHNtCD6wP6bDnCx5kkHTQueCyd/Egx8EsAJ/CIOloFkjOFAZJx7FACLn7ZInDWCAcF9OHQru3QLr8+s6kc8RtO7e4UKCnBuLSji1AIi+Mh29rfNg+LQAQyEA+7Qr6ezu04HLpxGweg/f2ZoEAmRmu+++I3de+LAAwpJknIrcbCxAGZgbymScityMLzIx+IQdpFxYggM4MFt1kqN0iQ3QdYMtNRK5qi3zdzBArvF29Fu8TYYAvPRKSqrUAmdH3mC2+NK7VaAHqjL636y7VOlVngdQZp84MfN2jq8viJ4gVJyJXkYWhrrOT+2x/hD9YLRaGeuNTZx1KGx1UFRag3vjcW2eentm9fa7tLdAtxCaL49LGFgVig3Plr21pAfRGkhm+8uXzwzY7BKQOTmYGXscd7m0sEJ1xkhlzb9Q90QYWCDM/5aVhdYyEpPUtQIY6AzjVMxKSVrbINzTc8s3PyiRWtXi/uYNNelJk+dazyLv5dNJ2nyz/3hoW+WZ4p3V26qa3igX5muFW37q4bXELkL0/GFB5S1ogJBOuDFE7xoIWSJZ3ZbbZmnm4pSzyqkD5YbLaJyK3gEV+cMoF+WU3zW9BfuH6/W6a0yKvBnfx/DN1WzT7XGy1iT1Ds1lwfcSy1o/Y/2zuNaK9nSRumscCZn+QbIOet5j4zxoV9qzFDi+df6zuv6LX7QmLg0xDacoaKSfKY3FMPF8cC+FSO1+UmkWpWZSaRalZlJpFqVmUmkWpWZSaRalZlJpFqVmUmkWpWZSaRalZlH4Ae1XhC+WrvQkAAAAASUVORK5CYII='/>
+</g>
+	</g>
+<g fill="none" color="white" stroke="rgb(148,   0, 211)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M774.58,461.03 L774.58,747.60 L968.79,747.60 L968.79,461.03 L774.58,461.03 Z  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(247, 251, 255)' points = '973.65,747.60 983.36,747.60 983.36,745.36 973.65,745.36 '/>
+		<polygon fill = 'rgb(246, 250, 255)' points = '973.65,745.37 983.36,745.37 983.36,743.12 973.65,743.12 '/>
+		<polygon fill = 'rgb(244, 249, 254)' points = '973.65,743.13 983.36,743.13 983.36,740.88 973.65,740.88 '/>
+		<polygon fill = 'rgb(243, 248, 254)' points = '973.65,740.89 983.36,740.89 983.36,738.64 973.65,738.64 '/>
+		<polygon fill = 'rgb(242, 247, 253)' points = '973.65,738.65 983.36,738.65 983.36,736.40 973.65,736.40 '/>
+		<polygon fill = 'rgb(240, 247, 253)' points = '973.65,736.41 983.36,736.41 983.36,734.16 973.65,734.16 '/>
+		<polygon fill = 'rgb(239, 246, 252)' points = '973.65,734.17 983.36,734.17 983.36,731.92 973.65,731.92 '/>
+		<polygon fill = 'rgb(237, 245, 252)' points = '973.65,731.93 983.36,731.93 983.36,729.68 973.65,729.68 '/>
+		<polygon fill = 'rgb(236, 244, 251)' points = '973.65,729.69 983.36,729.69 983.36,727.45 973.65,727.45 '/>
+		<polygon fill = 'rgb(235, 243, 251)' points = '973.65,727.46 983.36,727.46 983.36,725.21 973.65,725.21 '/>
+		<polygon fill = 'rgb(233, 242, 251)' points = '973.65,725.22 983.36,725.22 983.36,722.97 973.65,722.97 '/>
+		<polygon fill = 'rgb(232, 241, 250)' points = '973.65,722.98 983.36,722.98 983.36,720.73 973.65,720.73 '/>
+		<polygon fill = 'rgb(231, 240, 250)' points = '973.65,720.74 983.36,720.74 983.36,718.49 973.65,718.49 '/>
+		<polygon fill = 'rgb(229, 240, 249)' points = '973.65,718.50 983.36,718.50 983.36,716.25 973.65,716.25 '/>
+		<polygon fill = 'rgb(228, 239, 249)' points = '973.65,716.26 983.36,716.26 983.36,714.01 973.65,714.01 '/>
+		<polygon fill = 'rgb(226, 238, 248)' points = '973.65,714.02 983.36,714.02 983.36,711.77 973.65,711.77 '/>
+		<polygon fill = 'rgb(225, 237, 248)' points = '973.65,711.78 983.36,711.78 983.36,709.53 973.65,709.53 '/>
+		<polygon fill = 'rgb(224, 236, 248)' points = '973.65,709.54 983.36,709.54 983.36,707.30 973.65,707.30 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '973.65,707.31 983.36,707.31 983.36,706.66 973.65,706.66 '/>
+		<polygon fill = 'rgb(222, 235, 247)' points = '973.65,706.67 983.36,706.67 983.36,705.06 973.65,705.06 '/>
+		<polygon fill = 'rgb(221, 234, 247)' points = '973.65,705.07 983.36,705.07 983.36,702.82 973.65,702.82 '/>
+		<polygon fill = 'rgb(220, 233, 246)' points = '973.65,702.83 983.36,702.83 983.36,700.58 973.65,700.58 '/>
+		<polygon fill = 'rgb(218, 233, 246)' points = '973.65,700.59 983.36,700.59 983.36,698.34 973.65,698.34 '/>
+		<polygon fill = 'rgb(217, 232, 245)' points = '973.65,698.35 983.36,698.35 983.36,696.10 973.65,696.10 '/>
+		<polygon fill = 'rgb(216, 231, 245)' points = '973.65,696.11 983.36,696.11 983.36,693.86 973.65,693.86 '/>
+		<polygon fill = 'rgb(214, 230, 244)' points = '973.65,693.87 983.36,693.87 983.36,691.62 973.65,691.62 '/>
+		<polygon fill = 'rgb(213, 229, 244)' points = '973.65,691.63 983.36,691.63 983.36,689.39 973.65,689.39 '/>
+		<polygon fill = 'rgb(212, 228, 244)' points = '973.65,689.40 983.36,689.40 983.36,687.15 973.65,687.15 '/>
+		<polygon fill = 'rgb(211, 227, 243)' points = '973.65,687.16 983.36,687.16 983.36,684.91 973.65,684.91 '/>
+		<polygon fill = 'rgb(209, 226, 243)' points = '973.65,684.92 983.36,684.92 983.36,682.67 973.65,682.67 '/>
+		<polygon fill = 'rgb(208, 226, 242)' points = '973.65,682.68 983.36,682.68 983.36,680.43 973.65,680.43 '/>
+		<polygon fill = 'rgb(207, 225, 242)' points = '973.65,680.44 983.36,680.44 983.36,678.19 973.65,678.19 '/>
+		<polygon fill = 'rgb(205, 224, 241)' points = '973.65,678.20 983.36,678.20 983.36,675.95 973.65,675.95 '/>
+		<polygon fill = 'rgb(204, 223, 241)' points = '973.65,675.96 983.36,675.96 983.36,673.71 973.65,673.71 '/>
+		<polygon fill = 'rgb(203, 222, 241)' points = '973.65,673.72 983.36,673.72 983.36,671.47 973.65,671.47 '/>
+		<polygon fill = 'rgb(201, 221, 240)' points = '973.65,671.48 983.36,671.48 983.36,669.24 973.65,669.24 '/>
+		<polygon fill = 'rgb(200, 220, 240)' points = '973.65,669.25 983.36,669.25 983.36,667.00 973.65,667.00 '/>
+		<polygon fill = 'rgb(199, 219, 239)' points = '973.65,667.01 983.36,667.01 983.36,665.72 973.65,665.72 '/>
+		<polygon fill = 'rgb(198, 219, 239)' points = '973.65,665.73 983.36,665.73 983.36,664.76 973.65,664.76 '/>
+		<polygon fill = 'rgb(197, 219, 239)' points = '973.65,664.77 983.36,664.77 983.36,662.52 973.65,662.52 '/>
+		<polygon fill = 'rgb(195, 218, 238)' points = '973.65,662.53 983.36,662.53 983.36,660.28 973.65,660.28 '/>
+		<polygon fill = 'rgb(193, 217, 237)' points = '973.65,660.29 983.36,660.29 983.36,658.04 973.65,658.04 '/>
+		<polygon fill = 'rgb(190, 216, 236)' points = '973.65,658.05 983.36,658.05 983.36,655.80 973.65,655.80 '/>
+		<polygon fill = 'rgb(188, 215, 236)' points = '973.65,655.81 983.36,655.81 983.36,653.56 973.65,653.56 '/>
+		<polygon fill = 'rgb(186, 214, 235)' points = '973.65,653.57 983.36,653.57 983.36,651.33 973.65,651.33 '/>
+		<polygon fill = 'rgb(184, 213, 234)' points = '973.65,651.34 983.36,651.34 983.36,649.09 973.65,649.09 '/>
+		<polygon fill = 'rgb(182, 212, 233)' points = '973.65,649.10 983.36,649.10 983.36,646.85 973.65,646.85 '/>
+		<polygon fill = 'rgb(180, 211, 233)' points = '973.65,646.86 983.36,646.86 983.36,644.61 973.65,644.61 '/>
+		<polygon fill = 'rgb(177, 210, 232)' points = '973.65,644.62 983.36,644.62 983.36,642.37 973.65,642.37 '/>
+		<polygon fill = 'rgb(175, 209, 231)' points = '973.65,642.38 983.36,642.38 983.36,640.13 973.65,640.13 '/>
+		<polygon fill = 'rgb(173, 208, 230)' points = '973.65,640.14 983.36,640.14 983.36,637.89 973.65,637.89 '/>
+		<polygon fill = 'rgb(171, 207, 229)' points = '973.65,637.90 983.36,637.90 983.36,635.65 973.65,635.65 '/>
+		<polygon fill = 'rgb(169, 207, 229)' points = '973.65,635.66 983.36,635.66 983.36,633.41 973.65,633.41 '/>
+		<polygon fill = 'rgb(166, 206, 228)' points = '973.65,633.42 983.36,633.42 983.36,631.18 973.65,631.18 '/>
+		<polygon fill = 'rgb(164, 205, 227)' points = '973.65,631.19 983.36,631.19 983.36,628.94 973.65,628.94 '/>
+		<polygon fill = 'rgb(162, 204, 226)' points = '973.65,628.95 983.36,628.95 983.36,626.70 973.65,626.70 '/>
+		<polygon fill = 'rgb(160, 203, 226)' points = '973.65,626.71 983.36,626.71 983.36,624.78 973.65,624.78 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '973.65,624.79 983.36,624.79 983.36,624.46 973.65,624.46 '/>
+		<polygon fill = 'rgb(158, 202, 225)' points = '973.65,624.47 983.36,624.47 983.36,622.22 973.65,622.22 '/>
+		<polygon fill = 'rgb(155, 200, 224)' points = '973.65,622.23 983.36,622.23 983.36,619.98 973.65,619.98 '/>
+		<polygon fill = 'rgb(152, 199, 224)' points = '973.65,619.99 983.36,619.99 983.36,617.74 973.65,617.74 '/>
+		<polygon fill = 'rgb(149, 197, 223)' points = '973.65,617.75 983.36,617.75 983.36,615.50 973.65,615.50 '/>
+		<polygon fill = 'rgb(146, 196, 223)' points = '973.65,615.51 983.36,615.51 983.36,613.27 973.65,613.27 '/>
+		<polygon fill = 'rgb(144, 194, 222)' points = '973.65,613.28 983.36,613.28 983.36,611.03 973.65,611.03 '/>
+		<polygon fill = 'rgb(141, 193, 221)' points = '973.65,611.04 983.36,611.04 983.36,608.79 973.65,608.79 '/>
+		<polygon fill = 'rgb(138, 191, 221)' points = '973.65,608.80 983.36,608.80 983.36,606.55 973.65,606.55 '/>
+		<polygon fill = 'rgb(135, 190, 220)' points = '973.65,606.56 983.36,606.56 983.36,604.31 973.65,604.31 '/>
+		<polygon fill = 'rgb(132, 188, 219)' points = '973.65,604.32 983.36,604.32 983.36,602.07 973.65,602.07 '/>
+		<polygon fill = 'rgb(130, 186, 219)' points = '973.65,602.08 983.36,602.08 983.36,599.83 973.65,599.83 '/>
+		<polygon fill = 'rgb(127, 185, 218)' points = '973.65,599.84 983.36,599.84 983.36,597.59 973.65,597.59 '/>
+		<polygon fill = 'rgb(124, 183, 218)' points = '973.65,597.60 983.36,597.60 983.36,595.35 973.65,595.35 '/>
+		<polygon fill = 'rgb(121, 182, 217)' points = '973.65,595.36 983.36,595.36 983.36,593.12 973.65,593.12 '/>
+		<polygon fill = 'rgb(119, 180, 216)' points = '973.65,593.13 983.36,593.13 983.36,590.88 973.65,590.88 '/>
+		<polygon fill = 'rgb(116, 179, 216)' points = '973.65,590.89 983.36,590.89 983.36,588.64 973.65,588.64 '/>
+		<polygon fill = 'rgb(113, 177, 215)' points = '973.65,588.65 983.36,588.65 983.36,586.40 973.65,586.40 '/>
+		<polygon fill = 'rgb(110, 176, 215)' points = '973.65,586.41 983.36,586.41 983.36,584.16 973.65,584.16 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '973.65,584.17 983.36,584.17 983.36,583.84 973.65,583.84 '/>
+		<polygon fill = 'rgb(107, 174, 214)' points = '973.65,583.85 983.36,583.85 983.36,581.92 973.65,581.92 '/>
+		<polygon fill = 'rgb(105, 173, 213)' points = '973.65,581.93 983.36,581.93 983.36,579.68 973.65,579.68 '/>
+		<polygon fill = 'rgb(103, 171, 212)' points = '973.65,579.69 983.36,579.69 983.36,577.44 973.65,577.44 '/>
+		<polygon fill = 'rgb(101, 170, 211)' points = '973.65,577.45 983.36,577.45 983.36,575.21 973.65,575.21 '/>
+		<polygon fill = 'rgb( 98, 168, 211)' points = '973.65,575.22 983.36,575.22 983.36,572.97 973.65,572.97 '/>
+		<polygon fill = 'rgb( 96, 167, 210)' points = '973.65,572.98 983.36,572.98 983.36,570.73 973.65,570.73 '/>
+		<polygon fill = 'rgb( 94, 165, 209)' points = '973.65,570.74 983.36,570.74 983.36,568.49 973.65,568.49 '/>
+		<polygon fill = 'rgb( 92, 163, 208)' points = '973.65,568.50 983.36,568.50 983.36,566.25 973.65,566.25 '/>
+		<polygon fill = 'rgb( 89, 162, 207)' points = '973.65,566.26 983.36,566.26 983.36,564.01 973.65,564.01 '/>
+		<polygon fill = 'rgb( 87, 160, 206)' points = '973.65,564.02 983.36,564.02 983.36,561.77 973.65,561.77 '/>
+		<polygon fill = 'rgb( 85, 159, 205)' points = '973.65,561.78 983.36,561.78 983.36,559.53 973.65,559.53 '/>
+		<polygon fill = 'rgb( 83, 157, 204)' points = '973.65,559.54 983.36,559.54 983.36,557.29 973.65,557.29 '/>
+		<polygon fill = 'rgb( 80, 156, 204)' points = '973.65,557.30 983.36,557.30 983.36,555.06 973.65,555.06 '/>
+		<polygon fill = 'rgb( 78, 154, 203)' points = '973.65,555.07 983.36,555.07 983.36,552.82 973.65,552.82 '/>
+		<polygon fill = 'rgb( 76, 153, 202)' points = '973.65,552.83 983.36,552.83 983.36,550.58 973.65,550.58 '/>
+		<polygon fill = 'rgb( 74, 151, 201)' points = '973.65,550.59 983.36,550.59 983.36,548.34 973.65,548.34 '/>
+		<polygon fill = 'rgb( 71, 150, 200)' points = '973.65,548.35 983.36,548.35 983.36,546.10 973.65,546.10 '/>
+		<polygon fill = 'rgb( 69, 148, 199)' points = '973.65,546.11 983.36,546.11 983.36,543.86 973.65,543.86 '/>
+		<polygon fill = 'rgb( 67, 147, 198)' points = '973.65,543.87 983.36,543.87 983.36,542.90 973.65,542.90 '/>
+		<polygon fill = 'rgb( 66, 146, 198)' points = '973.65,542.91 983.36,542.91 983.36,541.62 973.65,541.62 '/>
+		<polygon fill = 'rgb( 65, 145, 197)' points = '973.65,541.63 983.36,541.63 983.36,539.38 973.65,539.38 '/>
+		<polygon fill = 'rgb( 63, 143, 197)' points = '973.65,539.39 983.36,539.39 983.36,537.15 973.65,537.15 '/>
+		<polygon fill = 'rgb( 61, 141, 196)' points = '973.65,537.16 983.36,537.16 983.36,534.91 973.65,534.91 '/>
+		<polygon fill = 'rgb( 60, 140, 195)' points = '973.65,534.92 983.36,534.92 983.36,532.67 973.65,532.67 '/>
+		<polygon fill = 'rgb( 58, 138, 194)' points = '973.65,532.68 983.36,532.68 983.36,530.43 973.65,530.43 '/>
+		<polygon fill = 'rgb( 56, 136, 193)' points = '973.65,530.44 983.36,530.44 983.36,528.19 973.65,528.19 '/>
+		<polygon fill = 'rgb( 54, 134, 192)' points = '973.65,528.20 983.36,528.20 983.36,525.95 973.65,525.95 '/>
+		<polygon fill = 'rgb( 52, 132, 191)' points = '973.65,525.96 983.36,525.96 983.36,523.71 973.65,523.71 '/>
+		<polygon fill = 'rgb( 51, 131, 190)' points = '973.65,523.72 983.36,523.72 983.36,521.47 973.65,521.47 '/>
+		<polygon fill = 'rgb( 49, 129, 189)' points = '973.65,521.48 983.36,521.48 983.36,519.23 973.65,519.23 '/>
+		<polygon fill = 'rgb( 47, 127, 188)' points = '973.65,519.24 983.36,519.24 983.36,517.00 973.65,517.00 '/>
+		<polygon fill = 'rgb( 45, 125, 187)' points = '973.65,517.01 983.36,517.01 983.36,514.76 973.65,514.76 '/>
+		<polygon fill = 'rgb( 43, 123, 186)' points = '973.65,514.77 983.36,514.77 983.36,512.52 973.65,512.52 '/>
+		<polygon fill = 'rgb( 42, 122, 185)' points = '973.65,512.53 983.36,512.53 983.36,510.28 973.65,510.28 '/>
+		<polygon fill = 'rgb( 40, 120, 184)' points = '973.65,510.29 983.36,510.29 983.36,508.04 973.65,508.04 '/>
+		<polygon fill = 'rgb( 38, 118, 184)' points = '973.65,508.05 983.36,508.05 983.36,505.80 973.65,505.80 '/>
+		<polygon fill = 'rgb( 36, 116, 183)' points = '973.65,505.81 983.36,505.81 983.36,503.56 973.65,503.56 '/>
+		<polygon fill = 'rgb( 34, 114, 182)' points = '973.65,503.57 983.36,503.57 983.36,501.96 973.65,501.96 '/>
+		<polygon fill = 'rgb( 33, 113, 181)' points = '973.65,501.97 983.36,501.97 983.36,501.32 973.65,501.32 '/>
+		<polygon fill = 'rgb( 33, 112, 180)' points = '973.65,501.33 983.36,501.33 983.36,499.09 973.65,499.09 '/>
+		<polygon fill = 'rgb( 31, 110, 179)' points = '973.65,499.10 983.36,499.10 983.36,496.85 973.65,496.85 '/>
+		<polygon fill = 'rgb( 30, 107, 177)' points = '973.65,496.86 983.36,496.86 983.36,494.61 973.65,494.61 '/>
+		<polygon fill = 'rgb( 29, 105, 175)' points = '973.65,494.62 983.36,494.62 983.36,492.37 973.65,492.37 '/>
+		<polygon fill = 'rgb( 27, 103, 173)' points = '973.65,492.38 983.36,492.38 983.36,490.13 973.65,490.13 '/>
+		<polygon fill = 'rgb( 26, 100, 171)' points = '973.65,490.14 983.36,490.14 983.36,487.89 973.65,487.89 '/>
+		<polygon fill = 'rgb( 24,  98, 170)' points = '973.65,487.90 983.36,487.90 983.36,485.65 973.65,485.65 '/>
+		<polygon fill = 'rgb( 23,  95, 168)' points = '973.65,485.66 983.36,485.66 983.36,483.41 973.65,483.41 '/>
+		<polygon fill = 'rgb( 22,  93, 166)' points = '973.65,483.42 983.36,483.42 983.36,481.17 973.65,481.17 '/>
+		<polygon fill = 'rgb( 20,  91, 164)' points = '973.65,481.18 983.36,481.18 983.36,478.94 973.65,478.94 '/>
+		<polygon fill = 'rgb( 19,  88, 162)' points = '973.65,478.95 983.36,478.95 983.36,476.70 973.65,476.70 '/>
+		<polygon fill = 'rgb( 18,  86, 161)' points = '973.65,476.71 983.36,476.71 983.36,474.46 973.65,474.46 '/>
+		<polygon fill = 'rgb( 16,  83, 159)' points = '973.65,474.47 983.36,474.47 983.36,472.22 973.65,472.22 '/>
+		<polygon fill = 'rgb( 15,  81, 157)' points = '973.65,472.23 983.36,472.23 983.36,469.98 973.65,469.98 '/>
+		<polygon fill = 'rgb( 13,  79, 155)' points = '973.65,469.99 983.36,469.99 983.36,467.74 973.65,467.74 '/>
+		<polygon fill = 'rgb( 12,  76, 153)' points = '973.65,467.75 983.36,467.75 983.36,465.50 973.65,465.50 '/>
+		<polygon fill = 'rgb( 11,  74, 152)' points = '973.65,465.51 983.36,465.51 983.36,463.26 973.65,463.26 '/>
+		<polygon fill = 'rgb(  9,  71, 150)' points = '973.65,463.27 983.36,463.27 983.36,461.03 973.65,461.03 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M973.65,747.60 L983.36,747.60 L983.36,461.03 L973.65,461.03 L973.65,747.60 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,747.60 L977.74,747.60  '/>	<g transform="translate(990.36,750.85)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,718.95 L977.74,718.95  '/>	<g transform="translate(990.36,722.20)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,690.29 L977.74,690.29  '/>	<g transform="translate(990.36,693.54)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,661.63 L977.74,661.63  '/>	<g transform="translate(990.36,664.88)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,632.98 L977.74,632.98  '/>	<g transform="translate(990.36,636.23)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,604.32 L977.74,604.32  '/>	<g transform="translate(990.36,607.57)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,575.66 L977.74,575.66  '/>	<g transform="translate(990.36,578.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,547.01 L977.74,547.01  '/>	<g transform="translate(990.36,550.26)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.7</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,518.35 L977.74,518.35  '/>	<g transform="translate(990.36,521.60)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,489.69 L977.74,489.69  '/>	<g transform="translate(990.36,492.94)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0.9</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M983.36,461.03 L977.74,461.03  '/>	<g transform="translate(990.36,464.28)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(871.68,440.61)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-weight="bold" >Normalization: CDF</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+
