@@ -67,6 +67,10 @@ import stats.continuous.testLoggamma
 import stats.continuous.testLoglaplace
 import stats.continuous.testLoguniform
 import stats.continuous.testLomax
+import stats.continuous.testMaxwell
+import stats.continuous.testMielke
+import stats.continuous.testMoyall
+import stats.continuous.testNakagami
 import stats.continuous.testWeibull_min
 import stats.continuous.testInvweibull
 import stats.continuous.lognormSample
@@ -226,9 +230,13 @@ func runUnitTests() {
     testLoglaplace()
     testLoguniform()
     testLomax()
+    testMaxwell()
+    testMielke()
+    testMoyall()
+    testNakagami()
     testWeibull_min()
     testUniform()
-
+/*
     print("  + Test discrete distributions\n")
     testBinom()
     testGeom()
@@ -372,7 +380,7 @@ func runUnitTests() {
     */
     print("* Test ODE\n")
     testOde()
-
+*/
     return
 }
 
