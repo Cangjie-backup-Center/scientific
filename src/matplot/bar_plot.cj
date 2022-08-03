@@ -12,8 +12,14 @@ foreign func c_bar_y(y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
 foreign func c_bar_x_y(x: CPointer<Float64>, y: CPointer<Float64>, len: Int64): CPointer<Unit>
 foreign func c_bar_y_num(y: CPointer<Float64>, y_len: Int64, numbers: Float64): CPointer<Unit>
 foreign func c_bar_ys(y: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_axes_bar_ys(axes: CPointer<Unit>, y: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
 foreign func c_barstacked_ys(y: CPointer<Float64>, row: Int64, col: Int64): Unit
+foreign func c_axes_barstacked_ys(axes: CPointer<Unit>, y: CPointer<Float64>, row: Int64, col: Int64): Unit
 foreign func c_barstacked_x_ys(x: CPointer<Float64>, len: Int64, y: CPointer<Float64>, row: Int64, col: Int64): Unit
+foreign func c_bar_face_color(bars_handle: CPointer<Unit>, color: CString): CPointer<Unit>
+foreign func c_bar_face_color_rgb(bars_handle: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_bar_edge_color_rgb(bars_handle: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_bar_line_width(bars_handle: CPointer<Unit>, width: Float32): CPointer<Unit>
 
 public class Bars {
     var ptr: CPointer<Unit> = CPointer<Unit>()
@@ -22,22 +28,25 @@ public class Bars {
         this.ptr = ptr
     }
 
-    // public func face_color(color: String) {
-    //     this.ptr = unsafe { c_box_style(this.ptr, CString(style.toString())) }
-    //     return this
-    // }
+    public func face_color(color: String) {
+        this.ptr = unsafe { c_bar_face_color(this.ptr, CString(color)) }
+        return this
+    }
 
-    // public func face_color(r: Float64, g: Float64, b: Float64) {
+    public func face_color(r: Float32, g: Float32, b: Float32) {
+        this.ptr = unsafe { c_bar_face_color_rgb(this.ptr, r, g, b) }
+        return this
+    }
 
-    // }
+    public func edge_color(r: Float32, g: Float32, b: Float32) {
+        this.ptr = unsafe { c_bar_edge_color_rgb(this.ptr, r, g, b) }
+        return this
+    }
 
-    // public func edge_color(r: Float64, g: Float64, b: Float64) {
-
-    // }
-
-    // public func line_width(width: Float64) {
-
-    // }
+    public func line_width(width: Float32) {
+        this.ptr = unsafe { c_bar_line_width(this.ptr, width) }
+        return this
+    }
 
 }
 
@@ -63,8 +72,17 @@ public func bar(Y: Matrix<Float64>): Bars {
     return Bars(handle)
 }
 
+public func bar(axes: AxesType, Y: Matrix<Float64>): Bars {
+    let handle = unsafe { c_axes_bar_ys(axes.ptr, Y.ptr, Y.getRows(), Y.getCols()) }
+    return Bars(handle)
+}
+
 public func barstacked(Y: Matrix<Float64>) {
     unsafe { c_barstacked_ys(Y.ptr, Y.getRows(), Y.getCols()) }
+}
+
+public func barstacked(axes: AxesType, Y: Matrix<Float64>) {
+    unsafe { c_axes_barstacked_ys(axes.ptr, Y.ptr, Y.getRows(), Y.getCols()) }
 }
 
 public func barstacked(x: Vector<Float64>, Y: Matrix<Float64>) {
@@ -125,6 +143,85 @@ public func testBar6() {
     clear()
 }
 
+public func testBar7() {
+    let y = vector<Float64>([10.0, 21.0, 33.0, 52.0])
+    bar(y)
+    gca().x_axis().ticklabels(["Small", "Medium", "Large", "Extra Large"])
+    
+    save("./tests/imgs/bar_plot/bar_7.png", "png")
+    clear()
+}
+
+// TODO
+public func testBar8() {
+    
+
+    save("./tests/imgs/bar_plot/bar_8.png", "png")
+    clear()
+}
+
+public func testBar9() {
+    let y = matrix([[1.0, 4.0],
+                    [2.0, 5.0],
+                    [3.0, 6.0]])
+
+    tiledlayout(2, 1)
+
+    let ax1 = nexttile()
+    bar(ax1, y)
+
+    let ax2 = nexttile()
+    barstacked(ax2, y)
+
+    save("./tests/imgs/bar_plot/bar_9.png", "png")
+    clear()
+}
+
+public func testBar10() {
+    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0,
+                            179.0, 203.0, 226.0, 249.0, 281.5])
+
+    bar(y).face_color("r")
+
+    save("./tests/imgs/bar_plot/bar_10.svg", "svg")
+    clear()
+}
+
+public func testBar11() {
+    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0,
+                            179.0, 203.0, 226.0, 249.0, 281.5])
+
+    bar(y).face_color(0.0, 0.5, 0.5).edge_color(0.0, 0.9, 0.9).line_width(1.5)
+
+    save("./tests/imgs/bar_plot/bar_11.png", "png")
+    clear()
+}
+
+// TODO
+public func testBar12() {
+    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0,
+                            179.0, 203.0, 226.0, 249.0, 281.5])
+
+    bar(y).face_color(0.0, 0.5, 0.5).edge_color(0.0, 0.9, 0.9).line_width(1.5)
+
+    save("./tests/imgs/bar_plot/bar_12.png", "png")
+    clear()
+}
+
+// TODO
+public func testBar13() {
+    let y = matrix(
+        [[10.0, 30.0, 50.0],
+        [15.0, 35.0, 55.0],
+        [20.0, 40.0, 62.0]])
+
+    let b = bar(y)
+    // b.face_color()
+    // bar(y).face_color(0.0, 0.5, 0.5).edge_color(0.0, 0.9, 0.9).line_width(1.5)
+
+    save("./tests/imgs/bar_plot/bar_13.png", "png")
+    clear()
+}
 public func testBarPlot() {
     print("  + testBarPlot\n")
     // testBar1()
@@ -133,4 +230,10 @@ public func testBarPlot() {
     // testBar4()
     testBar5()
     testBar6()
+    testBar7()
+    testBar9()
+    testBar10()
+    testBar11()
+    testBar12()
+    testBar13()
 }
