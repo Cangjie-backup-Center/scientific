@@ -40,10 +40,6 @@ public func moyallCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
 
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
-        throw IllegalArgumentException("moyallCDF: input value out of bound.")
-    }
-
     let res = unsafe{ erfc(exp(- 0.5 * y) / sqrt(2.0)) }
     return res
 }
@@ -56,16 +52,10 @@ public func moyallLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
 
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
-        throw IllegalArgumentException("moyallLogCDF: input value out of bound.")
-    }
-
     let temp = moyallCDF(x, loc: loc, scale: scale)
-
     if(temp < 0.000001) {
         throw IllegalArgumentException("moyallLogCDF: return-value too small.")
     }
-
     return log(temp)
 }
 

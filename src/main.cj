@@ -71,6 +71,12 @@ import stats.continuous.testMaxwell
 import stats.continuous.testMielke
 import stats.continuous.testMoyall
 import stats.continuous.testNakagami
+import stats.continuous.testNorminvgauss
+import stats.continuous.testPareto_
+import stats.continuous.testPearson3
+import stats.continuous.testPowerlaw
+import stats.continuous.testPowerlognorm
+import stats.continuous.testPowernorm
 import stats.continuous.testWeibull_min
 import stats.continuous.testInvweibull
 import stats.continuous.lognormSample
@@ -234,6 +240,12 @@ func runUnitTests() {
     testMielke()
     testMoyall()
     testNakagami()
+    testNorminvgauss()
+    testPareto_()
+    testPearson3()
+    testPowerlaw() 
+    testPowerlognorm()
+    testPowernorm()
     testWeibull_min()
     testUniform()
 /*
