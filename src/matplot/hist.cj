@@ -344,15 +344,15 @@ public func testDistrib2() {
 
     let x3 = empty<Float64>(10000)
     for (i in 0..10000) {
-        x3[i] = Float64(rayleighSample(m, 0.5))
+        x3[i] = Float64(rayleighSample())
     }
     let pdfx3 = linspace<Float64>(0.0, 3.0)
-    let pdfy3 = pdfx3.apply({ x => rayleighPDF(x, 0.5) })
+    let pdfy3 = pdfx3.apply({ x => rayleighPDF(x) })
     subplot(2, 3, 2)
     hist(x3, normalization_alg:Pdf)
     hold(true)
     plot(pdfx3, pdfy3).line_width(2.0)
-    title("rayleigh: sigma = 0.5")
+    title("rayleigh")
 
 
     let x4 = empty<Float64>(10000)

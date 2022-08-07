@@ -1,31 +1,137 @@
 package stats.continuous
 
+from std import unittest.*
+from std import unittest.testmacro.*
 from std import math.*
 
-import stats.utils.*
-import stats.random.*
 
 /*
- * Probability density function for rayleigh distribution
+ * Log of Probability density function
  */
-public func rayleighPDF(x: Float64, sigma: Float64): Float64 {
-    return x / (sigma * sigma) * exp(- x * x / (2.0 * sigma * sigma))
+public func rayleighLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale   
+
+    if(y < 0.0) {
+        throw IllegalArgumentException("rayleighLogPDF: input value out of bound.")
+    }
+
+    let res = log(y) - 0.5 * y * y
+    return res - log(scale)
 }
 
-public func rayleighSample(m: Random, sigma: Float64): Float64{
-    var u: Float64 = m.nextFloat64()
-    var x: Float64 = - 2.0 * log(u)
-    x = sigma * sqrt(x)
-    return x
+/*
+ * Probability density function
+ */
+public func rayleighPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(y < 0.0) {
+        throw IllegalArgumentException("rayleighPDF: input value out of bound.")
+    }
+
+    let temp = rayleighLogPDF(x, loc: loc, scale: scale)
+    return exp(temp)
 }
+
+
+/*
+ * Cumulative probability density function
+ */
+public func rayleighCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(y < 0.0) {
+        throw IllegalArgumentException("rayleighCDF: input value out of bound.")
+    }
+
+    let res = 1.0 - exp(-0.5 * y * y)
+    return res
+}
+
+
+/*
+ * Cumulative probability density function
+ */
+public func rayleighLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let y = (x - loc) / scale
+
+    if(y < 0.0) {
+        throw IllegalArgumentException("rayleighLogCDF: input value out of bound.")
+    }
+
+    let temp = rayleighCDF(x, loc: loc, scale: scale)
+
+    if(temp < 0.000001) {
+        throw IllegalArgumentException("rayleighLogCDF: return-value too small.")
+    }
+
+    return log(temp)
+}
+
+
+/*
+ * PPF
+ */
+public func rayleighPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    if(q <= 0.0 || q >= 1.0) {
+        throw IllegalArgumentException("rayleighPPF: quantile out of bound.")
+    }
+
+    let res = sqrt(-2.0 * log(1.0 - q))
+    return res * scale + loc
+}
+
+
+/*
+ * compute the mean
+ */
+public func rayleighMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+    let res = sqrt(0.5 * PI64)
+    return res * scale + loc
+}
+
+
+/*
+ * compute the var
+ */
+public func rayleighVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+    let res = 0.5 * (4.0 - PI64)
+    return res * scale * scale
+}
+
+/*
+ * compute the std
+ */
+public func rayleighStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let temp = halfnormVar(loc: loc, scale: scale)
+
+    if(temp < 0.000001) {
+        throw IllegalArgumentException("rayleighStd: return-value too small.")
+    }
+
+    return sqrt(temp)
+}
+
+
+/*
+ * sample
+ */
+public func rayleighSample(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+
+    let res = chiSample(2.0)
+    return res* scale + loc
+}
+
 
 public func testRayleigh() {
     print("    - testRayleigh\n")
-
-    // Test for PDF of Rayleigh distribution
-    assertApproxEqual(rayleighPDF(1.0, 1.0), 0.6065306597126334,    atol:1e-13)
-    assertApproxEqual(rayleighPDF(2.0, 1.0), 0.2706705664732254,    atol:1e-13)
-    assertApproxEqual(rayleighPDF(3.0, 1.0), 0.03332698961472693,   atol:1e-13)
-    assertApproxEqual(rayleighPDF(4.0, 1.0), 0.0013418505116100476, atol:1e-13)
-    assertApproxEqual(rayleighPDF(5.0, 1.0), 1.863326586039334e-05, atol:1e-13)
+    assertApproxEqual(rayleighLogPDF(3.0, loc: 2.0, scale: 1.0),    -0.5,                  atol:1e-13)
+    assertApproxEqual(rayleighLogCDF(3.0, loc: 2.0, scale: 1.0),    -0.9327521295671886,   atol:1e-13)
+    assertApproxEqual(rayleighPPF(0.7, loc: 2.0, scale: 1.0),       3.551755653655521,     atol:1e-13)
 }

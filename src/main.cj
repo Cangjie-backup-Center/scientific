@@ -77,6 +77,9 @@ import stats.continuous.testPearson3
 import stats.continuous.testPowerlaw
 import stats.continuous.testPowerlognorm
 import stats.continuous.testPowernorm
+import stats.continuous.testRdist
+import stats.continuous.testRayleigh
+import stats.continuous.testRecipinvgauss
 import stats.continuous.testWeibull_min
 import stats.continuous.testInvweibull
 import stats.continuous.lognormSample
@@ -246,6 +249,9 @@ func runUnitTests() {
     testPowerlaw() 
     testPowerlognorm()
     testPowernorm()
+    testRdist()
+    testRayleigh()
+    testRecipinvgauss()
     testWeibull_min()
     testUniform()
 /*
