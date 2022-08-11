@@ -80,6 +80,11 @@ import stats.continuous.testPowernorm
 import stats.continuous.testRdist
 import stats.continuous.testRayleigh
 import stats.continuous.testRecipinvgauss
+import stats.continuous.testSemicircular
+import stats.continuous.testSkewcauchy
+import stats.continuous.testTrapezoid 
+import stats.continuous.testTriang
+import stats.continuous.testTruncweibull_min
 import stats.continuous.testWeibull_min
 import stats.continuous.testInvweibull
 import stats.continuous.lognormSample
@@ -252,6 +257,11 @@ func runUnitTests() {
     testRdist()
     testRayleigh()
     testRecipinvgauss()
+    testSemicircular()
+    testSkewcauchy()
+    testTrapezoid() 
+    testTriang()
+    testTruncweibull_min()
     testWeibull_min()
     testUniform()
 /*
