@@ -86,7 +86,12 @@ import stats.continuous.testTrapezoid
 import stats.continuous.testTriang
 import stats.continuous.testTruncweibull_min
 import stats.continuous.testWeibull_min
+import stats.continuous.testWeibull_max
 import stats.continuous.testInvweibull
+import stats.continuous.testVonmises
+import stats.continuous.testVonmises_line
+import stats.continuous.testWald
+import stats.continuous.testWrapcauchy
 import stats.continuous.lognormSample
 import stats.continuous.testUniform
 import stats.multivariate.testMultiNormal
@@ -263,6 +268,11 @@ func runUnitTests() {
     testTriang()
     testTruncweibull_min()
     testWeibull_min()
+    testWeibull_max() 
+    testVonmises()
+    testVonmises_line()
+    testWald()
+    testWrapcauchy()
     testUniform()
 /*
     print("  + Test discrete distributions\n")

@@ -90,15 +90,15 @@ public func truncweibull_minLogCDF(x: Float64, a: Float64, b: Float64, c: Float6
         paramCheck = false
     }
     if(paramCheck) {
-        throw IllegalArgumentException("truncweibull_minCDF: shape parameter out of bound.")
+        throw IllegalArgumentException("truncweibull_minLogCDF: shape parameter out of bound.")
     }
     if(y <= a || y > b) {
-        throw IllegalArgumentException("truncweibull_minCDF: input value out of bound.")
+        throw IllegalArgumentException("truncweibull_minLogCDF: input value out of bound.")
     }
     let temp = truncweibull_minCDF(x, a, b, c, loc:loc, scale: scale)
 
     if(temp < 0.000001) {
-        throw IllegalArgumentException("truncweibull_minCDF: return-value too small.")
+        throw IllegalArgumentException("truncweibull_minLogCDF: return-value too small.")
     }
 
     return log(temp)
