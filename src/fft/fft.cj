@@ -7,6 +7,8 @@ import linear.vector
 import linear.Vector
 import linear.assertApproxEqual
 import linear.assertApproxEqualC
+import linear.Matrix
+import linear.matrix
 
 /* Complex FFT */
 foreign func make_cfft_plan(length: UIntNative): CPointer<Unit>
@@ -196,6 +198,111 @@ public func irfft(data: Vector<Complex64>, norm!:String = "backward"): Vector<Fl
     return data_copy
 }
 
+/*2D FFT*/
+public func cfft2(data: Matrix<Complex64>, norm!:String = "backward"): Matrix<Complex64> {
+    let nr = data.getRows()
+    let nc = data.getCols()
+    var data_copy: Matrix<Complex64> = data.copy()
+    var Xn: Vector<Complex64> 
+    var Xk: Vector<Complex64> 
+    //cfft for rows
+    Xn = empty<Complex64>(nr)
+    Xk = empty<Complex64>(nr)
+    for (i in 0..nr) {
+        Xn = data_copy[i]
+        Xk = cfft(Xn)
+        data_copy[i] = Xk
+    }
+    //cfft for columns
+    Xn = empty<Complex64>(nc)
+    Xk = empty<Complex64>(nc)
+    for (i in 0..nc) {
+        Xn = data_copy.getCol(i)
+        Xk = cfft(Xn)
+        data_copy.setCol(i, Xk)
+    }
+    return data_copy
+}
+
+public func icfft2(data: Matrix<Complex64>, norm!:String = "backward") {
+    let nr = data.getRows()
+    let nc = data.getCols()
+    var data_copy: Matrix<Complex64> = data.copy()
+    var Xn: Vector<Complex64>
+    var Xk: Vector<Complex64>
+    //icfft for rows
+    Xn = empty<Complex64>(nr)
+    for (i in 0..nr) {
+        Xn = data_copy[i]
+        Xk = icfft(Xn)
+        data_copy[i] = Xk
+    }
+    //icfft for columns
+    Xn = empty<Complex64>(nc)
+    for (i in 0..nc) {
+        Xn = data_copy.getCol(i)
+        Xk = icfft(Xn)
+        data_copy.setCol(i, Xk)
+    }
+    return data_copy
+}
+
+public func rfft2(data: Matrix<Float64>, norm!:String = "backward"): Matrix<Complex64> {
+    let nr = data.getRows()
+    let nc = data.getCols()
+    var fct: Float64
+    let n = nc / 2 + 1
+    var data_copy: Matrix<Float64> = data.copy()
+    var res: Matrix<Complex64> = empty<Complex64>(nr, n)
+    var Xn1: Vector<Float64> = empty<Float64>(nc)
+    var Xn2: Vector<Complex64> = empty<Complex64>(nr)
+    var Xr: Vector<Complex64> = empty<Complex64>(n)
+    //first rfft for rows 
+    for (i in 0..nr) {
+        Xn1 = data_copy[i]
+        Xr = rfft(Xn1)
+        res[i] = Xr
+    }
+    //second fft for columns
+    for (i in 0..n) {
+        Xn2 = res.getCol(i)
+        Xr = cfft(Xn2)
+        res.setCol(i, Xr)
+    }
+    return res
+}
+
+public func irfft2(data: Matrix<Complex64>, norm!:String = "backward"): Matrix<Float64> {
+    let nr = data.getRows()
+    let nc = data.getCols()
+    var fct: Float64
+    var n: Int64
+    if (nc % 2 == 0) {
+        n = 2 * nc - 2
+    } else {
+        n = 2 * nc - 1
+    }
+
+    var data_copy: Matrix<Complex64> = data.copy()
+    var res: Matrix<Float64> = empty<Float64>(nr, n)
+    var X1: Vector<Complex64> = empty<Complex64>(nr)
+    var X1temp: Vector<Complex64> = empty<Complex64>(nr)
+    var X2: Vector<Float64>  = empty<Float64>(n)
+    //first ifft for columns
+    for (i in 0..nc) {
+        X1 = data_copy.getCol(i)
+        X1temp = icfft(X1)
+        data_copy.setCol(i, X1temp)
+    }
+    //second irfft for rows
+    for (i in 0..nr) {
+        X1 = data_copy[i]
+        X2 = irfft(X1)
+        res[i] = X2
+    }
+    return res
+}
+
 public func testFFT1() {
     let a: Vector<Complex64> = vector<Complex64>([
         Complex64(1.0, 0.0), Complex64(0.0, 1.0), Complex64(-1.0, 0.0), Complex64(0.0, -1.0)
@@ -223,8 +330,52 @@ public func testFFT3() {
     assertApproxEqual(a, c)
 }
 
+public func testFFT4() {
+    let a = matrix<Complex64>([
+        [Complex64(1.0, 2.0), Complex64(2.0, 1.0)],
+        [Complex64(1.0, 1.0), Complex64(2.0, 2.0)]
+    ])
+    let b = cfft2(a)
+    let expected_b = matrix<Complex64>([
+        [Complex64(6.0, 6.0), Complex64(-2.0, 0.0)],
+        [Complex64(0.0, 0.0), Complex64(0.0, 2.0)]
+    ])
+    let c = icfft2(b)
+    assertApproxEqualC(b, expected_b)
+    assertApproxEqualC(a, c)
+}
+
+public func testFFT5() {
+    let a = matrix<Float64>(
+        [[ 0.0,  1.0,  2.0,  3.0,  4.0],
+         [10.0, 11.0, 12.0, 13.0, 14.0],
+         [20.0, 21.0, 22.0, 23.0, 24.0],
+         [30.0, 31.0, 32.0, 33.0, 34.0],
+         [40.0, 41.0, 42.0, 43.0, 44.0]]
+    )
+    let b = rfft2(a)
+    let c = irfft2(b)
+    assertApproxEqual(a, c)
+}
+
+public func testFFT6() {
+    let a = matrix<Float64>(
+        [[ 0.0,  1.0,  2.0,  3.0,  4.0, 5.0],
+         [10.0, 11.0, 12.0, 13.0, 14.0, 15.0],
+         [20.0, 21.0, 22.0, 23.0, 24.0, 25.0],
+         [30.0, 31.0, 32.0, 33.0, 34.0, 35.0],
+         [40.0, 41.0, 42.0, 43.0, 44.0, 45.0]]
+    )
+    let b = rfft2(a)
+    let c = irfft2(b)
+    assertApproxEqual(a, c)
+}
+
 public func testFFT() {
     testFFT1()
     testFFT2()
     testFFT3()
+    testFFT4()
+    testFFT5()
+    testFFT6()
 }
