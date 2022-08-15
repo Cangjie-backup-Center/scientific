@@ -3,6 +3,7 @@ package matplot
 from std import ffi.c.*
 
 foreign func c_gcf(): CPointer<Unit>
+foreign func c_figure_draw(figure: Int64): Unit
 foreign func c_get_figure_width(figure: Int64): UInt32
 foreign func c_figure_width(figure: Int64, h: UInt32): Unit
 foreign func c_get_figure_height(figure: Int64): UInt32
@@ -139,6 +140,10 @@ public class FigureType {
 
     func quiet_mode(b: Bool) {
         unsafe { c_figure_quiet_mode(this.ptr, b) }
+    }
+
+    func draw() {
+        unsafe{ c_figure_draw(this.ptr) }
     }
 }
 

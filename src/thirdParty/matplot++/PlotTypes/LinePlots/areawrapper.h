@@ -9,6 +9,8 @@ extern "C" {
 
 class matplot::figure_type* c_gcf();
 
+void c_figure_draw(matplot::figure_type* f);
+
 unsigned int c_get_figure_width(matplot::figure_type* f);
 
 void c_figure_width(matplot::figure_type* f, unsigned int w);

@@ -6,12 +6,15 @@ import numbers.Number
 import linear.Vector
 import linear.Matrix
 import linear.linspace
+import linear.concat
 import stats.normal.randn
+import stats.normal.rand
 
 foreign func c_bar_y(y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
 foreign func c_bar_x_y(x: CPointer<Float64>, y: CPointer<Float64>, len: Int64): CPointer<Unit>
 foreign func c_bar_y_num(y: CPointer<Float64>, y_len: Int64, numbers: Float64): CPointer<Unit>
 foreign func c_bar_ys(y: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_bar_x_ys(x: CPointer<Float64>, len: Int64, y: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
 foreign func c_axes_bar_ys(axes: CPointer<Unit>, y: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
 foreign func c_barstacked_ys(y: CPointer<Float64>, row: Int64, col: Int64): Unit
 foreign func c_axes_barstacked_ys(axes: CPointer<Unit>, y: CPointer<Float64>, row: Int64, col: Int64): Unit
@@ -20,6 +23,26 @@ foreign func c_bar_face_color(bars_handle: CPointer<Unit>, color: CString): CPoi
 foreign func c_bar_face_color_rgb(bars_handle: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_bar_edge_color_rgb(bars_handle: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_bar_line_width(bars_handle: CPointer<Unit>, width: Float32): CPointer<Unit>
+foreign func c_x_end_point(bars_handle: CPointer<Unit>, cluster_index: Int64, index: Int64): Float64
+foreign func c_text(
+    label_x: CPointer<Float64>, label_y: CPointer<Float64>, labels: CPointer<CString>, len: Int64): Unit
+foreign func c_bar_face_colors(
+    bars_handle: CPointer<Unit>, index: Int64,
+    r: Float32, g: Float32, b: Float32, a: Float32): Unit
+
+public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>, labels: ArrayList<String>) {
+    let vec_label_x = vector<Float64>(Array<Float64>(label_x))
+    let vec_label_y = vector<Float64>(Array<Float64>(label_y))
+
+    let size = label_x.size()
+    var a = unsafe { malloc(UIntNative(8 * size)) }
+    var ptr = CPointer<CString>(a)
+    for (i in 0..size) {
+        unsafe { ptr.write(i, CString(labels[i])) }
+    }
+
+    unsafe { c_text(vec_label_x.ptr, vec_label_y.ptr, ptr, size) }
+}
 
 public class Bars {
     var ptr: CPointer<Unit> = CPointer<Unit>()
@@ -48,6 +71,14 @@ public class Bars {
         return this
     }
 
+    public func x_end_point(cluster_index: Int64, index: Int64): Float64 {
+        return unsafe{ c_x_end_point(this.ptr, cluster_index, index) }
+    }
+
+    public func face_colors(index: Int64, r: Float32, g: Float32, b: Float32, a: Float32) {
+        unsafe { c_bar_face_colors(this.ptr, index, r, g, b, a) }
+    }
+
 }
 
 public func bar(y: Vector<Float64>): Bars {
@@ -69,6 +100,12 @@ public func bar(y: Vector<Float64>, size: Float64): Bars {
 
 public func bar(Y: Matrix<Float64>): Bars {
     let handle = unsafe { c_bar_ys(Y.ptr, Y.getRows(), Y.getCols()) }
+    return Bars(handle)
+}
+
+public func bar(x: Vector<Float64>, Y: Matrix<Float64>): Bars {
+    let size = x.size()
+    let handle = unsafe { c_bar_x_ys(x.ptr, size, Y.ptr, Y.getRows(), Y.getCols()) }
     return Bars(handle)
 }
 
@@ -152,9 +189,27 @@ public func testBar7() {
     clear()
 }
 
-// TODO
 public func testBar8() {
-    
+    let x = vector<Float64>([1.0, 2.0, 3.0])
+    let y = matrix([[2.0, 3.0, -6.0],
+                    [11.0, 23.0, 26.0]])
+    let b = bar(x, y)
+
+    var label_x = ArrayList<Float64>()
+    var label_y = ArrayList<Float64>()
+    var labels = ArrayList<String>()
+    let x_size = x.size()
+    let y_size = y.getRows()
+    for (i in 0..y_size) {
+        for (j in 0..x_size) {
+            label_x.append(b.x_end_point(i, j))
+            label_y.append(y[i, j] + 1.0)
+            labels.append(y[i, j].toString())
+        }
+    }
+
+    hold(true)
+    text(label_x, label_y, labels)
 
     save("./tests/imgs/bar_plot/bar_8.png", "png")
     clear()
@@ -197,18 +252,19 @@ public func testBar11() {
     clear()
 }
 
-// TODO
 public func testBar12() {
-    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0,
-                            179.0, 203.0, 226.0, 249.0, 281.5])
+    let x1 = concat(vector<Float64>([1.0]), linspace(3.0, 10.0, num: 8))
+    var r: Random = Random(0)
+    bar(x1, rand(r, 9, 0.0, 1.0))
+    
+    hold(true)
+    bar(vector<Float64>([2.0]), rand(r, 1, 0.0, 1.0))
+    gca().x_axis().tick_values(linspace(1.0, 10.0, num: 10))
 
-    bar(y).face_color(0.0, 0.5, 0.5).edge_color(0.0, 0.9, 0.9).line_width(1.5)
-
-    save("./tests/imgs/bar_plot/bar_12.png", "png")
+    save("./tests/imgs/bar_plot/bar_12.svg", "svg")
     clear()
 }
 
-// TODO
 public func testBar13() {
     let y = matrix(
         [[10.0, 30.0, 50.0],
@@ -216,21 +272,22 @@ public func testBar13() {
         [20.0, 40.0, 62.0]])
 
     let b = bar(y)
-    // b.face_color()
-    // bar(y).face_color(0.0, 0.5, 0.5).edge_color(0.0, 0.9, 0.9).line_width(1.5)
+    b.face_colors(2, 0.0, 0.2, 0.6, 0.5)
+    gcf().draw()
 
-    save("./tests/imgs/bar_plot/bar_13.png", "png")
+    save("./tests/imgs/bar_plot/bar_13.svg", "svg")
     clear()
 }
 public func testBarPlot() {
     print("  + testBarPlot\n")
-    // testBar1()
-    // testBar2()
-    // testBar3()
-    // testBar4()
+    testBar1()
+    testBar2()
+    testBar3()
+    testBar4()
     testBar5()
     testBar6()
     testBar7()
+    testBar8()
     testBar9()
     testBar10()
     testBar11()

@@ -15,6 +15,10 @@ class matplot::figure_type* c_gcf() {
     return f.get();
 }
 
+void c_figure_draw(matplot::figure_type* f) {
+    f->draw();
+}
+
 unsigned int c_get_figure_width(matplot::figure_type* f) {
     return f->width();
 }
