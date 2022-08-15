@@ -104,9 +104,9 @@ Discrete Data (4/4)
 *******************
 
 ================ ========== ====== ============
-Plot Type        Method     34/37  Link
+Plot Type        Method     37/37  Link
 ================ ========== ====== ============
-Bar Plot         bar        10/13   :doc:`bar`
+Bar Plot         bar        13/13  :doc:`bar`
 Pareto Chart     pareto     4/4    :doc:`pareto`
 Stem Plot        stem       9/9    :doc:`stem`
 Stem Plot 3D     stem3      11/11  :doc:`stem 3d`

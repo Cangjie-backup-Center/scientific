@@ -45,41 +45,31 @@
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<path stroke='rgb(  0,   0,   0)'  d='M72.80,373.80 L78.42,373.80  '/>	<g transform="translate(65.80,377.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >-10</tspan></text>
-	</g>
-</g>
-<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M72.80,331.01 L78.42,331.01  '/>	<g transform="translate(65.80,334.26)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
-		<text><tspan font-family="Helvetica" >-5</tspan></text>
-	</g>
-</g>
-<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M72.80,288.23 L78.42,288.23  '/>	<g transform="translate(65.80,291.48)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >0</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M72.80,245.44 L78.42,245.44  '/>	<g transform="translate(65.80,248.69)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,316.75 L78.42,316.75  '/>	<g transform="translate(65.80,320.00)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >5</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M72.80,202.65 L78.42,202.65  '/>	<g transform="translate(65.80,205.90)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,259.70 L78.42,259.70  '/>	<g transform="translate(65.80,262.95)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >10</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M72.80,159.87 L78.42,159.87  '/>	<g transform="translate(65.80,163.12)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,202.65 L78.42,202.65  '/>	<g transform="translate(65.80,205.90)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >15</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M72.80,117.08 L78.42,117.08  '/>	<g transform="translate(65.80,120.33)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,145.61 L78.42,145.61  '/>	<g transform="translate(65.80,148.86)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >20</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M72.80,74.30 L78.42,74.30  '/>	<g transform="translate(65.80,77.55)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<path stroke='rgb(  0,   0,   0)'  d='M72.80,88.56 L78.42,88.56  '/>	<g transform="translate(65.80,91.81)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >25</tspan></text>
 	</g>
 </g>
@@ -108,7 +98,7 @@
 <g fill="none" color="black" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M72.80,288.23 L506.79,288.23  '/></g>
+	<path stroke='black'  d='M72.80,373.80 L506.79,373.80  '/></g>
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
@@ -118,38 +108,38 @@
 	<g id="gnuplot_plot_1a" ><title>'-'</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<g stroke='none' shape-rendering='crispEdges'>
-		<polygon fill = 'rgb(  0, 113, 188)' points = '142.24,288.23 176.97,288.23 176.97,271.10 142.24,271.10 '/>
+		<polygon fill = 'rgb(  0, 113, 188)' points = '142.24,373.80 176.97,373.80 176.97,350.97 142.24,350.97 '/>
 	</g>
-	<path stroke='rgb(  0,   0,   0)'  d='M142.24,288.23 L142.24,271.11 L176.96,271.11 L176.96,288.23 L142.24,288.23 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M142.24,373.80 L142.24,350.98 L176.96,350.98 L176.96,373.80 L142.24,373.80 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<g stroke='none' shape-rendering='crispEdges'>
-		<polygon fill = 'rgb(  0, 113, 188)' points = '250.74,288.23 285.47,288.23 285.47,262.55 250.74,262.55 '/>
+		<polygon fill = 'rgb(  0, 113, 188)' points = '250.74,373.80 285.47,373.80 285.47,339.56 250.74,339.56 '/>
 	</g>
-	<path stroke='rgb(  0,   0,   0)'  d='M250.74,288.23 L250.74,262.56 L285.46,262.56 L285.46,288.23 L250.74,288.23 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M250.74,373.80 L250.74,339.57 L285.46,339.57 L285.46,373.80 L250.74,373.80 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<g stroke='none' shape-rendering='crispEdges'>
-		<polygon fill = 'rgb(  0, 113, 188)' points = '359.23,339.57 393.96,339.57 393.96,288.22 359.23,288.22 '/>
+		<polygon fill = 'rgb(  0, 113, 188)' points = '359.23,373.80 393.96,373.80 393.96,305.33 359.23,305.33 '/>
 	</g>
-	<path stroke='rgb(  0,   0,   0)'  d='M359.23,288.23 L359.23,339.57 L393.95,339.57 L393.95,288.23 L359.23,288.23 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M359.23,373.80 L359.23,305.34 L393.95,305.34 L393.95,373.80 L359.23,373.80 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 	</g>
 	<g id="gnuplot_plot_2a" ><title>'-'</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<g stroke='none' shape-rendering='crispEdges'>
-		<polygon fill = 'rgb(216,  82,  24)' points = '185.64,288.23 220.37,288.23 220.37,194.09 185.64,194.09 '/>
+		<polygon fill = 'rgb(216,  82,  24)' points = '185.64,373.80 220.37,373.80 220.37,248.28 185.64,248.28 '/>
 	</g>
-	<path stroke='rgb(  0,   0,   0)'  d='M185.64,288.23 L185.64,194.10 L220.36,194.10 L220.36,288.23 L185.64,288.23 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M185.64,373.80 L185.64,248.29 L220.36,248.29 L220.36,373.80 L185.64,373.80 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<g stroke='none' shape-rendering='crispEdges'>
-		<polygon fill = 'rgb(216,  82,  24)' points = '294.13,288.23 328.86,288.23 328.86,91.40 294.13,91.40 '/>
+		<polygon fill = 'rgb(216,  82,  24)' points = '294.13,373.80 328.86,373.80 328.86,111.37 294.13,111.37 '/>
 	</g>
-	<path stroke='rgb(  0,   0,   0)'  d='M294.13,288.23 L294.13,91.41 L328.85,91.41 L328.85,288.23 L294.13,288.23 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M294.13,373.80 L294.13,111.38 L328.85,111.38 L328.85,373.80 L294.13,373.80 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 	<g stroke='none' shape-rendering='crispEdges'>
-		<polygon fill = 'rgb(216,  82,  24)' points = '402.63,288.23 437.36,288.23 437.36,65.73 402.63,65.73 '/>
+		<polygon fill = 'rgb(216,  82,  24)' points = '402.63,373.80 437.36,373.80 437.36,77.14 402.63,77.14 '/>
 	</g>
-	<path stroke='rgb(  0,   0,   0)'  d='M402.63,288.23 L402.63,65.74 L437.35,65.74 L437.35,288.23 L402.63,288.23 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M402.63,373.80 L402.63,77.15 L437.35,77.15 L437.35,373.80 L402.63,373.80 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 	</g>
@@ -157,22 +147,22 @@
 <g fill="none" color="white" stroke="rgb(216,  82,  24)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(159.60,265.81)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+	<g transform="translate(159.60,342.82)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
 		<text><tspan font-family="Helvetica" >2.000000</tspan></text>
 	</g>
-	<g transform="translate(268.10,257.25)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+	<g transform="translate(268.10,331.41)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
 		<text><tspan font-family="Helvetica" >3.000000</tspan></text>
 	</g>
-	<g transform="translate(376.59,334.26)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
-		<text><tspan font-family="Helvetica" >-6.000000</tspan></text>
+	<g transform="translate(376.59,297.18)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >6.000000</tspan></text>
 	</g>
-	<g transform="translate(203.00,188.79)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+	<g transform="translate(203.00,240.13)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
 		<text><tspan font-family="Helvetica" >11.000000</tspan></text>
 	</g>
-	<g transform="translate(311.49,86.10)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+	<g transform="translate(311.49,103.22)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
 		<text><tspan font-family="Helvetica" >23.000000</tspan></text>
 	</g>
-	<g transform="translate(419.99,60.43)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+	<g transform="translate(419.99,68.99)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
 		<text><tspan font-family="Helvetica" >26.000000</tspan></text>
 	</g>
 </g>

@@ -191,7 +191,7 @@ public func testBar7() {
 
 public func testBar8() {
     let x = vector<Float64>([1.0, 2.0, 3.0])
-    let y = matrix([[2.0, 3.0, -6.0],
+    let y = matrix([[2.0, 3.0, 6.0],
                     [11.0, 23.0, 26.0]])
     let b = bar(x, y)
 
@@ -238,7 +238,7 @@ public func testBar10() {
 
     bar(y).face_color("r")
 
-    save("./tests/imgs/bar_plot/bar_10.svg", "svg")
+    save("./tests/imgs/bar_plot/bar_10.png", "png")
     clear()
 }
 
@@ -261,7 +261,7 @@ public func testBar12() {
     bar(vector<Float64>([2.0]), rand(r, 1, 0.0, 1.0))
     gca().x_axis().tick_values(linspace(1.0, 10.0, num: 10))
 
-    save("./tests/imgs/bar_plot/bar_12.svg", "svg")
+    save("./tests/imgs/bar_plot/bar_12.png", "png")
     clear()
 }
 
@@ -275,7 +275,7 @@ public func testBar13() {
     b.face_colors(2, 0.0, 0.2, 0.6, 0.5)
     gcf().draw()
 
-    save("./tests/imgs/bar_plot/bar_13.svg", "svg")
+    save("./tests/imgs/bar_plot/bar_13.png", "png")
     clear()
 }
 public func testBarPlot() {
