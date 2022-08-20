@@ -317,6 +317,7 @@ func runUnitTests() {
     testChoSolve()
     testDgees()
     testSchur()
+    testExpm()
     print("* Test FFT\n")
     testFFT()
 

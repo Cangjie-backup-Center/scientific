@@ -1,54 +1,128 @@
-import numpy
+import numpy as np
 from numpy import dtype
 import scipy
 from numpy import transpose
 from scipy import matmul
-from scipy.linalg import lu,inv,pinv,svd,eigvals,lu_factor,lu_solve,svdvals,orth,null_space,polar,cho_solve,cho_factor
+from scipy.linalg import expm,bandwidth,norm,solve
+from numpy.lib.scimath import sqrt as csqrt
+from itertools import product
+from numpy import asarray, Inf, dot, floor, eye, diag, exp, \
+     product, logical_not, ravel, transpose, conjugate, \
+     cast, log, ogrid, imag, real, absolute, amax, sign, \
+     isfinite, sqrt, identity, single, ceil, log2
 
-# A = numpy.array([[2,5,8,7],[5,2,2,8],[7,5,6,6],[5,4,4,8]])
-# b = numpy.array([1,1,1,1])
-#A = numpy.array([[4,2,1,5],[8,7,2,10],[4,8,3,6],[6,8,4,9]])
 
-# A = numpy.array([[0.0, 0.0, 0.0, 0.0, 0.0],
-#          [0.0, 0.0, -1.0, -1.0, -1.0],
-#          [0.0, 2.0, 2.0, 2.0, 2.0],
-#          [5.0, 4.0, 3.0, 2.0, 1.0],
-#          [1.0, 1.0, 1.0, 1.0, 0.0]])
-#print(bandwidth(A))
-#A = numpy.array([[2.0,0.0,1.0],[-2.0,0.0,0.0]])
-#A = numpy.array([[1.0,2.0,3.0],[4.0,5.0,6.0]])
-#A = numpy.array([[1,0,1],[-1,-2,0],[0,1,-1]])
-#A = numpy.array([[1.0,2.0,3.0],[4.0,5.0,6.0],[7.0,8.0,9.0]])
-#A = numpy.array([[0.0,1.0,2.0,4.0],[1.0,2.0,3.0,4.0]])
-#A = numpy.array([[0.5,1.0,2.0],[1.5,3.0,4.0]])
-A = numpy.array([[9,3,1,5],[3,7,5,1],[1,5,9,2],[5,1,2,6]])
-c,low = cho_factor(A)
-x = cho_solve((c,low),[1,1,1,1])
-print(x)
-# u, s, vh = svd(A, False)
-# u3, s3, vh3 = svd(A)
-# num = sum(s > 1e-13)
-# print(num)
-# ns = null_space(A)
-# print(u)
-# print(s)
-# print(vh)
-# print(u3)
-# print(s3)
-# print(vh3)
-#print(vh.T.conj())
-#print(vh.T.conj() * s) 
-# print((vh.T.conj() * s).dot(vh))
-# u2,p2 = polar(A)
-# print(u2)
-# print(p2)
-# print(ns)
-#print(orth(A))
-#print(eigvals(A))
-# lu,piv = lu_factor(A)
-# x = lu_solve((lu,piv), b)
-# ax = A @ x
-# print(lu)
-# print(piv)
-# print(x)
-# print(ax)
+def expmm(A, q=False):
+    
+    A = asarray(A)
+    A_L1 = norm(A,1)
+    print("a_l1=",A_L1)
+    n_squarings = 0
+
+    if A.dtype == 'float64' or A.dtype == 'complex128':
+        if A_L1 < 1.495585217958292e-002:
+            U,V = _pade3(A)
+        elif A_L1 < 2.539398330063230e-001:
+            U,V = _pade5(A)
+        elif A_L1 < 9.504178996162932e-001:
+            U,V = _pade7(A)
+        elif A_L1 < 2.097847961257068e+000:
+            U,V = _pade9(A)
+        else:
+            print("ssss")
+            maxnorm = 5.371920351148152
+            n_squarings = max(0, int(ceil(log2(A_L1 / maxnorm))))
+            print("n_squariings",n_squarings)
+            A = A / 2**n_squarings
+            print("a=",A)
+            U,V = _pade13(A)
+    elif A.dtype == 'float32' or A.dtype == 'complex64':
+        if A_L1 < 4.258730016922831e-001:
+            U,V = _pade3(A)
+        elif A_L1 < 1.880152677804762e+000:
+            U,V = _pade5(A)
+        else:
+            maxnorm = 3.925724783138660
+            n_squarings = max(0, int(ceil(log2(A_L1 / maxnorm))))
+            A = A / 2**n_squarings
+            U,V = _pade7(A)
+    else:
+        raise ValueError("invalid type: "+str(A.dtype))
+
+    P = U + V  # p_m(A) : numerator
+    print("p=", P)
+    Q = -U + V # q_m(A) : denominator
+    print("q=",q)
+    R = solve(Q,P)
+    print("r=",R)
+    # squaring step to undo scaling
+    for i in range(n_squarings):
+        R = dot(R,R)
+
+    return R
+
+# implementation of Pade approximations of various degree using the algorithm presented in [Higham 2005]
+
+def _pade3(A):
+    b = (120., 60., 12., 1.)
+    ident = eye(A.shape[0], A.shape[1], dtype=A.dtype)
+    A2 = dot(A,A)
+    U = dot(A , (b[3]*A2 + b[1]*ident))
+    V = b[2]*A2 + b[0]*ident
+    return U,V
+
+def _pade5(A):
+    b = (30240., 15120., 3360., 420., 30., 1.)
+    ident = eye(A.shape[0], A.shape[1], dtype=A.dtype)
+    A2 = dot(A,A)
+    A4 = dot(A2,A2)
+    U = dot(A, b[5]*A4 + b[3]*A2 + b[1]*ident)
+    V = b[4]*A4 + b[2]*A2 + b[0]*ident
+    return U,V
+
+def _pade7(A):
+    b = (17297280., 8648640., 1995840., 277200., 25200., 1512., 56., 1.)
+    ident = eye(A.shape[0], A.shape[1], dtype=A.dtype)
+    A2 = dot(A,A)
+    A4 = dot(A2,A2)
+    A6 = dot(A4,A2)
+    U = dot(A, b[7]*A6 + b[5]*A4 + b[3]*A2 + b[1]*ident)
+    V = b[6]*A6 + b[4]*A4 + b[2]*A2 + b[0]*ident
+    return U,V
+
+def _pade9(A):
+    b = (17643225600., 8821612800., 2075673600., 302702400., 30270240.,
+                2162160., 110880., 3960., 90., 1.)
+    ident = eye(A.shape[0], A.shape[1], dtype=A.dtype)
+    A2 = dot(A,A)
+    A4 = dot(A2,A2)
+    A6 = dot(A4,A2)
+    A8 = dot(A6,A2)
+    U = dot(A, b[9]*A8 + b[7]*A6 + b[5]*A4 + b[3]*A2 + b[1]*ident)
+    V = b[8]*A8 + b[6]*A6 + b[4]*A4 + b[2]*A2 + b[0]*ident
+    return U,V
+
+def _pade13(A):
+    b = (64764752532480000., 32382376266240000., 7771770303897600.,
+    1187353796428800., 129060195264000., 10559470521600., 670442572800.,
+    33522128640., 1323241920., 40840800., 960960., 16380., 182., 1.)
+    ident = eye(A.shape[0], A.shape[1], dtype=A.dtype)
+    # print("ident =",ident)
+    A2 = dot(A,A)
+    # print("a2",A2)
+    A4 = dot(A2,A2)
+    # print("a4",A4)
+    A6 = dot(A4,A2)
+    # print("a6",A6)
+    U = dot(A,dot(A6, b[13]*A6 + b[11]*A4 + b[9]*A2) + b[7]*A6 + b[5]*A4 + b[3]*A2 + b[1]*ident)
+    print("u=",U)
+    V = dot(A6, b[12]*A6 + b[10]*A4 + b[8]*A2) + b[6]*A6 + b[4]*A4 + b[2]*A2 + b[0]*ident
+    print("v=",V)
+    return U,V
+
+#a = np.array([[1.0,2.0],[-1.0,3.0]])
+a = np.array([[1.0,1.0,0.0],[0.0,0.0,2.0],[0.0,0.0,-1.0]])
+# print(norm(a,1))
+print(expmm(a))
+
+
