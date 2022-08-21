@@ -235,6 +235,41 @@ public func pade13(a: Matrix<Complex64>) {
     return (u,v)
 }
 
+public func cosm(a: Matrix<Complex64>) {
+    return Complex64(0.5, 0.0) * (expm(Complex64(0.0, 1.0) * a )+ expm(Complex64(0.0, -1.0) * a))
+}
+
+public func cosm(a: Matrix<Float64>) {
+    var temp = expm(Complex64(0.0, 1.0) * toComplex64(a))
+    return getReal(temp)
+}
+
+public func toComplex64(a: Matrix<Float64>) {
+    let row = a.getRows()
+    let col = a.getCols()
+    var res = Matrix<Complex64>(row, col)
+
+    for (i in 0..row) {
+        for (j in 0..col) {
+            res[i,j] = Complex64(a[i,j], 0.0)
+        }
+    }
+    return res
+}
+
+public func getReal(a: Matrix<Complex64>) {
+    let row = a.getRows()
+    let col = a.getCols()
+    var res = Matrix<Float64>(row, col)
+
+    for (i in 0..row) {
+        for (j in 0..col) {
+            res[i,j] = a[i,j].real
+        }
+    }
+    return res
+}
+
 public func testExpm() {
     print("    - testExpm\n")
     var a1 = matrix<Float64>(
@@ -286,8 +321,38 @@ public func testComplex64Expm() {
 
 }
 
+public func testCosm() {
+    print("    - testCosm\n")
+    var a = matrix<Complex64>([
+        [Complex64( 1.0, 0.0), Complex64(2.0, 0.0)],
+        [Complex64(-1.0, 0.0), Complex64(3.0, 0.0)]
+    ])
+    let r = cosm(Complex64(0.0, 1.0) * a)
+    var expected_r = matrix<Complex64>([
+        [Complex64(-1.01917479, 0.0), Complex64(6.1037956, 0.0)],
+        [Complex64(-3.0518978, 0.0), Complex64(5.08462081, 0.0)]
+    ])
+    assertApproxEqualC(r, expected_r, atol:1e-6)
+}
+
+public func testCosmReal() {
+    print("    - testCosmReal\n")
+    var a = matrix<Float64>(
+        [[1.0, 2.0],
+         [-1.0, 3.0]]
+    )
+    let r = cosm(a)
+    var expected_r = matrix<Float64>(
+        [[0.4264593,  -2.13721484],
+         [1.06860742, -1.71075555]]
+    )
+    assertApproxEqual(r, expected_r, atol:1e-6)
+}
+
 public func testLapackExpm() {
     print("    - testLapackExpm\n")
     testExpm()
     testComplex64Expm()
+    testCosm()
+    testCosmReal()
 }
