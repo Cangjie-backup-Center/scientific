@@ -3,7 +3,7 @@ from numpy import dtype
 import scipy
 from numpy import transpose
 from scipy import matmul
-from scipy.linalg import expm,bandwidth,norm,solve,cosm
+from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm
 from numpy.lib.scimath import sqrt as csqrt
 from itertools import product
 from numpy import asarray, Inf, dot, floor, eye, diag, exp, \
@@ -125,12 +125,15 @@ a = np.array([[1.0,2.0],[-1.0,3.0]])
 print(1j*a)
 
 
-#a22 = np.array([[0+1j,0+2j,0+3j],[0+4j,0+5j,0+6j],[0+7j,0+8j,0+0j]])
+a22 = np.array([[1+0j,0+2j,0+3j],[0+4j,5+0j,0+6j],[0+7j,0+8j,0+0j]])
 #b = np.array([0+6j,0+15j,0+15j])
 #x = solve(a22,b)
 #print("x",x)    
 #print(expm(1j*a))
-print(cosm(a))
+#print(cosm(a))
+#print(sinm(a))
+#print(sinm(1j*a))
+print(tanm(a22))
 # print(expmm(a))
 
 

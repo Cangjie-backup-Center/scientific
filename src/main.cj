@@ -309,7 +309,7 @@ func runUnitTests() {
     testChoSolve()
     testDgees()
     testSchur()
-    testLapackExpm()
+    testMatrixFunctions()
     print("* Test FFT\n")
     testFFT()
 

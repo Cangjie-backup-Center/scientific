@@ -236,12 +236,49 @@ public func pade13(a: Matrix<Complex64>) {
 }
 
 public func cosm(a: Matrix<Complex64>) {
-    return Complex64(0.5, 0.0) * (expm(Complex64(0.0, 1.0) * a )+ expm(Complex64(0.0, -1.0) * a))
+    return Complex64(0.5, 0.0) * (expm(Complex64(0.0, 1.0) * a ) + expm(Complex64(0.0, -1.0) * a))
 }
 
 public func cosm(a: Matrix<Float64>) {
     var temp = expm(Complex64(0.0, 1.0) * toComplex64(a))
     return getReal(temp)
+}
+
+public func sinm(a: Matrix<Complex64>) {
+    return Complex64(0.0, -0.5) * (expm(Complex64(0.0, 1.0) * a ) - expm(Complex64(0.0, -1.0) * a))
+}
+
+public func sinm(a: Matrix<Float64>) {
+    var temp = expm(Complex64(0.0, 1.0) * toComplex64(a))
+    return getImag(temp)
+}
+
+public func tanm(a: Matrix<Float64>) {
+    var result = solve(cosm(a), sinm(a))
+    return result
+}
+
+public func tanm(a: Matrix<Complex64>) {
+    var result = solve(cosm(a), sinm(a))
+    // if (allClose(a)) {
+    //     return getReal(result)
+    // } else {
+    //     return result
+    // }
+    return result
+}
+
+public func allClose(a: Matrix<Complex64>) {
+    let row = a.getRows()
+    let col = a.getCols()
+    for (i in 0..row) {
+        for (j in 0..col) {
+            if(a[i,j].imag >= 1e-6) {
+                return false
+            }
+        }
+    }
+    return true
 }
 
 public func toComplex64(a: Matrix<Float64>) {
@@ -265,6 +302,19 @@ public func getReal(a: Matrix<Complex64>) {
     for (i in 0..row) {
         for (j in 0..col) {
             res[i,j] = a[i,j].real
+        }
+    }
+    return res
+}
+
+public func getImag(a: Matrix<Complex64>) {
+    let row = a.getRows()
+    let col = a.getCols()
+    var res = Matrix<Float64>(row, col)
+
+    for (i in 0..row) {
+        for (j in 0..col) {
+            res[i,j] = a[i,j].imag
         }
     }
     return res
@@ -349,10 +399,97 @@ public func testCosmReal() {
     assertApproxEqual(r, expected_r, atol:1e-6)
 }
 
-public func testLapackExpm() {
-    print("    - testLapackExpm\n")
+public func testSinm() {
+    print("    - testSinm\n")
+    var a = matrix<Complex64>([
+        [Complex64( 1.0, 0.0), Complex64(2.0, 0.0)],
+        [Complex64(-1.0, 0.0), Complex64(3.0, 0.0)]
+    ])
+    let r = sinm(Complex64(0.0, 1.0) * a)
+    var expected_r = matrix<Complex64>([
+        [Complex64(0.0, -1.20617747), Complex64(0.0, 6.33155703)],
+        [Complex64(0.0, -3.16577851), Complex64(0.0, 5.12537955)]
+    ])
+    assertApproxEqualC(r, expected_r, atol:1e-6)
+}
+
+public func testSinmReal() {
+    print("    - testCosmReal\n")
+    var a = matrix<Float64>(
+        [[1.0, 2.0],
+         [-1.0, 3.0]]
+    )
+    let r = sinm(a)
+    var expected_r = matrix<Float64>(
+        [[1.89217551,  -0.97811252],
+         [0.48905626, 0.91406299]]
+    )
+    assertApproxEqual(r, expected_r, atol:1e-6)
+}
+
+public func testExpmSinmCosm() {
+    print("    - testExpmSinmCosm\n")
+    var a = matrix<Float64>(
+        [[1.0, 2.0],
+         [-1.0, 3.0]]
+    )
+    var r1 = expm(Complex64(0.0, 1.0) * toComplex64(a))
+    var r2 = toComplex64(cosm(a)) + Complex64(0.0, 1.0) * toComplex64(sinm(a))
+    
+    var expected_r = matrix<Complex64>([
+        [Complex64(0.42645930,  1.89217551), Complex64(-2.13721484, -0.97811252)],
+        [Complex64(1.06860742, 0.48905626), Complex64(-1.71075555, 0.91406299)]
+    ])
+    assertApproxEqualC(r1, expected_r, atol:1e-6)
+    assertApproxEqualC(r2, expected_r, atol:1e-6)
+}
+
+public func testTanm() {
+    print("    - testTanm\n")
+    var a = matrix<Float64>(
+        [[1.0, 3.0],
+         [1.0, 4.0]]
+    )
+    let s = sinm(a)
+    let c = cosm(a)
+    let t = tanm(a)
+    let sc = cj_dgemm(s, inv(c))
+    var expected_t = matrix<Float64>(
+        [[-2.00876993,  -8.41880636],
+         [-2.80626879, -10.42757629]]
+    )
+    assertApproxEqual(t, expected_t, atol:1e-6)
+    assertApproxEqual(sc, expected_t, atol:1e-6)
+}
+
+public func testComplex64Tanm() {
+    print("    - testComplex64Tanm\n")
+    var a = matrix<Complex64>([
+        [Complex64(1.0, 0.0), Complex64(0.0, 2.0), Complex64(0.0, 3.0)],
+        [Complex64(0.0, 4.0), Complex64(5.0, 0.0), Complex64(0.0, 6.0)],
+        [Complex64(0.0, 7.0), Complex64(0.0, 8.0), Complex64(0.0, 0.0)]
+    ])
+    // let s = sinm(a)
+    // let c = cosm(a)
+    let t: Matrix<Complex64> = tanm(a)
+    // let sc = cj_dgemm(s, inv(c))
+    var expected_t = matrix<Complex64>([
+        [Complex64(-0.10065095, -0.52460407), Complex64(0.04550901, 0.43519723), Complex64(-0.08926418, 0.41064267)],
+        [Complex64(0.08990665, 0.80916157), Complex64(0.28488148, -0.33118316), Complex64(0.0641805, 0.6943741)],
+        [Complex64(-0.20754218, 0.99898816), Complex64(0.08520355, 0.90542117), Complex64(-0.18930083, -0.1468804)]
+    ])
+    assertApproxEqualC(t, expected_t, atol:1e-6)
+    //assertApproxEqual(sc, expected_t, atol:1e-6)
+}
+
+public func testMatrixFunctions() {
     testExpm()
     testComplex64Expm()
     testCosm()
     testCosmReal()
+    testSinm()
+    testSinmReal()
+    testExpmSinmCosm()
+    testTanm()
+    testComplex64Tanm()
 }
