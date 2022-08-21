@@ -268,6 +268,36 @@ public func tanm(a: Matrix<Complex64>) {
     return result
 }
 
+public func coshm(a: Matrix<Float64>) {
+    var result = 0.5 * (expm(a) + expm(-1.0 * a))
+    return result
+}
+
+public func coshm(a: Matrix<Complex64>) {
+    var result = Complex64(0.5, 0.0) * (expm(a) + expm(Complex64(-1.0, 0.0) * a))
+    return result
+}
+
+public func sinhm(a: Matrix<Float64>) {
+    var result = 0.5 * (expm(a) - expm(-1.0 * a))
+    return result
+}
+
+public func sinhm(a: Matrix<Complex64>) {
+    var result = Complex64(0.5, 0.0) * (expm(a) - expm(Complex64(-1.0, 0.0) * a))
+    return result
+}
+
+public func tanhm(a: Matrix<Float64>) {
+    var result = solve(coshm(a), sinhm(a))
+    return result
+}
+
+public func tanhm(a: Matrix<Complex64>) {
+    var result = solve(coshm(a), sinhm(a))
+    return result
+}
+
 public func allClose(a: Matrix<Complex64>) {
     let row = a.getRows()
     let col = a.getCols()
@@ -482,6 +512,53 @@ public func testComplex64Tanm() {
     //assertApproxEqual(sc, expected_t, atol:1e-6)
 }
 
+public func testCoshm() {
+    print("    - testCoshm\n")
+    var a = matrix<Float64>(
+        [[1.0, 3.0],
+         [1.0, 4.0]]
+    )
+    let r = coshm(a)
+    
+    var expected_r = matrix<Float64>(
+        [[11.24592233,  38.76236492],
+         [12.92078831,  50.00828725]]
+    )
+    assertApproxEqual(r, expected_r, atol:1e-6)
+}
+
+public func testSinhm() {
+    print("    - testSinhm\n")
+    var a = matrix<Float64>(
+        [[1.0, 3.0],
+         [1.0, 4.0]]
+    )
+    let r = sinhm(a)
+    var expected_r = matrix<Float64>(
+        [[10.57300653,  39.28826594],
+         [13.09608865,  49.86127247]]
+    )
+    assertApproxEqual(r, expected_r, atol:1e-6)
+}
+
+public func testTanhm() {
+    print("    - testTanhm\n")
+    var a = matrix<Float64>(
+        [[1.0, 3.0],
+         [1.0, 4.0]]
+    )
+    let t = tanhm(a)
+    let s = sinhm(a)
+    let c = coshm(a)
+    let sc = cj_dgemm(s, inv(c))
+    var expected_t = matrix<Float64>(
+        [[0.3428582,   0.51987926],
+         [0.17329309,  0.86273746]]
+    )
+    assertApproxEqual(t, expected_t, atol:1e-6)
+    assertApproxEqual(sc, expected_t, atol:1e-6)
+}
+
 public func testMatrixFunctions() {
     testExpm()
     testComplex64Expm()
@@ -492,4 +569,8 @@ public func testMatrixFunctions() {
     testExpmSinmCosm()
     testTanm()
     testComplex64Tanm()
+    testCoshm()
+    testSinhm()
+    testTanhm()
+
 }
