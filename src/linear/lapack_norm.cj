@@ -13,6 +13,19 @@ foreign func LAPACKE_dlange(
     lda: IntNative             // leading dimension of A
 ): Float64
 
+/*
+ * Compute the value of 1-norm, Frobenius norm, infinity-norm
+ * or the largest absolute value of a general rectangular matrix.
+ */
+foreign func LAPACKE_zlange(
+    matrix_layout: IntNative,  // row or column major
+    norm: UInt8,               // type of norm, one of 'F', 'I', 'l', 'M'
+    m: IntNative,              // number of rows in A
+    n: IntNative,              // number of columns in A
+    a: CPointer<Unit>,      // matrix A
+    lda: IntNative             // leading dimension of A
+): Float64
+
 public func norm(a: Matrix<Float64>, norm: Char): Float64 {
     let LAPACK_COL_MAJOR: Int64 = 102
     let cnorm: UInt32 = UInt32(norm)
@@ -25,6 +38,18 @@ public func norm(a: Matrix<Float64>, norm: Char): Float64 {
     return DLANGE
 }
 
+public func norm(a: Matrix<Complex64>, norm: Char): Float64 {
+    let LAPACK_COL_MAJOR: Int64 = 102
+    let cnorm: UInt32 = UInt32(norm)
+    let m = a.getRows()
+    let n = a.getCols()
+    let lda = m
+    var work = zeros<Float64>(m)
+    let DLANGE = unsafe{ LAPACKE_zlange(IntNative(LAPACK_COL_MAJOR), UInt8(cnorm),
+                         IntNative(m), IntNative(n), a.ptr, IntNative(lda)) }
+    return DLANGE
+}
+
 public func testMatrixNorm() {
     print("    - testMatrixNorm\n")
     var a = matrix<Float64>(
@@ -32,6 +57,28 @@ public func testMatrixNorm() {
          [-1.0, 0.0, 1.0],
          [2.0, 3.0, 4.0]]
     )
+    let frobenius_norm = norm(a, 'F')
+    let infinity_norm = norm(a, 'I')
+    let one_norm = norm(a, '1')
+    let max_norm = norm(a, 'M')
+
+    let expected_frobenius_norm = 7.745967
+    let expected_infinity_norm = 9.0
+    let expected_one_norm = 7.0
+    let expected_max_norm = 4.0
+    assertApproxEqual(frobenius_norm, expected_frobenius_norm, atol:1e-6)
+    assertApproxEqual(infinity_norm, expected_infinity_norm, atol:1e-6)
+    assertApproxEqual(one_norm, expected_one_norm, atol:1e-6)
+    assertApproxEqual(max_norm, expected_max_norm, atol:1e-6)
+}
+
+public func testComplex64MatrixNorm() {
+    print("    - testComplex64MatrixNorm\n")
+    var a = matrix<Complex64>([
+        [Complex64(0.0, -4.0), Complex64(0.0, -3.0), Complex64(0.0, -2.0)],
+        [Complex64(0.0, -1.0), Complex64(0.0,  0.0), Complex64(0.0,  1.0)],
+        [Complex64(0.0,  2.0), Complex64(0.0,  3.0), Complex64(0.0,  4.0)]
+    ])
     let frobenius_norm = norm(a, 'F')
     let infinity_norm = norm(a, 'I')
     let one_norm = norm(a, '1')
@@ -65,4 +112,11 @@ public func testDlange() {
                          IntNative(m), IntNative(n), a.ptr, IntNative(lda)) }
     let expected_frobenius_norm = 7.745967
     assertApproxEqual(frobenius_norm, expected_frobenius_norm, atol:1e-6)
+}
+
+public func testLapackNorm() {
+    print("    - testLapackNorm\n")
+    testMatrixNorm()
+    testComplex64MatrixNorm()
+    testDlange()
 }

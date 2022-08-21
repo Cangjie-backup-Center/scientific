@@ -12,6 +12,18 @@ foreign func LAPACKE_dgesv(
     ldb: IntNative             // leading dimension of B
 ): Int64
 
+/* Solve a system of linear equations for general matrix. */
+foreign func LAPACKE_zgesv(
+    matrix_layout: IntNative,  // row or column major
+    n: IntNative,              // size of A
+    nrhs: IntNative,           // number of right-hand sides
+    a: CPointer<Unit>,         // matrix A
+    lda: IntNative,            // leading dimension of A
+    ipiv: CPointer<Int64>,     // pivot indices (output)
+    b: CPointer<Unit>,         // right side B
+    ldb: IntNative             // leading dimension of B
+): Int64
+
 public func solve(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     if (!a.isSquare() || a.getRows() != b.getRows()) {
         throw IllegalArgumentException("solve: dimension mismatch")
@@ -27,7 +39,26 @@ public func solve(a: Matrix<Float64>, b: Matrix<Float64>): Matrix<Float64> {
     return bcopy
 }
 
+public func solve(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex64> {
+    if (!a.isSquare() || a.getRows() != b.getRows()) {
+        throw IllegalArgumentException("solve: dimension mismatch")
+    }
+
+    let n: Int64 = a.getRows()
+    let nrhs: Int64 = b.getCols()
+    let ipiv = zeros<Int64>(n)
+    let acopy = cj_zcopy(a)
+    let bcopy = cj_zcopy(b)
+    let info = unsafe { LAPACKE_zgesv(LAPACK_COL_MAJOR, IntNative(n), IntNative(nrhs),
+                        acopy.ptr, IntNative(n), ipiv.ptr, bcopy.ptr, IntNative(n)) }
+    return bcopy
+}
+
 public func solve(a: Matrix<Float64>, b: Vector<Float64>): Vector<Float64> {
+    return solve(a, b.toMatrix()).toVector()
+}
+
+public func solve(a: Matrix<Complex64>, b: Vector<Complex64>): Vector<Complex64> {
     return solve(a, b.toMatrix()).toVector()
 }
 
@@ -265,6 +296,24 @@ public func testSolve() {
     assertApproxEqual(x, expected)
 }
 
+public func testSolveComplex64() {
+    print("    - testSolveComplex64\n")
+    
+    var A = matrix<Complex64>([
+        [Complex64(0.0, 1.0), Complex64(0.0, 2.0), Complex64(0.0, 3.0)],
+        [Complex64(0.0, 4.0), Complex64(0.0, 5.0), Complex64(0.0, 6.0)],
+        [Complex64(0.0, 7.0), Complex64(0.0, 8.0), Complex64(0.0, 0.0)]
+    ])
+    let b = vector<Complex64>([
+        Complex64(0.0, 6.0), Complex64(0.0, 15.0), Complex64(0.0, 15.0)
+    ])
+    var x: Vector<Complex64> = solve(A, b)
+    let expected = vector<Complex64>([
+        Complex64(1.0, 0.0), Complex64(1.0, 0.0), Complex64(1.0, 0.0)
+    ])
+    assertApproxEqualC(x, expected)
+}
+
 public func testSolveBanded() {
     print("    - testSolveBanded\n")
     var A = matrix<Float64>(
@@ -347,4 +396,17 @@ public func testSolveHBanded() {
     )
     assertApproxEqual(x, expected_x, atol:1e-6)
 
+}
+
+public func testLapackSolve() {
+    print("    - testSolve\n")
+    testSolve()
+    testSolveComplex64()
+    testSolveBanded()
+    testSolveTriangular()
+    testSolveHBanded()
+    testDpbsv()
+    testDgesv()
+    testDgbsv()
+    testDtrtrs()
 }

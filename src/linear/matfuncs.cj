@@ -48,6 +48,55 @@ public func expm(a: Matrix<Float64>) {
 
 }
 
+public func expm(a: Matrix<Complex64>) {
+    if (!a.isSquare()) {
+        throw IllegalArgumentException("expm: matrix must be square")
+    }
+    var A_L1 = norm(a,'1')
+    var e: Matrix<Complex64> = eye(a.getRows(), a.getCols())
+    var ucopy: Matrix<Complex64> = e
+    var vcopy: Matrix<Complex64> = e
+    var n_squarings: Int64 = 0
+    if (A_L1 < 0.01495585217958292) {
+        var (u,v) = pade3(a)
+        ucopy = u
+        vcopy = v
+    } else if (A_L1 < 0.253939833006323) {
+        var (u,v) = pade5(a)
+        ucopy = u
+        vcopy = v
+    } else if (A_L1 < 0.9504178996162932) {
+        var (u,v) = pade7(a)
+        ucopy = u
+        vcopy = v
+    } else if (A_L1 < 2.097847961257068) {
+        var (u,v) = pade9(a)
+        ucopy = u
+        vcopy = v
+    } else {
+        var maxnorm = 5.371920351148152
+        n_squarings = max(0, Int64(ceil(log2(A_L1 / maxnorm))))
+        var temp = 1.0 / exp2(Float64(n_squarings))
+        var complexTemp = Complex64(temp, 0.0)
+        var aa = a * complexTemp
+        
+        var (u,v) = pade13(aa)
+        ucopy = u
+        vcopy = v
+    }
+    var p = ucopy + vcopy
+    var temp2 = Complex64(-1.0, 0.0)
+    var q = temp2 * ucopy + vcopy
+
+    var r = solve(q,p)
+    //squaring step to undo scaling
+    for (i in 0..n_squarings) {
+        r = cj_zgemm(r,r)
+    }
+    return r
+
+}
+
 public func pade3(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     var b = vector<Float64> (
         [120.0, 60.0, 12.0, 1.0]
@@ -59,6 +108,18 @@ public func pade3(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     return (u,v)
 }
 
+public func pade3(a: Matrix<Complex64>): (Matrix<Complex64>, Matrix<Complex64>) {
+    var b = vector<Complex64>([
+        Complex64(120.0, 0.0), Complex64(60.0, 0.0), Complex64(12.0, 0.0), Complex64(1.0, 0.0)
+    ])
+    var ident: Matrix<Complex64> = eye(a.getRows(), a.getCols())
+    var a2 = cj_zgemm(a, a)
+    var u = cj_zgemm(a, (a2*b[3] + ident*b[1]))
+    var v = a2*b[2] + ident*b[0]
+    return (u,v)
+}
+
+
 public func pade5(a: Matrix<Float64>) {
     var b = vector<Float64> (
         [30240.0, 15120.0, 3360.0, 420.0, 30.0, 1.0]
@@ -67,6 +128,19 @@ public func pade5(a: Matrix<Float64>) {
     var a2 = cj_dgemm(a, a)
     var a4 = cj_dgemm(a2, a2)
     var u = cj_dgemm(a, (b[5]*a4 + b[3]*a2 + b[1]*ident))
+    var v = b[4]*a4 + b[2]*a2 + b[0]*ident
+    return (u,v)
+}
+
+public func pade5(a: Matrix<Complex64>) {
+    var b = vector<Complex64>([
+        Complex64(30240.0, 0.0), Complex64(15120.0, 0.0), Complex64(3360.0, 0.0), Complex64(420.0, 0.0),
+        Complex64(30.0, 0.0), Complex64(1.0, 0.0)
+    ])
+    var ident: Matrix<Complex64> = eye(a.getRows(), a.getCols())
+    var a2 = cj_zgemm(a, a)
+    var a4 = cj_zgemm(a2, a2)
+    var u = cj_zgemm(a, (b[5]*a4 + b[3]*a2 + b[1]*ident))
     var v = b[4]*a4 + b[2]*a2 + b[0]*ident
     return (u,v)
 }
@@ -84,17 +158,47 @@ public func pade7(a: Matrix<Float64>) {
     return (u,v)
 }
 
+public func pade7(a: Matrix<Complex64>) {
+    var b = vector<Complex64>([
+        Complex64(17297280.0, 0.0), Complex64(8648640.0, 0.0), Complex64(1995840.0, 0.0), Complex64(277200.0, 0.0),
+        Complex64(25200.0, 0.0), Complex64(1512.0, 0.0), Complex64(56.0, 0.0), Complex64(1.0, 0.0)
+    ])    
+    var ident: Matrix<Complex64> = eye(a.getRows(), a.getCols())
+    var a2 = cj_zgemm(a, a)
+    var a4 = cj_zgemm(a2, a2)
+    var a6 = cj_zgemm(a4, a2)
+    var u = cj_zgemm(a, (b[7]*a6 + b[5]*a4 + b[3]*a2 + b[1]*ident))
+    var v = b[6]*a6 + b[4]*a4 + b[2]*a2 + b[0]*ident
+    return (u,v)
+}
+
 public func pade9(a: Matrix<Float64>) {
     var b = vector<Float64> (
         [17643225600.0, 8821612800.0, 2075673600.0, 302702400.0, 30270240.0,
          2162160.0, 110880.0, 3690.0, 90.0, 1.0]
-    )    
+    )   
     var ident: Matrix<Float64> = eye(a.getRows(), a.getCols())
     var a2 = cj_dgemm(a, a)
     var a4 = cj_dgemm(a2, a2)
     var a6 = cj_dgemm(a4, a2)
     var a8 = cj_dgemm(a6, a2)
     var u = cj_dgemm(a, (b[9]*a8 + b[7]*a6 + b[5]*a4 + b[3]*a2 + b[1]*ident))
+    var v = b[8]*a8 + b[6]*a6 + b[4]*a4 + b[2]*a2 + b[0]*ident
+    return (u,v)
+}
+
+public func pade9(a: Matrix<Complex64>) {
+    var b = vector<Complex64>([
+        Complex64(17643225600.0, 0.0), Complex64(8821612800.0, 0.0), Complex64(2075673600.0, 0.0), 
+        Complex64(302702400.0, 0.0), Complex64(30270240.0, 0.0), Complex64(2162160.0, 0.0),
+        Complex64(110880.0, 0.0), Complex64(3690.0, 0.0), Complex64(90.0, 0.0), Complex64(1.0, 0.0)
+    ])   
+    var ident: Matrix<Complex64> = eye(a.getRows(), a.getCols())
+    var a2 = cj_zgemm(a, a)
+    var a4 = cj_zgemm(a2, a2)
+    var a6 = cj_zgemm(a4, a2)
+    var a8 = cj_zgemm(a6, a2)
+    var u = cj_zgemm(a, (b[9]*a8 + b[7]*a6 + b[5]*a4 + b[3]*a2 + b[1]*ident))
     var v = b[8]*a8 + b[6]*a6 + b[4]*a4 + b[2]*a2 + b[0]*ident
     return (u,v)
 }
@@ -111,6 +215,23 @@ public func pade13(a: Matrix<Float64>) {
     var a6 = cj_dgemm(a4, a2)
     var u = cj_dgemm(a, cj_dgemm(a6, b[13]*a6 + b[11]*a4 + b[9]*a2) + b[7]*a6 + b[5]*a4 + b[3]*a2 + b[1]*ident)    
     var v = cj_dgemm(a6, b[12]*a6 + b[10]*a4 + b[8]*a2) + b[6]*a6 + b[4]*a4 + b[2]*a2 + b[0]*ident
+    return (u,v)
+}
+
+public func pade13(a: Matrix<Complex64>) {
+    var b = vector<Complex64>([
+        Complex64(64764752532480000.0, 0.0), Complex64(32382376266240000.0, 0.0), Complex64(7771770303897600.0, 0.0), 
+        Complex64(1187353796428800.0, 0.0), Complex64(129060195264000.0, 0.0), Complex64(10559470521600.0, 0.0),
+        Complex64(670442572800.0, 0.0), Complex64(33522128640.0, 0.0), Complex64(1323241920.0, 0.0),
+        Complex64(40840800.0, 0.0), Complex64(960960.0, 0.0), Complex64(16380.0, 0.0),
+        Complex64(182.0, 0.0), Complex64(1.0, 0.0)
+    ])
+    var ident: Matrix<Complex64> = eye(a.getRows(), a.getCols())
+    var a2 = cj_zgemm(a, a)
+    var a4 = cj_zgemm(a2, a2)
+    var a6 = cj_zgemm(a4, a2)
+    var u = cj_zgemm(a, cj_zgemm(a6, b[13]*a6 + b[11]*a4 + b[9]*a2) + b[7]*a6 + b[5]*a4 + b[3]*a2 + b[1]*ident)    
+    var v = cj_zgemm(a6, b[12]*a6 + b[10]*a4 + b[8]*a2) + b[6]*a6 + b[4]*a4 + b[2]*a2 + b[0]*ident
     return (u,v)
 }
 
@@ -145,4 +266,28 @@ public func testExpm() {
     // }
     assertApproxEqual(r1, expected_r1, atol:1e-6)
     assertApproxEqual(r2, expected_r2, atol:1e-6)
+}
+
+public func testComplex64Expm() {
+    print("    - testComplex64Expm\n")
+
+    var a = matrix<Complex64>([
+        [Complex64(0.0, 0.0), Complex64(0.0, 1.0), Complex64(0.0, 0.0)],
+        [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 2.0)],
+        [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, -1.0)]
+    ])
+    let r = expm(a)
+    var expected_r = matrix<Complex64>([
+        [Complex64(1.0, 0.0), Complex64(0.0, 1.0), Complex64(-0.91939539,  0.31705803)],
+        [Complex64(0.0, 0.0), Complex64(1.0, 0.0), Complex64( 0.91939539,  1.68294197)],
+        [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64( 0.54030231, -0.841470985)]
+    ])
+    assertApproxEqualC(r, expected_r, atol:1e-6)
+
+}
+
+public func testLapackExpm() {
+    print("    - testLapackExpm\n")
+    testExpm()
+    testComplex64Expm()
 }

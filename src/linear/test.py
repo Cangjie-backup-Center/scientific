@@ -16,7 +16,7 @@ def expmm(A, q=False):
     
     A = asarray(A)
     A_L1 = norm(A,1)
-    print("a_l1=",A_L1)
+    # print("a_l1=",A_L1)
     n_squarings = 0
 
     if A.dtype == 'float64' or A.dtype == 'complex128':
@@ -50,11 +50,11 @@ def expmm(A, q=False):
         raise ValueError("invalid type: "+str(A.dtype))
 
     P = U + V  # p_m(A) : numerator
-    print("p=", P)
+    # print("p=", P)
     Q = -U + V # q_m(A) : denominator
-    print("q=",q)
+    # print("q=",q)
     R = solve(Q,P)
-    print("r=",R)
+    # print("r=",R)
     # squaring step to undo scaling
     for i in range(n_squarings):
         R = dot(R,R)
@@ -121,8 +121,15 @@ def _pade13(A):
     return U,V
 
 #a = np.array([[1.0,2.0],[-1.0,3.0]])
-a = np.array([[1.0,1.0,0.0],[0.0,0.0,2.0],[0.0,0.0,-1.0]])
-# print(norm(a,1))
-print(expmm(a))
+a = np.array([[0.0,1.0,0.0],[0.0,0.0,2.0],[0.0,0.0,-1.0]])
+print(1j*a)
+
+
+a22 = np.array([[0+1j,0+2j,0+3j],[0+4j,0+5j,0+6j],[0+7j,0+8j,0+0j]])
+b = np.array([0+6j,0+15j,0+15j])
+x = solve(a22,b)
+#print("x",x)    
+print(expm(1j*a))
+# print(expmm(a))
 
 
