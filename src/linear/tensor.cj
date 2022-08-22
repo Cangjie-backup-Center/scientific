@@ -3,6 +3,8 @@ package linear
 from std import math.*
 from std import time.*
 from std import collection.*
+from std import unittest.*
+from std import unittest.testmacro.*
 
 import numbers.Number
 import numbers.Real
@@ -15,6 +17,8 @@ import numbers.sqrt
 import numbers.power
 import numbers.abs
 import numbers.log10
+import numbers.approxEqual
+import numbers.approxEqualC
 import numbers.assertApproxEqual
 import numbers.assertApproxEqualC
 import utils.assertEqual
@@ -1127,6 +1131,19 @@ extend Complex32 <: TensorOp<Complex32> {
     }
 }
 
+public func approxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Bool where T <: Float<T> & ToString {
+    if (a.size() != b.size()) {
+        return false
+    }
+    var size = a.size()
+    for (i in 0..size) {
+        if (!approxEqual<T>(a[i], b[i], atol:atol)) {
+            return false
+        }
+    }
+    return true
+}
+
 public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> & ToString {
     if (a.size() != b.size()) {
         throw AssertionException("assertApproxEqual: vector dimension is not same.")
@@ -1137,6 +1154,19 @@ public func assertApproxEqual<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-
     }
 }
 
+public func approxEqualC<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Bool where T <: Complex<T> & ToString {
+    if (a.size() != b.size()) {
+        return false
+    }
+    var size = a.size()
+    for (i in 0..size) {
+        if (!approxEqualC<T>(a[i], b[i], atol:atol)) {
+            return false
+        }
+    }
+    return true
+}
+
 public func assertApproxEqualC<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
     if (a.size() != b.size()) {
         throw AssertionException("assertApproxEqual: vector dimension is not same.")
@@ -1145,6 +1175,22 @@ public func assertApproxEqualC<T>(a: Vector<T>, b: Vector<T>, atol!:Float64 = 1e
     for (i in 0..size) {
         assertApproxEqualC<T>(a[i], b[i], atol:atol)
     }
+}
+
+public func approxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Bool where T <: Float<T> & ToString {
+    if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
+        return false
+    }
+    var row = a.getRows()
+    var col = a.getCols()
+    for (i in 0..row) {
+        for (j in 0..col) {
+            if (!approxEqual<T>(a[i,j], b[i,j], atol:atol)) {
+                return false
+            }
+        }
+    }
+    return true
 }
 
 public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> & ToString {
@@ -1158,6 +1204,22 @@ public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-
             assertApproxEqual<T>(a[i,j], b[i,j], atol:atol)
         }
     }
+}
+
+public func approxEqualC<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Bool where T <: Complex<T> & ToString {
+    if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
+        return false
+    }
+    var row = a.getRows()
+    var col = a.getCols()
+    for (i in 0..row) {
+        for (j in 0..col) {
+            if (!approxEqualC<T>(a[i,j], b[i,j], atol:atol)) {
+                return false
+            }
+        }
+    }
+    return true
 }
 
 public func assertApproxEqualC<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Complex<T> & ToString {
@@ -1574,266 +1636,264 @@ public func htranspose<T>(a: Matrix<T>): Matrix<T> where T <: Complex<T> {
     return matrix<T>(c, r, {i:Int64, j:Int64 => a[j,i].conjugate()})
 }
 
-public func testVectorBasic() {
-    var a1: Vector<Float32> = empty(10)
-    assertEqual(a1.dtype(), "Float32")
-    assertEqual(a1.shape(), [10])
-    assertEqual(a1.size(), 10)
+@Test
+public class TestTensor {
+    @TestCase
+    func testVectorBasic(): Unit {
+        var a1: Vector<Float32> = empty(10)
+        @Assert(a1.dtype() == "Float32")
+        @Assert(a1.shape() == [10])
+        @Assert(a1.size() == 10)
 
-    var a2: Vector<Float32> = vector(10, {i: Int64 => Float32(i)})
-    assertApproxEqual(a2, vector<Float32>(
-        [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
-    ))
-}
+        var a2: Vector<Float32> = vector(10, {i: Int64 => Float32(i)})
+        @Assert(approxEqual(a2, vector<Float32>(
+            [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]
+        )))
+    }
 
-public func testMatrixBasic() {
-    var a1: Matrix<Float64> = empty(5, 5)
-    assertEqual(a1.dtype(), "Float64")
-    assertEqual(a1.shape(), [5, 5])
-    assertEqual(a1.size(), 25)
+    @TestCase
+    func testMatrixBasic(): Unit {
+        var a1: Matrix<Float64> = empty(5, 5)
+        @Assert(a1.dtype() == "Float64")
+        @Assert(a1.shape() == [5, 5])
+        @Assert(a1.size() == 25)
 
-    var a2: Matrix<Float64> = matrix(
-        5, 5, {i: Int64, j: Int64 => Float64(i * 10 + j)}
-    )
-    assertApproxEqual(a2, matrix<Float64>(
-        [[ 0.0,  1.0,  2.0,  3.0,  4.0],
-         [10.0, 11.0, 12.0, 13.0, 14.0],
-         [20.0, 21.0, 22.0, 23.0, 24.0],
-         [30.0, 31.0, 32.0, 33.0, 34.0],
-         [40.0, 41.0, 42.0, 43.0, 44.0]]
-    ))
-}
+        var a2: Matrix<Float64> = matrix(
+            5, 5, {i: Int64, j: Int64 => Float64(i * 10 + j)}
+        )
+        @Assert(approxEqual(a2, matrix<Float64>(
+            [[ 0.0,  1.0,  2.0,  3.0,  4.0],
+             [10.0, 11.0, 12.0, 13.0, 14.0],
+             [20.0, 21.0, 22.0, 23.0, 24.0],
+             [30.0, 31.0, 32.0, 33.0, 34.0],
+             [40.0, 41.0, 42.0, 43.0, 44.0]]
+        )))
+    }
 
-public func testTensorBasic() {
-    var a1: Tensor<Float32> = empty([2, 2, 2])
-    assertEqual(a1.dtype(), "Float32")
-    assertEqual(a1.shape(), [2, 2, 2])
-    assertEqual(a1.size(), 8)
+    @TestCase
+    func testTensorBasic(): Unit {
+        var a1: Tensor<Float32> = empty([2, 2, 2])
+        @Assert(a1.dtype() == "Float32")
+        @Assert(a1.shape() == [2, 2, 2])
+        @Assert(a1.size() == 8)
 
-    var a2: Tensor<Float32> = tensor(
-        [2, 2, 2], {id: Array<Int64> => Float32(id[0] * 100 + id[1] * 10 + id[2])}
-    )
-    assertApproxEqual(a2[0].asMatrix(), matrix<Float32>(
-        [[ 0.0,  1.0],
-         [10.0, 11.0]]
-    ))
-    assertApproxEqual(a2[1].asMatrix(), matrix<Float32>(
-        [[100.0, 101.0],
-         [110.0, 111.0]]
-    ))
-}
+        var a2: Tensor<Float32> = tensor(
+            [2, 2, 2], {id: Array<Int64> => Float32(id[0] * 100 + id[1] * 10 + id[2])}
+        )
+        @Assert(approxEqual(a2[0].asMatrix(), matrix<Float32>(
+            [[ 0.0,  1.0],
+            [10.0, 11.0]]
+        )))
+        @Assert(approxEqual(a2[1].asMatrix(), matrix<Float32>(
+            [[100.0, 101.0],
+            [110.0, 111.0]]
+        )))
+    }
 
-public func testRangeIndex() {
-    var a1 = vector<Int64>([1, 3, 5, 7, 9])
-    assertEqual(a1[1..3], vector<Int64>([3, 5]))
-    assertEqual(a1[..3], vector<Int64>([1, 3, 5]))
-    assertEqual(a1[1..], vector<Int64>([3, 5, 7, 9]))
-}
+    @TestCase
+    func testRangeIndex(): Unit {
+        var a1 = vector<Int64>([1, 3, 5, 7, 9])
+        @Assert(a1[1..3] == vector<Int64>([3, 5]))
+        @Assert(a1[..3] == vector<Int64>([1, 3, 5]))
+        @Assert(a1[1..] == vector<Int64>([3, 5, 7, 9]))
+    }
 
-public func testApply() {
-    var ls1 = vector<Float64>(
-        [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
-    )
-    var ls2 = ls1.apply(sin)
-    assertApproxEqual(ls2, vector<Float64>(
-        [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
-         0.564642, 0.644218, 0.717356, 0.783327, 0.841471]
-    ), atol:1e-6)
+    @TestCase
+    func testApply(): Unit {
+        var ls1 = vector<Float64>(
+            [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+        )
+        var ls2 = ls1.apply(sin)
+        @Assert(approxEqual(ls2, vector<Float64>(
+            [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
+            0.564642, 0.644218, 0.717356, 0.783327, 0.841471]
+        ), atol:1e-6))
 
-    var ls3 = ls1.apply({a: Float64 => 2.0 * a})
-    assertApproxEqual(ls3, vector<Float64>(
-        [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
-    ))
-}
+        var ls3 = ls1.apply({a: Float64 => 2.0 * a})
+        @Assert(approxEqual(ls3, vector<Float64>(
+            [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0]
+        )))
+    }
 
-public func testLinspace() {
-    var ls1 = linspace(Float64(0.0), 1.0, num:11)
-    assertApproxEqual(ls1, vector<Float64>(
-        [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
-    ))
-}
+    @TestCase
+    func testLinspace(): Unit {
+        var ls1 = linspace(Float64(0.0), 1.0, num:11)
+        @Assert(approxEqual(ls1, vector<Float64>(
+            [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+        )))
+    }
 
-public func testLogspace() {
-    var a1 = logspace<Float64>(-1.0, 2.0, num:4)
-    assertApproxEqual(a1, vector([0.1, 1.0, 10.0, 100.0]))
-}
+    @TestCase
+    func testLogspace(): Unit {
+        var a1 = logspace<Float64>(-1.0, 2.0, num:4)
+        @Assert(approxEqual(a1, vector([0.1, 1.0, 10.0, 100.0])))
+    }
 
-public func testGeomspace() {
-    var a1 = geomspace<Float64>(0.1, 100.0, num:4)
-    assertApproxEqual(a1, vector([0.1, 1.0, 10.0, 100.0]))
-}
+    @TestCase
+    func testGeomspace(): Unit {
+        var a1 = geomspace<Float64>(0.1, 100.0, num:4)
+        @Assert(approxEqual(a1, vector([0.1, 1.0, 10.0, 100.0])))
+    }
 
-public func testMeshgrid() {
-    var x = linspace(0.0, 1.0, num:3)
-    var y = linspace(0.0, 1.0, num:2)
-    var (X, Y) = meshgrid(x, y)
-    assertApproxEqual(X, matrix<Float64>([
-        [0.0, 0.5, 1.0],
-        [0.0, 0.5, 1.0]
-    ]))
-    assertApproxEqual(Y, matrix<Float64>([
-        [0.0, 0.0, 0.0],
-        [1.0, 1.0, 1.0]
-    ]))
-}
+    @TestCase
+    func testMeshgrid(): Unit {
+        var x = linspace(0.0, 1.0, num:3)
+        var y = linspace(0.0, 1.0, num:2)
+        var (X, Y) = meshgrid(x, y)
+        @Assert(approxEqual(X, matrix<Float64>([
+            [0.0, 0.5, 1.0],
+            [0.0, 0.5, 1.0]
+        ])))
+        @Assert(approxEqual(Y, matrix<Float64>([
+            [0.0, 0.0, 0.0],
+            [1.0, 1.0, 1.0]
+        ])))
+    }
 
-public func testMeshgrid2() {
-    var x: Vector<Float64> = linspace(0.0, 1.0, num:3)
-    var y: Vector<Float64> = linspace(0.0, 1.0, num:2)
-    var (X, Y, Z) = meshgrid(x, y, {s:Float64, t:Float64 => s + t})
-    assertApproxEqual(X, matrix<Float64>([
-        [0.0, 0.5, 1.0],
-        [0.0, 0.5, 1.0]
-    ]))
-    assertApproxEqual(Y, matrix<Float64>([
-        [0.0, 0.0, 0.0],
-        [1.0, 1.0, 1.0]
-    ]))
-    assertApproxEqual(Z, matrix<Float64>([
-        [0.0, 0.5, 1.0],
-        [1.0, 1.5, 2.0]
-    ]))
-}
+    @TestCase
+    func testMeshgrid2(): Unit {
+        var x: Vector<Float64> = linspace(0.0, 1.0, num:3)
+        var y: Vector<Float64> = linspace(0.0, 1.0, num:2)
+        var (X, Y, Z) = meshgrid(x, y, {s:Float64, t:Float64 => s + t})
+        @Assert(approxEqual(X, matrix<Float64>([
+            [0.0, 0.5, 1.0],
+            [0.0, 0.5, 1.0]
+        ])))
+        @Assert(approxEqual(Y, matrix<Float64>([
+            [0.0, 0.0, 0.0],
+            [1.0, 1.0, 1.0]
+        ])))
+        @Assert(approxEqual(Z, matrix<Float64>([
+            [0.0, 0.5, 1.0],
+            [1.0, 1.5, 2.0]
+        ])))
+    }
 
-public func testGradient() {
-    let x = vector([1.0, 4.0, 9.0])
-    let dx = gradient(x, spacing: 1.0)
-    assertApproxEqual(dx, vector([3.0, 4.0, 5.0]))
-}
+    @TestCase
+    public func testGradient(): Unit {
+        let x = vector([1.0, 4.0, 9.0])
+        let dx = gradient(x, spacing: 1.0)
+        @Assert(approxEqual(dx, vector([3.0, 4.0, 5.0])))
+    }
 
-public func testGradient2() {
-    let m = matrix([[1.0, 4.0, 9.0],
-                    [4.0, 9.0, 16.0],
-                    [9.0, 16.0, 25.0]])
-    let (dx, dy) = gradient(m, spacing_x: 1.0, spacing_y: 1.0)
-    assertApproxEqual(dx, matrix([
-        [3.0, 4.0, 5.0],
-        [5.0, 6.0, 7.0],
-        [7.0, 8.0, 9.0]
-    ]))
-    assertApproxEqual(dy, matrix([
-        [3.0, 5.0, 7.0],
-        [4.0, 6.0, 8.0],
-        [5.0, 7.0, 9.0]
-    ]))
-}
+    @TestCase
+    public func testGradient2(): Unit {
+        let m = matrix([[1.0, 4.0, 9.0],
+                        [4.0, 9.0, 16.0],
+                        [9.0, 16.0, 25.0]])
+        let (dx, dy) = gradient(m, spacing_x: 1.0, spacing_y: 1.0)
+        @Assert(approxEqual(dx, matrix([
+            [3.0, 4.0, 5.0],
+            [5.0, 6.0, 7.0],
+            [7.0, 8.0, 9.0]
+        ])))
+        @Assert(approxEqual(dy, matrix([
+            [3.0, 5.0, 7.0],
+            [4.0, 6.0, 8.0],
+            [5.0, 7.0, 9.0]
+        ])))
+    }
 
-public func testTri() {
-    let X = tri<Int64>(3, 5, k: 2)
-    assertEqual(X, matrix<Int64>([
-        [1, 1, 1, 0, 0],
-        [1, 1, 1, 1, 0],
-        [1, 1, 1, 1, 1]
-    ]))
+    @TestCase
+    func testTri(): Unit {
+        let X = tri<Int64>(3, 5, k: 2)
+        @Assert(X == matrix<Int64>([
+            [1, 1, 1, 0, 0],
+            [1, 1, 1, 1, 0],
+            [1, 1, 1, 1, 1]
+        ]))
 
-    let Y = tri<Float64>(3, 5, k: -1)
-    assertApproxEqual(Y, matrix<Float64>([
-        [0.0, 0.0, 0.0, 0.0, 0.0],
-        [1.0, 0.0, 0.0, 0.0, 0.0],
-        [1.0, 1.0, 0.0, 0.0, 0.0]
-    ]))
-}
+        let Y = tri<Float64>(3, 5, k: -1)
+        @Assert(Y == matrix<Float64>([
+            [0.0, 0.0, 0.0, 0.0, 0.0],
+            [1.0, 0.0, 0.0, 0.0, 0.0],
+            [1.0, 1.0, 0.0, 0.0, 0.0]
+        ]))
+    }
 
-public func testTril() {
-    let X = tril(matrix<Int64>([
-        [1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]
-    ]), k: -1)
-    assertEqual(X, matrix<Int64>([
-        [0, 0, 0], [4, 0, 0], [7, 8, 0], [10, 11, 12]
-    ]))
-}
+    @TestCase
+    func testTril(): Unit {
+        let X = tril(matrix<Int64>([
+            [1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]
+        ]), k: -1)
+        @Assert(X == matrix<Int64>([
+            [0, 0, 0], [4, 0, 0], [7, 8, 0], [10, 11, 12]
+        ]))
+    }
 
-public func testTriu() {
-    let X = triu(matrix<Int64>([
-        [1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]
-    ]), k: -1)
-    assertEqual(X, matrix<Int64>([
-        [1, 2, 3], [4, 5, 6], [0, 8, 9], [0, 0, 12]
-    ]))
-}
+    @TestCase
+    func testTriu(): Unit {
+        let X = triu(matrix<Int64>([
+            [1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]
+        ]), k: -1)
+        @Assert(X == matrix<Int64>([
+            [1, 2, 3], [4, 5, 6], [0, 8, 9], [0, 0, 12]
+        ]))
+    }
 
-public func testDotProduct() {
-    var a1 = vector<Int64>([1, 2, 3, 4])
-    var a2 = vector<Int64>([2, 3, -1, 0])
-    assertEqual(a1.dot(a2), 5)
+    @TestCase
+    func testDotProduct(): Unit {
+        var a1 = vector<Int64>([1, 2, 3, 4])
+        var a2 = vector<Int64>([2, 3, -1, 0])
+        @Assert(a1.dot(a2) == 5)
 
-    var a3 = vector<Float64>([1.0, 2.0, 3.0, 4.0])
-    var a4 = vector<Float64>([2.0, 3.0, -1.0, 0.0])
-    assertEqual(a3.dot(a4), 5.0)
-}
+        var a3 = vector<Float64>([1.0, 2.0, 3.0, 4.0])
+        var a4 = vector<Float64>([2.0, 3.0, -1.0, 0.0])
+        @Assert(approxEqual(a3.dot(a4), 5.0))
+    }
 
-public func testVectorNorm() {
-    var a1 = vector<Float64>([3.0, 4.0])
-    assertEqual(a1.norm(), 5.0)
-}
+    @TestCase
+    func testVectorNorm(): Unit {
+        var a1 = vector<Float64>([3.0, 4.0])
+        @Assert(approxEqual(a1.norm(), 5.0))
+    }
 
-public func testSort() {
-    var a1 = vector<Int64>([1, 5, 3, 9, 7])
-    var a2 = sorted(a1)
-    assertEqual(a2, vector<Int64>([1, 3, 5, 7, 9]))
-    var a3 = sortedDescending(a1)
-    assertEqual(a3, vector<Int64>([9, 7, 5, 3, 1]))
+    @TestCase
+    func testSort(): Unit {
+        var a1 = vector<Int64>([1, 5, 3, 9, 7])
+        var a2 = sorted(a1)
+        @Assert(a2 == vector<Int64>([1, 3, 5, 7, 9]))
+        var a3 = sortedDescending(a1)
+        @Assert(a3 == vector<Int64>([9, 7, 5, 3, 1]))
 
-    var b1 = vector<Float64>([1.0, 5.0, 3.0, 9.0, 7.0])
-    var b2 = sorted(b1)
-    assertEqual(b2, vector<Float64>([1.0, 3.0, 5.0, 7.0, 9.0]))
-    var b3 = sortedDescending(b1)
-    assertEqual(b3, vector<Float64>([9.0, 7.0, 5.0, 3.0, 1.0]))
-}
+        var b1 = vector<Float64>([1.0, 5.0, 3.0, 9.0, 7.0])
+        var b2 = sorted(b1)
+        @Assert(b2 == vector<Float64>([1.0, 3.0, 5.0, 7.0, 9.0]))
+        var b3 = sortedDescending(b1)
+        @Assert(b3 == vector<Float64>([9.0, 7.0, 5.0, 3.0, 1.0]))
+    }
 
-public func testComplexVector() {
-    let a = vector<Complex64>([
-        Complex64(1.0, 2.0), Complex64(2.0, 1.0)
-    ])
-    let b = vector<Complex64>([
-        Complex64(1.0, 1.0), Complex64(2.0, 2.0)
-    ])
-    assertApproxEqualC(a + b, vector<Complex64>([
-        Complex64(2.0, 3.0), Complex64(4.0, 3.0)
-    ]))
-    assertApproxEqualC(conjugate(a), vector<Complex64>([
-        Complex64(1.0, -2.0), Complex64(2.0, -1.0)
-    ]))
-}
+    @TestCase
+    func testComplexVector(): Unit {
+        let a = vector<Complex64>([
+            Complex64(1.0, 2.0), Complex64(2.0, 1.0)
+        ])
+        let b = vector<Complex64>([
+            Complex64(1.0, 1.0), Complex64(2.0, 2.0)
+        ])
+        @Assert(approxEqualC(a + b, vector<Complex64>([
+            Complex64(2.0, 3.0), Complex64(4.0, 3.0)
+        ])))
+        @Assert(approxEqualC(conjugate(a), vector<Complex64>([
+            Complex64(1.0, -2.0), Complex64(2.0, -1.0)
+        ])))
+    }
 
-public func testComplexMatrix() {
-    let a = matrix<Complex64>([
-        [Complex64(1.0, 2.0), Complex64(2.0, 1.0)],
-        [Complex64(1.0, 1.0), Complex64(2.0, 2.0)]
-    ])
-    let expected_conjugate = matrix<Complex64>([
-        [Complex64(1.0, -2.0), Complex64(2.0, -1.0)],
-        [Complex64(1.0, -1.0), Complex64(2.0, -2.0)]
-    ])
-    let expected_htranspose = matrix<Complex64>([
-        [Complex64(1.0, -2.0), Complex64(1.0, -1.0)],
-        [Complex64(2.0, -1.0), Complex64(2.0, -2.0)]
-    ])
-    assertApproxEqualC(conjugate(a), expected_conjugate)
-    assertApproxEqualC(htranspose(a), expected_htranspose)
-}
-
-public func testTensor() {
-    print("  + testTensor\n")
-
-    testVectorBasic()
-    testMatrixBasic()
-    testTensorBasic()
-    testRangeIndex()
-    testApply()
-    testLinspace()
-    testLogspace()
-    testGeomspace()
-    testMeshgrid()
-    testMeshgrid2()
-    testGradient()
-    testGradient2()
-    testTri()
-    testTril()
-    testTriu()
-    testDotProduct()
-    testVectorNorm()
-    testSort()
-    testComplexVector()
-    testComplexMatrix()
+    @TestCase
+    func testComplexMatrix(): Unit {
+        let a = matrix<Complex64>([
+            [Complex64(1.0, 2.0), Complex64(2.0, 1.0)],
+            [Complex64(1.0, 1.0), Complex64(2.0, 2.0)]
+        ])
+        let expected_conjugate = matrix<Complex64>([
+            [Complex64(1.0, -2.0), Complex64(2.0, -1.0)],
+            [Complex64(1.0, -1.0), Complex64(2.0, -2.0)]
+        ])
+        let expected_htranspose = matrix<Complex64>([
+            [Complex64(1.0, -2.0), Complex64(1.0, -1.0)],
+            [Complex64(2.0, -1.0), Complex64(2.0, -2.0)]
+        ])
+        @Assert(approxEqualC(conjugate(a), expected_conjugate))
+        @Assert(approxEqualC(htranspose(a), expected_htranspose))
+    }
 }

@@ -159,9 +159,6 @@ func runUnitTests() {
     print("* Test special functions\n")
     testSpecial()
 
-    print("* Test tensor\n")
-    testTensor()
-
     print("* Test distributions\n")
     testRandom()
 
