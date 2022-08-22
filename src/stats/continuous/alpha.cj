@@ -83,10 +83,12 @@ public func alphaLogCDF(x: Float64, a: Float64, loc!: Float64 = 0.0, scale!: Flo
     return log(temp)
 }
 
-
-public func testAlpha() {
-    print("    - testAlpha\n")
-    assertApproxEqual(alphaLogPDF(1.0, 2.0),    -1.3959256238757092,    atol:1e-13)
-    assertApproxEqual(alphaPDF(1.0, 2.0),       0.24760374232796756,    atol:1e-13)
-    assertApproxEqual(alphaCDF(1.0, 2.0),       0.8609310408460744,     atol:1e-13)
+@Test
+public class TestAlpha {
+    @TestCase
+    func testAlpha(): Unit {
+        @Assert(approxEqual(alphaLogPDF(1.0, 2.0), -1.3959256238757092,  atol:1e-13))
+        @Assert(approxEqual(alphaPDF(1.0, 2.0),     0.24760374232796756, atol:1e-13))
+        @Assert(approxEqual(alphaCDF(1.0, 2.0),     0.8609310408460744,  atol:1e-13))
+    }
 }

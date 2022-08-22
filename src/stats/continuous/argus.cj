@@ -115,12 +115,13 @@ public func argusLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
 }
 
 
-
-
-public func testArgus() {
-    print("    - testArgus\n")
-    assertApproxEqual(argusPDF(0.2, 1.0),                             0.4867897904846194,    atol:1e-13)
-    assertApproxEqual(argusCDF(0.2, 1.0),                             0.04869236463755611,   atol:1e-13)
-    assertApproxEqual(argusLogCDF(0.2, 1.0),                          -3.022233044808508,    atol:1e-13)
-    assertApproxEqual(argusLogPDF(1.2, 1.0, loc: 1.0, scale: 2.0),    -2.105831422585523,    atol:1e-13)
+@Test
+public class TestArgus {
+    @TestCase
+    func testArgus(): Unit {
+        @Assert(approxEqual(argusPDF(0.2, 1.0),                           0.4867897904846194,  atol:1e-13))
+        @Assert(approxEqual(argusCDF(0.2, 1.0),                           0.04869236463755611, atol:1e-13))
+        @Assert(approxEqual(argusLogCDF(0.2, 1.0),                       -3.022233044808508,   atol:1e-13))
+        @Assert(approxEqual(argusLogPDF(1.2, 1.0, loc: 1.0, scale: 2.0), -2.105831422585523,   atol:1e-13))
+    }
 }

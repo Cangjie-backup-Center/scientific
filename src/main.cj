@@ -20,9 +20,6 @@ import stats.continuous.testRayleigh
 import stats.continuous.testLognorm
 import stats.continuous.testT
 import stats.continuous.testF
-import stats.continuous.testAlpha
-import stats.continuous.testAnglit
-import stats.continuous.testArgus
 import stats.continuous.testBetaprime
 import stats.continuous.testBradford
 import stats.continuous.testBurr
@@ -182,9 +179,6 @@ func runUnitTests() {
     testRayleigh()
     testT()
     testF()
-    testAlpha()
-    testAnglit()
-    testArgus()
     testBetaprime()
     testBradford()
     testBurr()

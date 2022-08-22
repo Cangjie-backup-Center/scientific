@@ -98,15 +98,13 @@ public func anglitStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     return sqrt(anglitVar(loc: loc, scale: scale))
 }
 
-public func testAnglit() {
-    print("    - testAnglit\n")
-    assertApproxEqual(anglitLogPDF(1.0, loc: 2.0, scale: 3.0),    -1.3395542196347185,   atol:1e-13)
-    assertApproxEqual(anglitLogCDF(1.0, loc: 2.0, scale: 3.0),    -1.656450390681924,    atol:1e-13)
-    assertApproxEqual(anglitMean(loc: 2.0, scale: 3.0),           2.0,                   atol:1e-13)
-    assertApproxEqual(anglitVar(loc: 2.0, scale: 3.0),            1.0516524756127639,    atol:1e-13)
+@Test
+public class TestAnglit {
+    @TestCase
+    func testAnglit(): Unit {
+        @Assert(approxEqual(anglitLogPDF(1.0, loc: 2.0, scale: 3.0), -1.3395542196347185, atol:1e-13))
+        @Assert(approxEqual(anglitLogCDF(1.0, loc: 2.0, scale: 3.0), -1.656450390681924,  atol:1e-13))
+        @Assert(approxEqual(anglitMean(loc: 2.0, scale: 3.0),         2.0,                atol:1e-13))
+        @Assert(approxEqual(anglitVar(loc: 2.0, scale: 3.0),          1.0516524756127639, atol:1e-13))
+    }
 }
-
-
-
-
-
