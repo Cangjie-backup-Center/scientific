@@ -83,6 +83,9 @@ add_library(cjmat SHARED
 
     PlotTypes/Images/imagewrapper.cpp
     PlotTypes/Images/imagewrapper.h
+
+    PlotTypes/graph/graphwrapper.cpp
+    PlotTypes/graph/graphwrapper.h
 )
 
 target_link_libraries(cjmat PUBLIC matplot)

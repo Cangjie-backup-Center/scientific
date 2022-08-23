@@ -1,5 +1,5 @@
-#ifndef _CONTOUR_WRAPPER_H
-#define _CONTOUR_WRAPPER_H
+#ifndef _IMAGE_WRAPPER_H
+#define _IMAGE_WRAPPER_H
 
 typedef unsigned long size_t;
 
