@@ -25,6 +25,11 @@ foreign func c_imread(filename: CString): ImageInfo
 foreign func c_imshow(data: CPointer<UInt8>, nchannel: Int64, row: Int64, col: Int64): Unit
 foreign func c_imshow_gray(data: CPointer<UInt8>, row: Int64, col: Int64): Unit
 foreign func c_imshow_file(filename: CString): Unit
+foreign func c_image(C: CPointer<Float64>, row: Int64, col: Int64): Unit
+foreign func c_image_v(C: CPointer<Float64>, row: Int64, col: Int64, scaled_colorbar: Bool): Unit
+foreign func c_image_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Float64>, row: Int64, col: Int64): Unit
+foreign func c_imagesc(C: CPointer<Float64>, row: Int64, col: Int64): Unit
+foreign func c_imagesc_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Float64>, row: Int64, col: Int64): Unit
 
 public func imread(filename: String): Tensor<UInt8> {
     let info: ImageInfo = unsafe { c_imread(CString(filename)) }
@@ -46,6 +51,26 @@ public func imshow(img: Matrix<UInt8>): Unit {
 
 public func imshow(filename: String): Unit {
     unsafe { c_imshow_file(CString(filename)) }
+}
+
+public func image(C: Matrix<Float64>) {
+    unsafe { c_image(C.ptr, C.getRows(), C.getCols()) }
+}
+
+public func image(C: Matrix<Float64>, scaled_colorbar: Bool) {
+    unsafe { c_image_v(C.ptr, C.getRows(), C.getCols(), scaled_colorbar) }
+}
+
+public func image(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: Matrix<Float64>) {
+    unsafe { c_image_range(x_min, x_max, y_min, y_max, C.ptr, C.getRows(), C.getCols()) }
+}
+
+public func imagesc(C: Matrix<Float64>) {
+    unsafe { c_imagesc(C.ptr, C.getRows(), C.getCols()) }
+}
+
+public func imagesc(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: Matrix<Float64>) {
+    unsafe { c_imagesc_range(x_min, x_max, y_min, y_max, C.ptr, C.getRows(), C.getCols()) }
 }
 
 public func testImageShow1() {
@@ -99,4 +124,67 @@ public func testImageShow() {
     testImageShow2()
     testImageShow3()
     testImageShow4()
+}
+
+public func testImageMatrix1() {
+    let C = matrix<Float64>(
+        [[0.0, 2.0, 4.0, 6.0],
+         [8.0, 10.0, 12.0, 14.0],
+         [16.0, 18.0, 20.0, 22.0]])
+    image(C)
+    colorbar()
+    save("./tests/imgs/imagematrix/imagematrix1.png", "png")
+    clear()
+}
+
+public func testImageMatrix2() {
+    let C = matrix<Float64>(
+        [[0.0, 2.0, 4.0, 6.0],
+         [8.0, 10.0, 12.0, 14.0],
+         [16.0, 18.0, 20.0, 22.0]])
+    image(C, true)
+    colorbar()
+    save("./tests/imgs/imagematrix/imagematrix2.png", "png")
+    clear()
+}
+
+public func testImageMatrix3() {
+    let C = matrix<Float64>(
+        [[0.0, 2.0, 4.0, 6.0],
+         [8.0, 10.0, 12.0, 14.0],
+         [16.0, 18.0, 20.0, 22.0]])
+    image(5.0, 8.0, 3.0, 6.0, C)
+    colorbar()
+    save("./tests/imgs/imagematrix/imagematrix3.png", "png")
+    clear()
+}
+
+public func testImagesc1() {
+    let C = matrix<Float64>(
+        [[0.0, 2.0, 4.0, 6.0],
+         [8.0, 10.0, 12.0, 14.0],
+         [16.0, 18.0, 20.0, 22.0]])
+    imagesc(C)
+    colorbar()
+    save("./tests/imgs/imagesc/imagesc1.png", "png")
+    clear()
+}
+
+public func testImagesc2() {
+    let C = matrix<Float64>(
+        [[0.0, 2.0, 4.0, 6.0],
+         [8.0, 10.0, 12.0, 14.0],
+         [16.0, 18.0, 20.0, 22.0]])
+    imagesc(5.0, 8.0, 3.0, 6.0, C)
+    colorbar()
+    save("./tests/imgs/imagesc/imagesc2.png", "png")
+    clear()
+}
+
+public func testImageMatrix() {
+    testImageMatrix1()
+    testImageMatrix2()
+    testImageMatrix3()
+    testImagesc1()
+    testImagesc2()
 }

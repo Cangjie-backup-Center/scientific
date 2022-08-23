@@ -69,6 +69,31 @@ void c_imshow_file(char* filename) {
     imshow(string(filename));
 }
 
+void c_image(double* C, size_t row, size_t col) {
+    auto vec_c = p_tensor_to_vec(C, row, col);
+    image(vec_c);
+}
+
+void c_image_v(double* C, size_t row, size_t col, bool scaled_colorbar) {
+    auto vec_c = p_tensor_to_vec(C, row, col);
+    image(vec_c, scaled_colorbar);
+}
+
+void c_image_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col) {
+    auto vec_c = p_tensor_to_vec(C, row, col);
+    image(x_begin, x_end, y_begin, y_end, vec_c);
+}
+
+void c_imagesc(double* C, size_t row, size_t col) {
+    auto vec_c = p_tensor_to_vec(C, row, col);
+    imagesc(vec_c);
+}
+
+void c_imagesc_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col) {
+    auto vec_c = p_tensor_to_vec(C, row, col);
+    image(x_begin, x_end, y_begin, y_end, vec_c);
+}
+
 #ifdef __cplusplus
 };
 #endif

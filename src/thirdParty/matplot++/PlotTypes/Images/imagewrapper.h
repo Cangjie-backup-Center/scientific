@@ -22,6 +22,15 @@ void c_imshow_gray(unsigned char* data, size_t row, size_t col);
 
 void c_imshow_file(char* filename);
 
+void c_image(double* C, size_t row, size_t col);
+
+void c_image_v(double* C, size_t row, size_t col, bool scaled_colorbar);
+
+void c_image_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col);
+
+void c_imagesc(double* C, size_t row, size_t col);
+
+void c_imagesc_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col);
 #ifdef __cplusplus
 }
 #endif
