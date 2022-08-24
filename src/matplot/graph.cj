@@ -7,12 +7,20 @@ import linear.Vector
 import linear.Matrix
 
 foreign func c_graph(edges: CPointer<Int64>, row: Int64, col: Int64): Unit
+foreign func c_digraph(edges: CPointer<Int64>, row: Int64, col: Int64): Unit
 
 public func graph(edges: Matrix<Int64>) {
     if (edges.getCols() != 2) {
         throw IllegalArgumentException("graph: input must be a matrix with 2 columns.")
     }
     unsafe { c_graph(edges.ptr, edges.getRows(), edges.getCols()) }
+}
+
+public func digraph(edges: Matrix<Int64>) {
+    if (edges.getCols() != 2) {
+        throw IllegalArgumentException("graph: input must be a matrix with 2 columns.")
+    }
+    unsafe { c_digraph(edges.ptr, edges.getRows(), edges.getCols()) }
 }
 
 public func testGraph1() {
