@@ -7,8 +7,13 @@ from encoding import json.*
 import special.testSpecial
 import stats.normal.testNormal
 import stats.normal.testTruncNormal
+import stats.discrete.testBernoulli
+import stats.discrete.testBetabinom
+import stats.discrete.testBoltzmann
+import stats.discrete.testDlaplace
 import stats.discrete.testBinom
 import stats.discrete.testGeom
+import stats.discrete.testHypergeom
 import stats.discrete.testPoisson
 import stats.continuous.testChisq
 import stats.continuous.testGamma
@@ -274,12 +279,18 @@ func runUnitTests() {
     testWald()
     testWrapcauchy()
     testUniform()
-/*
-    print("  + Test discrete distributions\n")
-    testBinom()
-    testGeom()
-    testPoisson()
 
+    print("  + Test discrete distributions\n")
+    testBernoulli()
+    testBetabinom()
+    testBinom()
+    testBoltzmann()
+    testDlaplace()
+    testGeom()
+    testHypergeom()
+    testPoisson()
+    
+/*
     print("* Test summary statistics\n")
     testSummaryBasic()
     testSummaryOrder()
