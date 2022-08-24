@@ -6,9 +6,6 @@ from std import collection.*
 import matplot.*
 import linear.*
 
-let MIN_FACTOR: Float64 = 0.2
-let MAX_FACTOR: Float64 = 10.0
-let SAFETY: Float64 = 0.9
 
 public func fun1(x: Float64, y: Array<Float64>, j: Int64): Float64 {
     if (j == 1) {
