@@ -1,5 +1,7 @@
 package numbers
 
+from std import unittest.*
+from std import unittest.testmacro.*
 
 foreign func c_writeComplex64(ptr: Int64, real: Float64, imag: Float64): Unit
 foreign func c_getComplex64Real(ptr: Int64): Float64
@@ -181,31 +183,32 @@ extend Complex32 <: ToString {
     }
 }
 
-public func testComplex64() {
-    let x = Complex64(2.0, 1.0)
-    assertApproxEqual(x.normsq(), 5.0, atol:1e-10)
-    assertApproxEqual(x.norm(), 2.23606797749979, atol:1e-10)
 
-    let y = Complex64(1.0, 1.0)
-    assertApproxEqualC(x + y, Complex64(3.0, 2.0), atol:1e-10)
-    assertApproxEqualC(x - y, Complex64(1.0, 0.0), atol:1e-10)
-    assertApproxEqualC(x * y, Complex64(1.0, 3.0), atol:1e-10)
-    assertApproxEqualC(x.conjugate(), Complex64(2.0, -1.0), atol:1e-10)
-}
+@Test
+public class TestComplex {
+    @TestCase
+    func testComplex64(): Unit {
+        let x = Complex64(2.0, 1.0)
+        @Assert(approxEqual(x.normsq(), 5.0, atol:1e-10))
+        @Assert(approxEqual(x.norm(), 2.23606797749979, atol:1e-10))
 
-public func testComplex32() {
-    let x = Complex32(2.0, 1.0)
-    assertApproxEqual(x.normsq(), Float32(5.0), atol:1e-5)
-    assertApproxEqual(x.norm(), Float32(2.236068), atol:1e-5)
+        let y = Complex64(1.0, 1.0)
+        @Assert(approxEqualC(x + y, Complex64(3.0, 2.0), atol:1e-10))
+        @Assert(approxEqualC(x - y, Complex64(1.0, 0.0), atol:1e-10))
+        @Assert(approxEqualC(x * y, Complex64(1.0, 3.0), atol:1e-10))
+        @Assert(approxEqualC(x.conjugate(), Complex64(2.0, -1.0), atol:1e-10))
+    }
 
-    let y = Complex32(1.0, 1.0)
-    assertApproxEqualC(x + y, Complex32(3.0, 2.0), atol:1e-5)
-    assertApproxEqualC(x - y, Complex32(1.0, 0.0), atol:1e-5)
-    assertApproxEqualC(x * y, Complex32(1.0, 3.0), atol:1e-5)
-    assertApproxEqualC(x.conjugate(), Complex32(2.0, -1.0), atol:1e-5)
-}
+    @TestCase
+    func testComplex32(): Unit {
+        let x = Complex32(2.0, 1.0)
+        @Assert(approxEqual(x.normsq(), Float32(5.0), atol:1e-5))
+        @Assert(approxEqual(x.norm(), Float32(2.236068), atol:1e-5))
 
-public func testComplex() {
-    testComplex64()
-    testComplex32()
+        let y = Complex32(1.0, 1.0)
+        @Assert(approxEqualC(x + y, Complex32(3.0, 2.0), atol:1e-5))
+        @Assert(approxEqualC(x - y, Complex32(1.0, 0.0), atol:1e-5))
+        @Assert(approxEqualC(x * y, Complex32(1.0, 3.0), atol:1e-5))
+        @Assert(approxEqualC(x.conjugate(), Complex32(2.0, -1.0), atol:1e-5))
+    }
 }

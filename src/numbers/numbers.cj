@@ -6,6 +6,9 @@ from std import math.log as mlog
 from std import math.log2 as mlog2
 from std import math.log10 as mlog10
 from std import math.exp as mexp
+from std import unittest.*
+from std import unittest.testmacro.*
+
 import utils.AssertionException
 import utils.assertEqual
 
@@ -426,8 +429,9 @@ public func assertApproxEqual<T>(a: T, b: T, atol!:Float64 = 1e-7): Unit where T
     }
 }
 
+
 /* Test function */
-public func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
+func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
     var res = T.fromInt(0)
     for (val in a) {
         res = res + power(val, T.fromFloat(0.5))
@@ -435,13 +439,15 @@ public func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
     return res
 }
 
-public func testNumbers() {
-  print("  + testNumbers\n")
-
-  let a1 = Array<Int32>([1, 2, 3, 4])
-  let a2 = Array<Int64>([1, 2, 3, 4])
-  let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])
-  let a4 = Array<Float64>([1.0, 2.0, 3.0, 4.0])
-  assertApproxEqual(sqrtsum(a3), Float32(6.14626), atol:1e-5)
-  assertApproxEqual(sqrtsum(a4), Float64(6.14626), atol:1e-5)
+@Test
+public class TestNumbers {
+    @TestCase
+    func testNumbers(): Unit {
+        let a1 = Array<Int32>([1, 2, 3, 4])
+        let a2 = Array<Int64>([1, 2, 3, 4])
+        let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])
+        let a4 = Array<Float64>([1.0, 2.0, 3.0, 4.0])
+        @Assert(approxEqual(sqrtsum(a3), Float32(6.14626), atol:1e-5))
+        @Assert(approxEqual(sqrtsum(a4), Float64(6.14626), atol:1e-5))
+    }    
 }

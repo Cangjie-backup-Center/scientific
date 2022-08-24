@@ -4,7 +4,6 @@ from std import argopt.*
 from std import convert.*
 from encoding import json.*
 
-import special.testSpecial
 import stats.normal.testNormal
 import stats.normal.testTruncNormal
 import stats.discrete.testBernoulli
@@ -112,13 +111,10 @@ import stats.stattest.testRanktest
 import stats.stattest.testTTest
 import stats.random.*
 import stats.continuous.betaCDF
-import numbers.testNumbers
-import numbers.testComplex
 import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
 import linear.*
 import linear.benchmarks.*
-import fft.testFFT
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
@@ -182,13 +178,6 @@ import stats.mcmc.mala.testMalaLinear
 */
 
 func runUnitTests() {
-    print("* Test foundations\n")
-    testNumbers()
-    testComplex()
-
-    print("* Test special functions\n")
-    testSpecial()
-
     print("* Test distributions\n")
     testRandom()
 
@@ -360,8 +349,6 @@ func runUnitTests() {
     testDgees()
     testSchur()
     testMatrixFunctions()
-    print("* Test FFT\n")
-    testFFT()
 
     print("* Test plotting functions\n")
     // testPlot()

@@ -1,8 +1,10 @@
 package special
 
 from std import math.*
+from std import unittest.*
+from std import unittest.testmacro.*
 
-import numbers.assertApproxEqual
+import numbers.approxEqual
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func rjbesl(x: Float64, alpha: Float64, nb: IntNative, b: CPointer<Float64>,
@@ -32,28 +34,33 @@ public func besselJ(x: Float64, n: Int64): Float64 {
     return b
 }
 
-public func testSpecial() {
-    /* n = 0 */
-    assertApproxEqual(besselJ(0.0, 0), 1.000000, atol:1e-6)
-    assertApproxEqual(besselJ(1.0, 0), 0.765198, atol:1e-6)
-    assertApproxEqual(besselJ(2.0, 0), 0.223891, atol:1e-6)
-    assertApproxEqual(besselJ(3.0, 0), -0.260052, atol:1e-6)
 
-    /* n = 1 */
-    assertApproxEqual(besselJ(0.0, 1), 0.000000, atol:1e-6)
-    assertApproxEqual(besselJ(1.0, 1), 0.440051, atol:1e-6)
-    assertApproxEqual(besselJ(2.0, 1), 0.576725, atol:1e-6)
-    assertApproxEqual(besselJ(3.0, 1), 0.339059, atol:1e-6)
+@Test
+public class TestSpecial {
+    @TestCase
+    func testBesselJ(): Unit {
+        /* n = 0 */
+        @Assert(approxEqual(besselJ(0.0, 0), 1.000000, atol:1e-6))
+        @Assert(approxEqual(besselJ(1.0, 0), 0.765198, atol:1e-6))
+        @Assert(approxEqual(besselJ(2.0, 0), 0.223891, atol:1e-6))
+        @Assert(approxEqual(besselJ(3.0, 0), -0.260052, atol:1e-6))
 
-    /* n = 2 */
-    assertApproxEqual(besselJ(0.0, 2), 0.000000, atol:1e-6)
-    assertApproxEqual(besselJ(1.0, 2), 0.114903, atol:1e-6)
-    assertApproxEqual(besselJ(2.0, 2), 0.352834, atol:1e-6)
-    assertApproxEqual(besselJ(3.0, 2), 0.486091, atol:1e-6)
+        /* n = 1 */
+        @Assert(approxEqual(besselJ(0.0, 1), 0.000000, atol:1e-6))
+        @Assert(approxEqual(besselJ(1.0, 1), 0.440051, atol:1e-6))
+        @Assert(approxEqual(besselJ(2.0, 1), 0.576725, atol:1e-6))
+        @Assert(approxEqual(besselJ(3.0, 1), 0.339059, atol:1e-6))
 
-    /* n = 3 */
-    assertApproxEqual(besselJ(0.0, 3), 0.000000, atol:1e-6)
-    assertApproxEqual(besselJ(1.0, 3), 0.019563, atol:1e-6)
-    assertApproxEqual(besselJ(2.0, 3), 0.128943, atol:1e-6)
-    assertApproxEqual(besselJ(3.0, 3), 0.309063, atol:1e-6)
+        /* n = 2 */
+        @Assert(approxEqual(besselJ(0.0, 2), 0.000000, atol:1e-6))
+        @Assert(approxEqual(besselJ(1.0, 2), 0.114903, atol:1e-6))
+        @Assert(approxEqual(besselJ(2.0, 2), 0.352834, atol:1e-6))
+        @Assert(approxEqual(besselJ(3.0, 2), 0.486091, atol:1e-6))
+
+        /* n = 3 */
+        @Assert(approxEqual(besselJ(0.0, 3), 0.000000, atol:1e-6))
+        @Assert(approxEqual(besselJ(1.0, 3), 0.019563, atol:1e-6))
+        @Assert(approxEqual(besselJ(2.0, 3), 0.128943, atol:1e-6))
+        @Assert(approxEqual(besselJ(3.0, 3), 0.309063, atol:1e-6))
+    }
 }
