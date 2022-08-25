@@ -1,0 +1,2 @@
+Pearson type III distribution
+=============================

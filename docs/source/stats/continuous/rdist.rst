@@ -1,0 +1,2 @@
+R (symmetric beta) distribution
+===============================

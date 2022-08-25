@@ -26,7 +26,7 @@ Other functions are from ``scipy.stat``.
 
 **Total**: 86/222 (target: 130 by September)
 
-Continuous distributions (45/102)
+Continuous distributions (89/103)
 *********************************
 
 ====================== ===============================
@@ -73,13 +73,68 @@ gilbrat                :doc:`continuous/gilbrat`
 gompertz               :doc:`continuous/gompertz`
 gumbel_r               :doc:`continuous/gumbel_r`
 gumbel_l               :doc:`continuous/gumbel_l`
+halfcauchy             :doc:`continuous/halfcauchy`
+halflogistic           :doc:`continuous/halflogistic`
+halfnorm               :doc:`continuous/halfnorm`
+halfgennorm            :doc:`continuous/halfgennorm`
+hypsecant              :doc:`continuous/hypsecant`
+invgamma               :doc:`continuous/invgamma`
+invgauss               :doc:`continuous/invgauss`
+invweibull             :doc:`continuous/invweibull`
+johnsonsb              :doc:`continuous/johnsonsb`
+johnsonsu              :doc:`continuous/johnsonsu`
+kappa4                 :doc:`continuous/kappa4`
+kappa3                 :doc:`continuous/kappa3`
+ksone
+kstwo
+kstwobign
 laplace                :doc:`continuous/laplace`
+laplace_asymmetric     :doc:`continuous/laplace_asymmetric`
+levy                   :doc:`continuous/levy`
+levy_l                 :doc:`continuous/levy_l`
+levy_stable
+logistic               :doc:`continuous/logistic`
+loggamma               :doc:`continuous/loggamma`
+loglaplace             :doc:`continuous/loglaplace`
 lognorm                :doc:`continuous/lognormal`
+loguniform             :doc:`continuous/loguniform`
+lomax                  :doc:`continuous/lomax`
+maxwell                :doc:`continuous/maxwell`
+mielke                 :doc:`continuous/mielke`
+moyal                  :doc:`continuous/moyal`
+nakagami               :doc:`continuous/nakagami`
+ncx2
+ncf
+nct
 norm                   :doc:`normal`
+norminvgauss           :doc:`continuous/norminvgauss`
+pareto                 :doc:`continuous/pareto`
+pearson3               :doc:`continuous/pearson3`
+powerlaw               :doc:`continuous/powerlaw`
+powerlognorm           :doc:`continuous/powerlognorm`
+powernorm              :doc:`continuous/powernorm`
+rdist                  :doc:`continuous/rdist`
 rayleigh               :doc:`continuous/rayleigh`
+rice
+recipinvgauss          :doc:`continuous/recipinvgauss`
+semicircular           :doc:`continuous/semicircular`
+skewcauchy             :doc:`continuous/skewcauchy`
+skewnorm
+studentized_range
 t                      :doc:`continuous/t`
+trapezoid              :doc:`continuous/trapezoid`
+triang                 :doc:`continuous/triang`
+truncexpon             :doc:`continuous/truncexpon`
 truncnorm              :doc:`normal`
+truncweibull_min       :doc:`continuous/truncweibull_min`
+tukeylambda
 uniform                :doc:`continuous/uniform`
+vonmises               :doc:`continuous/vonmises`
+vonmises_line          :doc:`continuous/vonmises_line`
+wald                   :doc:`continuous/wald`
+weibull_min            :doc:`continuous/weibull_min`
+weibull_max            :doc:`continuous/weibull_max`
+wrapcauchy             :doc:`continuous/wrapcauchy`
 ====================== ===============================
 
 Multivariate distributions (6/12)

@@ -43,8 +43,52 @@ Continuous distributions
    gompertz
    gumbel_l
    gumbel_r
+   halfcauchy
+   halfgennorm
+   halflogistic
+   halfnorm
+   hypsecant
+   invgamma
+   invgauss
+   invweibull
+   johnsonsb
+   johnsonsu
+   kappa3
+   kappa4
    laplace
+   laplace_asymmetric
+   levy
+   levy_l
+   loggamma
+   logistic
+   loglaplace
    lognormal
+   loguniform
+   lomax
+   maxwell
+   mielke
+   moyal
+   nakagami
+   norminvgauss
+   pareto
+   pearson3
+   powerlaw
+   powerlognorm
+   powernorm
    rayleigh
+   rdist
+   recipinvgauss
+   semicircular
+   skewcauchy
    t
+   trapezoid
+   triang
+   truncexpon
+   truncweibull_min
    uniform
+   vonmises
+   vonmises_line
+   wald
+   weibull_max
+   weibull_min
+   wrapcauchy

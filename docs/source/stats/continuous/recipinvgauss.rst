@@ -1,0 +1,2 @@
+Reciprocal inverse Gaussian distribution
+========================================

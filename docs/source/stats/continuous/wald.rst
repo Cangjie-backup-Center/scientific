@@ -1,0 +1,2 @@
+Wald distribution
+=================

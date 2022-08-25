@@ -1,0 +1,2 @@
+Inverted Weibull distribution
+=============================

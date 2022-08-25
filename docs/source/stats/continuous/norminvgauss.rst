@@ -1,0 +1,2 @@
+Normal inverse Gaussian distribution
+====================================

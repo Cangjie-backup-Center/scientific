@@ -1,0 +1,2 @@
+Inverted Gamma distribution
+===========================

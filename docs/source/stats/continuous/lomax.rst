@@ -1,0 +1,2 @@
+Lomax distribution
+==================

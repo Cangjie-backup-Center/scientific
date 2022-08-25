@@ -1,0 +1,2 @@
+Hyperbolic secant distribution
+==============================
