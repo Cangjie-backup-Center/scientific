@@ -9,10 +9,9 @@ from std import math.*
  * Log of Probability density function
  */
 public func semicircularLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale   
 
-    if(y < -1.0 || y > 1.0) {
+    if (y < -1.0 || y > 1.0) {
         throw IllegalArgumentException("semicircularLogPDF: input value out of bound.")
     }
 
@@ -24,10 +23,9 @@ public func semicircularLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 
  * Probability density function
  */
 public func semicircularPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < -1.0 || y > 1.0) {
+    if (y < -1.0 || y > 1.0) {
         throw IllegalArgumentException("semicircularPDF: input value out of bound.")
     }
 
@@ -40,10 +38,9 @@ public func semicircularPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1
  * Cumulative probability density function
  */
 public func semicircularCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < -1.0 || y > 1.0) {
+    if (y < -1.0 || y > 1.0) {
         throw IllegalArgumentException("semicircularCDF: input value out of bound.")
     }
 
@@ -56,16 +53,14 @@ public func semicircularCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1
  * Cumulative probability density function
  */
 public func semicircularLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < -1.0 || y > 1.0) {
+    if (y < -1.0 || y > 1.0) {
         throw IllegalArgumentException("semicircularLogCDF: input value out of bound.")
     }
 
     let temp = semicircularCDF(x, loc: loc, scale: scale)
-
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("semicircularLogCDF: return-value too small.")
     }
 
@@ -77,8 +72,7 @@ public func semicircularLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 
  * PPF
  */
 public func semicircularPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("semicircularPPF: quantile out of bound.")
     }
 
@@ -106,10 +100,9 @@ public func semicircularVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64
  * compute the std
  */
 public func semicircularStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let temp = halfnormVar(loc: loc, scale: scale)
 
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("semicircularStd: return-value too small.")
     }
 
@@ -117,10 +110,12 @@ public func semicircularStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64
 }
 
 
-
-public func testSemicircular() {
-    print("    - testSemicircular\n")
-    assertApproxEqual(semicircularLogPDF(2.0, loc: 2.0, scale: 1.0),    -0.4515827052894548,   atol:1e-13)
-    assertApproxEqual(semicircularLogCDF(2.0, loc: 2.0, scale: 1.0),    -0.6931471805599453,   atol:1e-13)
-    assertApproxEqual(semicircularPPF(0.7, loc: 2.0, scale: 1.0),       2.3196915097905038,    atol:1e-6)
+@Test
+public class TestSemicircular {
+    @TestCase
+    func testSemicircular(): Unit {
+        @Assert(approxEqual(semicircularLogPDF(2.0, loc: 2.0, scale: 1.0), -0.4515827052894548, atol:1e-13))
+        @Assert(approxEqual(semicircularLogCDF(2.0, loc: 2.0, scale: 1.0), -0.6931471805599453, atol:1e-13))
+        @Assert(approxEqual(semicircularPPF(0.7, loc: 2.0, scale: 1.0),     2.3196915097905038, atol:1e-6))
+    }
 }

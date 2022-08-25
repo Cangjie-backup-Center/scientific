@@ -8,9 +8,8 @@ from std import math.*
  * Log of Probability density function
  */
 public func truncexponLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(y < 0.0 || y > k) {
+    if (y < 0.0 || y > k) {
         throw IllegalArgumentException("truncexponLogPDF: input value out of bound.")
     }
 
@@ -22,9 +21,8 @@ public func truncexponLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!
  * Probability density function
  */
 public func truncexponPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(y < 0.0 || y > k) {
+    if (y < 0.0 || y > k) {
         throw IllegalArgumentException("truncexponPDF: input value out of bound.")
     }
 
@@ -35,9 +33,8 @@ public func truncexponPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
  * Cumulative probability density function
  */
 public func truncexponCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(y < 0.0 || y > k) {
+    if (y < 0.0 || y > k) {
         throw IllegalArgumentException("truncexponPDF: input value out of bound.")
     }
 
@@ -49,20 +46,17 @@ public func truncexponCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
  * Log of Cumulative probability density function
  */
 public func truncexponLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(y < 0.0 || y > k) {
+    if (y < 0.0 || y > k) {
         throw IllegalArgumentException("truncexponLogCDF: input value out of bound.")
     }
 
     let temp = truncexponCDF(x, k, loc:loc, scale: scale)
-
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("truncexponLogCDF: return-value too small.")
     }
 
     return log(temp)
-
 }
 
 
@@ -70,8 +64,7 @@ public func truncexponLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!
  * PPF
  */
 public func truncexponPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
- 
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("truncexponPPF: quantile out of bound.")
     }
 
@@ -79,12 +72,12 @@ public func truncexponPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
     return res * scale + loc
 }
 
-
-
-
-public func testTruncexpon() {
-    print("    - testTruncexpon\n")
-    assertApproxEqual(truncexponLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -1.0477337226910861,        atol:1e-13)
-    assertApproxEqual(truncexponLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -0.7873386716983295,        atol:1e-13)  
-    assertApproxEqual(truncexponPPF(0.2, 2.0, loc: 1.0, scale: 2.0),         1.3797390060575163,         atol:1e-6)  
+@Test
+public class TestTruncExpon {
+    @TestCase
+    func testTruncexpon(): Unit {
+        @Assert(approxEqual(truncexponLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0), -1.0477337226910861, atol:1e-13))
+        @Assert(approxEqual(truncexponLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0), -0.7873386716983295, atol:1e-13))
+        @Assert(approxEqual(truncexponPPF(0.2, 2.0, loc: 1.0, scale: 2.0),     1.3797390060575163, atol:1e-6))
+    }
 }

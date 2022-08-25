@@ -9,10 +9,9 @@ from std import math.*
  * Log of Probability density function
  */
 public func rayleighLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+    let y = (x - loc) / scale
 
-    let y = (x - loc) / scale   
-
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("rayleighLogPDF: input value out of bound.")
     }
 
@@ -24,10 +23,9 @@ public func rayleighLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.
  * Probability density function
  */
 public func rayleighPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("rayleighPDF: input value out of bound.")
     }
 
@@ -40,10 +38,9 @@ public func rayleighPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
  * Cumulative probability density function
  */
 public func rayleighCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("rayleighCDF: input value out of bound.")
     }
 
@@ -56,16 +53,14 @@ public func rayleighCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
  * Cumulative probability density function
  */
 public func rayleighLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("rayleighLogCDF: input value out of bound.")
     }
 
     let temp = rayleighCDF(x, loc: loc, scale: scale)
-
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("rayleighLogCDF: return-value too small.")
     }
 
@@ -77,8 +72,7 @@ public func rayleighLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.
  * PPF
  */
 public func rayleighPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("rayleighPPF: quantile out of bound.")
     }
 
@@ -108,10 +102,9 @@ public func rayleighVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the std
  */
 public func rayleighStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let temp = halfnormVar(loc: loc, scale: scale)
 
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("rayleighStd: return-value too small.")
     }
 
@@ -123,15 +116,16 @@ public func rayleighStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * sample
  */
 public func rayleighSample(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let res = chiSample(2.0)
     return res* scale + loc
 }
 
-
-public func testRayleigh() {
-    print("    - testRayleigh\n")
-    assertApproxEqual(rayleighLogPDF(3.0, loc: 2.0, scale: 1.0),    -0.5,                  atol:1e-13)
-    assertApproxEqual(rayleighLogCDF(3.0, loc: 2.0, scale: 1.0),    -0.9327521295671886,   atol:1e-13)
-    assertApproxEqual(rayleighPPF(0.7, loc: 2.0, scale: 1.0),       3.551755653655521,     atol:1e-13)
+@Test
+public class TestRayleigh {
+    @TestCase
+    func testRayleigh(): Unit {
+        @Assert(approxEqual(rayleighLogPDF(3.0, loc: 2.0, scale: 1.0), -0.5,                atol:1e-13))
+        @Assert(approxEqual(rayleighLogCDF(3.0, loc: 2.0, scale: 1.0), -0.9327521295671886, atol:1e-13))
+        @Assert(approxEqual(rayleighPPF(0.7, loc: 2.0, scale: 1.0),     3.551755653655521,  atol:1e-13))
+    }
 }

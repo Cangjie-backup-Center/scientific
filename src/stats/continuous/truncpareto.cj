@@ -7,23 +7,22 @@ from std import math.*
 import stats.normal.normalPDF
 import stats.normal.normalCDF
 import stats.normal.normalPPF
+
 /*
  * Log of Probability density function
  */
-
 public func truncparetoLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
     var paramCheck = true
-    if(0.0 < a && 1.0 < c) {
+    if (0.0 < a && 1.0 < c) {
         paramCheck = false
     }
-    if(paramCheck) {
+    if (paramCheck) {
         throw IllegalArgumentException("truncparetoLogPDF: shape parameter out of bound.")
     }
 
     let temp = truncparetoPDF(x, a, c, loc:loc, scale: scale)
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("truncparetoLogPDF: return-value too small.")
     }
 
@@ -34,13 +33,12 @@ public func truncparetoLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 
  * Probability density function
  */
 public func truncparetoPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
     var paramCheck = true
-    if(0.0 < a && 1.0 < c) {
+    if (0.0 < a && 1.0 < c) {
         paramCheck = false
     }
-    if(paramCheck) {
+    if (paramCheck) {
         throw IllegalArgumentException("truncparetoPDF: shape parameter out of bound.")
     }
 
@@ -53,13 +51,12 @@ public func truncparetoPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0
  * Cumulative probability density function
  */
 public func truncparetoCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    
     let y = (x - loc) / scale
     var paramCheck = true
-    if(0.0 < a && 1.0 < c) {
+    if (0.0 < a && 1.0 < c) {
         paramCheck = false
     }
-    if(paramCheck) {
+    if (paramCheck) {
         throw IllegalArgumentException("truncparetoLogCDF: shape parameter out of bound.")
     }
 
@@ -71,19 +68,17 @@ public func truncparetoCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0
  * Log of Cumulative probability density function
  */
 public func truncparetoLogCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
     var paramCheck = true
-    if(0.0 < a && 1.0 < c) {
+    if (0.0 < a && 1.0 < c) {
         paramCheck = false
     }
-    if(paramCheck) {
+    if (paramCheck) {
         throw IllegalArgumentException("truncparetoCDF: shape parameter out of bound.")
     }
 
     let temp = truncparetoCDF(x, a, c, loc:loc, scale: scale)
-
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("truncparetoCDF: return-value too small.")
     }
 
@@ -94,16 +89,15 @@ public func truncparetoLogCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 
  * PPF
  */
 public func truncparetoPPF(q: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     var paramCheck = true
-    if(0.0 < a && 1.0 < c) {
+    if (0.0 < a && 1.0 < c) {
         paramCheck = false
     }
-    if(paramCheck) {
+    if (paramCheck) {
         throw IllegalArgumentException("truncparetoPPF: shape parameter out of bound.")
     }
     
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("truncparetoPPF: quantile out of bound.")
     }
 
@@ -112,10 +106,12 @@ public func truncparetoPPF(q: Float64, a: Float64, c: Float64, loc!: Float64 = 0
     return res * scale + loc
 }
 
-
-public func testTruncpareto() {
-    print("    - testTruncpareto\n")
-    assertApproxEqual(truncparetoLogPDF(2.0, 1.0, 2.0, loc: 1.0, scale: 2.0),        -0.2623642644674911,     atol:1e-13)
-    assertApproxEqual(truncparetoLogCDF(2.0, 1.0, 2.0, loc: 1.0, scale: 2.0),        -0.48550781578170077,    atol:1e-13)  
-    assertApproxEqual(truncparetoPPF(0.2, 1.0, 2.0, loc: 1.0, scale: 2.0),           1.46,                    atol:1e-6)  
+@Test
+public class TestTruncPareto {
+    @TestCase
+    func testTruncpareto(): Unit {
+        @Assert(approxEqual(truncparetoLogPDF(2.0, 1.0, 2.0, loc: 1.0, scale: 2.0), -0.2623642644674911,  atol:1e-13))
+        @Assert(approxEqual(truncparetoLogCDF(2.0, 1.0, 2.0, loc: 1.0, scale: 2.0), -0.48550781578170077, atol:1e-13))
+        @Assert(approxEqual(truncparetoPPF(0.2, 1.0, 2.0, loc: 1.0, scale: 2.0),     1.46,                atol:1e-6))
+    }
 }
