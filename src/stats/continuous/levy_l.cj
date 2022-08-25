@@ -12,10 +12,9 @@ import stats.normal.normalPPF
  * Log of Probability density function
  */
 public func levy_lLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale   
 
-    if(y > 0.0) {
+    if (y > 0.0) {
         throw IllegalArgumentException("levy_lLogPDF: input value out of bound.")
     }
 
@@ -29,10 +28,9 @@ public func levy_lLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
  * Probability density function
  */
 public func levy_lPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y > 0.0) {
+    if (y > 0.0) {
         throw IllegalArgumentException("levy_lPDF: input value out of bound.")
     }
 
@@ -45,10 +43,9 @@ public func levy_lPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
  * Cumulative probability density function
  */
 public func levy_lCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y > 0.0) {
+    if (y > 0.0) {
         throw IllegalArgumentException("levy_lCDF: input value out of bound.")
     }
 
@@ -62,16 +59,14 @@ public func levy_lCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
  * Cumulative probability density function
  */
 public func levy_lLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y > 0.0) {
+    if (y > 0.0) {
         throw IllegalArgumentException("levy_lLogCDF: input value out of bound.")
     }
 
     let temp = levy_lCDF(x, loc: loc, scale: scale)
-
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("levy_lLogCDF: return-value too small.")
     }
 
@@ -83,15 +78,13 @@ public func levy_lLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
  * PPF
  */
 public func levy_lPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("levy_lPPF: quantile out of bound.")
     }
 
     let temp = normalPPF(0.5 * (q + 1.0))
     let res = -1.0 / (temp * temp)
     return res * scale + loc
-
 }
 
 
@@ -117,14 +110,12 @@ public func levy_lStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     return Inf64
 }
 
-public func testLevy_l() {
-    print("    - testLevy_l\n")
-    assertApproxEqual(levy_lLogPDF(1.0, loc: 2.0, scale: 3.0),    -1.8696323888706181,    atol:1e-13)
-    assertApproxEqual(levy_lLogCDF(1.0, loc: 2.0, scale: 3.0),    -0.08693630707677388,   atol:1e-13)
-    assertApproxEqual(levy_lPPF(0.7, loc: 2.0, scale: 3.0),       -0.792791174434452,     atol:1e-6)
+@Test
+public class TestLevyL {
+    @TestCase
+    func testLevy_l(): Unit {
+        @Assert(approxEqual(levy_lLogPDF(1.0, loc: 2.0, scale: 3.0), -1.8696323888706181,  atol:1e-13))
+        @Assert(approxEqual(levy_lLogCDF(1.0, loc: 2.0, scale: 3.0), -0.08693630707677388, atol:1e-13))
+        @Assert(approxEqual(levy_lPPF(0.7, loc: 2.0, scale: 3.0),    -0.792791174434452,   atol:1e-6))
+    }
 }
-
-
-
-
-

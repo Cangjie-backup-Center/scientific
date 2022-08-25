@@ -21,10 +21,9 @@ public func logit<T>(x: T): T where T <: Float<T> {
  * Log of Probability density function
  */
 public func logisticLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale   
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("logisticLogPDF: input value out of bound.")
     }
 
@@ -36,10 +35,9 @@ public func logisticLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.
  * Probability density function
  */
 public func logisticPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("logisticPDF: input value out of bound.")
     }
 
@@ -52,10 +50,9 @@ public func logisticPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
  * Cumulative probability density function
  */
 public func logisticCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("logisticCDF: input value out of bound.")
     }
 
@@ -68,16 +65,14 @@ public func logisticCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
  * Cumulative probability density function
  */
 public func logisticLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("logisticLogCDF: input value out of bound.")
     }
 
     let temp = logisticCDF(x, loc: loc, scale: scale)
-
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("logisticLogCDF: return-value too small.")
     }
 
@@ -89,8 +84,7 @@ public func logisticLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.
  * PPF
  */
 public func logisticPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("logisticPPF: quantile out of bound.")
     }
 
@@ -111,31 +105,28 @@ public func logisticMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the var
  */
 public func logisticVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return  PI64 * PI64 / 3.0 * scale * scale
+    return PI64 * PI64 / 3.0 * scale * scale
 }
 
 /*
  * compute the std
  */
 public func logisticStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let temp = halfnormVar(loc: loc, scale: scale)
 
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("logisticStd: return-value too small.")
     }
 
     return sqrt(temp)
 }
 
-public func testLogistic() {
-    print("    - testLogistic\n")
-    assertApproxEqual(logisticLogPDF(3.0, loc: 2.0, scale: 1.0),    -1.6265233750364456,    atol:1e-13)
-    assertApproxEqual(logisticLogCDF(3.0, loc: 2.0, scale: 1.0),    -0.31326168751822286,   atol:1e-13)
-    assertApproxEqual(logisticPPF(0.7, loc: 2.0, scale: 1.0),       2.8472978603872034,     atol:1e-13)
+@Test
+public class TestLogistic {
+    @TestCase
+    func testLogistic(): Unit {
+        @Assert(approxEqual(logisticLogPDF(3.0, loc: 2.0, scale: 1.0), -1.6265233750364456,  atol:1e-13))
+        @Assert(approxEqual(logisticLogCDF(3.0, loc: 2.0, scale: 1.0), -0.31326168751822286, atol:1e-13))
+        @Assert(approxEqual(logisticPPF(0.7, loc: 2.0, scale: 1.0),     2.8472978603872034,  atol:1e-13))
+    }
 }
-
-
-
-
-

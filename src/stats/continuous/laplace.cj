@@ -6,7 +6,7 @@ import stats.utils.*
  * Probability density function for laplace distribution
  */
 public func laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64 {
-  return 1.0 / (2.0 * lambda) * pow(E64, -abs(x - mu) / lambda)
+    return 1.0 / (2.0 * lambda) * pow(E64, -abs(x - mu) / lambda)
 }
 
 
@@ -14,55 +14,45 @@ public func laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64 {
  * Cumulative density function for laplace distribution
  */
 public func laplaceCDF(x: Float64, lambda: Float64, mu: Float64): Float64{
-  if(x < mu) {
-    return 0.5 * exp((x - mu) / lambda)
-  } else {
-    return 1.0 - 0.5 * exp((mu - x) / lambda )
-  }
+    if (x < mu) {
+        return 0.5 * exp((x - mu) / lambda)
+    } else {
+        return 1.0 - 0.5 * exp((mu - x) / lambda )
+    }
 }
-
-// /*
-//  * Compute cumulative density between x1, x2
-//  */
-// func laplaceCDF(lambda: Float64, x1: Float64, x2: Float64): Float64{
-
-//   if (x1 >= x2) {
-//     return 0.0  //要求输入的x1 < x2
-//   }
-
-//   return laplaceCDF(lambda, x2) - laplaceCDF(lambda, x1)
-
-// }
 
 /*
  * Sampling from the laplace distribution
  */
 public func laplaceSample(m: Random, lambda: Float64, mu: Float64): Float64{
-  var u1 = m.nextFloat64()
-  var u2 = m.nextFloat64()
-  var x: Float64 = 0.0
-  if (u1 <= 0.5) {
-    x = -lambda * log(1.0 - u2)
-  } else {
-    x = lambda * log(u2)
-  }
-  return x + mu
+    var u1 = m.nextFloat64()
+    var u2 = m.nextFloat64()
+    var x: Float64 = 0.0
+    if (u1 <= 0.5) {
+        x = -lambda * log(1.0 - u2)
+    } else {
+        x = lambda * log(u2)
+    }
+    return x + mu
 }
 
-public func testLaplace() {
-  print("    - testLaplace\n")
+@Test
+public class TestLaplace {
+    @TestCase
+    func testLaplacePDF(): Unit {
+        @Assert(approxEqual(laplacePDF(-2.0, 1.0, 0.0), 0.06766764161830635, atol:1e-13))
+        @Assert(approxEqual(laplacePDF(-1.0, 1.0, 0.0), 0.18393972058572117, atol:1e-13))
+        @Assert(approxEqual(laplacePDF(0.0, 1.0, 0.0),  0.5,                 atol:1e-13))
+        @Assert(approxEqual(laplacePDF(1.0, 1.0, 0.0),  0.18393972058572117, atol:1e-13))
+        @Assert(approxEqual(laplacePDF(2.0, 1.0, 0.0),  0.06766764161830635, atol:1e-13))
+    }
 
-  // Test for PDF of Laplace distribution
-  assertApproxEqual(laplacePDF(-2.0, 1.0, 0.0), 0.06766764161830635, atol:1e-13)
-  assertApproxEqual(laplacePDF(-1.0, 1.0, 0.0), 0.18393972058572117, atol:1e-13)
-  assertApproxEqual(laplacePDF(0.0, 1.0, 0.0),  0.5,                 atol:1e-13)
-  assertApproxEqual(laplacePDF(1.0, 1.0, 0.0),  0.18393972058572117, atol:1e-13)
-  assertApproxEqual(laplacePDF(2.0, 1.0, 0.0),  0.06766764161830635, atol:1e-13)
-
-  // Test for CDF of Laplace distribution
-  assertApproxEqual(laplaceCDF(-2.0, 1.0, 0.0), 0.06766764161830635, atol:1e-13)
-  assertApproxEqual(laplaceCDF(-1.0, 1.0, 0.0), 0.18393972058572117, atol:1e-13)
-  assertApproxEqual(laplaceCDF(0.0, 1.0, 0.0),  0.5,                 atol:1e-13)
-  assertApproxEqual(laplaceCDF(1.0, 1.0, 0.0),  0.8160602794142788,  atol:1e-13)
-  assertApproxEqual(laplaceCDF(2.0, 1.0, 0.0),  0.9323323583816936,  atol:1e-13)
+    @TestCase
+    func testLaplaceCDF(): Unit {
+        @Assert(approxEqual(laplaceCDF(-2.0, 1.0, 0.0), 0.06766764161830635, atol:1e-13))
+        @Assert(approxEqual(laplaceCDF(-1.0, 1.0, 0.0), 0.18393972058572117, atol:1e-13))
+        @Assert(approxEqual(laplaceCDF(0.0, 1.0, 0.0),  0.5,                 atol:1e-13))
+        @Assert(approxEqual(laplaceCDF(1.0, 1.0, 0.0),  0.8160602794142788,  atol:1e-13))
+        @Assert(approxEqual(laplaceCDF(2.0, 1.0, 0.0),  0.9323323583816936,  atol:1e-13))
+    }
 }
