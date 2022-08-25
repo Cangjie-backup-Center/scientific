@@ -68,7 +68,7 @@ public func arcsineCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
         throw IllegalArgumentException("arcsineCDF: input value x out of bound.")
     }
 
-    return 2.0 / PI64 * asin(sqrt(y))  / scale
+    return 2.0 / PI64 * asin(sqrt(y))
 }
 
 /*

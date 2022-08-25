@@ -83,7 +83,7 @@ public func genexponLogCDF(x: Float64, a: Float64, b: Float64, c: Float64, loc!:
 public class TestGenexpon {
     @TestCase
     func testGenexpon(): Unit {
-        @Assert(approxEqual(genexponLogPDF(2.0, 2.0, 2.0, 2.0, loc: 1.0, scale: 2.0),  0.8779993155266924, atol:1e-13))
+        @Assert(approxEqual(genexponLogPDF(2.0, 2.0, 2.0, 2.0, loc: 1.0, scale: 2.0), -0.8779993155266924, atol:1e-13))
         @Assert(approxEqual(genexponLogCDF(2.0, 2.0, 2.0, 2.0, loc: 1.0, scale: 2.0), -0.2938965155572696, atol:1e-13)) 
     }
 }
