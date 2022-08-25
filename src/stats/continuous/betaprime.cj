@@ -58,8 +58,11 @@ public func betaprimeSample(a: Float64, b: Float64): Float64 {
 }
 
 
-public func testBetaprime() {
-    print("    - testBetaprime\n")
-    assertApproxEqual(betaprimeLogPDF(3.0, 2.0, 2.0, loc: 2.0, scale: 2.0),     -1.2163953243244934,    atol:1e-13)
-    assertApproxEqual(betaprimePDF(3.0, 2.0, 2.0, loc: 2.0, scale: 2.0),        0.2962962962962963,     atol:1e-13)
+@Test
+public class TestBetaPrime {
+    @TestCase
+    func testBetaprime(): Unit {
+        @Assert(approxEqual(betaprimeLogPDF(3.0, 2.0, 2.0, loc: 2.0, scale: 2.0), -1.2163953243244934, atol:1e-13))
+        @Assert(approxEqual(betaprimePDF(3.0, 2.0, 2.0, loc: 2.0, scale: 2.0),     0.2962962962962963, atol:1e-13))
+    }
 }

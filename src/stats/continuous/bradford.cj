@@ -130,12 +130,14 @@ public func bradfordVar(c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
 }
 
 
-
-public func testBradford() {
-    print("    - testBradford\n")
-    assertApproxEqual(bradfordLogPDF(1.2, 2.0, loc: 1.0, scale: 2.0),        -0.2763693844106537,    atol:1e-13)
-    assertApproxEqual(bradfordLogCDF(1.2, 2.0, loc: 1.0, scale: 2.0),        -1.7960311828981994,    atol:1e-13)  
-    assertApproxEqual(bradfordPPF(0.2, 2.0, loc: 1.0, scale: 2.0),           1.2457309396155174,     atol:1e-13)  
-    assertApproxEqual(bradfordMean(2.0, loc: 1.0, scale: 2.0),               1.8204784532536746,     atol:1e-13)  
-    assertApproxEqual(bradfordVar(2.0, loc: 1.0, scale: 2.0),                0.32681510774645767,    atol:1e-13)  
+@Test
+public class TestBradford {
+    @TestCase
+    func testBradford(): Unit {
+        @Assert(approxEqual(bradfordLogPDF(1.2, 2.0, loc: 1.0, scale: 2.0), -0.2763693844106537,  atol:1e-13))
+        @Assert(approxEqual(bradfordLogCDF(1.2, 2.0, loc: 1.0, scale: 2.0), -1.7960311828981994,  atol:1e-13))
+        @Assert(approxEqual(bradfordPPF(0.2, 2.0, loc: 1.0, scale: 2.0),     1.2457309396155174,  atol:1e-13)) 
+        @Assert(approxEqual(bradfordMean(2.0, loc: 1.0, scale: 2.0),         1.8204784532536746,  atol:1e-13)) 
+        @Assert(approxEqual(bradfordVar(2.0, loc: 1.0, scale: 2.0),          0.32681510774645767, atol:1e-13)) 
+    }
 }

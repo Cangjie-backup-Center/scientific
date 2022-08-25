@@ -41,30 +41,29 @@ public func cosineMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * Var
  */
 public func cosineVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let temp = PI64 * PI64 / 3.0 - 2.0
     return temp * scale * scale
-
 }
 
 /*
  * Std
  */
 public func cosineStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let temp = cosineVar(loc: loc, scale: scale)
 
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("cosineStd: return-value too small.")
     }
 
     return sqrt(temp)
-
 }
 
-public func testCosine() {
-    print("    - testCosine\n")
-    assertApproxEqual(cosineLogPDF(2.0, loc: 1.0, scale: 2.0), -1.207892, atol:1e-6)
-    assertApproxEqual(cosineMean(loc: 1.0, scale: 2.0),         1.0,      atol:1e-6)  
-    assertApproxEqual(cosineVar(loc: 1.0, scale: 2.0),          5.159472, atol:1e-6)  
+@Test
+public class TestCosine {
+    @TestCase
+    func testCosine(): Unit {
+        @Assert(approxEqual(cosineLogPDF(2.0, loc: 1.0, scale: 2.0), -1.207892, atol:1e-6))
+        @Assert(approxEqual(cosineMean(loc: 1.0, scale: 2.0),         1.0,      atol:1e-6)) 
+        @Assert(approxEqual(cosineVar(loc: 1.0, scale: 2.0),          5.159472, atol:1e-6)) 
+    }
 }

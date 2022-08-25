@@ -103,9 +103,12 @@ public func burr12PPF(q: Float64, c: Float64, d: Float64, loc!: Float64 = 0.0, s
     return pow(exp(temp) - 1.0, 1.0 / c) * scale + loc
 }
 
-public func testBurr12() {
-    print("    - testBurr12\n")
-    assertApproxEqual(burr12LogPDF(2.0, 2.0, 3.0, loc: 1.0, scale: 2.0),        -0.4871090971486748,    atol:1e-13)
-    assertApproxEqual(burr12LogCDF(2.0, 2.0, 3.0, loc: 1.0, scale: 2.0),        -0.7174398731289899,    atol:1e-13)  
-    assertApproxEqual(burr12PPF(0.2, 2.0, 3.0, loc: 1.0, scale: 2.0),           1.5557601821503295,     atol:1e-13)  
+@Test
+public class TestBurr12 {
+    @TestCase
+    func testBurr12(): Unit {
+        @Assert(approxEqual(burr12LogPDF(2.0, 2.0, 3.0, loc: 1.0, scale: 2.0), -0.4871090971486748, atol:1e-13))
+        @Assert(approxEqual(burr12LogCDF(2.0, 2.0, 3.0, loc: 1.0, scale: 2.0), -0.7174398731289899, atol:1e-13))
+        @Assert(approxEqual(burr12PPF(0.2, 2.0, 3.0, loc: 1.0, scale: 2.0),     1.5557601821503295, atol:1e-13))
+    }
 }
