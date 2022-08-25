@@ -8,14 +8,14 @@ import stats.normal.normalCDF
 
 foreign func igamc(t: Float64, k: Float64): Float64
 foreign func lgam(t: Float64): Float64
+
 /*
  * Log of Probability density function
  */
 public func gennormLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gennormLogPDF: shape parameter out of bound.")
     }
 
@@ -26,15 +26,13 @@ public func gennormLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
  * Probability density function
  */
 public func gennormPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gennormPDF: shape parameter out of bound.")
     }
 
     return exp(gennormLogPDF(x, k, loc: loc, scale: scale))
-
 }
 
 
@@ -42,15 +40,14 @@ public func gennormPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Floa
  * Log of cumulative probability density function
  */
 public func gennormLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gennormLogCDF: shape parameter out of bound.")
     }
 
     let temp = gennormCDF(x, k, loc: loc, scale: scale)
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("gennormLogCDF: return-value too small.")
     }
 
@@ -61,22 +58,21 @@ public func gennormLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
  * Cumulative probability density function
  */
 public func gennormCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gennormCDF: shape parameter out of bound.")
     }
 
     var t = 0.5
-    if(x < 0.0) {
+    if (x < 0.0) {
         t = -t
-    } else if(x == 0.0) {
+    } else if (x == 0.0) {
         t = 0.0
     }
+
     let temp = 0.5 + t - t * unsafe { igamc(1.0 / k, pow(abs(y), k)) }
     return temp
-
 }
 
 
@@ -84,8 +80,7 @@ public func gennormCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Floa
  * Sample
  */
 public func gennormSample(r: Random, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gennormSample: shape parameter out of bound.")
     }
 
@@ -103,13 +98,11 @@ public func gennormSample(r: Random, k: Float64, loc!: Float64 = 0.0, scale!: Fl
  * Mean
  */
 public func gennormMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gennormMean: shape parameter out of bound.")
     }
 
     return loc
-
 }
 
 
@@ -117,8 +110,7 @@ public func gennormMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
  * Var
  */
 public func gennormVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gennormVar: shape parameter out of bound.")
     }
 
@@ -131,21 +123,22 @@ public func gennormVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
  * Std
  */
 public func gennormStd(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gennormVar: shape parameter out of bound.")
     }
 
     let temp = gennormVar(k ,loc: loc, scale: scale)
     return sqrt(temp)
-    
 }
 
 
-public func testGennorm() {
-    print("    - testGennorm\n")
-    assertApproxEqual(gennormLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -1.5155121234846454,    atol:1e-13)
-    assertApproxEqual(gennormLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -0.2741080327843856,    atol:1e-13)
-    assertApproxEqual(gennormMean(2.0, loc: 1.0, scale: 2.0),             1.0,                    atol:1e-13)  
-    assertApproxEqual(gennormVar(2.0, loc: 1.0, scale: 2.0),              2.0000000000000004,     atol:1e-13)   
+@Test
+public class TestGennorm {
+    @TestCase
+    func testGennorm(): Unit {
+        @Assert(approxEqual(gennormLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0), -1.5155121234846454, atol:1e-13))
+        @Assert(approxEqual(gennormLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0), -0.2741080327843856, atol:1e-13))
+        @Assert(approxEqual(gennormMean(2.0, loc: 1.0, scale: 2.0),         1.0,                atol:1e-13)) 
+        @Assert(approxEqual(gennormVar(2.0, loc: 1.0, scale: 2.0),          2.0,                atol:1e-13))  
+    }
 }

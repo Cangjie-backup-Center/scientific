@@ -8,52 +8,47 @@ from std import math.*
  * Log of Probability density function
  */
 public func gompertzLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gompertzLogPDF: shape parameter out of bound.")
     }
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("gompertzLogPDF: input value out of bound.")
     }
 
     return log(k) + y - k * (exp(y) - 1.0) - log(scale)
-
 }
 
 /*
  * Probability density function
  */
 public func gompertzPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gompertzPDF: shape parameter out of bound.")
     }
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("gompertzPDF: input value out of bound.")
     }
 
     return exp(gompertzLogPDF(x, k, loc: loc, scale: scale))
-
 }
 
 /*
  * Cumulative probability density function
  */
 public func gompertzCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gompertzCDF: shape parameter out of bound.")
     }
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("gompertzCDF: input value out of bound.")
     }
 
@@ -65,19 +60,18 @@ public func gompertzCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
  * Log of Cumulative probability density function
  */
 public func gompertzLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gompertzLogCDF: shape parameter out of bound.")
     }
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("gompertzLogCDF: input value out of bound.")
     }
 
     let temp = gompertzCDF(x, k, loc: loc, scale: scale)
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("gompertzLogCDF: return-value too small.")
     }
 
@@ -89,12 +83,11 @@ public func gompertzLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
  * ppf
  */
 public func gompertzPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("gompertzPPF: quantile out of bound.")
     }
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("gompertzPPF: shape parameter out of bound.")
     }
 
@@ -104,10 +97,12 @@ public func gompertzPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
 }
 
 
-
-public func testGompertz() {
-    print("    - testGompertz\n")
-    assertApproxEqual(gompertzLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -0.7974425414002563,    atol:1e-13)
-    assertApproxEqual(gompertzLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -0.3191447713509225,    atol:1e-13)  
-    assertApproxEqual(gompertzPPF(0.2, 2.0, loc: 1.0, scale: 2.0),         1.21155005565436,       atol:1e-13)  
+@Test
+public class TestGompertz {
+    @TestCase
+    func testGompertz(): Unit {
+        @Assert(approxEqual(gompertzLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0), -0.7974425414002563, atol:1e-13))
+        @Assert(approxEqual(gompertzLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0), -0.3191447713509225, atol:1e-13)) 
+        @Assert(approxEqual(gompertzPPF(0.2, 2.0, loc: 1.0, scale: 2.0),     1.21155005565436,   atol:1e-13)) 
+    }
 }
