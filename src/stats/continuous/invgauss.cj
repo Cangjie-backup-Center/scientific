@@ -5,18 +5,18 @@ from std import unittest.testmacro.*
 from std import math.*
 
 import stats.normal.normalCDF
+
 /*
  * Log of Probability density function
  */
 public func invgaussLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("invgaussLogPDF: shape parameter out of bound.")
     }
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("invgaussLogPDF: input value out of bound.")
     }
 
@@ -28,33 +28,30 @@ public func invgaussLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
  * Probability density function
  */
 public func invgaussPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("invgaussPDF: shape parameter out of bound.")
     }
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("invgaussPDF: input value out of bound.")
     }
 
     return exp(invgaussLogPDF(x, k, loc: loc, scale: scale))
-
 }
 
 /*
  * Cumulative probability density function
  */
 public func invgaussCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("invgaussCDF: shape parameter out of bound.")
     }
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("invgaussCDF: input value out of bound.")
     }
 
@@ -66,14 +63,13 @@ public func invgaussCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
  * Log of Cumulative probability density function
  */
 public func invgaussLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("invgaussLogCDF: shape parameter out of bound.")
     }
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("invgaussLogCDF: input value out of bound.")
     }
 
@@ -88,8 +84,7 @@ public func invgaussLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
  * Mean
  */
 public func invgaussMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("invgaussMean: shape parameter out of bound.")
     }
     return k * scale + loc
@@ -99,37 +94,36 @@ public func invgaussMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
  * Var
  */
 public func invgaussVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("invgaussVar: shape parameter out of bound.")
     }    
     return pow(k, 3.0) * scale * scale
-
 }
 
 /*
  * Std
  */
 public func invgaussStd(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("invgaussStd: shape parameter out of bound.")
     }
 
     let temp = invgaussVar(k, loc: loc, scale: scale)
 
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("invgaussStd: return-value too small.")
     }
 
     return sqrt(temp)
 }
 
-
-public func testInvgauss() {
-    print("    - testInvgauss\n")
-    assertApproxEqual(invgaussLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -1.1348649429247,       atol:1e-13)
-    assertApproxEqual(invgaussLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0),      -1.3894522486353145,    atol:1e-13)  
-    assertApproxEqual(invgaussMean(2.0, loc: 1.0, scale: 2.0),             5.0,                    atol:1e-13)  
-    assertApproxEqual(invgaussVar(2.0, loc: 1.0, scale: 2.0),              32.0,                   atol:1e-13)  
+@Test
+public class TestInvgauss {
+    @TestCase
+    func testInvgauss(): Unit {
+        @Assert(approxEqual(invgaussLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0), -1.1348649429247,    atol:1e-13))
+        @Assert(approxEqual(invgaussLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0), -1.3894522486353145, atol:1e-13)) 
+        @Assert(approxEqual(invgaussMean(2.0, loc: 1.0, scale: 2.0),         5.0,                atol:1e-13)) 
+        @Assert(approxEqual(invgaussVar(2.0, loc: 1.0, scale: 2.0),          32.0,               atol:1e-13)) 
+    }
 }
