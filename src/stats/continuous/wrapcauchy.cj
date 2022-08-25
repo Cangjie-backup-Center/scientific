@@ -6,23 +6,20 @@ from std import math.*
 
 import stats.normal.normalCDF
 
-
-
 /*
  * Log of Probability density function
  */
 public func wrapcauchyLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(k <= 0.0 || k >= 1.0) {
+    if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyLogPDF: shape parameter out of bound.")
     }
-    if(y < 0.0 || y > 2.0 * PI64) {
+    if (y < 0.0 || y > 2.0 * PI64) {
         throw IllegalArgumentException("wrapcauchyLogPDF: input value out of bound.")
     }
 
     let temp = wrapcauchyPDF(x, k, loc: loc, scale: scale)
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("wrapcauchyLogPDF: return-value too small.")
     }
 
@@ -33,12 +30,11 @@ public func wrapcauchyLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!
  * Probability density function
  */
 public func wrapcauchyPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(k <= 0.0 || k >= 1.0) {
+    if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyPDF: shape parameter out of bound.")
     }
-    if(y < 0.0 || y > 2.0 * PI64) {
+    if (y < 0.0 || y > 2.0 * PI64) {
         throw IllegalArgumentException("wrapcauchyLogPDF: input value out of bound.")
     }
 
@@ -50,19 +46,18 @@ public func wrapcauchyPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
  * Cumulative probability density function
  */
 public func wrapcauchyCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0 || k >= 1.0) {
+    if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyCDF: shape parameter out of bound.")
     }
-    if(y < 0.0 || y > 2.0 * PI64) {
+    if (y < 0.0 || y > 2.0 * PI64) {
         throw IllegalArgumentException("wrapcauchyLogPDF: input value out of bound.")
     }
 
     var res = 0.0
     let t = (1.0 + k) / (1.0 - k)
-    if(y < PI64) {
+    if (y < PI64) {
         res = 1.0 / PI64 * atan(t * tan(0.5 * y))
     } else {
         res = 1.0 - 1.0 / PI64 * atan(t * tan((2.0 * PI64 - y) / 2.0))
@@ -74,44 +69,38 @@ public func wrapcauchyCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
  * Log of Cumulative probability density function
  */
 public func wrapcauchyLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(k <= 0.0 || k >= 1.0) {
+    if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyLogCDF: shape parameter out of bound.")
     }
-    if(y < 0.0 || y > 2.0 * PI64) {
+    if (y < 0.0 || y > 2.0 * PI64) {
         throw IllegalArgumentException("wrapcauchyLogPDF: input value out of bound.")
     }
 
     let temp = wrapcauchyCDF(x, k, loc: loc, scale: scale)
-
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("wrapcauchyLogCDF: return-value too small.")
     }
 
     return log(temp)
-
 }
-
-
 
 /*
  * PPF
  */
 public func wrapcauchyPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(k <= 0.0 || k >= 1.0) {
+    if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyPPF: shape parameter out of bound.")
     }
     
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("wrapcauchyPPF: quantile out of bound.")
     }
 
     var res = 0.0
     let t = (1.0 - k) / (1.0 + k)
-    if(q < 0.5) {
+    if (q < 0.5) {
         res = 2.0 * atan(t * tan(PI64 * q))
     } else {
         res = 2.0 * PI64 - 2.0 * atan(t * tan(PI64 * (1.0 - q)))
@@ -120,9 +109,12 @@ public func wrapcauchyPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
     return res * scale + loc
 }
 
-public func testWrapcauchy() {
-    print("    - testWrapcauchy\n")
-    assertApproxEqual(wrapcauchyLogPDF(2.0, 0.2, loc: 1.0, scale: 2.0),      -2.1992843009410437,        atol:1e-13)
-    assertApproxEqual(wrapcauchyLogCDF(2.0, 0.2, loc: 1.0, scale: 2.0),      -2.1504610604374745,        atol:1e-13)  
-    assertApproxEqual(wrapcauchyPPF(0.2, 0.2, loc: 1.0, scale: 2.0),         2.804235486010719,          atol:1e-13)    
+@Test
+public class TestWrapCauchy {
+    @TestCase
+    func testWrapcauchy(): Unit {
+        @Assert(approxEqual(wrapcauchyLogPDF(2.0, 0.2, loc: 1.0, scale: 2.0), -2.1992843009410437, atol:1e-13))
+        @Assert(approxEqual(wrapcauchyLogCDF(2.0, 0.2, loc: 1.0, scale: 2.0), -2.1504610604374745, atol:1e-13))
+        @Assert(approxEqual(wrapcauchyPPF(0.2, 0.2, loc: 1.0, scale: 2.0),     2.804235486010719,  atol:1e-13))
+    }
 }

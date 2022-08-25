@@ -34,14 +34,21 @@ public func uniformSample(m: Random, start: Float64, end: Float64): Float64 {
     return start + r * (end - start)
 }
 
-public func testUniform() {
-    print("    - test Uniform:\n")
-    assertApproxEqual(uniformPDF(0.0, 1.0, 3.0), 0.0)
-    assertApproxEqual(uniformPDF(2.0, 1.0, 3.0), 0.5)
-    assertApproxEqual(uniformPDF(2.5, 1.0, 3.0), 0.5)
-    assertApproxEqual(uniformPDF(4.0, 1.0, 3.0), 0.0)
-    assertApproxEqual(uniformCDF(0.0, 1.0, 3.0), 0.0)
-    assertApproxEqual(uniformCDF(2.0, 1.0, 3.0), 0.5)
-    assertApproxEqual(uniformCDF(2.5, 1.0, 3.0), 0.75)
-    assertApproxEqual(uniformCDF(4.0, 1.0, 3.0), 1.0)
+@Test
+public class TestUniform {
+    @TestCase
+    func testUniformPDF(): Unit {
+        @Assert(approxEqual(uniformPDF(0.0, 1.0, 3.0), 0.0))
+        @Assert(approxEqual(uniformPDF(2.0, 1.0, 3.0), 0.5))
+        @Assert(approxEqual(uniformPDF(2.5, 1.0, 3.0), 0.5))
+        @Assert(approxEqual(uniformPDF(4.0, 1.0, 3.0), 0.0))
+    }
+
+    @TestCase
+    func testUniformCDF(): Unit {
+        @Assert(approxEqual(uniformCDF(0.0, 1.0, 3.0), 0.0))
+        @Assert(approxEqual(uniformCDF(2.0, 1.0, 3.0), 0.5))
+        @Assert(approxEqual(uniformCDF(2.5, 1.0, 3.0), 0.75))
+        @Assert(approxEqual(uniformCDF(4.0, 1.0, 3.0), 1.0))
+    }
 }
