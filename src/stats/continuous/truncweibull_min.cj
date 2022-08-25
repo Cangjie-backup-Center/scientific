@@ -124,7 +124,7 @@ public func truncweibull_minPPF(q: Float64, a: Float64, b: Float64, c: Float64, 
 public class TestTruncWeibull {
     @TestCase
     func testTruncweibull_min(): Unit {
-        @Assert(approxEqual(truncweibull_minLogPDF(4.0, 1.0, 2.0, 1.0, loc: 1.0, scale: 2.0),  0.7344720351728634,  atol:1e-13))
+        @Assert(approxEqual(truncweibull_minLogPDF(4.0, 1.0, 2.0, 1.0, loc: 1.0, scale: 2.0), -0.7344720351728634,  atol:1e-13))
         @Assert(approxEqual(truncweibull_minLogCDF(4.0, 1.0, 2.0, 1.0, loc: 1.0, scale: 2.0), -0.47407698418010646, atol:1e-13))
         @Assert(approxEqual(truncweibull_minPPF(0.2, 1.0, 2.0, 1.0, loc: 1.0, scale: 2.0),     3.270320549673619,   atol:1e-6))
     }
