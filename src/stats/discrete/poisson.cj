@@ -1,26 +1,28 @@
 package stats.discrete
 
-import numbers.assertApproxEqual
-import stats.utils.*
 from std import math.*
+from std import unittest.*
+from std import unittest.testmacro.*
+
+import numbers.approxEqual
+import stats.utils.*
 
 /*
  * Probability density function for poisson distribution
  */
 public func poissonPDF(x: Int64, lambda: Float64): Float64 {
-  return pow(lambda, Float64(x)) * exp(-lambda) / Float64(fac(x))
+    return pow(lambda, Float64(x)) * exp(-lambda) / Float64(fac(x))
 }
 
 /*
  * Cumulative density function for poisson distribution
  */
 public func poissonCDF(x: Int64, lambda: Float64) : Float64{
-
-  var ans: Float64 = 0.0
-  for (i in 0..(x + 1)) {
-    ans += poissonPDF(i, lambda)
-  }
-  return ans
+    var ans: Float64 = 0.0
+    for (i in 0..(x + 1)) {
+        ans += poissonPDF(i, lambda)
+    }
+    return ans
 }
 
 
@@ -28,58 +30,39 @@ public func poissonCDF(x: Int64, lambda: Float64) : Float64{
  * Sampling from the poisson distribution
  */
 public func poissonSample(m: Random, k: Float64): Int64{
+    var a: Float64 = exp(-k)
+    var b: Float64 = 1.0
+    var u: Float64 = 0.0
+    var x: Int64 = 0
+    var i: Int64 = 0
 
-  var a: Float64 = exp(-k)
-  var b: Float64 = 1.0
-  var u: Float64 = 0.0
-  var x: Int64 = 0
-  var i: Int64 = 0
+    do {
+        u = m.nextFloat64()
+        b *= u
+        i++
+    } while (b >= a)
 
-  do {
-    u = m.nextFloat64()
-    b *= u
-    i++
-  } while (b >= a)
-
-  x = i - 1
-  return x
+    x = i - 1
+    return x
 }
 
+@Test
+public class TestPoisson {
+    @TestCase
+    func testPoissonPDF(): Unit {
+        @Assert(approxEqual(poissonPDF(1, 2.0), 0.270671, atol:1e-6))
+        @Assert(approxEqual(poissonPDF(2, 2.0), 0.270671, atol:1e-6))
+        @Assert(approxEqual(poissonPDF(3, 2.0), 0.180447, atol:1e-6))
+        @Assert(approxEqual(poissonPDF(4, 2.0), 0.090224, atol:1e-6))
+        @Assert(approxEqual(poissonPDF(5, 2.0), 0.036089, atol:1e-6))
+    }
 
-
-// func main() {
-//     var seed: UInt32 = 1
-//     Random.mt19937_seed(seed)
-
-//     /* Test for generate 10 random uint32 */
-//     // for (x in 0..10) {
-//     //   let ans = Random.mt19937_next32()
-//     // }
-
-//     // for (i in 0..100) {
-//     //   let ans = Random.uniform()
-//     //   print("${ans}\n")
-//     // }
-//     for (i in 0..10000) {
-//       let ans = poissonSampleUInt64(12.0)
-//       print("${ans},")
-//     }
-    
-// }
-
-public func testPoisson() {
-  // //泊松分布的密度函数测试
-  // print("poissonPDF(2.0, 1) = ${poissonPDF(2.0, 1)}\n")
-  // print("poissonPDF(2.0, 2) = ${poissonPDF(2.0, 2)}\n")
-  // print("poissonPDF(2.0, 3) = ${poissonPDF(2.0, 3)}\n")
-  // print("poissonPDF(2.0, 4) = ${poissonPDF(2.0, 4)}\n")
-  // print("poissonPDF(2.0, 5) = ${poissonPDF(2.0, 5)}\n")
-
-  // Test for CDF of Poisson distribution
-  print("    - testPoisson\n")
-  assertApproxEqual(poissonCDF(1, 2.0), 0.40600584970983794, atol:1e-13)
-  assertApproxEqual(poissonCDF(2, 2.0), 0.6766764161830634,  atol:1e-13)
-  assertApproxEqual(poissonCDF(3, 2.0), 0.857123460498547,   atol:1e-13)
-  assertApproxEqual(poissonCDF(4, 2.0), 0.9473469826562889,  atol:1e-13)
-  assertApproxEqual(poissonCDF(5, 2.0), 0.9834363915193856,  atol:1e-13)
+    @TestCase
+    func testPoissonCDF(): Unit {
+        @Assert(approxEqual(poissonCDF(1, 2.0), 0.40600584970983794, atol:1e-13))
+        @Assert(approxEqual(poissonCDF(2, 2.0), 0.6766764161830634,  atol:1e-13))
+        @Assert(approxEqual(poissonCDF(3, 2.0), 0.857123460498547,   atol:1e-13))
+        @Assert(approxEqual(poissonCDF(4, 2.0), 0.9473469826562889,  atol:1e-13))
+        @Assert(approxEqual(poissonCDF(5, 2.0), 0.9834363915193856,  atol:1e-13))
+    }
 }

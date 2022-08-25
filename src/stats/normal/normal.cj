@@ -1,11 +1,14 @@
 package stats.normal
 
 from std import math.*
+from std import unittest.*
+from std import unittest.testmacro.*
+
 import stats.random.Random
 import linear.empty
 import linear.Vector
 import linear.Matrix
-import numbers.assertApproxEqual
+import numbers.approxEqual
 
 
 /*
@@ -227,28 +230,34 @@ public func randn_trunc(r: Random, rows: Int64, cols: Int64, mean: Float64, std:
     return x
 }
 
-public func testNormal() {
-    print("    - testNormal\n")
-    assertApproxEqual(normalPDF(-2.0, 0.0, 1.0), 0.05399096651318806, atol:1e-13)
-    assertApproxEqual(normalPDF(-1.0, 0.0, 1.0), 0.24197072451914337, atol:1e-13)
-    assertApproxEqual(normalPDF(0.0,  0.0, 1.0), 0.3989422804014327,  atol:1e-13)
-    assertApproxEqual(normalPDF(1.0,  0.0, 1.0), 0.24197072451914337, atol:1e-13)
-    assertApproxEqual(normalPDF(2.0,  0.0, 1.0), 0.05399096651318806, atol:1e-13)
 
-    assertApproxEqual(normalCDF(-2.0, 0.0, 1.0), 0.022750131948179195, atol:1e-13)
-    assertApproxEqual(normalCDF(-1.0, 0.0, 1.0), 0.15865525393145707,  atol:1e-13)
-    assertApproxEqual(normalCDF(0.0,  0.0, 1.0), 0.5,                  atol:1e-13)
-    assertApproxEqual(normalCDF(1.0,  0.0, 1.0), 0.8413447460685429,   atol:1e-13)
-    assertApproxEqual(normalCDF(2.0,  0.0, 1.0), 0.9772498680518208,   atol:1e-13)
+@Test
+public class TestNormal {
+    @TestCase
+    func testNormalPDF(): Unit {
+        @Assert(approxEqual(normalPDF(-2.0, 0.0, 1.0), 0.05399096651318806, atol:1e-13))
+        @Assert(approxEqual(normalPDF(-1.0, 0.0, 1.0), 0.24197072451914337, atol:1e-13))
+        @Assert(approxEqual(normalPDF(0.0,  0.0, 1.0), 0.3989422804014327,  atol:1e-13))
+        @Assert(approxEqual(normalPDF(1.0,  0.0, 1.0), 0.24197072451914337, atol:1e-13))
+        @Assert(approxEqual(normalPDF(2.0,  0.0, 1.0), 0.05399096651318806, atol:1e-13))
+    }
 
-    assertApproxEqual(normalPPF(0.2,  0.0, 1.0), -0.8416212335729142,  atol:1e-6)
-    assertApproxEqual(normalPPF(0.4,  0.0, 1.0), -0.2533471031357997,  atol:1e-6)
-    assertApproxEqual(normalPPF(0.6,  0.0, 1.0), 0.2533471031357997,   atol:1e-6)
-    assertApproxEqual(normalPPF(0.8,  0.0, 1.0), 0.8416212335729143,   atol:1e-6)
-}
+    @TestCase
+    func testNormalCDF(): Unit {
+        @Assert(approxEqual(normalCDF(-2.0, 0.0, 1.0), 0.022750131948179195, atol:1e-13))
+        @Assert(approxEqual(normalCDF(-1.0, 0.0, 1.0), 0.15865525393145707,  atol:1e-13))
+        @Assert(approxEqual(normalCDF(0.0,  0.0, 1.0), 0.5,                  atol:1e-13))
+        @Assert(approxEqual(normalCDF(1.0,  0.0, 1.0), 0.8413447460685429,   atol:1e-13))
+        @Assert(approxEqual(normalCDF(2.0,  0.0, 1.0), 0.9772498680518208,   atol:1e-13))
+    }
 
-public func testTruncNormal() {
-    print("    - testTruncNormal\n")
+    @TestCase
+    func testNormalPPF(): Unit {
+        @Assert(approxEqual(normalPPF(0.2,  0.0, 1.0), -0.8416212335729142,  atol:1e-6))
+        @Assert(approxEqual(normalPPF(0.4,  0.0, 1.0), -0.2533471031357997,  atol:1e-6))
+        @Assert(approxEqual(normalPPF(0.6,  0.0, 1.0), 0.2533471031357997,   atol:1e-6))
+        @Assert(approxEqual(normalPPF(0.8,  0.0, 1.0), 0.8416212335729143,   atol:1e-6))
+    }
 
     // Test values from Reference [1], page 20
     let mean : Float64 = 100.0
@@ -256,22 +265,31 @@ public func testTruncNormal() {
     let start : Float64 = 50.0
     let end : Float64 = 150.0
 
-    assertApproxEqual(truncNormalPDF( 81.630, mean, std, start, end), 0.012763, atol:1e-6)
-    assertApproxEqual(truncNormalPDF(137.962, mean, std, start, end), 0.005278, atol:1e-6)
-    assertApproxEqual(truncNormalPDF(122.367, mean, std, start, end), 0.011204, atol:1e-6)
-    assertApproxEqual(truncNormalPDF(103.704, mean, std, start, end), 0.016536, atol:1e-6)
-    assertApproxEqual(truncNormalPDF( 94.899, mean, std, start, end), 0.016374, atol:1e-6)
- 
-    // A little strange that the answer is slightly different from that in the reference
-    assertApproxEqual(truncNormalCDF( 81.630, mean, std, start, end), 0.218419, atol:1e-6)
-    assertApproxEqual(truncNormalCDF(137.962, mean, std, start, end), 0.956316, atol:1e-6)
-    assertApproxEqual(truncNormalCDF(122.367, mean, std, start, end), 0.829514, atol:1e-6)
-    assertApproxEqual(truncNormalCDF(103.704, mean, std, start, end), 0.561699, atol:1e-6)
-    assertApproxEqual(truncNormalCDF( 94.899, mean, std, start, end), 0.415308, atol:1e-6)
- 
-    assertApproxEqual(truncNormalPPF(0.218418, mean, std, start, end), 81.629951, atol:1e-6)
-    assertApproxEqual(truncNormalPPF(0.956318, mean, std, start, end), 137.962423, atol:1e-6)
-    assertApproxEqual(truncNormalPPF(0.829509, mean, std, start, end), 122.366564, atol:1e-6)
-    assertApproxEqual(truncNormalPPF(0.561695, mean, std, start, end), 103.703754, atol:1e-6)
-    assertApproxEqual(truncNormalPPF(0.415307, mean, std, start, end), 94.898964, atol:1e-6)
- }
+    @TestCase
+    func testTruncNormalPDF(): Unit {
+        @Assert(approxEqual(truncNormalPDF( 81.630, mean, std, start, end), 0.012763, atol:1e-6))
+        @Assert(approxEqual(truncNormalPDF(137.962, mean, std, start, end), 0.005278, atol:1e-6))
+        @Assert(approxEqual(truncNormalPDF(122.367, mean, std, start, end), 0.011204, atol:1e-6))
+        @Assert(approxEqual(truncNormalPDF(103.704, mean, std, start, end), 0.016536, atol:1e-6))
+        @Assert(approxEqual(truncNormalPDF( 94.899, mean, std, start, end), 0.016374, atol:1e-6))
+    }
+
+    @TestCase
+    func testTruncNormalCDF(): Unit {
+        // A little strange that the answer is slightly different from that in the reference
+        @Assert(approxEqual(truncNormalCDF( 81.630, mean, std, start, end), 0.218419, atol:1e-6))
+        @Assert(approxEqual(truncNormalCDF(137.962, mean, std, start, end), 0.956316, atol:1e-6))
+        @Assert(approxEqual(truncNormalCDF(122.367, mean, std, start, end), 0.829514, atol:1e-6))
+        @Assert(approxEqual(truncNormalCDF(103.704, mean, std, start, end), 0.561699, atol:1e-6))
+        @Assert(approxEqual(truncNormalCDF( 94.899, mean, std, start, end), 0.415308, atol:1e-6))
+    }
+
+    @TestCase
+    func testTruncNormalPPF(): Unit {
+        @Assert(approxEqual(truncNormalPPF(0.218418, mean, std, start, end), 81.629951, atol:1e-6))
+        @Assert(approxEqual(truncNormalPPF(0.956318, mean, std, start, end), 137.962423, atol:1e-6))
+        @Assert(approxEqual(truncNormalPPF(0.829509, mean, std, start, end), 122.366564, atol:1e-6))
+        @Assert(approxEqual(truncNormalPPF(0.561695, mean, std, start, end), 103.703754, atol:1e-6))
+        @Assert(approxEqual(truncNormalPPF(0.415307, mean, std, start, end), 94.898964, atol:1e-6))
+    }
+}

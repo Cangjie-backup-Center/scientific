@@ -3,19 +3,19 @@ package stats.discrete
 from std import unittest.*
 from std import unittest.testmacro.*
 from std import math.*
-import numbers.assertApproxEqual
+
+import numbers.approxEqual
 
 /*
  * Log of Probability density function
  */
 public func boltzmannLogPDF(x: Int64, n: Int64, a: Float64): Float64 {
-
-    if(n <= 0 || x < 0 || x >= n || a <= 0.0) {
+    if (n <= 0 || x < 0 || x >= n || a <= 0.0) {
         throw IllegalArgumentException("boltzmannLogPDF: parameters out of bound.")
     }
 
     let res = boltzmannPDF(x, n, a)
-    if(res < 0.000001) {
+    if (res < 0.000001) {
         throw IllegalArgumentException("boltzmannLogPDF: return-value too small.")
     }
 
@@ -27,8 +27,7 @@ public func boltzmannLogPDF(x: Int64, n: Int64, a: Float64): Float64 {
  * Probability density function
  */
 public func boltzmannPDF(x: Int64, n: Int64, a: Float64): Float64 {
-
-    if(n <= 0 || x < 0 || x >= n || a <= 0.0) {
+    if (n <= 0 || x < 0 || x >= n || a <= 0.0) {
         throw IllegalArgumentException("boltzmannPDF: parameters out of bound.")
     }
 
@@ -41,13 +40,11 @@ public func boltzmannPDF(x: Int64, n: Int64, a: Float64): Float64 {
 }
 
 
-
 /*
  * Cumulative probability density function
  */
 public func boltzmannCDF(x: Int64, n: Int64, a: Float64): Float64 {
-
-    if(n <= 0 || x < 0 || x >= n || a <= 0.0) {
+    if (n <= 0 || x < 0 || x >= n || a <= 0.0) {
         throw IllegalArgumentException("boltzmannCDF: parameters out of bound.")
     }
 
@@ -64,13 +61,12 @@ public func boltzmannCDF(x: Int64, n: Int64, a: Float64): Float64 {
  * Log of cumulative probability density function
  */
 public func boltzmannLogCDF(x: Int64, n: Int64, a: Float64): Float64 {
-
-    if(n <= 0 || x < 0 || x >= n || a <= 0.0) {
+    if (n <= 0 || x < 0 || x >= n || a <= 0.0) {
         throw IllegalArgumentException("boltzmannCDF: parameters out of bound.")
     }
 
     let res = boltzmannCDF(x, n, a)
-    if(res < 0.000001) {
+    if (res < 0.000001) {
         throw IllegalArgumentException("boltzmannCDF: return-value too small.")
     }
 
@@ -78,9 +74,11 @@ public func boltzmannLogCDF(x: Int64, n: Int64, a: Float64): Float64 {
 }
 
 
-
-public func testBoltzmann() {
-    print("    - testBoltzmann\n")
-    assertApproxEqual(boltzmannPDF(2, 5, 0.2),    0.1922234742163609,      atol:1e-13)
-    assertApproxEqual(boltzmannCDF(2, 5, 0.2),    0.7137694821097315,      atol:1e-8)
+@Test
+public class TestBoltzmann {
+    @TestCase
+    func testBoltzmann(): Unit {
+        @Assert(approxEqual(boltzmannPDF(2, 5, 0.2), 0.1922234742163609, atol:1e-13))
+        @Assert(approxEqual(boltzmannCDF(2, 5, 0.2), 0.7137694821097315, atol:1e-8))
+    }
 }

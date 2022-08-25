@@ -4,16 +4,6 @@ from std import argopt.*
 from std import convert.*
 from encoding import json.*
 
-import stats.normal.testNormal
-import stats.normal.testTruncNormal
-import stats.discrete.testBernoulli
-import stats.discrete.testBetabinom
-import stats.discrete.testBoltzmann
-import stats.discrete.testDlaplace
-import stats.discrete.testBinom
-import stats.discrete.testGeom
-import stats.discrete.testHypergeom
-import stats.discrete.testPoisson
 import stats.multivariate.testMultiNormal
 import stats.multivariate.testMatrixNormal
 import stats.multivariate.testWishart
@@ -25,8 +15,6 @@ import stats.correlation.testPearsonR
 import stats.stattest.testChisquare
 import stats.stattest.testRanktest
 import stats.stattest.testTTest
-import stats.random.*
-import stats.continuous.betaCDF
 import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
 import linear.*
@@ -94,23 +82,8 @@ import stats.mcmc.mala.testMalaLinear
 */
 
 func runUnitTests() {
-    print("* Test distributions\n")
-    testRandom()
-
     print("  + Test continuous distributions\n")
     continuousPlot()
-    testNormal()
-    testTruncNormal()
-
-    print("  + Test discrete distributions\n")
-    testBernoulli()
-    testBetabinom()
-    testBinom()
-    testBoltzmann()
-    testDlaplace()
-    testGeom()
-    testHypergeom()
-    testPoisson()
     
 /*
     print("* Test summary statistics\n")
