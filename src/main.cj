@@ -4,11 +4,6 @@ from std import argopt.*
 from std import convert.*
 from encoding import json.*
 
-import stats.multivariate.testMultiNormal
-import stats.multivariate.testMatrixNormal
-import stats.multivariate.testWishart
-import stats.multivariate.testDirichlet
-import stats.multivariate.testInvwishart
 import stats.summary.testSkew
 import stats.summary.testKurtosis
 import stats.correlation.testPearsonR
@@ -91,13 +86,6 @@ func runUnitTests() {
     testSummaryOrder()
     testSkew()
     testKurtosis()
-
-    print("* Test multinorm distributions\n")
-    testMultiNormal()
-    testWishart()
-    testMatrixNormal()
-    testDirichlet()
-    testInvwishart()
 
     print("* Test correlation functions\n")
     testPearsonR() 

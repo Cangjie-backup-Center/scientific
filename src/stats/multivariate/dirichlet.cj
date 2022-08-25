@@ -1,5 +1,9 @@
 package stats.multivariate
 
+from std import unittest.*
+from std import unittest.testmacro.*
+
+import numbers.approxEqual
 import linear.Vector
 import linear.empty
 import stats.continuous.gammaLog
@@ -80,7 +84,7 @@ public func dirichletVar(alpha: Vector<Float64>): Vector<Float64> {
     let n = alpha.size()
     let res = empty<Float64>(n)
     let s = sum(alpha)
-    let temp = s * s * (s + 1.0)    //TODO:计算顺序可以优化防止溢出
+    let temp = s * s * (s + 1.0)    // TODO:计算顺序可以优化防止溢出
     for(i in 0..n) {    
         res[i] = alpha[i] * (s - alpha[i]) / temp
     }
@@ -88,22 +92,24 @@ public func dirichletVar(alpha: Vector<Float64>): Vector<Float64> {
     return res
 }
 
-public func testDirichlet() {
-    print("  + testDirichlet\n")
+@Test
+public class TestDirichlet {
+    @TestCase
+    func testDirichlet(): Unit {
+        // Test logpdf
+        let quantiles = vector([0.2, 0.2, 0.6])
+        let alpha = vector([0.4, 5.0, 15.0])
+        @Assert(approxEqual(dirichletLogPDF(quantiles, alpha), -1.2574327653159187, atol:1e-6))
 
-    // Test logpdf
-    let quantiles = vector([0.2, 0.2, 0.6])
-    let alpha = vector([0.4, 5.0, 15.0])
-    assertApproxEqual(dirichletLogPDF(quantiles, alpha), -1.2574327653159187, atol:1e-6)
+        // Test pdf
+        @Assert(approxEqual(dirichletPDF(quantiles, alpha),    0.2843831684937255,  atol:1e-6))
 
-    // Test pdf
-    assertApproxEqual(dirichletPDF(quantiles, alpha),    0.2843831684937255,  atol:1e-6)
+        // Test mean
+        let meanTrue = vector([0.01960784, 0.24509804, 0.73529412])
+        @Assert(approxEqual(dirichletMean(alpha), meanTrue, atol:1e-6))
 
-    // Test mean
-    let meanTrue = vector([0.01960784, 0.24509804, 0.73529412])
-    assertApproxEqual(dirichletMean(alpha), meanTrue, atol:1e-6)
-
-    // Test variance
-    let varTrue = vector([0.00089829, 0.00864603, 0.00909517])
-    assertApproxEqual(dirichletVar(alpha), varTrue, atol:1e-6)
+        // Test variance
+        let varTrue = vector([0.00089829, 0.00864603, 0.00909517])
+        @Assert(approxEqual(dirichletVar(alpha), varTrue, atol:1e-6))
+    }
 }

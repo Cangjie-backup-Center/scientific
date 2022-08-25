@@ -28,12 +28,16 @@ public func matrixNormalLogPDF(x: Matrix<Float64>, mean: Matrix<Float64>, rowcov
     return log(matrixNormalPDF(x, mean, rowcov, colcov))
 }
 
-public func testMatrixNormal() {
-    print("  + testMatrixNormalPDF\n")
-    let x = matrix([[0.1, 1.1], [2.1, 3.1], [4.1, 5.1]])
-    let mean = matrix([[0.0, 1.0], [2.0, 3.0], [4.0, 5.0]])
-    let u = diag(vector([1.0, 2.0, 3.0]))
-    let v = diag(vector([0.3, 0.3]))
-    let res = matrixNormalPDF(x, mean, u, v)
-    assertApproxEqual(res, 0.023410202050005054, atol:1e-6)
+
+@Test
+public class TestMatrixNormal {
+    @TestCase
+    func testMatrixNormal(): Unit {
+        let x = matrix([[0.1, 1.1], [2.1, 3.1], [4.1, 5.1]])
+        let mean = matrix([[0.0, 1.0], [2.0, 3.0], [4.0, 5.0]])
+        let u = diag(vector([1.0, 2.0, 3.0]))
+        let v = diag(vector([0.3, 0.3]))
+        let res = matrixNormalPDF(x, mean, u, v)
+        @Assert(approxEqual(res, 0.023410202050005054, atol:1e-6))
+    }
 }

@@ -4,7 +4,7 @@ from std import math.*
 
 import utils.*
 import linear.*
-import numbers.assertApproxEqual
+import numbers.approxEqual
 import stats.random.*
 import stats.normal.randn
 
@@ -48,13 +48,14 @@ public func multiNormalSample(r: Random, mean: Vector<Float64>, cov: Matrix<Floa
 }
 
 
-public func testMultiNormal() {
-    print("  + testMultiNormalPDF\n")
-
-    let x = vector([1.0, 1.0])
-    let mean = vector([1.0, 2.0])
-    let cov = matrix([[1.0, 1.0], [1.0, 2.0]])
-    let res = multiNormalPDF(x, mean, cov)
-    assertApproxEqual(res, 0.09653235263005393, atol:1e-6)
-
+@Test
+public class TestMultiNormal {
+    @TestCase
+    func testMultiNormal(): Unit {
+        let x = vector([1.0, 1.0])
+        let mean = vector([1.0, 2.0])
+        let cov = matrix([[1.0, 1.0], [1.0, 2.0]])
+        let res = multiNormalPDF(x, mean, cov)
+        @Assert(approxEqual(res, 0.09653235263005393, atol:1e-6))
+    }
 }
