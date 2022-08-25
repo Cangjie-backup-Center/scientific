@@ -14,40 +14,12 @@ import stats.discrete.testBinom
 import stats.discrete.testGeom
 import stats.discrete.testHypergeom
 import stats.discrete.testPoisson
-import stats.continuous.testChisq
-import stats.continuous.testGamma
-import stats.continuous.testCauchy
-import stats.continuous.testErlang
-import stats.continuous.testExponential
 import stats.continuous.testLaplace
 import stats.continuous.testRayleigh
 import stats.continuous.testLognorm
 import stats.continuous.testT
-import stats.continuous.testF
-import stats.continuous.testBetaprime
-import stats.continuous.testBradford
-import stats.continuous.testBurr
-import stats.continuous.testBurr12
-import stats.continuous.testChi
-import stats.continuous.testCosine
-import stats.continuous.testCrystalball
-import stats.continuous.testDgamma
-import stats.continuous.testDweibull
-import stats.continuous.testExpon
-import stats.continuous.testExponnorm
-import stats.continuous.testExponweib
-import stats.continuous.testExponpow
-import stats.continuous.testFatiguelife
-import stats.continuous.testFisk
-import stats.continuous.testFoldcauchy
-import stats.continuous.testFoldnorm
-import stats.continuous.testGenlogistic
-import stats.continuous.testGennorm
-import stats.continuous.testGenexpon
-import stats.continuous.testGenextreme
 import stats.continuous.testGumbel_l
 import stats.continuous.testGumbel_r
-import stats.continuous.testGausshyper
 import stats.continuous.testGengamma
 import stats.continuous.testGenhalflogistic
 import stats.continuous.testGilbrat
@@ -185,40 +157,12 @@ func runUnitTests() {
     continuousPlot()
     testNormal()
     testTruncNormal()
-    testChisq()
-    testGamma()
-    testCauchy()
-    testErlang()
-    testExponential()
     testLaplace()
     testLognorm()
     testRayleigh()
     testT()
-    testF()
-    testBetaprime()
-    testBradford()
-    testBurr()
-    testBurr12()
-    testChi()
-    testCosine()
-    testCrystalball()
-    testDgamma()
-    testDweibull()
-    testExpon()
-    testExponnorm()
-    testExponweib()
-    testExponpow()
-    testFatiguelife()
-    testFisk()
-    testFoldcauchy()
-    testFoldnorm()
-    testGenlogistic()
-    testGennorm()
-    testGenexpon()
-    testGenextreme()
     testGumbel_l()
     testGumbel_r()
-    testGausshyper()
     testGengamma()
     testGenhalflogistic()
     testGilbrat()

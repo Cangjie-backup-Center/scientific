@@ -11,14 +11,13 @@ foreign func fdtr(a: Int32, b: Int32, t: Float64): Float64
  * Log of Probability density function
  */
 public func fLogPDF(x: Float64, dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(dfn <= 0 || dfd <= 0) {
+    if (dfn <= 0 || dfd <= 0) {
         throw IllegalArgumentException("fLogPDF: freedom parameter should be positive.")
     }
 
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("fLogPDF: input value x out of bound.")
     }
     
@@ -34,14 +33,13 @@ public func fLogPDF(x: Float64, dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, sca
  * Probability density function
  */
 public func fPDF(x: Float64, dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(dfn <= 0 || dfd <= 0) {
+    if (dfn <= 0 || dfd <= 0) {
         throw IllegalArgumentException("fPDF: freedom parameter should be positive.")
     }
 
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("fPDF: input value x out of bound.")
     }
 
@@ -97,8 +95,7 @@ public func fLogCDF(x: Float64, dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, sca
  * Mean of the distribution.
  */
 public func fMean(dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(dfd <= 2 || scale == 0.0) {
+    if (dfd <= 2 || scale == 0.0) {
         return Inf64    //return infinite
     }
 
@@ -112,8 +109,7 @@ public func fMean(dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 =
  * Var of the distribution.
  */
 public func fVar(dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(dfd <= 4) {
+    if (dfd <= 4) {
         return Inf64    //return infinite
     }
 
@@ -123,11 +119,13 @@ public func fVar(dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 
     return 2.0 * df2 * df2 * (df1 + df2 - 2.0) / (df1 * (df2 - 2.0) * (df2 - 2.0) * (df2 - 4.0)) * scale * scale
 }  
 
-
-public func testF() {
-    print("    - testF\n")
-    assertApproxEqual(fLogPDF(2.0, 2, 3, loc: 1.0, scale: 2.0), -1.4123523616893974,   atol:1e-13)
-    //assertApproxEqual(fLogCDF(2.0, 2, 3, loc: 1.0, scale: 2.0), -1.0484489330101874,   atol:1e-13)
-    assertApproxEqual(fMean(2, 3, loc: 1.0, scale: 2.0),        7.0,                   atol:1e-13)
-    assertApproxEqual(fVar(2, 6, loc: 1.0, scale: 2.0),         27.0,                  atol:1e-13)
+@Test
+public class TestF {
+    @TestCase
+    func testF(): Unit {
+        @Assert(approxEqual(fLogPDF(2.0, 2, 3, loc: 1.0, scale: 2.0), -1.4123523616893974,   atol:1e-13))
+        //@Assert(approxEqual(fLogCDF(2.0, 2, 3, loc: 1.0, scale: 2.0), -1.0484489330101874,   atol:1e-13))
+        @Assert(approxEqual(fMean(2, 3, loc: 1.0, scale: 2.0),        7.0,                   atol:1e-13))
+        @Assert(approxEqual(fVar(2, 6, loc: 1.0, scale: 2.0),         27.0,                  atol:1e-13))
+    }
 }
