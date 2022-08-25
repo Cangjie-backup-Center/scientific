@@ -262,10 +262,10 @@ public func testDistrib1() {
 
     let x4 = empty<Float64>(10000)
     for (i in 0..10000) {
-        x4[i] = Float64(erlangSample(m, 7, 0.5))
+        x4[i] = Float64(erlangSample(m, 7, beta:0.5))
     }
     let pdfx4 = linspace<Float64>(0.0, 8.0)
-    let pdfy4 = pdfx4.apply({ x => erlangPDF(x, 7, 0.5) })
+    let pdfy4 = pdfx4.apply({ x => erlangPDF(x, 7, beta:0.5) })
     subplot(2, 3, 3)
     hist(x4, normalization_alg:Pdf)
     hold(true)

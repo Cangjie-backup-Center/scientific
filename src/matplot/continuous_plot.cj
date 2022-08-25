@@ -300,10 +300,10 @@ public func dweibullPlot() {
 }
 
 public func erlangPlot() {
-    fplot({x => erlangPDF(x, 1, 2.0)}, 0.01, 10.0).display_name("b = 2.0, m = 1")
+    fplot({x => erlangPDF(x, 1, beta:2.0)}, 0.01, 10.0).display_name("b = 2.0, m = 1")
     hold(true)
-    fplot({x => erlangPDF(x, 2, 3.0)}, 0.01, 10.0).display_name("b = 3.0, m = 2")
-    fplot({x => erlangPDF(x, 3, 4.0)}, 0.01, 10.0).display_name("b = 4.0, m = 3")
+    fplot({x => erlangPDF(x, 2, beta:3.0)}, 0.01, 10.0).display_name("b = 3.0, m = 2")
+    fplot({x => erlangPDF(x, 3, beta:4.0)}, 0.01, 10.0).display_name("b = 4.0, m = 3")
     hold(false)
     title("Erlang PDF plot")
     xlabel("x")

@@ -6,38 +6,32 @@ from std import math.*
 /*
  * Probability density function for erlang distribution
  */
-public func erlangPDF(x: Float64, m: Int64, beta: Float64): Float64 {
-  if (x < 0.0) {
+public func erlangPDF(x: Float64, m: Int64, beta!:Float64 = 1.0): Float64 {
+    if (x < 0.0) {
 		return 0.0
 	} else {
-	  return pow(beta, Float64(-m)) * pow(x, Float64(m - 1)) / Float64(fac(m - 1)) * pow(E64, - x / beta)
+	    return pow(beta, Float64(-m)) * pow(x, Float64(m - 1)) / Float64(fac(m - 1)) * pow(E64, - x / beta)
 	}
 }
 
-public func erlangSample(r: Random, m: Int64, beta: Float64): Float64{
-    var u:Float64 = 1.0
-    var x:Float64 = 0.0
-    for(i in 0..UInt32(m)) {
-			u *= r.nextFloat64()
-		}
-		x = -beta * log(u)
-		return x
+public func erlangSample(r: Random, m: Int64, beta!:Float64 = 1.0): Float64{
+    var u: Float64 = 1.0
+    var x: Float64 = 0.0
+    for (i in 0..UInt32(m)) {
+		u *= r.nextFloat64()
+	}
+    x = -beta * log(u)
+    return x
 }
 
-public func testErlang() {
-  print("    - testErlang\n")
-  // print("erlangPDF(1, 2.0, 0.0) = ${erlangPDF(1, 2.0, 0.0)}\n")
-  // print("erlangPDF(1, 2.0, 1.0) = ${erlangPDF(1, 2.0, 1.0)}\n")
-  // print("erlangPDF(1, 2.0, 2.0) = ${erlangPDF(1, 2.0, 2.0)}\n")
-  // print("erlangPDF(1, 2.0, 3.0) = ${erlangPDF(1, 2.0, 3.0)}\n")
-  // print("erlangPDF(1, 2.0, 4.0) = ${erlangPDF(1, 2.0, 4.0)}\n")
-
+@Test
+public class TestErlang {
+    @TestCase
+    func testErlang(): Unit {
+        @Assert(approxEqual(erlangPDF(0.0, 1), 1.0,      atol:1e-6))
+        @Assert(approxEqual(erlangPDF(1.0, 1), 0.367879, atol:1e-6))
+        @Assert(approxEqual(erlangPDF(2.0, 1), 0.135335, atol:1e-6))
+        @Assert(approxEqual(erlangPDF(3.0, 1), 0.049787, atol:1e-6))
+        @Assert(approxEqual(erlangPDF(4.0, 1), 0.018316, atol:1e-6))
+    }
 }
-
-// public func testErlangSample() {
-//   //erlang分布取样测试
-//   print("erlang sample test:\n")
-//   for(i in 0..10) {
-//     print("Erlang distribution sample: erlangSample(1, 2.0) = ${erlangSample(1, 2.0)}")
-//   }
-// }

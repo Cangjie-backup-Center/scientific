@@ -48,11 +48,14 @@ public func exponentialSample(m: Random, lambda: Float64): Float64{
     return - 1.0 / lambda * log(x) 
 }
 
-public func testExponential() {
-    // Test for PDF of exponential distribution
-    print("    - testExponential\n")
-    assertApproxEqual(exponentialPDF(1.0, 1.0), 0.36787944117144233,  atol:1e-13)
-    assertApproxEqual(exponentialPDF(2.0, 1.0), 0.1353352832366127,   atol:1e-13)
-    assertApproxEqual(exponentialPDF(3.0, 1.0), 0.049787068367863944, atol:1e-13)
-    assertApproxEqual(exponentialPDF(4.0, 1.0), 0.01831563888873418,  atol:1e-13)
+
+@Test
+public class TestExponential {
+    @TestCase
+    func testExponential(): Unit {
+        @Assert(approxEqual(exponentialPDF(1.0, 1.0), 0.36787944117144233,  atol:1e-13))
+        @Assert(approxEqual(exponentialPDF(2.0, 1.0), 0.1353352832366127,   atol:1e-13))
+        @Assert(approxEqual(exponentialPDF(3.0, 1.0), 0.049787068367863944, atol:1e-13))
+        @Assert(approxEqual(exponentialPDF(4.0, 1.0), 0.01831563888873418,  atol:1e-13))
+    }
 }
