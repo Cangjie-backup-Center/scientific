@@ -14,7 +14,6 @@ import numbers.log
  * Log of Probability density function
  */
 public func moyallLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale   
 
     let res = - 0.5 * (y + exp(-y)) - 0.5 * log(2.0 * PI64)
@@ -25,7 +24,6 @@ public func moyallLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
  * Probability density function
  */
 public func moyallPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
     let temp = moyallLogPDF(x, loc: loc, scale: scale)
@@ -37,7 +35,6 @@ public func moyallPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
  * Cumulative probability density function
  */
 public func moyallCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
     let res = unsafe{ erfc(exp(- 0.5 * y) / sqrt(2.0)) }
@@ -49,11 +46,10 @@ public func moyallCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
  * Cumulative probability density function
  */
 public func moyallLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
     let temp = moyallCDF(x, loc: loc, scale: scale)
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("moyallLogCDF: return-value too small.")
     }
     return log(temp)
@@ -64,8 +60,7 @@ public func moyallLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
  * PPF
  */
 public func moyallPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("moyallPPF: quantile out of bound.")
     }
 
@@ -74,15 +69,12 @@ public func moyallPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
     return res * scale + loc
 }
 
-
-public func testMoyall() {
-    print("    - testMoyall\n")
-    assertApproxEqual(moyallLogPDF(3.0, loc: 2.0, scale: 1.0),    -1.6028782537903938,    atol:1e-13)
-    assertApproxEqual(moyallLogCDF(3.0, loc: 2.0, scale: 1.0),    -0.6085074933067561,    atol:1e-13)
-    assertApproxEqual(moyallPPF(0.7, loc: 2.0, scale: 1.0),       3.9073598213026015,     atol:1e-13)
+@Test
+public class TestMoyall {
+    @TestCase
+    func testMoyall(): Unit {
+        @Assert(approxEqual(moyallLogPDF(3.0, loc: 2.0, scale: 1.0), -1.6028782537903938, atol:1e-13))
+        @Assert(approxEqual(moyallLogCDF(3.0, loc: 2.0, scale: 1.0), -0.6085074933067561, atol:1e-13))
+        @Assert(approxEqual(moyallPPF(0.7, loc: 2.0, scale: 1.0),     3.9073598213026015, atol:1e-13))
+    }
 }
-
-
-
-
-

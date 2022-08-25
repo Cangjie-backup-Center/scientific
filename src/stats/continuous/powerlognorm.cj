@@ -7,16 +7,16 @@ from std import math.*
 import stats.normal.normalPDF
 import stats.normal.normalCDF
 import stats.normal.normalPPF
+
 /*
  * Log of Probability density function
  */
 public func powerlognormLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("powerlognormLogCDF: shape parameter out of bound.")
     }
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("powerlognormLogCDF: input value out of bound.")
     }
 
@@ -30,12 +30,11 @@ public func powerlognormLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64
  * Probability density function
  */
 public func powerlognormPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("powerlognormPDF: shape parameter out of bound.")
     }
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("powerlognormPDF: input value out of bound.")
     }
 
@@ -47,12 +46,11 @@ public func powerlognormPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 
  * Cumulative probability density function
  */
 public func powerlognormCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    
     let y = (x - loc) / scale
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("powerlognormLogCDF: shape parameter out of bound.")
     }
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("powerlognormLogCDF: input value out of bound.")
     }
 
@@ -64,18 +62,16 @@ public func powerlognormCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 
  * Log of Cumulative probability density function
  */
 public func powerlognormLogCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("powerlognormCDF: shape parameter out of bound.")
     }
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("powerlognormCDF: input value out of bound.")
     }
 
     let temp = powerlognormCDF(x, a, c, loc:loc, scale: scale)
-
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("powerlognormCDF: return-value too small.")
     }
 
@@ -86,12 +82,11 @@ public func powerlognormLogCDF(x: Float64, a: Float64, c: Float64, loc!: Float64
  * PPF
  */
 public func powerlognormPPF(q: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("powerlognormLogCDF: shape parameter out of bound.")
     }
     
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("logisticPPF: quantile out of bound.")
     }
 
@@ -100,10 +95,12 @@ public func powerlognormPPF(q: Float64, a: Float64, c: Float64, loc!: Float64 = 
     return res * scale + loc
 }
 
-
-public func testPowerlognorm() {
-    print("    - testPowerlognorm\n")
-    assertApproxEqual(powerlognormLogPDF(2.0, 2.0, 1.0, loc: 1.0, scale: 2.0),        -0.7458754179434196,     atol:1e-13)
-    assertApproxEqual(powerlognormLogCDF(2.0, 2.0, 1.0, loc: 1.0, scale: 2.0),        -0.8471654374077482,     atol:1e-13)  
-    assertApproxEqual(powerlognormPPF(0.2, 2.0, 1.0, loc: 1.0, scale: 2.0),           1.5727681262250766,      atol:1e-6)  
+@Test
+public class TestPowerLognorm {
+    @TestCase
+    func testPowerlognorm(): Unit {
+        @Assert(approxEqual(powerlognormLogPDF(2.0, 2.0, 1.0, loc: 1.0, scale: 2.0), -0.7458754179434196, atol:1e-13))
+        @Assert(approxEqual(powerlognormLogCDF(2.0, 2.0, 1.0, loc: 1.0, scale: 2.0), -0.8471654374077482, atol:1e-13))
+        @Assert(approxEqual(powerlognormPPF(0.2, 2.0, 1.0, loc: 1.0, scale: 2.0),     1.5727681262250766, atol:1e-6))
+    }
 }

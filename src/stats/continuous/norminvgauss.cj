@@ -14,9 +14,8 @@ foreign func k1(a: Float64): Float64
  * Log of Probability density function
  */
 public func norminvgaussLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(a <= 0.0 || a < abs(c)) {
+    if (a <= 0.0 || a < abs(c)) {
         throw IllegalArgumentException("norminvgaussLogCDF: shape parameter out of bound.")
     }
     
@@ -30,9 +29,8 @@ public func norminvgaussLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64
  * Probability density function
  */
 public func norminvgaussPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(a <= 0.0 || a < abs(c)) {
+    if (a <= 0.0 || a < abs(c)) {
         throw IllegalArgumentException("norminvgaussPDF: shape parameter out of bound.")
     }
 
@@ -40,9 +38,10 @@ public func norminvgaussPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 
     return res
 }
 
-
-
-public func testNorminvgauss() {
-    print("    - testNorminvgauss\n")
-    assertApproxEqual(norminvgaussLogPDF(2.0, 1.0, 0.5, loc: 1.0, scale: 2.0),        -1.5364611583465262,     atol:1e-13)
+@Test
+public class TestNorminvgauss {
+    @TestCase
+    func testNorminvgauss(): Unit {
+        @Assert(approxEqual(norminvgaussLogPDF(2.0, 1.0, 0.5, loc: 1.0, scale: 2.0), -1.5364611583465262, atol:1e-13))
+    }
 }

@@ -7,16 +7,16 @@ from std import math.*
 import stats.normal.normalPDF
 import stats.normal.normalCDF
 import stats.normal.normalPPF
+
 /*
  * Log of Probability density function
  */
 public func mielkeLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("mielkeLogCDF: shape parameter out of bound.")
     }
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("mielkeLogCDF: input value out of bound.")
     }
 
@@ -28,12 +28,11 @@ public func mielkeLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0
  * Probability density function
  */
 public func mielkePDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("mielkePDF: shape parameter out of bound.")
     }
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("mielkePDF: input value out of bound.")
     }
 
@@ -45,12 +44,11 @@ public func mielkePDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, s
  * Cumulative probability density function
  */
 public func mielkeCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    
     let y = (x - loc) / scale
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("mielkeLogCDF: shape parameter out of bound.")
     }
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("mielkeLogCDF: input value out of bound.")
     }
 
@@ -62,12 +60,11 @@ public func mielkeCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, s
  * Log of Cumulative probability density function
  */
 public func mielkeLogCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("mielkeCDF: shape parameter out of bound.")
     }
-    if(y <= 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("mielkeCDF: input value out of bound.")
     }
 
@@ -79,12 +76,11 @@ public func mielkeLogCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0
  * PPF
  */
 public func mielkePPF(q: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
-    if(a <= 0.0 || c <= 0.0) {
+    if (a <= 0.0 || c <= 0.0) {
         throw IllegalArgumentException("mielkeLogCDF: shape parameter out of bound.")
     }
     
-    if(q <= 0.0 || q >= 1.0) {
+    if (q <= 0.0 || q >= 1.0) {
         throw IllegalArgumentException("logisticPPF: quantile out of bound.")
     }
 
@@ -93,10 +89,12 @@ public func mielkePPF(q: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, s
     return res * scale + loc
 }
 
-
-public func testMielke() {
-    print("    - testMielke\n")
-    assertApproxEqual(mielkeLogPDF(2.0, 10.0, 4.0, loc: 1.0, scale: 2.0),        -4.8410728889629295,     atol:1e-13)
-    assertApproxEqual(mielkeLogCDF(2.0, 10.0, 4.0, loc: 1.0, scale: 2.0),        -7.08303336014054,     atol:1e-13)  
-    assertApproxEqual(mielkePPF(0.2, 10.0, 4.0, loc: 1.0, scale: 2.0),           3.0513013186026394,     atol:1e-6)  
+@Test
+public class TestMielke {
+    @TestCase
+    func testMielke(): Unit {
+        @Assert(approxEqual(mielkeLogPDF(2.0, 10.0, 4.0, loc: 1.0, scale: 2.0), -4.8410728889629295, atol:1e-13))
+        @Assert(approxEqual(mielkeLogCDF(2.0, 10.0, 4.0, loc: 1.0, scale: 2.0), -7.08303336014054,   atol:1e-13))
+        @Assert(approxEqual(mielkePPF(0.2, 10.0, 4.0, loc: 1.0, scale: 2.0),     3.0513013186026394, atol:1e-6))
+    }
 }
