@@ -1038,6 +1038,34 @@ public func johnsonsbPlot() {
 }
 
 
+public func johnsonsuPlot() {
+
+    fplot({x => johnsonsuPDF(x, 1.0, 1.0)}, -4.00, 1.00).display_name("a=b=1.0")
+    hold(true)
+    fplot({x => johnsonsuPDF(x, 2.0, 2.0)}, -4.00, 1.00).display_name("a=b=2.0")
+    fplot({x => johnsonsuPDF(x, 3.0, 3.0)}, -4.00, 1.00).display_name("a=b=3.0")
+    hold(false)
+    title("johnsonsu PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/johnsonsu/johnsonsupdf.png", "png")
+    clear()
+
+    fplot({x => johnsonsuCDF(x, 1.0, 1.0)}, -4.00, 1.00).display_name("a=b=1.0")
+    hold(true)
+    fplot({x => johnsonsuCDF(x, 2.0, 2.0)}, -4.00, 1.00).display_name("a=b=2.0")
+    fplot({x => johnsonsuCDF(x, 3.0, 3.0)}, -4.00, 1.00).display_name("a=b=3.0")
+    hold(false)
+    title("johnsonsu CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/johnsonsu/johnsonsucdf.png", "png")
+    clear()
+}
+
+
 public func tPlot() {
 
     fplot({x => tPDF(x, 1)}, -5.0, 5.0).display_name("a = 1.0")
@@ -1103,9 +1131,10 @@ public func continuousPlot() {
     // halfnormPlot()
     // hypsecantPlot()
     // invgammaPlot()
-    invgaussPlot()
-    invweibullPlot()
-    johnsonsbPlot()
+    // invgaussPlot()
+    // invweibullPlot()
+    // johnsonsbPlot()
+    johnsonsuPlot()
     // tPlot()
     f.height(f.height() * 2)
 }

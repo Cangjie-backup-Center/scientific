@@ -14,10 +14,6 @@ import stats.normal.normalPPF
 public func johnsonsuLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0 || y > 1.0) {
-        throw IllegalArgumentException("johnsonsuLogPDF: input value x out of bound.")
-    }
-
     if (c <= 0.0) {
         throw IllegalArgumentException("johnsonsuLogPDF: shape parameter out of bound.")
     }
@@ -32,10 +28,6 @@ public func johnsonsuLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 
 public func johnsonsuPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0 || y > 1.0) {
-        throw IllegalArgumentException("johnsonsuPDF: input value x out of bound.")
-    }
-
     if (c <= 0.0) {
         throw IllegalArgumentException("johnsonsuPDF: shape parameter out of bound.")
     }
@@ -48,10 +40,6 @@ public func johnsonsuPDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0
  */
 public func johnsonsuCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
-
-    if (y < 0.0 || y > 1.0) {
-        throw IllegalArgumentException("johnsonsuCDF: input value x out of bound.")
-    }
 
     if (c <= 0.0) {
         throw IllegalArgumentException("johnsonsuCDF: shape parameter out of bound.")
@@ -66,10 +54,6 @@ public func johnsonsuCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0
  */
 public func johnsonsuLogCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
-
-    if (y < 0.0 || y > 1.0) {
-        throw IllegalArgumentException("johnsonsuLogCDF: input value x out of bound.")
-    }
 
     if (c <= 0.0) {
         throw IllegalArgumentException("johnsonsuLogCDF: shape parameter out of bound.")
