@@ -109,6 +109,22 @@ sinhm_ (A)                       Hyperbolic sine of a matrix
 tanhm_ (A)                       Hyperbolic tangent of a matrix
 ================================ ============
 
+Special Matrices
+^^^^^^^^^^^^^^^^
+
+================================ ============
+Method                           Description
+================================ ============
+vander_ (x, N)                   Vandermonde matrix
+circulant_ (x)                   Circulant matrix
+companion_ (x)                   Companion matrix
+fiedler_ (x)                     Symmetric Fiedler matrix
+hankel_ (x)                      Hankel matrix
+hilbert_ (N)                     Hilbert matrix
+leslie_ (f, s)                   Leslie matrix
+pascal_ (n, kind)                Pascal matrix
+================================ ============
+
 Description
 -----------
 
@@ -1034,3 +1050,19 @@ Description
 .. _sinhm:
 
 .. _tanhm:
+
+.. _vander:
+
+.. _circulant:
+
+.. _companion:
+
+.. _fiedler:
+
+.. _hankel:
+
+.. _hilbert:
+
+.. _leslie:
+
+.. _pascal:

@@ -19,9 +19,9 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 59/117 (target: 85 by September)
+**Total**: 67/117 (target: 85 by September)
 
-NumPy array creation (14/15)
+NumPy array creation (15/15)
 ****************************
 
 ====================== ===============================
@@ -41,7 +41,7 @@ meshgrid               :ref:`meshgrid <meshgrid>`
 tri                    :ref:`tri <tri>`
 tril                   :ref:`tril <tril>`
 triu                   :ref:`triu <triu>`
-vander
+vander                 :ref:`vander <vander>`
 ====================== ===============================
 
 NumPy array manipulation (6/15)
@@ -171,26 +171,26 @@ expm_cond
 fractional_matrix_power
 ========================== ===============================
 
-Special Matrices (/16)
-**********************
+Special Matrices (7/16)
+***********************
 
 ========================== ===============================
 Python Function            Link
 ========================== ===============================
 block_diag
-circulant
-companion
+circulant                  :ref:`circulant <circulant>`
+companion                  :ref:`companion <companion>`
 convolution_matrix
 dft
-fiedler
+fiedler                    :ref:`fiedler <fiedler>`
 fiedler_companion
 hadamard
-hankel
+hankel                     :ref:`hankel <hankel>`
 helmert
-hilbert
+hilbert                    :ref:`hilbert <hilbert>`
 invhilbert
-leslie
-pascal
+leslie                     :ref:`leslie <leslie>`
+pascal                     :ref:`pascal <pascal>`
 invpascal
 toeplitz
 ========================== ===============================
