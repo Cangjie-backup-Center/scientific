@@ -1,0 +1,2 @@
+Beta-binomial distribution
+==========================

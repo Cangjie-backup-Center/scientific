@@ -24,7 +24,7 @@ The following tables show coverage with respect to ``numpy`` and
 ``scipy.stat`` library. Functions in ``numpy`` are preceded by ``np.``.
 Other functions are from ``scipy.stat``.
 
-**Total**: 86/222 (target: 130 by September)
+**Total**: 135/223 (target: 130 by September)
 
 Continuous distributions (89/103)
 *********************************
@@ -157,19 +157,19 @@ multivariate_t
 multivariate_hypergeom
 ====================== ===============================
 
-Discrete distributions (3/19)
+Discrete distributions (8/19)
 *****************************
 
 ======================== ===============
 Python Function          Link
 ======================== ===============
-bernoulli
-betabinom
+bernoulli                :doc:`discrete/bernoulli`
+betabinom                :doc:`discrete/betabinom`
 binom                    :doc:`discrete/binom`
-boltzmann
-dlaplace
+boltzmann                :doc:`discrete/boltzmann`
+dlaplace                 :doc:`discrete/dlaplace`
 geom                     :doc:`discrete/geom`
-hypergeom
+hypergeom                :doc:`discrete/hypergeom`
 logser
 nbinom
 nchypergeom_fisher
