@@ -1,7 +1,7 @@
 Right-skewed Gumbel distribution
 ================================
 
-The probability density function for the `reft-skewed Gumbel distribution` is:
+The probability density function for the `right-skewed Gumbel distribution` is:
 
 .. math::
 

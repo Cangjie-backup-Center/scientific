@@ -830,6 +830,68 @@ public func gompertzPlot() {
 }
 
 
+public func halfcauchyPlot() {
+
+    fplot({x => halfcauchyPDF(x)}, 0.01, 10.0)
+    title("halfcauchy PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/halfcauchy/halfcauchypdf.png", "png")
+    clear()
+
+    fplot({x => halfcauchyCDF(x)}, 0.01, 10.0)
+    title("halfcauchy CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/halfcauchy/halfcauchycdf.png", "png")
+    clear()
+}
+
+
+public func halfgennormPlot() {
+
+    fplot({x => halfgennormPDF(x, 1.0)}, 0.01, 4.0).display_name("k = 1.0")
+    hold(true)
+    fplot({x => halfgennormPDF(x, 2.0)}, 0.01, 4.0).display_name("k = 2.0")
+    fplot({x => halfgennormPDF(x, 3.0)}, 0.01, 4.0).display_name("k = 3.0")
+    hold(false)
+    title("halfgennorm PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/halfgennorm/halfgennormpdf.png", "png")
+    clear()
+
+    fplot({x => halfgennormCDF(x, 1.0)}, 0.01, 4.0).display_name("k = 1.0")
+    hold(true)
+    fplot({x => halfgennormCDF(x, 2.0)}, 0.01, 4.0).display_name("k = 2.0")
+    fplot({x => halfgennormCDF(x, 3.0)}, 0.01, 4.0).display_name("k = 3.0")
+    hold(false)
+    title("halfgennorm CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/halfgennorm/halfgennormcdf.png", "png")
+    clear()
+}
+
+public func halflogisticPlot() {
+
+    fplot({x => halflogisticPDF(x)}, 0.01, 5.0)
+    title("halflogistic PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/halflogistic/halflogisticpdf.png", "png")
+    clear()
+
+    fplot({x => halflogisticCDF(x)}, 0.01, 5.0)
+    title("halflogistic CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/halflogistic/halflogisticcdf.png", "png")
+    clear()
+}
+
 public func tPlot() {
 
     fplot({x => tPDF(x, 1)}, -5.0, 5.0).display_name("a = 1.0")
@@ -889,6 +951,9 @@ public func continuousPlot() {
     // genhalflogisticPlot()
     // gilbratPlot()
     // gompertzPlot()
+    halfcauchyPlot()
+    halfgennormPlot()
+    halflogisticPlot() 
     // tPlot()
     f.height(f.height() * 2)
 }
