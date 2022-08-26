@@ -16,6 +16,8 @@ import linear.Matrix
 import linear.matrix
 import linear.empty
 import linear.approxEqual
+import stats.utils.comb
+import utils.AssertionException
 
 
 public func vander<T>(x: Vector<T>, N: Int64, increasing!:Bool = false): Matrix<T> where T <: Float<T> {
@@ -104,6 +106,40 @@ public func hilbert<T>(N: Int64): Matrix<T> where T <: Float<T> {
     for (i in 0..N) {
         for (j in 0..N) {
             res[i,j] = T.fromInt(1) / T.fromInt(i + j + 1)
+        }
+    }
+    return res
+}
+
+public func leslie<T>(f: Vector<T>, s: Vector<T>): Matrix<T> where T <: Number<T> {
+    let sz = f.size()
+    if (s.size() != sz - 1) {
+        throw AssertionException("leslie: size of vectors does not match")
+    }
+
+    let res = zeros<T>(sz, sz)
+    for (i in 0..sz) {
+        res[0,i] = f[i]
+    }
+    for (i in 0..sz-1) {
+        res[i+1,i] = s[i]
+    }
+    return res
+}
+
+public func pascal(n: Int64, kind!:String="symmetric"): Matrix<Int64> {
+    let res = zeros<Int64>(n, n)
+    for (i in 0..n) {
+        for (j in 0..n) {
+            if (kind == "symmetric") {
+                res[i,j] = comb(i+j, i)
+            } else if (kind == "lower") {
+                res[i,j] = comb(i, j)
+            } else if (kind == "upper") {
+                res[i,j] = comb(j, i)
+            } else {
+                throw AssertionException("pascal: unrecognized kind")
+            }
         }
     }
     return res
@@ -213,5 +249,51 @@ public class TestSpecialMatrix {
             [0.333333, 0.250000, 0.200000]
         ])
         @Assert(approxEqual(hilbert<Float64>(3), expected_res, atol:1e-6))
+    }
+
+    @TestCase
+    func testLeslie(): Unit {
+        let f = vector<Float64>([0.1, 2.0, 1.0, 0.1])
+        let s = vector<Float64>([0.2, 0.8, 0.7])
+        let expected_res = matrix<Float64>([
+            [0.1, 2.0, 1.0, 0.1],
+            [0.2, 0.0, 0.0, 0.0],
+            [0.0, 0.8, 0.0, 0.0],
+            [0.0, 0.0, 0.7, 0.0]
+        ])
+        @Assert(approxEqual(leslie(f, s), expected_res))
+    }
+
+    @TestCase
+    func testPascal(): Unit {
+        let expected_res = matrix<Int64>([
+            [1, 1, 1, 1],
+            [1, 2, 3, 4],
+            [1, 3, 6, 10],
+            [1, 4, 10, 20]
+        ])
+        @Assert(pascal(4) == expected_res)
+    }
+
+    @TestCase
+    func testPascalLower(): Unit {
+        let expected_res = matrix<Int64>([
+            [1, 0, 0, 0],
+            [1, 1, 0, 0],
+            [1, 2, 1, 0],
+            [1, 3, 3, 1]
+        ])
+        @Assert(pascal(4, kind:"lower") == expected_res)
+    }
+
+    @TestCase
+    func testPascalUpper(): Unit {
+        let expected_res = matrix<Int64>([
+            [1, 1, 1, 1],
+            [0, 1, 2, 3],
+            [0, 0, 1, 3],
+            [0, 0, 0, 1]
+        ])
+        @Assert(pascal(4, kind:"upper") == expected_res)
     }
 }
