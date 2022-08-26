@@ -61,7 +61,7 @@ Coverage
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-**Total:** plot types 39/55, examples 223/314 (target: finish by September)
+**Total:** plot types 49/55, examples 251/314 (target: finish by September)
 
 Line Plots (11/11)
 ******************
@@ -136,39 +136,39 @@ GeoScatter       /2
 ================ ======
 
 
-Graphs (/2)
-***********
+Graphs (1/2)
+************
 
-================ ======
-Type             /9
-================ ======
-Digraph          /3
-Graph            /6
-================ ======
+================ =========== ====== ==========
+Type             Method      1/9    Link
+================ =========== ====== ==========
+Digraph                      /3
+Graph            graph       1/6
+================ =========== ====== ==========
 
-Images (1/3)
+Images (3/3)
 ************
 
 ================ ========= ====== ==========
-Type             Method    4/20   Link
+Type             Method    9/20   Link
 ================ ========= ====== ==========
 Image Show       imshow    4/11   :doc:`imshow`
-Image Matrix               /3
-Scaled Image               /6
+Image Matrix     image     3/3
+Scaled Image     imagesc   2/6
 ================ ========= ====== ==========
 
-Polar Plots (/5)
-****************
+Polar Plots (5/5)
+*****************
 
-================ ======
-Type             /23
-================ ======
-Compass          /2
-Ezpolar          /2
-Polarhistogram   /5
-PolarPlot        /8
-PlotScatter      /6
-================ ======
+==================== ============== ====== ==========
+Type                 Method         18/23  Link
+==================== ============== ====== ==========
+Polar Line Plot      polarplot      6/8
+Polar Scatter Plot   polarscatter   5/6
+Polar Histogram      polarhistogram 4/5
+Compass              compass        1/2
+Polar Function       ezpolar        2/2
+==================== ============== ====== ==========
 
 Surfaces (10/10)
 ****************
@@ -188,13 +188,13 @@ Fence                fence     3/3    :doc:`fence`
 Ribbon               ribbon    4/4    :doc:`ribbon`
 ==================== ========= ====== ==========
 
-Vector Fields (/3)
-******************
+Vector Fields (2/3)
+*******************
 
-================ ======
-Type             /9
-================ ======
-Feather          /1
-Quiver           /6
-Quiver3          /2
-================ ======
+================ ============ ====== ==========
+Type             Method       4/9    Link
+================ ============ ====== ==========
+Quiver           quiver       3/6
+Quiver 3D                     /2
+Feather          feather      1/1
+================ ============ ====== ==========

@@ -91,6 +91,22 @@ choSolve_ (a, b[, lower])        Solve equations using Cholesky decomposition
 polar_ (a)                       Compute the polar decomposition
 qr_ (a)                          QR decomposition
 qrMultiply_ (a, c)               QR decomposition, with Q multiplied by a matrix
+schur_ (a)                       Schur decomposition
+================================ ============
+
+Matrix Functions
+^^^^^^^^^^^^^^^^
+
+================================ ============
+Method                           Description
+================================ ============
+expm_ (A)                        Exponential of a matrix
+cosm_ (A)                        Cosine of a matrix
+sinm_ (A)                        Sine of a matrix
+tanm_ (A)                        Tangent function of a matrix
+coshm_ (A)                       Hyperbolic cosine of a matrix
+sinhm_ (A)                       Hyperbolic sine of a matrix
+tanhm_ (A)                       Hyperbolic tangent of a matrix
 ================================ ============
 
 Description
@@ -1002,3 +1018,19 @@ Description
     Compute the QR decomposition :math:`A=QR`, where :math:`Q` multiplied by
     another matrix :math:`C` is returned. The two returned matrices are :math:`QC` and
     :math:`R`.
+
+.. _schur:
+
+.. _expm:
+
+.. _cosm:
+
+.. _sinm:
+
+.. _tanm:
+
+.. _coshm:
+
+.. _sinhm:
+
+.. _tanhm:

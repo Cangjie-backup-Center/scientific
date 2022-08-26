@@ -19,7 +19,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 51/118 (target: 85 by September)
+**Total**: 59/117 (target: 85 by September)
 
 NumPy array creation (14/15)
 ****************************
@@ -67,7 +67,7 @@ hsplit
 vsplit
 ====================== ===============================
 
-SciPy Basics (15/22)
+SciPy Basics (15/21)
 ********************
 
 ====================== ===============================
@@ -113,7 +113,7 @@ eigh_tridiagonal
 eigvalsh_tridiagonal
 ====================== ===============================
 
-Decompositions (14/28)
+Decompositions (15/28)
 **********************
 
 ====================== ===============================
@@ -142,27 +142,27 @@ qr_insert
 rq
 qz
 ordqz
-schur
+schur                  :ref:`schur <schur>`
 rsf2csf
 hessenberg
 cdf2rdf
 cossin
 ====================== ===============================
 
-Matrix Functions (/14)
-**********************
+Matrix Functions (7/14)
+***********************
 
 ========================== ===============================
 Python Function            Link
 ========================== ===============================
-expm
+expm                       :ref:`expm <expm>`
 logm
-cosm
-sinm
-tanm
-coshm
-sinhm
-tanhm
+cosm                       :ref:`cosm <cosm>`
+sinm                       :ref:`sinm <sinm>`
+tanm                       :ref:`tanm <tanm>`
+coshm                      :ref:`coshm <coshm>`
+sinhm                      :ref:`sinhm <sinhm>`
+tanhm                      :ref:`tanhm <tanhm>`
 signm
 sqrtm
 funm

@@ -24,7 +24,7 @@ The following tables show coverage with respect to ``numpy`` and
 ``scipy.stat`` library. Functions in ``numpy`` are preceded by ``np.``.
 Other functions are from ``scipy.stat``.
 
-**Total**: 135/223 (target: 130 by September)
+**Total**: 135/221 (target: 130 by September)
 
 Continuous distributions (89/103)
 *********************************
@@ -224,7 +224,7 @@ median_abs_derivation
 bootstrap
 ======================== ===============
 
-Frequency statistics (/8)
+Frequency statistics (/6)
 *************************
 
 ======================== ===============
