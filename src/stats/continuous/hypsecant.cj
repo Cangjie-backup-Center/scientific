@@ -12,10 +12,6 @@ import numbers.assertApproxEqual
 public func hypsecantLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale   
 
-    if (y < 0.0) {
-        throw IllegalArgumentException("hypsecantLogPDF: input value out of bound.")
-    }
-
     let res = hypsecantPDF(x, loc: loc, scale: scale)
 
     if (res < 0.000001) {
@@ -31,10 +27,6 @@ public func hypsecantLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1
 public func hypsecantPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0) {
-        throw IllegalArgumentException("hypsecantPDF: input value out of bound.")
-    }
-
     return 1.0 / PI64 / cosh(y)
 }
 
@@ -45,10 +37,6 @@ public func hypsecantPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
 public func hypsecantCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0) {
-        throw IllegalArgumentException("hypsecantPDF: input value out of bound.")
-    }
-
     return 2.0 / PI64 * atan(exp(y))
 }
 
@@ -58,10 +46,6 @@ public func hypsecantCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
  */
 public func hypsecantLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
-
-    if (y < 0.0) {
-        throw IllegalArgumentException("hypsecantLogCDF: input value out of bound.")
-    }
 
     let temp = hypsecantCDF(x, loc: loc, scale: scale)
 

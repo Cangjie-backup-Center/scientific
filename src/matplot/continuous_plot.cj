@@ -892,6 +892,152 @@ public func halflogisticPlot() {
     clear()
 }
 
+public func halfnormPlot() {
+
+    fplot({x => halfnormPDF(x)}, 0.01, 3.0)
+    title("halfnorm PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/halfnorm/halfnormpdf.png", "png")
+    clear()
+
+    fplot({x => halfnormCDF(x)}, 0.01, 3.0)
+    title("halfnorm CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/halfnorm/halfnormcdf.png", "png")
+    clear()
+}
+
+public func hypsecantPlot() {
+
+    fplot({x => hypsecantPDF(x)}, -4.0, 4.0)
+    title("hypsecant PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/hypsecant/hypsecantpdf.png", "png")
+    clear()
+
+    fplot({x => hypsecantCDF(x)}, -4.0, 4.0)
+    title("hypsecant CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/hypsecant/hypsecantcdf.png", "png")
+    clear()
+}
+
+public func invgammaPlot() {
+
+    fplot({x => invgammaPDF(x, 1.0)}, 0.01, 1.0).display_name("k = 1.0")
+    hold(true)
+    fplot({x => invgammaPDF(x, 2.0)}, 0.01, 1.0).display_name("k = 2.0")
+    fplot({x => invgammaPDF(x, 3.0)}, 0.01, 1.0).display_name("k = 3.0")
+    hold(false)
+    title("invgamma PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/invgamma/invgammapdf.png", "png")
+    clear()
+
+    fplot({x => invgammaCDF(x, 1.0)}, 0.01, 1.0).display_name("k = 1.0")
+    hold(true)
+    fplot({x => invgammaCDF(x, 2.0)}, 0.01, 1.0).display_name("k = 2.0")
+    fplot({x => invgammaCDF(x, 3.0)}, 0.01, 1.0).display_name("k = 3.0")
+    hold(false)
+    title("invgamma CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/invgamma/invgammacdf.png", "png")
+    clear()
+}
+
+
+public func invgaussPlot() {
+
+    fplot({x => invgaussPDF(x, 1.0)}, 0.01, 2.0).display_name("k = 1.0")
+    hold(true)
+    fplot({x => invgaussPDF(x, 2.0)}, 0.01, 2.0).display_name("k = 2.0")
+    fplot({x => invgaussPDF(x, 3.0)}, 0.01, 2.0).display_name("k = 3.0")
+    hold(false)
+    title("invgauss PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/invgauss/invgausspdf.png", "png")
+    clear()
+
+    fplot({x => invgaussCDF(x, 1.0)}, 0.02, 2.0).display_name("k = 1.0")
+    hold(true)
+    fplot({x => invgaussCDF(x, 2.0)}, 0.02, 2.0).display_name("k = 2.0")
+    fplot({x => invgaussCDF(x, 3.0)}, 0.02, 2.0).display_name("k = 3.0")
+    hold(false)
+    title("invgauss CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/invgauss/invgausscdf.png", "png")
+    clear()
+}
+
+
+public func invweibullPlot() {
+
+    fplot({x => invweibullPDF(x, 1.0)}, 0.01, 2.0).display_name("k = 1.0")
+    hold(true)
+    fplot({x => invweibullPDF(x, 2.0)}, 0.01, 2.0).display_name("k = 2.0")
+    fplot({x => invweibullPDF(x, 3.0)}, 0.01, 2.0).display_name("k = 3.0")
+    hold(false)
+    title("invweibull PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/invweibull/invweibullpdf.png", "png")
+    clear()
+
+    fplot({x => invweibullCDF(x, 1.0)}, 0.01, 2.0).display_name("k = 1.0")
+    hold(true)
+    fplot({x => invweibullCDF(x, 2.0)}, 0.01, 2.0).display_name("k = 2.0")
+    fplot({x => invweibullCDF(x, 3.0)}, 0.01, 2.0).display_name("k = 3.0")
+    hold(false)
+    title("invweibull CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/invweibull/invweibullcdf.png", "png")
+    clear()
+}
+
+
+public func johnsonsbPlot() {
+
+    fplot({x => johnsonsbPDF(x, 1.0, 2.0)}, 0.01, 0.99).display_name("a = 1.0, b = 2.0")
+    hold(true)
+    fplot({x => johnsonsbPDF(x, 2.0, 4.0)}, 0.01, 0.99).display_name("a = 2.0, b = 4.0")
+    fplot({x => johnsonsbPDF(x, 3.0, 5.0)}, 0.01, 0.99).display_name("a = 3.0, b = 5.0")
+    hold(false)
+    title("johnsonsb PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/johnsonsb/johnsonsbpdf.png", "png")
+    clear()
+
+    fplot({x => johnsonsbCDF(x, 1.0, 2.0)}, 0.01, 0.99).display_name("a = 1.0, b = 2.0")
+    hold(true)
+    fplot({x => johnsonsbCDF(x, 2.0, 4.0)}, 0.01, 0.99).display_name("a = 2.0, b = 4.0")
+    fplot({x => johnsonsbCDF(x, 3.0, 5.0)}, 0.01, 0.99).display_name("a = 3.0, b = 5.0")
+    hold(false)
+    title("johnsonsb CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/johnsonsb/johnsonsbcdf.png", "png")
+    clear()
+}
+
+
 public func tPlot() {
 
     fplot({x => tPDF(x, 1)}, -5.0, 5.0).display_name("a = 1.0")
@@ -951,9 +1097,15 @@ public func continuousPlot() {
     // genhalflogisticPlot()
     // gilbratPlot()
     // gompertzPlot()
-    halfcauchyPlot()
-    halfgennormPlot()
-    halflogisticPlot() 
+    // halfcauchyPlot()
+    // halfgennormPlot()
+    // halflogisticPlot() 
+    // halfnormPlot()
+    // hypsecantPlot()
+    // invgammaPlot()
+    invgaussPlot()
+    invweibullPlot()
+    johnsonsbPlot()
     // tPlot()
     f.height(f.height() * 2)
 }
