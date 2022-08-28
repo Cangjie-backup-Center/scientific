@@ -64,6 +64,459 @@ foreign func LAPACKE_cgeev(
     ldvr: IntNative            // leading dimension of vr
 ): Int64
 
+
+/* DSYEVR computes the eigenvalues and, optionally, the left and/or right eigenvectors for SY matrices */
+foreign func LAPACKE_dsyevr(
+    matrix_layout: IntNative,  
+    jobz: UInt8,            
+    range: UInt8,
+    uplo: UInt8,              
+    n: IntNative,              
+    a: CPointer<Float64>,      
+    lda: IntNative,           
+    vl: Float64,
+    vu: Float64,     
+    il: IntNative,
+    iu: IntNative,
+    abstol: Float64,
+    m: CPointer<Int64>,
+    w: CPointer<Float64>,
+    z: CPointer<Float64>,
+    ldz: IntNative,
+    isuppz: CPointer<Int64>                
+): Int64
+
+
+foreign func LAPACKE_dsbevd(
+    matrix_layout: IntNative,  
+    jobz: UInt8,            
+    uplo: UInt8,              
+    n: IntNative,
+    kd: IntNative,              
+    ab: CPointer<Float64>,      
+    ldab: IntNative,
+    w: CPointer<Float64>,
+    z: CPointer<Float64>,
+    ldz: IntNative        
+): Int64
+
+/* DSBEVX computes selected eigenvalues and, optionally, eigenvectors
+ of a real symmetric band matrix A. */
+foreign func LAPACKE_dsbevx(
+    matrix_layout: IntNative,  
+    jobz: UInt8,            
+    range: UInt8,
+    uplo: UInt8,              
+    n: IntNative,
+    kd: IntNative,              
+    ab: CPointer<Float64>,      
+    ldab: IntNative,
+    q: CPointer<Float64>,      
+    ldq: IntNative,            
+    vl: Float64,
+    vu: Float64,     
+    il: IntNative,
+    iu: IntNative,
+    abstol: Float64,
+    m: CPointer<Int64>,
+    w: CPointer<Float64>,
+    z: CPointer<Float64>,
+    ldz: IntNative,
+    ifail: CPointer<Int64>                
+): Int64
+
+
+
+/* DSTEMR computes selected eigenvalues and, optionally, eigenvectors
+ of a real symmetric tridiagonal matrix T. */
+foreign func LAPACKE_dstemr(
+    matrix_layout: IntNative,  
+    jobz: UInt8,            
+    range: UInt8,        
+    n: IntNative,  
+    d: CPointer<Float64>,
+    e: CPointer<Float64>,        
+    vl: Float64,
+    vu: Float64,     
+    il: IntNative,
+    iu: IntNative,
+    m: CPointer<Int64>,
+    w: CPointer<Float64>,
+    z: CPointer<Float64>,
+    ldz: IntNative,
+    nzc: IntNative,
+    isuppz: CPointer<Int64>,
+    tryrac: CPointer<Int64>                
+): Int64
+
+public func testDstemr() {
+    print("    - testDsbevx\n")
+    var d = vector<Float64>(
+        [3.0, 3.0, 3.0, 3.0]
+    )
+    var e = vector<Float64>(
+        [-1.0, -1.0, -1.0, -1.0]
+    )
+    let N: Int64 = d.size()
+    var vl: Float64 = 0.0
+    var vu: Float64 = 0.0
+    var il: Int64 = 0
+    var iu: Int64 = 0
+    let ldz: Int64 = N
+    let nzc: Int64 = N
+    var w = zeros<Float64>(N)
+    var m = zeros<Int64>(N)
+    var z = zeros<Float64>(ldz, N)
+    var isuppz = zeros<Int64>(2 * N)
+    var tryrac = zeros<Int64>(N)
+    let info = unsafe { LAPACKE_dstemr(LAPACK_COL_MAJOR, LAPACK_VECTOR, LAPACK_ALL_EIGENVALUES,
+                        IntNative(N), d.ptr, e.ptr, vl, vu, IntNative(il), IntNative(iu), m.ptr,
+                        w.ptr, z.ptr, IntNative(ldz), IntNative(nzc), isuppz.ptr, tryrac.ptr) }
+    var expected_w = vector<Float64>(
+        [1.381966, 2.381966, 3.618034, 4.618034]
+    )
+    var expected_z = matrix<Float64>(
+        [[0.371748,  0.601501,  0.601501,  0.371748],
+         [0.601501,  0.371748, -0.371748, -0.601501],
+         [0.601501, -0.371748, -0.371748,  0.601501],
+         [0.371748, -0.601501,  0.601501, -0.371748]]
+    )
+    assertApproxEqual(w, expected_w, atol:1e-6)
+    assertApproxEqual(z, expected_z, atol:1e-6) 
+}
+
+public func eigh_tridiagonal(d: Vector<Float64>, e: Vector<Float64>, eigvals_only!:Bool = false):
+                             (Vector<Float64>, Matrix<Float64>) {
+    let N: Int64 = d.size()
+    var vl: Float64 = 0.0
+    var vu: Float64 = 0.0
+    var il: Int64 = 0
+    var iu: Int64 = 0
+    let ldz: Int64 = N
+    let nzc: Int64 = N
+    var w = zeros<Float64>(N)
+    var m = zeros<Int64>(N)
+    var z = zeros<Float64>(ldz, N)
+    var isuppz = zeros<Int64>(2 * N)
+    var tryrac = zeros<Int64>(N)
+    if (eigvals_only) {
+        let info = unsafe { LAPACKE_dstemr(LAPACK_COL_MAJOR, LAPACK_NO_VECTOR, LAPACK_ALL_EIGENVALUES,
+                        IntNative(N), d.ptr, e.ptr, vl, vu, IntNative(il), IntNative(iu), m.ptr,
+                        w.ptr, z.ptr, IntNative(ldz), IntNative(nzc), isuppz.ptr, tryrac.ptr) }
+    } else {
+        let info = unsafe { LAPACKE_dstemr(LAPACK_COL_MAJOR, LAPACK_VECTOR, LAPACK_ALL_EIGENVALUES,
+                        IntNative(N), d.ptr, e.ptr, vl, vu, IntNative(il), IntNative(iu), m.ptr,
+                        w.ptr, z.ptr, IntNative(ldz), IntNative(nzc), isuppz.ptr, tryrac.ptr) }
+    }
+    return(w, z)
+}
+
+public func eigvalsh_tridiagonal(d: Vector<Float64>, e: Vector<Float64>) {
+    return eigh_tridiagonal(d, e, eigvals_only:true)
+}
+
+
+public func testEighTridiagonal() {
+    print("    - testEighTridiagonal\n")
+    var d = vector<Float64>(
+        [3.0, 3.0, 3.0, 3.0]
+    )
+    var e = vector<Float64>(
+        [-1.0, -1.0, -1.0, -1.0]
+    )
+    var (w, z) = eigh_tridiagonal(d, e)
+    var expected_w = vector<Float64>(
+        [1.381966, 2.381966, 3.618034, 4.618034]
+    )
+    var expected_z = matrix<Float64>(
+        [[0.371748,  0.601501,  0.601501,  0.371748],
+         [0.601501,  0.371748, -0.371748, -0.601501],
+         [0.601501, -0.371748, -0.371748,  0.601501],
+         [0.371748, -0.601501,  0.601501, -0.371748]]
+    )
+    assertApproxEqual(w, expected_w, atol:1e-6)
+    assertApproxEqual(z, expected_z, atol:1e-6) 
+}
+
+public func testEigvalshTridiagonal() {
+    print("    - testEigvalshTridiagonal\n")
+    var d = vector<Float64>(
+        [3.0, 3.0, 3.0, 3.0]
+    )
+    var e = vector<Float64>(
+        [-1.0, -1.0, -1.0, -1.0]
+    )
+    var (w, z) = eigh_tridiagonal(d, e)
+    var expected_w = vector<Float64>(
+        [1.381966, 2.381966, 3.618034, 4.618034]
+    )
+    assertApproxEqual(w, expected_w, atol:1e-6)
+}
+
+public func testDsbevd() {
+    print("    - testDsbevd\n")
+    var ab = matrix<Float64>(
+        [[1.0, 2.0, 3.0, 4.0],
+         [5.0, 5.0, 5.0, 0.0],
+         [2.0, 2.0, 0.0, 0.0],
+         [0.0, 0.0, 0.0, 0.0]]
+    )
+    let N: Int64 = ab.getCols()
+    let kd: Int64 = ab.getRows() - 1
+    let ldab: Int64 = kd + 1
+    let ldz: Int64 = N
+    var w = zeros<Float64>(N)
+    var z = zeros<Float64>(ldz, N)
+    var ifail = zeros<Int64>(N)
+    let info = unsafe { LAPACKE_dsbevd(LAPACK_COL_MAJOR, LAPACK_VECTOR,
+                        LAPACK_LOWER_TRIANGULAR, IntNative(N), IntNative(kd), ab.ptr, IntNative(ldab),                   
+                        w.ptr,z.ptr, IntNative(ldz)) }
+}
+
+public func eig_banded(ab: Matrix<Float64>, eigvals_only!:Bool = false): (Vector<Float64>, Matrix<Float64>) {
+    let N: Int64 = ab.getCols()
+    let kd: Int64 = ab.getRows() - 1
+    let ldab: Int64 = kd + 1
+    let ldz: Int64 = N
+    var w = zeros<Float64>(N)
+    var z = zeros<Float64>(ldz, N)
+    var ifail = zeros<Int64>(N)
+    if (eigvals_only) {
+        let info = unsafe { LAPACKE_dsbevd(LAPACK_COL_MAJOR, LAPACK_NO_VECTOR,
+                        LAPACK_LOWER_TRIANGULAR, IntNative(N), IntNative(kd), ab.ptr, IntNative(ldab),                   
+                        w.ptr,z.ptr, IntNative(ldz)) }
+    } else {
+        let info = unsafe { LAPACKE_dsbevd(LAPACK_COL_MAJOR, LAPACK_VECTOR,
+                        LAPACK_LOWER_TRIANGULAR, IntNative(N), IntNative(kd), ab.ptr, IntNative(ldab),                   
+                        w.ptr,z.ptr, IntNative(ldz)) }
+    }
+    return(w, z)
+}
+
+public func eigvals_banded(ab: Matrix<Float64>) {
+    return eig_banded(ab, eigvals_only:true)
+}
+
+public func testEigBanded() {
+    print("    - testEigBanded\n")
+    var ab = matrix<Float64>(
+        [[1.0, 2.0, 3.0, 4.0],
+         [5.0, 5.0, 5.0, 0.0],
+         [2.0, 2.0, 0.0, 0.0],
+         [0.0, 0.0, 0.0, 0.0]]
+    )
+    var (w, z) = eig_banded(ab)
+    var expected_w = vector<Float64>(
+        [-4.262005, -2.229872, 3.952223, 12.539654]
+    )
+    var expected_z = matrix<Float64>(
+        [[ 0.545851, -0.490263,  -0.589435, 0.338015],
+         [-0.734039,  0.048276,  -0.411239, 0.538274],
+         [ 0.398961,  0.671053,   0.158026, 0.604604],
+         [-0.063753, -0.554075,   0.677109, 0.480063]]
+    )
+    assertApproxEqual(w, expected_w, atol:1e-6)
+    assertApproxEqual(z, expected_z, atol:1e-6) 
+    
+}
+
+public func testEigvalsBanded() {
+    print("    - testEigvalsBanded\n")
+    var ab = matrix<Float64>(
+        [[1.0, 2.0, 3.0, 4.0],
+         [5.0, 5.0, 5.0, 0.0],
+         [2.0, 2.0, 0.0, 0.0],
+         [0.0, 0.0, 0.0, 0.0]]
+    )
+    var (w, z) = eigvals_banded(ab)
+    var expected_w = vector<Float64>(
+        [-4.262005, -2.229872, 3.952223, 12.539654]
+    )
+    assertApproxEqual(w, expected_w, atol:1e-6)
+}
+
+
+
+
+public func testDsbevx() {
+    print("    - testDsbevx\n")
+    var ab = matrix<Float64>(
+        [[1.0, 2.0, 3.0, 4.0],
+         [5.0, 5.0, 5.0, 0.0],
+         [2.0, 2.0, 0.0, 0.0],
+         [0.0, 0.0, 0.0, 0.0]]
+    )
+    let N: Int64 = ab.getCols()
+    let kd: Int64 = ab.getRows() - 1
+    let ldab: Int64 = kd + 1
+    let ldq: Int64 = N
+    var q = zeros<Float64>(ldq, N)
+    var vl: Float64 = 0.0
+    var vu: Float64 = 0.0
+    var il: Int64 = 0
+    var iu: Int64 = 0
+    let abstol: Float64 = 1e-6
+    let ldz: Int64 = N
+    var w = zeros<Float64>(N)
+    var m = zeros<Int64>(N)
+    
+    var z = zeros<Float64>(ldz, N)
+    
+    var ifail = zeros<Int64>(N)
+    
+    let info = unsafe { LAPACKE_dsbevx(LAPACK_COL_MAJOR, LAPACK_VECTOR, LAPACK_ALL_EIGENVALUES,
+                        LAPACK_LOWER_TRIANGULAR, IntNative(N), IntNative(kd), ab.ptr, IntNative(ldab),                   
+                        q.ptr, IntNative(ldq), vl, vu, IntNative(il), IntNative(iu), abstol, m.ptr,
+                        w.ptr,z.ptr, IntNative(ldz), ifail.ptr) }
+    // print("info=${info}\n")
+
+    // print("w:\n")
+    // for (i in 0..4) {
+    //     print("${w[i]}\n")
+    // }
+    // print("z:\n")
+    // for( i in 0..4) {
+    //     for (j in 0..4) {
+    //         print("${z[i,j]} ")
+    //     }
+    //     print("\n")
+    // }
+
+
+
+}
+
+public func eigh(a: Matrix<Float64>, eigvals_only!:Bool = false): (Vector<Float64>, Matrix<Float64>) {
+    let N: Int64 = a.getCols()
+    var vl: Float64 = 0.0
+    var vu: Float64 = 0.0
+    var il: Int64 = 0
+    var iu: Int64 = 0
+    let abstol: Float64 = 1e-6
+    let ldz: Int64 = N
+    var w = zeros<Float64>(N)
+    var m = zeros<Int64>(N)
+    var z = zeros<Float64>(ldz, N)
+    var isuppz = zeros<Int64>(2 * N)
+    if (eigvals_only) {
+        let info = unsafe { LAPACKE_dsyevr(LAPACK_COL_MAJOR, LAPACK_NO_VECTOR, LAPACK_ALL_EIGENVALUES,
+                        LAPACK_LOWER_TRIANGULAR, IntNative(N), a.ptr, IntNative(N),                   
+                        vl, vu, IntNative(il), IntNative(iu), abstol, m.ptr, w.ptr,z.ptr,
+                        IntNative(ldz), isuppz.ptr) }
+    } else {
+        let info = unsafe { LAPACKE_dsyevr(LAPACK_COL_MAJOR, LAPACK_VECTOR, LAPACK_ALL_EIGENVALUES,
+                        LAPACK_LOWER_TRIANGULAR, IntNative(N), a.ptr, IntNative(N),                   
+                        vl, vu, IntNative(il), IntNative(iu), abstol, m.ptr, w.ptr,z.ptr,
+                        IntNative(ldz), isuppz.ptr) }
+    }
+    return(w, z)
+}
+
+public func eigvalsh(a: Matrix<Float64>) {
+    return eigh(a, eigvals_only:true)
+}
+
+public func testEigvalsh() {
+    print("    - testEigvalsh\n")
+    var a = matrix<Float64>(
+        [[6.0, 3.0, 1.0, 5.0],
+         [3.0, 0.0, 5.0, 1.0],
+         [1.0, 5.0, 6.0, 2.0],
+         [5.0, 1.0, 2.0, 2.0]]
+    )
+    var (w, z) = eigvalsh(a)
+    var expected_w = vector<Float64>(
+        [-3.74637491, -0.76263923, 6.08502336, 12.42399079]
+    )
+    assertApproxEqual(w, expected_w, atol:1e-6)
+}
+
+public func testEigh() {
+    print("    - testEigh\n")
+    var a = matrix<Float64>(
+        [[34.0, -4.0, -10.0,  -7.0,   2.0],
+         [-4.0,  7.0,   2.0,  12.0,   0.0],
+         [-10.0, 2.0,  44.0,   2.0, -19.0],
+         [-7.0, 12.0,   2.0,  79.0, -34.0],
+         [2.0,   0.0, -19.0, -34.0,  29.0]]
+    )
+    var (w, z) = eigh(a)
+    var expected_w = vector<Float64>(
+        [0.000001, 9.119382, 31.587600, 51.433367, 100.859651]
+    )
+    var expected_z = matrix<Float64>(
+        [[-0.042499, -0.243066,  0.892827, -0.349513,  0.140762],
+         [ 0.662479, -0.721978, -0.158056, -0.029858, -0.118300],
+         [-0.281040, -0.315582,  0.263317,  0.840945, -0.211894],
+         [-0.353773, -0.155937, -0.070130, -0.367218, -0.843067],
+         [-0.595967, -0.543836, -0.321907, -0.186846,  0.458836]]
+    )
+    assertApproxEqual(w, expected_w, atol:1e-6)
+    assertApproxEqual(z, expected_z, atol:1e-6) 
+    
+}
+
+public func testDsyevr() {
+    print("    - testDsyevr\n")
+
+    var a = matrix<Float64>(
+        [[34.0, -4.0, -10.0,  -7.0,   2.0],
+         [-4.0,  7.0,   2.0,  12.0,   0.0],
+         [-10.0, 2.0,  44.0,   2.0, -19.0],
+         [-7.0, 12.0,   2.0,  79.0, -34.0],
+         [2.0,   0.0, -19.0, -34.0,  29.0]]
+    )
+    let N: Int64 = a.getCols()
+    var vl: Float64 = 0.0
+    var vu: Float64 = 0.0
+    var il: Int64 = 0
+    var iu: Int64 = 0
+    let abstol: Float64 = 1e-6
+    let ldz: Int64 = N
+    var w = zeros<Float64>(N)
+    var m = zeros<Int64>(N)
+    
+    var z = zeros<Float64>(ldz, N)
+    
+    var isuppz = zeros<Int64>(2 * N)
+    
+    let info = unsafe { LAPACKE_dsyevr(LAPACK_COL_MAJOR, LAPACK_VECTOR, LAPACK_ALL_EIGENVALUES,
+                        LAPACK_LOWER_TRIANGULAR, IntNative(N), a.ptr, IntNative(N),                   
+                        vl, vu, IntNative(il), IntNative(iu), abstol, m.ptr, w.ptr,z.ptr,
+                        IntNative(ldz), isuppz.ptr) }
+    var expected_w = vector<Float64>(
+        [0.000001, 9.119382, 31.587600, 51.433367, 100.859651]
+    )
+    var expected_z = matrix<Float64>(
+        [[-0.042499, -0.243066,  0.892827, -0.349513,  0.140762],
+         [ 0.662479, -0.721978, -0.158056, -0.029858, -0.118300],
+         [-0.281040, -0.315582,  0.263317,  0.840945, -0.211894],
+         [-0.353773, -0.155937, -0.070130, -0.367218, -0.843067],
+         [-0.595967, -0.543836, -0.321907, -0.186846,  0.458836]]
+    )
+   
+
+    assertApproxEqual(w, expected_w, atol:1e-6)
+    assertApproxEqual(z, expected_z, atol:1e-6)                        
+    // print("info=${info}\n")
+    // print("w:\n")
+    // for (i in 0..5) {
+    //     print("${w[i]}\n")
+    // }
+    // print("z:\n")
+    // for( i in 0..5) {
+    //     for (j in 0..5) {
+    //         print("${z[i,j]} ")
+    //     }
+    //     print("\n")
+    // }
+    // print("isuppz\n")
+    // for (i in 0..10) {
+    //     print("${isuppz[i]}\n")
+    // }
+
+}
+
 public func testDgeev() {
     print("    - testDgeev\n")
 
