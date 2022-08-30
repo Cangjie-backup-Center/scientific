@@ -4,7 +4,7 @@ Bar Plot
 Examples
 --------
 
-1. Basic bar plot
+1. Basic bar plot (providing only :math:`y` values).
 
 ::
 
@@ -33,7 +33,7 @@ Result:
     :align: center
     :width: 360
 
-3. Bar plot with custom width (providing :math:`x,width` values).
+3. Bar plot with custom width (providing :math:`y,width` values).
 
 ::
 
@@ -69,7 +69,7 @@ Result:
     let Y = matrix([[2.0, 2.0, 2.0, 2.0],
                     [2.0, 5.0, 8.0, 11.0],
                     [3.0, 6.0, 9.0, 12.0]])
-    bar(Y)
+    barstacked(Y)
 
 Result:
 
