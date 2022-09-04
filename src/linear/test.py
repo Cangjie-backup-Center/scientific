@@ -3,7 +3,7 @@ from numpy import dtype
 import scipy
 from numpy import transpose
 from scipy import matmul
-from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm,eigh,eig_banded,eigh_tridiagonal
+from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm,eigh,eig_banded,eigh_tridiagonal,cholesky_banded,cho_solve_banded
 from numpy.lib.scimath import sqrt as csqrt
 from itertools import product
 from numpy import asarray, Inf, dot, floor, eye, diag, exp, \
@@ -135,11 +135,8 @@ def _pade13(A):
 #print(sinm(1j*a))
 # print(tanm(a22))
 # print(expmm(a))
-d = 3*np.ones(4)
-
-e = -1*np.ones(3)
-print(d)
-print(e)
-w, v = eigh_tridiagonal(d, e)
-print(w)
-print(v)
+Ab = np.array([[0, 0, 1j, 2, 3j], [0, -1, -2, 3, 4], [9, 8, 7, 6, 9]])
+c = cholesky_banded(Ab)
+x = cho_solve_banded((c, False), np.ones(5))
+#print(c)
+print(x)
