@@ -89,7 +89,7 @@ class matplot::line_spec* c_contour_line_spec(class matplot::surface* s) {
     return &s->contour_line_spec();
 }
 
-class matplot::line_spec* c_line_spec_color(class matplot::line_spec* line_spec, char* c) {
+void c_line_spec_color(class matplot::line_spec* line_spec, char* c) {
     line_spec->color(c);
 }
 

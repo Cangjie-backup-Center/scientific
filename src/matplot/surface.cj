@@ -43,7 +43,7 @@ foreign func c_hidden_3d(s: CPointer<Unit>, b: Bool): CPointer<Unit>
 foreign func c_contour_line_spec(s: CPointer<Unit>): CPointer<Unit>
 
 /* Takes and returns pointer to Line spec */
-foreign func c_line_spec_color(line_spec: CPointer<Unit>, c: CString): CPointer<Unit>
+foreign func c_line_spec_color(line_spec: CPointer<Unit>, c: CString): Unit
 
 /* Mesh */
 foreign func c_mesh(
@@ -115,7 +115,7 @@ public class LineSpec {
         this.ptr = ptr
     }
 
-    public func color(c: String) {
+    public func color(c: String): Unit {
         unsafe { c_line_spec_color(this.ptr, CString(c)) }
     }
 }

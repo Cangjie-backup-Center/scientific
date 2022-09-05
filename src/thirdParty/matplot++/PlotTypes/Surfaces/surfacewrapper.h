@@ -41,7 +41,7 @@ class matplot::surface* c_hidden_3d(class matplot::surface* s, bool b);
 class matplot::line_spec* c_contour_line_spec(class matplot::surface* s);
 
 /* Functions about line_spec */
-class matplot::line_spec* c_line_spec_color(class matplot::line_spec* line_spec, char* c);
+void c_line_spec_color(class matplot::line_spec* line_spec, char* c);
 
 /* Mesh */
 class matplot::surface* c_mesh(double* X, double* Y, double* Z, size_t row, size_t col);
