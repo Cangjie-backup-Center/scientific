@@ -135,6 +135,25 @@ public func qrMultiply(a: Matrix<Float64>, c: Matrix<Float64>): (Matrix<Float64>
     return (qc, r)
 }
 
+// Given a and b, return (c, s) for the Givens rotation
+public func givens(a: Float64, b: Float64): (Float64, Float64) {
+    if (b == 0.0) {
+        return (1.0, 0.0)
+    } else {
+        if (abs(b) > abs(a)) {
+            let tau = -a / b
+            let s = 1.0 / sqrt(1.0 + tau * tau)
+            let c = s * tau
+            return (c, s)
+        } else {
+            let tau = -b / a
+            let c = 1.0 / sqrt(1.0 + tau * tau)
+            let s = c * tau
+            return (c, s)
+        }
+    }
+}
+
 @Test
 public class TestQR {
     @TestCase
@@ -302,5 +321,32 @@ public class TestQR {
         )
         @Assert(approxEqual(qc, expected_qc, atol:1e-6))
         @Assert(approxEqual(r, expected_r, atol:1e-6))
+    }
+
+    @TestCase
+    func testQrDelete(): Unit {
+        var a = matrix<Float64>(
+            [[  3.0,  -2.0,  -2.0, 1.0],
+             [  6.0,  -9.0,  -3.0, 2.0],
+             [ -3.0,  10.0,   1.0, 3.0]])
+        
+        let (q, r) = qr(a)
+
+        let k = 1
+        let r2 = empty<Float64>(r.getRows(), r.getCols() - 1)
+        for (i in 0..r.getRows()) {
+            for (j in 0..k) {
+                r2[i,j] = r[i,j]
+            }
+            for (j in k+1..r.getCols()) {
+                r2[i,j-1] = r[i,j]
+            }
+        }
+        println(r)
+        println(r2)
+
+        let (c, s) = givens(r2[1,1], r2[2,1])
+        println(c)
+        println(s)
     }
 }
