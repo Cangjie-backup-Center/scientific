@@ -1,5 +1,8 @@
 package linear
 
+from std import unittest.*
+from std import unittest.testmacro.*
+
 /* Compute the QR factorization of a matrix A. This functions returns
    information about elementary reflectors making up of Q.
 */
@@ -132,176 +135,172 @@ public func qrMultiply(a: Matrix<Float64>, c: Matrix<Float64>): (Matrix<Float64>
     return (qc, r)
 }
 
-public func testDgeqrf() {
-    print("    - testDgeqrf\n")
+@Test
+public class TestQR {
+    @TestCase
+    func testDgeqrf(): Unit {
+        var a = matrix<Float64>(
+            [[0.0, 3.0, 1.0],
+             [0.0, 4.0, -2.0],
+             [2.0, 1.0, 2.0]]
+        )
 
-    var a = matrix<Float64>(
-        [[0.0, 3.0, 1.0],
-         [0.0, 4.0, -2.0],
-         [2.0, 1.0, 2.0]]
-    )
+        let m = a.getRows()
+        let n = a.getCols() 
 
-    let m = a.getRows()
-    let n = a.getCols() 
+        var info = cj_dgeqrf(a)
 
-    var info = cj_dgeqrf(a)
-
-    var expected_factor = matrix<Float64>(
-        [[-2.000000, -1.000000, -2.000000],
-         [0.000000, -5.000000, 1.000000],
-         [1.000000, -0.333333, -2.000000]]
-    )
-    assertApproxEqual(a, expected_factor, atol:1e-6)
-}
-
-public func testDormqr() {
-    print("    - testDormqr\n")
-
-    var a = matrix<Float64>(
-        [[1.0, 0.0, 0.0],
-         [1.0, 1.0, 1.0],
-         [0.0, 0.0, 1.0]]
-    )
-
-    let m = a.getRows()
-    let n = a.getCols() 
-    let lda: Int64 = m
-    var tau = zeros<Float64>(n)
-    var cinfo = unsafe { LAPACKE_dgeqrf(LAPACK_COL_MAJOR, IntNative(m), IntNative(n),
-                         a.ptr, IntNative(lda), tau.ptr) }
-
-    let side: Char = 'l'
-    let trans: Char = 'n'
-    let cside: UInt32 = UInt32(side)
-    let ctrans: UInt32 = UInt32(trans)
-
-    let k: Int64 = m
-    let ldc: Int64 = m
-    var c = matrix<Float64>(
-        [[1.0, 0.0, 0.0],
-         [0.0, 1.0, 0.0],
-         [0.0, 0.0, 1.0]]
-    )
-
-    var info = unsafe { LAPACKE_dormqr(LAPACK_COL_MAJOR, UInt8(cside), UInt8(ctrans),
-                        IntNative(m), IntNative(n), IntNative(k), a.ptr, IntNative(lda),
-                        tau.ptr, c.ptr, IntNative(ldc)) }
-
-    // change the lower to zero to show R
-    for (i in 0..m) {
-        for (j in 0..n) {
-            if (i > j) {
-                a[i,j] = 0.0
-            }
-        }
+        var expected_factor = matrix<Float64>(
+            [[-2.000000, -1.000000, -2.000000],
+             [0.000000, -5.000000, 1.000000],
+             [1.000000, -0.333333, -2.000000]]
+        )
+        @Assert(approxEqual(a, expected_factor, atol:1e-6))
     }
-    var expected_factor = matrix<Float64>(
-        [[-1.414214, -0.707107, -0.707107],
-         [0.000000, 0.707107, 0.707107],
-         [0.000000, 0.000000, 1.000000]]
-    )
-    assertApproxEqual(a, expected_factor, atol:1e-6)
-}
 
+    // @TestCase
+    // func testDormqr(): Unit {
+    //     var a = matrix<Float64>(
+    //         [[1.0, 0.0, 0.0],
+    //          [1.0, 1.0, 1.0],
+    //          [0.0, 0.0, 1.0]]
+    //     )
 
-public func testQr1() {
-    var a = matrix<Float64>(
-        [[1.0, 0.0, 0.0],
-         [1.0, 1.0, 1.0],
-         [0.0, 0.0, 1.0]]
-    )
-    let (q, r) = qr(a)
-    var expected_q = matrix<Float64>(
-        [[-0.707107, -0.707107, 0.000000],
-         [-0.707107,  0.707107, 0.000000],
-         [ 0.000000,  0.000000, 1.000000]]
-    )
-    var expected_r = matrix<Float64>(
-        [[-1.414214, -0.707107, -0.707107],
-         [ 0.000000,  0.707107,  0.707107],
-         [ 0.000000,  0.000000,  1.000000]]
-    )
-    assertApproxEqual(q, expected_q, atol:1e-6)
-    assertApproxEqual(r, expected_r, atol:1e-6)
-    assertApproxEqual(q * r, a, atol:1e-6)
-}
+    //     let m = a.getRows()
+    //     let n = a.getCols() 
+    //     let lda: Int64 = m
+    //     var tau = zeros<Float64>(n)
+    //     var cinfo = unsafe { LAPACKE_dgeqrf(LAPACK_COL_MAJOR, IntNative(m), IntNative(n),
+    //                         a.ptr, IntNative(lda), tau.ptr) }
 
-public func testQr2() {
-    var a = matrix<Float64>(
-        [[1.0, 3.0, 3.0],
-         [2.0, 3.0, 2.0],
-         [2.0, 3.0, 3.0],
-         [1.0, 3.0, 2.0]]
-    )
-    let (q, r) = qr(a)
-    var expected_q = matrix<Float64>(
-        [[-0.316228, 0.632456, -0.500000],
-         [-0.632456, -0.316228, 0.500000],
-         [-0.632456, -0.316228, -0.500000],
-         [-0.316228, 0.632456, 0.500000]]
-    )
-    var expected_r = matrix<Float64>(
-        [[-3.162278, -5.692100, -4.743416],
-         [0.000000, 1.897367, 1.581139],
-         [0.000000, 0.000000, -1.000000]]
-    )
-    assertApproxEqual(q, expected_q, atol:1e-6)
-    assertApproxEqual(r, expected_r, atol:1e-6)
-    assertApproxEqual(q * r, a, atol:1e-6)
-}
+    //     let side: Char = 'l'
+    //     let trans: Char = 'n'
+    //     let cside: UInt32 = UInt32(side)
+    //     let ctrans: UInt32 = UInt32(trans)
 
-public func testQr3() {
-    var a = matrix<Float64>(
-        [[1.0, 3.0, 3.0],
-         [2.0, 3.0, 2.0],
-         [2.0, 3.0, 3.0],
-         [1.0, 3.0, 2.0]]
-    ).transpose()
+    //     let k: Int64 = m
+    //     let ldc: Int64 = m
+    //     var c = matrix<Float64>(
+    //         [[1.0, 0.0, 0.0],
+    //          [0.0, 1.0, 0.0],
+    //          [0.0, 0.0, 1.0]]
+    //     )
 
-    let (q, r) = qr(a)
-    var expected_q = matrix<Float64>(
-        [[-0.229416, 0.826234, 0.514496],
-         [-0.688247, 0.236067, -0.685994],
-         [-0.688247, -0.511478, 0.514496]]
-    )
-    var expected_r = matrix<Float64>(
-        [[-4.358899, -3.900067, -4.588315, -3.670652],
-         [0.000000, 1.337712, 0.826234, 0.511478],
-         [0.000000, 0.000000, 0.514496, -0.514496]]
-    )
-    assertApproxEqual(q, expected_q, atol:1e-6)
-    assertApproxEqual(r, expected_r, atol:1e-6)
-    assertApproxEqual(q * r, a, atol:1e-6)
-}
+    //     var info = unsafe { LAPACKE_dormqr(LAPACK_COL_MAJOR, UInt8(cside), UInt8(ctrans),
+    //                         IntNative(m), IntNative(n), IntNative(k), a.ptr, IntNative(lda),
+    //                         tau.ptr, c.ptr, IntNative(ldc)) }
 
-public func testQrMultiply() {
-    var a = matrix<Float64>(
-        [[1.0, 3.0, 3.0],
-         [2.0, 3.0, 2.0],
-         [2.0, 3.0, 3.0],
-         [1.0, 3.0, 2.0]]
-    )
+    //     // change the lower to zero to show R
+    //     for (i in 0..m) {
+    //         for (j in 0..n) {
+    //             if (i > j) {
+    //                 a[i,j] = 0.0
+    //             }
+    //         }
+    //     }
+    //     var expected_factor = matrix<Float64>(
+    //         [[-1.414214, -0.707107, -0.707107],
+    //          [0.000000, 0.707107, 0.707107],
+    //          [0.000000, 0.000000, 1.000000]]
+    //     )
+    //     @Assert(approxEqual(a, expected_factor, atol:1e-6))
+    // }
 
-    let (qc, r) = qrMultiply(a, 2.0 * eye(4, 3))
-    var expected_qc = matrix<Float64>(
-        [[-0.632456, 1.264911, -1.000000],
-         [-1.264911, -0.632456, 1.000000],
-         [-1.264911, -0.632456, -1.000000],
-         [-0.632456, 1.264911, 1.000000]]
-    )
-    var expected_r = matrix<Float64>(
-        [[-3.162278, -5.692100, -4.743416],
-         [0.000000, 1.897367, 1.581139],
-         [0.000000, 0.000000, -1.000000]]
-    )
-    assertApproxEqual(qc, expected_qc, atol:1e-6)
-    assertApproxEqual(r, expected_r, atol:1e-6)
-}
+    @TestCase
+    func testQr1(): Unit {
+        var a = matrix<Float64>(
+            [[1.0, 0.0, 0.0],
+             [1.0, 1.0, 1.0],
+             [0.0, 0.0, 1.0]]
+        )
+        let (q, r) = qr(a)
+        var expected_q = matrix<Float64>(
+            [[-0.707107, -0.707107, 0.000000],
+             [-0.707107,  0.707107, 0.000000],
+             [ 0.000000,  0.000000, 1.000000]]
+        )
+        var expected_r = matrix<Float64>(
+            [[-1.414214, -0.707107, -0.707107],
+             [ 0.000000,  0.707107,  0.707107],
+             [ 0.000000,  0.000000,  1.000000]]
+        )
+        @Assert(approxEqual(q, expected_q, atol:1e-6))
+        @Assert(approxEqual(r, expected_r, atol:1e-6))
+        @Assert(approxEqual(q * r, a, atol:1e-6))
+    }
 
-public func testQr() {
-    print("    - testQr\n")
-    testQr1()
-    testQr2()
-    testQr3()
-    testQrMultiply()
+    @TestCase
+    func testQr2(): Unit {
+        var a = matrix<Float64>(
+            [[1.0, 3.0, 3.0],
+             [2.0, 3.0, 2.0],
+             [2.0, 3.0, 3.0],
+             [1.0, 3.0, 2.0]]
+        )
+        let (q, r) = qr(a)
+        var expected_q = matrix<Float64>(
+            [[-0.316228, 0.632456, -0.500000],
+             [-0.632456, -0.316228, 0.500000],
+             [-0.632456, -0.316228, -0.500000],
+             [-0.316228, 0.632456, 0.500000]]
+        )
+        var expected_r = matrix<Float64>(
+            [[-3.162278, -5.692100, -4.743416],
+             [0.000000, 1.897367, 1.581139],
+             [0.000000, 0.000000, -1.000000]]
+        )
+        @Assert(approxEqual(q, expected_q, atol:1e-6))
+        @Assert(approxEqual(r, expected_r, atol:1e-6))
+        @Assert(approxEqual(q * r, a, atol:1e-6))
+    }
+
+    @TestCase
+    func testQr3(): Unit {
+        var a = matrix<Float64>(
+            [[1.0, 3.0, 3.0],
+             [2.0, 3.0, 2.0],
+             [2.0, 3.0, 3.0],
+             [1.0, 3.0, 2.0]]
+        ).transpose()
+
+        let (q, r) = qr(a)
+        var expected_q = matrix<Float64>(
+            [[-0.229416, 0.826234, 0.514496],
+             [-0.688247, 0.236067, -0.685994],
+             [-0.688247, -0.511478, 0.514496]]
+        )
+        var expected_r = matrix<Float64>(
+            [[-4.358899, -3.900067, -4.588315, -3.670652],
+             [0.000000, 1.337712, 0.826234, 0.511478],
+             [0.000000, 0.000000, 0.514496, -0.514496]]
+        )
+        @Assert(approxEqual(q, expected_q, atol:1e-6))
+        @Assert(approxEqual(r, expected_r, atol:1e-6))
+        @Assert(approxEqual(q * r, a, atol:1e-6))
+    }
+
+    @TestCase
+    func testQrMultiply(): Unit {
+        var a = matrix<Float64>(
+            [[1.0, 3.0, 3.0],
+             [2.0, 3.0, 2.0],
+             [2.0, 3.0, 3.0],
+             [1.0, 3.0, 2.0]]
+        )
+
+        let (qc, r) = qrMultiply(a, 2.0 * eye(4, 3))
+        var expected_qc = matrix<Float64>(
+            [[-0.632456, 1.264911, -1.000000],
+             [-1.264911, -0.632456, 1.000000],
+             [-1.264911, -0.632456, -1.000000],
+             [-0.632456, 1.264911, 1.000000]]
+        )
+        var expected_r = matrix<Float64>(
+            [[-3.162278, -5.692100, -4.743416],
+             [0.000000, 1.897367, 1.581139],
+             [0.000000, 0.000000, -1.000000]]
+        )
+        @Assert(approxEqual(qc, expected_qc, atol:1e-6))
+        @Assert(approxEqual(r, expected_r, atol:1e-6))
+    }
 }
