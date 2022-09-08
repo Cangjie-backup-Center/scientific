@@ -1065,6 +1065,55 @@ public func johnsonsuPlot() {
     clear()
 }
 
+public func kappa3Plot() {
+
+    fplot({x => kappa3PDF(x, 1.0)}, 0.01, 5.0).display_name("k=1.0")
+    hold(true)
+    fplot({x => kappa3PDF(x, 2.0)}, 0.01, 5.0).display_name("k=2.0")
+    fplot({x => kappa3PDF(x, 3.0)}, 0.01, 5.0).display_name("k=3.0")
+    hold(false)
+    title("kappa3 PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/kappa3/kappa3pdf.png", "png")
+    clear()
+
+    fplot({x => kappa3CDF(x, 1.0)}, 0.01, 5.0).display_name("k=1.0")
+    hold(true)
+    fplot({x => kappa3CDF(x, 2.0)}, 0.01, 5.0).display_name("k=2.0")
+    fplot({x => kappa3CDF(x, 3.0)}, 0.01, 5.0).display_name("k=3.0")
+    hold(false)
+    title("kappa3 CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/kappa3/kappa3cdf.png", "png")
+    clear()
+}
+
+
+public func kappa4Plot() {
+
+    fplot({x => kappa4PDF(x, 0.0, 0.0)}, 0.0, 4.0).display_name("h=k=0.0")
+    hold(false)
+    title("kappa4 PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/kappa4/kappa4pdf.png", "png")
+    clear()
+
+    fplot({x => kappa4CDF(x, 0.0, 0.0)}, 0.0, 4.0).display_name("h=k=0.0")
+    hold(false)
+    title("kappa4 CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/kappa4/kappa4cdf.png", "png")
+    clear()
+}
+
 
 public func tPlot() {
 
@@ -1135,6 +1184,8 @@ public func continuousPlot() {
     // invweibullPlot()
     // johnsonsbPlot()
     johnsonsuPlot()
+    kappa3Plot()
+    kappa4Plot()
     // tPlot()
     f.height(f.height() * 2)
 }
