@@ -69,6 +69,156 @@ Result:
 
 .. image:: ../../../tests/imgs/bin_scatter/bin_scatter_2.png
 
+3. Comparison between different binning algorithm.
+
+::
+
+    let f = gcf()
+    f.width(f.width() * 2)
+    f.height(f.height() * 2)
+    f.x_position(200)
+    f.y_position(100)
+
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = x * 2.0 + rand(r, 100000)
+
+    var b = BinScatterStyle.Automatic
+
+    subplot(2,3,0)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Automatic, bin_scatter_style: b)
+    title("Automatic")
+
+    subplot(2,3,1)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Integers, bin_scatter_style: b)
+    axis(Tight)
+    title("Integers")
+
+    subplot(2,3,2)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Scott, bin_scatter_style: b)
+    axis(Tight)
+    title("Scott's rule")
+
+    subplot(2,3,3)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.FD, bin_scatter_style: b)
+    axis(Tight)
+    title("Freedman-Diaconis rule")
+
+    subplot(2,3,4)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Sqrt, bin_scatter_style: b)
+    axis(Tight)
+    title("Square root rule")
+
+    subplot(2,3,5)
+    binscatter(x, y, binning_algorithm: BinningAlgorithm.Sturges, bin_scatter_style: b)
+    axis(Tight)
+    title("Sturges' rule")
+
+Result:
+
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_3.png
+
+4. Comparison between different normalization.
+
+::
+
+    let f = gcf()
+    f.width(f.width() * 2)
+    f.height(f.height() * 2)
+    f.x_position(200)
+    f.y_position(100)
+
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = x * 2.0 + rand(r, 100000)
+
+    var b = BinScatterStyle.Heatmap
+    var a = BinningAlgorithm.Automatic
+
+    subplot(2,3,0)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.Count)
+    axis(Tight)
+    title("Normalization: Count")
+
+    subplot(2,3,1)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.Probability)
+    axis(Tight)
+    title("Normalization: Probability")
+
+    subplot(2,3,2)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.CumulativeCount)
+    axis(Tight)
+    title("Normalization: Cumulative count")
+
+    subplot(2,3,3)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.CountDensity)
+    axis(Tight)
+    title("Normalization: Count density")
+
+    subplot(2,3,4)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.Pdf)
+    axis(Tight)
+    title("Normalization: PDF")
+
+    subplot(2,3,5)
+    binscatter(x, y, binning_algorithm: a, bin_scatter_style: b, 
+                normalization_alg: Normalization.Cdf)
+    axis(Tight)
+    title("Normalization: CDF")
+
+Result:
+
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_4.png
+
+5. Binned sactter plots with custom nbins_x and nbins_y.
+
+::
+
+    let f = gcf()
+    f.width(f.width() * 2)
+    f.height(f.height() * 2)
+    f.x_position(200)
+    f.y_position(100)
+    f.quiet_mode(true)
+
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 10000, 0.0, 1.0)
+    let y: Vector<Float64> = randn(r, 10000, 0.0, 1.0)
+
+    subplot(2,3,0)
+    scatter(x, y)
+    title("Scatter plot")
+
+    subplot(2,3,1)
+    binscatter(x, y, 30, 10, bin_scatter_style: Point_size)
+    title("Binned scatter plot: Point size")
+
+    subplot(2, 3, 2)
+    binscatter(x, y, 30, 10, bin_scatter_style: Point_alpha)
+    title("Binned scatter plot: Point alpha")
+
+    subplot(2, 3, 3)
+    binscatter(x, y, 30, 10, bin_scatter_style: Jitter)
+    title("Binned scatter plot: Jitter")
+
+    subplot(2, 3, 4)
+    binscatter(x, y, 30, 10, bin_scatter_style: Point_colormap)
+    title("Binned scatter plot: Colormap")
+
+    subplot(2, 3, 5)
+    binscatter(x, y, 30, 10, bin_scatter_style: Heatmap)
+    title("Binned scatter plot: Heatmap")
+    axis(Tight)
+
+Result:
+
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_5.png
+
 
 Methods
 -------

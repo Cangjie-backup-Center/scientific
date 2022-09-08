@@ -133,11 +133,7 @@ class matplot::axes_object* c_binscatter_bins_style(double* x, size_t x_len, dou
     axes_object_handles.push_back(handle);
     return handle.get();
 }
-                                                    
-// void c_colormap(matplot::axes_type* axes) {
-//     colormap(gca(), palette::parula());
-// }                                            
-
+                                                                                     
 #ifdef __cplusplus
 };
 #endif

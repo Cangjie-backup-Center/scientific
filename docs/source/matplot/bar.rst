@@ -228,10 +228,12 @@ Result:
     :width: 360
 
 
-    
+Description
+^^^^^^^^^^^
 
+.. function:: bar(y)
 
-    
+    :param y: Vector<Float64>
+    :return: Bars
 
-    
-    
+    Plot a bar plot.

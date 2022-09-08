@@ -292,11 +292,11 @@ public func testBinScatter7() {
 
 public func testBinnedScatter() {
     print("  + testBinnedScatter\n")
-    // testBinScatter1()
-    // testBinScatter2()
-    // testBinScatter3()
-    // testBinScatter4()
-    // testBinScatter5()
+    testBinScatter1()
+    testBinScatter2()
+    testBinScatter3()
+    testBinScatter4()
+    testBinScatter5()
     testBinScatter6()
     testBinScatter7()
 }
