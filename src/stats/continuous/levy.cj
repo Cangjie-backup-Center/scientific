@@ -13,7 +13,7 @@ foreign func erfc(a: Float64): Float64
 public func levyLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("levyLogPDF: input value out of bound.")
     }
 
@@ -28,7 +28,7 @@ public func levyLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
 public func levyPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("levyPDF: input value out of bound.")
     }
 
@@ -43,7 +43,7 @@ public func levyPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Flo
 public func levyCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("levyCDF: input value out of bound.")
     }
 
@@ -58,7 +58,7 @@ public func levyCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Flo
 public func levyLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0) {
+    if (y <= 0.0) {
         throw IllegalArgumentException("levyLogCDF: input value out of bound.")
     }
 

@@ -1,6 +1,7 @@
 Kappa 3 parameter distribution
 ==============================
 The probability density function for the `Kappa 3 parameter distribution` is:
+
 .. math::
 
     f(x, k) = k (k + x^k)^{-(k + 1)/k}

@@ -1115,6 +1115,95 @@ public func kappa4Plot() {
 }
 
 
+public func laplace_asymmetricPlot() {
+
+    fplot({x => laplace_asymmetricPDF(x, 1.0)}, -3.0, 3.0).display_name("k=1.0")
+    hold(true)
+    fplot({x => laplace_asymmetricPDF(x, 2.0)}, -3.0, 3.0).display_name("k=2.0")
+    fplot({x => laplace_asymmetricPDF(x, 3.0)}, -3.0, 3.0).display_name("k=3.0")
+    hold(false)
+    title("laplace_asymmetric PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/laplace_asymmetric/laplace_asymmetricpdf.png", "png")
+    clear()
+
+    fplot({x => laplace_asymmetricCDF(x, 1.0)}, -3.0, 3.0).display_name("k=1.0")
+    hold(true)
+    fplot({x => laplace_asymmetricCDF(x, 2.0)}, -3.0, 3.0).display_name("k=2.0")
+    fplot({x => laplace_asymmetricCDF(x, 3.0)}, -3.0, 3.0).display_name("k=3.0")
+    hold(false)
+    title("laplace_asymmetric CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/laplace_asymmetric/laplace_asymmetriccdf.png", "png")
+    clear()
+}
+
+public func laplacePlot() {
+
+    fplot({x => laplacePDF(x, 1.0, 1.0)}, -1.0, 7.0).display_name("a=b=1.0")
+    hold(true)
+    fplot({x => laplacePDF(x, 2.0, 2.0)}, -1.0, 7.0).display_name("a=b=2.0")
+    fplot({x => laplacePDF(x, 3.0, 3.0)}, -1.0, 7.0).display_name("a=b=3.0")
+    hold(false)
+    title("laplace PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/laplace/laplacepdf.png", "png")
+    clear()
+
+    fplot({x => laplaceCDF(x, 1.0, 1.0)}, -1.0, 7.0).display_name("a=b=1.0")
+    hold(true)
+    fplot({x => laplaceCDF(x, 2.0, 2.0)}, -1.0, 7.0).display_name("a=b=2.0")
+    fplot({x => laplaceCDF(x, 3.0, 3.0)}, -1.0, 7.0).display_name("a=b=3.0")
+    hold(false)
+    title("laplace CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/laplace/laplacecdf.png", "png")
+    clear()
+}
+
+
+public func levy_lPlot() {
+
+    fplot({x => levy_lPDF(x)}, -4.0, -0.001)
+    title("levy_l PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/levy_l/levy_lpdf.png", "png")
+    clear()
+
+    fplot({x => levy_lCDF(x)}, -4.0, -0.001)
+    title("levy_l CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/levy_l/levy_lcdf.png", "png")
+    clear()
+}
+
+public func levyPlot() {
+
+    fplot({x => levyPDF(x)}, 0.01, 4.0)
+    title("levy PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/levy/levypdf.png", "png")
+    clear()
+
+    fplot({x => levyCDF(x)}, 0.01, 4.0)
+    title("levy CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/levy/levycdf.png", "png")
+    clear()
+}
+
 public func tPlot() {
 
     fplot({x => tPDF(x, 1)}, -5.0, 5.0).display_name("a = 1.0")
@@ -1183,9 +1272,13 @@ public func continuousPlot() {
     // invgaussPlot()
     // invweibullPlot()
     // johnsonsbPlot()
-    johnsonsuPlot()
-    kappa3Plot()
-    kappa4Plot()
+    // johnsonsuPlot()
+    // kappa3Plot()
+    // kappa4Plot()
+    laplace_asymmetricPlot()
+    laplacePlot()
+    levy_lPlot()
+    levyPlot()
     // tPlot()
     f.height(f.height() * 2)
 }
