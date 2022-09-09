@@ -46,11 +46,12 @@ public class MatplotMatrix {
 }
 
 public func testHeatMap1() {
-    let data = empty<Float64>(4, 3)
-    data[0] = vector<Float64>([45.0, 60.0, 32.0])
-    data[1] = vector<Float64>([43.0, 54.0, 76.0])
-    data[2] = vector<Float64>([32.0, 94.0, 68.0])
-    data[3] = vector<Float64>([23.0, 95.0, 58.0])
+    let data = matrix([
+        [45.0, 60.0, 32.0],
+        [43.0, 54.0, 76.0],
+        [32.0, 94.0, 68.0],
+        [23.0, 95.0, 58.0]
+    ])
     
     heatmap(data)
     save("./tests/imgs/heatmap/heatmap_1.png", "png")
@@ -58,11 +59,12 @@ public func testHeatMap1() {
 }
 
 public func testHeatMap2() {
-    let data = empty<Float64>(4, 2)
-    data[0] = vector<Float64>([24.0, 10.0])
-    data[1] = vector<Float64>([10.0, 5.0])
-    data[2] = vector<Float64>([24.0, 16.0])
-    data[3] = vector<Float64>([8.0, 3.0])
+    let data = matrix([
+        [24.0, 10.0],
+        [10.0, 5.0],
+        [24.0, 16.0],
+        [8.0, 3.0]
+    ])
 
     heatmap(data)
     title("Conut of SelfAssessedHealthStatus vs. Smoker")
@@ -76,11 +78,12 @@ public func testHeatMap2() {
 }
 
 public func testHeatMap3() {
-    let data = empty<Float64>(4, 2)
-    data[0] = vector<Float64>([38.46, 39.0])
-    data[1] = vector<Float64>([39.7, 36.2])
-    data[2] = vector<Float64>([38.13, 38.88])
-    data[3] = vector<Float64>([33.88, 43.0])
+    let data = matrix([
+        [38.46, 39.0],
+        [39.7, 36.2],
+        [38.13, 38.88],
+        [33.88, 43.0]
+    ])
 
     heatmap(data)
     title("Mean of Age")
@@ -94,11 +97,12 @@ public func testHeatMap3() {
 }
 
 public func testHeatMap4() {
-    let data = empty<Float64>(4, 3)
-    data[0] = vector<Float64>([45.0, 60.0, 32.0])
-    data[1] = vector<Float64>([43.0, 54.0, 76.0])
-    data[2] = vector<Float64>([32.0, 94.0, 68.0])
-    data[3] = vector<Float64>([23.0, 95.0, 58.0])
+    let data = matrix([
+        [45.0, 60.0, 32.0],
+        [43.0, 54.0, 76.0],
+        [32.0, 94.0, 68.0],
+        [23.0, 95.0, 58.0]
+    ])
 
     heatmap(data)
     title("T-Shirt Orders")
@@ -112,17 +116,18 @@ public func testHeatMap4() {
 }
 
 public func testHeatMap5() {
-    let data = empty<Float64>(10, 5)
-    data[0] = vector<Float64>([12.0, 135.0, 20.0, 0.0, 127.0])
-    data[1] = vector<Float64>([0.0, 1.0, 0.0, 0.0, 1.0])
-    data[2] = vector<Float64>([19.0, 31.0, 81.0, 8.0, 49.0])
-    data[3] = vector<Float64>([9.0, 18.0, 42.0, 2.0, 85.0])
-    data[4] = vector<Float64>([0.0, 5.0, 3.0, 0.0, 17.0])
-    data[5] = vector<Float64>([31.0, 143.0, 135.0, 6.0, 23.0])
-    data[6] = vector<Float64>([32.0, 102.0, 54.0, 6.0, 7.0])
-    data[7] = vector<Float64>([5.0, 11.0, 4.0, 0.0, 4.0])
-    data[8] = vector<Float64>([16.0, 41.0, 13.0, 3.0, 22.0])
-    data[9] = vector<Float64>([18.0, 70.0, 37.0, 1.0, 19.0])
+    let data = matrix([
+        [12.0, 135.0, 20.0, 0.0, 127.0],
+        [0.0, 1.0, 0.0, 0.0, 1.0],
+        [19.0, 31.0, 81.0, 8.0, 49.0],
+        [9.0, 18.0, 42.0, 2.0, 85.0],
+        [0.0, 5.0, 3.0, 0.0, 17.0],
+        [31.0, 143.0, 135.0, 6.0, 23.0],
+        [32.0, 102.0, 54.0, 6.0, 7.0],
+        [5.0, 11.0, 4.0, 0.0, 4.0],
+        [16.0, 41.0, 13.0, 3.0, 22.0],
+        [18.0, 70.0, 37.0, 1.0, 19.0]
+    ])
 
     heatmap(data)
     title("Count of Cause vs. Region")
@@ -140,17 +145,18 @@ public func testHeatMap5() {
 }
 
 public func testHeatMap6() {
-    let data = empty<Float64>(10, 5)
-    data[0] = vector<Float64>([12.0, 135.0, 20.0, 0.0, 127.0])
-    data[1] = vector<Float64>([0.0, 1.0, 0.0, 0.0, 1.0])
-    data[2] = vector<Float64>([19.0, 31.0, 81.0, 8.0, 49.0])
-    data[3] = vector<Float64>([9.0, 18.0, 42.0, 2.0, 85.0])
-    data[4] = vector<Float64>([0.0, 5.0, 3.0, 0.0, 17.0])
-    data[5] = vector<Float64>([31.0, 143.0, 135.0, 6.0, 23.0])
-    data[6] = vector<Float64>([32.0, 102.0, 54.0, 6.0, 7.0])
-    data[7] = vector<Float64>([5.0, 11.0, 4.0, 0.0, 4.0])
-    data[8] = vector<Float64>([16.0, 41.0, 13.0, 3.0, 22.0])
-    data[9] = vector<Float64>([18.0, 70.0, 37.0, 1.0, 19.0])
+    let data = matrix([
+        [12.0, 135.0, 20.0, 0.0, 127.0],
+        [0.0, 1.0, 0.0, 0.0, 1.0],
+        [19.0, 31.0, 81.0, 8.0, 49.0],
+        [9.0, 18.0, 42.0, 2.0, 85.0],
+        [0.0, 5.0, 3.0, 0.0, 17.0],
+        [31.0, 143.0, 135.0, 6.0, 23.0],
+        [32.0, 102.0, 54.0, 6.0, 7.0],
+        [5.0, 11.0, 4.0, 0.0, 4.0],
+        [16.0, 41.0, 13.0, 3.0, 22.0],
+        [18.0, 70.0, 37.0, 1.0, 19.0]
+    ])
 
     heatmap(data).normalization(color_normalization.columns)
     title("Count of Cause vs. Region")
@@ -168,17 +174,18 @@ public func testHeatMap6() {
 }
 
 public func testHeatMap7() {
-    let data = empty<Float64>(10, 5)
-    data[0] = vector<Float64>([12.0, 135.0, 20.0, 0.0, 127.0])
-    data[1] = vector<Float64>([0.0, 1.0, 0.0, 0.0, 1.0])
-    data[2] = vector<Float64>([19.0, 31.0, 81.0, 8.0, 49.0])
-    data[3] = vector<Float64>([9.0, 18.0, 42.0, 2.0, 85.0])
-    data[4] = vector<Float64>([0.0, 5.0, 3.0, 0.0, 17.0])
-    data[5] = vector<Float64>([31.0, 143.0, 135.0, 6.0, 23.0])
-    data[6] = vector<Float64>([32.0, 102.0, 54.0, 6.0, 7.0])
-    data[7] = vector<Float64>([5.0, 11.0, 4.0, 0.0, 4.0])
-    data[8] = vector<Float64>([16.0, 41.0, 13.0, 3.0, 22.0])
-    data[9] = vector<Float64>([18.0, 70.0, 37.0, 1.0, 19.0])
+    let data = matrix([
+        [12.0, 135.0, 20.0, 0.0, 127.0],
+        [0.0, 1.0, 0.0, 0.0, 1.0],
+        [19.0, 31.0, 81.0, 8.0, 49.0],
+        [9.0, 18.0, 42.0, 2.0, 85.0],
+        [0.0, 5.0, 3.0, 0.0, 17.0],
+        [31.0, 143.0, 135.0, 6.0, 23.0],
+        [32.0, 102.0, 54.0, 6.0, 7.0],
+        [5.0, 11.0, 4.0, 0.0, 4.0],
+        [16.0, 41.0, 13.0, 3.0, 22.0],
+        [18.0, 70.0, 37.0, 1.0, 19.0]
+    ])
 
     heatmap(data).normalization(color_normalization.rows)
     title("Count of Cause vs. Region")
