@@ -328,18 +328,18 @@ public func testDistrib2() {
 
     let x2 = empty<Float64>(10000)
     for (i in 0..10000) {
-        x2[i] = lognormSample(m, 0.0, 1.0)
+        x2[i] = lognormalSample(m, 1.0)
         if (x2[i] > 15.0) {
             x2[i] = 15.0
         }
     }
     let pdfx2 = linspace<Float64>(0.0, 5.0)
-    let pdfy2 = pdfx2.apply({ x => lognormPDF(x, 0.0, 1.0) })
+    let pdfy2 = pdfx2.apply({ x => lognormalPDF(x, 1.0) })
     subplot(2, 3, 1)
     hist(x2, normalization_alg:Pdf)
     hold(true)
     plot(pdfx2, pdfy2).line_width(2.0)
-    title("lognorm: mu = 0.0, sigma = 1.0")
+    title("lognormal: mu = 0.0, sigma = 1.0")
 
 
     let x3 = empty<Float64>(10000)

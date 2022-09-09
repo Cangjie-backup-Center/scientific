@@ -12,7 +12,7 @@ public func vonmises_lineLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, sca
     if (k <= 0.0) {
         throw IllegalArgumentException("vonmises_lineLogPDF: shape parameter out of bound.")
     }
-    if (y < 0.0 || y > k) {
+    if (y < -PI64 || y > PI64) {
         throw IllegalArgumentException("vonmises_lineLogPDF: input value out of bound.")
     }
 
@@ -29,7 +29,7 @@ public func vonmises_linePDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!
     if (k <= 0.0) {
         throw IllegalArgumentException("vonmises_linePDF: shape parameter out of bound.")
     }
-    if (y < 0.0 || y > k) {
+    if (y < -PI64 || y > PI64) {
         throw IllegalArgumentException("vonmises_linePDF: input value out of bound.")
     }
 

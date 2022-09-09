@@ -1,16 +1,19 @@
 Rayleigh distribution
 =====================
-
-A rayleigh continuous random variable.
-
-
-Notes
------
-
-The probability density function for `rayleigh distribution` is:
+The probability density function for `Rayleigh distribution` is:
 
 .. math::
 
-    f(x, \sigma) = \frac{x}{\sigma ^{2} }e^{-x^{2}/2\sigma ^{2}} \quad \mbox{when } x > 0
+    f(x) = x \exp(-x^2/2)
 
-for a real number :math:`x > 0`, and :math:`\sigma > 0`.
+for a real number :math:`x \ge 0`.
+
+The following plots show the pdf and cdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/rayleigh/rayleighpdf.png
+    :align: center
+    :width: 480
+
+.. image:: ../../../../tests/imgs/stats/continuous/rayleigh/rayleighcdf.png
+    :align: center
+    :width: 480

@@ -23,10 +23,6 @@ public func logit<T>(x: T): T where T <: Float<T> {
 public func logisticLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale   
 
-    if (y < 0.0) {
-        throw IllegalArgumentException("logisticLogPDF: input value out of bound.")
-    }
-
     let res = - y - 2.0 * log(1.0 + exp(-y))
     return res - log(scale)
 }
@@ -36,10 +32,6 @@ public func logisticLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.
  */
 public func logisticPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
-
-    if (y < 0.0) {
-        throw IllegalArgumentException("logisticPDF: input value out of bound.")
-    }
 
     let temp = logisticLogPDF(x, loc: loc, scale: scale)
     return exp(temp)
@@ -52,10 +44,6 @@ public func logisticPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
 public func logisticCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < 0.0) {
-        throw IllegalArgumentException("logisticCDF: input value out of bound.")
-    }
-
     let res = expit(y)
     return res
 }
@@ -66,10 +54,6 @@ public func logisticCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
  */
 public func logisticLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
-
-    if (y < 0.0) {
-        throw IllegalArgumentException("logisticLogCDF: input value out of bound.")
-    }
 
     let temp = logisticCDF(x, loc: loc, scale: scale)
     if (temp < 0.000001) {

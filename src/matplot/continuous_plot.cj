@@ -1204,6 +1204,519 @@ public func levyPlot() {
     clear()
 }
 
+
+public func loggammaPlot() {
+
+    fplot({x => loggammaPDF(x, 1.0)}, -4.0, 4.0).display_name("k=1.0")
+    hold(true)
+    fplot({x => loggammaPDF(x, 2.0)}, -4.0, 4.0).display_name("k=2.0")
+    fplot({x => loggammaPDF(x, 3.0)}, -4.0, 4.0).display_name("k=3.0")
+    hold(false)
+    title("loggamma PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/loggamma/loggammapdf.png", "png")
+    clear()
+
+    fplot({x => loggammaCDF(x, 1.0)}, -4.0, 4.0).display_name("k=1.0")
+    hold(true)
+    fplot({x => loggammaCDF(x, 2.0)}, -4.0, 4.0).display_name("k=2.0")
+    fplot({x => loggammaCDF(x, 3.0)}, -4.0, 4.0).display_name("k=3.0")
+    hold(false)
+    title("loggamma CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/loggamma/loggammacdf.png", "png")
+    clear()
+}
+
+public func logisticPlot() {
+
+    fplot({x => logisticPDF(x)}, -4.0, 4.0)
+    title("logistic PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/logistic/logisticpdf.png", "png")
+    clear()
+
+    fplot({x => logisticCDF(x)}, -4.0, 4.0)
+    title("logistic CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/logistic/logisticcdf.png", "png")
+    clear()
+}
+
+public func loglaplacePlot() {
+
+    fplot({x => loglaplacePDF(x, 1.0)}, 0.01, 4.0).display_name("c=1.0")
+    hold(true)
+    fplot({x => loglaplacePDF(x, 2.0)}, 0.01, 4.0).display_name("c=2.0")
+    fplot({x => loglaplacePDF(x, 3.0)}, 0.01, 4.0).display_name("c=3.0")
+    hold(false)
+    title("loglaplace PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/loglaplace/loglaplacepdf.png", "png")
+    clear()
+
+    fplot({x => loglaplaceCDF(x, 1.0)}, 0.01, 4.0).display_name("c=1.0")
+    hold(true)
+    fplot({x => loglaplaceCDF(x, 2.0)}, 0.01, 4.0).display_name("c=2.0")
+    fplot({x => loglaplaceCDF(x, 3.0)}, 0.01, 4.0).display_name("c=3.0")
+    hold(false)
+    title("loglaplace CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/loglaplace/loglaplacecdf.png", "png")
+    clear()
+}
+
+
+public func lognormalPlot() {
+
+    fplot({x => lognormalPDF(x, 1.0)}, 0.01, 4.0).display_name("s=1.0")
+    hold(true)
+    fplot({x => lognormalPDF(x, 2.0)}, 0.01, 4.0).display_name("s=2.0")
+    fplot({x => lognormalPDF(x, 3.0)}, 0.01, 4.0).display_name("s=3.0")
+    hold(false)
+    title("lognormal PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/lognormal/lognormalpdf.png", "png")
+    clear()
+
+    fplot({x => lognormalCDF(x, 1.0)}, 0.01, 4.0).display_name("s=1.0")
+    hold(true)
+    fplot({x => lognormalCDF(x, 2.0)}, 0.01, 4.0).display_name("s=2.0")
+    fplot({x => lognormalCDF(x, 3.0)}, 0.01, 4.0).display_name("s=3.0")
+    hold(false)
+    title("lognormal CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/lognormal/lognormalcdf.png", "png")
+    clear()
+}
+
+
+public func loguniformPlot() {
+
+    fplot({x => loguniformPDF(x, 1.0, 2.0)}, 1.01, 1.99).display_name("a=1,b=2")
+    hold(true)
+    fplot({x => loguniformPDF(x, 1.0, 3.0)}, 1.01, 2.99).display_name("a=1,b=3")
+    fplot({x => loguniformPDF(x, 1.0, 4.0)}, 1.01, 3.99).display_name("a=1,b=4")
+    hold(false)
+    title("loguniform PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/loguniform/loguniformpdf.png", "png")
+    clear()
+
+    fplot({x => loguniformCDF(x, 1.0, 2.0)}, 1.01, 1.99).display_name("a=1,b=2")
+    hold(true)
+    fplot({x => loguniformCDF(x, 1.0, 3.0)}, 1.01, 2.99).display_name("a=1,b=3")
+    fplot({x => loguniformCDF(x, 1.0, 4.0)}, 1.01, 3.99).display_name("a=1,b=4")
+    hold(false)
+    title("loguniform CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/loguniform/loguniformcdf.png", "png")
+    clear()
+}
+
+
+public func lomaxPlot() {
+
+    fplot({x => lomaxPDF(x, 1.0)}, 0.01, 4.0).display_name("c=1.0")
+    hold(true)
+    fplot({x => lomaxPDF(x, 2.0)}, 0.01, 4.0).display_name("c=2.0")
+    fplot({x => lomaxPDF(x, 3.0)}, 0.01, 4.0).display_name("c=3.0")
+    hold(false)
+    title("lomax PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/lomax/lomaxpdf.png", "png")
+    clear()
+
+    fplot({x => lomaxCDF(x, 1.0)}, 0.01, 4.0).display_name("c=1.0")
+    hold(true)
+    fplot({x => lomaxCDF(x, 2.0)}, 0.01, 4.0).display_name("c=2.0")
+    fplot({x => lomaxCDF(x, 3.0)}, 0.01, 4.0).display_name("c=3.0")
+    hold(false)
+    title("lomax CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/lomax/lomaxcdf.png", "png")
+    clear()
+}
+
+
+public func maxwellPlot() {
+
+    fplot({x => maxwellPDF(x)}, 0.01, 4.0)
+    title("maxwell PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/maxwell/maxwellpdf.png", "png")
+    clear()
+
+    fplot({x => maxwellCDF(x)}, 0.01, 4.0)
+    title("maxwell CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/maxwell/maxwellcdf.png", "png")
+    clear()
+}
+
+
+public func mielkePlot() {
+
+    fplot({x => mielkePDF(x, 1.0, 1.0)}, 0.01, 4.0).display_name("a=b=1")
+    hold(true)
+    fplot({x => mielkePDF(x, 3.0, 3.0)}, 0.01, 4.0).display_name("a=b=3")
+    fplot({x => mielkePDF(x, 5.0, 5.0)}, 0.01, 4.0).display_name("a=b=5")
+    hold(false)
+    title("mielke PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/mielke/mielkepdf.png", "png")
+    clear()
+
+    fplot({x => mielkeCDF(x, 1.0, 1.0)}, 0.01, 4.0).display_name("a=b=1")
+    hold(true)
+    fplot({x => mielkeCDF(x, 3.0, 3.0)}, 0.01, 4.0).display_name("a=b=3")
+    fplot({x => mielkeCDF(x, 5.0, 5.0)}, 0.01, 4.0).display_name("a=b=5")
+    hold(false)
+    title("mielke CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/mielke/mielkecdf.png", "png")
+    clear()
+}
+
+
+public func moyalPlot() {
+
+    fplot({x => moyalPDF(x)}, -2.0, 8.0)
+    title("moyal PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/moyal/moyalpdf.png", "png")
+    clear()
+
+    fplot({x => moyalCDF(x)}, -2.0, 8.0)
+    title("moyal CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/moyal/moyalcdf.png", "png")
+    clear()
+}
+
+
+public func nakagamiPlot() {
+
+    fplot({x => nakagamiPDF(x, 1.0)}, 0.01, 2.5).display_name("k=1.0")
+    hold(true)
+    fplot({x => nakagamiPDF(x, 2.0)}, 0.01, 2.5).display_name("k=2.0")
+    fplot({x => nakagamiPDF(x, 3.0)}, 0.01, 2.5).display_name("k=3.0")
+    hold(false)
+    title("nakagami PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/nakagami/nakagamipdf.png", "png")
+    clear()
+
+    fplot({x => nakagamiCDF(x, 1.0)}, 0.01, 2.5).display_name("k=1.0")
+    hold(true)
+    fplot({x => nakagamiCDF(x, 2.0)}, 0.01, 2.5).display_name("k=2.0")
+    fplot({x => nakagamiCDF(x, 3.0)}, 0.01, 2.5).display_name("k=3.0")
+    hold(false)
+    title("nakagami CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/nakagami/nakagamicdf.png", "png")
+    clear()
+}
+
+
+public func norminvgaussPlot() {
+
+    fplot({x => norminvgaussPDF(x, 1.0, 1.0)}, -2.0, 4.0).display_name("a=b=1")
+    hold(true)
+    fplot({x => norminvgaussPDF(x, 3.0, 3.0)}, -2.0, 4.0).display_name("a=b=3")
+    fplot({x => norminvgaussPDF(x, 5.0, 5.0)}, -2.0, 4.0).display_name("a=b=5")
+    hold(false)
+    title("norminvgauss PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/norminvgauss/norminvgausspdf.png", "png")
+    clear()
+}
+
+
+public func paretoPlot() {
+
+    fplot({x => paretoPDF(x, 1.0)}, 1.01, 2.5).display_name("k=1.0")
+    hold(true)
+    fplot({x => paretoPDF(x, 2.0)}, 1.01, 2.5).display_name("k=2.0")
+    fplot({x => paretoPDF(x, 3.0)}, 1.01, 2.5).display_name("k=3.0")
+    hold(false)
+    title("pareto PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/pareto/paretopdf.png", "png")
+    clear()
+
+    fplot({x => paretoCDF(x, 1.0)}, 1.01, 2.5).display_name("k=1.0")
+    hold(true)
+    fplot({x => paretoCDF(x, 2.0)}, 1.01, 2.5).display_name("k=2.0")
+    fplot({x => paretoCDF(x, 3.0)}, 1.01, 2.5).display_name("k=3.0")
+    hold(false)
+    title("pareto CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/pareto/paretocdf.png", "png")
+    clear()
+}
+
+
+public func pearson3Plot() {
+
+    fplot({x => pearson3PDF(x, 1.0)}, 0.0, 2.0).display_name("k=1")
+    hold(true)
+    fplot({x => pearson3PDF(x, 3.0)}, 0.0, 2.0).display_name("k=3")
+    fplot({x => pearson3PDF(x, 5.0)}, 0.0, 2.0).display_name("k=5")
+    hold(false)
+    title("pearson3 PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/pearson3/pearson3pdf.png", "png")
+    clear()
+}
+
+
+public func powerlawPlot() {
+
+    fplot({x => powerlawPDF(x, 1.0)}, 0.01, 0.99).display_name("k=1.0")
+    hold(true)
+    fplot({x => powerlawPDF(x, 2.0)}, 0.01, 0.99).display_name("k=2.0")
+    fplot({x => powerlawPDF(x, 3.0)}, 0.01, 0.99).display_name("k=3.0")
+    hold(false)
+    title("powerlaw PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/powerlaw/powerlawpdf.png", "png")
+    clear()
+
+    fplot({x => powerlawCDF(x, 1.0)}, 0.01, 0.99).display_name("k=1.0")
+    hold(true)
+    fplot({x => powerlawCDF(x, 2.0)}, 0.01, 0.99).display_name("k=2.0")
+    fplot({x => powerlawCDF(x, 3.0)}, 0.01, 0.99).display_name("k=3.0")
+    hold(false)
+    title("powerlaw CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/powerlaw/powerlawcdf.png", "png")
+    clear()
+}
+
+
+public func powerlognormPlot() {
+
+    fplot({x => powerlognormPDF(x, 1.0, 1.0)}, 0.01, 1.5).display_name("a=b=1")
+    hold(true)
+    fplot({x => powerlognormPDF(x, 3.0, 3.0)}, 0.01, 1.5).display_name("a=b=3")
+    fplot({x => powerlognormPDF(x, 5.0, 5.0)}, 0.01, 1.5).display_name("a=b=5")
+    hold(false)
+    title("powerlognorm PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/powerlognorm/powerlognormpdf.png", "png")
+    clear()
+
+    fplot({x => powerlognormCDF(x, 1.0, 1.0)}, 0.01, 1.5).display_name("a=b=1")
+    hold(true)
+    fplot({x => powerlognormCDF(x, 3.0, 3.0)}, 0.01, 1.5).display_name("a=b=3")
+    fplot({x => powerlognormCDF(x, 5.0, 5.0)}, 0.01, 1.5).display_name("a=b=5")
+    hold(false)
+    title("powerlognorm CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/powerlognorm/powerlognormcdf.png", "png")
+    clear()
+}
+
+
+public func powernormPlot() {
+
+    fplot({x => powernormPDF(x, 1.0)}, 0.01, 3.99).display_name("k=1.0")
+    hold(true)
+    fplot({x => powernormPDF(x, 2.0)}, 0.01, 3.99).display_name("k=2.0")
+    fplot({x => powernormPDF(x, 3.0)}, 0.01, 3.99).display_name("k=3.0")
+    hold(false)
+    title("powernorm PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/powernorm/powernormpdf.png", "png")
+    clear()
+
+    fplot({x => powernormCDF(x, 1.0)}, 0.01, 3.99).display_name("k=1.0")
+    hold(true)
+    fplot({x => powernormCDF(x, 2.0)}, 0.01, 3.99).display_name("k=2.0")
+    fplot({x => powernormCDF(x, 3.0)}, 0.01, 3.99).display_name("k=3.0")
+    hold(false)
+    title("powernorm CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/powernorm/powernormcdf.png", "png")
+    clear()
+}
+
+
+public func rayleighPlot() {
+
+    fplot({x => rayleighPDF(x)}, 0.01, 3.0)
+    title("rayleigh PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/rayleigh/rayleighpdf.png", "png")
+    clear()
+
+    fplot({x => rayleighCDF(x)}, 0.01, 3.0)
+    title("rayleigh CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/rayleigh/rayleighcdf.png", "png")
+    clear()
+}
+
+
+public func rdistPlot() {
+
+    fplot({x => rdistPDF(x, 1.0)}, -0.99, 0.99).display_name("k=1.0")
+    hold(true)
+    fplot({x => rdistPDF(x, 2.0)}, -0.99, 0.99).display_name("k=2.0")
+    fplot({x => rdistPDF(x, 3.0)}, -0.99, 0.99).display_name("k=3.0")
+    hold(false)
+    title("rdist PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/rdist/rdistpdf.png", "png")
+    clear()
+
+    fplot({x => rdistCDF(x, 1.0)}, -0.99, 0.99).display_name("k=1.0")
+    hold(true)
+    fplot({x => rdistCDF(x, 2.0)}, -0.99, 0.99).display_name("k=2.0")
+    fplot({x => rdistCDF(x, 3.0)}, -0.99, 0.99).display_name("k=3.0")
+    hold(false)
+    title("rdist CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/rdist/rdistcdf.png", "png")
+    clear()
+}
+
+
+public func recipinvgaussPlot() {
+
+    fplot({x => recipinvgaussPDF(x, 1.0)}, 0.01, 4.99).display_name("k=1.0")
+    hold(true)
+    fplot({x => recipinvgaussPDF(x, 2.0)}, 0.01, 4.99).display_name("k=2.0")
+    fplot({x => recipinvgaussPDF(x, 3.0)}, 0.01, 4.99).display_name("k=3.0")
+    hold(false)
+    title("recipinvgauss PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/recipinvgauss/recipinvgausspdf.png", "png")
+    clear()
+
+    fplot({x => recipinvgaussCDF(x, 1.0)}, 0.01, 4.99).display_name("k=1.0")
+    hold(true)
+    fplot({x => recipinvgaussCDF(x, 2.0)}, 0.01, 4.99).display_name("k=2.0")
+    fplot({x => recipinvgaussCDF(x, 3.0)}, 0.01, 4.99).display_name("k=3.0")
+    hold(false)
+    title("recipinvgauss CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/recipinvgauss/recipinvgausscdf.png", "png")
+    clear()
+}
+
+
+public func semicircularPlot() {
+
+    fplot({x => semicircularPDF(x)}, -0.99, 0.99)
+    title("semicircular PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/semicircular/semicircularpdf.png", "png")
+    clear()
+
+    fplot({x => semicircularCDF(x)}, -0.99, 0.99)
+    title("semicircular CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/semicircular/semicircularcdf.png", "png")
+    clear()
+}
+
+
+public func skewcauchyPlot() {
+
+    fplot({x => skewcauchyPDF(x, -0.5)}, -5.0, 4.99).display_name("k=-0.5")
+    hold(true)
+    fplot({x => skewcauchyPDF(x, 0.2)}, -5.0, 4.99).display_name("k=0.2")
+    fplot({x => skewcauchyPDF(x, 0.5)}, -5.0, 4.99).display_name("k=0.5")
+    hold(false)
+    title("skewcauchy PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/skewcauchy/skewcauchypdf.png", "png")
+    clear()
+
+    fplot({x => skewcauchyCDF(x, -0.5)}, -5.0, 4.99).display_name("k=-0.5")
+    hold(true)
+    fplot({x => skewcauchyCDF(x, 0.2)}, -5.0, 4.99).display_name("k=0.2")
+    fplot({x => skewcauchyCDF(x, 0.5)}, -5.0, 4.99).display_name("k=0.5")
+    hold(false)
+    title("skewcauchy CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/skewcauchy/skewcauchycdf.png", "png")
+    clear()
+}
+
+
 public func tPlot() {
 
     fplot({x => tPDF(x, 1)}, -5.0, 5.0).display_name("a = 1.0")
@@ -1218,6 +1731,78 @@ public func tPlot() {
     save("./tests/imgs/stats/continuous/t/tpdf.png", "png")
     clear()
 
+}
+
+
+public func truncexponPlot() {
+
+    fplot({x => truncexponPDF(x, 1.0)}, 0.01, 0.99).display_name("k=1")
+    hold(true)
+    fplot({x => truncexponPDF(x, 3.0)}, 0.01, 2.99).display_name("k=3")
+    fplot({x => truncexponPDF(x, 5.0)}, 0.01, 4.99).display_name("k=5")
+    hold(false)
+    title("truncexpon PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/truncexpon/truncexponpdf.png", "png")
+    clear()
+
+    fplot({x => truncexponCDF(x, 1.0)}, 0.01, 0.99).display_name("k=1")
+    hold(true)
+    fplot({x => truncexponCDF(x, 3.0)}, 0.01, 2.99).display_name("k=3")
+    fplot({x => truncexponCDF(x, 5.0)}, 0.01, 4.99).display_name("k=5")
+    hold(false)
+    title("truncexpon CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/truncexpon/truncexponcdf.png", "png")
+    clear()
+}
+
+
+public func truncweibull_minPlot() {
+
+    fplot({x => truncweibull_minPDF(x, 1.0, 2.0, 3.0)}, 1.01, 1.99).display_name("a=1,b=2,c=3")
+    hold(true)
+    fplot({x => truncweibull_minPDF(x, 1.0, 3.0, 2.0)}, 1.01, 2.99).display_name("a=1,b=3,c=2")
+    fplot({x => truncweibull_minPDF(x, 1.0, 3.0, 1.0)}, 1.01, 2.99).display_name("a=1,b=3,c=1")
+    hold(false)
+    title("truncweibull_min PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/truncweibull_min/truncweibull_minpdf.png", "png")
+    clear()
+
+    fplot({x => truncweibull_minCDF(x, 1.0, 2.0, 3.0)}, 1.01, 1.99).display_name("a=1,b=2,c=3")
+    hold(true)
+    fplot({x => truncweibull_minCDF(x, 1.0, 3.0, 2.0)}, 1.01, 2.99).display_name("a=1,b=3,c=2")
+    fplot({x => truncweibull_minCDF(x, 1.0, 3.0, 1.0)}, 1.01, 2.99).display_name("a=1,b=3,c=1")
+    hold(false)
+    title("truncweibull_min CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/truncweibull_min/truncweibull_mincdf.png", "png")
+    clear()
+}
+
+
+public func vonmises_linePlot() {
+
+    fplot({x => vonmises_linePDF(x, 1.0)}, -3.1, 3.1).display_name("k=1")
+    hold(true)
+    fplot({x => vonmises_linePDF(x, 3.0)}, -3.1, 3.1).display_name("k=3")
+    fplot({x => vonmises_linePDF(x, 5.0)}, -3.1, 3.1).display_name("k=5")
+    hold(false)
+    title("vonmises_line PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/vonmises_line/vonmises_linepdf.png", "png")
+    clear()
 }
 
 
@@ -1275,10 +1860,34 @@ public func continuousPlot() {
     // johnsonsuPlot()
     // kappa3Plot()
     // kappa4Plot()
-    laplace_asymmetricPlot()
-    laplacePlot()
-    levy_lPlot()
-    levyPlot()
+    // laplace_asymmetricPlot()
+    // laplacePlot()
+    // levy_lPlot()
+    // levyPlot()
+    // loggammaPlot()
+    // logisticPlot()
+    // loglaplacePlot()
+    // lognormalPlot()
+    // loguniformPlot()
+    // lomaxPlot()
+    // maxwellPlot() 
+    // mielkePlot()
+    // moyalPlot()
+    // nakagamiPlot()
+    // norminvgaussPlot()
+    // paretoPlot()
+    // pearson3Plot()
+    // powerlawPlot()
+    // powerlognormPlot()
+    // powernormPlot()
+    // rayleighPlot()
+    // rdistPlot()
+    // recipinvgaussPlot()
+    // semicircularPlot()
+    // skewcauchyPlot()
+    // truncexponPlot()
+    // truncweibull_minPlot()
+    vonmises_linePlot()
     // tPlot()
     f.height(f.height() * 2)
 }
