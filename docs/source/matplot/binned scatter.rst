@@ -5,6 +5,39 @@ Similar to a scattering plot, but with the size (or color) of each scattered
 point reflecting how much data is at that point. Suitable for scatter-plotting
 a large amount of data.
 
+Functions
+---------
+
+=============================== ===========================
+Function                        Description                                                                                             Description
+=============================== ===========================
+binscatter() *2 functions*      Plot a binned scatter plot.
+=============================== ===========================
+
+Description
+^^^^^^^^^^^
+
+.. function:: binscatter(x, y, binning_algorithm, bin_scatter_style)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param binning_algorithm: BinningAlgorithm, named parameter, default to Automatic.
+    :param bin_scatter_style: BinScatterStyle, named parameter, default to Automatic
+    :return: AxesObject
+
+    Produce a binned scatter plot using data ``x`` and ``y``.
+
+.. function:: binscatter(x, y, nbins_x, nbins_y, binning_algorithm, bin_scatter_style)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param nbins_x: Int64
+    :param nbins_x: Int64
+    :param binning_algorithm: BinningAlgorithm, named parameter, default to Automatic.
+    :param bin_scatter_style: BinScatterStyle, named parameter, default to Automatic
+    :return: AxesObject
+
+    Produce a binned scatter plot using data ``x`` and ``y``.
 Examples
 --------
 
@@ -218,38 +251,3 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/bin_scatter/bin_scatter_5.png
-
-
-Methods
--------
-
-======================================================== ===========================
-Method                                                                                                                                              Description
-======================================================== ===========================
-binscatter_ (x, y, binning_algorithm, bin_scatter_style) Plot a binned scatter plot.
-======================================================== ===========================
-
-Class AxesObject
-----------------
-
-====================================================== =================================
-Method                                                 Description
-====================================================== =================================
-init(ptr: CPointer<Unit>)                              Constructor
-====================================================== =================================
-
-Description
------------
-
-.. _binscatter:
-
-.. function:: binscatter(x, y, binning_algorithm, bin_scatter_style)
-
-    :module: matplot
-    :param x: Vector<Float64>
-    :param y: Vector<Float64>
-    :param binning_algorithm: BinningAlgorithm, named parameter, default to Automatic.
-    :param bin_scatter_style: BinScatterStyle, named parameter, default to Automatic
-    :return: AxesObject
-
-    Produce a binned scatter plot using data ``x`` and ``y``.
