@@ -10,6 +10,7 @@ which is itself a wrapper of matplotlib in Python.
    :caption: Contents:
 
    general
+   classes
 
    line plot
    line plot 3d
@@ -38,6 +39,12 @@ which is itself a wrapper of matplotlib in Python.
    stem
    stem 3d
 
+   polar
+   polar scatter
+   polar histgram
+   compass
+   polar function
+
    surface
    surface contour
    mesh
@@ -53,7 +60,21 @@ which is itself a wrapper of matplotlib in Python.
    filled contour
    function contour
 
+   quiver
+   quiver 3d
+   feather
+
+   undirected graph
+   directed graph
+
    imshow
+   image matrix
+   scaled image
+
+   geoplot
+   geoscatter
+   geobubble
+   geodensity
 
 Coverage
 --------
