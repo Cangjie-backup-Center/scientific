@@ -24,7 +24,7 @@ public func digraph(edges: Matrix<Int64>) {
 }
 
 public func testGraph1() {
-    let edge = matrix<Int64>([
+    let edges = matrix<Int64>([
         [0, 0],   [1, 0],   [5, 0],   [0, 1],   [1, 1],   [2, 1],   [6, 1],
         [1, 2],   [2, 2],   [3, 2],   [7, 2],   [2, 3],   [3, 3],   [4, 3],
         [8, 3],   [3, 4],   [4, 4],   [9, 4],   [0, 5],   [5, 5],   [6, 5],
@@ -74,11 +74,26 @@ public func testGraph1() {
         [71, 71], [72, 71], [62, 72], [71, 72], [72, 72], [73, 72], [63, 73],
         [72, 73], [73, 73], [74, 73], [64, 74], [73, 74], [74, 74]
     ])
-    graph(edge)
+    graph(edges)
     save("./tests/imgs/graph/graph1.png", "png")
     clear()
 }
 
+public func testDiGraph1() {
+    let edges = matrix<Int64>([
+        [0, 1],   [0, 2],   [0, 3],   [0, 4],   [1, 5],  [1, 6],  [1, 7],
+        [1, 8],   [1, 9],   [1, 10],  [1, 11],  [1, 12], [1, 13], [1, 14],
+        [14, 15], [14, 16], [14, 17], [14, 18], [14, 19]
+    ])
+    digraph(edges)
+    save("./tests/imgs/graph/digraph1.svg", "svg")
+    clear()
+}
+
 public func testGraph() {
-    testGraph1()
+    // test undirected Graph
+    // testGraph1()
+
+    // test directed Graph
+    testDiGraph1()
 }
