@@ -14,7 +14,7 @@ area(x, base, stacked)    Plot an area figure.
 
 
 Description
-^^^^^^^^^^^
+-----------
 
 .. function:: area(x, base!, stacked!)
     
