@@ -1,6 +1,29 @@
 Area
 ==========
 
+**An area graph is a specialized form of the line graph, where instead of simply connecting our data points with a continuous line, we also fill in the region below that line with a solid color.**
+
+Functions
+---------
+
+========================= =================================
+Method                    Description
+========================= =================================
+area(x, base, stacked)    Plot an area figure.
+========================= =================================
+
+
+Description
+^^^^^^^^^^^
+
+.. function:: area(x, base!, stacked!)
+    
+    :param x: Matrix<Float64>
+    :param base: Float64
+    :param stacked: Bool
+
+    Plot an area figure.
+
 Examples
 --------
 
@@ -101,64 +124,3 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/area/area_4.png
-
-Methods
--------
-
-========================= =================================
-Method                    Description
-========================= =================================
-area(x, base, stacked)    Plot an area figure.
-========================= =================================
-
-Class FigureType
-----------------
-
-Methods
-^^^^^^^
-
-==================== =================================
-Method               Description
-==================== =================================
-width()              Get width of the figure.
-width(w)             Set width of the figure.
-x_position(x)        Set position of x in figure.
-y_position(x)        Set position of y in figure.
-==================== =================================
-
-
-Description
-^^^^^^^^^^^
-
-.. function:: area(x, base!, stacked!)
-    
-    :param x: Matrix<Float64>
-    :param base: Float64
-    :param stacked: Bool
-
-    Plot an area figure.
-
-
-.. function:: FigureType.width()
-
-    :return: Int32
-
-    Get width of the figure.
-
-.. function:: FigureType.width(w)
-
-    :param w: UInt32
-
-    Set width of the figure.
-
-.. function:: FigureType.x_position(x)
-
-    :param x_position: UInt32
-
-    Set position of x in figure.
-
-.. function:: FigureType.y_position(x)
-
-    :param y_position: UInt32
-    
-    Set position of y in figure.
