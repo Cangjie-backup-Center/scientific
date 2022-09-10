@@ -6,21 +6,38 @@ import numbers.Number
 import linear.Vector
 import linear.Matrix
 
-foreign func c_graph(edges: CPointer<Int64>, row: Int64, col: Int64): Unit
-foreign func c_digraph(edges: CPointer<Int64>, row: Int64, col: Int64): Unit
+foreign func c_graph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_digraph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_show_labels(netw: CPointer<Unit>, b: Bool): Unit
 
-public func graph(edges: Matrix<Int64>) {
+
+public func graph(edges: Matrix<Int64>, line_spec!: String = "-o") {
     if (edges.getCols() != 2) {
         throw IllegalArgumentException("graph: input must be a matrix with 2 columns.")
     }
-    unsafe { c_graph(edges.ptr, edges.getRows(), edges.getCols()) }
+    let handle = unsafe { c_graph(edges.ptr, edges.getRows(), edges.getCols(), CString(line_spec)) }
+    return Network(handle)
 }
 
-public func digraph(edges: Matrix<Int64>) {
+public func digraph(edges: Matrix<Int64>, line_spec!: String = "-o"): Network {
     if (edges.getCols() != 2) {
-        throw IllegalArgumentException("graph: input must be a matrix with 2 columns.")
+        throw IllegalArgumentException("digraph: input must be a matrix with 2 columns.")
     }
-    unsafe { c_digraph(edges.ptr, edges.getRows(), edges.getCols()) }
+    let handle = unsafe { c_digraph(edges.ptr, edges.getRows(), edges.getCols(), CString(line_spec)) }
+    return Network(handle)
+}
+
+public class Network {
+    var ptr: CPointer<Unit>
+    /* Input is a pointer to matplot::network. */
+    init(ptr: CPointer<Unit>) {
+        this.ptr = ptr
+    }
+
+    public func show_labels(b: Bool): Unit {
+        unsafe { c_show_labels(this.ptr, b) }
+    }
+
 }
 
 public func testGraph1() {
@@ -79,6 +96,27 @@ public func testGraph1() {
     clear()
 }
 
+public func testGraph2() {
+    let edges = matrix<Int64>([
+        [0, 1],   [0, 4],   [0, 5],   [1, 2],   [1, 10],  [2, 3],   [2, 15],
+        [3, 4],   [3, 20],  [4, 25],  [5, 6],   [5, 9],   [6, 7],   [6, 29],
+        [7, 8],   [7, 41],  [8, 9],   [8, 37],  [9, 11],  [10, 11], [10, 14],
+        [11, 12], [12, 13], [12, 36], [13, 14], [13, 32], [14, 16], [15, 16],
+        [15, 19], [16, 17], [17, 18], [17, 31], [18, 19], [18, 52], [19, 21],
+        [20, 21], [20, 24], [21, 22], [22, 23], [22, 51], [23, 24], [23, 47],
+        [24, 26], [25, 26], [25, 29], [26, 27], [27, 28], [27, 46], [28, 29],
+        [28, 42], [30, 31], [30, 34], [30, 53], [31, 32], [32, 33], [33, 34],
+        [33, 35], [34, 55], [35, 36], [35, 39], [36, 37], [37, 38], [38, 39],
+        [38, 40], [39, 56], [40, 41], [40, 44], [41, 42], [42, 43], [43, 44],
+        [43, 45], [44, 57], [45, 46], [45, 49], [46, 47], [47, 48], [48, 49],
+        [48, 50], [49, 58], [50, 51], [50, 54], [51, 52], [52, 53], [53, 54],
+        [54, 59], [55, 56], [55, 59], [56, 57], [57, 58], [58, 59]
+    ])
+    graph(edges, line_spec: "-.dr").show_labels(false)
+    save("./tests/imgs/graph/graph2.svg", "svg")
+    clear()
+}
+
 public func testDiGraph1() {
     let edges = matrix<Int64>([
         [0, 1],   [0, 2],   [0, 3],   [0, 4],   [1, 5],  [1, 6],  [1, 7],
@@ -86,14 +124,14 @@ public func testDiGraph1() {
         [14, 15], [14, 16], [14, 17], [14, 18], [14, 19]
     ])
     digraph(edges)
-    save("./tests/imgs/graph/digraph1.svg", "svg")
+    save("./tests/imgs/graph/digraph1.png", "png")
     clear()
 }
 
 public func testGraph() {
     // test undirected Graph
-    // testGraph1()
-
+    testGraph1()
+    testGraph2()
     // test directed Graph
     testDiGraph1()
 }
