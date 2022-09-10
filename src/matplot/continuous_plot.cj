@@ -1790,18 +1790,120 @@ public func truncweibull_minPlot() {
 }
 
 
-public func vonmises_linePlot() {
+public func vonmisesPlot() {
 
-    fplot({x => vonmises_linePDF(x, 1.0)}, -3.1, 3.1).display_name("k=1")
+    fplot({x => vonmisesPDF(x, 1.0)}, -3.1, 3.1).display_name("k=1")
     hold(true)
-    fplot({x => vonmises_linePDF(x, 3.0)}, -3.1, 3.1).display_name("k=3")
-    fplot({x => vonmises_linePDF(x, 5.0)}, -3.1, 3.1).display_name("k=5")
+    fplot({x => vonmisesPDF(x, 3.0)}, -3.1, 3.1).display_name("k=3")
+    fplot({x => vonmisesPDF(x, 5.0)}, -3.1, 3.1).display_name("k=5")
     hold(false)
-    title("vonmises_line PDF Plot")
+    title("vonmises PDF Plot")
     xlabel("x")
     ylabel("f(x)")
     legend(true)
-    save("./tests/imgs/stats/continuous/vonmises_line/vonmises_linepdf.png", "png")
+    save("./tests/imgs/stats/continuous/vonmises/vonmisespdf.png", "png")
+    clear()
+}
+
+
+public func waldPlot() {
+
+    fplot({x => waldPDF(x)}, 0.02, 3.99)
+    title("wald PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    save("./tests/imgs/stats/continuous/wald/waldpdf.png", "png")
+    clear()
+
+    fplot({x => waldCDF(x)}, 0.02, 3.99)
+    title("wald CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    save("./tests/imgs/stats/continuous/wald/waldcdf.png", "png")
+    clear()
+}
+
+
+public func weibull_maxPlot() {
+
+    fplot({x => weibull_maxPDF(x, 1.0)}, -2.0, -0.01).display_name("k=1")
+    hold(true)
+    fplot({x => weibull_maxPDF(x, 3.0)}, -2.0, -0.01).display_name("k=3")
+    fplot({x => weibull_maxPDF(x, 5.0)}, -2.0, -0.01).display_name("k=5")
+    hold(false)
+    title("weibull_max PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/weibull_max/weibull_maxpdf.png", "png")
+    clear()
+
+    fplot({x => weibull_maxCDF(x, 1.0)}, -2.0, -0.01).display_name("k=1")
+    hold(true)
+    fplot({x => weibull_maxCDF(x, 3.0)}, -2.0, -0.01).display_name("k=3")
+    fplot({x => weibull_maxCDF(x, 5.0)}, -2.0, -0.01).display_name("k=5")
+    hold(false)
+    title("weibull_max CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/weibull_max/weibull_maxcdf.png", "png")
+    clear()
+}
+
+
+public func weibull_minPlot() {
+
+    fplot({x => weibull_minPDF(x, 1.0)}, 0.01, 2.0).display_name("k=1")
+    hold(true)
+    fplot({x => weibull_minPDF(x, 3.0)}, 0.01, 2.0).display_name("k=3")
+    fplot({x => weibull_minPDF(x, 5.0)}, 0.01, 2.0).display_name("k=5")
+    hold(false)
+    title("weibull_min PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/weibull_min/weibull_minpdf.png", "png")
+    clear()
+
+    fplot({x => weibull_minCDF(x, 1.0)}, 0.01, 2.0).display_name("k=1")
+    hold(true)
+    fplot({x => weibull_minCDF(x, 3.0)}, 0.01, 2.0).display_name("k=3")
+    fplot({x => weibull_minCDF(x, 5.0)}, 0.01, 2.0).display_name("k=5")
+    hold(false)
+    title("weibull_min CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/weibull_min/weibull_mincdf.png", "png")
+    clear()
+}
+
+
+public func wrapcauchyPlot() {
+
+    fplot({x => wrapcauchyPDF(x, 0.2)}, 0.01, 6.2).display_name("k=0.2")
+    hold(true)
+    fplot({x => wrapcauchyPDF(x, 0.5)}, 0.01, 6.2).display_name("k=0.5")
+    fplot({x => wrapcauchyPDF(x, 0.8)}, 0.01, 6.2).display_name("k=0.8")
+    hold(false)
+    title("wrapcauchy PDF Plot")
+    xlabel("x")
+    ylabel("f(x)")
+    legend(true)
+    save("./tests/imgs/stats/continuous/wrapcauchy/wrapcauchypdf.png", "png")
+    clear()
+
+    fplot({x => wrapcauchyCDF(x, 0.2)}, 0.01, 6.2).display_name("k=0.2")
+    hold(true)
+    fplot({x => wrapcauchyCDF(x, 0.5)}, 0.01, 6.2).display_name("k=0.5")
+    fplot({x => wrapcauchyCDF(x, 0.8)}, 0.01, 6.2).display_name("k=0.8")
+    hold(false)
+    title("wrapcauchy CDF Plot")
+    xlabel("x")
+    ylabel("F(x)")
+    // legend(true)
+    save("./tests/imgs/stats/continuous/wrapcauchy/wrapcauchycdf.png", "png")
     clear()
 }
 
@@ -1885,9 +1987,13 @@ public func continuousPlot() {
     // recipinvgaussPlot()
     // semicircularPlot()
     // skewcauchyPlot()
+    // tPlot()
     // truncexponPlot()
     // truncweibull_minPlot()
-    vonmises_linePlot()
-    // tPlot()
+    // vonmisesPlot()
+    // waldPlot()
+    // weibull_maxPlot()
+    // weibull_minPlot()
+    wrapcauchyPlot()
     f.height(f.height() * 2)
 }
