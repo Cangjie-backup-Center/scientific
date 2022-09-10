@@ -1,5 +1,92 @@
 Bar Plot
 ========
+**A bar chart or bar graph is a chart or graph that presents
+categorical data with rectangular bars with heights or lengths
+proportional to the values that they represent.
+The bars can be plotted vertically or horizontally.
+A vertical bar chart is sometimes called a column chart.**
+
+Find more information about bar chart in `Wikipeida <https://en.wikipedia.org/wiki/Bar_chart>`_.
+
+Functions
+---------
+
+===========================  ================================
+Function                     Description
+===========================  ================================
+bar() *6 functions*          Plot an bar chart.
+barstacked() *3 functions*   Plot bar chart and stack them.
+===========================  ================================
+
+Description
+^^^^^^^^^^^
+
+.. function:: bar(y)
+
+    :param y: Vector<Float64>
+    :return: Bars
+
+    Plot a bar chart.
+
+.. function:: bar(x, y)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :return: Bars
+
+    Plot a bar chart with coordinate axis x.
+
+.. function:: bar(y, size)
+
+    :param y: Vector<Float64>
+    :param size: Float64
+    :return: Bars
+
+    Plot a bar chart with bar size.
+
+.. function:: bar(Y)
+
+    :param y: Matrix<Float64>
+    :return: Bars
+
+    Plot a bar chart with some groups.
+
+.. function:: bar(x, Y)
+
+    :param x: Vector<Float64>
+    :param Y: Matrix<Float64>
+    :return: Bars
+
+    Plot a bar chart with some groups and coordinate axis x of every group. 
+
+.. function:: bar(axes, Y)
+
+    :param axes: AxesType
+    :param Y: Matrix<Float64>
+    :return: Bars
+
+    Plot a bar chart in given axes.
+
+.. function:: barstacked(Y)
+
+    :param Y: Matrix<Float64>
+
+    Plot a stacked bar chart.
+
+.. function:: barstacked(x, Y)
+
+    :param x: Vector<Float64>
+    :param axes: AxesType
+    :param y: Matrix<Float64>
+
+    Plot a stacked bar chart with coordinate axis x.
+
+.. function:: barstacked(axes, Y)
+
+    :param axes: AxesType
+    :param Y: Matrix<Float64>
+
+    Plot a stacked bar chart in given axes.
 
 Examples
 --------
@@ -8,8 +95,9 @@ Examples
 
 ::
 
-    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0, 179.0,
-                            203.0, 226.0, 249.0, 281.5])
+    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5,
+                            131.0, 150.0, 179.0, 203.0,
+                            226.0, 249.0, 281.5])
     bar(y)
 
 Result:
@@ -23,8 +111,9 @@ Result:
 ::
 
     let x = linspace(1900.0, 2000.0, num: 11)
-    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0, 179.0,
-                             203.0, 226.0, 249.0, 281.5])
+    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5,
+                            131.0, 150.0, 179.0, 203.0,
+                            226.0, 249.0, 281.5])
     bar(x, y)
 
 Result:
@@ -37,8 +126,9 @@ Result:
 
 ::
 
-    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0, 179.0,
-                             203.0, 226.0, 249.0, 281.5])
+    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5,
+                            131.0, 150.0, 179.0, 203.0,
+                            226.0, 249.0, 281.5])
     bar(y, 0.4)
 
 Result:
@@ -164,8 +254,9 @@ Result:
 
 ::
 
-    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0,
-                            179.0, 203.0, 226.0, 249.0, 281.5])
+    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5,
+                            131.0, 150.0, 179.0, 203.0,
+                            226.0, 249.0, 281.5])
 
     bar(y).face_color("r")
 
@@ -179,8 +270,9 @@ Result:
 
 ::
 
-    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5, 131.0, 150.0,
-                            179.0, 203.0, 226.0, 249.0, 281.5])
+    let y = vector<Float64>([75.0, 91.0, 105.0, 123.5,
+                            131.0, 150.0, 179.0, 203.0,
+                            226.0, 249.0, 281.5])
 
     bar(y).face_color(0.0, 0.5, 0.5).edge_color(0.0, 0.9, 0.9).line_width(1.5)
 
@@ -226,14 +318,3 @@ Result:
 .. image:: ../../../tests/imgs/bar_plot/bar_13.png
     :align: center
     :width: 360
-
-
-Description
-^^^^^^^^^^^
-
-.. function:: bar(y)
-
-    :param y: Vector<Float64>
-    :return: Bars
-
-    Plot a bar plot.
