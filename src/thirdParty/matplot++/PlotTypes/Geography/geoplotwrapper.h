@@ -9,6 +9,8 @@ extern "C" {
 
 class matplot::line* c_geoplot(double* latitude, size_t x_len, double* longitude, size_t y_len, char* line_spec);
 
+void c_geolimits(double latitude_min, double latitude_max, double longitude_min, double longitude_max);
+
 #ifdef __cplusplus
 }
 #endif

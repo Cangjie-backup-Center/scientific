@@ -60,6 +60,7 @@ import matplot.testPolarHist
 import matplot.testQuiver
 import matplot.testImageMatrix
 import matplot.testGraph
+import matplot.testGeoPlot
 
 import matplot.testTCDF
 import ode.testOde
@@ -201,7 +202,8 @@ func runUnitTests() {
     // testQuiver()
     // testImageMatrix()
 */
-    testGraph()
+    testGeoPlot()
+    // testGraph()
     print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")

@@ -19,6 +19,10 @@ class matplot::line* c_geoplot(double* latitude, size_t x_len, double* longitude
     return handle.get();
 }
 
+void c_geolimits(double latitude_min, double latitude_max, double longitude_min, double longitude_max) {
+    geolimits({latitude_min, latitude_max}, {longitude_min, longitude_max});
+}
+
 #ifdef __cplusplus
 };
 #endif
