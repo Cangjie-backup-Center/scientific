@@ -4,6 +4,7 @@ from std import ffi.c.*
 from std import math.*
 import numbers.Number
 import linear.Vector
+import linear.max
 import linear.Matrix
 
 foreign func c_graph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
@@ -13,7 +14,7 @@ foreign func c_edge_labels(netw: CPointer<Unit>, weights: CPointer<Float64>, len
 foreign func c_x_data(netw: CPointer<Unit>, x_data: CPointer<Float64>, len: Int64): Unit
 foreign func c_y_data(netw: CPointer<Unit>, y_data: CPointer<Float64>, len: Int64): Unit
 foreign func c_z_data(netw: CPointer<Unit>, z_data: CPointer<Float64>, len: Int64): Unit
-
+foreign func c_line_widths(netw: CPointer<Unit>, line_widths: CPointer<Float64>, len: Int64): Unit
 
 public func graph(edges: Matrix<Int64>, line_spec!: String = "-o") {
     if (edges.getCols() != 2) {
@@ -56,6 +57,10 @@ public class Network {
 
     public func edge_labels(weights: Vector<Float64>): Unit {
         unsafe { c_edge_labels(this.ptr, weights.ptr, weights.size()) }
+    }
+
+    public func line_widths(line_widths: Vector<Float64>): Unit {
+        unsafe { c_line_widths(this.ptr, line_widths.ptr, line_widths.size()) }
     }
 
 }
@@ -157,7 +162,34 @@ public func testGraph3() {
     g.edge_labels(weights)
     view(2)
 
-    save("./tests/imgs/graph/graph3.svg", "svg")
+    save("./tests/imgs/graph/graph3.png", "png")
+    clear()
+}
+
+public func testGraph4() {
+    let edges = matrix<Int64>([
+        [0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 5],
+        [2, 5], [3, 4], [3, 6], [4, 6], [5, 6]
+    ])
+
+    let weights = vector<Float64>([
+        50.0, 10.0, 20.0, 80.0, 90.0, 90.0, 30.0, 20.0, 100.0, 40.0, 60.0
+    ])
+
+    var g = graph(edges)
+    g.edge_labels(weights)
+
+    let m_weight = max(weights)
+    let line_widths = weights.apply({w: Float64 => 5.0 * w / m_weight})
+    
+    let n = line_widths.size()
+    for (i in 0..n) {
+        println(line_widths[i])
+    }
+    
+    g.line_widths(line_widths)
+
+    save("./tests/imgs/graph/graph4.png", "png")
     clear()
 }
 
@@ -177,6 +209,7 @@ public func testGraph() {
     testGraph1()
     testGraph2()
     testGraph3()
+    testGraph4()
     // test directed Graph
     testDiGraph1()
 }

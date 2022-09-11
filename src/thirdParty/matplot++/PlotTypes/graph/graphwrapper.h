@@ -25,6 +25,8 @@ void c_y_data(class matplot::network* netw, double* y_data, size_t len);
 
 void c_z_data(class matplot::network* netw, double* z_data, size_t len);
 
+void c_line_widths(class matplot::network* netw, double line_widths, size_t len);
+
 #ifdef __cplusplus
 }
 #endif

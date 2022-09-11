@@ -74,6 +74,12 @@ void c_z_data(class matplot::network* netw, double* z_data, size_t len) {
     handle->z_data(vec_z_data);
 }
 
+void c_line_widths(class matplot::network* netw, double line_widths, size_t len) {
+    vector<double> vec_line_widths(line_widths, line_widths + len);
+    auto handle = find_network_handle(netw);
+    handle->line_widths(vec_line_widths);
+}
+
 
 #ifdef __cplusplus
 };
