@@ -89,10 +89,10 @@ func runUnitTests() {
     // testDstemr()
     // testEighTridiagonal()
     // testEigvalshTridiagonal()
-    testZpbtrf()
-    testCholeskyBanded()
-    testZpbtrs()
-    testChoSolveBanded()
+    // testZpbtrf()
+    // testCholeskyBanded()
+    // testZpbtrs()
+    // testChoSolveBanded()
 /*
     print("* Test summary statistics\n")
     testSummaryBasic()
@@ -200,6 +200,7 @@ func runUnitTests() {
     // testPolarHist()
     // testQuiver()
     // testImageMatrix()
+*/
     testGraph()
     print("* Test plotting functions over\n")
     /*
@@ -218,9 +219,9 @@ func runUnitTests() {
     testMalaNorm()
     testMalaLinear()
     */
-    print("* Test ODE\n")
-    testOde()
-*/
+    // print("* Test ODE\n")
+    // testOde()
+
     return
 }
 

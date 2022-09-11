@@ -9,6 +9,10 @@ import linear.Matrix
 foreign func c_graph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_digraph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_show_labels(netw: CPointer<Unit>, b: Bool): Unit
+foreign func c_edge_labels(netw: CPointer<Unit>, weights: CPointer<Float64>, len: Int64): Unit
+foreign func c_x_data(netw: CPointer<Unit>, x_data: CPointer<Float64>, len: Int64): Unit
+foreign func c_y_data(netw: CPointer<Unit>, y_data: CPointer<Float64>, len: Int64): Unit
+foreign func c_z_data(netw: CPointer<Unit>, z_data: CPointer<Float64>, len: Int64): Unit
 
 
 public func graph(edges: Matrix<Int64>, line_spec!: String = "-o") {
@@ -36,6 +40,22 @@ public class Network {
 
     public func show_labels(b: Bool): Unit {
         unsafe { c_show_labels(this.ptr, b) }
+    }
+
+    public func x_data(x_data: Vector<Float64>): Unit {
+        unsafe { c_x_data(this.ptr, x_data.ptr, x_data.size()) }
+    }
+
+    public func y_data(y_data: Vector<Float64>): Unit {
+        unsafe { c_y_data(this.ptr, y_data.ptr, y_data.size()) }
+    }
+
+    public func z_data(z_data: Vector<Float64>): Unit {
+        unsafe { c_z_data(this.ptr, z_data.ptr, z_data.size()) }
+    }
+
+    public func edge_labels(weights: Vector<Float64>): Unit {
+        unsafe { c_edge_labels(this.ptr, weights.ptr, weights.size()) }
     }
 
 }
@@ -117,6 +137,30 @@ public func testGraph2() {
     clear()
 }
 
+public func testGraph3() {
+    let edges = matrix<Int64>([
+        [0, 1], [0, 2],  [0, 3], [0, 4], [0, 6],  [0, 9], [1, 5],
+        [1, 6], [2, 5],  [2, 9], [3, 7], [3, 9],  [4, 6], [4, 7],
+        [5, 8], [5, 10], [6, 8], [7, 8], [7, 10], [9, 10]
+    ])
+
+    let weights = vector<Float64>([
+        1.0, 1.0, 1.0, 1.0, 3.0, 3.0, 2.0,  4.0,  1.0,  6.0,
+        2.0, 8.0, 8.0, 9.0, 3.0, 2.0, 10.0, 12.0, 15.0, 16.0
+    ])
+
+    var g = graph(edges)
+    g.x_data(vector<Float64>([0.0, 0.5, -0.5, -0.5, 0.5, 0.0, 1.5, 0.0, 2.0, -1.5, -2.0]))
+    g.y_data(vector<Float64>([0.0, 0.5, 0.5, -0.5, -0.5, 2.0, 0.0, -2.0, 0.0, 0.0, 0.0]))
+    g.z_data(vector<Float64>([5.0, 3.0, 3.0, 3.0, 3.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0]))
+
+    g.edge_labels(weights)
+    view(2)
+
+    save("./tests/imgs/graph/graph3.svg", "svg")
+    clear()
+}
+
 public func testDiGraph1() {
     let edges = matrix<Int64>([
         [0, 1],   [0, 2],   [0, 3],   [0, 4],   [1, 5],  [1, 6],  [1, 7],
@@ -132,6 +176,7 @@ public func testGraph() {
     // test undirected Graph
     testGraph1()
     testGraph2()
+    testGraph3()
     // test directed Graph
     testDiGraph1()
 }
