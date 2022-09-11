@@ -1,15 +1,15 @@
 Binned Scatter
 ==============
 
-Similar to a scattering plot, but with the size (or color) of each scattered
+**Similar to a scattering plot, but with the size (or color) of each scattered
 point reflecting how much data is at that point. Suitable for scatter-plotting
-a large amount of data.
+a large amount of data.**
 
 Functions
 ---------
 
 =============================== ===========================
-Function                        Description                                                                                             Description
+Function                        Description
 =============================== ===========================
 binscatter() *2 functions*      Plot a binned scatter plot.
 =============================== ===========================
