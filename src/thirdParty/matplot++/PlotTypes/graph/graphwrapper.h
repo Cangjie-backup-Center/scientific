@@ -19,13 +19,17 @@ void c_show_labels(class matplot::network* netw, bool b);
 
 void c_edge_labels(class matplot::network* netw, double* weights, size_t len);
 
+void c_edge_labels_str(class matplot::network* netw, char** edge_labels, size_t len);
+
+void c_node_labels(class matplot::network* netw, char** node_labels, size_t len);
+
 void c_x_data(class matplot::network* netw, double* x_data, size_t len);
 
 void c_y_data(class matplot::network* netw, double* y_data, size_t len);
 
 void c_z_data(class matplot::network* netw, double* z_data, size_t len);
 
-void c_line_widths(class matplot::network* netw, double line_widths, size_t len);
+void c_line_widths(class matplot::network* netw, double* line_widths, size_t len);
 
 #ifdef __cplusplus
 }

@@ -11,6 +11,8 @@ foreign func c_graph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: 
 foreign func c_digraph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_show_labels(netw: CPointer<Unit>, b: Bool): Unit
 foreign func c_edge_labels(netw: CPointer<Unit>, weights: CPointer<Float64>, len: Int64): Unit
+foreign func c_edge_labels_str(netw: CPointer<Unit>, edge_labels: CPointer<CString>, len: Int64): Unit
+foreign func c_node_labels(netw: CPointer<Unit>, node_labels: CPointer<CString>, len: Int64): Unit
 foreign func c_x_data(netw: CPointer<Unit>, x_data: CPointer<Float64>, len: Int64): Unit
 foreign func c_y_data(netw: CPointer<Unit>, y_data: CPointer<Float64>, len: Int64): Unit
 foreign func c_z_data(netw: CPointer<Unit>, z_data: CPointer<Float64>, len: Int64): Unit
@@ -59,10 +61,29 @@ public class Network {
         unsafe { c_edge_labels(this.ptr, weights.ptr, weights.size()) }
     }
 
+    public func edge_labels(edge_labels: Array<String>): Unit {
+        let size = edge_labels.size()
+        var a = unsafe { malloc(UIntNative(8 * size)) }
+        var labels_ptr = CPointer<CString>(a)
+        for (i in 0..size) {
+            unsafe { labels_ptr.write(i, CString(edge_labels[i])) }
+        }
+        unsafe { c_edge_labels_str(this.ptr, labels_ptr, size) }
+    }
+
+    public func node_labels(node_labels: Array<String>): Unit {
+        let size = node_labels.size()
+        var a = unsafe { malloc(UIntNative(8 * size)) }
+        var labels_ptr = CPointer<CString>(a)
+        for (i in 0..size) {
+            unsafe { labels_ptr.write(i, CString(node_labels[i])) }
+        }
+        unsafe { c_node_labels(this.ptr, labels_ptr, size) }
+    }
+
     public func line_widths(line_widths: Vector<Float64>): Unit {
         unsafe { c_line_widths(this.ptr, line_widths.ptr, line_widths.size()) }
     }
-
 }
 
 public func testGraph1() {
@@ -173,23 +194,16 @@ public func testGraph4() {
     ])
 
     let weights = vector<Float64>([
-        50.0, 10.0, 20.0, 80.0, 90.0, 90.0, 30.0, 20.0, 100.0, 40.0, 60.0
-    ])
+        50.0, 10.0, 20.0, 80.0, 90.0, 90.0, 30.0, 20.0, 100.0, 40.0, 60.0])
 
     var g = graph(edges)
     g.edge_labels(weights)
 
     let m_weight = max(weights)
-    let line_widths = weights.apply({w: Float64 => 5.0 * w / m_weight})
-    
-    let n = line_widths.size()
-    for (i in 0..n) {
-        println(line_widths[i])
-    }
-    
+    var line_widths = weights.apply({w: Float64 => 5.0 * w / m_weight})
     g.line_widths(line_widths)
 
-    save("./tests/imgs/graph/graph4.png", "png")
+    save("./tests/imgs/graph/graph4.svg", "svg")
     clear()
 }
 
@@ -204,12 +218,26 @@ public func testDiGraph1() {
     clear()
 }
 
+public func testDiGraph2() {
+    let edges = matrix<Int64>([
+        [0, 1], [0, 2], [0, 3], [1, 4], [1, 5], [2, 4],
+        [2, 6], [3, 5], [3, 6], [4, 7], [5, 7], [6, 7]
+    ])
+    var g = digraph(edges)
+    g.edge_labels(["x", "y", "z", "y", "z", "x", "z", "x", "y", "z", "y", "x"])
+    g.node_labels(["{0}", "{x}", "{y}", "{z}", "{x,y}", "{x,z}", "{y,z}", "{x,y,z}"])
+
+    save("./tests/imgs/graph/digraph2.png", "png")
+    clear()
+}
+
 public func testGraph() {
     // test undirected Graph
-    testGraph1()
-    testGraph2()
-    testGraph3()
-    testGraph4()
+    // testGraph1()
+    // testGraph2()
+    // testGraph3()
+    // testGraph4()
     // test directed Graph
-    testDiGraph1()
+    // testDiGraph1()
+    testDiGraph2()
 }

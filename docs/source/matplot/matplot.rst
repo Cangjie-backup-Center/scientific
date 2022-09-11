@@ -82,7 +82,7 @@ Coverage
 The following tables keep track of current progress with respect to collection
 of examples in the matplot++ library, categorized by plot types.
 
-**Total:** plot types 49/55, examples 251/314 (target: finish by September)
+**Total:** plot types 51/55, examples 257/313 (target: finish by September)
 
 Line Plots (11/11)
 ******************
@@ -161,10 +161,10 @@ Graphs (1/2)
 ************
 
 ================ =========== ====== ==========
-Type             Method      1/9    Link
+Type             Method      6/8    Link
 ================ =========== ====== ==========
-Digraph                      /3
-Graph            graph       1/6
+Digraph          digraph     2/3
+Graph            graph       4/5
 ================ =========== ====== ==========
 
 Images (3/3)
