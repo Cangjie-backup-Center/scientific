@@ -144,20 +144,20 @@ Filled Contour   contourf  6/6    :doc:`filled contour`
 Function Contour fcontour  11/11  :doc:`function contour`
 ================ ========= ====== ============
 
-Geography (/4)
+Geography (1/4)
 **************
 
 ================ ======
-Type             /12
+Type             1/12
 ================ ======
 Geobubble        /2
 Geodensityplot   /1
-Geoplot          /7
+Geoplot          1/7
 GeoScatter       /2
 ================ ======
 
 
-Graphs (1/2)
+Graphs (2/2)
 ************
 
 ================ =========== ====== ==========
