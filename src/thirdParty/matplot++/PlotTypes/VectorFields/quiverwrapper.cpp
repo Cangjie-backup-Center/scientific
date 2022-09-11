@@ -1,6 +1,6 @@
 #include <matplot/matplot.h>
 #include "quiverwrapper.h"
-#include "../../common.h"
+#include "../common.h"
 
 using namespace std;
 using namespace matplot;

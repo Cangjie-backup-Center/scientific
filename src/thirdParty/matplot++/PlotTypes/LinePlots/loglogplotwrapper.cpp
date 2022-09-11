@@ -1,7 +1,7 @@
 #include <matplot/matplot.h>
 #include "loglogplotwrapper.h"
 #include "lineplotwrapper.h"
-#include "../../common.h"
+#include "../common.h"
 
 using namespace std;
 using namespace matplot;
