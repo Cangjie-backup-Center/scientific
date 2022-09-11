@@ -2,6 +2,7 @@ package matplot
 
 from std import ffi.c.*
 from std import math.*
+from std import collection.*
 import numbers.Number
 import linear.Vector
 
@@ -31,7 +32,25 @@ public func testGeoPlot1() {
     clear()
 }
 
+public func testGeoPlot2() {
+    let lat_seattle = 47.62
+    let lon_seattle = -122.33
+    let lat_anchorage = 61.20
+    let lon_anchorage = -149.9
+    let lat = vector<Float64>([lat_seattle, lat_anchorage])
+    let lon = vector<Float64>([lon_seattle, lon_anchorage])
+    geoplot(lat, lon, "g-*")
+    geolimits(45.0, 62.0, -155.0, -120.0)
+
+    // let anc = ArrayList<String>(["Anchorage"])
+    text(vector<Float64>([lon_anchorage]), vector<Float64>([lat_anchorage]), ArrayList<String>(["Anchorage"]))
+    text(vector<Float64>([lon_seattle]), vector<Float64>([lat_seattle]), ArrayList<String>(["Seattle"]))
+    save("./tests/imgs/geography/geo_plot2.svg", "svg")
+    clear()
+}
+
 public func testGeoPlot() {
     print("  + testGeoPlot\n")
     testGeoPlot1()
+    testGeoPlot2()
 }

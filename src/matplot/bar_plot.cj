@@ -44,6 +44,17 @@ public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>, label
     unsafe { c_text(vec_label_x.ptr, vec_label_y.ptr, ptr, size) }
 }
 
+public func text(label_x: Vector<Float64>, label_y: Vector<Float64>, labels: ArrayList<String>) {
+    let size = label_x.size()
+    var a = unsafe { malloc(UIntNative(8 * size)) }
+    var ptr = CPointer<CString>(a)
+    for (i in 0..size) {
+        unsafe { ptr.write(i, CString(labels[i])) }
+    }
+
+    unsafe { c_text(label_x.ptr, label_y.ptr, ptr, size) }
+}
+
 public class Bars {
     var ptr: CPointer<Unit> = CPointer<Unit>()
 
