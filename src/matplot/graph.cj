@@ -133,7 +133,7 @@ public func testGraph2() {
         [54, 59], [55, 56], [55, 59], [56, 57], [57, 58], [58, 59]
     ])
     graph(edges, line_spec: "-.dr").show_labels(false)
-    save("./tests/imgs/graph/graph2.svg", "svg")
+    save("./tests/imgs/graph/graph2.png", "png")
     clear()
 }
 

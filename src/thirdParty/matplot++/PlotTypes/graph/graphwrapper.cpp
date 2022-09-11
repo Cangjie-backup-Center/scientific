@@ -59,19 +59,19 @@ void c_edge_labels(class matplot::network* netw, double* weights, size_t len) {
 void c_x_data(class matplot::network* netw, double* x_data, size_t len) {
     vector<double> vec_x_data(x_data, x_data + len);
     auto handle = find_network_handle(netw);
-    handle->edge_labels(vec_x_data);
+    handle->x_data(vec_x_data);
 }
 
 void c_y_data(class matplot::network* netw, double* y_data, size_t len) {
     vector<double> vec_y_data(y_data, y_data + len);
     auto handle = find_network_handle(netw);
-    handle->edge_labels(vec_y_data);
+    handle->y_data(vec_y_data);
 }
 
 void c_z_data(class matplot::network* netw, double* z_data, size_t len) {
     vector<double> vec_z_data(z_data, z_data + len);
     auto handle = find_network_handle(netw);
-    handle->edge_labels(vec_z_data);
+    handle->z_data(vec_z_data);
 }
 
 
