@@ -350,6 +350,35 @@ public func getImag(a: Matrix<Complex64>) {
     return res
 }
 
+public func matExp(a: Matrix<Complex64>): Matrix<Complex64> {
+    let row = a.getRows()
+    let col = a.getCols()
+    var res = Matrix<Complex64>(row, col)
+    for (i in 0..row) {
+        for (j in 0..col) {
+            res[i,j] = Complex64(cos(a[i,j].imag) * exp(a[i,j].real), sin(a[i,j].imag) * exp(a[i,j].real))
+        }
+    }
+    return res
+}
+
+public func getExp(a: Matrix<Complex64>): Matrix<Complex64> {
+    let row = a.getRows()
+    let col = a.getCols()
+    var res = Matrix<Complex64>(row, row)
+    for (i in 0..row) {
+        for (j in 0..row) {
+            if (i==0 || j==0) {
+                res[i,j] = Complex64(1.0, 0.0)
+            } else {
+                var index = (i * j) % row
+                res[i,j] = a[index, 0]
+            }
+        }
+    }
+    return res
+}
+
 public func testExpm() {
     print("    - testExpm\n")
     var a1 = matrix<Float64>(

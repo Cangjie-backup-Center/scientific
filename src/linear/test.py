@@ -3,14 +3,14 @@ from numpy import dtype
 import scipy
 from numpy import transpose
 from scipy import matmul
-from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm,eigh,eig_banded,eigh_tridiagonal,cholesky_banded,cho_solve_banded
+from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm,eigh,eig_banded,eigh_tridiagonal,cholesky_banded,cho_solve_banded,signm
 from numpy.lib.scimath import sqrt as csqrt
 from itertools import product
 from numpy import asarray, Inf, dot, floor, eye, diag, exp, \
      product, logical_not, ravel, transpose, conjugate, \
      cast, log, ogrid, imag, real, absolute, amax, sign, \
      isfinite, sqrt, identity, single, ceil, log2
-
+import math
 
 def expmm(A, q=False):
     
@@ -120,23 +120,33 @@ def _pade13(A):
     print("v=",V)
     return U,V
 
-# a = np.array([[1.0,2.0],[-1.0,3.0]])
-#a = np.array([[0.0,1.0,0.0],[0.0,0.0,2.0],[0.0,0.0,-1.0]])
-# print(1j*a)
+def dft(n, scale=None):
+    temp = -2j * np.pi * np.arange(n) / n
+    print("temp=",temp)
+    # omegas2 = np.exp(-2j * np.pi * np.arange(n) / n)
+    # print("omegas2=",omegas2)
+    omegas = np.exp(-2j * np.pi * np.arange(n) / n).reshape(-1, 1)
+    print("omegas=",omegas)
+    m = omegas ** np.arange(n)
+    # print("m=",m)
 
 
-# a22 = np.array([[1+0j,0+2j,0+3j],[0+4j,5+0j,0+6j],[0+7j,0+8j,0+0j]])
-#b = np.array([0+6j,0+15j,0+15j])
-#x = solve(a22,b)
-#print("x",x)    
-#print(expm(1j*a))
-#print(cosm(a))
-#print(sinm(a))
-#print(sinm(1j*a))
-# print(tanm(a22))
-# print(expmm(a))
-Ab = np.array([[0, 0, 1j, 2, 3j], [0, -1, -2, 3, 4], [9, 8, 7, 6, 9]])
-c = cholesky_banded(Ab)
-x = cho_solve_banded((c, False), np.ones(5))
-#print(c)
-print(x)
+
+    # tt =  -0.5-0.866025404j
+    # print("tt1=",tt ** 1)
+    # print("tt2=",tt ** 2)
+    # print("tt3=",tt ** 3)
+    # print("tt4=",tt ** 4)
+    # print("tt5=",tt ** 5)
+    # print("tt6=",tt ** 6)
+    if scale == 'sqrtn':
+        m /= math.sqrt(n)
+    elif scale == 'n':
+        m /= n
+    return m
+
+m = dft(6)
+print("result=",m)
+
+# a = [[1,2,3], [1,2,1], [1,1,1]]
+# print(signm(a))

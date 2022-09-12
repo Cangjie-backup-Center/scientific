@@ -1193,6 +1193,19 @@ public func approxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Bo
     return true
 }
 
+public func assertEqual<T>(a: Matrix<T>, b: Matrix<T>): Unit where T <: Integer<T> & ToString {
+    if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
+        throw AssertionException("assertApproxEqual: matrix dimension is not same.")
+    }
+    var row = a.getRows()
+    var col = a.getCols()
+    for (i in 0..row) {
+        for (j in 0..col) {
+            assertEqual<T>(a[i,j], b[i,j])
+        }
+    }
+}
+
 public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> & ToString {
     if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
         throw AssertionException("assertApproxEqual: matrix dimension is not same.")
