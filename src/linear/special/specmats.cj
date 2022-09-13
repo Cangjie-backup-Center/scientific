@@ -213,6 +213,89 @@ public func toeplitz(c: Vector<Int64>, r: Vector<Int64>) {
     return res
 }
 
+public func convolution_matrix(a: Vector<Int64>, n: Int64, mode!:String="full") {
+    var m = a.size()
+    var row: Int64 = 0
+    if (mode == "full") {
+        row = m + n -1
+    } else if (mode == "same") {
+        row = max(m, n)
+    } else if (mode == "valid") {
+        row = max(m, n) - min(m, n) + 1
+    }
+    var col = n
+    var res = zeros<Int64>(row, col)
+    if (mode == "full") {
+        var cvector = zeros<Int64>(row)
+        var rvector = zeros<Int64>(col)
+        for (i in 0..m) {
+            cvector[i] = a[i]
+        }
+        rvector[0] = a[0]
+        return toeplitz(cvector, rvector)
+    } else if (mode == "same") {
+        var cvector = zeros<Int64>(row)
+        var rvector = zeros<Int64>(col)
+        var mid = m / 2
+        var temp = 0
+        if (m % 2 == 0) {
+            temp = mid - 1
+        } else {
+            temp = mid
+        }
+        for (i in 0..temp+1) {
+            rvector[i] = a[temp-i]
+        }
+        for (i in 0..temp+1) {
+            cvector[i] = a[temp+i]
+        }
+        return toeplitz(cvector, rvector)
+    } else {
+        var cvector = zeros<Int64>(row)
+        var rvector = zeros<Int64>(col)
+        for (i in 0..m) {
+            rvector[i] = a[m-i-1]
+        }
+        cvector[0] = a[m-1]
+        return toeplitz(cvector, rvector)
+    }
+}
+
+public func testConvolutionMatrix() {
+    let a = vector<Int64>([-1, 4, -2])
+    var res = convolution_matrix(a, 5, mode:"full")
+    
+    var res2 = convolution_matrix(a, 5, mode:"valid")
+    
+    var res3 = convolution_matrix(a, 5, mode:"same")
+    let expected_res = matrix<Int64>([
+        [-1, 0, 0, 0, 0],
+        [ 4, -1, 0, 0, 0],
+        [-2, 4, -1, 0, 0],
+        [ 0, -2, 4, -1, 0],
+        [ 0, 0, -2, 4, -1],
+        [ 0, 0, 0, -2, 4],
+        [ 0, 0, 0, 0, -2]
+    ])
+    let expected_res2 = matrix<Int64>([
+        [-2, 4, -1, 0, 0],
+        [ 0, -2, 4, -1, 0],
+        [ 0, 0, -2, 4, -1]
+    ])
+    let expected_res3 = matrix<Int64>([
+        [4, -1, 0, 0, 0],
+        [-2, 4, -1, 0, 0],
+        [ 0, -2, 4, -1, 0],
+        [0, 0, -2, 4, -1],
+        [ 0, 0, 0, -2, 4]
+    ])
+    assertEqual(res, expected_res)
+    assertEqual(res2, expected_res2)
+    assertEqual(res3, expected_res3)
+}
+
+
+
 public func testToeplitz() {
     let a = vector<Int64>([1, 2, 3])
     let b = vector<Int64>([1, 4, 5, 6])

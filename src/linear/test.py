@@ -3,7 +3,7 @@ from numpy import dtype
 import scipy
 from numpy import transpose
 from scipy import matmul
-from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm,eigh,eig_banded,eigh_tridiagonal,cholesky_banded,cho_solve_banded,signm
+from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm,eigh,eig_banded,eigh_tridiagonal,cholesky_banded,cho_solve_banded,signm,convolution_matrix
 from numpy.lib.scimath import sqrt as csqrt
 from itertools import product
 from numpy import asarray, Inf, dot, floor, eye, diag, exp, \
@@ -145,8 +145,7 @@ def dft(n, scale=None):
         m /= n
     return m
 
-m = dft(6)
-print("result=",m)
-
+A = convolution_matrix([-1, 4, -2, 3, 5], 5, mode='same')
+print(A)
 # a = [[1,2,3], [1,2,1], [1,1,1]]
 # print(signm(a))

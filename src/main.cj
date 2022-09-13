@@ -79,7 +79,8 @@ import stats.mcmc.mala.testMalaLinear
 */
 
 func runUnitTests() {
-    testToeplitz()
+    //testToeplitz()
+    testConvolutionMatrix()
     //print("  + Test continuous distributions\n")
     // continuousPlot()
     // testDsyevr()
@@ -204,9 +205,9 @@ func runUnitTests() {
     // testQuiver()
     // testImageMatrix()
 */
-    testGeoPlot()
+    //testGeoPlot()
     // testGraph()
-    print("* Test plotting functions over\n")
+    //print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
     print("  + Test HMC\n")
