@@ -14,6 +14,7 @@ import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
 import linear.*
 import linear.benchmarks.*
+import linear.special.*
 import matplot.testPlot
 import matplot.testHist
 import matplot.testDistrib
@@ -78,6 +79,7 @@ import stats.mcmc.mala.testMalaLinear
 */
 
 func runUnitTests() {
+    testToeplitz()
     //print("  + Test continuous distributions\n")
     // continuousPlot()
     // testDsyevr()

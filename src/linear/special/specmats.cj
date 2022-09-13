@@ -186,6 +186,45 @@ public func block_diag(a: Array<Matrix<Int64>>): Matrix<Int64> {
     return res
 }
 
+public func toeplitz(c: Vector<Int64>, r: Vector<Int64>) {
+    let row = c.size()
+    let col = r.size()
+    var res = zeros<Int64>(row, col)
+    for (i in 0..row) {
+        res[i,0] = c[i]
+    }
+    for (i in 0..col) {
+        res[0,i] = r[i]
+    }
+    for (i in 0..col) {
+        for (j in 0..row) {
+            if (i + j < col) {
+                res[j,i+j] = res[0,i]
+            }
+        }
+    }
+    for (i in 0..row) {
+        for (j in 0..col) {
+            if (i + j < row) {
+                res[i+j,j] = res[i,0]
+            }
+        }
+    }
+    return res
+}
+
+public func testToeplitz() {
+    let a = vector<Int64>([1, 2, 3])
+    let b = vector<Int64>([1, 4, 5, 6])
+    var res = toeplitz(a, b)
+    let expected_res = matrix<Int64>([
+        [1, 4, 5, 6],
+        [2, 1, 4, 5],
+        [3, 2, 1, 4]
+    ])
+    assertEqual(res, expected_res)
+}
+
 public func testBlockDiag() {
     var A = matrix<Int64>(
         [[1, 0],
