@@ -80,7 +80,8 @@ import stats.mcmc.mala.testMalaLinear
 
 func runUnitTests() {
     //testToeplitz()
-    testConvolutionMatrix()
+    //testConvolutionMatrix()
+    testHadamard()
     //print("  + Test continuous distributions\n")
     // continuousPlot()
     // testDsyevr()

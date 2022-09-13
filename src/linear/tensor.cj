@@ -1649,6 +1649,46 @@ public func htranspose<T>(a: Matrix<T>): Matrix<T> where T <: Complex<T> {
     return matrix<T>(c, r, {i:Int64, j:Int64 => a[j,i].conjugate()})
 }
 
+public func hstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
+    let row_a = a.getRows()
+    let col_a = a.getCols()
+    let row_b = b.getRows()
+    let col_b = b.getCols()
+    let row_res = row_a
+    let col_res = col_a + col_b
+    let res = zeros<T>(row_res, col_res)
+    for (i in 0..row_res) {
+        for (j in 0..col_res) {
+            if (j < col_a) {
+                res[i,j] = a[i,j]
+            } else {
+                res[i,j] = b[i,j-col_a]
+            }
+        }
+    }
+    return res
+}
+
+public func vstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
+    let row_a = a.getRows()
+    let col_a = a.getCols()
+    let row_b = b.getRows()
+    let col_b = b.getCols()
+    let row_res = row_a + row_b
+    let col_res = col_a
+    let res = zeros<T>(row_res, col_res)
+    for (i in 0..row_res) {
+        for (j in 0..col_res) {
+            if (i < row_a) {
+                res[i,j] = a[i,j]
+            } else {
+                res[i,j] = b[i-row_a,j]
+            }
+        }
+    }
+    return res
+}
+
 @Test
 public class TestTensor {
     @TestCase

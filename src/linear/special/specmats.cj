@@ -23,6 +23,8 @@ import linear.assertEqual
 import linear.arange
 import linear.toComplex64
 import linear.expm
+import linear.hstack
+import linear.vstack
 import linear.*
 import stats.utils.comb
 import utils.AssertionException
@@ -261,12 +263,33 @@ public func convolution_matrix(a: Vector<Int64>, n: Int64, mode!:String="full") 
     }
 }
 
+public func hadamard(a: Int64) {
+    var H = matrix<Int64> ([[1]])
+    var lg2 = Int64(log2(Float64(a)))
+    for (i in 0..lg2) {
+        var MH = H * (-1) 
+        var temp = hstack(H, H)
+        var temp2 = hstack(H, MH)
+        H = vstack(temp, temp2)
+    }
+    return H
+}
+
+public func testHadamard() {
+    var res = hadamard(4)
+    let expected_res = matrix<Int64>([
+        [1, 1, 1, 1],
+        [1, -1, 1, -1],
+        [1, 1, -1, -1],
+        [1, -1, -1, 1]
+    ])
+    assertEqual(res, expected_res)
+}
+
 public func testConvolutionMatrix() {
     let a = vector<Int64>([-1, 4, -2])
     var res = convolution_matrix(a, 5, mode:"full")
-    
     var res2 = convolution_matrix(a, 5, mode:"valid")
-    
     var res3 = convolution_matrix(a, 5, mode:"same")
     let expected_res = matrix<Int64>([
         [-1, 0, 0, 0, 0],
@@ -293,8 +316,6 @@ public func testConvolutionMatrix() {
     assertEqual(res2, expected_res2)
     assertEqual(res3, expected_res3)
 }
-
-
 
 public func testToeplitz() {
     let a = vector<Int64>([1, 2, 3])
