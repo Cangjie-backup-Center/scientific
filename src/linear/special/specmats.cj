@@ -21,6 +21,7 @@ import linear.empty
 import linear.approxEqual
 import linear.assertEqual
 import linear.arange
+import linear.diag
 import linear.toComplex64
 import linear.expm
 import linear.hstack
@@ -275,6 +276,40 @@ public func hadamard(a: Int64) {
     return H
 }
 
+public func helmert(n: Int64) {
+    var temp = zeros<Int64>(n, n)
+    for (i in 0..n) {
+        for (j in 0..n) {
+            temp[i,j] = 1
+        }
+    }
+    var H = tril(temp, k: -1) - diag(arange(0, n, 1))
+    var d = arange(0, n, 1) * arange(1, n+1, 1)
+    d[0] = n
+    for (j in 0..n) {
+        H[0,j] = 1
+    }
+    var res = zeros<Float64>(n, n)
+    for (i in 0..n){
+        for (j in 0..n) {
+            res[i,j] = Float64(H[i,j]) / sqrt(Float64(d[i]))
+        }
+    }
+    return res
+}
+
+public func testHelmert() {
+    var res = helmert(5)
+    var expected_res = matrix<Float64>(
+        [[0.447214, 0.447214, 0.447214, 0.447214, 0.447214],
+         [0.707107, -0.707107, 0.000000, 0.000000, 0.000000],
+         [0.408248, 0.408248, -0.816497, 0.000000, 0.000000],
+         [0.288675, 0.288675, 0.288675, -0.866025, 0.000000],
+         [0.223607, 0.223607, 0.223607, 0.223607, -0.894427]]
+    )
+    assertApproxEqual(res, expected_res, atol:1e-6)
+}
+
 public func testHadamard() {
     var res = hadamard(4)
     let expected_res = matrix<Int64>([
@@ -369,7 +404,6 @@ public func testDft() {
         [Complex64(1.0, 0.0), Complex64(0.309017, 0.951057), Complex64(-0.809017, 0.587785), Complex64(-0.809017, -0.587785), Complex64(0.309017, -0.951057)]
     ])
     assertApproxEqualC(result2, expected_dft, atol:1e-6)
-
 }
 
 
