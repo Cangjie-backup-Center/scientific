@@ -19,7 +19,6 @@ import linear.Matrix
 import linear.matrix
 import linear.empty
 import linear.approxEqual
-import linear.assertEqual
 import linear.arange
 import linear.diag
 import linear.toComplex64
@@ -29,7 +28,6 @@ import linear.vstack
 import linear.*
 import stats.utils.comb
 import utils.AssertionException
-import utils.assertEqual
 
 
 public func vander<T>(x: Vector<T>, N: Int64, increasing!:Bool = false): Matrix<T> where T <: Float<T> {
@@ -220,7 +218,7 @@ public func convolution_matrix(a: Vector<Int64>, n: Int64, mode!:String="full") 
     var m = a.size()
     var row: Int64 = 0
     if (mode == "full") {
-        row = m + n -1
+        row = m + n - 1
     } else if (mode == "same") {
         row = max(m, n)
     } else if (mode == "valid") {
@@ -298,119 +296,9 @@ public func helmert(n: Int64) {
     return res
 }
 
-public func testHelmert() {
-    var res = helmert(5)
-    var expected_res = matrix<Float64>(
-        [[0.447214, 0.447214, 0.447214, 0.447214, 0.447214],
-         [0.707107, -0.707107, 0.000000, 0.000000, 0.000000],
-         [0.408248, 0.408248, -0.816497, 0.000000, 0.000000],
-         [0.288675, 0.288675, 0.288675, -0.866025, 0.000000],
-         [0.223607, 0.223607, 0.223607, 0.223607, -0.894427]]
-    )
-    assertApproxEqual(res, expected_res, atol:1e-6)
-}
-
-public func testHadamard() {
-    var res = hadamard(4)
-    let expected_res = matrix<Int64>([
-        [1, 1, 1, 1],
-        [1, -1, 1, -1],
-        [1, 1, -1, -1],
-        [1, -1, -1, 1]
-    ])
-    assertEqual(res, expected_res)
-}
-
-public func testConvolutionMatrix() {
-    let a = vector<Int64>([-1, 4, -2])
-    var res = convolution_matrix(a, 5, mode:"full")
-    var res2 = convolution_matrix(a, 5, mode:"valid")
-    var res3 = convolution_matrix(a, 5, mode:"same")
-    let expected_res = matrix<Int64>([
-        [-1, 0, 0, 0, 0],
-        [ 4, -1, 0, 0, 0],
-        [-2, 4, -1, 0, 0],
-        [ 0, -2, 4, -1, 0],
-        [ 0, 0, -2, 4, -1],
-        [ 0, 0, 0, -2, 4],
-        [ 0, 0, 0, 0, -2]
-    ])
-    let expected_res2 = matrix<Int64>([
-        [-2, 4, -1, 0, 0],
-        [ 0, -2, 4, -1, 0],
-        [ 0, 0, -2, 4, -1]
-    ])
-    let expected_res3 = matrix<Int64>([
-        [4, -1, 0, 0, 0],
-        [-2, 4, -1, 0, 0],
-        [ 0, -2, 4, -1, 0],
-        [0, 0, -2, 4, -1],
-        [ 0, 0, 0, -2, 4]
-    ])
-    assertEqual(res, expected_res)
-    assertEqual(res2, expected_res2)
-    assertEqual(res3, expected_res3)
-}
-
-public func testToeplitz() {
-    let a = vector<Int64>([1, 2, 3])
-    let b = vector<Int64>([1, 4, 5, 6])
-    var res = toeplitz(a, b)
-    let expected_res = matrix<Int64>([
-        [1, 4, 5, 6],
-        [2, 1, 4, 5],
-        [3, 2, 1, 4]
-    ])
-    assertEqual(res, expected_res)
-}
-
-public func testBlockDiag() {
-    var A = matrix<Int64>(
-        [[1, 0],
-         [0, 1]]
-    )
-    var B = matrix<Int64>(
-        [[3, 4, 5],
-         [6, 7, 8]]
-    )
-    var C = matrix<Int64>(
-        [[7]]
-    )
-    var arr = Array<Matrix<Int64>>([A, B, C])
-    var res = block_diag(arr)
-    let expected_res = matrix<Int64>(
-        [[1, 0, 0, 0, 0, 0],
-        [0, 1, 0, 0, 0, 0],
-        [0, 0, 3, 4, 5, 0],
-        [0, 0, 6, 7, 8, 0],
-        [0, 0, 0, 0, 0, 7]
-        ])
-    assertEqual(res, expected_res)
-}
-
-public func testDft() {
-    var result2 = dft(5)
-    for(i in 0..5) {
-        for(j in 0..5) {
-            print("${result2[i,j]} ")
-        }
-        print("\n")
-    }
-    let expected_dft = matrix<Complex64>([
-        [Complex64(1.0, 0.0), Complex64(1.0, 0.0), Complex64(1.0, 0.0), Complex64(1.0, 0.0), Complex64(1.0, 0.0)],
-        [Complex64(1.0, 0.0), Complex64(0.309017, -0.951057), Complex64(-0.809017, -0.587785), Complex64(-0.809017, 0.587785), Complex64(0.309017, 0.951057)],
-        [Complex64(1.0, 0.0), Complex64(-0.809017, -0.587785), Complex64(0.309017, 0.951057), Complex64(0.309017, -0.951057), Complex64(-0.809017, 0.587785)],
-        [Complex64(1.0, 0.0), Complex64(-0.809017, 0.587785), Complex64(0.309017, -0.951057), Complex64(0.309017, 0.951057), Complex64(-0.809017, -0.587785)],
-        [Complex64(1.0, 0.0), Complex64(0.309017, 0.951057), Complex64(-0.809017, 0.587785), Complex64(-0.809017, -0.587785), Complex64(0.309017, -0.951057)]
-    ])
-    assertApproxEqualC(result2, expected_dft, atol:1e-6)
-}
-
-
 
 @Test
 public class TestSpecialMatrix {
-
     @TestCase
     func testDft2(): Unit {
         let expected_dft = matrix<Complex64>([
@@ -427,11 +315,11 @@ public class TestSpecialMatrix {
     func testBlockDiag2(): Unit {
         var A = matrix<Int64>(
             [[1, 0],
-            [0, 1]]
+             [0, 1]]
         )
         var B = matrix<Int64>(
             [[3, 4, 5],
-            [6, 7, 8]]
+             [6, 7, 8]]
         )
         var C = matrix<Int64>(
             [[7]]
@@ -440,162 +328,242 @@ public class TestSpecialMatrix {
         
         let expected_res = matrix<Int64>(
             [[1, 0, 0, 0, 0, 0],
-            [0, 1, 0, 0, 0, 0],
-            [0, 0, 3, 4, 5, 0],
-            [0, 0, 6, 7, 8, 0],
-            [0, 0, 0, 0, 0, 7]
+             [0, 1, 0, 0, 0, 0],
+             [0, 0, 3, 4, 5, 0],
+             [0, 0, 6, 7, 8, 0],
+             [0, 0, 0, 0, 0, 7]
         ])
         
-        //@Assert(assertEqual(block_diag(arr), expected_res))
+        @Assert(block_diag(arr) == expected_res)
     }
 
-    // @TestCase
-    // func testVander(): Unit {
-    //     let x = vector<Float64>([1.0, 2.0, 3.0, 5.0])
-    //     let expected_res = matrix<Float64>([
-    //         [1.0, 1.0, 1.0],
-    //         [4.0, 2.0, 1.0],
-    //         [9.0, 3.0, 1.0],
-    //         [25.0, 5.0, 1.0]
-    //     ])
-    //     @Assert(approxEqual(vander(x, 3), expected_res))
-    // }
+    @TestCase
+    func testVander(): Unit {
+        let x = vector<Float64>([1.0, 2.0, 3.0, 5.0])
+        let expected_res = matrix<Float64>([
+            [1.0, 1.0, 1.0],
+            [4.0, 2.0, 1.0],
+            [9.0, 3.0, 1.0],
+            [25.0, 5.0, 1.0]
+        ])
+        @Assert(approxEqual(vander(x, 3), expected_res))
+    }
 
-    // @TestCase
-    // func testVanderIncreasing(): Unit {
-    //     let x = vector<Float64>([1.0, 2.0, 3.0, 5.0])
-    //     let expected_res = matrix<Float64>([
-    //         [1.0, 1.0, 1.0],
-    //         [1.0, 2.0, 4.0],
-    //         [1.0, 3.0, 9.0],
-    //         [1.0, 5.0, 25.0]
-    //     ])
-    //     @Assert(approxEqual(vander(x, 3, increasing:true), expected_res))
-    // }
+    @TestCase
+    func testVanderIncreasing(): Unit {
+        let x = vector<Float64>([1.0, 2.0, 3.0, 5.0])
+        let expected_res = matrix<Float64>([
+            [1.0, 1.0, 1.0],
+            [1.0, 2.0, 4.0],
+            [1.0, 3.0, 9.0],
+            [1.0, 5.0, 25.0]
+        ])
+        @Assert(approxEqual(vander(x, 3, increasing:true), expected_res))
+    }
 
-    // @TestCase
-    // func testCirculant(): Unit {
-    //     let x = vector<Float64>([1.0, 2.0, 3.0])
-    //     let expected_res = matrix<Float64>([
-    //         [1.0, 2.0, 3.0],
-    //         [2.0, 3.0, 1.0],
-    //         [3.0, 1.0, 2.0]
-    //     ])
-    //     @Assert(approxEqual(circulant(x), expected_res))
-    // }
+    @TestCase
+    func testCirculant(): Unit {
+        let x = vector<Float64>([1.0, 2.0, 3.0])
+        let expected_res = matrix<Float64>([
+            [1.0, 2.0, 3.0],
+            [2.0, 3.0, 1.0],
+            [3.0, 1.0, 2.0]
+        ])
+        @Assert(approxEqual(circulant(x), expected_res))
+    }
 
-    // @TestCase
-    // func testCompanion(): Unit {
-    //     let x = vector<Float64>([1.0, -10.0, 31.0, -30.0])
-    //     let expected_res = matrix<Float64>([
-    //         [10.0, -31.0, 30.0],
-    //         [1.0, 0.0, 0.0],
-    //         [0.0, 1.0, 0.0]
-    //     ])
-    //     @Assert(approxEqual(companion(x), expected_res))
-    // }
+    @TestCase
+    func testCompanion(): Unit {
+        let x = vector<Float64>([1.0, -10.0, 31.0, -30.0])
+        let expected_res = matrix<Float64>([
+            [10.0, -31.0, 30.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0]
+        ])
+        @Assert(approxEqual(companion(x), expected_res))
+    }
 
-    // @TestCase
-    // func testCompanion2(): Unit {
-    //     let x = vector<Float64>([2.0, -10.0, 31.0, -30.0])
-    //     let expected_res = matrix<Float64>([
-    //         [5.0, -15.5, 15.0],
-    //         [1.0, 0.0, 0.0],
-    //         [0.0, 1.0, 0.0]
-    //     ])
-    //     @Assert(approxEqual(companion(x), expected_res))
-    // }
+    @TestCase
+    func testCompanion2(): Unit {
+        let x = vector<Float64>([2.0, -10.0, 31.0, -30.0])
+        let expected_res = matrix<Float64>([
+            [5.0, -15.5, 15.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0]
+        ])
+        @Assert(approxEqual(companion(x), expected_res))
+    }
 
-    // @TestCase
-    // func testFiedler(): Unit {
-    //     let x = vector<Int64>([1, 4, 12, 45, 77])
-    //     let expected_res = matrix<Int64>([
-    //         [0, 3, 11, 44, 76],
-    //         [3, 0, 8, 41, 73],
-    //         [11, 8, 0, 33, 65],
-    //         [44, 41, 33, 0, 32],
-    //         [76, 73, 65, 32, 0]
-    //     ])
-    //     @Assert(fiedler(x) == expected_res)
-    // }
+    @TestCase
+    func testFiedler(): Unit {
+        let x = vector<Int64>([1, 4, 12, 45, 77])
+        let expected_res = matrix<Int64>([
+            [0, 3, 11, 44, 76],
+            [3, 0, 8, 41, 73],
+            [11, 8, 0, 33, 65],
+            [44, 41, 33, 0, 32],
+            [76, 73, 65, 32, 0]
+        ])
+        @Assert(fiedler(x) == expected_res)
+    }
 
-    // @TestCase
-    // func testHankel(): Unit {
-    //     let x = vector<Int64>([1, 17, 99])
-    //     let expected_res = matrix<Int64>([
-    //         [1, 17, 99],
-    //         [17, 99, 0],
-    //         [99, 0, 0]
-    //     ])
-    //     @Assert(hankel(x) == expected_res)
-    // }
+    @TestCase
+    func testHankel(): Unit {
+        let x = vector<Int64>([1, 17, 99])
+        let expected_res = matrix<Int64>([
+            [1, 17, 99],
+            [17, 99, 0],
+            [99, 0, 0]
+        ])
+        @Assert(hankel(x) == expected_res)
+    }
 
-    // @TestCase
-    // func testHankel2(): Unit {
-    //     let x = vector<Int64>([1, 2, 3, 4])
-    //     let y = vector<Int64>([4, 7, 7, 8, 9])
-    //     let expected_res = matrix<Int64>([
-    //         [1, 2, 3, 4, 7],
-    //         [2, 3, 4, 7, 7],
-    //         [3, 4, 7, 7, 8],
-    //         [4, 7, 7, 8, 9]
-    //     ])
-    //     @Assert(hankel(x, y) == expected_res)
-    // }
+    @TestCase
+    func testHankel2(): Unit {
+        let x = vector<Int64>([1, 2, 3, 4])
+        let y = vector<Int64>([4, 7, 7, 8, 9])
+        let expected_res = matrix<Int64>([
+            [1, 2, 3, 4, 7],
+            [2, 3, 4, 7, 7],
+            [3, 4, 7, 7, 8],
+            [4, 7, 7, 8, 9]
+        ])
+        @Assert(hankel(x, y) == expected_res)
+    }
 
-    // @TestCase
-    // func testHilbert(): Unit {
-    //     let expected_res = matrix<Float64>([
-    //         [1.000000, 0.500000, 0.333333],
-    //         [0.500000, 0.333333, 0.250000],
-    //         [0.333333, 0.250000, 0.200000]
-    //     ])
-    //     @Assert(approxEqual(hilbert<Float64>(3), expected_res, atol:1e-6))
-    // }
+    @TestCase
+    func testHilbert(): Unit {
+        let expected_res = matrix<Float64>([
+            [1.000000, 0.500000, 0.333333],
+            [0.500000, 0.333333, 0.250000],
+            [0.333333, 0.250000, 0.200000]
+        ])
+        @Assert(approxEqual(hilbert<Float64>(3), expected_res, atol:1e-6))
+    }
 
-    // @TestCase
-    // func testLeslie(): Unit {
-    //     let f = vector<Float64>([0.1, 2.0, 1.0, 0.1])
-    //     let s = vector<Float64>([0.2, 0.8, 0.7])
-    //     let expected_res = matrix<Float64>([
-    //         [0.1, 2.0, 1.0, 0.1],
-    //         [0.2, 0.0, 0.0, 0.0],
-    //         [0.0, 0.8, 0.0, 0.0],
-    //         [0.0, 0.0, 0.7, 0.0]
-    //     ])
-    //     @Assert(approxEqual(leslie(f, s), expected_res))
-    // }
+    @TestCase
+    func testLeslie(): Unit {
+        let f = vector<Float64>([0.1, 2.0, 1.0, 0.1])
+        let s = vector<Float64>([0.2, 0.8, 0.7])
+        let expected_res = matrix<Float64>([
+            [0.1, 2.0, 1.0, 0.1],
+            [0.2, 0.0, 0.0, 0.0],
+            [0.0, 0.8, 0.0, 0.0],
+            [0.0, 0.0, 0.7, 0.0]
+        ])
+        @Assert(approxEqual(leslie(f, s), expected_res))
+    }
 
-    // @TestCase
-    // func testPascal(): Unit {
-    //     let expected_res = matrix<Int64>([
-    //         [1, 1, 1, 1],
-    //         [1, 2, 3, 4],
-    //         [1, 3, 6, 10],
-    //         [1, 4, 10, 20]
-    //     ])
-    //     @Assert(pascal(4) == expected_res)
-    // }
+    @TestCase
+    func testPascal(): Unit {
+        let expected_res = matrix<Int64>([
+            [1, 1, 1, 1],
+            [1, 2, 3, 4],
+            [1, 3, 6, 10],
+            [1, 4, 10, 20]
+        ])
+        @Assert(pascal(4) == expected_res)
+    }
 
-    // @TestCase
-    // func testPascalLower(): Unit {
-    //     let expected_res = matrix<Int64>([
-    //         [1, 0, 0, 0],
-    //         [1, 1, 0, 0],
-    //         [1, 2, 1, 0],
-    //         [1, 3, 3, 1]
-    //     ])
-    //     @Assert(pascal(4, kind:"lower") == expected_res)
-    // }
+    @TestCase
+    func testPascalLower(): Unit {
+        let expected_res = matrix<Int64>([
+            [1, 0, 0, 0],
+            [1, 1, 0, 0],
+            [1, 2, 1, 0],
+            [1, 3, 3, 1]
+        ])
+        @Assert(pascal(4, kind:"lower") == expected_res)
+    }
 
-    // @TestCase
-    // func testPascalUpper(): Unit {
-    //     let expected_res = matrix<Int64>([
-    //         [1, 1, 1, 1],
-    //         [0, 1, 2, 3],
-    //         [0, 0, 1, 3],
-    //         [0, 0, 0, 1]
-    //     ])
-    //     @Assert(pascal(4, kind:"upper") == expected_res)
-    // }
+    @TestCase
+    func testPascalUpper(): Unit {
+        let expected_res = matrix<Int64>([
+            [1, 1, 1, 1],
+            [0, 1, 2, 3],
+            [0, 0, 1, 3],
+            [0, 0, 0, 1]
+        ])
+        @Assert(pascal(4, kind:"upper") == expected_res)
+    }
+
+    @TestCase
+    func testHelmert(): Unit {
+        var res = helmert(5)
+        var expected_res = matrix<Float64>(
+            [[0.447214, 0.447214, 0.447214, 0.447214, 0.447214],
+            [0.707107, -0.707107, 0.000000, 0.000000, 0.000000],
+            [0.408248, 0.408248, -0.816497, 0.000000, 0.000000],
+            [0.288675, 0.288675, 0.288675, -0.866025, 0.000000],
+            [0.223607, 0.223607, 0.223607, 0.223607, -0.894427]]
+        )
+        @Assert(approxEqual(res, expected_res, atol:1e-6))
+    }
+
+    @TestCase
+    func testHadamard(): Unit {
+        var res = hadamard(4)
+        let expected_res = matrix<Int64>([
+            [1, 1, 1, 1],
+            [1, -1, 1, -1],
+            [1, 1, -1, -1],
+            [1, -1, -1, 1]
+        ])
+        @Assert(res == expected_res)
+    }
+
+    @TestCase
+    func testConvolutionMatrix(): Unit {
+        let a = vector<Int64>([-1, 4, -2])
+        var res = convolution_matrix(a, 5)
+        let expected_res = matrix<Int64>([
+            [-1, 0, 0, 0, 0],
+            [ 4, -1, 0, 0, 0],
+            [-2, 4, -1, 0, 0],
+            [ 0, -2, 4, -1, 0],
+            [ 0, 0, -2, 4, -1],
+            [ 0, 0, 0, -2, 4],
+            [ 0, 0, 0, 0, -2]
+        ])
+        @Assert(res == expected_res)
+    }
+
+    @TestCase
+    func testConvolutionMatrixValid(): Unit {
+        let a = vector<Int64>([-1, 4, -2])
+        var res = convolution_matrix(a, 5, mode:"valid")
+        let expected_res = matrix<Int64>([
+            [-2, 4, -1, 0, 0],
+            [ 0, -2, 4, -1, 0],
+            [ 0, 0, -2, 4, -1]
+        ])
+        @Assert(res == expected_res)
+    }
+
+    @TestCase
+    func testConvolutionMatrixSame(): Unit {
+        let a = vector<Int64>([-1, 4, -2])
+        var res = convolution_matrix(a, 5, mode:"same")
+        let expected_res = matrix<Int64>([
+            [4, -1, 0, 0, 0],
+            [-2, 4, -1, 0, 0],
+            [ 0, -2, 4, -1, 0],
+            [0, 0, -2, 4, -1],
+            [ 0, 0, 0, -2, 4]
+        ])
+        @Assert(res == expected_res)
+    }
+
+    @TestCase
+    func testToeplitz(): Unit {
+        let a = vector<Int64>([1, 2, 3])
+        let b = vector<Int64>([1, 4, 5, 6])
+        var res = toeplitz(a, b)
+        let expected_res = matrix<Int64>([
+            [1, 4, 5, 6],
+            [2, 1, 4, 5],
+            [3, 2, 1, 4]
+        ])
+        @Assert(res == expected_res)
+    }
 }
