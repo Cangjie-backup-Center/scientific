@@ -1,5 +1,8 @@
 package ode
 
+from std import unittest.*
+from std import unittest.testmacro.*
+
 from std import math.*
 from std import collection.*
 from std import time.*
@@ -14,6 +17,7 @@ let SAFETY: Float64 = 0.9
 let beta: Float64 = 0.0
 let alpha: Float64 = 0.2 - beta * 0.75
 
+// Some test functions
 public func Fun1(x: Float64, y: Array<Float64>, j: Int64): Float64 {
     if (j == 1) {
         return 2.0 * y[1] - y[0]
@@ -81,7 +85,8 @@ public func BM_Func3(x: Float64, y: Array<Float64>, j: Int64): Float64 {
         return y[1]
     }
 }
-open class Ode_Solver {
+
+open class OdeSolver {
     var fun: (Float64, Array<Float64>, Int64) -> Float64
     var t_bound: Float64
     var n: Int64
@@ -106,7 +111,7 @@ open class Ode_Solver {
     }
 }
 
-open class Runge_Kutta <: Ode_Solver {
+open class RungeKutta <: OdeSolver {
     var A: Matrix<Float64> = empty(0, 0)
     var B: Vector<Float64> = empty(0)
     var C: Vector<Float64> = empty(0)
@@ -208,7 +213,7 @@ open class Runge_Kutta <: Ode_Solver {
     }
 }
 
-class RK_23 <: Runge_Kutta {
+class RK23 <: RungeKutta {
     init(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float64, y0: Array<Float64>,
          t_bound: Float64, atol: Float64, rtol: Float64) {
       super(fun, t0, y0, t_bound, atol, rtol, 2, 3)
@@ -225,7 +230,7 @@ class RK_23 <: Runge_Kutta {
     }
 }
 
-class RK_45 <: Runge_Kutta {
+class RK45 <: RungeKutta {
     init(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float64, y0: Array<Float64>,
          t_bound: Float64, atol: Float64, rtol: Float64) {
         super(fun, t0, y0, t_bound, atol, rtol, 4, 6)
@@ -258,16 +263,16 @@ class RK_45 <: Runge_Kutta {
     }
 }
 
-public func solve_Ivp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float64,
+public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float64,
                      t_bound: Float64, y0: Array<Float64>, method: String,
                      rtol: Float64, atol: Float64): (Vector<Float64>, Array<Vector<Float64>>) {
-    var solver: Runge_Kutta
-    if (method == "RK_45") {
-        solver = RK_45(fun, t0, y0, t_bound, atol, rtol)
-    } else if (method == "RK_23") {
-        solver = RK_23(fun, t0, y0, t_bound, atol, rtol)
+    var solver: RungeKutta
+    if (method == "RK45") {
+        solver = RK45(fun, t0, y0, t_bound, atol, rtol)
+    } else if (method == "RK23") {
+        solver = RK23(fun, t0, y0, t_bound, atol, rtol)
     } else {
-        throw IllegalArgumentException("solve_Ivp: no such method")
+        throw IllegalArgumentException("solveIvp: no such method")
     }
 
     let dim = y0.size()
@@ -287,105 +292,98 @@ public func solve_Ivp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Floa
         }
         num = num + 1
     }
-    //print("num = ${num}\n")
+
     let vec_x = vector(list_x.toArray())
     let vec_y = Array<Vector<Float64>>(dim, {i => vector<Float64>(list_y[i].toArray())})
     return (vec_x, vec_y)
 }
 
-public func test_Ode1() {
-    var (vec_x, vec_y) = solve_Ivp(Fun3, 0.0, 100.0, Array<Float64>([0.2]), "RK_45", 1e-3, 1e-6)
-    //print("${vec_x.size()}\n")
-    plot(vec_x, vec_y[0])
-    xlabel("t")
-    ylabel("y(t)")
-    title("Solution to ODE y'=y^2cos(t+y)")
-    save("./tests/imgs/ode/rk_45_variable_step.svg", "svg")
-    clear()
-}
-
-public func test_Ode2() {
-    var (vec_x, vec_y) = solve_Ivp(Fun3, 0.0, 100.0, Array<Float64>([0.2]), "RK_23", 1e-3, 1e-6)
-    //print("${vec_x.size()}\n")
-    plot(vec_x, vec_y[0])
-    xlabel("t")
-    ylabel("y(t)")
-    title("Solution to ODE y'=y^2cos(t+y)")
-    save("./tests/imgs/ode/rk_23_variable_step.svg", "svg")
-    clear()
-}
-
-public func test_Ode3() {
-    var (vec_x, vec_y) = solve_Ivp(Fun1, 0.0, 2.0, Array<Float64>([1.0, 0.0]), "RK_45", 1e-3, 1e-6)
-    //print("${vec_x.size()}\n")
-    plot(vec_x, vec_y[0])
-    hold(true)
-    plot(vec_x, vec_y[1])
-    xlabel("t")
-    ylabel("y(t)")
-    title("Solution to ODE y1'=y2, y2'=2*y2-y1")
-    save("./tests/imgs/ode/rk_45_Fun1_variable_step.svg", "svg")
-    clear()
-}
-
-public func test_BM1() {
-    let abstols = Array<Float64>([1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13])
-    let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10])
-    var m = abstols.size()
-    //print("\ntest_BM1\n")
-    for (i in 0..m) {
-        var start = Time.now()
-        var (vec_x, vec_y) = solve_Ivp(BM_Func1, 0.0, 10.0, Array<Float64>([1.0, 1.0]), "RK_23", abstols[i], reltols[i])
-        var end = Time.now()
-        var num = vec_x.size()
-        var y0 = vec_y[0][num - 1]
-        var test_sol: Float64 = 1.026344767572481
-        var error = abs(test_sol- y0).format("20.20")
-        //print("${error}  ${end - start}\n")
+@Test
+public class TestRungeKutta {
+    @TestCase
+    func testOde1(): Unit {
+        var (vec_x, vec_y) = solveIvp(Fun3, 0.0, 100.0, Array<Float64>([0.2]), "RK45", 1e-3, 1e-6)
+        plot(vec_x, vec_y[0])
+        xlabel("t")
+        ylabel("y(t)")
+        title("Solution to ODE y'=y^2cos(t+y)")
+        save("./tests/imgs/ode/rk_45_variable_step.svg", "svg")
+        clear()
     }
-}
 
-public func test_BM2() {
-    let abstols = Array<Float64>([1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13])
-    let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10])
-    var m = abstols.size()
-    //print("\ntest_BM2\n")
-    for (i in 0..m) {
-        var start = Time.now()
-        var (vec_x, vec_y) = solve_Ivp(BM_Func2, 0.0, 100.0, Array<Float64>([1.0, 0.0, 0.9]), "RK_23", abstols[i], reltols[i])
-        var end = Time.now()
-        var num = vec_x.size()
-        var y0 = vec_y[0][num -1]
-        var test_sol: Float64 =  0.900595217062476
-        var error = abs(test_sol- y0).format("20.20")
-        //print("${error}  ${end - start}\n")
+    @TestCase
+    func testOde2(): Unit {
+        var (vec_x, vec_y) = solveIvp(Fun3, 0.0, 100.0, Array<Float64>([0.2]), "RK23", 1e-3, 1e-6)
+        plot(vec_x, vec_y[0])
+        xlabel("t")
+        ylabel("y(t)")
+        title("Solution to ODE y'=y^2cos(t+y)")
+        save("./tests/imgs/ode/rk_23_variable_step.svg", "svg")
+        clear()
     }
-}
 
-public func test_BM3() {
-    let abstols = Array<Float64>([1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12])
-    let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8])
-    var m = abstols.size()
-    for (i in 0..m) {
-        var start = Time.now()
-        var (vec_x, vec_y) = solve_Ivp(BM_Func3, 0.0, 1e5, Array<Float64>([1.0, 0.0, 0.0]), "RK_45", abstols[i], reltols[i])
-        var end = Time.now()
-        var num = vec_x.size()
-        var y0 = vec_y[0][num -1]
-        //print("${y0}  ${end - start}\n")
+    @TestCase
+    func testOde3(): Unit {
+        var (vec_x, vec_y) = solveIvp(Fun1, 0.0, 2.0, Array<Float64>([1.0, 0.0]), "RK45", 1e-3, 1e-6)
+        plot(vec_x, vec_y[0])
+        hold(true)
+        plot(vec_x, vec_y[1])
+        xlabel("t")
+        ylabel("y(t)")
+        title("Solution to ODE y1'=y2, y2'=2*y2-y1")
+        save("./tests/imgs/ode/rk_45_Fun1_variable_step.svg", "svg")
+        clear()
     }
-}
 
-public func test_Ode() {
-    test_Ode1()
+    // @TestCase
+    func testBM1(): Unit {
+        let abstols = Array<Float64>([1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13])
+        let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10])
+        var m = abstols.size()
+        print("testBM1\n")
+        for (i in 0..m) {
+            var start = Time.now()
+            var (vec_x, vec_y) = solveIvp(BM_Func1, 0.0, 10.0, Array<Float64>([1.0, 1.0]), "RK23", abstols[i], reltols[i])
+            var end = Time.now()
+            var num = vec_x.size()
+            var y0 = vec_y[0][num - 1]
+            var test_sol: Float64 = 1.026344767572481
+            var error = abs(test_sol- y0).format("20.20")
+            print("${y0}  ${end - start}\n")
+        }
+    }
 
-    test_Ode2()
+    // @TestCase
+    func testBM2(): Unit {
+        let abstols = Array<Float64>([1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13])
+        let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10])
+        var m = abstols.size()
+        print("testBM2\n")
+        for (i in 0..m) {
+            var start = Time.now()
+            var (vec_x, vec_y) = solveIvp(BM_Func2, 0.0, 100.0, Array<Float64>([1.0, 0.0, 0.9]), "RK23", abstols[i], reltols[i])
+            var end = Time.now()
+            var num = vec_x.size()
+            var y0 = vec_y[0][num - 1]
+            var test_sol: Float64 =  0.900595217062476
+            var error = abs(test_sol- y0).format("20.20")
+            print("${y0}  ${end - start}\n")
+        }
+    }
 
-    test_Ode3()
-
-    test_BM1()
-
-    test_BM2()
-
-    //test_BM3()
+    // @TestCase
+    func testBM3(): Unit {
+        let abstols = Array<Float64>([1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12])
+        let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8])
+        var m = abstols.size()
+        print("testBM3\n")
+        for (i in 0..m) {
+            var start = Time.now()
+            var (vec_x, vec_y) = solveIvp(BM_Func3, 0.0, 1e5, Array<Float64>([1.0, 0.0, 0.0]), "RK45", abstols[i], reltols[i])
+            var end = Time.now()
+            var num = vec_x.size()
+            var y0 = vec_y[0][num - 1]
+            print("${y0}  ${end - start}\n")
+        }
+    }
 }
