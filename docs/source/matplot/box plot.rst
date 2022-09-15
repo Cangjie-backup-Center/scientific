@@ -1,22 +1,26 @@
 Box Plot
 ==========
 
-**In descriptive statistics, a box plot or boxplot is a method for graphically
+In descriptive statistics, a box plot or boxplot is a method for graphically
 demonstrating the locality, spread and skewness groups of numerical data
 through their quartiles. In addition to the box on a box plot,
 there can be lines (which are called whiskers) extending from the box indicating
 variability outside the upper and lower quartiles, thus,
-the plot is also termed as the box-and-whisker plot and the box-and-whisker diagram.**
+the plot is also termed as the box-and-whisker plot and the box-and-whisker diagram.
 
-Find more information about box plot in `Wikipeida <https://en.wikipedia.org/wiki/Box_plot>`_.
+Find more information about box plot in `Wikipedia <https://en.wikipedia.org/wiki/Box_plot>`_.
 
-Funtions
+The input ``x`` can be either a vector or a matrix. When ``x`` is a matrix, each row
+of ``x`` is considered a different set of data. Alternatively, one can also
+provide parameter ``groups`` to separate ``x`` into different groups.
+
+Methods
 --------
 
 ====================== =================================
 Function               Description
 ====================== =================================
-boxplot *2 functions*    Plot a box chart with x.
+boxplot *3 methods*    Plot a box chart with x.
 ====================== =================================
 
 
@@ -28,19 +32,27 @@ Description
     :param x: Vector<Float64>
     :return: BoxChart
 
-    Plot a box chart with x.
+    Plot a box chart with vector x.
 
 .. function:: boxplot(x)
 
     :param x: Matrix<Float64>
     :return: BoxChart
 
-    Plot a box chart with x.
+    Plot a box chart with matrix x.
+
+.. function:: boxplot(x, groups)
+
+    :param x: Vector<Float64>
+    :param groups: Array<String>
+    :return: BoxChart
+
+    Plot a box chart with vector x, where data is separated into multiple groups.
 
 Examples
 --------
 
-1. Basic boxplot.
+1. Basic boxplot with a single set of data.
 
 ::
 
@@ -62,7 +74,7 @@ Result:
 
 .. image:: ../../../tests/imgs/boxplot/boxchart_1.png
 
-2. Boxplot in different groups.
+2. Boxplot with data separated into different groups.
 
 ::
 
@@ -102,7 +114,8 @@ Result:
 
 .. image:: ../../../tests/imgs/boxplot/boxchart_2.png
 
-3. Show box styles.
+3. This example demonstrate the case when the input is a matrix.
+Also compare different box styles.
 
 ::
 

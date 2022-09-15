@@ -1,10 +1,21 @@
 Area
-==========
+====
 
-**An area graph is a specialized form of the line graph, where instead of simply connecting our data points with a continuous line, we also fill in the region below that line with a solid color.**
+An area graph is a specialized form of the line graph, where instead of simply
+connecting our data points with a continuous line, we also fill in the region
+below that line with a solid color.
 
-Functions
----------
+The parameter ``x`` is a matrix of values. Each row of ``x`` correspond to
+one line in the graph.
+
+The optional parameter ``base`` specifies the minimum value on the
+y-axis (default to 0).
+
+The optional parameter ``stacked`` specifies whether the rows of ``x`` are
+stacked on top of each other (default value True) or drawn independently (False).
+
+Methods
+-------
 
 ========================= =================================
 Function                  Description
@@ -27,7 +38,7 @@ Description
 Examples
 --------
 
-1. Basic area plot.
+1. Basic area plot, comparing stacked vs. not stacked settings.
 
 ::
 
@@ -102,7 +113,8 @@ Result:
 
 .. image:: ../../../tests/imgs/area/area_3.png
 
-4. This example shows the effect for a different set of data.
+4. This example shows the stacked vs. not stacked comparison for a
+different set of data.
 
 ::
 
