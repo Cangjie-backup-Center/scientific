@@ -1,6 +1,11 @@
 Stairs
 ======
 
+The stairs plot uses a horizontal line to represent each value. Input can
+be either vectors or matrices. In the case of matrices, an array of Stair handles
+may be returned.
+
+
 Examples
 --------
 
@@ -185,39 +190,65 @@ Methods
 ====================== ====================================
 Method                 Description
 ====================== ====================================
-stairs *4 methods*     Plot a stair line with y versus x
+stairs *6 methods*     Plot a stair line with y versus x
 ====================== ====================================
 
 Description
 -----------
 
+.. function:: stairs(y, line_spec!)
+
+    :param y: Vector<Float64>
+    :param line_spec: String
+    :return: Stair
+
+    Plot a stair line with :math:`y`.
+
 .. function:: stairs(x, y, line_spec!)
 
     :param x: Vector<Float64>
     :param y: Vector<Float64>
-    :line_spec: String
+    :param line_spec: String
+    :return: Stair
 
-    Plot a stair line with y versus x.
+    Plot a stair line with :math:`y` versus :math:`x`.
 
 .. function:: stairs(x, y, line_spec!)
 
     :param x: Vector<Float64>
     :param y: Matrix<Float64>
-    :line_spec: String
+    :param line_spec: String
+    :return: Array<Stair>
 
-    Plot stair lines with y versus x.
+    Plot stair lines with :math:`y` versus :math:`x`. Each returned
+    handle corresponds to one row in :math:`y`.
 
 .. function:: stairs(x, y, line_spec!)
 
     :param x: Matrix<Float64>
     :param y: Matrix<Float64>
-    :line_spec: String
+    :param line_spec: String
+    :return: Array<Stair>
 
-    Plot stair lines with y versus x.
+    Plot stair lines with :math:`y` versus :math:`x`. The two inputs should
+    have the same number of rows. Each returned handle corresponds to
+    one row in :math:`x` and :math:`y`.
 
 .. function:: stairs(y, line_spec!)
 
     :param y: Matrix<Float64>
-    :line_spec: String
+    :param line_spec: String
+    :return: Array<Stair>
 
-    Plot stair lines with y versus x.
+    Plot stair lines with :math:`y`. Each returned handle corresponds to
+    one row in :math:`y`.
+    
+.. function:: stairs(axes, x, y, line_spec!)
+
+    :param axes: AxesType
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param line_spec: String
+    :return: Stair
+
+    Plot stair on the given axes.
