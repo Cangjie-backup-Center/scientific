@@ -79,26 +79,8 @@ import stats.mcmc.mala.testMalaLinear
 */
 
 func runUnitTests() {
-    //testToeplitz()
-    //testConvolutionMatrix()
-    //testHadamard()
-    testHelmert()
     //print("  + Test continuous distributions\n")
     // continuousPlot()
-    // testDsyevr()
-    // testEigh()
-    // testEigvalsh()
-    // //testDsbevx()
-    // testDsbevd()
-    // testEigBanded()
-    // testEigvalsBanded()
-    // testDstemr()
-    // testEighTridiagonal()
-    // testEigvalshTridiagonal()
-    // testZpbtrf()
-    // testCholeskyBanded()
-    // testZpbtrs()
-    // testChoSolveBanded()
 /*
     print("* Test summary statistics\n")
     testSummaryBasic()

@@ -1823,14 +1823,14 @@ public class TestTensor {
     }
 
     @TestCase
-    public func testGradient(): Unit {
+    func testGradient(): Unit {
         let x = vector([1.0, 4.0, 9.0])
         let dx = gradient(x, spacing: 1.0)
         @Assert(approxEqual(dx, vector([3.0, 4.0, 5.0])))
     }
 
     @TestCase
-    public func testGradient2(): Unit {
+    func testGradient2(): Unit {
         let m = matrix([[1.0, 4.0, 9.0],
                         [4.0, 9.0, 16.0],
                         [9.0, 16.0, 25.0]])
