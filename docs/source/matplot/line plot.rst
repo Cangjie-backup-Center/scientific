@@ -1,7 +1,7 @@
 Line Plot
 =========
 
-Plot line plot, either of one vector :math:`y`, or two vectors
+Draw line plots, either of one vector :math:`y`, or two vectors
 :math:`x` and :math:`y` against each other. Optionally the axes
 may also be provided.
 

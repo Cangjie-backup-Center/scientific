@@ -1,7 +1,7 @@
 Line Plot 3d
 ============
 
-Plot 3D line plot with given values of :math:`x`, :math:`y` and :math:`z`.
+Draw 3D line plots with given values of :math:`x`, :math:`y` and :math:`z`.
 One can also specify axes of the plot.
 
 Examples
