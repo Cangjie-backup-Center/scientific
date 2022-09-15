@@ -196,129 +196,121 @@ public func cj_cgemv_trans(x: Vector<Complex32>, a: Matrix<Complex32>): Vector<C
     return y
 }
 
-public func test_dgemv() {
-    print("    - test_dgemv\n")
-    let A = matrix<Float64>(
-        [[1.0, 2.0, 4.0, 6.0],
-         [4.0, 6.0, 8.0, 10.0],
-         [7.0, 9.0, 11.0, 13.0]]
-    )
-    let x = vector<Float64>([1.0, 2.0, 3.0, 4.0])
-    let y = cj_dgemv(A, x)
-    let expected_y = vector<Float64>([41.0, 80.0, 110.0])
-    assertApproxEqual(y, expected_y)
-}
+@Test
+public class TestBlasL2 {
+    @TestCase
+    func test_dgemv(): Unit {
+        let A = matrix<Float64>(
+            [[1.0, 2.0, 4.0, 6.0],
+             [4.0, 6.0, 8.0, 10.0],
+             [7.0, 9.0, 11.0, 13.0]]
+        )
+        let x = vector<Float64>([1.0, 2.0, 3.0, 4.0])
+        let y = cj_dgemv(A, x)
+        let expected_y = vector<Float64>([41.0, 80.0, 110.0])
+        @Assert(approxEqual(y, expected_y))
+    }
 
-public func test_dgemv_trans() {
-    print("    - test_dgemv_trans\n")
-    let A = matrix<Float64>(
-        [[1.0, 2.0, 4.0, 6.0],
-         [4.0, 6.0, 8.0, 10.0],
-         [7.0, 9.0, 11.0, 13.0]]
-    )
-    let x = vector<Float64>([1.0, 2.0, 3.0])
-    let y = cj_dgemv_trans(x, A)
-    let expected_y = vector<Float64>([30.0, 41.0, 53.0, 65.0])
-    assertApproxEqual(y, expected_y)
-}
+    @TestCase
+    func test_dgemv_trans(): Unit {
+        let A = matrix<Float64>(
+            [[1.0, 2.0, 4.0, 6.0],
+             [4.0, 6.0, 8.0, 10.0],
+             [7.0, 9.0, 11.0, 13.0]]
+        )
+        let x = vector<Float64>([1.0, 2.0, 3.0])
+        let y = cj_dgemv_trans(x, A)
+        let expected_y = vector<Float64>([30.0, 41.0, 53.0, 65.0])
+        @Assert(approxEqual(y, expected_y))
+    }
 
-public func test_sgemv() {
-    print("    - test_sgemv\n")
-    let A = matrix<Float32>(
-        [[1.0, 2.0, 4.0, 6.0],
-         [4.0, 6.0, 8.0, 10.0],
-         [7.0, 9.0, 11.0, 13.0]]
-    )
-    let x = vector<Float32>([1.0, 2.0, 3.0, 4.0])
-    let y = cj_sgemv(A, x)
-    let expected_y = vector<Float32>([41.0, 80.0, 110.0])
-    assertApproxEqual(y, expected_y)
-}
+    @TestCase
+    func test_sgemv(): Unit {
+        let A = matrix<Float32>(
+            [[1.0, 2.0, 4.0, 6.0],
+            [4.0, 6.0, 8.0, 10.0],
+            [7.0, 9.0, 11.0, 13.0]]
+        )
+        let x = vector<Float32>([1.0, 2.0, 3.0, 4.0])
+        let y = cj_sgemv(A, x)
+        let expected_y = vector<Float32>([41.0, 80.0, 110.0])
+        @Assert(approxEqual(y, expected_y))
+    }
 
-public func test_sgemv_trans() {
-    print("    - test_sgemv_trans\n")
-    let A = matrix<Float32>(
-        [[1.0, 2.0, 4.0, 6.0],
-         [4.0, 6.0, 8.0, 10.0],
-         [7.0, 9.0, 11.0, 13.0]]
-    )
-    let x = vector<Float32>([1.0, 2.0, 3.0])
-    let y = cj_sgemv_trans(x, A)
-    let expected_y = vector<Float32>([30.0, 41.0, 53.0, 65.0])
-    assertApproxEqual(y, expected_y)
-}
+    @TestCase
+    func test_sgemv_trans(): Unit {
+        let A = matrix<Float32>(
+            [[1.0, 2.0, 4.0, 6.0],
+            [4.0, 6.0, 8.0, 10.0],
+            [7.0, 9.0, 11.0, 13.0]]
+        )
+        let x = vector<Float32>([1.0, 2.0, 3.0])
+        let y = cj_sgemv_trans(x, A)
+        let expected_y = vector<Float32>([30.0, 41.0, 53.0, 65.0])
+        @Assert(approxEqual(y, expected_y))
+    }
 
-public func test_zgemv() {
-    print("    - test_zgemv\n")
-    let A = matrix<Complex64>(
-        [[Complex64(1.0, 1.0), Complex64(0.0, 3.0), Complex64(2.0, -1.0)],
-         [Complex64(0.0, 3.0), Complex64(2.0, 0.0), Complex64(1.0, -1.0)]]
-    )
-    let x = vector<Complex64>(
-        [Complex64(1.0, 2.0), Complex64(3.0, 4.0), Complex64(-1.0, 1.0)]
-    )
-    let y = cj_zgemv(A, x)
-    let expected_y = vector<Complex64>(
-        [Complex64(-14.0, 15.0), Complex64(0.0, 13.0)]
-    )
-    assertApproxEqualC(y, expected_y)
-}
+    @TestCase
+    func test_zgemv(): Unit {
+        let A = matrix<Complex64>(
+            [[Complex64(1.0, 1.0), Complex64(0.0, 3.0), Complex64(2.0, -1.0)],
+            [Complex64(0.0, 3.0), Complex64(2.0, 0.0), Complex64(1.0, -1.0)]]
+        )
+        let x = vector<Complex64>(
+            [Complex64(1.0, 2.0), Complex64(3.0, 4.0), Complex64(-1.0, 1.0)]
+        )
+        let y = cj_zgemv(A, x)
+        let expected_y = vector<Complex64>(
+            [Complex64(-14.0, 15.0), Complex64(0.0, 13.0)]
+        )
+        @Assert(approxEqualC(y, expected_y))
+    }
 
-public func test_zgemv_trans() {
-    print("    - test_zgemv_trans\n")
-    let A = matrix<Complex64>(
-        [[Complex64(1.0, 1.0), Complex64(0.0, 3.0), Complex64(2.0, -1.0)],
-         [Complex64(0.0, 3.0), Complex64(2.0, 0.0), Complex64(1.0, -1.0)]]
-    )
-    let x = vector<Complex64>(
-        [Complex64(1.0, 2.0), Complex64(3.0, 4.0)]
-    )
-    let y = cj_zgemv_trans(x, A)
-    let expected_y = vector<Complex64>(
-        [Complex64(-13.0, 12.0), Complex64(0.0, 11.0), Complex64(11.0, 4.0)]
-    )
-    assertApproxEqualC(y, expected_y)
-}
+    @TestCase
+    func test_zgemv_trans(): Unit {
+        let A = matrix<Complex64>(
+            [[Complex64(1.0, 1.0), Complex64(0.0, 3.0), Complex64(2.0, -1.0)],
+            [Complex64(0.0, 3.0), Complex64(2.0, 0.0), Complex64(1.0, -1.0)]]
+        )
+        let x = vector<Complex64>(
+            [Complex64(1.0, 2.0), Complex64(3.0, 4.0)]
+        )
+        let y = cj_zgemv_trans(x, A)
+        let expected_y = vector<Complex64>(
+            [Complex64(-13.0, 12.0), Complex64(0.0, 11.0), Complex64(11.0, 4.0)]
+        )
+        @Assert(approxEqualC(y, expected_y))
+    }
 
-public func test_cgemv() {
-    print("    - test_cgemv\n")
-    let A = matrix<Complex32>(
-        [[Complex32(1.0, 1.0), Complex32(0.0, 3.0), Complex32(2.0, -1.0)],
-         [Complex32(0.0, 3.0), Complex32(2.0, 0.0), Complex32(1.0, -1.0)]]
-    )
-    let x = vector<Complex32>(
-        [Complex32(1.0, 2.0), Complex32(3.0, 4.0), Complex32(-1.0, 1.0)]
-    )
-    let y = cj_cgemv(A, x)
-    let expected_y = vector<Complex32>(
-        [Complex32(-14.0, 15.0), Complex32(0.0, 13.0)]
-    )
-    assertApproxEqualC(y, expected_y)
-}
+    @TestCase
+    func test_cgemv(): Unit {
+        let A = matrix<Complex32>(
+            [[Complex32(1.0, 1.0), Complex32(0.0, 3.0), Complex32(2.0, -1.0)],
+            [Complex32(0.0, 3.0), Complex32(2.0, 0.0), Complex32(1.0, -1.0)]]
+        )
+        let x = vector<Complex32>(
+            [Complex32(1.0, 2.0), Complex32(3.0, 4.0), Complex32(-1.0, 1.0)]
+        )
+        let y = cj_cgemv(A, x)
+        let expected_y = vector<Complex32>(
+            [Complex32(-14.0, 15.0), Complex32(0.0, 13.0)]
+        )
+        @Assert(approxEqualC(y, expected_y))
+    }
 
-public func test_cgemv_trans() {
-    print("    - test_cgemv_trans\n")
-    let A = matrix<Complex32>(
-        [[Complex32(1.0, 1.0), Complex32(0.0, 3.0), Complex32(2.0, -1.0)],
-         [Complex32(0.0, 3.0), Complex32(2.0, 0.0), Complex32(1.0, -1.0)]]
-    )
-    let x = vector<Complex32>(
-        [Complex32(1.0, 2.0), Complex32(3.0, 4.0)]
-    )
-    let y = cj_cgemv_trans(x, A)
-    let expected_y = vector<Complex32>(
-        [Complex32(-13.0, 12.0), Complex32(0.0, 11.0), Complex32(11.0, 4.0)]
-    )
-    assertApproxEqualC(y, expected_y)
-}
-
-public func testCBlasLevel2() {
-    test_dgemv()
-    test_dgemv_trans()
-    test_sgemv()
-    test_sgemv_trans()
-    test_zgemv()
-    test_zgemv_trans()
-    test_cgemv()
-    test_cgemv_trans()
+    @TestCase
+    func test_cgemv_trans(): Unit {
+        let A = matrix<Complex32>(
+            [[Complex32(1.0, 1.0), Complex32(0.0, 3.0), Complex32(2.0, -1.0)],
+            [Complex32(0.0, 3.0), Complex32(2.0, 0.0), Complex32(1.0, -1.0)]]
+        )
+        let x = vector<Complex32>(
+            [Complex32(1.0, 2.0), Complex32(3.0, 4.0)]
+        )
+        let y = cj_cgemv_trans(x, A)
+        let expected_y = vector<Complex32>(
+            [Complex32(-13.0, 12.0), Complex32(0.0, 11.0), Complex32(11.0, 4.0)]
+        )
+        @Assert(approxEqualC(y, expected_y))
+    }
 }

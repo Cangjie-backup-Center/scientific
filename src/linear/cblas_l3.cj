@@ -177,8 +177,7 @@ public func cj_cgemm(a: Matrix<Complex32>, b: Matrix<Complex32>): Matrix<Complex
     return c
 }
 
-public func testOriginalDgemm() {
-    print("    - testOriginalDgemm\n")
+func testOriginalDgemm() {
     let CblasColMajor: Int64 = 102
     let transa: Int64 = 111
     let transb: Int64 = 111
@@ -217,85 +216,90 @@ public func testOriginalDgemm() {
     assertApproxEqual(c, expected_result, atol:1e-6)
 }
 
-public func test_dgemm() {
-    var a = matrix<Float64>(
-        [[1.0, 2.0, 4.0, 6.0],
-         [4.0, 6.0, 8.0, 10.0],
-         [7.0, 9.0, 11.0, 13.0]]
-    )
-    var b = matrix<Float64>(
-        [[1.0, 2.0, 3.0, 10.0, 11.0],
-         [4.0, 5.0, 6.0, 12.0, 13.0],
-         [7.0, 8.0, 9.0, 14.0, 15.0],
-         [10.0, 11.0, 12.0, 16.0, 17.0]]
-    )
-    var c = cj_dgemm(a, b)
-    let expected_result = matrix<Float64>(
-        [[ 97.0, 110.0, 123.0, 186.0, 199.0],
-         [184.0, 212.0, 240.0, 384.0, 412.0],
-         [250.0, 290.0, 330.0, 540.0, 580.0]]
-    )
-    assertApproxEqual(c, expected_result, atol:1e-6)
-}
+@Test
+public class TestBlasL3 {
+    @TestCase
+    func testBlasDgemm(): Unit {
+        testOriginalDgemm()
+    }
 
-public func test_sgemm() {
-    var a = matrix<Float32>(
-        [[1.0, 2.0, 4.0, 6.0],
-         [4.0, 6.0, 8.0, 10.0],
-         [7.0, 9.0, 11.0, 13.0]]
-    )
-    var b = matrix<Float32>(
-        [[1.0, 2.0, 3.0, 10.0, 11.0],
-         [4.0, 5.0, 6.0, 12.0, 13.0],
-         [7.0, 8.0, 9.0, 14.0, 15.0],
-         [10.0, 11.0, 12.0, 16.0, 17.0]]
-    )
-    var c = cj_sgemm(a, b)
-    let expected_result = matrix<Float32>(
-        [[ 97.0, 110.0, 123.0, 186.0, 199.0],
-         [184.0, 212.0, 240.0, 384.0, 412.0],
-         [250.0, 290.0, 330.0, 540.0, 580.0]]
-    )
-    assertApproxEqual(c, expected_result, atol:1e-3)
-}
+    @TestCase
+    func test_dgemm(): Unit {
+        var a = matrix<Float64>(
+            [[1.0, 2.0, 4.0, 6.0],
+             [4.0, 6.0, 8.0, 10.0],
+             [7.0, 9.0, 11.0, 13.0]]
+        )
+        var b = matrix<Float64>(
+            [[1.0, 2.0, 3.0, 10.0, 11.0],
+             [4.0, 5.0, 6.0, 12.0, 13.0],
+             [7.0, 8.0, 9.0, 14.0, 15.0],
+             [10.0, 11.0, 12.0, 16.0, 17.0]]
+        )
+        var c = cj_dgemm(a, b)
+        let expected_result = matrix<Float64>(
+            [[ 97.0, 110.0, 123.0, 186.0, 199.0],
+             [184.0, 212.0, 240.0, 384.0, 412.0],
+             [250.0, 290.0, 330.0, 540.0, 580.0]]
+        )
+        @Assert(approxEqual(c, expected_result, atol:1e-6))
+    }
 
-public func test_zgemm() {
-    var a = matrix<Complex64>(
-        [[Complex64(1.0, 1.0), Complex64(0.0, 3.0)],
-         [Complex64(0.0, 3.0), Complex64(2.0, 0.0)]]
-    )
-    var b = matrix<Complex64>(
-        [[Complex64(1.0, 0.0), Complex64(2.0, 3.0)],
-         [Complex64(2.0, -3.0), Complex64(4.0, 0.0)]]
-    )
-    var c = cj_zgemm(a, b)
-    let expected_c = matrix<Complex64>(
-        [[Complex64(10.0, 7.0), Complex64(-1.0, 17.0)],
-         [Complex64(4.0, -3.0), Complex64(-1.0, 6.0)]]
-    )
-    assertApproxEqualC(c, expected_c)
-}
+    @TestCase
+    func test_sgemm(): Unit {
+        var a = matrix<Float32>(
+            [[1.0, 2.0, 4.0, 6.0],
+             [4.0, 6.0, 8.0, 10.0],
+             [7.0, 9.0, 11.0, 13.0]]
+        )
+        var b = matrix<Float32>(
+            [[1.0, 2.0, 3.0, 10.0, 11.0],
+             [4.0, 5.0, 6.0, 12.0, 13.0],
+             [7.0, 8.0, 9.0, 14.0, 15.0],
+             [10.0, 11.0, 12.0, 16.0, 17.0]]
+        )
+        var c = cj_sgemm(a, b)
+        let expected_result = matrix<Float32>(
+            [[ 97.0, 110.0, 123.0, 186.0, 199.0],
+             [184.0, 212.0, 240.0, 384.0, 412.0],
+             [250.0, 290.0, 330.0, 540.0, 580.0]]
+        )
+        @Assert(approxEqual(c, expected_result, atol:1e-3))
+    }
 
-public func test_cgemm() {
-    var a = matrix<Complex32>(
-        [[Complex32(1.0, 1.0), Complex32(0.0, 3.0)],
-         [Complex32(0.0, 3.0), Complex32(2.0, 0.0)]]
-    )
-    var b = matrix<Complex32>(
-        [[Complex32(1.0, 0.0), Complex32(2.0, 3.0)],
-         [Complex32(2.0, -3.0), Complex32(4.0, 0.0)]]
-    )
-    var c = cj_cgemm(a, b)
-    let expected_c = matrix<Complex32>(
-        [[Complex32(10.0, 7.0), Complex32(-1.0, 17.0)],
-         [Complex32(4.0, -3.0), Complex32(-1.0, 6.0)]]
-    )
-    assertApproxEqualC(c, expected_c)
-}
+    @TestCase
+    func test_zgemm(): Unit {
+        var a = matrix<Complex64>(
+            [[Complex64(1.0, 1.0), Complex64(0.0, 3.0)],
+             [Complex64(0.0, 3.0), Complex64(2.0, 0.0)]]
+        )
+        var b = matrix<Complex64>(
+            [[Complex64(1.0, 0.0), Complex64(2.0, 3.0)],
+             [Complex64(2.0, -3.0), Complex64(4.0, 0.0)]]
+        )
+        var c = cj_zgemm(a, b)
+        let expected_c = matrix<Complex64>(
+            [[Complex64(10.0, 7.0), Complex64(-1.0, 17.0)],
+             [Complex64(4.0, -3.0), Complex64(-1.0, 6.0)]]
+        )
+        @Assert(approxEqualC(c, expected_c))
+    }
 
-public func testCBlasLevel3() {
-    test_dgemm()
-    test_sgemm()
-    test_zgemm()
-    test_cgemm()
+    @TestCase
+    func test_cgemm(): Unit {
+        var a = matrix<Complex32>(
+            [[Complex32(1.0, 1.0), Complex32(0.0, 3.0)],
+            [Complex32(0.0, 3.0), Complex32(2.0, 0.0)]]
+        )
+        var b = matrix<Complex32>(
+            [[Complex32(1.0, 0.0), Complex32(2.0, 3.0)],
+            [Complex32(2.0, -3.0), Complex32(4.0, 0.0)]]
+        )
+        var c = cj_cgemm(a, b)
+        let expected_c = matrix<Complex32>(
+            [[Complex32(10.0, 7.0), Complex32(-1.0, 17.0)],
+            [Complex32(4.0, -3.0), Complex32(-1.0, 6.0)]]
+        )
+        @Assert(approxEqualC(c, expected_c))
+    }
 }
