@@ -145,7 +145,7 @@ Function Contour fcontour  11/11  :doc:`function contour`
 ================ ========= ====== ============
 
 Geography (1/4)
-**************
+***************
 
 ================ ======
 Type             1/12
@@ -163,8 +163,8 @@ Graphs (2/2)
 ================ =========== ====== ==========
 Type             Method      6/8    Link
 ================ =========== ====== ==========
-Digraph          digraph     2/3
-Graph            graph       4/5
+Digraph          digraph     2/3    :doc:`directed graph`
+Graph            graph       4/5    :doc:`undirected graph`
 ================ =========== ====== ==========
 
 Images (3/3)
@@ -184,11 +184,11 @@ Polar Plots (5/5)
 ==================== ============== ====== ==========
 Type                 Method         18/23  Link
 ==================== ============== ====== ==========
-Polar Line Plot      polarplot      6/8
-Polar Scatter Plot   polarscatter   5/6
-Polar Histogram      polarhistogram 4/5
-Compass              compass        1/2
-Polar Function       ezpolar        2/2
+Polar Line Plot      polarplot      6/8    :doc:`polar`
+Polar Scatter Plot   polarscatter   5/6    :doc:`polar scatter`
+Polar Histogram      polarhistogram 4/5    :doc:`polar histogram`
+Compass              compass        1/2    :doc:`compass`
+Polar Function       ezpolar        2/2    :doc:`polar function`
 ==================== ============== ====== ==========
 
 Surfaces (10/10)
@@ -215,7 +215,7 @@ Vector Fields (2/3)
 ================ ============ ====== ==========
 Type             Method       4/9    Link
 ================ ============ ====== ==========
-Quiver           quiver       3/6
-Quiver 3D                     /2
-Feather          feather      1/1
+Quiver           quiver       3/6    :doc:`quiver`
+Quiver 3D                     /2     :doc:`quiver 3d`
+Feather          feather      1/1    :doc:`feather`
 ================ ============ ====== ==========
