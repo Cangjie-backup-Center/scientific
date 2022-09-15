@@ -1619,22 +1619,6 @@ public func max<T>(a: Vector<T>): T where T <: Real<T> {
     return res 
 }
 
-/*
- *  a must be symmetrical
- */
-public func det(a: Matrix<Float64>): Float64 {
-    let temp = a.copy()
-
-    let det = zeros<Float64>(2)
-    let info = dpofa(temp)
-    assertEqual(info, 0)
-
-    let job: Int64 = 10
-    dpodi(temp, det, job)
-
-    return det[0] * pow(10.0, det[1])
-}
-
 public func conjugate<T>(a: Vector<T>): Vector<T> where T <: Complex<T> {
     return a.apply({x => x.conjugate()})
 }

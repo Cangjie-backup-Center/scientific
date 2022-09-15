@@ -128,6 +128,33 @@ public func inv(a: Matrix<Float64>) {
     return repA
 }
 
+public func det(a: Matrix<Float64>) {
+    if (!a.isSquare()) {
+        throw IllegalArgumentException("det: input must be square matrix")
+    }
+
+    let (b, ipiv) = luFactor(a)
+    let sz = a.getRows()
+
+    // Obtain number of swaps
+    var arr = vector<Int64>(sz, {i => i + 1})
+    var swap: Int64 = 0
+    for (i in 0..sz) {
+        if (i != Int64(ipiv[i]) - 1) {
+            swap += 1
+        }
+    }
+
+    var res: Float64 = 1.0
+    for (i in 0..sz) {
+        res *= b[i,i]        
+    }
+    if (swap % 2 == 1) {
+        res *= -1.0
+    }
+    return res
+}
+
 func testDgetrf() {
     let LAPACK_COL_MAJOR: Int64 = 102
     var a = matrix<Float64>(
@@ -328,5 +355,35 @@ public class TestLU {
              [0.0, 0.0, 0.0, 1.0]]
         )
         @Assert(approxEqual(result, expected_result, atol:1e-6))
+    }
+
+    @TestCase
+    func testDet(): Unit {
+        var a = matrix<Float64>([
+            [1.0, 2.0, 3.0],
+            [4.0, 5.0, 6.0],
+            [7.0, 8.0, 9.0]
+        ])
+        @Assert(approxEqual(det(a), 0.0, atol:1e-6))
+    }
+
+    @TestCase
+    func testDet2(): Unit {
+        var a = matrix<Float64>([
+            [0.0, 2.0, 3.0],
+            [4.0, 5.0, 6.0],
+            [7.0, 8.0, 9.0]
+        ])
+        @Assert(approxEqual(det(a), 3.0, atol:1e-6))
+    }
+
+    @TestCase
+    func testDet3(): Unit {
+        var a = matrix<Float64>([
+            [1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0],
+            [0.0, 1.0, 0.0]
+        ])
+        @Assert(approxEqual(det(a), -1.0, atol:1e-6))
     }
 }
