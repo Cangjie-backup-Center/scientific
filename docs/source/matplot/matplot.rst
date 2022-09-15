@@ -41,7 +41,7 @@ which is itself a wrapper of matplotlib in Python.
 
    polar
    polar scatter
-   polar histgram
+   polar histogram
    compass
    polar function
 
@@ -147,14 +147,14 @@ Function Contour fcontour  11/11  :doc:`function contour`
 Geography (1/4)
 ***************
 
-================ ======
-Type             1/12
-================ ======
-Geobubble        /2
-Geodensityplot   /1
-Geoplot          1/7
-GeoScatter       /2
-================ ======
+================= ================ ====== =============
+Type              Method           1/12   Link
+================= ================ ====== =============
+Geobubble         geobubble        /2     :doc:`geobubble`
+Geodensity Plot   geodensityplot   /1     :doc:`geodensity`
+Geoplot           geoplot          1/7    :doc:`geoplot`
+Geoscatter        geoscatter       /2     :doc:`geoscatter`
+================= ================ ====== =============
 
 
 Graphs (2/2)
@@ -174,8 +174,8 @@ Images (3/3)
 Type             Method    9/20   Link
 ================ ========= ====== ==========
 Image Show       imshow    4/11   :doc:`imshow`
-Image Matrix     image     3/3
-Scaled Image     imagesc   2/6
+Image Matrix     image     3/3    :doc:`image matrix`
+Scaled Image     imagesc   2/6    :doc:`scaled image`
 ================ ========= ====== ==========
 
 Polar Plots (5/5)
