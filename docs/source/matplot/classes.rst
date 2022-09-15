@@ -1,3 +1,21 @@
+Classes
+=======
+
+Class Line
+----------
+
+============================== =================================
+Method                         Description
+============================== =================================
+marker_indices(indices)        Set markers in the line.
+color *2 methods*              Set color of line.
+line_width(line_width)         Set width of line.
+marker *2 methods*             Set style of marker.
+marker_size(marker_size)       Set size of marker.
+marker_color *2 methods*       Set color of marker.
+marker_face_color *2 methods*  Set color of marker face.
+============================== =================================
+
 Class FigureType
 ----------------
 

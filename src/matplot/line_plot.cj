@@ -218,7 +218,7 @@ public func testPlot1() {
     hold(true)
     plot(x, y.apply({y => -y}), line_spec:"--xr")
     plot(x, x.apply({x => x / PI64 - 1.0}), line_spec:"-:gs")
-    plot(vector<Float64>([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
+    plot(vector([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
     save("./tests/imgs/line_plot/plot_1.svg", "svg")
     clear()
 }
@@ -226,10 +226,10 @@ public func testPlot1() {
 public func testPlot2() {
     print("    - testPlot2\n")
     let y = [
-        vector<Float64>([16.0, 5.0, 9.0, 4.0]),
-        vector<Float64>([2.0, 11.0, 7.0, 14.0]),
-        vector<Float64>([3.0, 10.0, 6.0, 15.0]),
-        vector<Float64>([13.0, 8.0, 12.0, 1.0])
+        vector([16.0, 5.0, 9.0, 4.0]),
+        vector([2.0, 11.0, 7.0, 14.0]),
+        vector([3.0, 10.0, 6.0, 15.0]),
+        vector([13.0, 8.0, 12.0, 1.0])
     ]
     plot(y[0])
     hold(true)
@@ -283,7 +283,9 @@ public func testPlot6() {
     print("    - testPlot6\n")
     let x = linspace<Float64>(-PI64, PI64, num:20)
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
-    var line = plot(x, y, line_spec:"--gs").line_width(2.0).marker_size(10.0).marker_color("b").marker_face_color(0.5, 0.5, 0.5)
+    var line = plot(x, y, line_spec:"--gs").line_width(2.0)
+        .marker_size(10.0).marker_color("b")
+        .marker_face_color(0.5, 0.5, 0.5)
     save("./tests/imgs/line_plot/plot_6.svg", "svg")
     clear()
 }
