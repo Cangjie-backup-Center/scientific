@@ -5,9 +5,15 @@
 extern "C" {
 #endif
 
-void c_quiver(double* x, double* y, double* u, double* v, size_t rows, size_t cols, double scale, char* line_spec);
+class matplot::vectors* c_quiver(double* x, double* y, double* u, double* v, size_t rows, size_t cols, double scale, char* line_spec);
 
-void c_feather(double* u, double* v, size_t len);
+class matplot::vectors* c_quiver_m(double* x, double* y, double* u, double* v, double* m, size_t rows, size_t cols, double scale, char* line_spec);
+
+class matplot::vectors* c_feather(double* u, double* v, size_t len);
+
+class matplot::vectors* c_vectors_normalize(class matplot::vectors* ptr, bool b);
+
+class matplot::vectors* c_vectors_line_width(class matplot::vectors* ptr, float width);
 
 #ifdef __cplusplus
 };
