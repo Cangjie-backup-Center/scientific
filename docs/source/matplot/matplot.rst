@@ -76,11 +76,16 @@ which is itself a wrapper of matplotlib in Python.
    geobubble
    geodensity
 
+   differences
+
 Coverage
 --------
 
 The following tables keep track of current progress with respect to collection
-of examples in the matplot++ library, categorized by plot types.
+of examples in the matplot++ library, categorized by plot types. All examples
+in the pages below correspond directly to those in 
+`matplot++ library <https://alandefreitas.github.io/matplotplusplus/>`_.
+Differences in the plots produced are listed in :doc:`differences`.
 
 **Total:** plot types 51/55, examples 257/313 (target: finish by September)
 
