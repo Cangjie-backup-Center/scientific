@@ -232,12 +232,10 @@ public func testDiGraph2() {
 }
 
 public func testGraph() {
-    // test undirected Graph
-    // testGraph1()
-    // testGraph2()
-    // testGraph3()
-    // testGraph4()
-    // test directed Graph
-    // testDiGraph1()
+    testGraph1()
+    testGraph2()
+    testGraph3()
+    testGraph4()
+    testDiGraph1()
     testDiGraph2()
 }
