@@ -13,6 +13,15 @@ extern std::vector<matplot::histogram_handle> histogram_handles;
 
 class matplot::histogram* c_hist(double* x, size_t x_len, char* binning_algorithm, char* normalization);
 
+class matplot::histogram* c_hist_n_bins(double* x, size_t x_len, size_t n_bins);
+
+size_t c_hist_get_num_bins(class matplot::histogram* ptr);
+
+void c_hist_get_values(class matplot::histogram* ptr, double* vals);
+
+void c_hist_get_bin_edges(class matplot::histogram* ptr, double* edges);
+
+
 #ifdef __cplusplus
 };
 #endif

@@ -6,6 +6,9 @@ from std import unittest.testmacro.*
 import numbers.Number
 import linear.Vector
 import linear.empty
+import linear.zeros
+import linear.approxEqual
+import linear.assertApproxEqual
 import stats.random.Random
 import stats.normal.truncNormalPDF
 import stats.normal.randn_trunc
@@ -14,7 +17,12 @@ import stats.discrete.*
 
 foreign func c_hist(
     x: CPointer<Float64>, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
+foreign func c_hist_n_bins(
+    x: CPointer<Float64>, x_len: Int64, n_bins: Int64): CPointer<Unit>
 
+foreign func c_hist_get_num_bins(ptr: CPointer<Unit>): Int64
+foreign func c_hist_get_values(ptr: CPointer<Unit>, vals: CPointer<Float64>): Unit
+foreign func c_hist_get_bin_edges(ptr: CPointer<Unit>, edges: CPointer<Float64>): Unit
 foreign func c_hist_face_color(ptr: CPointer<Unit>, fc: CString): CPointer<Unit>
 foreign func c_hist_face_alpha(ptr: CPointer<Unit>, alpha: Float32): CPointer<Unit>
 foreign func c_hist_stairs_only(ptr: CPointer<Unit>, v: Bool): CPointer<Unit>
@@ -40,6 +48,24 @@ public class Histogram {
     public func stairs_only(v: Bool): Histogram {
         this.ptr = unsafe { c_hist_stairs_only(this.ptr, v) }
         return this
+    }
+
+    public func num_bins(): Int64 {
+        return unsafe { c_hist_get_num_bins(this.ptr) }
+    }
+
+    public func values(): Vector<Float64> {
+        let size = this.num_bins()
+        let res = empty<Float64>(size)
+        unsafe { c_hist_get_values(this.ptr, res.ptr) }
+        return res
+    }
+
+    public func bin_edges(): Vector<Float64> {
+        let size = this.num_bins()
+        let res = empty<Float64>(size + 1)
+        unsafe { c_hist_get_bin_edges(this.ptr, res.ptr) }
+        return res
     }
 }
 
@@ -85,16 +111,22 @@ public enum Normalization {
 }
 
 public func hist(x: Vector<Float64>, algorithm!:BinningAlgorithm = Automatic,
-                   normalization_alg!:Normalization = Count) {
+                 normalization_alg!:Normalization = Count) {
     let size = x.size()
     let handle = unsafe { c_hist(x.ptr, size, CString(algorithm.toString()),
                                  CString(normalization_alg.toString())) }
     return Histogram(handle)
 }
 
+public func hist(x: Vector<Float64>, n_bins: Int64) {
+    let size = x.size()
+    let handle = unsafe { c_hist_n_bins(x.ptr, size, n_bins) }
+    return Histogram(handle)
+}
+
 @Test
 public class TestHist {
-    @TestCase
+    // @TestCase
     func testHist1(): Unit {
         var m: Random = Random(0)
         let x = randn(m, 10000, 0.0, 1.0)
@@ -404,4 +436,44 @@ public class TestHist {
         save("./tests/imgs/histogram/distributions2.svg", "svg")
         clear()
     }
+}
+
+public func testHist4(): Unit {
+    var m: Random = Random(0)
+    let x = randn(m, 1000, 0.0, 1.0)
+    let num_bins = 25;
+    let handle = hist(x, num_bins)
+    let expected_values = vector<Float64>([
+        1.0, 1.0, 4.0, 1.0, 16.0, 16.0, 35.0, 54.0, 65.0,
+        85.0, 112.0, 113.0, 106.0, 97.0, 80.0, 57.0, 59.0,
+        41.0, 28.0, 17.0, 7.0, 1.0, 1.0, 2.0, 1.0
+    ])
+    assertApproxEqual(handle.values(), expected_values)
+
+    let expected_edges = vector<Float64>([
+        -3.400000, -3.120000, -2.840000, -2.560000, -2.280000,
+        -2.000000, -1.720000, -1.440000, -1.160000, -0.880000,
+        -0.600000, -0.320000, -0.040000, 0.240000, 0.520000,
+        0.800000, 1.080000, 1.360000, 1.640000, 1.920000,
+        2.200000, 2.480000, 2.760000, 3.040000, 3.320000, 3.600000
+    ])
+    assertApproxEqual(handle.bin_edges(), expected_edges)
+
+    save("./tests/imgs/histogram/histogram_4.png", "png")
+    clear()
+}
+
+public func testHist5(): Unit {
+    var m: Random = Random(0)
+    let x = randn(m, 1000, 0.0, 1.0)
+    let handle = hist(x)
+    title(handle.num_bins().toString() + " bins")
+
+    save("./tests/imgs/histogram/histogram_5.png", "png")
+    clear()
+}
+
+public func testHist() {
+    testHist4()
+    testHist5()
 }

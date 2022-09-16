@@ -12,6 +12,7 @@ extern "C" {
 #endif
 
 std::vector<matplot::histogram_handle> histogram_handles;
+
 class matplot::histogram* c_hist(double* x, size_t x_len, char* binning_algorithm, char* normalization) {
     vector<double> vec_x(x, x + x_len);
     string_view str_algorithm(binning_algorithm);
@@ -55,6 +56,32 @@ class matplot::histogram* c_hist(double* x, size_t x_len, char* binning_algorith
     histogram_handles.push_back(handle);
     return handle.get();
 }
+
+class matplot::histogram* c_hist_n_bins(double* x, size_t x_len, size_t n_bins) {
+    vector<double> vec_x(x, x + x_len);
+    auto handle = hist(vec_x, n_bins);
+    histogram_handles.push_back(handle);
+    return handle.get();
+}
+
+size_t c_hist_get_num_bins(class matplot::histogram* ptr) {
+    return ptr->num_bins();
+}
+
+void c_hist_get_values(class matplot::histogram* ptr, double* vals) {
+    std::vector<double> vec_vals = ptr->values();
+    for (int i = 0; i < vec_vals.size(); i++) {
+        vals[i] = vec_vals[i];
+    }
+}
+
+void c_hist_get_bin_edges(class matplot::histogram* ptr, double* edges) {
+    std::vector<double> vec_edges = ptr->bin_edges();
+    for (int i = 0; i < vec_edges.size(); i++) {
+        edges[i] = vec_edges[i];
+    }
+}
+
 
 #ifdef __cplusplus
 };
