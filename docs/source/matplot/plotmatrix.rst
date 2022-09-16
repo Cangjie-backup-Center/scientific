@@ -1,11 +1,20 @@
 Plot Matrix
 ===========
 
+Plot matrix shows the relationship between two matrices of data or between
+each pair of rows in a single matrix.
+
+If two matrices :math:`x` and :math:`y` are given, it produces the scatter
+plot of :math:`i`'th row of :math:`y` and :math:`x` for each :math:`i`.
+
+If one matrix :math:`x` is given, it produces histogram of each row of :math:`x`,
+and scatter plot comparing each pair of rows in :math:`x`.
+
 
 Examples
 --------
 
-1. Basic plot matrix (providing :math:`x,y` values).
+1. Basic plot matrix (providing :math:`x, y` values).
 
 ::
 
@@ -72,7 +81,7 @@ Methods
 ============================== ===============================
 Method                         Description
 ============================== ===============================
-plotmatrix(x, y, line_spec)    Plot a plotmatrix with x and y
+plotmatrix  *2 methods*        Plot a plotmatrix
 ============================== ===============================
 
 Description
@@ -82,7 +91,13 @@ Description
 
     :param x: Matrix<Float64>
     :param y: Matrix<Float64>
-    :line_spec: String
+    :param line_spec: String
 
-    Plot a plotmatrix with x and y.
-    
+    Plot a plotmatrix with two matrices.
+
+.. function:: plotmatrix(x, line_spec!)
+
+    :param x: Matrix<Float64>
+    :param line_spec: String
+
+    Plot a plotmatrix with single matrix input.

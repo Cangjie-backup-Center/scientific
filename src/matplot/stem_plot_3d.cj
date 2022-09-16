@@ -53,7 +53,7 @@ public func stem3(z: Matrix<Float64>, line_spec!: String = "-o"): Line {
 }
 
 public func stem3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, 
-                z: Vector<Float64>, line_spec!: String = "-o"): Line {
+                  z: Vector<Float64>, line_spec!: String = "-o"): Line {
     if (!(x.size() == y.size()) || !(y.size() == z.size())) {
         throw IllegalArgumentException("stem plot 3d: input are not vectors of the same size.")
     }

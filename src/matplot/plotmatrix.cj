@@ -29,18 +29,6 @@ public func plotmatrix(x: Matrix<Float64>, line_spec!:String = "") {
     unsafe { c_plotmatrix_x(x.ptr, x_row, x_col, CString(line_spec)) }
 }
 
-public func printMatrix(M: Matrix<Float64>) {
-    let row = M.getRows()
-    let col = M.getCols()
-    for (i in 0..row) {
-        for (j in 0..col) {
-            print(M[i,j])
-            print(" ")
-        }
-        print("\n")
-    }
-}
-
 public func testPlotMatrix1() {
     var m: Random = Random(1)
 

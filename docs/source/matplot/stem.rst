@@ -1,6 +1,58 @@
 Stem Plot
 =========
 
+Plot stem plot, which can be thought of as scatter plot with line
+between each point and the axis.
+
+Methods
+-------
+
+===========================  ================================
+Function                     Description
+===========================  ================================
+stem() *4 functions*         Plot a stem plot.
+===========================  ================================
+
+Description
+-----------
+
+.. function:: stem(x, y, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param line_spec: String
+    :return: Line
+
+    Draw stem plot with :math:`y` against :math:`x`.
+
+.. function:: stem(y, line_spec!)
+
+    :param y: Matrix<Float64>
+    :param line_spec: String
+    :return: Array<Line>
+
+    Draw a series of stem plots, one for each row in :math:`y`.
+
+.. function:: stem(x, y, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Matrix<Float64>
+    :param line_spec: String
+    :return: Array<Line>
+
+    Draw a series of stem plots, one for each row in :math:`y` against :math:`x`.
+
+.. function:: stem(axes, x, y, line_spec!)
+
+    :param axes: AxesType
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param line_spec: String
+    :return: Line
+
+    Draw stem plot on a given axes.
+
+
 Examples
 --------
 

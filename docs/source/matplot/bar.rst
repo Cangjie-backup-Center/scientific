@@ -1,15 +1,16 @@
 Bar Plot
 ========
-**A bar chart or bar graph is a chart or graph that presents
+
+A bar chart or bar graph is a chart or graph that presents
 categorical data with rectangular bars with heights or lengths
 proportional to the values that they represent.
 The bars can be plotted vertically or horizontally.
-A vertical bar chart is sometimes called a column chart.**
+A vertical bar chart is sometimes called a column chart.
 
 Find more information about bar chart in `Wikipeida <https://en.wikipedia.org/wiki/Bar_chart>`_.
 
-Functions
----------
+Methods
+-------
 
 ===========================  ================================
 Function                     Description
