@@ -1,9 +1,15 @@
 Binned Scatter
 ==============
 
-**Similar to a scattering plot, but with the size (or color) of each scattered
+Similar to a scattering plot, but with the size (or color) of each scattered
 point reflecting how much data is at that point. Suitable for scatter-plotting
-a large amount of data.**
+a large amount of data.
+
+The parameter ``binning_algorithm`` is one of: Automatic, Scott, FD, Integers,
+Sturges, Sqrt (same as for histogram).
+
+The parameter ``bin_scatter_style`` is one of: Automatic, Point_size, Point_alpha,
+Jitter, Point_colormap, Heatmap.
 
 Functions
 ---------
@@ -251,3 +257,32 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/bin_scatter/bin_scatter_5.png
+
+6. Binned scatter plot of random normal distribution.
+
+::
+
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+
+    binscatter(x, y, bin_scatter_style: Point_colormap)
+
+Result:
+
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_6.svg
+
+7. Binned scatter plot of random normal distribution, in heatmap style.
+
+::
+
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+
+    binscatter(x, y, 20, 30, bin_scatter_style: Heatmap)
+    axis(Tight)
+
+Result:
+
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_7.svg
