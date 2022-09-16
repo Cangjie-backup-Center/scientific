@@ -5,6 +5,8 @@ from std import math.*
 import numbers.Number
 import linear.Vector
 import linear.linspace
+import linear.reshape
+import linear.concat
 import stats.random.*
 
 foreign func c_scatter3(
@@ -18,17 +20,70 @@ foreign func c_scatter3_with_size(
     z: CPointer<Float64>, size: CPointer<Float64>,
     len: Int64, line_spec: CString): CPointer<Unit>
 
-public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = "") {
+public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>,
+                     line_spec!:String = "") {
     let size = x.size()
     let handle = unsafe { c_scatter3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
 public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Vector<Float64>,
-            line_spec!:String = "") {
+                     line_spec!:String = "") {
     let size = x.size()
     let handle = unsafe { c_scatter3_with_size(x.ptr, y.ptr, z.ptr, sz.ptr, size, CString(line_spec)) }
     return Line(handle)
+}
+
+// The function below generates three concentric spheres
+func generate_data(): (Vector<Float64>, Vector<Float64>, Vector<Float64>) {
+    let r = linspace(-16.0, 16.0, num:17)
+    let theta = r.apply({x => x / 16.0 * PI64})
+    let phi = r.apply({x => x / 16.0 * PI64 / 2.0})
+    let sinphi = phi.apply({x => sin(x)})
+    let cosphi = phi.apply({x => cos(x)})
+    cosphi[0] = 0.0
+    cosphi[16] = 0.0
+    let sintheta = theta.apply({x => sin(x)})
+    sintheta[0] = 0.0
+    sintheta[16] = 0.0
+    let costheta = theta.apply({x => cos(x)})
+    let X = empty<Float64>(17, 17)
+    let Y = empty<Float64>(17, 17)
+    let Z = empty<Float64>(17, 17)
+    for (i in 0..17) {
+        for (j in 0..17) {
+            X[i,j] = cosphi[i] * costheta[j]
+            Y[i,j] = cosphi[i] * sintheta[j]
+            Z[i,j] = sinphi[i]
+        }
+    }
+    let X1d = reshape(X)
+    let Y1d = reshape(Y)
+    let Z1d = reshape(Z)
+    let x = concat([X1d.apply({x => x * 0.5}), X1d.apply({x => x * 0.75}), X1d])
+    let y = concat([Y1d.apply({y => y * 0.5}), Y1d.apply({y => y * 0.75}), Y1d])
+    let z = concat([Z1d.apply({z => z * 0.5}), Z1d.apply({z => z * 0.75}), Z1d])
+    return (x, y, z)
+}
+
+func testScatter3Plot1(): Unit {
+    let (x, y, z) = generate_data()
+    let sz = x.size() / 3
+    scatter3(x, y, z)
+
+    save("./tests/imgs/scatter3_plot/scatter3Plot_1.png", "png")
+    clear()
+}
+
+func testScatter3Plot2(): Unit {
+    let (x, y, z) = generate_data()
+    let sz = x.size() / 3
+    let sizes = concat([vector(sz, 16.0), vector(sz, 8.0), vector(sz, 2.0)])
+    scatter3(x, y, z, sizes)
+    view(40.0, 35.0)
+
+    save("./tests/imgs/scatter3_plot/scatter3Plot_2.png", "png")
+    clear()
 }
 
 public func testScatter3Plot4() {
@@ -58,7 +113,8 @@ public func testScatter3Plot5() {
 
 public func testScatter3Plot() {
     print("  + testScatter3Plot\n")
-    testScatter3Plot4()
-    testScatter3Plot5()
-    // testScatter3Plot3()
+    testScatter3Plot1()
+    testScatter3Plot2()
+    // testScatter3Plot4()
+    // testScatter3Plot5()
 }

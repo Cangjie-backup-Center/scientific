@@ -1511,7 +1511,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Number<T> {
 }
 
 /*
- *  用于将矩阵展开，b=true按行展开，b=false按列展开
+ * Flatten a matrix by row if order = true, by column if order = false.
  */
 public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: Number<T> {
     let n = a.size()
@@ -1534,6 +1534,11 @@ public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: N
     }
 
     return res
+}
+
+// Reshape matrix to vector.
+public func reshape<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
+    return flatten(a)
 }
 
 /*
