@@ -4,11 +4,13 @@ from std import unittest.*
 from std import unittest.testmacro.*
 
 import numbers.Number
+import numbers.assertApproxEqual
 import linear.Vector
 import linear.empty
 import linear.zeros
 import linear.approxEqual
 import linear.assertApproxEqual
+import linear.sum
 import stats.random.Random
 import stats.normal.truncNormalPDF
 import stats.normal.randn_trunc
@@ -19,6 +21,10 @@ foreign func c_hist(
     x: CPointer<Float64>, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
 foreign func c_hist_n_bins(
     x: CPointer<Float64>, x_len: Int64, n_bins: Int64): CPointer<Unit>
+foreign func c_hist_edges(
+    x: CPointer<Float64>, x_len: Int64, edges: CPointer<Float64>, edges_len: Int64): CPointer<Unit>
+foreign func c_hist_categories(
+    data: CPointer<CString>, data_len: Int64): CPointer<Unit>
 
 foreign func c_hist_get_num_bins(ptr: CPointer<Unit>): Int64
 foreign func c_hist_get_values(ptr: CPointer<Unit>, vals: CPointer<Float64>): Unit
@@ -26,6 +32,10 @@ foreign func c_hist_get_bin_edges(ptr: CPointer<Unit>, edges: CPointer<Float64>)
 foreign func c_hist_face_color(ptr: CPointer<Unit>, fc: CString): CPointer<Unit>
 foreign func c_hist_face_alpha(ptr: CPointer<Unit>, alpha: Float32): CPointer<Unit>
 foreign func c_hist_stairs_only(ptr: CPointer<Unit>, v: Bool): CPointer<Unit>
+
+foreign func c_hist_set_bin_width(ptr: CPointer<Unit>, width: Float64): CPointer<Unit>
+foreign func c_hist_set_bar_width(ptr: CPointer<Unit>, width: Float32): CPointer<Unit>
+foreign func c_hist_set_normalization(ptr: CPointer<Unit>, normalization: CString): CPointer<Unit>
 
 public class Histogram {
     var ptr: CPointer<Unit> = CPointer<Unit>()
@@ -50,6 +60,16 @@ public class Histogram {
         return this
     }
 
+    public func bin_width(width: Float64): Histogram {
+        this.ptr = unsafe { c_hist_set_bin_width(this.ptr, width) }
+        return this
+    }
+
+    public func bar_width(width: Float32): Histogram {
+        this.ptr = unsafe { c_hist_set_bar_width(this.ptr, width) }
+        return this
+    }
+
     public func num_bins(): Int64 {
         return unsafe { c_hist_get_num_bins(this.ptr) }
     }
@@ -66,6 +86,11 @@ public class Histogram {
         let res = empty<Float64>(size + 1)
         unsafe { c_hist_get_bin_edges(this.ptr, res.ptr) }
         return res
+    }
+
+    public func normalization(norm: Normalization): Histogram {
+        this.ptr = unsafe { c_hist_set_normalization(this.ptr, CString(norm.toString())) }
+        return this
     }
 }
 
@@ -121,6 +146,23 @@ public func hist(x: Vector<Float64>, algorithm!:BinningAlgorithm = Automatic,
 public func hist(x: Vector<Float64>, n_bins: Int64) {
     let size = x.size()
     let handle = unsafe { c_hist_n_bins(x.ptr, size, n_bins) }
+    return Histogram(handle)
+}
+
+public func hist(x: Vector<Float64>, edges: Vector<Float64>) {
+    let x_len = x.size()
+    let edges_len = edges.size()
+    let handle = unsafe { c_hist_edges(x.ptr, x_len, edges.ptr, edges_len) }
+    return Histogram(handle)
+}
+
+public func hist(data: Array<String>) {
+    let size = data.size()
+    var data_ptr = unsafe { CPointer<CString>(malloc(UIntNative(8 * size))) }
+    for (i in 0..size) {
+        unsafe { data_ptr.write(i, CString(data[i])) }
+    }
+    let handle = unsafe { c_hist_categories(data_ptr, size) }
     return Histogram(handle)
 }
 
@@ -438,7 +480,7 @@ public class TestHist {
     }
 }
 
-public func testHist4(): Unit {
+func testHist4(): Unit {
     var m: Random = Random(0)
     let x = randn(m, 1000, 0.0, 1.0)
     let num_bins = 25;
@@ -463,7 +505,7 @@ public func testHist4(): Unit {
     clear()
 }
 
-public func testHist5(): Unit {
+func testHist5(): Unit {
     var m: Random = Random(0)
     let x = randn(m, 1000, 0.0, 1.0)
     let handle = hist(x)
@@ -473,7 +515,64 @@ public func testHist5(): Unit {
     clear()
 }
 
+func testHist6(): Unit {
+    var m: Random = Random(0)
+    let x = randn(m, 10000, 0.0, 1.0)
+    let edges = vector<Float64>([
+        -10.0, -2.0, -1.75, -1.5, -1.25, -1.0,
+        -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75,
+        1.0, 1.25, 1.5, 1.75, 2.0, 10.0
+    ])
+    hist(x, edges).normalization(Normalization.CountDensity)
+
+    save("./tests/imgs/histogram/histogram_6.png", "png")
+    clear()
+}
+
+func testHist7(): Unit {
+    let categories = [
+        "no", "no", "yes", "yes", "yes", "no", "no",
+        "no", "no", "undecided", "undecided", "yes", "no", "no",
+        "no", "yes", "no", "yes", "no", "yes", "no",
+        "no", "no", "yes", "yes", "yes", "yes"
+    ]
+    hist(categories).bar_width(Float32(0.5))
+
+    save("./tests/imgs/histogram/histogram_7.png", "png")
+    clear()
+}
+
+func testHist8(): Unit {
+    var m: Random = Random(0)
+    let x = randn(m, 10000, 0.0, 1.0)
+    let handle = hist(x, normalization_alg:Normalization.Probability)
+    assertApproxEqual(sum(handle.values()), 1.0)
+
+    save("./tests/imgs/histogram/histogram_8.png", "png")
+    clear()
+}
+
+func testHist9(): Unit {
+    var m: Random = Random(0)
+    let x = randn(m, 2000, 0.0, 1.0)
+    let y = randn(m, 5000, 1.0, 1.0)
+    let handle1 = hist(x)
+    hold(true)
+    let handle2 = hist(y)
+    handle1.normalization(Normalization.Probability)
+    handle1.bin_width(0.25)
+    handle2.normalization(Normalization.Probability)
+    handle2.bin_width(0.25)
+
+    save("./tests/imgs/histogram/histogram_9.png", "png")
+    clear()
+}
+
 public func testHist() {
     testHist4()
     testHist5()
+    testHist6()
+    testHist7()
+    testHist8()
+    testHist9()
 }
