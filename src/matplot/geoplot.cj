@@ -42,7 +42,6 @@ public func testGeoPlot2() {
     geoplot(lat, lon, "g-*")
     geolimits(45.0, 62.0, -155.0, -120.0)
 
-    // let anc = ArrayList<String>(["Anchorage"])
     text(vector<Float64>([lon_anchorage]), vector<Float64>([lat_anchorage]), ArrayList<String>(["Anchorage"]))
     text(vector<Float64>([lon_seattle]), vector<Float64>([lat_seattle]), ArrayList<String>(["Seattle"]))
     save("./tests/imgs/geography/geo_plot2.svg", "svg")
