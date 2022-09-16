@@ -20,17 +20,29 @@ foreign func c_scatter3_with_size(
     z: CPointer<Float64>, size: CPointer<Float64>,
     len: Int64, line_spec: CString): CPointer<Unit>
 
+foreign func c_scatter3_with_size_color(
+    x: CPointer<Float64>, y: CPointer<Float64>, z: CPointer<Float64>,
+    size: CPointer<Float64>, color: CPointer<Float64>, len: Int64, line_spec: CString): CPointer<Unit>
+
+
 public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>,
-                     line_spec!:String = "") {
+                     line_spec!:String = ""): Line {
     let size = x.size()
     let handle = unsafe { c_scatter3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
 public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Vector<Float64>,
-                     line_spec!:String = "") {
+                     line_spec!:String = ""): Line {
     let size = x.size()
     let handle = unsafe { c_scatter3_with_size(x.ptr, y.ptr, z.ptr, sz.ptr, size, CString(line_spec)) }
+    return Line(handle)
+}
+
+public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, sz: Vector<Float64>,
+                     color: Vector<Float64>, line_spec!:String = ""): Line {
+    let size = x.size()
+    let handle = unsafe { c_scatter3_with_size_color(x.ptr, y.ptr, z.ptr, sz.ptr, color.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
@@ -86,6 +98,18 @@ func testScatter3Plot2(): Unit {
     clear()
 }
 
+func testScatter3Plot3(): Unit {
+    let (x, y, z) = generate_data()
+    let sz = x.size() / 3
+    let sizes = concat([vector(sz, 16.0), vector(sz, 8.0), vector(sz, 2.0)])
+    let colors = concat([vector(sz, 1.0), vector(sz, 2.0), vector(sz, 3.0)])
+    scatter3(x, y, z, sizes, colors)
+    view(40.0, 35.0)
+
+    save("./tests/imgs/scatter3_plot/scatter3Plot_3.png", "png")
+    clear()
+}
+
 public func testScatter3Plot4() {
     print("    - testScatter3Plot4\n")
     let r: Random = Random(1)
@@ -110,11 +134,24 @@ public func testScatter3Plot5() {
     clear()
 }
 
+func testScatter3Plot6(): Unit {
+    let (x, y, z) = generate_data()
+    let sz = x.size() / 3
+    let sizes = concat([vector(sz, 16.0), vector(sz, 8.0), vector(sz, 2.0)])
+    let colors = concat([vector(sz, 1.0), vector(sz, 2.0), vector(sz, 3.0)])
+    scatter3(x, y, z, sizes, colors).marker_face_color(0.0, 0.5, 0.5)
+    view(40.0, 35.0)
+
+    save("./tests/imgs/scatter3_plot/scatter3Plot_6.png", "png")
+    clear()
+}
 
 public func testScatter3Plot() {
     print("  + testScatter3Plot\n")
     testScatter3Plot1()
     testScatter3Plot2()
-    // testScatter3Plot4()
-    // testScatter3Plot5()
+    testScatter3Plot3()
+    testScatter3Plot4()
+    testScatter3Plot5()
+    testScatter3Plot6()
 }
