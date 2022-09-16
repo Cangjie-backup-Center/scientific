@@ -1,6 +1,9 @@
 Heatmap
 =======
 
+Plot heatmap, which uses different shades of color to illustrate magnitude
+of each value in a matrix.
+
 Examples
 --------
 
@@ -82,8 +85,6 @@ Result:
     :align: center
     :width: 360
 
-normalization
-
 4. Heatmap with different normalization methods.
 
 ::
@@ -153,3 +154,21 @@ Result:
 .. image:: ../../../tests/imgs/heatmap/heatmap_7.png
     :align: center
     :width: 360
+
+Methods
+-------
+
+============================== ===============================
+Method                         Description
+============================== ===============================
+heatmap  *1 method*            Plot a heatmap
+============================== ===============================
+
+Description
+-----------
+
+.. function:: heatmap(data)
+
+    :param data: Matrix<Float64>
+
+    Plot heatmap with given data
