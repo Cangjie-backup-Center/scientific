@@ -12,6 +12,7 @@ import linear.approxEqual
 import linear.assertApproxEqual
 import linear.sum
 import stats.random.Random
+import stats.normal.normalPDF
 import stats.normal.truncNormalPDF
 import stats.normal.randn_trunc
 import stats.continuous.*
@@ -30,11 +31,15 @@ foreign func c_hist_get_num_bins(ptr: CPointer<Unit>): Int64
 foreign func c_hist_get_values(ptr: CPointer<Unit>, vals: CPointer<Float64>): Unit
 foreign func c_hist_get_bin_edges(ptr: CPointer<Unit>, edges: CPointer<Float64>): Unit
 foreign func c_hist_face_color(ptr: CPointer<Unit>, fc: CString): CPointer<Unit>
+foreign func c_hist_face_color_c4(ptr: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): CPointer<Unit>
+foreign func c_hist_edge_color(ptr: CPointer<Unit>, fc: CString): CPointer<Unit>
 foreign func c_hist_face_alpha(ptr: CPointer<Unit>, alpha: Float32): CPointer<Unit>
 foreign func c_hist_stairs_only(ptr: CPointer<Unit>, v: Bool): CPointer<Unit>
 
+foreign func c_hist_set_num_bins(ptr: CPointer<Unit>, n_bins: Int64): CPointer<Unit>
 foreign func c_hist_set_bin_width(ptr: CPointer<Unit>, width: Float64): CPointer<Unit>
 foreign func c_hist_set_bar_width(ptr: CPointer<Unit>, width: Float32): CPointer<Unit>
+foreign func c_hist_set_bin_edges(ptr: CPointer<Unit>, edges: CPointer<Float64>, edges_len: Int64): CPointer<Unit>
 foreign func c_hist_set_normalization(ptr: CPointer<Unit>, normalization: CString): CPointer<Unit>
 
 public class Histogram {
@@ -47,6 +52,16 @@ public class Histogram {
 
     public func face_color(fc: String): Histogram {
         this.ptr = unsafe { c_hist_face_color(this.ptr, CString(fc)) }
+        return this
+    }
+
+    public func face_color(r: Float32, g: Float32, b: Float32, a: Float32): Histogram {
+        this.ptr = unsafe { c_hist_face_color_c4(this.ptr, r, g, b, a) }
+        return this
+    }
+
+    public func edge_color(fc: String): Histogram {
+        this.ptr = unsafe { c_hist_edge_color(this.ptr, CString(fc)) }
         return this
     }
 
@@ -74,6 +89,11 @@ public class Histogram {
         return unsafe { c_hist_get_num_bins(this.ptr) }
     }
 
+    public func num_bins(n_bins: Int64): Histogram {
+        this.ptr = unsafe { c_hist_set_num_bins(this.ptr, n_bins) }
+        return this
+    }
+
     public func values(): Vector<Float64> {
         let size = this.num_bins()
         let res = empty<Float64>(size)
@@ -86,6 +106,12 @@ public class Histogram {
         let res = empty<Float64>(size + 1)
         unsafe { c_hist_get_bin_edges(this.ptr, res.ptr) }
         return res
+    }
+
+    public func bin_edges(edges: Vector<Float64>): Histogram {
+        let edges_len = edges.size()
+        unsafe { c_hist_set_bin_edges(this.ptr, edges.ptr, edges_len) }
+        return this
     }
 
     public func normalization(norm: Normalization): Histogram {
@@ -568,6 +594,41 @@ func testHist9(): Unit {
     clear()
 }
 
+func testHist10(): Unit {
+    var m: Random = Random(0)
+    let x = randn(m, 1000, 0.0, 1.0)
+    let handle = hist(x)
+    handle.num_bins(15)
+    handle.bin_edges(vector([-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0]))
+    handle.face_color(0.0, 0.0, 0.5, 0.5)
+    handle.edge_color("r")
+
+    save("./tests/imgs/histogram/histogram_10.png", "png")
+    clear()
+}
+
+func testHist11(): Unit {
+    var m: Random = Random(0)
+    let x = randn(m, 5000, 5.0, 2.0)
+    let handle = hist(x)
+    handle.normalization(Normalization.Pdf)
+    hold(true)
+
+    fplot({x => normalPDF(x, 5.0, 2.0)}, -5.0, 15.0).line_width(1.5)
+    save("./tests/imgs/histogram/histogram_11.png", "png")
+    clear()
+}
+
+func testHist12(): Unit {
+    var m: Random = Random(0)
+    let x = randn(m, 1000, 0.0, 1.0)
+    let handle = hist(x)
+    handle.num_bins(5)
+    title(handle.num_bins().toString() + " bins")
+    save("./tests/imgs/histogram/histogram_12.png", "png")
+    clear()
+}
+
 public func testHist() {
     testHist4()
     testHist5()
@@ -575,4 +636,7 @@ public func testHist() {
     testHist7()
     testHist8()
     testHist9()
+    testHist10()
+    testHist11()
+    testHist12()
 }

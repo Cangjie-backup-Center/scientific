@@ -104,12 +104,43 @@ void c_hist_get_bin_edges(class matplot::histogram* ptr, double* edges) {
     }
 }
 
+class matplot::histogram* c_hist_face_color(class matplot::histogram* ptr, char* fc) {
+    string_view str_fc(fc);
+    return &ptr->face_color(str_fc);
+}
+
+class matplot::histogram* c_hist_face_color_c4(class matplot::histogram* ptr, float r, float g, float b, float a) {
+    return &ptr->face_color({r, g, b, a});
+}
+
+class matplot::histogram* c_hist_edge_color(class matplot::histogram* ptr, char* fc) {
+    string_view str_fc(fc);
+    return &ptr->edge_color(str_fc);
+}
+
+class matplot::histogram* c_hist_face_alpha(class matplot::histogram* ptr, float alpha) {
+    return &ptr->face_alpha(alpha);
+}
+
+class matplot::histogram* c_hist_stairs_only(class matplot::histogram* ptr, bool v) {
+    return &ptr->stairs_only(v);
+}
+
+class matplot::histogram* c_hist_set_num_bins(class matplot::histogram* ptr, size_t n_bins) {
+    return &ptr->num_bins(n_bins);
+}
+
 class matplot::histogram* c_hist_set_bin_width(class matplot::histogram* ptr, double width) {
     return &ptr->bin_width(width);
 }
 
 class matplot::histogram* c_hist_set_bar_width(class matplot::histogram* ptr, float width) {
     return &ptr->bar_width(width);
+}
+
+class matplot::histogram* c_hist_set_bin_edges(class matplot::histogram* ptr, double* edges, size_t edges_len) {
+    vector<double> vec_edges(edges, edges + edges_len);
+    return &ptr->bin_edges(vec_edges);
 }
 
 class matplot::histogram* c_hist_set_normalization(class matplot::histogram* ptr, char* normalization) {
