@@ -1,5 +1,8 @@
 package matplot
 
+from std import unittest.*
+from std import unittest.testmacro.*
+
 import numbers.Number
 import linear.Vector
 import linear.empty
@@ -89,327 +92,316 @@ public func hist(x: Vector<Float64>, algorithm!:BinningAlgorithm = Automatic,
     return Histogram(handle)
 }
 
-public func testHist1() {
-    print("    - testHist1\n")
-    var m: Random = Random(0)
-    let x = randn(m, 10000, 0.0, 1.0)
-    var h1 = hist(x)
-    save("./tests/imgs/histogram/histogram_1.svg", "svg")
-    clear()
-}
+@Test
+public class TestHist {
+    @TestCase
+    func testHist1(): Unit {
+        var m: Random = Random(0)
+        let x = randn(m, 10000, 0.0, 1.0)
+        var h1 = hist(x)
+        save("./tests/imgs/histogram/histogram_1.svg", "svg")
+        clear()
+    }
 
-public func testHist2() {
-    print("    - testHist2\n")
-    var m: Random = Random(0)
-    let x = randn(m, 10000, 0.0, 1.0)
+    // @TestCase
+    func testHist2(): Unit {
+        var m: Random = Random(0)
+        let x = randn(m, 10000, 0.0, 1.0)
 
-    subplot(2, 3, 0)
-    hist(x, algorithm:BinningAlgorithm.Automatic)
-    title("Automatic binning")
+        subplot(2, 3, 0)
+        hist(x, algorithm:BinningAlgorithm.Automatic)
+        title("Automatic binning")
 
-    subplot(2, 3, 1)
-    hist(x, algorithm:Scott)
-    title("Scott's rule")
+        subplot(2, 3, 1)
+        hist(x, algorithm:Scott)
+        title("Scott's rule")
 
-    subplot(2, 3, 2)
-    hist(x, algorithm:FD)
-    title("Freedman-Diaconis rule")
+        subplot(2, 3, 2)
+        hist(x, algorithm:FD)
+        title("Freedman-Diaconis rule")
 
-    subplot(2, 3, 3)
-    hist(x, algorithm:Integers)
-    title("Integers rule")
+        subplot(2, 3, 3)
+        hist(x, algorithm:Integers)
+        title("Integers rule")
 
-    subplot(2, 3, 4)
-    hist(x, algorithm:Sturges)
-    title("Sturges' rule")
+        subplot(2, 3, 4)
+        hist(x, algorithm:Sturges)
+        title("Sturges' rule")
 
-    subplot(2, 3, 5)
-    hist(x, algorithm:Sqrt)
-    title("Square root rule")
+        subplot(2, 3, 5)
+        hist(x, algorithm:Sqrt)
+        title("Square root rule")
 
-    save("./tests/imgs/histogram/histogram_2.svg", "svg")
-    clear()
-}
+        save("./tests/imgs/histogram/histogram_2.svg", "svg")
+        clear()
+    }
 
-public func testHist3() {
-    print("    - testHist3\n")
-    var m: Random = Random(0)
-    let x = randn(m, 10000, 0.0, 1.0)
+    // @TestCase
+    func testHist3(): Unit {
+        var m: Random = Random(0)
+        let x = randn(m, 10000, 0.0, 1.0)
+        
+        subplot(2, 3, 0)
+        hist(x, normalization_alg:Count)
+        title("Count (c_i)")
+
+        subplot(2, 3, 1)
+        hist(x, normalization_alg:Probability)
+        title("Probability (c_i/N)")
+
+        subplot(2, 3, 2)
+        hist(x, normalization_alg:CumulativeCount)
+        title("Cummulative count (∑_{j=1}^i c_j)")
+
+        subplot(2, 3, 3)
+        hist(x, normalization_alg:CountDensity)
+        title("Count density (c_i/w_i)")
+
+        subplot(2, 3, 4)
+        hist(x, normalization_alg:Pdf)
+        title("PDF (c_i/(N w_i))")
+
+        subplot(2, 3, 5)
+        hist(x, normalization_alg:Cdf)
+        title("CDF (∑_{j=1}^i c_j/N)")
+
+        save("./tests/imgs/histogram/histogram_3.svg", "svg")
+        clear()
+    }
+
+    // @TestCase
+    func testTruncNormal(): Unit {
+        var m: Random = Random(0)
+
+        let x1 = randn_trunc(m, 10000, 0.0, 1.0, -1.0, 1.0)
+        let pdfx1 = linspace<Float64>(-1.0, 1.0)
+        let pdfy1 = pdfx1.apply({ x => truncNormalPDF(x, 0.0, 1.0, -1.0, 1.0) })
+        subplot(2, 2, 0)
+        hist(x1, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx1, pdfy1).line_width(2.0)
+        title("μ = 0, σ = 1, [-1, 1]")
+
+        let x2 = randn_trunc(m, 10000, 0.0, 1.0, -2.0, 2.0)
+        let pdfx2 = linspace<Float64>(-2.0, 2.0)
+        let pdfy2 = pdfx2.apply({ x => truncNormalPDF(x, 0.0, 1.0, -2.0, 2.0) })
+        subplot(2, 2, 1)
+        hist(x2, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx2, pdfy2).line_width(2.0)
+        title("μ = 0, σ = 1, [-2, 2]")
+
+        let x3 = randn_trunc(m, 10000, 5.0, 5.0, 0.0, 15.0)
+        let pdfx3 = linspace<Float64>(0.0, 15.0)
+        let pdfy3 = pdfx3.apply({ x => truncNormalPDF(x, 5.0, 5.0, 0.0, 15.0) })
+        subplot(2, 2, 2)
+        hist(x3, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx3, pdfy3).line_width(2.0)
+        title("μ = 5, σ = 5, [0, 15]")
+
+        let x4 = randn_trunc(m, 10000, -5.0, 5.0, -15.0, 0.0)
+        let pdfx4 = linspace<Float64>(-15.0, 0.0)
+        let pdfy4 = pdfx4.apply({ x => truncNormalPDF(x, -5.0, 5.0, -15.0, 0.0) })
+        subplot(2, 2, 3)
+        hist(x4, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx4, pdfy4).line_width(2.0)
+        title("μ = -5, σ = 5, [-15, 0]")
+
+        save("./tests/imgs/histogram/trunc_normal.svg", "svg")
+        clear()
+    }
+
+    // @TestCase
+    func testDistrib1(): Unit {
+        var m: Random = Random(0)
+
+        let x1 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x1[i] = Float64(betaSample(2.0, 5.0))
+        }
+        let pdfx1 = linspace<Float64>(0.0, 1.0)
+        let pdfy1 = pdfx1.apply({ x => betaPDF(x, 2.0, 5.0) })
+        subplot(2, 3, 0)
+        hist(x1, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx1, pdfy1).line_width(2.0)
+        title("beta: α = 2.0, β = 5.0")
+
+
+        let x2 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x2[i] = cauchySample(m, 0.0, 1.0)
+            if (x2[i] < -20.0) {
+                x2[i] = -20.0
+            }
+            if (x2[i] > 20.0) {
+                x2[i] = 20.0
+            }
+        }
+        let pdfx2 = linspace<Float64>(-20.0, 20.0)
+        let pdfy2 = pdfx2.apply({ x => cauchyPDF(x, 0.0, 1.0) })
+        subplot(2, 3, 1)
+        hist(x2, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx2, pdfy2).line_width(2.0)
+        title("cauchy: t = 0, s = 1")
+
+
+        let x3 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x3[i] = Float64(chisqSample(5.0))
+            if (x3[i] > 20.0) {
+                x3[i] = 20.0
+            }
+        }
+        let pdfx3 = linspace<Float64>(0.0, 20.0)
+        let pdfy3 = pdfx3.apply({ x => chisqPDF(5.0, x) })
+        subplot(2, 3, 2)
+        hist(x3, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx3, pdfy3).line_width(2.0)
+        title("chi: df = 5.0")
+
+
+        let x4 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x4[i] = Float64(erlangSample(m, 7, beta:0.5))
+        }
+        let pdfx4 = linspace<Float64>(0.0, 8.0)
+        let pdfy4 = pdfx4.apply({ x => erlangPDF(x, 7, beta:0.5) })
+        subplot(2, 3, 3)
+        hist(x4, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx4, pdfy4).line_width(2.0)
+        title("erlang: m = 7, beta = 0.5")
+
+        
+        let x5 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x5[i] = Float64(exponentialSample(m, 2.0))
+        }
+        let pdfx5 = linspace<Float64>(0.0, 4.0)
+        let pdfy5 = pdfx5.apply({ x => exponentialPDF(x, 2.0) })
+        subplot(2, 3, 4)
+        hist(x5, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx5, pdfy5).line_width(2.0)
+        title("exponential: lambda = 2.0")
+
+
+        let x6 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x6[i] = Float64(gamSample(7.5, 1.0))
+        }
+        let pdfx6 = linspace<Float64>(0.0, 20.0)
+        let pdfy6 = pdfx6.apply({ x => gammaPDF(x, 7.5, 1.0) })
+        subplot(2, 3, 5)
+        hist(x6, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx6, pdfy6).line_width(2.0)
+        title("gamma: alpha = 7.5, thita = 1.0")
+
+        save("./tests/imgs/histogram/distributions1.svg", "svg")
+        clear()
+    } 
+
+    // @TestCase
+    func testDistrib2(): Unit {
+        var m: Random = Random(0)
     
-    subplot(2, 3, 0)
-    hist(x, normalization_alg:Count)
-    title("Count (c_i)")
-
-    subplot(2, 3, 1)
-    hist(x, normalization_alg:Probability)
-    title("Probability (c_i/N)")
-
-    subplot(2, 3, 2)
-    hist(x, normalization_alg:CumulativeCount)
-    title("Cummulative count (∑_{j=1}^i c_j)")
-
-    subplot(2, 3, 3)
-    hist(x, normalization_alg:CountDensity)
-    title("Count density (c_i/w_i)")
-
-    subplot(2, 3, 4)
-    hist(x, normalization_alg:Pdf)
-    title("PDF (c_i/(N w_i))")
-
-    subplot(2, 3, 5)
-    hist(x, normalization_alg:Cdf)
-    title("CDF (∑_{j=1}^i c_j/N)")
-
-    save("./tests/imgs/histogram/histogram_3.svg", "svg")
-    clear()
-}
-
-public func testTruncNormal() {
-    print("    - testTruncNormal\n")
-    var m: Random = Random(0)
-
-    let x1 = randn_trunc(m, 10000, 0.0, 1.0, -1.0, 1.0)
-    let pdfx1 = linspace<Float64>(-1.0, 1.0)
-    let pdfy1 = pdfx1.apply({ x => truncNormalPDF(x, 0.0, 1.0, -1.0, 1.0) })
-    subplot(2, 2, 0)
-    hist(x1, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx1, pdfy1).line_width(2.0)
-    title("μ = 0, σ = 1, [-1, 1]")
-
-    let x2 = randn_trunc(m, 10000, 0.0, 1.0, -2.0, 2.0)
-    let pdfx2 = linspace<Float64>(-2.0, 2.0)
-    let pdfy2 = pdfx2.apply({ x => truncNormalPDF(x, 0.0, 1.0, -2.0, 2.0) })
-    subplot(2, 2, 1)
-    hist(x2, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx2, pdfy2).line_width(2.0)
-    title("μ = 0, σ = 1, [-2, 2]")
-
-    let x3 = randn_trunc(m, 10000, 5.0, 5.0, 0.0, 15.0)
-    let pdfx3 = linspace<Float64>(0.0, 15.0)
-    let pdfy3 = pdfx3.apply({ x => truncNormalPDF(x, 5.0, 5.0, 0.0, 15.0) })
-    subplot(2, 2, 2)
-    hist(x3, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx3, pdfy3).line_width(2.0)
-    title("μ = 5, σ = 5, [0, 15]")
-
-    let x4 = randn_trunc(m, 10000, -5.0, 5.0, -15.0, 0.0)
-    let pdfx4 = linspace<Float64>(-15.0, 0.0)
-    let pdfy4 = pdfx4.apply({ x => truncNormalPDF(x, -5.0, 5.0, -15.0, 0.0) })
-    subplot(2, 2, 3)
-    hist(x4, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx4, pdfy4).line_width(2.0)
-    title("μ = -5, σ = 5, [-15, 0]")
-
-    save("./tests/imgs/histogram/trunc_normal.svg", "svg")
-    clear()
-}
-
-public func testDistrib1() {
-    print("    - testDistrib1\n")
-    var m: Random = Random(0)
-
-    let x1 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x1[i] = Float64(betaSample(2.0, 5.0))
-    }
-    let pdfx1 = linspace<Float64>(0.0, 1.0)
-    let pdfy1 = pdfx1.apply({ x => betaPDF(x, 2.0, 5.0) })
-    subplot(2, 3, 0)
-    hist(x1, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx1, pdfy1).line_width(2.0)
-    title("beta: α = 2.0, β = 5.0")
-
-
-    let x2 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x2[i] = cauchySample(m, 0.0, 1.0)
-        if (x2[i] < -20.0) {
-            x2[i] = -20.0
+        let x1 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x1[i] = Float64(laplaceSample(m, 4.0, 0.0))
+            if (x1[i] > 20.0) {
+                x1[i] = 20.0
+            }
+            if (x1[i] < -20.0) {
+                x1[i] = -20.0
+            }
         }
-        if (x2[i] > 20.0) {
-            x2[i] = 20.0
+
+        let pdfx1 = linspace<Float64>(-20.0, 20.0)
+        let pdfy1 = pdfx1.apply({ x => laplacePDF(x, 4.0, 0.0) })
+        subplot(2, 3, 0)
+        hist(x1, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx1, pdfy1).line_width(2.0)
+        title("laplace: lambda = 4.0, mu = 0.0")
+
+
+        let x2 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x2[i] = lognormalSample(m, 1.0)
+            if (x2[i] > 15.0) {
+                x2[i] = 15.0
+            }
         }
-    }
-    let pdfx2 = linspace<Float64>(-20.0, 20.0)
-    let pdfy2 = pdfx2.apply({ x => cauchyPDF(x, 0.0, 1.0) })
-    subplot(2, 3, 1)
-    hist(x2, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx2, pdfy2).line_width(2.0)
-    title("cauchy: t = 0, s = 1")
+        let pdfx2 = linspace<Float64>(0.0, 5.0)
+        let pdfy2 = pdfx2.apply({ x => lognormalPDF(x, 1.0) })
+        subplot(2, 3, 1)
+        hist(x2, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx2, pdfy2).line_width(2.0)
+        title("lognormal: mu = 0.0, sigma = 1.0")
 
 
-    let x3 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x3[i] = Float64(chisqSample(5.0))
-        if (x3[i] > 20.0) {
-            x3[i] = 20.0
+        let x3 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x3[i] = Float64(rayleighSample())
         }
-    }
-    let pdfx3 = linspace<Float64>(0.0, 20.0)
-    let pdfy3 = pdfx3.apply({ x => chisqPDF(5.0, x) })
-    subplot(2, 3, 2)
-    hist(x3, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx3, pdfy3).line_width(2.0)
-    title("chi: df = 5.0")
+        let pdfx3 = linspace<Float64>(0.0, 3.0)
+        let pdfy3 = pdfx3.apply({ x => rayleighPDF(x) })
+        subplot(2, 3, 2)
+        hist(x3, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx3, pdfy3).line_width(2.0)
+        title("rayleigh")
 
 
-    let x4 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x4[i] = Float64(erlangSample(m, 7, beta:0.5))
-    }
-    let pdfx4 = linspace<Float64>(0.0, 8.0)
-    let pdfy4 = pdfx4.apply({ x => erlangPDF(x, 7, beta:0.5) })
-    subplot(2, 3, 3)
-    hist(x4, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx4, pdfy4).line_width(2.0)
-    title("erlang: m = 7, beta = 0.5")
-
-    
-    let x5 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x5[i] = Float64(exponentialSample(m, 2.0))
-    }
-    let pdfx5 = linspace<Float64>(0.0, 4.0)
-    let pdfy5 = pdfx5.apply({ x => exponentialPDF(x, 2.0) })
-    subplot(2, 3, 4)
-    hist(x5, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx5, pdfy5).line_width(2.0)
-    title("exponential: lambda = 2.0")
-
-
-    let x6 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x6[i] = Float64(gamSample(7.5, 1.0))
-    }
-    let pdfx6 = linspace<Float64>(0.0, 20.0)
-    let pdfy6 = pdfx6.apply({ x => gammaPDF(x, 7.5, 1.0) })
-    subplot(2, 3, 5)
-    hist(x6, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx6, pdfy6).line_width(2.0)
-    title("gamma: alpha = 7.5, thita = 1.0")
-
-    save("./tests/imgs/histogram/distributions1.svg", "svg")
-    clear()
-} 
-
-public func testDistrib2() {
-    print("    - testDistrib2\n")
-    var m: Random = Random(0)
-  
-    let x1 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x1[i] = Float64(laplaceSample(m, 4.0, 0.0))
-        if (x1[i] > 20.0) {
-            x1[i] = 20.0
+        let x4 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x4[i] = Float64(binomSample(m, 0.2, 40))
         }
-        if (x1[i] < -20.0) {
-            x1[i] = -20.0
+        let pdfx4 = linspace<Float64>(0.0, 40.0, num: 40)
+        let pdfy4 = pdfx4.apply({ x => binomPDF(Int64(x), 40, 0.2) })
+        subplot(2, 3, 3)
+        hist(x4, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx4, pdfy4).line_width(2.0)
+        title("binom: n = 40, p = 0.2")
+
+        
+        let x5 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x5[i] = Float64(geomSample(m, 0.2))
+            if (x5[i] > 25.0) {
+                x5[i] = 25.0
+            }
         }
-    }
-
-    let pdfx1 = linspace<Float64>(-20.0, 20.0)
-    let pdfy1 = pdfx1.apply({ x => laplacePDF(x, 4.0, 0.0) })
-    subplot(2, 3, 0)
-    hist(x1, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx1, pdfy1).line_width(2.0)
-    title("laplace: lambda = 4.0, mu = 0.0")
+        let pdfx5 = linspace<Float64>(0.0, 20.0, num: 20)
+        let pdfy5 = pdfx5.apply({ x => geomPDF(0.2, Int64(x)) })
+        subplot(2, 3, 4)
+        hist(x5, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx5, pdfy5).line_width(2.0)
+        title("geom: p = 0.2")
 
 
-    let x2 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x2[i] = lognormalSample(m, 1.0)
-        if (x2[i] > 15.0) {
-            x2[i] = 15.0
+        let x6 = empty<Float64>(10000)
+        for (i in 0..10000) {
+            x6[i] = Float64(poissonSample(m, 5.0))
         }
+        let pdfx6 = linspace<Float64>(0.0, 20.0, num: 20)
+        let pdfy6 = pdfx6.apply({ x => poissonPDF(Int64(x), 5.0) })
+        subplot(2, 3, 5)
+        hist(x6, normalization_alg:Pdf)
+        hold(true)
+        plot(pdfx6, pdfy6).line_width(2.0)
+        title("poisson: lambda = 5.0")
+
+        save("./tests/imgs/histogram/distributions2.svg", "svg")
+        clear()
     }
-    let pdfx2 = linspace<Float64>(0.0, 5.0)
-    let pdfy2 = pdfx2.apply({ x => lognormalPDF(x, 1.0) })
-    subplot(2, 3, 1)
-    hist(x2, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx2, pdfy2).line_width(2.0)
-    title("lognormal: mu = 0.0, sigma = 1.0")
-
-
-    let x3 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x3[i] = Float64(rayleighSample())
-    }
-    let pdfx3 = linspace<Float64>(0.0, 3.0)
-    let pdfy3 = pdfx3.apply({ x => rayleighPDF(x) })
-    subplot(2, 3, 2)
-    hist(x3, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx3, pdfy3).line_width(2.0)
-    title("rayleigh")
-
-
-    let x4 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x4[i] = Float64(binomSample(m, 0.2, 40))
-    }
-    let pdfx4 = linspace<Float64>(0.0, 40.0, num: 40)
-    let pdfy4 = pdfx4.apply({ x => binomPDF(Int64(x), 40, 0.2) })
-    subplot(2, 3, 3)
-    hist(x4, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx4, pdfy4).line_width(2.0)
-    title("binom: n = 40, p = 0.2")
-
-    
-    let x5 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x5[i] = Float64(geomSample(m, 0.2))
-        if (x5[i] > 25.0) {
-            x5[i] = 25.0
-        }
-    }
-    let pdfx5 = linspace<Float64>(0.0, 20.0, num: 20)
-    let pdfy5 = pdfx5.apply({ x => geomPDF(0.2, Int64(x)) })
-    subplot(2, 3, 4)
-    hist(x5, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx5, pdfy5).line_width(2.0)
-    title("geom: p = 0.2")
-
-
-    let x6 = empty<Float64>(10000)
-    for (i in 0..10000) {
-        x6[i] = Float64(poissonSample(m, 5.0))
-    }
-    let pdfx6 = linspace<Float64>(0.0, 20.0, num: 20)
-    let pdfy6 = pdfx6.apply({ x => poissonPDF(Int64(x), 5.0) })
-    subplot(2, 3, 5)
-    hist(x6, normalization_alg:Pdf)
-    hold(true)
-    plot(pdfx6, pdfy6).line_width(2.0)
-    title("poisson: lambda = 5.0")
-
-    save("./tests/imgs/histogram/distributions2.svg", "svg")
-    clear()
-}
-
-public func testHist() {
-    print("  + testHist\n")
-    testHist1()
-    testHist2()
-    testHist3()
-}
-
-public func testDistrib() {
-    print("  + testDistrib\n")
-    testTruncNormal()
-    testDistrib1()
-    testDistrib2()
 }

@@ -300,7 +300,7 @@ public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float
 
 @Test
 public class TestRungeKutta {
-    @TestCase
+    // @TestCase
     func testOde1(): Unit {
         var (vec_x, vec_y) = solveIvp(Fun3, 0.0, 100.0, Array<Float64>([0.2]), "RK45", 1e-3, 1e-6)
         plot(vec_x, vec_y[0])
@@ -311,7 +311,7 @@ public class TestRungeKutta {
         clear()
     }
 
-    @TestCase
+    // @TestCase
     func testOde2(): Unit {
         var (vec_x, vec_y) = solveIvp(Fun3, 0.0, 100.0, Array<Float64>([0.2]), "RK23", 1e-3, 1e-6)
         plot(vec_x, vec_y[0])
@@ -322,7 +322,7 @@ public class TestRungeKutta {
         clear()
     }
 
-    @TestCase
+    // @TestCase
     func testOde3(): Unit {
         var (vec_x, vec_y) = solveIvp(Fun1, 0.0, 2.0, Array<Float64>([1.0, 0.0]), "RK45", 1e-3, 1e-6)
         plot(vec_x, vec_y[0])

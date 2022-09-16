@@ -64,7 +64,6 @@ import matplot.testGraph
 import matplot.testGeoPlot
 
 import matplot.testTCDF
-import ode.testOde
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
