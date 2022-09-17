@@ -1,10 +1,12 @@
 package stats.summary
 
 from std import math.*
+from std import collection.*
 from std import unittest.*
 from std import unittest.testmacro.*
 
 import numbers.Float
+import numbers.Number
 import numbers.sqrt
 import numbers.power
 import numbers.log
@@ -83,6 +85,30 @@ public struct DescribeResult<T> {
 
 public func describe<T>(a: Vector<T>): DescribeResult<T> where T <: Float<T> {
     return DescribeResult<T>(a.size(), min(a), max(a), mean(a), variance(a, ddof:1), skew(a), kurtosis(a))
+}
+
+public func mode<T>(a: Vector<T>): (T, Int64) where T <: Number<T> & Hashable {
+    if (a.size() == 0) {
+        throw IllegalArgumentException("mode: input is empty")
+    }
+    let repeat_count = HashMap<T, Int64>()
+    let sz = a.size()
+    for (i in 0..sz) {
+        if (repeat_count.contains(a[i])) {
+            repeat_count[a[i]] = repeat_count[a[i]] + 1
+        } else {
+            repeat_count[a[i]] = 1
+        }
+    }
+    var max_val: T = T.fromInt(0)
+    var max_count: Int64 = -1
+    for ((k, v) in repeat_count) {
+        if (v > max_count) {
+            max_val = k
+            max_count = v
+        }
+    }
+    return (max_val, max_count)
 }
 
 public func gmean<T>(a: Vector<T>): T where T <: Float<T> {
@@ -566,6 +592,22 @@ public class TestSummaryBasic {
         @Assert(approxEqual(res.variance, 9.166667, atol:1e-6))
         @Assert(approxEqual(res.skewness, 0.0))
         @Assert(approxEqual(res.kurtosis, -1.224242, atol:1e-6))
+    }
+
+    @TestCase
+    func testMode(): Unit {
+        let x = vector([1, 1, 2, 2, 3])
+        let (v, count) = mode(x)
+        @Assert(v == 1)
+        @Assert(count == 2)
+    }
+
+    @TestCase
+    func testMode2(): Unit {
+        let x = vector([1, 1, 2, 2, 2, 3])
+        let (v, count) = mode(x)
+        @Assert(v == 2)
+        @Assert(count == 3)
     }
 
     @TestCase
