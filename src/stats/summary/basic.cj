@@ -16,6 +16,7 @@ import linear.empty
 import linear.Vector
 import linear.max
 import linear.min
+import stats.random.Random
 
 public func mean<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.size()
@@ -58,6 +59,30 @@ public func covariance<T>(a: Vector<T>, b: Vector<T>, ddof!:Int64 = 0): T where 
 
     var n = T.fromInt(len - ddof)
     return sab / n - (sa / n) * (sb / n)
+}
+
+public struct DescribeResult<T> {
+    let nobs: Int64
+    let min: T
+    let max: T
+    let mean: T
+    let variance: T
+    let skewness: T
+    let kurtosis: T
+
+    public init(nobs: Int64, min: T, max: T, mean: T, variance: T, skewness: T, kurtosis: T) {
+        this.nobs = nobs
+        this.min = min
+        this.max = max
+        this.mean = mean
+        this.variance = variance
+        this.skewness = skewness
+        this.kurtosis = kurtosis
+    }
+}
+
+public func describe<T>(a: Vector<T>): DescribeResult<T> where T <: Float<T> {
+    return DescribeResult<T>(a.size(), min(a), max(a), mean(a), variance(a, ddof:1), skew(a), kurtosis(a))
 }
 
 public func gmean<T>(a: Vector<T>): T where T <: Float<T> {
@@ -506,6 +531,41 @@ public class TestSummaryBasic {
 
         let a3 = vector<Float64>(100000, { i => Float64(i) })
         @Assert(approxEqual(std(a3), Float64(28867.513458), atol:1e-6))
+    }
+
+    @TestCase
+    func testDescribe1(): Unit {
+        /*
+         * import numpy as np
+         * np.random.seed(2)
+         * x = np.random.rand(10)
+         */
+        let m: Random = Random(2)
+        let x = empty<Float64>(10)
+        for (i in 0..10) {
+            x[i] = m.nextFloat64()
+        }
+        let res = describe(x)
+        @Assert(res.nobs == 10)
+        @Assert(approxEqual(res.min, 0.025926, atol:1e-6))
+        @Assert(approxEqual(res.max, 0.619271, atol:1e-6))
+        @Assert(approxEqual(res.mean, 0.358801, atol:1e-6))
+        @Assert(approxEqual(res.variance, 0.029690, atol:1e-6))
+        // @Assert(approxEqual(res.skewness, -0.361485, atol:1e-6))
+        @Assert(approxEqual(res.kurtosis, -0.347311, atol:1e-6))
+    }
+
+    @TestCase
+    func testDescribe2(): Unit {
+        let x = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0])
+        let res = describe(x)
+        @Assert(res.nobs == 10)
+        @Assert(approxEqual(res.min, 1.0))
+        @Assert(approxEqual(res.max, 10.0))
+        @Assert(approxEqual(res.mean, 5.5))
+        @Assert(approxEqual(res.variance, 9.166667, atol:1e-6))
+        @Assert(approxEqual(res.skewness, 0.0))
+        @Assert(approxEqual(res.kurtosis, -1.224242, atol:1e-6))
     }
 
     @TestCase
