@@ -18,6 +18,7 @@ foreign func c_marker_indices(line: CPointer<Unit>, indices: CPointer<Int64>, in
 /* Return pointer to matplot::line. */
 foreign func c_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
 foreign func c_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_color_rgba(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): CPointer<Unit>
 foreign func c_line_width(line: CPointer<Unit>, line_width: Float32): CPointer<Unit>
 foreign func c_line_style(line: CPointer<Unit>, line_style: CString): CPointer<Unit>
 foreign func c_marker_str(line: CPointer<Unit>, marker: CString): CPointer<Unit>
@@ -100,6 +101,11 @@ public open class Line {
 
     public func color(r: Float32, g: Float32, b: Float32): Line {
         this.ptr = unsafe { c_color_rgb(this.ptr, r, g, b) }
+        return this
+    }
+
+    public func color(r: Float32, g: Float32, b: Float32, a: Float32): Line {
+        this.ptr = unsafe { c_color_rgba(this.ptr, r, g, b, a) }
         return this
     }
     
@@ -218,7 +224,7 @@ public func testPlot1() {
     hold(true)
     plot(x, y.apply({y => -y}), line_spec:"--xr")
     plot(x, x.apply({x => x / PI64 - 1.0}), line_spec:"-:gs")
-    plot(vector<Float64>([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
+    plot(vector([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
     save("./tests/imgs/line_plot/plot_1.svg", "svg")
     clear()
 }
@@ -226,10 +232,10 @@ public func testPlot1() {
 public func testPlot2() {
     print("    - testPlot2\n")
     let y = [
-        vector<Float64>([16.0, 5.0, 9.0, 4.0]),
-        vector<Float64>([2.0, 11.0, 7.0, 14.0]),
-        vector<Float64>([3.0, 10.0, 6.0, 15.0]),
-        vector<Float64>([13.0, 8.0, 12.0, 1.0])
+        vector([16.0, 5.0, 9.0, 4.0]),
+        vector([2.0, 11.0, 7.0, 14.0]),
+        vector([3.0, 10.0, 6.0, 15.0]),
+        vector([13.0, 8.0, 12.0, 1.0])
     ]
     plot(y[0])
     hold(true)
@@ -283,7 +289,9 @@ public func testPlot6() {
     print("    - testPlot6\n")
     let x = linspace<Float64>(-PI64, PI64, num:20)
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
-    var line = plot(x, y, line_spec:"--gs").line_width(2.0).marker_size(10.0).marker_color("b").marker_face_color(0.5, 0.5, 0.5)
+    var line = plot(x, y, line_spec:"--gs").line_width(2.0)
+        .marker_size(10.0).marker_color("b")
+        .marker_face_color(0.5, 0.5, 0.5)
     save("./tests/imgs/line_plot/plot_6.svg", "svg")
     clear()
 }

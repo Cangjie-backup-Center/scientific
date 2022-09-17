@@ -1,6 +1,8 @@
 Word Cloud
 ==========
 
+Draw a word cloud from a given text, possibly excluding some (most-frequent) words.
+
 Examples
 --------
 
@@ -29,3 +31,22 @@ Result:
 .. image:: ../../../tests/imgs/wordcloud/wordcloud_1.png
     :align: center
     :width: 360
+
+Methods
+-------
+
+============================== ===============================
+Method                         Description
+============================== ===============================
+wordcloud  *1 method*          Draw a word cloud
+============================== ===============================
+
+Description
+-----------
+
+.. function:: wordcloud(text, black_list)
+
+    :param text: String
+    :param black_list: Array<String>
+
+    Draw a word cloud from given ``text``, excluding words in ``black_list``.

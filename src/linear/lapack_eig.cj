@@ -122,9 +122,8 @@ foreign func LAPACKE_dsbevx(
     w: CPointer<Float64>,
     z: CPointer<Float64>,
     ldz: IntNative,
-    ifail: CPointer<Int64>                
+    ifail: CPointer<Int64>
 ): Int64
-
 
 
 /* DSTEMR computes selected eigenvalues and, optionally, eigenvectors
@@ -135,7 +134,7 @@ foreign func LAPACKE_dstemr(
     range: UInt8,        
     n: IntNative,  
     d: CPointer<Float64>,
-    e: CPointer<Float64>,        
+    e: CPointer<Float64>,
     vl: Float64,
     vu: Float64,     
     il: IntNative,
@@ -146,11 +145,10 @@ foreign func LAPACKE_dstemr(
     ldz: IntNative,
     nzc: IntNative,
     isuppz: CPointer<Int64>,
-    tryrac: CPointer<Int64>                
+    tryrac: CPointer<Int64>
 ): Int64
 
-public func testDstemr() {
-    print("    - testDsbevx\n")
+func testDstemr() {
     var d = vector<Float64>(
         [3.0, 3.0, 3.0, 3.0]
     )
@@ -215,46 +213,7 @@ public func eigvalsh_tridiagonal(d: Vector<Float64>, e: Vector<Float64>) {
     return eigh_tridiagonal(d, e, eigvals_only:true)
 }
 
-
-public func testEighTridiagonal() {
-    print("    - testEighTridiagonal\n")
-    var d = vector<Float64>(
-        [3.0, 3.0, 3.0, 3.0]
-    )
-    var e = vector<Float64>(
-        [-1.0, -1.0, -1.0, -1.0]
-    )
-    var (w, z) = eigh_tridiagonal(d, e)
-    var expected_w = vector<Float64>(
-        [1.381966, 2.381966, 3.618034, 4.618034]
-    )
-    var expected_z = matrix<Float64>(
-        [[0.371748,  0.601501,  0.601501,  0.371748],
-         [0.601501,  0.371748, -0.371748, -0.601501],
-         [0.601501, -0.371748, -0.371748,  0.601501],
-         [0.371748, -0.601501,  0.601501, -0.371748]]
-    )
-    assertApproxEqual(w, expected_w, atol:1e-6)
-    assertApproxEqual(z, expected_z, atol:1e-6) 
-}
-
-public func testEigvalshTridiagonal() {
-    print("    - testEigvalshTridiagonal\n")
-    var d = vector<Float64>(
-        [3.0, 3.0, 3.0, 3.0]
-    )
-    var e = vector<Float64>(
-        [-1.0, -1.0, -1.0, -1.0]
-    )
-    var (w, z) = eigh_tridiagonal(d, e)
-    var expected_w = vector<Float64>(
-        [1.381966, 2.381966, 3.618034, 4.618034]
-    )
-    assertApproxEqual(w, expected_w, atol:1e-6)
-}
-
-public func testDsbevd() {
-    print("    - testDsbevd\n")
+func testDsbevd() {
     var ab = matrix<Float64>(
         [[1.0, 2.0, 3.0, 4.0],
          [5.0, 5.0, 5.0, 0.0],
@@ -297,49 +256,7 @@ public func eigvals_banded(ab: Matrix<Float64>) {
     return eig_banded(ab, eigvals_only:true)
 }
 
-public func testEigBanded() {
-    print("    - testEigBanded\n")
-    var ab = matrix<Float64>(
-        [[1.0, 2.0, 3.0, 4.0],
-         [5.0, 5.0, 5.0, 0.0],
-         [2.0, 2.0, 0.0, 0.0],
-         [0.0, 0.0, 0.0, 0.0]]
-    )
-    var (w, z) = eig_banded(ab)
-    var expected_w = vector<Float64>(
-        [-4.262005, -2.229872, 3.952223, 12.539654]
-    )
-    var expected_z = matrix<Float64>(
-        [[ 0.545851, -0.490263,  -0.589435, 0.338015],
-         [-0.734039,  0.048276,  -0.411239, 0.538274],
-         [ 0.398961,  0.671053,   0.158026, 0.604604],
-         [-0.063753, -0.554075,   0.677109, 0.480063]]
-    )
-    assertApproxEqual(w, expected_w, atol:1e-6)
-    assertApproxEqual(z, expected_z, atol:1e-6) 
-    
-}
-
-public func testEigvalsBanded() {
-    print("    - testEigvalsBanded\n")
-    var ab = matrix<Float64>(
-        [[1.0, 2.0, 3.0, 4.0],
-         [5.0, 5.0, 5.0, 0.0],
-         [2.0, 2.0, 0.0, 0.0],
-         [0.0, 0.0, 0.0, 0.0]]
-    )
-    var (w, z) = eigvals_banded(ab)
-    var expected_w = vector<Float64>(
-        [-4.262005, -2.229872, 3.952223, 12.539654]
-    )
-    assertApproxEqual(w, expected_w, atol:1e-6)
-}
-
-
-
-
-public func testDsbevx() {
-    print("    - testDsbevx\n")
+func testDsbevx() {
     var ab = matrix<Float64>(
         [[1.0, 2.0, 3.0, 4.0],
          [5.0, 5.0, 5.0, 0.0],
@@ -368,22 +285,6 @@ public func testDsbevx() {
                         LAPACK_LOWER_TRIANGULAR, IntNative(N), IntNative(kd), ab.ptr, IntNative(ldab),                   
                         q.ptr, IntNative(ldq), vl, vu, IntNative(il), IntNative(iu), abstol, m.ptr,
                         w.ptr,z.ptr, IntNative(ldz), ifail.ptr) }
-    // print("info=${info}\n")
-
-    // print("w:\n")
-    // for (i in 0..4) {
-    //     print("${w[i]}\n")
-    // }
-    // print("z:\n")
-    // for( i in 0..4) {
-    //     for (j in 0..4) {
-    //         print("${z[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
-
-
-
 }
 
 public func eigh(a: Matrix<Float64>, eigvals_only!:Bool = false): (Vector<Float64>, Matrix<Float64>) {
@@ -416,49 +317,7 @@ public func eigvalsh(a: Matrix<Float64>) {
     return eigh(a, eigvals_only:true)
 }
 
-public func testEigvalsh() {
-    print("    - testEigvalsh\n")
-    var a = matrix<Float64>(
-        [[6.0, 3.0, 1.0, 5.0],
-         [3.0, 0.0, 5.0, 1.0],
-         [1.0, 5.0, 6.0, 2.0],
-         [5.0, 1.0, 2.0, 2.0]]
-    )
-    var (w, z) = eigvalsh(a)
-    var expected_w = vector<Float64>(
-        [-3.74637491, -0.76263923, 6.08502336, 12.42399079]
-    )
-    assertApproxEqual(w, expected_w, atol:1e-6)
-}
-
-public func testEigh() {
-    print("    - testEigh\n")
-    var a = matrix<Float64>(
-        [[34.0, -4.0, -10.0,  -7.0,   2.0],
-         [-4.0,  7.0,   2.0,  12.0,   0.0],
-         [-10.0, 2.0,  44.0,   2.0, -19.0],
-         [-7.0, 12.0,   2.0,  79.0, -34.0],
-         [2.0,   0.0, -19.0, -34.0,  29.0]]
-    )
-    var (w, z) = eigh(a)
-    var expected_w = vector<Float64>(
-        [0.000001, 9.119382, 31.587600, 51.433367, 100.859651]
-    )
-    var expected_z = matrix<Float64>(
-        [[-0.042499, -0.243066,  0.892827, -0.349513,  0.140762],
-         [ 0.662479, -0.721978, -0.158056, -0.029858, -0.118300],
-         [-0.281040, -0.315582,  0.263317,  0.840945, -0.211894],
-         [-0.353773, -0.155937, -0.070130, -0.367218, -0.843067],
-         [-0.595967, -0.543836, -0.321907, -0.186846,  0.458836]]
-    )
-    assertApproxEqual(w, expected_w, atol:1e-6)
-    assertApproxEqual(z, expected_z, atol:1e-6) 
-    
-}
-
-public func testDsyevr() {
-    print("    - testDsyevr\n")
-
+func testDsyevr() {
     var a = matrix<Float64>(
         [[34.0, -4.0, -10.0,  -7.0,   2.0],
          [-4.0,  7.0,   2.0,  12.0,   0.0],
@@ -495,31 +354,11 @@ public func testDsyevr() {
          [-0.595967, -0.543836, -0.321907, -0.186846,  0.458836]]
     )
    
-
     assertApproxEqual(w, expected_w, atol:1e-6)
     assertApproxEqual(z, expected_z, atol:1e-6)                        
-    // print("info=${info}\n")
-    // print("w:\n")
-    // for (i in 0..5) {
-    //     print("${w[i]}\n")
-    // }
-    // print("z:\n")
-    // for( i in 0..5) {
-    //     for (j in 0..5) {
-    //         print("${z[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
-    // print("isuppz\n")
-    // for (i in 0..10) {
-    //     print("${isuppz[i]}\n")
-    // }
-
 }
 
-public func testDgeev() {
-    print("    - testDgeev\n")
-
+func testDgeev() {
     var a = matrix<Float64>(
         [[0.0, -1.0],
          [1.0, 0.0]]
@@ -758,166 +597,303 @@ public func eigvals(a: Matrix<Complex32>): Vector<Complex32> {
     return w
 }
 
-public func testEigFloat64() {
-    var a = matrix<Float64>(
-        [[0.0, -1.0], [2.0, 0.0]]
-    )
-    var (evals, evecs) = eig(a)
-    var expected_evals = vector<Complex64>([
-        Complex64(0.0, 1.414214), Complex64(0.0, -1.414214)
-    ])
-    var expected_evecs = matrix<Complex64>([
-        [Complex64(0.0, 0.577350), Complex64(0.0, -0.577350)],
-        [Complex64(0.816497, 0.0), Complex64(0.816497, 0.0)]
-    ])
-    assertApproxEqualC(evals, expected_evals, atol:1e-6)
-    assertApproxEqualC(evecs, expected_evecs, atol:1e-6)
+@Test
+public class TestEig {
+    @TestCase
+    func testLapackDgeev(): Unit {
+        testDgeev()
+    }
 
-    var (evals2, evecs2) = eig(a, right:false)
-    var expected_evecs2 = matrix<Complex64>([
-        [Complex64(0.816497, 0.0), Complex64(0.816497, 0.0)],
-        [Complex64(0.0, -0.577350), Complex64(0.0, 0.577350)]
-    ])
-    assertApproxEqualC(evals2, expected_evals, atol:1e-6)
-    assertApproxEqualC(evecs2, expected_evecs2, atol:1e-6)
-}
+    @TestCase
+    func testEigFloat64(): Unit {
+        var a = matrix<Float64>(
+            [[0.0, -1.0], [2.0, 0.0]]
+        )
+        var (evals, evecs) = eig(a)
+        var expected_evals = vector<Complex64>([
+            Complex64(0.0, 1.414214), Complex64(0.0, -1.414214)
+        ])
+        var expected_evecs = matrix<Complex64>([
+            [Complex64(0.0, 0.577350), Complex64(0.0, -0.577350)],
+            [Complex64(0.816497, 0.0), Complex64(0.816497, 0.0)]
+        ])
+        @Assert(approxEqualC(evals, expected_evals, atol:1e-6))
+        @Assert(approxEqualC(evecs, expected_evecs, atol:1e-6))
 
-public func testEigvalsFloat64() {
-    var a = matrix<Float64>(
-        [[1.0, 4.0, 2.0, 4.0],
-         [0.25, 1.0, 0.5, 1.0],
-         [0.5, 2.0, 1.0, 0.5],
-         [0.25, 1.0, 2.0, 1.0]]
-    )
-    var evals = eigvals(a)
-    var expected_evals = vector<Complex64>([
-        Complex64(4.249226, 0.0), Complex64(-0.124613, 1.021513),
-        Complex64(-0.124613, -1.021513), Complex64(0.0, 0.0)
-    ])
-    assertApproxEqualC(evals, expected_evals, atol:1e-6)
-}
+        var (evals2, evecs2) = eig(a, right:false)
+        var expected_evecs2 = matrix<Complex64>([
+            [Complex64(0.816497, 0.0), Complex64(0.816497, 0.0)],
+            [Complex64(0.0, -0.577350), Complex64(0.0, 0.577350)]
+        ])
+        @Assert(approxEqualC(evals2, expected_evals, atol:1e-6))
+        @Assert(approxEqualC(evecs2, expected_evecs2, atol:1e-6))
+    }
 
-public func testEigFloat32() {
-    var a = matrix<Float32>(
-        [[0.0, -1.0], [2.0, 0.0]]
-    )
-    var (evals, evecs) = eig(a)
-    var expected_evals = vector<Complex32>([
-        Complex32(0.0, 1.414214), Complex32(0.0, -1.414214)
-    ])
-    var expected_evecs = matrix<Complex32>([
-        [Complex32(0.0, 0.577350), Complex32(0.0, -0.577350)],
-        [Complex32(0.816497, 0.0), Complex32(0.816497, 0.0)]
-    ])
-    assertApproxEqualC(evals, expected_evals, atol:1e-5)
-    assertApproxEqualC(evecs, expected_evecs, atol:1e-5)
+    @TestCase
+    func testEigvalsFloat64(): Unit {
+        var a = matrix<Float64>(
+            [[1.0, 4.0, 2.0, 4.0],
+             [0.25, 1.0, 0.5, 1.0],
+             [0.5, 2.0, 1.0, 0.5],
+             [0.25, 1.0, 2.0, 1.0]]
+        )
+        var evals = eigvals(a)
+        var expected_evals = vector<Complex64>([
+            Complex64(4.249226, 0.0), Complex64(-0.124613, 1.021513),
+            Complex64(-0.124613, -1.021513), Complex64(0.0, 0.0)
+        ])
+        @Assert(approxEqualC(evals, expected_evals, atol:1e-6))
+    }
 
-    var (evals2, evecs2) = eig(a, right:false)
-    var expected_evecs2 = matrix<Complex32>([
-        [Complex32(0.816497, 0.0), Complex32(0.816497, 0.0)],
-        [Complex32(0.0, -0.577350), Complex32(0.0, 0.577350)]
-    ])
-    assertApproxEqualC(evals2, expected_evals, atol:1e-5)
-    assertApproxEqualC(evecs2, expected_evecs2, atol:1e-5)
-}
+    @TestCase
+    func testEigFloat32(): Unit {
+        var a = matrix<Float32>(
+            [[0.0, -1.0], [2.0, 0.0]]
+        )
+        var (evals, evecs) = eig(a)
+        var expected_evals = vector<Complex32>([
+            Complex32(0.0, 1.414214), Complex32(0.0, -1.414214)
+        ])
+        var expected_evecs = matrix<Complex32>([
+            [Complex32(0.0, 0.577350), Complex32(0.0, -0.577350)],
+            [Complex32(0.816497, 0.0), Complex32(0.816497, 0.0)]
+        ])
+        @Assert(approxEqualC(evals, expected_evals, atol:1e-5))
+        @Assert(approxEqualC(evecs, expected_evecs, atol:1e-5))
 
-public func testEigvalsFloat32() {
-    var a = matrix<Float32>(
-        [[1.0, 4.0, 2.0, 4.0],
-         [0.25, 1.0, 0.5, 1.0],
-         [0.5, 2.0, 1.0, 0.5],
-         [0.25, 1.0, 2.0, 1.0]]
-    )
-    var evals = eigvals(a)
-    var expected_evals = vector<Complex32>([
-        Complex32(4.249226, 0.0), Complex32(-0.124613, 1.021513),
-        Complex32(-0.124613, -1.021513), Complex32(0.0, 0.0)
-    ])
-    assertApproxEqualC(evals, expected_evals, atol:1e-5)
-}
+        var (evals2, evecs2) = eig(a, right:false)
+        var expected_evecs2 = matrix<Complex32>([
+            [Complex32(0.816497, 0.0), Complex32(0.816497, 0.0)],
+            [Complex32(0.0, -0.577350), Complex32(0.0, 0.577350)]
+        ])
+        @Assert(approxEqualC(evals2, expected_evals, atol:1e-5))
+        @Assert(approxEqualC(evecs2, expected_evecs2, atol:1e-5))
+    }
 
-public func testEigComplex64() {
-    var a = matrix<Complex64>(
-        [[Complex64(0.0, 0.0), Complex64(-1.0, 1.0)],
-         [Complex64(2.0, 0.0), Complex64(0.0, 0.0)]]
-    )
-    var (evals, evecs) = eig(a)
-    var expected_evals = vector<Complex64>([
-        Complex64(0.643594, 1.553774), Complex64(-0.643594, -1.553774)
-    ])
-    var expected_evecs = matrix<Complex64>([
-        [Complex64(0.246293, 0.594604), Complex64(-0.246293, -0.594604)],
-        [Complex64(0.765367, 0.0), Complex64(0.765367, 0.0)]
-    ])
-    assertApproxEqualC(evals, expected_evals, atol:1e-6)
-    assertApproxEqualC(evecs, expected_evecs, atol:1e-6)
+    @TestCase
+    func testEigvalsFloat32(): Unit {
+        var a = matrix<Float32>(
+            [[1.0, 4.0, 2.0, 4.0],
+             [0.25, 1.0, 0.5, 1.0],
+             [0.5, 2.0, 1.0, 0.5],
+             [0.25, 1.0, 2.0, 1.0]]
+        )
+        var evals = eigvals(a)
+        var expected_evals = vector<Complex32>([
+            Complex32(4.249226, 0.0), Complex32(-0.124613, 1.021513),
+            Complex32(-0.124613, -1.021513), Complex32(0.0, 0.0)
+        ])
+        @Assert(approxEqualC(evals, expected_evals, atol:1e-5))
+    }
 
-    var (evals2, evecs2) = eig(a, right:false)
-    var expected_evecs2 = matrix<Complex64>([
-        [Complex64(0.765367, 0.0), Complex64(0.765367, 0.0)],
-        [Complex64(0.246293, -0.594604), Complex64(-0.246293, 0.594604)]
-    ])
-    assertApproxEqualC(evals2, expected_evals, atol:1e-6)
-    assertApproxEqualC(evecs2, expected_evecs2, atol:1e-6)
-}
+    @TestCase
+    func testEigComplex64(): Unit {
+        var a = matrix<Complex64>(
+            [[Complex64(0.0, 0.0), Complex64(-1.0, 1.0)],
+             [Complex64(2.0, 0.0), Complex64(0.0, 0.0)]]
+        )
+        var (evals, evecs) = eig(a)
+        var expected_evals = vector<Complex64>([
+            Complex64(0.643594, 1.553774), Complex64(-0.643594, -1.553774)
+        ])
+        var expected_evecs = matrix<Complex64>([
+            [Complex64(0.246293, 0.594604), Complex64(-0.246293, -0.594604)],
+            [Complex64(0.765367, 0.0), Complex64(0.765367, 0.0)]
+        ])
+        @Assert(approxEqualC(evals, expected_evals, atol:1e-6))
+        @Assert(approxEqualC(evecs, expected_evecs, atol:1e-6))
 
-public func testEigvalsComplex64() {
-    var a = matrix<Complex64>(
-        [[Complex64(0.0, 0.0), Complex64(-1.0, 1.0)],
-         [Complex64(2.0, 0.0), Complex64(0.0, 0.0)]]
-    )
-    var evals = eigvals(a)
-    var expected_evals = vector<Complex64>([
-        Complex64(0.643594, 1.553774), Complex64(-0.643594, -1.553774)
-    ])
-    assertApproxEqualC(evals, expected_evals, atol:1e-6)
-}
+        var (evals2, evecs2) = eig(a, right:false)
+        var expected_evecs2 = matrix<Complex64>([
+            [Complex64(0.765367, 0.0), Complex64(0.765367, 0.0)],
+            [Complex64(0.246293, -0.594604), Complex64(-0.246293, 0.594604)]
+        ])
+        @Assert(approxEqualC(evals2, expected_evals, atol:1e-6))
+        @Assert(approxEqualC(evecs2, expected_evecs2, atol:1e-6))
+    }
 
-public func testEigComplex32() {
-    var a = matrix<Complex32>(
-        [[Complex32(0.0, 0.0), Complex32(-1.0, 1.0)],
-         [Complex32(2.0, 0.0), Complex32(0.0, 0.0)]]
-    )
-    var (evals, evecs) = eig(a)
-    var expected_evals = vector<Complex32>([
-        Complex32(0.643594, 1.553774), Complex32(-0.643594, -1.553774)
-    ])
-    var expected_evecs = matrix<Complex32>([
-        [Complex32(0.246293, 0.594604), Complex32(-0.246293, -0.594604)],
-        [Complex32(0.765367, 0.0), Complex32(0.765367, 0.0)]
-    ])
-    assertApproxEqualC(evals, expected_evals, atol:1e-5)
-    assertApproxEqualC(evecs, expected_evecs, atol:1e-5)
+    @TestCase
+    func testEigvalsComplex64(): Unit {
+        var a = matrix<Complex64>(
+            [[Complex64(0.0, 0.0), Complex64(-1.0, 1.0)],
+             [Complex64(2.0, 0.0), Complex64(0.0, 0.0)]]
+        )
+        var evals = eigvals(a)
+        var expected_evals = vector<Complex64>([
+            Complex64(0.643594, 1.553774), Complex64(-0.643594, -1.553774)
+        ])
+        @Assert(approxEqualC(evals, expected_evals, atol:1e-6))
+    }
 
-    var (evals2, evecs2) = eig(a, right:false)
-    var expected_evecs2 = matrix<Complex32>([
-        [Complex32(0.765367, 0.0), Complex32(0.765367, 0.0)],
-        [Complex32(0.246293, -0.594604), Complex32(-0.246293, 0.594604)]
-    ])
-    assertApproxEqualC(evals2, expected_evals, atol:1e-5)
-    assertApproxEqualC(evecs2, expected_evecs2, atol:1e-5)
-}
+    @TestCase
+    func testEigComplex32(): Unit {
+        var a = matrix<Complex32>(
+            [[Complex32(0.0, 0.0), Complex32(-1.0, 1.0)],
+             [Complex32(2.0, 0.0), Complex32(0.0, 0.0)]]
+        )
+        var (evals, evecs) = eig(a)
+        var expected_evals = vector<Complex32>([
+            Complex32(0.643594, 1.553774), Complex32(-0.643594, -1.553774)
+        ])
+        var expected_evecs = matrix<Complex32>([
+            [Complex32(0.246293, 0.594604), Complex32(-0.246293, -0.594604)],
+            [Complex32(0.765367, 0.0), Complex32(0.765367, 0.0)]
+        ])
+        @Assert(approxEqualC(evals, expected_evals, atol:1e-5))
+        @Assert(approxEqualC(evecs, expected_evecs, atol:1e-5))
 
-public func testEigvalsComplex32() {
-    var a = matrix<Complex32>(
-        [[Complex32(0.0, 0.0), Complex32(-1.0, 1.0)],
-         [Complex32(2.0, 0.0), Complex32(0.0, 0.0)]]
-    )
-    var evals = eigvals(a)
-    var expected_evals = vector<Complex32>([
-        Complex32(0.643594, 1.553774), Complex32(-0.643594, -1.553774)
-    ])
-    assertApproxEqualC(evals, expected_evals, atol:1e-5)
-}
+        var (evals2, evecs2) = eig(a, right:false)
+        var expected_evecs2 = matrix<Complex32>([
+            [Complex32(0.765367, 0.0), Complex32(0.765367, 0.0)],
+            [Complex32(0.246293, -0.594604), Complex32(-0.246293, 0.594604)]
+        ])
+        @Assert(approxEqualC(evals2, expected_evals, atol:1e-5))
+        @Assert(approxEqualC(evecs2, expected_evecs2, atol:1e-5))
+    }
 
-public func testEig() {
-    print("    - testEig\n")
-    testEigFloat64()
-    testEigvalsFloat64()
-    testEigFloat32()
-    testEigvalsFloat32()
-    testEigComplex64()
-    testEigvalsComplex64()
-    testEigComplex32()
-    testEigvalsComplex32()
+    @TestCase
+    func testEigvalsComplex32(): Unit {
+        var a = matrix<Complex32>(
+            [[Complex32(0.0, 0.0), Complex32(-1.0, 1.0)],
+             [Complex32(2.0, 0.0), Complex32(0.0, 0.0)]]
+        )
+        var evals = eigvals(a)
+        var expected_evals = vector<Complex32>([
+            Complex32(0.643594, 1.553774), Complex32(-0.643594, -1.553774)
+        ])
+        @Assert(approxEqualC(evals, expected_evals, atol:1e-5))
+    }
+
+    @TestCase
+    func testLapackDstemr(): Unit {
+        testDstemr()
+    }
+
+    @TestCase
+    func testEighTridiagonal(): Unit {
+        var d = vector<Float64>(
+            [3.0, 3.0, 3.0, 3.0]
+        )
+        var e = vector<Float64>(
+            [-1.0, -1.0, -1.0, -1.0]
+        )
+        var (w, z) = eigh_tridiagonal(d, e)
+        var expected_w = vector<Float64>(
+            [1.381966, 2.381966, 3.618034, 4.618034]
+        )
+        var expected_z = matrix<Float64>(
+            [[0.371748,  0.601501,  0.601501,  0.371748],
+             [0.601501,  0.371748, -0.371748, -0.601501],
+             [0.601501, -0.371748, -0.371748,  0.601501],
+             [0.371748, -0.601501,  0.601501, -0.371748]]
+        )
+        @Assert(approxEqual(w, expected_w, atol:1e-6))
+        @Assert(approxEqual(z, expected_z, atol:1e-6))
+    }
+
+    @TestCase
+    func testEigvalshTridiagonal(): Unit {
+        var d = vector<Float64>(
+            [3.0, 3.0, 3.0, 3.0]
+        )
+        var e = vector<Float64>(
+            [-1.0, -1.0, -1.0, -1.0]
+        )
+        var (w, z) = eigh_tridiagonal(d, e)
+        var expected_w = vector<Float64>(
+            [1.381966, 2.381966, 3.618034, 4.618034]
+        )
+        @Assert(approxEqual(w, expected_w, atol:1e-6))
+    }
+
+    @TestCase
+    func testLapackDsbevx(): Unit {
+        testDsbevx()
+    }
+
+    @TestCase
+    func testLapackDsyevr(): Unit {
+        testDsyevr()
+    }
+
+    @TestCase
+    func testEigvalsh(): Unit {
+        var a = matrix<Float64>(
+            [[6.0, 3.0, 1.0, 5.0],
+             [3.0, 0.0, 5.0, 1.0],
+             [1.0, 5.0, 6.0, 2.0],
+             [5.0, 1.0, 2.0, 2.0]]
+        )
+        var (w, z) = eigvalsh(a)
+        var expected_w = vector<Float64>(
+            [-3.74637491, -0.76263923, 6.08502336, 12.42399079]
+        )
+        @Assert(approxEqual(w, expected_w, atol:1e-6))
+    }
+
+    @TestCase
+    func testEigh(): Unit {
+        var a = matrix<Float64>(
+            [[34.0, -4.0, -10.0,  -7.0,   2.0],
+             [-4.0,  7.0,   2.0,  12.0,   0.0],
+             [-10.0, 2.0,  44.0,   2.0, -19.0],
+             [-7.0, 12.0,   2.0,  79.0, -34.0],
+             [2.0,   0.0, -19.0, -34.0,  29.0]]
+        )
+        var (w, z) = eigh(a)
+        var expected_w = vector<Float64>(
+            [0.000001, 9.119382, 31.587600, 51.433367, 100.859651]
+        )
+        var expected_z = matrix<Float64>(
+            [[-0.042499, -0.243066,  0.892827, -0.349513,  0.140762],
+             [ 0.662479, -0.721978, -0.158056, -0.029858, -0.118300],
+             [-0.281040, -0.315582,  0.263317,  0.840945, -0.211894],
+             [-0.353773, -0.155937, -0.070130, -0.367218, -0.843067],
+             [-0.595967, -0.543836, -0.321907, -0.186846,  0.458836]]
+        )
+        @Assert(approxEqual(w, expected_w, atol:1e-6))
+        @Assert(approxEqual(z, expected_z, atol:1e-6))
+    }
+
+    @TestCase
+    func testLapackDsbevd(): Unit {
+        testDsbevd()
+    }
+
+    @TestCase
+    func testEigBanded(): Unit {
+        var ab = matrix<Float64>(
+            [[1.0, 2.0, 3.0, 4.0],
+             [5.0, 5.0, 5.0, 0.0],
+             [2.0, 2.0, 0.0, 0.0],
+             [0.0, 0.0, 0.0, 0.0]]
+        )
+        var (w, z) = eig_banded(ab)
+        var expected_w = vector<Float64>(
+            [-4.262005, -2.229872, 3.952223, 12.539654]
+        )
+        var expected_z = matrix<Float64>(
+            [[ 0.545851, -0.490263,  -0.589435, 0.338015],
+             [-0.734039,  0.048276,  -0.411239, 0.538274],
+             [ 0.398961,  0.671053,   0.158026, 0.604604],
+             [-0.063753, -0.554075,   0.677109, 0.480063]]
+        )
+        @Assert(approxEqual(w, expected_w, atol:1e-6))
+        @Assert(approxEqual(z, expected_z, atol:1e-6))
+    }
+
+    @TestCase
+    func testEigvalsBanded(): Unit {
+        var ab = matrix<Float64>(
+            [[1.0, 2.0, 3.0, 4.0],
+             [5.0, 5.0, 5.0, 0.0],
+             [2.0, 2.0, 0.0, 0.0],
+             [0.0, 0.0, 0.0, 0.0]]
+        )
+        var (w, z) = eigvals_banded(ab)
+        var expected_w = vector<Float64>(
+            [-4.262005, -2.229872, 3.952223, 12.539654]
+        )
+        @Assert(approxEqual(w, expected_w, atol:1e-6))
+    }
 }

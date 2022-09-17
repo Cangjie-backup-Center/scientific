@@ -43,7 +43,13 @@ public func tPDF(x: Float64, df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1
 
 public func tCDF(x: Float64, df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
-    return unsafe { stdtr(Int32(df), y) }
+    // It seems stdtr behaves strangely on negative y. We use
+    // values on positive y instead.
+    if (y < 0.0) {
+        return unsafe { 1.0 - stdtr(Int32(df), -y) }
+    } else {
+        return unsafe { stdtr(Int32(df), y) }
+    }
 }
 
 /*
@@ -51,7 +57,7 @@ public func tCDF(x: Float64, df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1
  */
 public func tMean(df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     if (df < 2 || scale == 0.0) {
-        return Inf64    //return infinite
+        return Inf64    // return infinite
     }
 
     return loc
@@ -62,7 +68,7 @@ public func tMean(df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float6
  */
 public func tVar(df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     if (df <= 2 || scale == 0.0) {
-        return Inf64    //return infinite
+        return Inf64    // return infinite
     }
 
     let d = Float64(df)
@@ -77,9 +83,13 @@ public class TestT {
         @Assert(approxEqual(tPDF(1.0, 2, loc: 1.0, scale: 2.0),    0.1767766952966369,  atol:1e-10))
         @Assert(approxEqual(tCDF(1.0, 2, loc: 1.0, scale: 2.0),    0.5,                 atol:1e-10))
         @Assert(approxEqual(tCDF(1.5, 2, loc: 1.0, scale: 2.0),    0.5870388279778489,  atol:1e-10))
-        // TODO: this result appears wrong
-        // print("tCDF(-2.236068, 5) = ${tCDF(-2.236068, 5)}\n")
-        @Assert(approxEqual(tMean(4, loc: 3.0, scale: 2.0),        3.0,                 atol:1e-10))
-        @Assert(approxEqual(tVar(4, loc: 3.0, scale: 2.0),         8.0,                 atol:1e-10))
+
+        @Assert(approxEqual(tCDF(-2.236068, 5), 0.037793408))
+        @Assert(approxEqual(tCDF(2.236068, 5),  0.962206591))
+        @Assert(approxEqual(tCDF(-2.48869, 3),  0.044293270))
+        @Assert(approxEqual(tCDF(2.48869, 3),   0.955706729))
+
+        @Assert(approxEqual(tMean(4, loc: 3.0, scale: 2.0), 3.0, atol:1e-10))
+        @Assert(approxEqual(tVar(4, loc: 3.0, scale: 2.0),  8.0, atol:1e-10))
     }
 }

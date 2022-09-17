@@ -1,6 +1,8 @@
 Pie Chart
 =========
 
+Draw a pie chart.
+
 Examples
 --------
 
@@ -106,3 +108,43 @@ Result:
 .. image:: ../../../tests/imgs/pie/pie_6.png
     :align: center
     :width: 360
+
+Methods
+-------
+
+============================== ===============================
+Method                         Description
+============================== ===============================
+pie  *4 methods*               Draw pie chart
+============================== ===============================
+
+Description
+-----------
+
+.. function:: pie(x)
+
+    :param x: Vector<Float64>
+
+    Plot a pie chart
+
+.. function:: pie(x, explode)
+    
+    :param x: Vector<Float64>
+    :param explode: Vector<Float64>
+
+    Plot a pie chart with explode effect.
+
+.. function:: pie(x, labels)
+
+    :param x: Vector<Float64>
+    :param labels: Array<String>
+
+    Plot a pie chart with the given labels.
+
+.. function:: pie(x, explode, labels)
+
+    :param x: Vector<Float64>
+    :param explode: Vector<Float64>
+    :param labels: Array<String>
+
+    Plot a pie chart with explode effect for given data and labels. 

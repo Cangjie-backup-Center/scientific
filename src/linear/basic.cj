@@ -63,61 +63,65 @@ public func ishermitian(a: Matrix<Complex64>, atol!:Float64 = 0.0): Bool {
     return true
 }
 
-public func testProcrustes() {
-    print("    - testProcrustes\n")
-    var a = matrix<Float64>(
-        [[ 2.0, 0.0, 1.0],
-         [-2.0, 0.0, 0.0]]
-    )
-    var b = matrix<Float64>(
-        [[1.0, 0.0,  2.0],
-         [0.0, 0.0, -2.0]]
-    )
-    var (R, sca) = orthogonalProcrustes(a, b)
-    var expected_R = matrix<Float64>(
-        [[0.0, 0.0, 1.0],
-         [0.0, 1.0, 0.0],
-         [1.0, 0.0, 0.0]]
-    )
-    var expected_sca: Float64 = 9.0
-    assertApproxEqual(R, expected_R, atol:1e-6)
-    assertEqual(sca, expected_sca)
-}
+@Test
+public class TestLinearBasic {
+    @TestCase
+    func testProcrustes(): Unit {
+        var a = matrix<Float64>(
+            [[ 2.0, 0.0, 1.0],
+             [-2.0, 0.0, 0.0]]
+        )
+        var b = matrix<Float64>(
+            [[1.0, 0.0,  2.0],
+             [0.0, 0.0, -2.0]]
+        )
+        var (R, sca) = orthogonalProcrustes(a, b)
+        var expected_R = matrix<Float64>(
+            [[0.0, 0.0, 1.0],
+             [0.0, 1.0, 0.0],
+             [1.0, 0.0, 0.0]]
+        )
+        var expected_sca: Float64 = 9.0
+        @Assert(approxEqual(R, expected_R, atol:1e-6))
+        @Assert(sca == expected_sca)
+    }
 
-public func testBandwidth() {
-    print("    - testBandwidth\n")
-    var a = matrix<Float64>(
-        [[3.0, 0.0, 0.0, 0.0, 0.0],
-         [0.0, 4.0, 0.0, 0.0, 0.0],
-         [0.0, 0.0, 5.0, 1.0, 0.0],
-         [8.0, 0.0, 0.0, 6.0, 2.0],
-         [0.0, 9.0, 0.0, 0.0, 7.0]]
-    )
-    var (lb, ub) = bandwidth(a)
-    assertEqual(lb, 3)
-    assertEqual(ub, 1)
-}
+    @TestCase
+    func testBandwidth(): Unit {
+        var a = matrix<Float64>(
+            [[3.0, 0.0, 0.0, 0.0, 0.0],
+             [0.0, 4.0, 0.0, 0.0, 0.0],
+             [0.0, 0.0, 5.0, 1.0, 0.0],
+             [8.0, 0.0, 0.0, 6.0, 2.0],
+             [0.0, 9.0, 0.0, 0.0, 7.0]]
+        )
+        var (lb, ub) = bandwidth(a)
+        @Assert(lb == 3)
+        @Assert(ub == 1)
+    }
 
-public func testSymmetric() {
-    print("    - testSymmetric\n")
-    var a = matrix<Float64>(
-        [[0.0, 0.0, 1.0],
-         [0.0, 1.0, 0.0],
-         [1.0, 0.0, 0.0]]
-    )
-    assertTrue(issymmetric(a))
-}
+    @TestCase
+    func testSymmetric(): Unit {
+        var a = matrix<Float64>(
+            [[0.0, 0.0, 1.0],
+             [0.0, 1.0, 0.0],
+             [1.0, 0.0, 0.0]]
+        )
+        @Assert(issymmetric(a))
+    }
 
-public func testHermitian() {
-    print("    - testHermitian\n")
-    var A = matrix<Complex64>(
-        [[Complex64(1.0, 0.0), Complex64(2.0, 3.0)],
-         [Complex64(2.0, -3.0), Complex64(4.0, 0.0)]]
-    )
-    assertTrue(ishermitian(A))
-    var B = matrix<Complex64>(
-        [[Complex64(1.0, 1.0), Complex64(0.0, 3.0)],
-         [Complex64(0.0, 3.0), Complex64(2.0, 0.0)]]
-    )
-    assertFalse(ishermitian(B))
+    @TestCase
+    func testHermitian(): Unit {
+        var A = matrix<Complex64>(
+            [[Complex64(1.0, 0.0), Complex64(2.0, 3.0)],
+             [Complex64(2.0, -3.0), Complex64(4.0, 0.0)]]
+        )
+        @Assert(ishermitian(A))
+
+        var B = matrix<Complex64>(
+            [[Complex64(1.0, 1.0), Complex64(0.0, 3.0)],
+             [Complex64(0.0, 3.0), Complex64(2.0, 0.0)]]
+        )
+        @Assert(!ishermitian(B))
+    }
 }

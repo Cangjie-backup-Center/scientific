@@ -137,7 +137,6 @@ public func qrMultiply(a: Matrix<Float64>, c: Matrix<Float64>): (Matrix<Float64>
 
 // Given a and b, return (c, s) for the Givens rotation
 public func givens(a: Float64, b: Float64): (Float64, Float64) {
-
     if (b == 0.0) {
         return (1.0, 0.0)
     } else {
@@ -153,7 +152,6 @@ public func givens(a: Float64, b: Float64): (Float64, Float64) {
             return (c, s)
         }
     }
-
 }
 
 public func givensrotation(q1: Matrix<Float64>,r1: Matrix<Float64>,h: Int64, l: Int64): (Matrix<Float64>, Matrix<Float64>) {
@@ -161,14 +159,14 @@ public func givensrotation(q1: Matrix<Float64>,r1: Matrix<Float64>,h: Int64, l: 
     let m1 = q1.getRows()
     let (c, s) = givens(r1[h-1,l], r1[h,l])
 
-    for(j in 0..m1){
+    for (j in 0..m1){
         let tau1 = q1[j,l]
         let tau2 = q1[j,h]
         q1[j,l] = c*tau1 - s*tau2
         q1[j,h] = s*tau1 + c*tau2
     }
 
-    for(j in 0..n){
+    for (j in 0..n){
         let tau1 = r1[l,j]
         let tau2 = r1[h,j]
         r1[l,j] = c*tau1 - s*tau2
@@ -278,6 +276,7 @@ public func qrDelete(q: Matrix<Float64>, r: Matrix<Float64>, k: Int64, p: Int64,
             }
         }
 
+<<<<<<< HEAD
         print(qn)
         r2 = r.copy()
         let (qnnew, q2new, r2new) = givensrotation_qn(qn, q2, r2, qn.getRows()-1, 0)
@@ -292,6 +291,70 @@ public func qrDelete(q: Matrix<Float64>, r: Matrix<Float64>, k: Int64, p: Int64,
 // public func qrInsert(q: Matrix<Float64>, r: Matrix<Float64>, u: Matrix<Float64>, k: Int64, alter: String): (Matrix<Float64>, Matrix<Float64>) {
     
 // }
+=======
+    let m = r2.getRows()
+    let n = r2.getCols()
+    for (j in 0..n) {
+        for (f in m..0:-1) {
+            let i = f-1
+            if (i > j && r2[i,j] != 0.000000){
+                var (q2new, r2new) = givensrotation(q2, r2, i, j)
+                q2 = q2new                
+                r2 = r2new
+           }
+        }
+    }
+    return (q2, r2)
+}
+
+func testDormqr(): Unit {
+    var a = matrix<Float64>(
+        [[1.0, 0.0, 0.0],
+            [1.0, 1.0, 1.0],
+            [0.0, 0.0, 1.0]]
+    )
+
+    let m = a.getRows()
+    let n = a.getCols() 
+    let lda: Int64 = m
+    var tau = zeros<Float64>(n)
+    var cinfo = unsafe { LAPACKE_dgeqrf(LAPACK_COL_MAJOR, IntNative(m), IntNative(n),
+                        a.ptr, IntNative(lda), tau.ptr) }
+
+    let side: Char = 'l'
+    let trans: Char = 'n'
+    let cside: UInt32 = UInt32(side)
+    let ctrans: UInt32 = UInt32(trans)
+
+    let k: Int64 = m
+    let ldc: Int64 = m
+    var c = matrix<Float64>(
+        [[1.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+            [0.0, 0.0, 1.0]]
+    )
+
+    var info = unsafe { LAPACKE_dormqr(LAPACK_COL_MAJOR, UInt8(cside), UInt8(ctrans),
+                        IntNative(m), IntNative(n), IntNative(k), a.ptr, IntNative(lda),
+                        tau.ptr, c.ptr, IntNative(ldc)) }
+
+    // change the lower to zero to show R
+    for (i in 0..m) {
+        for (j in 0..n) {
+            if (i > j) {
+                a[i,j] = 0.0
+            }
+        }
+    }
+    var expected_factor = matrix<Float64>(
+        [[-1.414214, -0.707107, -0.707107],
+            [0.000000, 0.707107, 0.707107],
+            [0.000000, 0.000000, 1.000000]]
+    )
+    @Assert(approxEqual(a, expected_factor, atol:1e-6))
+}
+
+>>>>>>> b8f4dc7c35f98cb151f955815e2863b6e6320f78
 
 @Test
 public class TestQR {
@@ -316,53 +379,10 @@ public class TestQR {
         @Assert(approxEqual(a, expected_factor, atol:1e-6))
     }
 
-    // @TestCase
-    // func testDormqr(): Unit {
-    //     var a = matrix<Float64>(
-    //         [[1.0, 0.0, 0.0],
-    //          [1.0, 1.0, 1.0],
-    //          [0.0, 0.0, 1.0]]
-    //     )
-
-    //     let m = a.getRows()
-    //     let n = a.getCols() 
-    //     let lda: Int64 = m
-    //     var tau = zeros<Float64>(n)
-    //     var cinfo = unsafe { LAPACKE_dgeqrf(LAPACK_COL_MAJOR, IntNative(m), IntNative(n),
-    //                         a.ptr, IntNative(lda), tau.ptr) }
-
-    //     let side: Char = 'l'
-    //     let trans: Char = 'n'
-    //     let cside: UInt32 = UInt32(side)
-    //     let ctrans: UInt32 = UInt32(trans)
-
-    //     let k: Int64 = m
-    //     let ldc: Int64 = m
-    //     var c = matrix<Float64>(
-    //         [[1.0, 0.0, 0.0],
-    //          [0.0, 1.0, 0.0],
-    //          [0.0, 0.0, 1.0]]
-    //     )
-
-    //     var info = unsafe { LAPACKE_dormqr(LAPACK_COL_MAJOR, UInt8(cside), UInt8(ctrans),
-    //                         IntNative(m), IntNative(n), IntNative(k), a.ptr, IntNative(lda),
-    //                         tau.ptr, c.ptr, IntNative(ldc)) }
-
-    //     // change the lower to zero to show R
-    //     for (i in 0..m) {
-    //         for (j in 0..n) {
-    //             if (i > j) {
-    //                 a[i,j] = 0.0
-    //             }
-    //         }
-    //     }
-    //     var expected_factor = matrix<Float64>(
-    //         [[-1.414214, -0.707107, -0.707107],
-    //          [0.000000, 0.707107, 0.707107],
-    //          [0.000000, 0.000000, 1.000000]]
-    //     )
-    //     @Assert(approxEqual(a, expected_factor, atol:1e-6))
-    // }
+    @TestCase
+    func testLapackDormqr(): Unit {
+        testDormqr()
+    }
 
     @TestCase
     func testQr1(): Unit {
@@ -507,6 +527,7 @@ public class TestQR {
         @Assert(approxEqual(q1, expected_q, atol:1e-6))
         @Assert(approxEqual(r1, expected_r, atol:1e-6))
     }
+<<<<<<< HEAD
     @TestCase
     func testQrDelete3(): Unit {
         var a = matrix<Float64>(
@@ -517,4 +538,6 @@ public class TestQR {
         let (q, r) = qr(a)
         let (q1, r1) = qrDelete(q, r, 0, 1,"row")
     }
+=======
+>>>>>>> b8f4dc7c35f98cb151f955815e2863b6e6320f78
 }

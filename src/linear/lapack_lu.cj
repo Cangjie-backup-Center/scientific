@@ -128,8 +128,34 @@ public func inv(a: Matrix<Float64>) {
     return repA
 }
 
-public func testDgetrf() {
-    print("    - testDgetrf\n")
+public func det(a: Matrix<Float64>) {
+    if (!a.isSquare()) {
+        throw IllegalArgumentException("det: input must be square matrix")
+    }
+
+    let (b, ipiv) = luFactor(a)
+    let sz = a.getRows()
+
+    // Obtain number of swaps
+    var arr = vector<Int64>(sz, {i => i + 1})
+    var swap: Int64 = 0
+    for (i in 0..sz) {
+        if (i != Int64(ipiv[i]) - 1) {
+            swap += 1
+        }
+    }
+
+    var res: Float64 = 1.0
+    for (i in 0..sz) {
+        res *= b[i,i]        
+    }
+    if (swap % 2 == 1) {
+        res *= -1.0
+    }
+    return res
+}
+
+func testDgetrf() {
     let LAPACK_COL_MAJOR: Int64 = 102
     var a = matrix<Float64>(
         [[2.0, 5.0, 8.0, 7.0],
@@ -184,8 +210,7 @@ public func testDgetrf() {
     assertApproxEqual(plu, expected_plu, atol:1e-6)
 }
 
-public func testDgetrs() {
-    print("    - testDgetrs\n")
+func testDgetrs() {
     let LAPACK_COL_MAJOR: Int64 = 102
     var a = matrix<Float64>(
         [[2.0, 5.0, 8.0, 7.0],
@@ -211,8 +236,7 @@ public func testDgetrs() {
     assertApproxEqual(b, expected_x, atol:1e-6)
 }
 
-public func testDgetri() {
-    print("    - testDgetri\n")
+func testDgetri(): Unit {
     let LAPACK_COL_MAJOR: Int64 = 102
     var a = matrix<Float64>(
         [[1.80,  2.88, 2.05, -0.89],
@@ -239,78 +263,127 @@ public func testDgetri() {
     assertApproxEqual(a, expected_inva, atol:1e-6)
 }
 
-public func testLu() {
-    print("    - testLu\n")
-    var a = matrix<Float64>(
-        [[4.0, 2.0, 1.0, 5.0],
-         [8.0, 7.0, 2.0, 10.0],
-         [4.0, 8.0, 3.0, 6.0],
-         [6.0, 8.0, 4.0, 9.0]]
-    )
-    var (p, l, u) = unsafe { lu(a) }
-    var plu = p * l * u
-    var expected_plu = matrix<Float64>(
-        [[4.0, 2.0, 1.0, 5.0],
-         [8.0, 7.0, 2.0, 10.0],
-         [4.0, 8.0, 3.0, 6.0],
-         [6.0, 8.0, 4.0, 9.0]]
-    )
-    assertApproxEqual(plu, expected_plu, atol:1e-6)
-}
+@Test
+public class TestLU {
+    @TestCase
+    func testLapackDgetrf(): Unit {
+        testDgetrf()
+    }
 
-public func testLuFactor() {
-    var a = matrix<Float64>(
-        [[2.0, 5.0, 8.0, 7.0],
-         [5.0, 2.0, 2.0, 8.0],
-         [7.0, 5.0, 6.0, 6.0],
-         [5.0, 4.0, 4.0, 8.0]]
-    )
-    var (l_u, piv) = luFactor(a)
-    var expected_lu = matrix<Float64>(
-        [[7.000000, 5.000000, 6.000000, 6.000000],
-         [0.285714, 3.571429, 6.285714, 5.285714],
-         [0.714286, 0.120000, -1.040000, 3.080000],
-         [0.714286, -0.440000, -0.461538, 7.461538]]
-    )
-    var expected_piv = vector<Int32>(
-        [3, 3, 4, 4]
-    )
-    assertApproxEqual(l_u, expected_lu, atol:1e-6)
-    assertEqual(piv, expected_piv)
-}
+    @TestCase
+    func testLapackDgetrs(): Unit {
+        testDgetrs()
+    }
 
-public func testLuSolve() {
-    print("    - testLuSolve\n")
-    var a = matrix<Float64>(
-        [[2.0, 5.0, 8.0, 7.0],
-         [5.0, 2.0, 2.0, 8.0],
-         [7.0, 5.0, 6.0, 6.0],
-         [5.0, 4.0, 4.0, 8.0]]
-    )
-    var b = vector<Float64>(
-        [1.0, 1.0, 1.0, 1.0]
-    )
-    var (l_u, piv) = luFactor(a)
-    var x = luSolve(l_u, piv, b)
-    var ax = a * x
-    assertApproxEqual(ax, b, atol:1e-6)
-}
+    @TestCase
+    func testLapackDgetri(): Unit {
+        testDgetri()
+    }
 
-public func testInv() {
-    print("    - testInv\n")
-    var a = matrix<Float64>(
-        [[1.80,  2.88, 2.05, -0.89],
-         [5.25, -2.95, -0.95, -3.80],
-         [1.58, -2.69, -2.90, -1.04],
-         [-1.11, -0.66, -0.59, 0.80]]
-    )
-    var inva = inv(a)
-    var result = a * inva
-    var expected_result = matrix<Float64>(
-        [[1.0, 0.0, 0.0, 0.0],
-         [0.0, 1.0, 0.0, 0.0],
-         [0.0, 0.0, 1.0, 0.0],
-         [0.0, 0.0, 0.0, 1.0]]
-    )
-    assertApproxEqual(result, expected_result, atol:1e-6)
+    @TestCase
+    func testLu(): Unit {
+        var a = matrix<Float64>(
+            [[4.0, 2.0, 1.0, 5.0],
+             [8.0, 7.0, 2.0, 10.0],
+             [4.0, 8.0, 3.0, 6.0],
+             [6.0, 8.0, 4.0, 9.0]]
+        )
+        var (p, l, u) = lu(a)
+        var plu = p * l * u
+        var expected_plu = matrix<Float64>(
+            [[4.0, 2.0, 1.0, 5.0],
+             [8.0, 7.0, 2.0, 10.0],
+             [4.0, 8.0, 3.0, 6.0],
+             [6.0, 8.0, 4.0, 9.0]]
+        )
+        @Assert(approxEqual(plu, expected_plu, atol:1e-6))
+    }
+
+    @TestCase
+    func testLuFactor(): Unit {
+        var a = matrix<Float64>(
+            [[2.0, 5.0, 8.0, 7.0],
+             [5.0, 2.0, 2.0, 8.0],
+             [7.0, 5.0, 6.0, 6.0],
+             [5.0, 4.0, 4.0, 8.0]]
+        )
+        var (l_u, piv) = luFactor(a)
+        var expected_lu = matrix<Float64>(
+            [[7.000000, 5.000000, 6.000000, 6.000000],
+             [0.285714, 3.571429, 6.285714, 5.285714],
+             [0.714286, 0.120000, -1.040000, 3.080000],
+             [0.714286, -0.440000, -0.461538, 7.461538]]
+        )
+        var expected_piv = vector<Int32>(
+            [3, 3, 4, 4]
+        )
+        @Assert(approxEqual(l_u, expected_lu, atol:1e-6))
+        @Assert(piv == expected_piv)
+    }
+
+    @TestCase
+    func testLuSolve(): Unit {
+        var a = matrix<Float64>(
+            [[2.0, 5.0, 8.0, 7.0],
+             [5.0, 2.0, 2.0, 8.0],
+             [7.0, 5.0, 6.0, 6.0],
+             [5.0, 4.0, 4.0, 8.0]]
+        )
+        var b = vector<Float64>(
+            [1.0, 1.0, 1.0, 1.0]
+        )
+        var (l_u, piv) = luFactor(a)
+        var x = luSolve(l_u, piv, b)
+        var ax = a * x
+        @Assert(approxEqual(ax, b, atol:1e-6))
+    }
+
+    @TestCase
+    func testInv(): Unit {
+        var a = matrix<Float64>(
+            [[1.80,  2.88, 2.05, -0.89],
+             [5.25, -2.95, -0.95, -3.80],
+             [1.58, -2.69, -2.90, -1.04],
+             [-1.11, -0.66, -0.59, 0.80]]
+        )
+        var inva = inv(a)
+        var result = a * inva
+        var expected_result = matrix<Float64>(
+            [[1.0, 0.0, 0.0, 0.0],
+             [0.0, 1.0, 0.0, 0.0],
+             [0.0, 0.0, 1.0, 0.0],
+             [0.0, 0.0, 0.0, 1.0]]
+        )
+        @Assert(approxEqual(result, expected_result, atol:1e-6))
+    }
+
+    @TestCase
+    func testDet(): Unit {
+        var a = matrix<Float64>([
+            [1.0, 2.0, 3.0],
+            [4.0, 5.0, 6.0],
+            [7.0, 8.0, 9.0]
+        ])
+        @Assert(approxEqual(det(a), 0.0, atol:1e-6))
+    }
+
+    @TestCase
+    func testDet2(): Unit {
+        var a = matrix<Float64>([
+            [0.0, 2.0, 3.0],
+            [4.0, 5.0, 6.0],
+            [7.0, 8.0, 9.0]
+        ])
+        @Assert(approxEqual(det(a), 3.0, atol:1e-6))
+    }
+
+    @TestCase
+    func testDet3(): Unit {
+        var a = matrix<Float64>([
+            [1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0],
+            [0.0, 1.0, 0.0]
+        ])
+        @Assert(approxEqual(det(a), -1.0, atol:1e-6))
+    }
 }

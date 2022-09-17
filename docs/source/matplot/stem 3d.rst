@@ -1,6 +1,58 @@
 Stem Plot 3D
 ============
 
+Draw 3-dimensional stem plots.
+
+Methods
+-------
+
+===========================  ================================
+Function                     Description
+===========================  ================================
+stem3() *4 functions*        Plot 3D stem plot.
+===========================  ================================
+
+Description
+-----------
+
+.. function:: stem3(x, y, z, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param z: Vector<Float64>
+    :param line_spec: String
+    :return: Line
+
+    Draw 3D stem plot with given data.
+
+.. function:: stem3(z, line_spec!)
+
+    :param z: Vector<Float64>
+    :param line_spec: String
+    :return: Line
+
+    Draw 3D stem plot with :math:`z` value only.
+
+.. function:: stem3(z, line_spec!)
+
+    :param z: Matrix<Float64>
+    :param line_spec: String
+    :return: Line
+
+    Draw 3D stem plot with :math:`z` values from a matrix.
+
+.. function:: stem3(axes, x, y, z, line_spec!)
+
+    :param axes: AxesType
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param z: Vector<Float64>
+    :param line_spec: String
+    :return: Line
+
+    Draw 3D stem plot on the given axes.
+
+
 Examples
 --------
 

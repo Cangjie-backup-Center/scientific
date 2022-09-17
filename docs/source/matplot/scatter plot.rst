@@ -148,10 +148,7 @@ Methods
 =========================== =========================================================
 Method                      Description
 =========================== =========================================================
-scatter(x, y)               Plot a scatter line with y versus x
-scatter(x, y, sz)           Plot a scatter line with y versus x with size
-scatter(x, y, sz, color)    Plot a scatter line with y versus x with size and color
-scatter(axes, x, y)         Plot a scatter line with y versus x in the given axes
+scatter *6 methods*         Draw a scatter plot
 =========================== =========================================================
 
 
@@ -164,7 +161,7 @@ Description
     :param y: Vector<Float64>
     :return: Line
 
-    Plot a scatter line with y versus x.
+    Draw a scatter plot with :math:`y` versus :math:`x`.
 
 .. function:: scatter(x, y, sz)
 
@@ -173,7 +170,7 @@ Description
     :param sz: Vector<Float64>
     :return: Line
 
-    Plot a scatter line with y versus x with size of every single point.
+    Draw a scatter plot with :math:`y` versus :math:`x` with size of every single point.
 
 .. function:: scatter(x, y, sz, color)
 
@@ -183,7 +180,7 @@ Description
     :param color: Vector<Float64>
     :return: Line
 
-    Plot a scatter line with y versus x with size and color of every single point.
+    Draw a scatter plot with :math:`y` versus :math:`x` with size and color of every single point.
 
 .. function:: scatter(x, y, sz)
 
@@ -192,7 +189,7 @@ Description
     :param sz: Float64
     :return: Line
 
-    Plot a scatter line with y versus x with size of all points.
+    Draw a scatter plot with :math:`y` versus :math:`x` with size of all points.
 
 .. function:: scatter(x, y, sz, color)
 
@@ -202,13 +199,13 @@ Description
     :param color: Vector<Float64>
     :return: Line
 
-    Plot a scatter line with y versus x with size of all points and color of very single point.
+    Draw a scatter plot with :math:`y` versus :math:`x` with size of all points and color of every point.
 
-.. function:: scatter(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>)
+.. function:: scatter(axes, x, y)
 
     :param axes: AxesType
     :param x: Vector<Float64>
     :param y: Vector<Float64>
     :return: Line
 
-    Plot a scatter line with y versus x in the given axes.
+    Draw a scatter plot with :math:`y` versus :math:`x` in the given axes.

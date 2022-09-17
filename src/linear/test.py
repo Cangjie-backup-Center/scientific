@@ -3,14 +3,14 @@ from numpy import dtype
 import scipy
 from numpy import transpose
 from scipy import matmul
-from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm,eigh,eig_banded,eigh_tridiagonal,cholesky_banded,cho_solve_banded
+from scipy.linalg import expm,bandwidth,norm,solve,cosm,sinm,tanm,eigh,eig_banded,eigh_tridiagonal,cholesky_banded,cho_solve_banded,signm,convolution_matrix
 from numpy.lib.scimath import sqrt as csqrt
 from itertools import product
 from numpy import asarray, Inf, dot, floor, eye, diag, exp, \
      product, logical_not, ravel, transpose, conjugate, \
      cast, log, ogrid, imag, real, absolute, amax, sign, \
      isfinite, sqrt, identity, single, ceil, log2
-
+import math
 
 def expmm(A, q=False):
     
@@ -120,23 +120,133 @@ def _pade13(A):
     print("v=",V)
     return U,V
 
-# a = np.array([[1.0,2.0],[-1.0,3.0]])
-#a = np.array([[0.0,1.0,0.0],[0.0,0.0,2.0],[0.0,0.0,-1.0]])
-# print(1j*a)
+def dft(n, scale=None):
+    temp = -2j * np.pi * np.arange(n) / n
+    print("temp=",temp)
+    # omegas2 = np.exp(-2j * np.pi * np.arange(n) / n)
+    # print("omegas2=",omegas2)
+    omegas = np.exp(-2j * np.pi * np.arange(n) / n).reshape(-1, 1)
+    print("omegas=",omegas)
+    m = omegas ** np.arange(n)
+    # print("m=",m)
 
 
-# a22 = np.array([[1+0j,0+2j,0+3j],[0+4j,5+0j,0+6j],[0+7j,0+8j,0+0j]])
-#b = np.array([0+6j,0+15j,0+15j])
-#x = solve(a22,b)
-#print("x",x)    
-#print(expm(1j*a))
-#print(cosm(a))
-#print(sinm(a))
-#print(sinm(1j*a))
-# print(tanm(a22))
-# print(expmm(a))
-Ab = np.array([[0, 0, 1j, 2, 3j], [0, -1, -2, 3, 4], [9, 8, 7, 6, 9]])
-c = cholesky_banded(Ab)
-x = cho_solve_banded((c, False), np.ones(5))
-#print(c)
-print(x)
+
+    # tt =  -0.5-0.866025404j
+    # print("tt1=",tt ** 1)
+    # print("tt2=",tt ** 2)
+    # print("tt3=",tt ** 3)
+    # print("tt4=",tt ** 4)
+    # print("tt5=",tt ** 5)
+    # print("tt6=",tt ** 6)
+    if scale == 'sqrtn':
+        m /= math.sqrt(n)
+    elif scale == 'n':
+        m /= n
+    return m
+
+def hadamard(n, dtype=int):
+    """
+    Construct an Hadamard matrix.
+    Constructs an n-by-n Hadamard matrix, using Sylvester's
+    construction. `n` must be a power of 2.
+    Parameters
+    ----------
+    n : int
+        The order of the matrix. `n` must be a power of 2.
+    dtype : dtype, optional
+        The data type of the array to be constructed.
+    Returns
+    -------
+    H : (n, n) ndarray
+        The Hadamard matrix.
+    Notes
+    -----
+    .. versionadded:: 0.8.0
+    Examples
+    --------
+    >>> from scipy.linalg import hadamard
+    >>> hadamard(2, dtype=complex)
+    array([[ 1.+0.j,  1.+0.j],
+           [ 1.+0.j, -1.-0.j]])
+    >>> hadamard(4)
+    array([[ 1,  1,  1,  1],
+           [ 1, -1,  1, -1],
+           [ 1,  1, -1, -1],
+           [ 1, -1, -1,  1]])
+    """
+
+    # This function is a slightly modified version of the
+    # function contributed by Ivo in ticket #675.
+
+    if n < 1:
+        lg2 = 0
+    else:
+        lg2 = int(math.log(n, 2))
+    if 2 ** lg2 != n:
+        raise ValueError("n must be an positive integer, and n must be "
+                         "a power of 2")
+
+    H = np.array([[1]], dtype=dtype)
+    print(lg2)
+    # Sylvester's construction
+    for i in range(0, lg2):
+        print(i)
+        print(np.hstack((H, H)))
+        print(np.hstack((H, -H)))
+        H = np.vstack((np.hstack((H, H)), np.hstack((H, -H))))
+        print("H=",H)
+
+    return H
+
+def helmert(n, full=False):
+    """
+    Create an Helmert matrix of order `n`.
+    This has applications in statistics, compositional or simplicial analysis,
+    and in Aitchison geometry.
+    Parameters
+    ----------
+    n : int
+        The size of the array to create.
+    full : bool, optional
+        If True the (n, n) ndarray will be returned.
+        Otherwise the submatrix that does not include the first
+        row will be returned.
+        Default: False.
+    Returns
+    -------
+    M : ndarray
+        The Helmert matrix.
+        The shape is (n, n) or (n-1, n) depending on the `full` argument.
+    Examples
+    --------
+    >>> from scipy.linalg import helmert
+    >>> helmert(5, full=True)
+    array([[ 0.4472136 ,  0.4472136 ,  0.4472136 ,  0.4472136 ,  0.4472136 ],
+           [ 0.70710678, -0.70710678,  0.        ,  0.        ,  0.        ],
+           [ 0.40824829,  0.40824829, -0.81649658,  0.        ,  0.        ],
+           [ 0.28867513,  0.28867513,  0.28867513, -0.8660254 ,  0.        ],
+           [ 0.2236068 ,  0.2236068 ,  0.2236068 ,  0.2236068 , -0.89442719]])
+    """
+    H = np.tril(np.ones((n, n)), -1) - np.diag(np.arange(n))
+    print("H=",H)
+    d = np.arange(n) * np.arange(1, n+1)
+    print("d=",d)
+    H[0] = 1
+    d[0] = n
+    print("H2=",H)
+    print("d2=",d)
+    H_full = H / np.sqrt(d)[:, np.newaxis]
+    if full:
+        return H_full
+    else:
+        return H_full[1:]
+
+
+# A = convolution_matrix([-1, 4, -2, 3, 5], 5, mode='same')
+# print(A)
+
+B =helmert(5, full=True)
+print(B)
+# a = [[1,2,3], [1,2,1], [1,1,1]]
+# print(signm(a))

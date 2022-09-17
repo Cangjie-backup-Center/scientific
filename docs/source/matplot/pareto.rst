@@ -5,6 +5,50 @@ Pareto charts are used to visualize discrete distributions. First, bars
 are used to represent each value of the distribution in decreasing order.
 Next, a line is used to visualize the cumulative distribution function.
 
+Methods
+-------
+
+===========================  ================================
+Function                     Description
+===========================  ================================
+pareto() *4 functions*       Plot a pareto chart.
+===========================  ================================
+
+Description
+-----------
+
+.. function:: pareto(y)
+
+    :param y: Vector<Float64>
+
+    Plot a pareto chart.
+
+.. function:: pareto(y, names)
+
+    :param y: Vector<Float64>
+    :param names: Array<String>
+
+    Plot a pareto chart with given names.
+
+.. function:: pareto(y, names, p_threshold)
+
+    :param y: Vector<Float64>
+    :param names: Array<String>
+    :param p_threshold: Float64
+
+    Plot a pareto chart with given name and probability threshold.
+
+.. function:: pareto(y, names, p_threshold, item_threshold)
+
+    :param y: Vector<Float64>
+    :param names: Array<String>
+    :param p_threshold: Float64
+    :param item_threshold: Int64
+
+    Plot a pareto chart with given name and probability threshold, with number
+    of items limited by item_threshold.
+
+
 Examples
 --------
 
@@ -49,5 +93,18 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/pareto/pareto_3.png
+    :align: center
+    :width: 360
+
+4. Another simple pareto chart.
+
+::
+
+    let y = vector<Float64>([10.0, 23.0, 7.0, 16.0, 3.0])
+    pareto(y)
+
+Result:
+
+.. image:: ../../../tests/imgs/pareto/pareto_4.png
     :align: center
     :width: 360

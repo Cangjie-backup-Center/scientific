@@ -161,7 +161,6 @@ foreign func LAPACKE_dpbsv(
 ): Int64
 
 public func solveHBanded(AB: Matrix<Float64>, b: Matrix<Float64>, lower!:Bool = false): Matrix<Float64> {
-
     let LAPACK_COL_MAJOR: Int64 = 102
     var uplo: UInt8
     if (lower) {
@@ -186,8 +185,7 @@ public func solveHBanded(A: Matrix<Float64>, b: Vector<Float64>, lower!:Bool = f
     return solveHBanded(A, b.toMatrix(), lower:lower).toVector()
 }
 
-public func testDgesv() {
-    print("    - testDgesv\n")
+func testDgesv() {
     let LAPACK_COL_MAJOR: Int64 = 102
     let N: Int64 = 3
     let lda = N
@@ -212,8 +210,7 @@ public func testDgesv() {
     assertApproxEqual(B, expected)
 }
 
-public func testDgbsv() {
-    print("    - testDgbsv\n")
+func testDgbsv() {
     let LAPACK_COL_MAJOR: Int64 = 102
     var A = matrix<Float64>(
         [[5.0, 2.0, -1.0, 0.0, 0.0],
@@ -248,8 +245,7 @@ public func testDgbsv() {
     assertEqual(info, 0)
 }
 
-public func testDtrtrs() {
-    print("    - testDtrtrs\n")
+func testDtrtrs() {
     let LAPACK_COL_MAJOR: Int64 = 102
     var a = matrix<Float64>(
         [[3.0, 0.0, 0.0, 0.0],
@@ -278,82 +274,7 @@ public func testDtrtrs() {
     assertEqual(info, 0)
 }
 
-public func testSolve() {
-    print("    - testSolve\n")
-    
-    var A = matrix<Float64>(
-        [[1.0, 2.0, 3.0],
-         [4.0, 5.0, 6.0],
-         [7.0, 8.0, 0.0]]
-    )
-    var b = vector<Float64>(
-        [6.0, 15.0, 15.0]
-    )
-    var x = solve(A, b)
-    var expected = vector<Float64>(
-        [1.0, 1.0, 1.0]
-    )
-    assertApproxEqual(x, expected)
-}
-
-public func testSolveComplex64() {
-    print("    - testSolveComplex64\n")
-    
-    var A = matrix<Complex64>([
-        [Complex64(0.0, 1.0), Complex64(0.0, 2.0), Complex64(0.0, 3.0)],
-        [Complex64(0.0, 4.0), Complex64(0.0, 5.0), Complex64(0.0, 6.0)],
-        [Complex64(0.0, 7.0), Complex64(0.0, 8.0), Complex64(0.0, 0.0)]
-    ])
-    let b = vector<Complex64>([
-        Complex64(0.0, 6.0), Complex64(0.0, 15.0), Complex64(0.0, 15.0)
-    ])
-    var x: Vector<Complex64> = solve(A, b)
-    let expected = vector<Complex64>([
-        Complex64(1.0, 0.0), Complex64(1.0, 0.0), Complex64(1.0, 0.0)
-    ])
-    assertApproxEqualC(x, expected)
-}
-
-public func testSolveBanded() {
-    print("    - testSolveBanded\n")
-    var A = matrix<Float64>(
-        [[0.0, 0.0, 0.0, 0.0, 0.0],
-         [0.0, 0.0, -1.0, -1.0, -1.0],
-         [0.0, 2.0, 2.0, 2.0, 2.0],
-         [5.0, 4.0, 3.0, 2.0, 1.0],
-         [1.0, 1.0, 1.0, 1.0, 0.0]]
-    )
-    var b = vector<Float64>(
-        [0.0, 1.0, 2.0, 2.0, 3.0]
-    )
-    let x = solveBanded(1, 2, A, b)
-    let expected_x = vector<Float64>(
-        [-2.372881, 3.932203, -4.000000, 4.355932, -1.355932]
-    )
-    assertApproxEqual(x, expected_x, atol:1e-6)
-}
-
-public func testSolveTriangular() {
-    print("    - testSolveTriangular\n")
-    var a = matrix<Float64>(
-        [[3.0, 0.0, 0.0, 0.0],
-         [2.0, 1.0, 0.0, 0.0],
-         [1.0, 0.0, 1.0, 0.0],
-         [1.0, 1.0, 1.0, 1.0]]
-    )
-    var b = vector<Float64>(
-        [4.0, 2.0, 4.0, 2.0]
-    )
-    var lower: Bool = true
-    let x = solveTriangular(a, b, lower)
-    let expected_x = vector<Float64>(
-        [1.333333, -0.666667, 2.666667, -1.333333]
-    )
-    assertApproxEqual(x, expected_x, atol:1e-6)
-}
-
-public func testDpbsv() {
-    print("    - testDpbsv\n")
+func testDpbsv() {
     var AB = matrix<Float64>(
         [[ 4.0,  5.0,  6.0,  7.0,  8.0,  9.0],
          [ 2.0,  2.0,  2.0,  2.0,  2.0,  0.0],
@@ -376,37 +297,117 @@ public func testDpbsv() {
         [0.034314, 0.459384, 0.056022, 0.477591, 0.175770, 0.347339]
     )
     assertApproxEqual(B, expected_x, atol:1e-6)
-    
 }
 
-public func testSolveHBanded() {
-    print("    - testSolveHBanded\n")
-    var AB = matrix<Float64>(
-        [[ 4.0,  5.0,  6.0,  7.0,  8.0,  9.0],
-         [ 2.0,  2.0,  2.0,  2.0,  2.0,  0.0],
-         [-1.0, -1.0, -1.0, -1.0,  0.0,  0.0]]
-    )
-    var B = vector<Float64>(
-        [1.0, 2.0, 2.0, 3.0, 3.0, 3.0]
-    )
-    let x = solveHBanded(AB, B, lower:true)
-    
-    let expected_x = vector<Float64>(
-        [0.034314, 0.459384, 0.056022, 0.477591, 0.175770, 0.347339]
-    )
-    assertApproxEqual(x, expected_x, atol:1e-6)
+@Test
+public class TestSolve {
+    @TestCase
+    func testLapackDpbsv(): Unit {
+        testDpbsv()
+    }
 
-}
+    @TestCase
+    func testLapackDgesv(): Unit {
+        testDgesv()
+    }
 
-public func testLapackSolve() {
-    print("    - testSolve\n")
-    testSolve()
-    testSolveComplex64()
-    testSolveBanded()
-    testSolveTriangular()
-    testSolveHBanded()
-    testDpbsv()
-    testDgesv()
-    testDgbsv()
-    testDtrtrs()
+    @TestCase
+    func testLapackDgbsv(): Unit {
+        testDgbsv()
+    }
+
+    @TestCase
+    func testLapackDtrtrs(): Unit {
+        testDtrtrs()
+    }
+
+    @TestCase
+    func testSolve(): Unit {
+        var A = matrix<Float64>(
+            [[1.0, 2.0, 3.0],
+             [4.0, 5.0, 6.0],
+             [7.0, 8.0, 0.0]]
+        )
+        var b = vector<Float64>(
+            [6.0, 15.0, 15.0]
+        )
+        var x = solve(A, b)
+        var expected = vector<Float64>(
+            [1.0, 1.0, 1.0]
+        )
+        @Assert(approxEqual(x, expected))
+    }
+
+    @TestCase
+    func testSolveComplex64(): Unit {
+        var A = matrix<Complex64>([
+            [Complex64(0.0, 1.0), Complex64(0.0, 2.0), Complex64(0.0, 3.0)],
+            [Complex64(0.0, 4.0), Complex64(0.0, 5.0), Complex64(0.0, 6.0)],
+            [Complex64(0.0, 7.0), Complex64(0.0, 8.0), Complex64(0.0, 0.0)]
+        ])
+        let b = vector<Complex64>([
+            Complex64(0.0, 6.0), Complex64(0.0, 15.0), Complex64(0.0, 15.0)
+        ])
+        var x: Vector<Complex64> = solve(A, b)
+        let expected = vector<Complex64>([
+            Complex64(1.0, 0.0), Complex64(1.0, 0.0), Complex64(1.0, 0.0)
+        ])
+        @Assert(approxEqualC(x, expected))
+    }
+
+    @TestCase
+    func testSolveBanded(): Unit {
+        var A = matrix<Float64>(
+            [[0.0, 0.0, 0.0, 0.0, 0.0],
+             [0.0, 0.0, -1.0, -1.0, -1.0],
+             [0.0, 2.0, 2.0, 2.0, 2.0],
+             [5.0, 4.0, 3.0, 2.0, 1.0],
+             [1.0, 1.0, 1.0, 1.0, 0.0]]
+        )
+        var b = vector<Float64>(
+            [0.0, 1.0, 2.0, 2.0, 3.0]
+        )
+        let x = solveBanded(1, 2, A, b)
+        let expected_x = vector<Float64>(
+            [-2.372881, 3.932203, -4.000000, 4.355932, -1.355932]
+        )
+        @Assert(approxEqual(x, expected_x, atol:1e-6))
+    }
+
+    @TestCase
+    func testSolveTriangular(): Unit {
+        var a = matrix<Float64>(
+            [[3.0, 0.0, 0.0, 0.0],
+             [2.0, 1.0, 0.0, 0.0],
+             [1.0, 0.0, 1.0, 0.0],
+             [1.0, 1.0, 1.0, 1.0]]
+        )
+        var b = vector<Float64>(
+            [4.0, 2.0, 4.0, 2.0]
+        )
+        var lower: Bool = true
+        let x = solveTriangular(a, b, lower)
+        let expected_x = vector<Float64>(
+            [1.333333, -0.666667, 2.666667, -1.333333]
+        )
+        @Assert(approxEqual(x, expected_x, atol:1e-6))
+    }
+
+    @TestCase
+    func testSolveHBanded(): Unit {
+        var AB = matrix<Float64>(
+            [[ 4.0,  5.0,  6.0,  7.0,  8.0,  9.0],
+             [ 2.0,  2.0,  2.0,  2.0,  2.0,  0.0],
+             [-1.0, -1.0, -1.0, -1.0,  0.0,  0.0]]
+        )
+        var B = vector<Float64>(
+            [1.0, 2.0, 2.0, 3.0, 3.0, 3.0]
+        )
+        let x = solveHBanded(AB, B, lower:true)
+        
+        let expected_x = vector<Float64>(
+            [0.034314, 0.459384, 0.056022, 0.477591, 0.175770, 0.347339]
+        )
+        @Assert(approxEqual(x, expected_x, atol:1e-6))
+    }
 }

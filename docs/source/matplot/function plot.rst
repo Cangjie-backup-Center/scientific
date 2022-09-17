@@ -100,14 +100,11 @@ Result:
 Methods
 -------
 
-==================================================================== ==========================================
-Method                                                               Description
-==================================================================== ==========================================
-fplot(f, start, end, mesh_density, line_spec)                        Plot given function f(x)
-fplot(f, line_spec)                                                  Plot given function f(x)
-fplot(fx, fy, start, end, mesh_density, line_spec)                   Plot given function fx, fy with variable t
-fimplicit(f, startx, endx, starty, endy, mesh_density, line_spec)    Plot given implicit funtion
-==================================================================== ==========================================
+====================== ==========================================
+Method                 Description
+====================== ==========================================
+fplot  *3 methods*     Plot given function f(x)
+====================== ==========================================
 
 
 Description

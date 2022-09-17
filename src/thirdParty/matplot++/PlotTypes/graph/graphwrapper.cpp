@@ -56,22 +56,46 @@ void c_edge_labels(class matplot::network* netw, double* weights, size_t len) {
     handle->edge_labels(vec_weights);
 }
 
+void c_edge_labels_str(class matplot::network* netw, char** edge_labels, size_t len) {
+    vector<string> vec_labels(len);
+    for (size_t i = 0; i < len; ++i) {
+        vec_labels[i] = string(edge_labels[i]);
+    }
+    auto handle = find_network_handle(netw);
+    handle->edge_labels(vec_labels);
+}
+
+void c_node_labels(class matplot::network* netw, char** node_labels, size_t len) {
+    vector<string> vec_labels(len);
+    for (size_t i = 0; i < len; ++i) {
+        vec_labels[i] = string(node_labels[i]);
+    }
+    auto handle = find_network_handle(netw);
+    handle->node_labels(vec_labels);
+}
+
 void c_x_data(class matplot::network* netw, double* x_data, size_t len) {
     vector<double> vec_x_data(x_data, x_data + len);
     auto handle = find_network_handle(netw);
-    handle->edge_labels(vec_x_data);
+    handle->x_data(vec_x_data);
 }
 
 void c_y_data(class matplot::network* netw, double* y_data, size_t len) {
     vector<double> vec_y_data(y_data, y_data + len);
     auto handle = find_network_handle(netw);
-    handle->edge_labels(vec_y_data);
+    handle->y_data(vec_y_data);
 }
 
 void c_z_data(class matplot::network* netw, double* z_data, size_t len) {
     vector<double> vec_z_data(z_data, z_data + len);
     auto handle = find_network_handle(netw);
-    handle->edge_labels(vec_z_data);
+    handle->z_data(vec_z_data);
+}
+
+void c_line_widths(class matplot::network* netw, double* line_widths, size_t len) {
+    vector<double> vec_line_widths(line_widths, line_widths + len);
+    auto handle = find_network_handle(netw);
+    handle->line_widths(vec_line_widths);
 }
 
 

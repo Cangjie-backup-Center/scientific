@@ -1,4 +1,4 @@
-all: rnglib ranlib pdflib cdflib besselj linpackd asa111 mt19937 pocketfft utils
+all: rnglib ranlib pdflib cdflib besselj asa111 mt19937 pocketfft utils
 
 rnglib: src/thirdParty/rnglib/rnglib.c
 	gcc -O2 src/thirdParty/rnglib/rnglib.c -shared -fPIC -o src/thirdParty/solib/librng.so
@@ -14,9 +14,6 @@ cdflib: src/thirdParty/cdflib/cdflib.c
 
 besselj: src/thirdParty/besselj/besselj.c
 	gcc -O2 src/thirdParty/besselj/besselj.c -shared -fPIC -o src/thirdParty/solib/libbesselj.so
-
-linpackd: src/thirdParty/linpackd/blas0.c src/thirdParty/linpackd/blas1_d.c src/thirdParty/linpackd/linpack_d.c
-	gcc -O2 src/thirdParty/linpackd/*.c -shared -fPIC -o src/thirdParty/solib/liblinpackd.so
 
 asa111: src/thirdParty/asa111/asa111.c
 	gcc -O2 src/thirdParty/asa111/asa111.c -shared -fPIC -o src/thirdParty/solib/libasa111.so

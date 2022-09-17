@@ -1193,6 +1193,19 @@ public func approxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Bo
     return true
 }
 
+public func assertEqual<T>(a: Matrix<T>, b: Matrix<T>): Unit where T <: Integer<T> & ToString {
+    if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
+        throw AssertionException("assertApproxEqual: matrix dimension is not same.")
+    }
+    var row = a.getRows()
+    var col = a.getCols()
+    for (i in 0..row) {
+        for (j in 0..col) {
+            assertEqual<T>(a[i,j], b[i,j])
+        }
+    }
+}
+
 public func assertApproxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Unit where T <: Float<T> & ToString {
     if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
         throw AssertionException("assertApproxEqual: matrix dimension is not same.")
@@ -1498,7 +1511,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Number<T> {
 }
 
 /*
- *  用于将矩阵展开，b=true按行展开，b=false按列展开
+ * Flatten a matrix by row if order = true, by column if order = false.
  */
 public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: Number<T> {
     let n = a.size()
@@ -1521,6 +1534,11 @@ public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: N
     }
 
     return res
+}
+
+// Reshape matrix to vector.
+public func reshape<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
+    return flatten(a)
 }
 
 /*
@@ -1606,22 +1624,6 @@ public func max<T>(a: Vector<T>): T where T <: Real<T> {
     return res 
 }
 
-/*
- *  a must be symmetrical
- */
-public func det(a: Matrix<Float64>): Float64 {
-    let temp = a.copy()
-
-    let det = zeros<Float64>(2)
-    let info = dpofa(temp)
-    assertEqual(info, 0)
-
-    let job: Int64 = 10
-    dpodi(temp, det, job)
-
-    return det[0] * pow(10.0, det[1])
-}
-
 public func conjugate<T>(a: Vector<T>): Vector<T> where T <: Complex<T> {
     return a.apply({x => x.conjugate()})
 }
@@ -1634,6 +1636,46 @@ public func htranspose<T>(a: Matrix<T>): Matrix<T> where T <: Complex<T> {
     let r = a.getRows()
     let c = a.getCols()
     return matrix<T>(c, r, {i:Int64, j:Int64 => a[j,i].conjugate()})
+}
+
+public func hstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
+    let row_a = a.getRows()
+    let col_a = a.getCols()
+    let row_b = b.getRows()
+    let col_b = b.getCols()
+    let row_res = row_a
+    let col_res = col_a + col_b
+    let res = zeros<T>(row_res, col_res)
+    for (i in 0..row_res) {
+        for (j in 0..col_res) {
+            if (j < col_a) {
+                res[i,j] = a[i,j]
+            } else {
+                res[i,j] = b[i,j-col_a]
+            }
+        }
+    }
+    return res
+}
+
+public func vstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
+    let row_a = a.getRows()
+    let col_a = a.getCols()
+    let row_b = b.getRows()
+    let col_b = b.getCols()
+    let row_res = row_a + row_b
+    let col_res = col_a
+    let res = zeros<T>(row_res, col_res)
+    for (i in 0..row_res) {
+        for (j in 0..col_res) {
+            if (i < row_a) {
+                res[i,j] = a[i,j]
+            } else {
+                res[i,j] = b[i-row_a,j]
+            }
+        }
+    }
+    return res
 }
 
 @Test
@@ -1770,14 +1812,14 @@ public class TestTensor {
     }
 
     @TestCase
-    public func testGradient(): Unit {
+    func testGradient(): Unit {
         let x = vector([1.0, 4.0, 9.0])
         let dx = gradient(x, spacing: 1.0)
         @Assert(approxEqual(dx, vector([3.0, 4.0, 5.0])))
     }
 
     @TestCase
-    public func testGradient2(): Unit {
+    func testGradient2(): Unit {
         let m = matrix([[1.0, 4.0, 9.0],
                         [4.0, 9.0, 16.0],
                         [9.0, 16.0, 25.0]])

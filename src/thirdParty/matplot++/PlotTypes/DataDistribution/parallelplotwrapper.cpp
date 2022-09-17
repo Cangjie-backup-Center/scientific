@@ -70,6 +70,10 @@ class matplot::axis_type* c_axis_limits(class matplot::axis_type* ptr, double st
     return  &ptr->limits({start, end});
 }
 
+class matplot::axis_type* c_axis_reverse(class matplot::axis_type* ptr, bool reverse) {
+    return  &ptr->reverse(reverse);
+}
+
 #ifdef __cplusplus
 };
 #endif
