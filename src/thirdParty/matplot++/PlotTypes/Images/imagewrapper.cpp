@@ -84,6 +84,35 @@ struct image_info c_imvignette(unsigned char* data, size_t nchannel, size_t row,
     return image_channel_to_info(img2);
 }
 
+struct image_info c_imresize(unsigned char* data, size_t nchannel, size_t row, size_t col, double scale, char* interpolation) {
+    string_view str_interpolation(interpolation);
+    enum image_interpolation interp;
+
+    if (str_interpolation == "raw")
+        interp = image_interpolation::raw;
+    else if (str_interpolation == "additional_space")
+        interp = image_interpolation::additional_space;
+    else if (str_interpolation == "nearest")
+        interp = image_interpolation::nearest;
+    else if (str_interpolation == "moving_average")
+        interp = image_interpolation::moving_average;
+    else if (str_interpolation == "bilinear")
+        interp = image_interpolation::bilinear;
+    else if (str_interpolation == "grid")
+        interp = image_interpolation::grid;
+    else if (str_interpolation == "bicubic")
+        interp = image_interpolation::bicubic;
+    else if (str_interpolation == "lanczos")
+        interp = image_interpolation::lanczos;
+    else {
+        printf("Error: unknown image interpolation.\n");
+    }
+
+    image_channels_t img = image_info_to_channels(data, nchannel, row, col);
+    image_channels_t img2 = imresize(img, scale, interp);
+    return image_channel_to_info(img2);
+}
+
 void c_image(double* C, size_t row, size_t col) {
     auto vec_c = p_tensor_to_vec(C, row, col);
     image(vec_c);

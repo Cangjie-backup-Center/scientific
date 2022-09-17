@@ -24,6 +24,8 @@ void c_imshow_file(char* filename);
 
 struct image_info c_imvignette(unsigned char* data, size_t nchannel, size_t row, size_t col);
 
+struct image_info c_imresize(unsigned char* data, size_t nchannel, size_t row, size_t col, double scale, char* interpolation);
+
 void c_image(double* C, size_t row, size_t col);
 
 void c_image_v(double* C, size_t row, size_t col, bool scaled_colorbar);

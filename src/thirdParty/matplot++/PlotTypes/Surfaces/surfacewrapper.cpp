@@ -22,7 +22,9 @@ void c_colormap(float r, float g, float b) {
 void c_colormap_palette(char* palette_name, size_t param) {
     string_view str_palette_name(palette_name);
     vector<vector<double>> map;
-    if (str_palette_name == "greens")
+    if (str_palette_name == "blues")
+        map = palette::blues(param);
+    else if (str_palette_name == "greens")
         map = palette::greens(param);
     else if (str_palette_name == "jet")
         map = palette::jet(param);

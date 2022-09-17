@@ -347,6 +347,7 @@ public func gca(): AxesType {
 }
 
 public enum Palette {
+    | Blues
     | Greens
     | Jet
     | DefaultMap
@@ -354,6 +355,7 @@ public enum Palette {
 
     func toString(): String {
         return match (this) {
+            case Blues => "blues"
             case Greens => "greens"
             case Jet => "jet"
             case DefaultMap => "default_map"
@@ -363,6 +365,7 @@ public enum Palette {
 
     func defaultValue(): Int64 {
         return match (this) {
+            case Blues => 8
             case Greens => 8
             case Jet => 64
             case DefaultMap => 64
