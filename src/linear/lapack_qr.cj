@@ -185,10 +185,16 @@ public func givensrotation_qn(qn: Matrix<Float64>, q1: Matrix<Float64>, r1: Matr
 
     var r1copy = r1.copy()
     for(j in 0..qn.getCols()){
-        let tau1 = qn[l,j]
+        let tau1 = qn[h-1,j]
         let tau2 = qn[h,j]
-        qn[l,j] = c*tau1 - s*tau2
+        qn[h-1,j] = c*tau1 - s*tau2
+        println(qn[l,j])
         qn[h,j] = s*tau1 + c*tau2
+        print(c)
+        print(s)
+        print(tau1)
+        print(tau2)
+        println(qn[h,j])
     }
     print("qqqqqqqqqqqqqqqqnnnnnnnnnnnnnnnnn")
     print(qn)
@@ -207,18 +213,18 @@ public func givensrotation_qn(qn: Matrix<Float64>, q1: Matrix<Float64>, r1: Matr
         }
             // print(qn[j,i])
     }
-    for(j in 0..r1copy.getCols()){
-        let tau1 = r1copy[l,j]
-        let tau2 = r1copy[h,j]
-        r1copy[l,j] = c*tau1 - s*tau2
-        r1copy[h,j] = s*tau1 + c*tau2
+    
+    for(j in 0..r1copy.getRows()){
+        let tau1 = r1copy[j,h-1]
+        let tau2 = r1copy[j,h]
+        r1copy[j,h-1] = c*tau1 - s*tau2
+        r1copy[j,h] = s*tau1 + c*tau2
     }
-
-    for(j in 0..q1copy.getRows()){
-        let tau1 = q1copy[j,l]
-        let tau2 = q1copy[j,h]
-        q1copy[j,l] = c*tau1 - s*tau2
-        q1copy[j,h] = s*tau1 + c*tau2
+    for(j in 0..q1copy.getCols()){
+        let tau1 = q1copy[h-1,j]
+        let tau2 = q1copy[h,j]
+        q1copy[h-1,j] = c*tau1 - s*tau2
+        q1copy[h,j] = s*tau1 + c*tau2
     }
 
     print("1111111111111")
@@ -278,8 +284,8 @@ public func qrDelete(q: Matrix<Float64>, r: Matrix<Float64>, k: Int64, p: Int64,
         q2 = q2new
         r2 = r2new
     }
-    print(q2)
-    print(r2)
+    // print(q2)
+    // print(r2)
     return (q2,r2)
 }
 
