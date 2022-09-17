@@ -19,7 +19,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 67/117 (target: 85 by September)
+**Total**: 84/117 (target: 85 by September)
 
 NumPy array creation (15/15)
 ****************************
@@ -44,7 +44,7 @@ triu                   :ref:`triu <triu>`
 vander                 :ref:`vander <vander>`
 ====================== ===============================
 
-NumPy array manipulation (6/15)
+NumPy array manipulation (8/15)
 *******************************
 
 ====================== ===============================
@@ -59,8 +59,8 @@ transpose              :ref:`transpose <transpose>`
 concatenate            :ref:`concat <concat>`
 stack
 vstack
-hstack
-dstack
+hstack                 :ref:`hstack <hstack>`
+dstack                 :ref:`vstack <vstack>`
 split
 dsplit
 hsplit
@@ -97,7 +97,7 @@ issymmetric            :ref:`issymmetric <issymmetric>`
 ishermitian            :ref:`ishermitian <ishermitian>`
 ====================== ===============================
 
-Eigenvalue Problems (2/8)
+Eigenvalue Problems (8/8)
 *************************
 
 ====================== ===============================
@@ -105,15 +105,15 @@ Python Function        Link
 ====================== ===============================
 eig                    :ref:`eig <eig>`
 eigvals                :ref:`eigvals <eigvals>`
-eigh
-eigvalsh
-eig_banded
-eigvals_banded
-eigh_tridiagonal
-eigvalsh_tridiagonal
+eigh                   :ref:`eigh <eigh>`
+eigvalsh               :ref:`eigvalsh <eigvalsh>`
+eig_banded             :ref:`eig_banded <eig_banded>`
+eigvals_banded         :ref:`eigvals_banded <eigvals_banded>`
+eigh_tridiagonal       :ref:`eigh_tridiagonal <eigh_tridiagonal>`
+eigvalsh_tridiagonal   :ref:`eigvalsh_tridiagonal <eigvalsh_tridiagonal>`
 ====================== ===============================
 
-Decompositions (15/28)
+Decompositions (18/28)
 **********************
 
 ====================== ===============================
@@ -129,17 +129,17 @@ orth                   :ref:`orth <orth>`
 null_space             :ref:`nullSpace <nullSpace>`
 ldl
 cholesky               :ref:`cholesky <cholesky>`
-cholesky_banded
+cholesky_banded        :ref:`cholesky_banded <cholesky_banded>`
 cho_factor             :ref:`choFactor <choFactor>`
 cho_solve              :ref:`choSolve <choSolve>`
-choSolve_banded
+choSolve_banded        :ref:`cho_solve_banded <cho_solve_banded>`
 polar                  :ref:`polar <polar>`
 qr                     :ref:`qr <qr>`
 qr_multiply            :ref:`qrMultiply <qrMultiply>`
 qr_update
 qr_delete
 qr_insert
-rq
+rq                     :ref:`rq <rq>`
 qz
 ordqz
 schur                  :ref:`schur <schur>`
@@ -171,26 +171,26 @@ expm_cond
 fractional_matrix_power
 ========================== ===============================
 
-Special Matrices (7/16)
-***********************
+Special Matrices (13/16)
+************************
 
 ========================== ===============================
 Python Function            Link
 ========================== ===============================
-block_diag
+block_diag                 :ref:`block_diag <block_diag>`
 circulant                  :ref:`circulant <circulant>`
 companion                  :ref:`companion <companion>`
-convolution_matrix
-dft
+convolution_matrix         :ref:`convolution_matrix <convolution_matrix>`
+dft                        :ref:`dft <dft>`
 fiedler                    :ref:`fiedler <fiedler>`
 fiedler_companion
-hadamard
+hadamard                   :ref:`hadamard <hadamard>`
 hankel                     :ref:`hankel <hankel>`
-helmert
+helmert                    :ref:`helmert <helmert>`
 hilbert                    :ref:`hilbert <hilbert>`
 invhilbert
 leslie                     :ref:`leslie <leslie>`
 pascal                     :ref:`pascal <pascal>`
 invpascal
-toeplitz
+toeplitz                   :ref:`toeplitz <toeplitz>`
 ========================== ===============================

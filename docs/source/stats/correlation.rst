@@ -11,6 +11,10 @@ Methods
 Method                             Description
 ================================== ===========
 pearsonr_ (x, y)                   Pearson correlation coefficient
+spearmanr_ (x, y, alternative)     Spearman correlation coefficient
+kendalltau_ (x, y, alternative)    Kendall's tau coefficient
+pointbiserialr_ (x, y)             Point biserial correlation
+linregress_ (x, y, alternative)    Linear regression with coefficient
 ================================== ===========
 
 Description
@@ -53,3 +57,11 @@ Description
         let (pr, prob) = pearsonr(x, y)
 
     Result: r = :math:`0.894537`, prob = :math:`0.0`.
+
+.. _spearmanr:
+
+.. _kendalltau:
+
+.. _pointbiserialr:
+
+.. _linregress:
