@@ -33,8 +33,8 @@ foreign func c_image_3(r: CPointer<Float64>, g: CPointer<Float64>, b: CPointer<F
 foreign func c_image_v(C: CPointer<Float64>, row: Int64, col: Int64, scaled_colorbar: Bool): CPointer<Unit>
 foreign func c_image_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
 foreign func c_matrix_alpha(ptr: CPointer<Unit>, alpha: Float64): CPointer<Unit>
-foreign func c_imagesc(C: CPointer<Float64>, row: Int64, col: Int64): Unit
-foreign func c_imagesc_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Float64>, row: Int64, col: Int64): Unit
+foreign func c_imagesc(C: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_imagesc_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
 
 public enum ImageInterpolation {
     | Raw
@@ -138,11 +138,13 @@ public func image(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64
 }
 
 public func imagesc(C: Matrix<Float64>) {
-    unsafe { c_imagesc(C.ptr, C.getRows(), C.getCols()) }
+    let handle = unsafe { c_imagesc(C.ptr, C.getRows(), C.getCols()) }
+    return mat_matrix(handle)
 }
 
 public func imagesc(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: Matrix<Float64>) {
-    unsafe { c_imagesc_range(x_min, x_max, y_min, y_max, C.ptr, C.getRows(), C.getCols()) }
+    let handle = unsafe { c_imagesc_range(x_min, x_max, y_min, y_max, C.ptr, C.getRows(), C.getCols()) }
+    return mat_matrix(handle)
 }
 
 public func testImageShow1() {
@@ -350,6 +352,31 @@ public func testImagesc2() {
     clear()
 }
 
+public func testImagesc3() {
+    let C = matrix<Float64>(
+        [[0.0, 2.0, 4.0, 6.0],
+         [8.0, 10.0, 12.0, 14.0],
+         [16.0, 18.0, 20.0, 22.0]])
+    imagesc(5.0, 8.0, 3.0, 6.0, C)
+    gca().color_box_range(4.0, 18.0)
+    save("./tests/imgs/imagesc/imagesc3.png", "png")
+    clear()
+}
+
+public func testImagesc4() {
+    let C = matrix<Float64>(
+        [[0.0, 2.0, 4.0, 6.0],
+         [8.0, 10.0, 12.0, 14.0],
+         [16.0, 18.0, 20.0, 22.0]])
+    let im = imagesc(5.0, 8.0, 3.0, 6.0, C)
+    gca().color_box_range(4.0, 18.0)
+    // alpha() can't save as png, but svg will also be different
+    // im.alpha(0.5)
+
+    save("./tests/imgs/imagesc/imagesc4.png", "png")
+    clear()
+}
+
 public func testImageMatrix() {
     testImageMatrix1()
     testImageMatrix2()
@@ -358,4 +385,6 @@ public func testImageMatrix() {
     testImageMatrix5()
     testImagesc1()
     testImagesc2()
+    testImagesc3()
+    testImagesc4()
 }

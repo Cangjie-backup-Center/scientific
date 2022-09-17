@@ -145,14 +145,18 @@ class matplot::matrix* c_image_range(double x_begin, double x_end, double y_begi
     return handle.get();
 }
 
-void c_imagesc(double* C, size_t row, size_t col) {
+class matplot::matrix* c_imagesc(double* C, size_t row, size_t col) {
     auto vec_c = p_tensor_to_vec(C, row, col);
-    imagesc(vec_c);
+    auto handle = imagesc(vec_c);
+    imatrix_handles.push_back(handle);
+    return handle.get();
 }
 
-void c_imagesc_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col) {
+class matplot::matrix* c_imagesc_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col) {
     auto vec_c = p_tensor_to_vec(C, row, col);
-    image(x_begin, x_end, y_begin, y_end, vec_c);
+    auto handle = imagesc(x_begin, x_end, y_begin, y_end, vec_c);
+    imatrix_handles.push_back(handle);
+    return handle.get();
 }
 
 class matplot::matrix* c_matrix_alpha(class matplot::matrix* ptr, double alpha) {
