@@ -368,24 +368,16 @@ public func qrDelete(q: Matrix<Float64>, r: Matrix<Float64>, k: Int64, p: Int64,
         for (j in k+p..r.getCols()) {
             r2[i,j-p] = r[i,j]
         }
-    }
 
-    var q2 = q.copy()
-
-    let m = r2.getRows()
-    let n = r2.getCols()
-    for (j in 0..n) {
-        for (f in m..0:-1) {
-            let i = f-1
-            if (i > j && r2[i,j] != 0.000000){
-                var (q2new, r2new) = givensrotation(q2, r2, i, j)
-                q2 = q2new                
-                r2 = r2new
-           }
-        }
+        print(qn)
+        r2 = r.copy()
+        let (qnnew, q2new, r2new) = givensrotation_qn(qn, q2, r2, qn.getRows()-1, 0)
+        q2 = q2new
+        r2 = r2new
     }
     return (q2, r2)
 }
+// public func qrInsert(q: Matrix<Float64>, r: Matrix<Float64>, u: Matrix<Float64>, k: Int64, alter: String): (Matrix<Float64>, Matrix<Float64>) {}
 
 func testDormqr(): Unit {
     var a = matrix<Float64>(
@@ -434,7 +426,10 @@ func testDormqr(): Unit {
     @Assert(approxEqual(a, expected_factor, atol:1e-6))
 }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> fix conflict in lapack_qr
 @Test
 public class TestQR {
     @TestCase
@@ -605,5 +600,15 @@ public class TestQR {
         )
         @Assert(approxEqual(q1, expected_q, atol:1e-6))
         @Assert(approxEqual(r1, expected_r, atol:1e-6))
+    }
+    @TestCase
+    func testQrDelete3(): Unit {
+        var a = matrix<Float64>(
+            [[  3.0,  -2.0,  -2.0, 1.0],
+             [  6.0,  -9.0,  -3.0, 2.0],
+             [ -3.0,  10.0,   1.0, 3.0]])
+        
+        let (q, r) = qr(a)
+        let (q1, r1) = qrDelete(q, r, 0, 1,"row")
     }
 }
