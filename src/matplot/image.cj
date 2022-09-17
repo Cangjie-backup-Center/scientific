@@ -119,11 +119,29 @@ public func testImageShow4() {
     clear()
 }
 
+public func testImageShow5() {
+    let image = imread("./tests/imgs/imshow/lena_gray.tiff")
+    imshow(image[0].asMatrix())
+    colormap(Palette.Greens)
+    save("./tests/imgs/imshow/imshow_5.png", "png")
+    clear()
+}
+
+public func testImageShow6() {
+    let image = imread("./tests/imgs/imshow/lena_gray.tiff")
+    imshow(image[0].asMatrix())
+    colormap(Palette.DefaultMap)
+    save("./tests/imgs/imshow/imshow_6.png", "png")
+    clear()
+}
+
 public func testImageShow() {
-    testImageShow1()
-    testImageShow2()
-    testImageShow3()
-    testImageShow4()
+    // testImageShow1()
+    // testImageShow2()
+    // testImageShow3()
+    // testImageShow4()
+    testImageShow5()
+    testImageShow6()
 }
 
 public func testImageMatrix1() {

@@ -65,6 +65,10 @@ foreign func c_axis_limits(ptr: CPointer<Unit>, start: Float64, end: Float64): C
 foreign func c_figure(): Unit
 foreign func c_gca(): CPointer<Unit>
 
+/* Set color map */
+foreign func c_colormap(r: Float32, g: Float32, b: Float32): Unit
+foreign func c_colormap_palette(palette_name: CString, param: Int64): Unit
+
 public class AxesObject {
     var ptr: CPointer<Unit> = CPointer<Unit>()
 
@@ -340,4 +344,44 @@ public func figure() {
 public func gca(): AxesType {
     let handle = unsafe { c_gca() }
     return AxesType(handle)
+}
+
+public enum Palette {
+    | Greens
+    | Jet
+    | DefaultMap
+    | DefaultColorsMap
+
+    func toString(): String {
+        return match (this) {
+            case Greens => "greens"
+            case Jet => "jet"
+            case DefaultMap => "default_map"
+            case DefaultColorsMap => "default_colors_map"
+        }
+    }
+
+    func defaultValue(): Int64 {
+        return match (this) {
+            case Greens => 8
+            case Jet => 64
+            case DefaultMap => 64
+            case DefaultColorsMap => 7
+        }
+    }
+}
+
+public func colormap(r: Float32, g: Float32, b: Float32): Unit {
+    unsafe { c_colormap(r, g, b) }
+}
+
+public func colormap(p: Palette, n!: Int64 = -1): Unit {
+    var str_palette = p.toString()
+    var param: Int64
+    if (n == -1) {
+        param = p.defaultValue()
+    } else {
+        param = n
+    }
+    unsafe { c_colormap_palette(CString(str_palette), param) }
 }

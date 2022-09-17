@@ -19,6 +19,22 @@ void c_colormap(float r, float g, float b) {
     colormap({{r, g, b}});
 }
 
+void c_colormap_palette(char* palette_name, size_t param) {
+    string_view str_palette_name(palette_name);
+    vector<vector<double>> map;
+    if (str_palette_name == "greens")
+        map = palette::greens(param);
+    else if (str_palette_name == "jet")
+        map = palette::jet(param);
+    else if (str_palette_name == "default_map")
+        map = palette::default_map(param);
+    else if (str_palette_name == "default_colors_map")
+        map = palette::default_colors_map(param);
+    else
+        printf("Error: unrecognized palette");
+    colormap(map);
+}
+
 class matplot::surface* c_surf(double* X, double* Y, double* Z, size_t row, size_t col) {
     vector<vector<double>> vec_x = p_tensor_to_vec(X, row, col);
     vector<vector<double>> vec_y = p_tensor_to_vec(Y, row, col);

@@ -142,6 +142,7 @@ public func testQuiver5() {
     let v = apply2(x, y, {x: Float64, y: Float64 => sin(y) * cos(x + y)})
     let m = apply2(u, v, {u: Float64, v: Float64 => sqrt(u * u + v * v)})
     quiver(x, y, u, v, m, scale:0.2).normalize(true).line_width(1.5)
+    colormap(Palette.Jet)
     save("./tests/imgs/quiver/quiver_5.svg", "svg")
     clear()
 }
