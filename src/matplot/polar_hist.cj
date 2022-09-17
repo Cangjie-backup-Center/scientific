@@ -16,7 +16,10 @@ public func polarhistogram(theta: Vector<Float64>, nbins: Int64) {
 }
 
 public func testPolarHist1() {
-    let theta = vector<Float64>([0.1, 1.1, 5.4, 3.4, 2.3, 4.5, 3.2, 3.4, 5.6, 2.3, 2.1, 3.5, 0.6, 6.1])
+    let theta = vector([
+        0.1, 1.1, 5.4, 3.4, 2.3, 4.5, 3.2,
+        3.4, 5.6, 2.3, 2.1, 3.5, 0.6, 6.1
+    ])
     polarhistogram(theta, 6)
 
     save("./tests/imgs/polar_hist/polarHist_1.svg", "svg")

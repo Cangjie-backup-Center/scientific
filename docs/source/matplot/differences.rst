@@ -6,3 +6,7 @@ Differences with matplot++
 2. Several examples in :doc:`loglog`: two lines are shown instead of one.
 
 3. Last example (with alpha) in :doc:`image matrix` and :doc:`scaled image`.
+
+4. Example 2 and 3 in :doc:`polar histogram`.
+
+5. Example 4 in :doc:`polar scatter`.
