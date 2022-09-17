@@ -40,6 +40,14 @@ class matplot::circles* c_geobubble_colors(double* latitude, double* longitude, 
     return handle.get();
 }
 
+class matplot::line* c_geodensityplot(double* latitude, double* longitude, size_t len) {
+    vector<double> vec_latitude(latitude, latitude + len);
+    vector<double> vec_longitude(longitude, longitude + len);
+    auto handle = geodensityplot(vec_latitude, vec_longitude);
+    line_handles.push_back(handle);
+    return handle.get();
+}
+
 void c_geolimits(double latitude_min, double latitude_max, double longitude_min, double longitude_max) {
     geolimits({latitude_min, latitude_max}, {longitude_min, longitude_max});
 }

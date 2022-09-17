@@ -9,6 +9,7 @@ import linear.Vector
 foreign func c_geoplot(latitude: CPointer<Float64>, x_len: Int64, longitude: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_geobubble(latitude: CPointer<Float64>, longitude: CPointer<Float64>, sizes: CPointer<Float64>, len: Int64): CPointer<Unit>
 foreign func c_geobubble_colors(latitude: CPointer<Float64>, longitude: CPointer<Float64>, sizes: CPointer<Float64>, colors: CPointer<Float64>, len: Int64): CPointer<Unit>
+foreign func c_geodensityplot(latitude: CPointer<Float64>, longitude: CPointer<Float64>, len: Int64): CPointer<Unit>
 foreign func c_geolimits(latitude_min: Float64, latitude_max: Float64, longitude_min: Float64, longitude_max: Float64): Unit
 
 public class Circles {
@@ -36,6 +37,12 @@ public func geobubble(latitude: Vector<Float64>, longitude: Vector<Float64>, siz
     let len = latitude.size()
     let handle = unsafe { c_geobubble_colors(latitude.ptr, longitude.ptr, sizes.ptr, colors.ptr, len) }
     return Circles(handle)
+}
+
+public func geodensityplot(latitude: Vector<Float64>, longitude: Vector<Float64>) {
+    let len = latitude.size()
+    let handle = unsafe { c_geodensityplot(latitude.ptr, longitude.ptr, len) }
+    return Line(handle)
 }
 
 public func geolimits(latitude_min: Float64, latitude_max: Float64, longitude_min: Float64, longitude_max: Float64) {
@@ -150,14 +157,14 @@ let tsunami_cause_ints = vector<Int64>([
     1, 1, 1, 1, 1, 1, 1, 6, 1, 1, 1, 1, 6, 1, 1
 ])
 
-public func testGeoBubble1() {
+func testGeoBubble1(): Unit {
     let log_tsunami_height = tsunami_height.apply({x => log(x + 2.0)})
     geobubble(tsunami_lat, tsunami_lon, log_tsunami_height)
     save("./tests/imgs/geography/geobubble1.png", "png")
     clear()
 }
 
-public func testGeoBubble2() {
+func testGeoBubble2(): Unit {
     let log_tsunami_height = tsunami_height.apply({x => log(x + 2.0)})
     let tsunami_cause = empty<Float64>(tsunami_cause_ints.size())
     for (i in 0..tsunami_cause_ints.size()) {
@@ -172,10 +179,27 @@ public func testGeoBubble2() {
     clear()
 }
 
+func testGeodensityplot1(): Unit {
+    let r: Random = Random(0)
+    let data = linspace(-170.0, 170.0, num:3000)
+    let lon = empty<Float64>(data.size())
+    for (i in 0..data.size()) {
+        lon[i] = data[i] + 10.0 * r.nextFloat64()
+    }
+    let lat = empty<Float64>(data.size())
+    for (i in 0..data.size()) {
+        lat[i] = 50.0 * cos(3.0 * lon[i] / 180.0 * PI64) + 10.0 * r.nextFloat64()
+    }
+    geodensityplot(lat, lon)
+    save("./tests/imgs/geography/geodensity1.png", "png")
+    clear()
+} 
+
 public func testGeoPlot() {
     print("  + testGeoPlot\n")
     // testGeoPlot1()
     // testGeoPlot2()
-    testGeoBubble1()
-    testGeoBubble2()
+    // testGeoBubble1()
+    // testGeoBubble2()
+    testGeodensityplot1()
 }
