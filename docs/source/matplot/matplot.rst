@@ -87,7 +87,7 @@ in the pages below correspond directly to those in
 `matplot++ library <https://alandefreitas.github.io/matplotplusplus/>`_.
 Differences in the plots produced are listed in :doc:`differences`.
 
-**Total:** plot types 51/55, examples 290/313 (target: finish by September)
+**Total:** plot types 55/55, examples 290/313
 
 Line Plots (11/11)
 ******************
@@ -149,7 +149,7 @@ Filled Contour   contourf  6/6    :doc:`filled contour`
 Function Contour fcontour  11/11  :doc:`function contour`
 ================ ========= ====== ============
 
-Geography (1/4)
+Geography (4/4)
 ***************
 
 ================= ================ ====== =============
@@ -214,7 +214,7 @@ Fence                fence     3/3    :doc:`fence`
 Ribbon               ribbon    4/4    :doc:`ribbon`
 ==================== ========= ====== ==========
 
-Vector Fields (2/3)
+Vector Fields (3/3)
 *******************
 
 ================ ============ ====== ==========
