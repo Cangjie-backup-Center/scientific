@@ -28,7 +28,7 @@ public func geoplot(): Line {
     return Line(handle)
 }
 
-public func geoplot(latitude: Vector<Float64>, longitude: Vector<Float64>, line_spec: String): Line {
+public func geoplot(latitude: Vector<Float64>, longitude: Vector<Float64>, line_spec!: String = ""): Line {
     let size = latitude.size()
     let handle = unsafe { c_geoplot(latitude.ptr, size, longitude.ptr, size, CString(line_spec)) }
     return Line(handle)
@@ -66,32 +66,70 @@ public func geolimits(latitude_min: Float64, latitude_max: Float64, longitude_mi
     unsafe { c_geolimits(latitude_min, latitude_max, longitude_min, longitude_max); }
 }
 
-public func testGeoPlot1() {
+func testGeoPlot1(): Unit {
     let lat_seattle = 47.62
     let lon_seattle = -122.33
     let lat_anchorage = 61.20
     let lon_anchorage = -149.9
     let lat = vector<Float64>([lat_seattle, lat_anchorage])
     let lon = vector<Float64>([lon_seattle, lon_anchorage])
-    geoplot(lat, lon, "g-*")
+    geoplot(lat, lon, line_spec: "g-*")
     geolimits(45.0, 62.0, -155.0, -120.0)
     save("./tests/imgs/geography/geo_plot1.svg", "svg")
     clear()
 }
 
-public func testGeoPlot2() {
+func testGeoPlot2(): Unit {
     let lat_seattle = 47.62
     let lon_seattle = -122.33
     let lat_anchorage = 61.20
     let lon_anchorage = -149.9
     let lat = vector<Float64>([lat_seattle, lat_anchorage])
     let lon = vector<Float64>([lon_seattle, lon_anchorage])
-    geoplot(lat, lon, "g-*")
+    geoplot(lat, lon, line_spec: "g-*")
     geolimits(45.0, 62.0, -155.0, -120.0)
 
-    text(vector<Float64>([lon_anchorage]), vector<Float64>([lat_anchorage]), ArrayList<String>(["Anchorage"]))
-    text(vector<Float64>([lon_seattle]), vector<Float64>([lat_seattle]), ArrayList<String>(["Seattle"]))
+    text(lon_anchorage, lat_anchorage, "Anchorage")
+    text(lon_seattle, lat_seattle, "Seattle")
     save("./tests/imgs/geography/geo_plot2.svg", "svg")
+    clear()
+}
+
+func testGeoPlot4(): Unit {
+    let lat_seattle = 47.62
+    let lon_seattle = -122.33
+    let lat_anchorage = 61.20
+    let lon_anchorage = -149.9
+    let lat_pt_barrow = 71.38
+    let lon_pt_barrow = -156.47
+    geoplot(vector([lat_seattle, lat_anchorage]),
+            vector([lon_seattle, lon_anchorage]), line_spec: "y-")
+    hold(true)
+    geoplot(vector([lat_seattle, lat_pt_barrow]),
+            vector([lon_seattle, lon_pt_barrow]), line_spec: "b:")
+    geolimits(44.0, 75.0, -170.0, -100.0)
+    text(lon_anchorage, lat_anchorage, "Anchorage")
+    text(lon_seattle, lat_seattle, "Seattle")
+    text(lon_pt_barrow, lat_pt_barrow, "Point Barrow")
+    save("./tests/imgs/geography/geo_plot4.png", "png")
+    clear()
+}
+
+func testGeoPlot5(): Unit {
+    let lat_seattle = 47.62
+    let lon_seattle = -122.33
+    let lat_anchorage = 61.20
+    let lon_anchorage = -149.9
+    let g = geoplot(vector([lat_seattle, lat_anchorage]),
+                    vector([lon_seattle, lon_anchorage]))
+    g.line_width(2.0)
+    hold(true)
+    geolimits(44.0, 75.0, -170.0, -100.0)
+    text(lon_anchorage, lat_anchorage, "Anchorage")
+    text(lon_seattle, lat_seattle, "Seattle")
+    geoplot().color(0.0, 0.71, 0.65, 0.59)
+    gca().color(0.0, 0.4, 0.61, 0.76)
+    save("./tests/imgs/geography/geo_plot5.png", "png")
     clear()
 }
 
@@ -238,9 +276,11 @@ public func testGeoPlot() {
     print("  + testGeoPlot\n")
     // testGeoPlot1()
     // testGeoPlot2()
+    testGeoPlot4()
+    testGeoPlot5()
     // testGeoBubble1()
     // testGeoBubble2()
     // testGeodensityplot1()
-    testGeoscatter1()
-    testGeoscatter2()
+    // testGeoscatter1()
+    // testGeoscatter2()
 }
