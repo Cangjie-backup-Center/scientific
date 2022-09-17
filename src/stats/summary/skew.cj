@@ -4,7 +4,7 @@ import numbers.Float
 import numbers.assertApproxEqual
 import linear.Vector
 
-public func skew<T>(a: Vector<T>): T where T <: Float<T> {
+public func skew<T>(a: Vector<T>, bias!: Bool = true): T where T <: Float<T> {
     let len = a.size()
     let m = mean(a)
     let v = variance(a)
@@ -16,16 +16,17 @@ public func skew<T>(a: Vector<T>): T where T <: Float<T> {
     }
     let n = T.fromInt(len)
 
-    return power(n * (n - T.fromInt(1)) / (n - T.fromInt(2)), T.fromFloat(0.5)) *
-           (T.fromInt(1) / n * s / power(v, T.fromFloat(1.5)))
+    var res = s / n / power(v, T.fromFloat(1.5)) 
+
+    /* If bias == false, then the calculations are corrected for statistical bias. */
+    if(bias == false) {
+        res *= sqrt(n * (n - T.fromFloat(1.0))) / (n - T.fromFloat(2.0))
+    }  
+
+    return res
 }
 
-/*
-from scipy import stats
-x = [0,1,2,3,4,5,6,7,8,9]
-print(stats.skew(x))
-print(stats.kurtosis(x))
-*/
+
 public func testSkew() {
     print("  + testSkew\n")
     var a1 = vector<Float64>(10, { i => Float64(i) })
