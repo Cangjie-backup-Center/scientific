@@ -6,7 +6,6 @@ from encoding import json.*
 
 import stats.summary.testSkew
 import stats.summary.testKurtosis
-import stats.correlation.testPearsonR
 import stats.stattest.testChisquare
 import stats.stattest.testRanktest
 import stats.stattest.testTTest
@@ -87,9 +86,6 @@ func runUnitTests() {
     testSummaryOrder()
     testSkew()
     testKurtosis()
-
-    print("* Test correlation functions\n")
-    testPearsonR() 
 
     print("* Test statistical tests\n")
     testChisquare()

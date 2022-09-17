@@ -3,6 +3,8 @@ package stats.correlation
 /* Pearson correlation coefficient and p-value */
 
 from std import math.*
+from std import unittest.*
+from std import unittest.testmacro.*
 
 import linear.Vector
 import linear.vector
@@ -11,7 +13,7 @@ import stats.random.Random
 import stats.normal.randn
 import stats.summary.mean
 import stats.continuous.betaCDF
-import numbers.assertApproxEqual
+import numbers.approxEqual
 
 public func pearsonr<T>(x: Vector<T>, y: Vector<T>): (Float64, Float64) where T <: Float<T> {
     let n = x.size()
@@ -33,29 +35,29 @@ public func pearsonr<T>(x: Vector<T>, y: Vector<T>): (Float64, Float64) where T 
     return (r, prob)
 }
 
-public func testPearsonR1() {
-    // Test with hand-picked input
-    let (r, prob) = pearsonr(
-        vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0]),
-        vector<Float64>([10.0, 9.0, 2.5, 6.0, 4.0])
-    )
-    assertApproxEqual(r, -0.7426106572325057, atol:1e-10)
-    assertApproxEqual(prob, 0.1505558088534455, atol:1e-10)
-}
+@Test
+public class TestPearsonR {
+    @TestCase
+    func testPearsonR1(): Unit {
+        // Test with hand-picked input
+        let (r, prob) = pearsonr(
+            vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0]),
+            vector<Float64>([10.0, 9.0, 2.5, 6.0, 4.0])
+        )
+        @Assert(approxEqual(r, -0.7426106572325057, atol:1e-10))
+        @Assert(approxEqual(prob, 0.1505558088534455, atol:1e-10))
+    }
 
-public func testPearsonR2() {
-    // Test generated data following y = x + e
-    let r = Random(2)
-    let s: Float64 = 0.5
-    let x = randn(r, 500, 0.0, 1.0)
-    let e = randn(r, 500, 0.0, 0.5)
-    let y = x + e
-    let (pr, prob) = pearsonr(x, y)
-    assertApproxEqual(pr, 0.894537, atol:1e-5)  // depend on random number generator
-    assertApproxEqual(prob, 0.0, atol:1e-5)     // nearly certain
-}
-
-public func testPearsonR() {
-    testPearsonR1()
-    testPearsonR2()
+    @TestCase
+    func testPearsonR2(): Unit {
+        // Test generated data following y = x + e
+        let r = Random(2)
+        let s: Float64 = 0.5
+        let x = randn(r, 500, 0.0, 1.0)
+        let e = randn(r, 500, 0.0, 0.5)
+        let y = x + e
+        let (pr, prob) = pearsonr(x, y)
+        @Assert(approxEqual(pr, 0.894537, atol:1e-5))  // depend on random number generator
+        @Assert(approxEqual(prob, 0.0, atol:1e-5))     // nearly certain
+    }
 }
