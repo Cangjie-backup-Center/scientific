@@ -289,6 +289,10 @@ void c_axes_color_rgba(class matplot::axes_type* ptr, float r, float g, float b,
     ptr->color({r, g, b, a});
 }
 
+void c_axes_color_box_range(class matplot::axes_type* ptr, float cb_min, float cb_max) {
+    ptr->color_box_range(cb_min, cb_max);
+}
+
 float c_get_axes_width(class matplot::axes_type* ptr) {
     return ptr->width();
 }

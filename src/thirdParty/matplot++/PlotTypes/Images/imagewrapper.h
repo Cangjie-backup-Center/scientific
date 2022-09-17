@@ -34,9 +34,9 @@ class matplot::matrix* c_image_3(double* r, double* g, double* b, size_t row, si
 
 class matplot::matrix* c_image_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col);
 
-void c_imagesc(double* C, size_t row, size_t col);
+class matplot::matrix* c_imagesc(double* C, size_t row, size_t col);
 
-void c_imagesc_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col);
+class matplot::matrix* c_imagesc_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col);
 
 class matplot::matrix* c_matrix_alpha(class matplot::matrix* ptr, double alpha);
 
