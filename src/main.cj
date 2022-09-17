@@ -4,12 +4,6 @@ from std import argopt.*
 from std import convert.*
 from encoding import json.*
 
-import stats.summary.testSkew
-import stats.summary.testKurtosis
-import stats.stattest.testChisquare
-import stats.stattest.testRanktest
-import stats.stattest.testTTest
-import stats.summary.testSummaryOrder
 import linear.*
 import linear.benchmarks.*
 import linear.special.*
@@ -78,7 +72,7 @@ func runUnitTests() {
     //print("  + Test continuous distributions\n")
     // continuousPlot()
     // testHist()
-    testImageMatrix()
+    // testImageMatrix()
 /*
     print("* Test summary statistics\n")
     testSummaryBasic()
