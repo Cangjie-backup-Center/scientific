@@ -113,19 +113,36 @@ struct image_info c_imresize(unsigned char* data, size_t nchannel, size_t row, s
     return image_channel_to_info(img2);
 }
 
-void c_image(double* C, size_t row, size_t col) {
+std::vector<matplot::matrix_handle> imatrix_handles;
+class matplot::matrix* c_image(double* C, size_t row, size_t col) {
     auto vec_c = p_tensor_to_vec(C, row, col);
-    image(vec_c);
+    auto handle = image(vec_c);
+    imatrix_handles.push_back(handle);
+    return handle.get();
 }
 
-void c_image_v(double* C, size_t row, size_t col, bool scaled_colorbar) {
-    auto vec_c = p_tensor_to_vec(C, row, col);
-    image(vec_c, scaled_colorbar);
+class matplot::matrix* c_image_3(double* r, double* g, double* b, size_t row, size_t col) {
+    auto vec_r = p_tensor_to_vec(r, row, col);
+    auto vec_g = p_tensor_to_vec(g, row, col);
+    auto vec_b = p_tensor_to_vec(b, row, col);
+    std::tuple<vector_2d, vector_2d, vector_2d> C{vec_r, vec_g, vec_b};
+    auto handle = image(C);
+    imatrix_handles.push_back(handle);
+    return handle.get();
 }
 
-void c_image_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col) {
+class matplot::matrix* c_image_v(double* C, size_t row, size_t col, bool scaled_colorbar) {
     auto vec_c = p_tensor_to_vec(C, row, col);
-    image(x_begin, x_end, y_begin, y_end, vec_c);
+    auto handle = image(vec_c, scaled_colorbar);
+    imatrix_handles.push_back(handle);
+    return handle.get();
+}
+
+class matplot::matrix* c_image_range(double x_begin, double x_end, double y_begin, double y_end, double* C, size_t row, size_t col) {
+    auto vec_c = p_tensor_to_vec(C, row, col);
+    auto handle = image(x_begin, x_end, y_begin, y_end, vec_c);
+    imatrix_handles.push_back(handle);
+    return handle.get();
 }
 
 void c_imagesc(double* C, size_t row, size_t col) {
@@ -138,6 +155,9 @@ void c_imagesc_range(double x_begin, double x_end, double y_begin, double y_end,
     image(x_begin, x_end, y_begin, y_end, vec_c);
 }
 
+class matplot::matrix* c_matrix_alpha(class matplot::matrix* ptr, double alpha) {
+    return  &ptr->alpha(alpha);
+}
 #ifdef __cplusplus
 };
 #endif

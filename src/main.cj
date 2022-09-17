@@ -79,7 +79,8 @@ import stats.mcmc.mala.testMalaLinear
 func runUnitTests() {
     //print("  + Test continuous distributions\n")
     // continuousPlot()
-    testHist()
+    // testHist()
+    testImageMatrix()
 /*
     print("* Test summary statistics\n")
     testSummaryBasic()

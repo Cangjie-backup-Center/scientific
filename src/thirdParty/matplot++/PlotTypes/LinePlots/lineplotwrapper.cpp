@@ -265,6 +265,10 @@ class matplot::axis_type* c_x_axis(class matplot::axes_type* ptr) {
     return &(ptr->x_axis());
 }
 
+class matplot::axis_type* c_y_axis(class matplot::axes_type* ptr) {
+    return &(ptr->y_axis());
+}
+
 class matplot::axis_type* c_r_axis(class matplot::axes_type* ptr) {
     return &(ptr->r_axis());
 }
