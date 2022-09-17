@@ -8,10 +8,9 @@ import linear.zeros
 
 foreign func c_pie_ex(x: CPointer<Float64>, explode: CPointer<Float64>, len: Int64): Unit
 
-foreign func c_pie_ex_label(x: CPointer<Float64>, explode: CPointer<Float64>, labels: CPointer<CString>, 
-                   len: Int64): Unit
+foreign func c_pie_ex_label(x: CPointer<Float64>, explode: CPointer<Float64>, labels: CPointer<CString>,
+                            len: Int64): Unit
 
-//TODO: how to use default arguments of type Vector and Array?
 public func pie(x: Vector<Float64>, explode: Vector<Float64>, labels: Array<String>) {
     let size = x.size()
     if (size != labels.size()) {
