@@ -1,12 +1,16 @@
 package stats.summary
 
 from std import math.*
+from std import unittest.*
+from std import unittest.testmacro.*
+
 import numbers.Float
 import numbers.sqrt
 import numbers.power
 import numbers.log
 import numbers.exp
 import numbers.power
+import numbers.approxEqual
 import numbers.assertApproxEqual
 import linear.empty
 import linear.Vector
@@ -451,185 +455,165 @@ public func variation<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
     return std(a, ddof:ddof) / mean(a)
 }
 
-public func testMean(): Unit {
-    print("    - testMean\n")
-    let a1 = vector<Float32>(10, { i => Float32(i) })
-    assertApproxEqual(mean(a1), Float32(4.5))
+@Test
+public class TestSummaryBasic {
+    @TestCase
+    func testMean(): Unit {
+        let a1 = vector<Float32>(10, { i => Float32(i) })
+        @Assert(approxEqual(mean(a1), Float32(4.5)))
 
-    let a2 = vector<Float32>(1000, { i => Float32(i) })
-    assertApproxEqual(mean(a2), Float32(499.5))
+        let a2 = vector<Float32>(1000, { i => Float32(i) })
+        @Assert(approxEqual(mean(a2), Float32(499.5)))
 
-    let a3 = vector<Float64>(100000, { i => Float64(i) })
-    assertApproxEqual(mean(a3), Float64(49999.5))
-}
+        let a3 = vector<Float64>(100000, { i => Float64(i) })
+        @Assert(approxEqual(mean(a3), Float64(49999.5)))
+    }
 
-public func testVariance() {
-    print("    - testVariance\n")
-    let a1 = vector<Float32>(10, { i => Float32(i) })
-    assertApproxEqual(variance(a1), Float32(8.25))
+    @TestCase
+    func testVariance(): Unit {
+        let a1 = vector<Float32>(10, { i => Float32(i) })
+        @Assert(approxEqual(variance(a1), Float32(8.25)))
 
-    let a2 = vector<Float64>(1000, { i => Float64(i) })
-    assertApproxEqual(variance(a2), Float64(83333.25), atol:1e-2)
+        let a2 = vector<Float64>(1000, { i => Float64(i) })
+        @Assert(approxEqual(variance(a2), Float64(83333.25), atol:1e-2))
 
-    let a3 = vector<Float64>(100000, { i => Float64(i) })
-    assertApproxEqual(variance(a3), Float64(833333333.25), atol:1e-2)
-}
+        let a3 = vector<Float64>(100000, { i => Float64(i) })
+        @Assert(approxEqual(variance(a3), Float64(833333333.25), atol:1e-2))
+    }
 
-public func testCovariance() {
-    print("    - testCovariance\n")
-    let a1 = vector<Float32>(10, { i => Float32(i) })
-    let b1 = vector<Float32>(10, { i => Float32(i+2) })
-    assertApproxEqual(covariance(a1, b1), Float32(8.25))
+    @TestCase
+    func testCovariance(): Unit {
+        let a1 = vector<Float32>(10, { i => Float32(i) })
+        let b1 = vector<Float32>(10, { i => Float32(i+2) })
+        @Assert(approxEqual(covariance(a1, b1), Float32(8.25)))
 
-    let a2 = vector<Float64>(1000, { i => Float64(i) })
-    let b2 = vector<Float64>(1000, { i => Float64(i+2) })
-    assertApproxEqual(covariance(a2, b2), Float64(83333.25), atol:1e-2)
+        let a2 = vector<Float64>(1000, { i => Float64(i) })
+        let b2 = vector<Float64>(1000, { i => Float64(i+2) })
+        @Assert(approxEqual(covariance(a2, b2), Float64(83333.25), atol:1e-2))
 
-    let a3 = vector<Float64>(100000, { i => Float64(i) })
-    let b3 = vector<Float64>(100000, { i => Float64(i+2) })
-    assertApproxEqual(covariance(a3, b3), Float64(833333333.25), atol:1e-2)
-}
+        let a3 = vector<Float64>(100000, { i => Float64(i) })
+        let b3 = vector<Float64>(100000, { i => Float64(i+2) })
+        @Assert(approxEqual(covariance(a3, b3), Float64(833333333.25), atol:1e-2))
+    }
 
-public func testStd() {
-    print("    - testStd\n")
-    let a1 = vector<Float32>(10, { i => Float32(i) })
-    assertApproxEqual(std(a1), Float32(2.872281), atol:1e-5)
+    @TestCase
+    func testStd(): Unit {
+        let a1 = vector<Float32>(10, { i => Float32(i) })
+        @Assert(approxEqual(std(a1), Float32(2.872281), atol:1e-5))
 
-    let a2 = vector<Float64>(1000, { i => Float64(i) })
-    assertApproxEqual(std(a2), Float64(288.674990), atol:1e-6)
+        let a2 = vector<Float64>(1000, { i => Float64(i) })
+        @Assert(approxEqual(std(a2), Float64(288.674990), atol:1e-6))
 
-    let a3 = vector<Float64>(100000, { i => Float64(i) })
-    assertApproxEqual(std(a3), Float64(28867.513458), atol:1e-6)
-}
+        let a3 = vector<Float64>(100000, { i => Float64(i) })
+        @Assert(approxEqual(std(a3), Float64(28867.513458), atol:1e-6))
+    }
 
-public func tesGmean() {
-    print("    - testGmean\n")
-    let a1 = vector([1.0, 4.0])
-    assertApproxEqual(gmean(a1), 2.0, atol:1e-10)
-    
-    let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
-    assertApproxEqual(gmean(a2), 3.3800151591412964, atol:1e-10)
+    @TestCase
+    func testGmean(): Unit {
+        let a1 = vector([1.0, 4.0])
+        @Assert(approxEqual(gmean(a1), 2.0, atol:1e-10))
+        
+        let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
+        @Assert(approxEqual(gmean(a2), 3.3800151591412964, atol:1e-10))
 
-    let a3 = vector([1.0, 4.0, 7.0])
-    let weight3 = vector([3.0, 1.0, 3.0])
-    assertApproxEqual(gmean(a3, weight3), 2.80668351922014, atol:1e-10)
+        let a3 = vector([1.0, 4.0, 7.0])
+        let weight3 = vector([3.0, 1.0, 3.0])
+        @Assert(approxEqual(gmean(a3, weight3), 2.80668351922014, atol:1e-10))
 
-    let a4 = vector<Float32>([1.0, 4.0, 7.0])
-    let weight4 = vector<Float32>([3.0, 1.0, 3.0])
-    assertApproxEqual(gmean(a4, weight4), Float32(2.8066835), atol:1e-6)
-}
+        let a4 = vector<Float32>([1.0, 4.0, 7.0])
+        let weight4 = vector<Float32>([3.0, 1.0, 3.0])
+        @Assert(approxEqual(gmean(a4, weight4), Float32(2.8066835), atol:1e-6))
+    }
 
-public func tesHmean() {
-    print("    - testHmean\n")
-    let a1 = vector([1.0, 4.0])
-    assertApproxEqual(hmean(a1), 1.6, atol:1e-10)
-    
-    let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
-    assertApproxEqual(hmean(a2), 2.6997245179063363, atol:1e-10)
+    @TestCase
+    func testHmean(): Unit {
+        let a1 = vector([1.0, 4.0])
+        @Assert(approxEqual(hmean(a1), 1.6, atol:1e-10))
+        
+        let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
+        @Assert(approxEqual(hmean(a2), 2.6997245179063363, atol:1e-10))
 
-    let a3 = vector([1.0, 4.0, 7.0])
-    let weight = vector([3.0, 1.0, 3.0])
-    assertApproxEqual(hmean(a3, weight), 1.9029126213592233, atol:1e-10)
-}
+        let a3 = vector([1.0, 4.0, 7.0])
+        let weight = vector([3.0, 1.0, 3.0])
+        @Assert(approxEqual(hmean(a3, weight), 1.9029126213592233, atol:1e-10))
+    }
 
-public func tesTmean() {
-    print("    - testTmean\n")
-    let a1 = vector<Float64>(20, { i => Float64(i) })
-    assertApproxEqual(tmean(a1), 9.5)
+    @TestCase
+    func testTmean(): Unit {
+        let a1 = vector<Float64>(20, { i => Float64(i) })
+        @Assert(approxEqual(tmean(a1), 9.5))
+        @Assert(approxEqual(tmean(a1, [3.0, 17.0]), 10.0))
+        @Assert(approxEqual(tmean(a1, [3.0, 17.0], [true, false]), 9.5))
+    }
 
-    assertApproxEqual(tmean(a1, [3.0, 17.0]), 10.0)
+    @TestCase
+    func testMoment(): Unit {
+        let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
+        @Assert(approxEqual(moment(a1, 1), 0.0))
+        @Assert(approxEqual(moment(a1, 2), 2.0))
+    }
 
-    assertApproxEqual(tmean(a1, [3.0, 17.0], [true, false]), 9.5)
-}
+    @TestCase
+    func testKstat(): Unit {
+        let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
+        @Assert(approxEqual(kstat(a1, 1), 3.0))
+        @Assert(approxEqual(kstat(a1, 2), 2.5))
+        @Assert(approxEqual(kstat(a1, 3), 0.0))
+        @Assert(approxEqual(kstat(a1, 4), -7.5))
+    }
 
-public func testMoment() {
-    print("    - testMoment\n")
-    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
-    assertApproxEqual(moment(a1, 1), 0.0)
-    assertApproxEqual(moment(a1, 2), 2.0)
-}
+    @TestCase
+    func testKstatvar(): Unit {
+        let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
+        @Assert(approxEqual(kstatvar(a1, 1), 0.5))
+        @Assert(approxEqual(kstatvar(a1, 2), 1.0833333, atol:1e-6))
+    }
 
-public func testKstat() {
-    print("    - testKstat\n")
-    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
-    assertApproxEqual(kstat(a1, 1), 3.0)
-    assertApproxEqual(kstat(a1, 2), 2.5)
-    assertApproxEqual(kstat(a1, 3), 0.0)
-    assertApproxEqual(kstat(a1, 4), -7.5)
-}
+    @TestCase
+    func testTvar(): Unit {
+        let a1 = vector<Float64>(20, { i => Float64(i) })
+        @Assert(approxEqual(tvar(a1), 35.0))
 
-public func testKstatvar() {
-    print("    - testKstatvar\n")
-    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0])
-    assertApproxEqual(kstatvar(a1, 1), 0.5)
-    assertApproxEqual(kstatvar(a1, 2), 1.0833333, atol:1e-6)
-}
+        @Assert(approxEqual(tvar(a1, [3.0, 17.0]), 20.0))
+    }
 
-public func testTvar() {
-    print("    - testTvar\n")
-    let a1 = vector<Float64>(20, { i => Float64(i) })
-    assertApproxEqual(tvar(a1), 35.0)
+    @TestCase
+    func testTmin(): Unit {
+        let a1 = vector<Float64>(20, { i => Float64(i) })
 
-    assertApproxEqual(tvar(a1, [3.0, 17.0]), 20.0)
-}
+        @Assert(approxEqual(tmin(a1), 0.0))
+        @Assert(approxEqual(tmin(a1, 13.0), 13.0))
+        @Assert(approxEqual(tmin(a1, 13.0, false), 14.0))
+    }
 
-public func testTmin() {
-    print("    - testTmin\n")
-    let a1 = vector<Float64>(20, { i => Float64(i) })
+    @TestCase
+    func testTmax(): Unit {
+        let a1 = vector<Float64>(20, { i => Float64(i) })
 
-    assertApproxEqual(tmin(a1), 0.0)
-    assertApproxEqual(tmin(a1, 13.0), 13.0)
-    assertApproxEqual(tmin(a1, 13.0, false), 14.0)
-}
+        @Assert(approxEqual(tmax(a1), 19.0))
+        @Assert(approxEqual(tmax(a1, 13.0), 13.0))
+        @Assert(approxEqual(tmax(a1, 13.0, false), 12.0))
+    }
 
+    @TestCase
+    func testTstd(): Unit {
+        let a1 = vector<Float64>(20, { i => Float64(i) })
 
-public func testTmax() {
-    print("    - testTmax\n")
-    let a1 = vector<Float64>(20, { i => Float64(i) })
+        @Assert(approxEqual(tstd(a1),              5.9160797830996161, atol:1e-10))
+        @Assert(approxEqual(tstd(a1, [3.0, 17.0]), 4.4721359549995796, atol:1e-10))
+    }
 
-    assertApproxEqual(tmax(a1), 19.0)
-    assertApproxEqual(tmax(a1, 13.0), 13.0)
-    assertApproxEqual(tmax(a1, 13.0, false), 12.0)
-}
+    @TestCase
+    func testTsem(): Unit {
+        let a1 = vector<Float64>(20, { i => Float64(i) })
 
-public func testTstd() {
-    print("    - testTstd\n")
-    let a1 = vector<Float64>(20, { i => Float64(i) })
+        @Assert(approxEqual(tsem(a1),              1.3228756555322954, atol:1e-10))
+        @Assert(approxEqual(tsem(a1, [3.0, 17.0]), 1.1547005383792515, atol:1e-10))
+    }
 
-    assertApproxEqual(tstd(a1),              5.9160797830996161, atol:1e-10)
-    assertApproxEqual(tstd(a1, [3.0, 17.0]), 4.4721359549995796, atol:1e-10)
-}
-
-public func testTsem() {
-    print("    - testTsem\n")
-    let a1 = vector<Float64>(20, { i => Float64(i) })
-
-    assertApproxEqual(tsem(a1),              1.3228756555322954, atol:1e-10)
-    assertApproxEqual(tsem(a1, [3.0, 17.0]), 1.1547005383792515, atol:1e-10)
-}
-
-public func testVariation() {
-    print("    - testVariation\n")
-    let a1 = vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0])
-    assertApproxEqual(variation(a1, ddof:1), 0.5270462766947299, atol:1e-10)
-}
-
-public func testSummaryBasic() {
-    print("  + testSummaryBasic\n")
-    testMean()
-    testVariance()
-    testCovariance()
-    testStd()
-    tesGmean()
-    tesHmean() 
-    tesTmean() 
-    testMoment() 
-    testKstat()
-    testKstatvar()
-    testTvar()
-    testTmin()
-    testTmax()
-    testTstd()
-    testTsem()
-    testVariation()
+    @TestCase
+    func testVariation(): Unit {
+        let a1 = vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0])
+        @Assert(approxEqual(variation(a1, ddof:1), 0.5270462766947299, atol:1e-10))
+    }
 }

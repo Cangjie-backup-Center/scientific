@@ -9,7 +9,6 @@ import stats.summary.testKurtosis
 import stats.stattest.testChisquare
 import stats.stattest.testRanktest
 import stats.stattest.testTTest
-import stats.summary.testSummaryBasic
 import stats.summary.testSummaryOrder
 import linear.*
 import linear.benchmarks.*
