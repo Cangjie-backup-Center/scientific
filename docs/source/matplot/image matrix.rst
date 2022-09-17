@@ -53,3 +53,45 @@ Result:
 .. image:: ../../../tests/imgs/imagematrix/imagematrix3.png
     :align: center
     :width: 360
+
+4.
+
+::
+
+    let r = matrix<Float64>(
+        [[1.0, 2.0, 3.0],
+         [4.0, 5.0, 6.0],
+         [7.0, 8.0, 9.0]])
+    let r_new = r.apply({t => t * 25.5})
+    let g = matrix<Float64>(
+        [[0.0, 0.0, 0.0],
+         [0.0, 0.0, 0.0],
+         [0.0, 0.0, 0.0]])
+    let b = matrix<Float64>(
+        [[0.0, 0.0, 0.0],
+         [0.0, 0.0, 0.0],
+         [0.0, 0.0, 0.0]])
+    image(r_new, g, b)
+
+Result:
+
+.. image:: ../../../tests/imgs/imagematrix/imagematrix4.png
+    :align: center
+    :width: 360
+
+5.
+
+::
+
+    let C = matrix<Float64>(
+        [[1.0, 2.0, 3.0],
+         [4.0, 5.0, 6.0],
+         [7.0, 8.0, 9.0]])
+    let im = image(C)
+    im.alpha(0.5)
+
+Result:
+
+.. image:: ../../../tests/imgs/imagematrix/imagematrix5.png
+    :align: center
+    :width: 360

@@ -70,3 +70,95 @@ Result:
     imshow("./tests/imgs/imshow/lena_color.tiff")
 
 Result: same as Example 1.
+
+5. This example demonstrates the use of palettes. The gray-scale image is
+shown using green colors.
+
+::
+
+    let image = imread("./tests/imgs/imshow/lena_gray.tiff")
+    imshow(image[0].asMatrix())
+    colormap(Palette.Greens)
+
+Result:
+
+.. image:: ../../../tests/imgs/imshow/imshow_5.png
+    :align: center
+    :width: 360
+
+6. This example shows the same image using another palette: the default color map.
+
+::
+
+    let image = imread("./tests/imgs/imshow/lena_gray.tiff")
+    imshow(image[0].asMatrix())
+    colormap(Palette.DefaultMap)
+
+Result:
+
+.. image:: ../../../tests/imgs/imshow/imshow_6.png
+    :align: center
+    :width: 360
+
+7. This example illustrates the vignette transformation on images.
+
+::
+
+    let image = imread("./tests/imgs/imshow/lena_color.tiff")
+    let image2 = imvignette(image)
+    imshow(image2)
+
+.. image:: ../../../tests/imgs/imshow/imshow_7.png
+    :align: center
+    :width: 360
+
+8. The effect of vignette on the gray-scale image.
+
+::
+
+    let image = imread("./tests/imgs/imshow/lena_gray.tiff")
+    let image2 = imvignette(image)
+    imshow(image2)
+
+.. image:: ../../../tests/imgs/imshow/imshow_8.png
+    :align: center
+    :width: 360
+
+9. This example shows the effect of resizing an image. The interpolation
+method used is bilinear.
+
+::
+
+    let image = imread("./tests/imgs/imshow/lena_color.tiff")
+    let image2 = imresize(image, 0.1, interpolation: ImageInterpolation.Bilinear)
+    imshow(image2)
+
+.. image:: ../../../tests/imgs/imshow/imshow_9.png
+    :align: center
+    :width: 360
+
+10. This example shows the effect of resizing the vignette of an image.
+The interpolation method is the default one (bicubic).
+
+::
+
+    let image = imread("./tests/imgs/imshow/lena_color.tiff")
+    let image2 = imvignette(image)
+    let image3 = imresize(image2, 0.5)
+    imshow(image3)
+
+.. image:: ../../../tests/imgs/imshow/imshow_10.png
+    :align: center
+    :width: 360
+
+11. This example shows another palette using blue colors.
+
+::
+
+    let image = imread("./tests/imgs/imshow/lena_gray.tiff")
+    imshow(image[0].asMatrix())
+    colormap(Palette.Blues)
+
+.. image:: ../../../tests/imgs/imshow/imshow_11.png
+    :align: center
+    :width: 360

@@ -87,7 +87,7 @@ in the pages below correspond directly to those in
 `matplot++ library <https://alandefreitas.github.io/matplotplusplus/>`_.
 Differences in the plots produced are listed in :doc:`differences`.
 
-**Total:** plot types 55/55, examples 290/313
+**Total:** plot types 55/55, examples 294/313
 
 Line Plots (11/11)
 ******************
@@ -176,11 +176,11 @@ Images (3/3)
 ************
 
 ================ ========= ====== ==========
-Type             Method    16/20  Link
+Type             Method    20/20  Link
 ================ ========= ====== ==========
 Image Show       imshow    11/11  :doc:`imshow`
-Image Matrix     image     3/3    :doc:`image matrix`
-Scaled Image     imagesc   2/6    :doc:`scaled image`
+Image Matrix     image     5/5    :doc:`image matrix`
+Scaled Image     imagesc   4/4    :doc:`scaled image`
 ================ ========= ====== ==========
 
 Polar Plots (5/5)
