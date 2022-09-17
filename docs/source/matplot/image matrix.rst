@@ -82,6 +82,7 @@ Result:
 5.
 
 ::
+
     let line = linspace(1.0, 3.0)
     plot(line)
     hold(true)

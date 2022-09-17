@@ -88,8 +88,7 @@ Description
 
 .. function:: imagesc(C)
     
-    :param C: Matrix<Float64>
-    color
+    :param C: Matrix<Float64>, color of the image
 
     Show array as image and scale the colorbar
 
