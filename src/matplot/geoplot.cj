@@ -6,10 +6,12 @@ from std import collection.*
 import numbers.Number
 import linear.Vector
 
+foreign func c_geoplot_empty(): CPointer<Unit>
 foreign func c_geoplot(latitude: CPointer<Float64>, x_len: Int64, longitude: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_geobubble(latitude: CPointer<Float64>, longitude: CPointer<Float64>, sizes: CPointer<Float64>, len: Int64): CPointer<Unit>
 foreign func c_geobubble_colors(latitude: CPointer<Float64>, longitude: CPointer<Float64>, sizes: CPointer<Float64>, colors: CPointer<Float64>, len: Int64): CPointer<Unit>
 foreign func c_geodensityplot(latitude: CPointer<Float64>, longitude: CPointer<Float64>, len: Int64): CPointer<Unit>
+foreign func c_geoscatter(latitude: CPointer<Float64>, longitude: CPointer<Float64>, sizes: CPointer<Float64>, colors: CPointer<Float64>, len: Int64): CPointer<Unit>
 foreign func c_geolimits(latitude_min: Float64, latitude_max: Float64, longitude_min: Float64, longitude_max: Float64): Unit
 
 public class Circles {
@@ -21,31 +23,46 @@ public class Circles {
     }
 }
 
-public func geoplot(latitude: Vector<Float64>, longitude: Vector<Float64>, line_spec: String) {
+public func geoplot(): Line {
+    let handle = unsafe { c_geoplot_empty() }
+    return Line(handle)
+}
+
+public func geoplot(latitude: Vector<Float64>, longitude: Vector<Float64>, line_spec: String): Line {
     let size = latitude.size()
     let handle = unsafe { c_geoplot(latitude.ptr, size, longitude.ptr, size, CString(line_spec)) }
     return Line(handle)
 }
 
-public func geobubble(latitude: Vector<Float64>, longitude: Vector<Float64>, sizes: Vector<Float64>) {
+public func geobubble(latitude: Vector<Float64>, longitude: Vector<Float64>,
+                      sizes: Vector<Float64>): Circles {
     let len = latitude.size()
     let handle = unsafe { c_geobubble(latitude.ptr, longitude.ptr, sizes.ptr, len) }
     return Circles(handle)
 }
 
-public func geobubble(latitude: Vector<Float64>, longitude: Vector<Float64>, sizes: Vector<Float64>, colors: Vector<Float64>) {
+public func geobubble(latitude: Vector<Float64>, longitude: Vector<Float64>,
+                      sizes: Vector<Float64>, colors: Vector<Float64>): Circles {
     let len = latitude.size()
     let handle = unsafe { c_geobubble_colors(latitude.ptr, longitude.ptr, sizes.ptr, colors.ptr, len) }
     return Circles(handle)
 }
 
-public func geodensityplot(latitude: Vector<Float64>, longitude: Vector<Float64>) {
+public func geodensityplot(latitude: Vector<Float64>, longitude: Vector<Float64>): Line {
     let len = latitude.size()
     let handle = unsafe { c_geodensityplot(latitude.ptr, longitude.ptr, len) }
     return Line(handle)
 }
 
-public func geolimits(latitude_min: Float64, latitude_max: Float64, longitude_min: Float64, longitude_max: Float64) {
+public func geoscatter(latitude: Vector<Float64>, longitude: Vector<Float64>,
+                       sizes: Vector<Float64>, colors: Vector<Float64>): Line {
+    let len = latitude.size()
+    let handle = unsafe { c_geoscatter(latitude.ptr, longitude.ptr, sizes.ptr, colors.ptr, len )}
+    return Line(handle)
+}
+
+public func geolimits(latitude_min: Float64, latitude_max: Float64, longitude_min: Float64,
+                      longitude_max: Float64): Unit {
     unsafe { c_geolimits(latitude_min, latitude_max, longitude_min, longitude_max); }
 }
 
@@ -193,7 +210,29 @@ func testGeodensityplot1(): Unit {
     geodensityplot(lat, lon)
     save("./tests/imgs/geography/geodensity1.png", "png")
     clear()
-} 
+}
+
+func testGeoscatter1(): Unit {
+    let lon = linspace(-170.0, 170.0, num:35)
+    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * PI64)})
+    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * PI64)) / 7.0})
+    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * PI64)})
+    geoscatter(lat, lon, A, C).marker(MarkerStyle.UpwardPointingTriangle)
+    save("./tests/imgs/geography/geoscatter1.png", "png")
+    clear()
+}
+
+func testGeoscatter2(): Unit {
+    let lon = linspace(-170.0, 170.0, num:35)
+    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * PI64)})
+    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * PI64)) / 7.0})
+    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * PI64)})
+    geoscatter(lat, lon, A, C).marker(MarkerStyle.UpwardPointingTriangle)
+    geoplot().color(0.0, 0.71, 0.65, 0.59)
+    gca().color(0.0, 0.4, 0.61, 0.76)
+    save("./tests/imgs/geography/geoscatter2.png", "png")
+    clear()
+}
 
 public func testGeoPlot() {
     print("  + testGeoPlot\n")
@@ -201,5 +240,7 @@ public func testGeoPlot() {
     // testGeoPlot2()
     // testGeoBubble1()
     // testGeoBubble2()
-    testGeodensityplot1()
+    // testGeodensityplot1()
+    testGeoscatter1()
+    testGeoscatter2()
 }

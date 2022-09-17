@@ -18,6 +18,7 @@ foreign func c_marker_indices(line: CPointer<Unit>, indices: CPointer<Int64>, in
 /* Return pointer to matplot::line. */
 foreign func c_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
 foreign func c_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
+foreign func c_color_rgba(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): CPointer<Unit>
 foreign func c_line_width(line: CPointer<Unit>, line_width: Float32): CPointer<Unit>
 foreign func c_line_style(line: CPointer<Unit>, line_style: CString): CPointer<Unit>
 foreign func c_marker_str(line: CPointer<Unit>, marker: CString): CPointer<Unit>
@@ -100,6 +101,11 @@ public open class Line {
 
     public func color(r: Float32, g: Float32, b: Float32): Line {
         this.ptr = unsafe { c_color_rgb(this.ptr, r, g, b) }
+        return this
+    }
+
+    public func color(r: Float32, g: Float32, b: Float32, a: Float32): Line {
+        this.ptr = unsafe { c_color_rgba(this.ptr, r, g, b, a) }
         return this
     }
     

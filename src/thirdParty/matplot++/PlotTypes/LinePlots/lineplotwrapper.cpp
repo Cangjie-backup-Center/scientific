@@ -146,6 +146,10 @@ class matplot::line* c_color_rgb(class matplot::line* line_handle, float r, floa
     return &line_handle->color({r, g, b});
 }
 
+class matplot::line* c_color_rgba(class matplot::line* line_handle, float r, float g, float b, float a) {
+    return &line_handle->color({r, g, b, a});
+}
+
 class matplot::line* c_line_width(class matplot::line* line_handle, float line_width) {
     return &line_handle->line_width(line_width);
 }
@@ -275,6 +279,10 @@ float c_get_axes_x_origin(class matplot::axes_type* ptr) {
 
 void c_axes_x_origin(class matplot::axes_type* ptr, float x) {
     ptr->x_origin(x);
+}
+
+void c_axes_color_rgba(class matplot::axes_type* ptr, float r, float g, float b, float a) {
+    ptr->color({r, g, b, a});
 }
 
 float c_get_axes_width(class matplot::axes_type* ptr) {

@@ -57,6 +57,8 @@ class matplot::line* c_color_str(class matplot::line* line_handle, char* c);
 
 class matplot::line* c_color_rgb(class matplot::line* line_handle, float r, float g, float b);
 
+class matplot::line* c_color_rgba(class matplot::line* line_handle, float r, float g, float b, float a);
+
 class matplot::line* c_line_width(class matplot::line* line_handle, float line_width);
 
 class matplot::line* c_line_style(class matplot::line* line_handle, char* line_style);
@@ -98,6 +100,8 @@ void c_legend(bool visible);
 float c_get_axes_x_origin(class matplot::axes_type* ptr);
 
 void c_axes_x_origin(class matplot::axes_type* ptr, float x);
+
+void c_axes_color_rgba(class matplot::axes_type* ptr, float r, float g, float b, float a);
 
 float c_get_axes_width(class matplot::axes_type* ptr);
 

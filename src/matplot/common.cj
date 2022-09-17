@@ -49,6 +49,7 @@ foreign func c_get_axes_width(axes: CPointer<Unit>): Float32
 foreign func c_axes_width(axes: CPointer<Unit>, w: Float32): Unit
 foreign func c_get_axes_x_origin(axes: CPointer<Unit>): Float32
 foreign func c_axes_x_origin(axes: CPointer<Unit>, f: Float32): Unit
+foreign func c_axes_color_rgba(axes: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): Unit
 /* Return pointer to matplot::axis_type. */
 foreign func c_x_axis(ptr: CPointer<Unit>): CPointer<Unit>
 foreign func c_r_axis(ptr: CPointer<Unit>): CPointer<Unit>
@@ -184,6 +185,10 @@ public class AxesType {
 
     public func x_origin(x: Float32): Unit {
         unsafe { c_axes_x_origin(this.ptr, x) }
+    }
+
+    public func color(r: Float32, g: Float32, b: Float32, a: Float32): Unit {
+        unsafe { c_axes_color_rgba(this.ptr, r, g, b, a) }
     }
 
     public func width(): Float32 {
