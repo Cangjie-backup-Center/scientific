@@ -316,16 +316,16 @@ public func testImageMatrix4() {
 }
 
 public func testImageMatrix5() {
-    // let line = linspace(1.0, 3.0)
-    // plot(line)
-    // hold(true)
+    let line = linspace(1.0, 3.0)
+    plot(line)
+    hold(true)
     let C = matrix<Float64>(
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0],
          [7.0, 8.0, 9.0]])
     let im = image(C)
     im.alpha(0.5)
-    // gca().y_axis().reverse(false)
+    gca().y_axis().reverse(false)
 
     save("./tests/imgs/imagematrix/imagematrix5.png", "png")
     clear()
@@ -371,9 +371,9 @@ public func testImagesc4() {
     let im = imagesc(5.0, 8.0, 3.0, 6.0, C)
     gca().color_box_range(4.0, 18.0)
     // alpha() can't save as png, but svg will also be different
-    // im.alpha(0.5)
+    im.alpha(0.5)
 
-    save("./tests/imgs/imagesc/imagesc4.png", "png")
+    save("./tests/imgs/imagesc/imagesc4.svg", "svg")
     clear()
 }
 
