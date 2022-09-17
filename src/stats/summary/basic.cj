@@ -41,7 +41,7 @@ public func std<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
     return sqrt(variance(a, ddof:ddof))
 }
 
-public func covariance<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
+public func covariance<T>(a: Vector<T>, b: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
     if (a.size() != b.size()) {
         throw IllegalArgumentException("covariance: input must be vectors of same size.")
     }
@@ -56,7 +56,7 @@ public func covariance<T>(a: Vector<T>, b: Vector<T>): T where T <: Float<T> {
         sab = sab + a[i] * b[i]
     }
 
-    var n = T.fromInt(len)
+    var n = T.fromInt(len - ddof)
     return sab / n - (sa / n) * (sb / n)
 }
 
