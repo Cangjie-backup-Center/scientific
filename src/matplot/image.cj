@@ -25,6 +25,7 @@ foreign func c_imread(filename: CString): ImageInfo
 foreign func c_imshow(data: CPointer<UInt8>, nchannel: Int64, row: Int64, col: Int64): Unit
 foreign func c_imshow_gray(data: CPointer<UInt8>, row: Int64, col: Int64): Unit
 foreign func c_imshow_file(filename: CString): Unit
+foreign func c_imvignette(data: CPointer<UInt8>, nchannel: Int64, row: Int64, col: Int64): ImageInfo
 foreign func c_image(C: CPointer<Float64>, row: Int64, col: Int64): Unit
 foreign func c_image_v(C: CPointer<Float64>, row: Int64, col: Int64, scaled_colorbar: Bool): Unit
 foreign func c_image_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Float64>, row: Int64, col: Int64): Unit
@@ -51,6 +52,16 @@ public func imshow(img: Matrix<UInt8>): Unit {
 
 public func imshow(filename: String): Unit {
     unsafe { c_imshow_file(CString(filename)) }
+}
+
+public func imvignette(img: Tensor<UInt8>): Tensor<UInt8> {
+    let shape = img.shape()
+    if (shape.size() != 3) {
+        throw IllegalArgumentException("imvignette: tensor argument must have 3 dimensions")
+    }
+    let info: ImageInfo = unsafe { c_imvignette(img.ptr, shape[0], shape[1], shape[2]) }
+    let res = tensor<UInt8>(info.data, [info.nchannel, info.row, info.col])
+    return res
 }
 
 public func image(C: Matrix<Float64>) {
@@ -119,7 +130,7 @@ public func testImageShow4() {
     clear()
 }
 
-public func testImageShow5() {
+func testImageShow5(): Unit {
     let image = imread("./tests/imgs/imshow/lena_gray.tiff")
     imshow(image[0].asMatrix())
     colormap(Palette.Greens)
@@ -127,11 +138,27 @@ public func testImageShow5() {
     clear()
 }
 
-public func testImageShow6() {
+func testImageShow6(): Unit {
     let image = imread("./tests/imgs/imshow/lena_gray.tiff")
     imshow(image[0].asMatrix())
     colormap(Palette.DefaultMap)
     save("./tests/imgs/imshow/imshow_6.png", "png")
+    clear()
+}
+
+func testImageShow7(): Unit {
+    let image = imread("./tests/imgs/imshow/lena_color.tiff")
+    let image2 = imvignette(image)
+    imshow(image2)
+    save("./tests/imgs/imshow/imshow_7.png", "png")
+    clear()
+}
+
+func testImageShow8(): Unit {
+    let image = imread("./tests/imgs/imshow/lena_gray.tiff")
+    let image2 = imvignette(image)
+    imshow(image2)
+    save("./tests/imgs/imshow/imshow_8.png", "png")
     clear()
 }
 
@@ -140,8 +167,10 @@ public func testImageShow() {
     // testImageShow2()
     // testImageShow3()
     // testImageShow4()
-    testImageShow5()
-    testImageShow6()
+    // testImageShow5()
+    // testImageShow6()
+    testImageShow7()
+    testImageShow8()
 }
 
 public func testImageMatrix1() {

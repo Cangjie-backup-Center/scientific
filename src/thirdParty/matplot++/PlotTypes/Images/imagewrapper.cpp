@@ -9,8 +9,7 @@ using namespace matplot;
 extern "C" {
 #endif
 
-image_info c_imread(char* filename) {
-    vector<vector<vector<unsigned char>>> img = imread(string(filename));
+image_info image_channel_to_info(image_channels_t &img) {
     image_info info;
     info.nchannel = img.size();
     info.row = img[0].size();
@@ -30,8 +29,8 @@ image_info c_imread(char* filename) {
     return info;
 }
 
-void c_imshow(unsigned char* data, size_t nchannel, size_t row, size_t col) {
-    vector<vector<vector<unsigned char>>> img(nchannel);
+image_channels_t image_info_to_channels(unsigned char* data, size_t nchannel, size_t row, size_t col) {
+    image_channels_t img(nchannel);
     for (size_t i = 0; i < nchannel; i++) {
         img[i] = vector<vector<unsigned char>>(row);
         for (size_t j = 0; j < row; j++) {
@@ -47,6 +46,16 @@ void c_imshow(unsigned char* data, size_t nchannel, size_t row, size_t col) {
             }
         }
     }
+    return img;
+}
+
+image_info c_imread(char* filename) {
+    image_channels_t img = imread(string(filename));
+    return image_channel_to_info(img);
+}
+
+void c_imshow(unsigned char* data, size_t nchannel, size_t row, size_t col) {
+    image_channels_t img = image_info_to_channels(data, nchannel, row, col);
     imshow(img);
 }
 
@@ -67,6 +76,12 @@ void c_imshow_gray(unsigned char* data, size_t row, size_t col) {
 
 void c_imshow_file(char* filename) {
     imshow(string(filename));
+}
+
+struct image_info c_imvignette(unsigned char* data, size_t nchannel, size_t row, size_t col) {
+    image_channels_t img = image_info_to_channels(data, nchannel, row, col);
+    image_channels_t img2 = imvignette(img);
+    return image_channel_to_info(img2);
 }
 
 void c_image(double* C, size_t row, size_t col) {
