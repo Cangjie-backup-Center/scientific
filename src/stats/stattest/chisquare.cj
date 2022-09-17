@@ -3,12 +3,15 @@ package stats.stattest
 /* Power-divergence and chi-square test. */
 
 from std import math.*
+from std import unittest.*
+from std import unittest.testmacro.*
 
 import linear.Vector
 import linear.vector
 import linear.sum
 import linear.power
 import numbers.Float
+import numbers.approxEqual
 import numbers.assertApproxEqual
 import stats.summary.mean
 import stats.continuous.chisqCDF
@@ -101,59 +104,59 @@ public func chisquare(
     return powerDivergence(f_obs, ddof:ddof, method:"pearson")
 }
 
-public func testChisquare1() {
-    // Simple Chi-square test, expected frequency set to uniform.
-    let (stat, prob) = chisquare(
-        vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0])
-    )
-    assertApproxEqual(stat, 2.0, atol:1e-10)
-    assertApproxEqual(prob, 0.84914503608460956, atol:1e-10)
-}
+@Test
+public class TestChisquare {
+    @TestCase
+    func testChisquare1(): Unit {
+        // Simple Chi-square test, expected frequency set to uniform.
+        let (stat, prob) = chisquare(
+            vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0])
+        )
+        @Assert(approxEqual(stat, 2.0, atol:1e-10))
+        @Assert(approxEqual(prob, 0.84914503608460956, atol:1e-10))
+    }
 
-public func testChisquare2() {
-    // Test with both observed and expected frequencies.
-    let (stat, prob) = chisquare(
-        vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
-        vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0])
-    )
-    assertApproxEqual(stat, 3.5, atol:1e-10)
-    assertApproxEqual(prob, 0.62338762774958223, atol:1e-10)
-}
+    @TestCase
+    func testChisquare2(): Unit {
+        // Test with both observed and expected frequencies.
+        let (stat, prob) = chisquare(
+            vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+            vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0])
+        )
+        @Assert(approxEqual(stat, 3.5, atol:1e-10))
+        @Assert(approxEqual(prob, 0.62338762774958223, atol:1e-10))
+    }
 
-public func testChisquare3() {
-    // Test with custom degree of freedom
-    let (stat, prob) = chisquare(
-        vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]), ddof:1
-    )
-    assertApproxEqual(stat, 2.0, atol:1e-10)
-    assertApproxEqual(prob, 0.73575888234288467, atol:1e-10)
-}
+    @TestCase
+    func testChisquare3(): Unit {
+        // Test with custom degree of freedom
+        let (stat, prob) = chisquare(
+            vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]), ddof:1
+        )
+        @Assert(approxEqual(stat, 2.0, atol:1e-10))
+        @Assert(approxEqual(prob, 0.73575888234288467, atol:1e-10))
+    }
 
-public func testPowerDivergence1() {
-    // Test log-likelihood with expected frequency set to uniform.
-    let (stat, prob) = powerDivergence(
-        vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
-        method:"log-likelihood"
-    )
-    assertApproxEqual(stat, 2.006573162632538, atol:1e-10)
-    assertApproxEqual(prob, 0.84823476779463769, atol:1e-10)
-}
+    @TestCase
+    func testPowerDivergence1(): Unit {
+        // Test log-likelihood with expected frequency set to uniform.
+        let (stat, prob) = powerDivergence(
+            vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+            method:"log-likelihood"
+        )
+        @Assert(approxEqual(stat, 2.006573162632538, atol:1e-10))
+        @Assert(approxEqual(prob, 0.84823476779463769, atol:1e-10))
+    }
 
-public func testPowerDivergence2() {
-    // Test log-likelihood with expected frequencies.
-    let (stat, prob) = powerDivergence(
-        vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
-        vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0]),
-        method:"log-likelihood"
-    )
-    assertApproxEqual(stat, 3.3281031458963746, atol:1e-10)
-    assertApproxEqual(prob, 0.6495419288047497, atol:1e-10)
-}
-
-public func testChisquare() {
-    testChisquare1()
-    testChisquare2()
-    testChisquare3()
-    testPowerDivergence1()
-    testPowerDivergence2()
+    @TestCase
+    func testPowerDivergence2(): Unit {
+        // Test log-likelihood with expected frequencies.
+        let (stat, prob) = powerDivergence(
+            vector<Float64>([16.0, 18.0, 16.0, 14.0, 12.0, 12.0]),
+            vector<Float64>([16.0, 16.0, 16.0, 16.0, 16.0, 8.0]),
+            method:"log-likelihood"
+        )
+        @Assert(approxEqual(stat, 3.3281031458963746, atol:1e-10))
+        @Assert(approxEqual(prob, 0.6495419288047497, atol:1e-10))
+    }
 }
