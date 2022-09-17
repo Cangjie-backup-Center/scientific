@@ -69,6 +69,11 @@ import stats.mcmc.mala.testMalaLinear
 */
 
 func runUnitTests() {
+
+    testDgerqf()
+    testDorgrq()
+    testrq()
+    testrq2()
     //print("  + Test continuous distributions\n")
     // continuousPlot()
     // testHist()
