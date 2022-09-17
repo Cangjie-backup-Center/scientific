@@ -8,6 +8,7 @@ from std import unittest.testmacro.*
 
 import linear.Vector
 import linear.vector
+import linear.empty
 import numbers.Float
 import stats.random.Random
 import stats.normal.randn
@@ -35,6 +36,17 @@ public func pearsonr<T>(x: Vector<T>, y: Vector<T>): (Float64, Float64) where T 
     return (r, prob)
 }
 
+// Point biserial correlation coefficient, equivalent to pearsonr,
+// except the first argument is always a binary variable.
+public func pointbiserialr<T>(x: Vector<Int64>, y: Vector<T>): (Float64, Float64) where T <: Float<T> {
+    let rx = empty<T>(x.size())
+    for (i in 0..x.size()) {
+        rx[i] = T.fromInt(x[i])
+    }
+    return pearsonr(rx, y)
+}
+
+
 @Test
 public class TestPearsonR {
     @TestCase
@@ -59,5 +71,14 @@ public class TestPearsonR {
         let (pr, prob) = pearsonr(x, y)
         @Assert(approxEqual(pr, 0.894537, atol:1e-5))  // depend on random number generator
         @Assert(approxEqual(prob, 0.0, atol:1e-5))     // nearly certain
+    }
+
+    @TestCase
+    func testPointBiserialR(): Unit {
+        let a = vector([0, 0, 0, 1, 1, 1, 1])
+        let b = vector([0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+        let (r, prob) = pointbiserialr(a, b)
+        @Assert(approxEqual(r, 0.866025, atol:1e-6))
+        @Assert(approxEqual(prob, 0.011725, atol:1e-6))
     }
 }
