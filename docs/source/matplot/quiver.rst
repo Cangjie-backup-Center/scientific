@@ -16,6 +16,8 @@ Examples
 
     quiver(x, y, u, v)
 
+Result:
+
 .. image:: ../../../tests/imgs/quiver/quiver_1.png
     :align: center
     :width: 360
@@ -31,6 +33,8 @@ Examples
     let v = apply2(x, y, {t1: Float64, t2:Float64 => sin(t1) * t2})
 
     quiver(x, y, u, v, scale:2.0)
+
+Result:
 
 .. image:: ../../../tests/imgs/quiver/quiver_2.png
     :align: center
@@ -48,6 +52,8 @@ Examples
 
     quiver(x, y, u, v, scale:0.0)
 
+Result:
+
 .. image:: ../../../tests/imgs/quiver/quiver_3.png
     :align: center
     :width: 360
@@ -64,6 +70,8 @@ Examples
     hold(true)
     quiver(x, y, dx, dy)
 
+Result:
+
 .. image:: ../../../tests/imgs/quiver/quiver_4.png
     :align: center
     :width: 360
@@ -79,6 +87,8 @@ Examples
     let m = apply2(u, v, {u: Float64, v: Float64 => sqrt(u * u + v * v)})
     quiver(x, y, u, v, m, scale:0.2).normalize(true).line_width(1.5)
     colormap(Palette.Jet)
+
+Result:
 
 .. image:: ../../../tests/imgs/quiver/quiver_5.png
     :align: center

@@ -95,16 +95,16 @@ Line Plots (11/11)
 ================= ========= ====== ========================
 Plot Type         Method    72/72  Link                    
 ================= ========= ====== ========================
-Line Plot         plot      12/12  :doc:`line plot`        
-Line Plot 3D      plot3     10/10  :doc:`line plot 3d`     
-Stairs            stairs    10/10  :doc:`stairs`           
-Error Bars        errorbar  10/10  :doc:`errorbars`        
-Area              area      4/4    :doc:`area`             
-Loglog Plot       loglog    9/9    :doc:`loglog`           
-Semilogx Plot     semilogx  1/1    :doc:`semilog`          
-Semilogy Plot     semilogy  1/1    :doc:`semilog`          
-Function Plot     fplot     6/6    :doc:`function plot`    
-Function Plot 3D  fplot3    5/5    :doc:`function plot 3d` 
+Line Plot         plot      12/12  :doc:`line plot`
+Line Plot 3D      plot3     10/10  :doc:`line plot 3d`
+Stairs            stairs    10/10  :doc:`stairs`
+Error Bars        errorbar  10/10  :doc:`errorbars`
+Area              area      4/4    :doc:`area`
+Loglog Plot       loglog    9/9    :doc:`loglog`
+Semilogx Plot     semilogx  1/1    :doc:`semilog`
+Semilogy Plot     semilogy  1/1    :doc:`semilog`
+Function Plot     fplot     6/6    :doc:`function plot`
+Function Plot 3D  fplot3    5/5    :doc:`function plot 3d`
 Implicit function fimplicit 4/4    :doc:`implicit function`
 ================= ========= ====== ========================
 
