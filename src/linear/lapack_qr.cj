@@ -80,16 +80,6 @@ public func cj_dgerqf(a: Matrix<Float64>): Vector<Float64> {
     return tau      
 }
 
-public func testDgerqf() {
-    var a = matrix<Float64>(
-        [[6.0, 2.0, 3.0],
-        [2.0, 3.0, 1.0]]
-    )
-    var tau = cj_dgerqf(a)
-    var expected_tau = vector<Float64>([1.824477, 1.267261])
-    assertApproxEqual(tau, expected_tau, atol:1e-6)
-    
-}
 public func rq(a: Matrix<Float64>) {
     let r = a.copy()
     var tau = cj_dgerqf(r)
@@ -133,55 +123,10 @@ public func rq(a: Matrix<Float64>) {
     return (r,q)
 }
 
-public func testrq() {
+func testDorgrq(): Unit {
     var a = matrix<Float64>(
         [[6.0, 2.0, 3.0],
-        [2.0, 3.0, 1.0]]
-    )
-    let (r, q) = rq(a)
-    var expected_r = matrix<Float64>(
-        [[0.000000, 4.183300, -5.612486],
-        [ 0.000000,  0.000000,  -3.741657]]
-    )
-    var expected_q = matrix<Float64>(
-        [[0.447214, 0.000000, -0.894427],
-        [0.717137, -0.597614, 0.358569],
-        [-0.534522, -0.801784, -0.267261]]
-    )
-    assertApproxEqual(r, expected_r, atol:1e-6)
-    assertApproxEqual(q, expected_q, atol:1e-6)
-}
-
-public func testrq2() {
-    var a = matrix<Float64>(
-        [[6.0, 2.0, 3.0],
-        [2.0, 3.0, 1.0],
-        [3.0, 4.0, 8.0],
-        [4.0, 7.0, 9.0]]
-    )
-    let (r, q) = rq(a)
-
-    var expected_r = matrix<Float64>(
-        [[4.478343, 0.078027, -5.379438],
-        [0.942809, -1.794631, -3.144902],
-        [0.000000, 1.755617, -9.269186],
-        [0.000000, 0.000000, -12.083046]]
-    )
-    var expected_q = matrix<Float64>(
-        [[0.942809, -0.235702, -0.235702],
-        [-0.039013, -0.780274,  0.624219],
-        [-0.331042, -0.579324, -0.744845]]
-    )
-  
-    assertApproxEqual(r, expected_r, atol:1e-6)
-    assertApproxEqual(q, expected_q, atol:1e-6)
-}
-
-
-public func testDorgrq() {
-    var a = matrix<Float64>(
-        [[6.0, 2.0, 3.0],
-        [2.0, 3.0, 1.0]]
+         [2.0, 3.0, 1.0]]
     )
     var tau = cj_dgerqf(a)
     var q = empty<Float64>(3, 3)
@@ -197,12 +142,12 @@ public func testDorgrq() {
     let k: Int64 = 2
     let info = unsafe {
         LAPACKE_dorgrq(IntNative(LAPACK_COL_MAJOR), IntNative(m), 
-            IntNative(n), IntNative(k), q.ptr, IntNative(lda), tau.ptr)
+                       IntNative(n), IntNative(k), q.ptr, IntNative(lda), tau.ptr)
     }
     var expected_q = matrix<Float64>(
         [[0.447214, 0.000000, -0.894427],
-        [0.717137, -0.597614, 0.358569],
-        [-0.534522, -0.801784, -0.267261]]
+         [0.717137, -0.597614, 0.358569],
+         [-0.534522, -0.801784, -0.267261]]
     )
     assertApproxEqual(q, expected_q, atol:1e-6)
 }
@@ -669,13 +614,13 @@ public class TestQR {
         let (q1, r1) = qrDelete(q, r, 0, 1, "col")
         var expected_q = matrix<Float64>(
             [[-0.147043, 0.702303, -0.696526],
-            [-0.661693, 0.453571, 0.597022],
-            [0.735215, 0.548674, 0.398015]]
+             [-0.661693, 0.453571, 0.597022],
+             [0.735215, 0.548674, 0.398015]]
         )
         var expected_r = matrix<Float64>(
             [[13.601471, 3.014380, 0.735215],
-            [0.000000, -2.216645, 3.255468],
-            [0.000000, 0.000000, 1.691563]]
+             [0.000000, -2.216645, 3.255468],
+             [0.000000, 0.000000, 1.691563]]
         )
         @Assert(approxEqual(q1, expected_q, atol:1e-6))
         @Assert(approxEqual(r1, expected_r, atol:1e-6))
@@ -693,11 +638,11 @@ public class TestQR {
         let (q1, r1) = qrDelete(q, r, 0, 1, "row")
         var expected_q = matrix<Float64>(
             [[-0.894427, 0.447214],
-            [0.447214, 0.894427]]
+             [0.447214, 0.894427]]
         )
         var expected_r = matrix<Float64>(
             [[-6.708204, 12.521981, 3.130495, -0.447214],
-            [0.000000, 4.919350, -0.447214, 3.577709]]
+             [0.000000, 4.919350, -0.447214, 3.577709]]
         )
         @Assert(approxEqual(q1, expected_q, atol:1e-6))
         @Assert(approxEqual(r1, expected_r, atol:1e-6))
@@ -721,5 +666,67 @@ public class TestQR {
         )
         @Assert(approxEqual(q1, expected_q, atol:1e-6))
         @Assert(approxEqual(r1, expected_r, atol:1e-6))
+    }
+
+    @TestCase
+    func testDgerqf(): Unit {
+        var a = matrix<Float64>(
+            [[6.0, 2.0, 3.0],
+             [2.0, 3.0, 1.0]]
+        )
+        var tau = cj_dgerqf(a)
+        var expected_tau = vector<Float64>([1.824477, 1.267261])
+        @Assert(approxEqual(tau, expected_tau, atol:1e-6))
+    }
+
+    @TestCase
+    func testLapackDorgrq(): Unit {
+        testDorgrq()
+    }
+
+    @TestCase
+    func testrq(): Unit {
+        var a = matrix<Float64>(
+            [[6.0, 2.0, 3.0],
+             [2.0, 3.0, 1.0]]
+        )
+        let (r, q) = rq(a)
+        var expected_r = matrix<Float64>(
+            [[0.000000, 4.183300, -5.612486],
+             [0.000000, 0.000000, -3.741657]]
+        )
+        var expected_q = matrix<Float64>(
+            [[0.447214, 0.000000, -0.894427],
+             [0.717137, -0.597614, 0.358569],
+             [-0.534522, -0.801784, -0.267261]]
+        )
+        @Assert(approxEqual(r, expected_r, atol:1e-6))
+        @Assert(approxEqual(q, expected_q, atol:1e-6))
+    }
+
+    @TestCase
+    func testrq2(): Unit {
+        var a = matrix<Float64>(
+            [[6.0, 2.0, 3.0],
+             [2.0, 3.0, 1.0],
+             [3.0, 4.0, 8.0],
+             [4.0, 7.0, 9.0]]
+        )
+        let (r, q) = rq(a)
+
+        var expected_r = matrix<Float64>(
+            [[4.478343, 0.078027, -5.379438],
+             [0.942809, -1.794631, -3.144902],
+             [0.000000, 1.755617, -9.269186],
+             [0.000000, 0.000000, -12.083046]]
+        )
+        var expected_q = matrix<Float64>(
+            [[0.942809, -0.235702, -0.235702],
+             [-0.039013, -0.780274,  0.624219],
+             [-0.331042, -0.579324, -0.744845]]
+        )
+    
+        @Assert(approxEqual(r, expected_r, atol:1e-6))
+        @Assert(approxEqual(q, expected_q, atol:1e-6))
     }
 }
