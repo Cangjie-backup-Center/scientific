@@ -15,9 +15,9 @@ ttestInd_ (a, b[, equal_var, alternative])        T-test on two independent samp
 ttestRel_ (a, b[, alternative])                   T-test on two related samples
 chisquare_ (f_obs[, f_exp, ddof]                  Chi-square test
 powerDivergence_ (f_obs[, f_exp, ddof, method])   Cressie-Read power divergence test
-kstest_                                           Perform Kolmogorov-Smirnov test
-ks_1samp_                                         Perform one-sample Kolmogorov-Smirnov test
-ks_2samp_                                         Perform two-sample Kolmogorov-Smirnov test
+kstest_ *2 methods*                               Perform Kolmogorov-Smirnov test
+ks_1samp_ (data_in, cdf[, alternative])           Perform one-sample Kolmogorov-Smirnov test
+ks_2samp_ (a, b[, alternative])                   Perform two-sample Kolmogorov-Smirnov test
 rankdata_ (a[, method])                           Compute rank in data
 tiecorrect_ (a)                                   Compute adjustment due to ties
 kruskal_ (samples)                                Kruskal-Wallis H-test
@@ -172,9 +172,48 @@ Description
 
 .. _kstest:
 
+.. function:: kstest(a, b[, alternative])
+
+    :module: stats.stattest
+    :param a: Vector<Float64>
+    :param b: Vector<Float64>
+    :param alternative: String, one of "two-sided" (default), "less" and "greater"
+    :return: (Float64, Float64)
+
+.. function:: kstest(a, cdf[, alternative])
+
+    :module: stats.stattest
+    :param a: Vector<Float64>
+    :param cdf: (Float64) -> Float64
+    :param alternative: String, one of "two-sided" (default), "less" and "greater"
+    :return: (Float64, Float64)
+
+    Perform the Kolmogorov-Smirnov test on one or two samples, depending on whether
+    the second input is a list of values or a function.
+
 .. _ks_1samp:
 
+.. function:: ks_1samp(a, cdf[, alternative])
+
+    :module: stats.stattest
+    :param a: Vector<Float64>
+    :param cdf: (Float64) -> Float64
+    :param alternative: String, one of "two-sided" (default), "less" and "greater"
+    :return: (Float64, Float64)
+
+    Perform the Kolmogorov-Smirnov test on one sample.
+
 .. _ks_2samp:
+
+.. function:: ks_2samp(a, b[, alternative])
+
+    :module: stats.stattest
+    :param a: Vector<Float64>
+    :param b: Vector<Float64>
+    :param alternative: String, one of "two-sided" (default), "less" and "greater"
+    :return: (Float64, Float64)
+
+    Perform the Kolmogorov-Smirnov test on two samples.
 
 .. _rankdata:
 
