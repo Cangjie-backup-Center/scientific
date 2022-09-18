@@ -11,6 +11,7 @@ matrices.
 
    tensor
    linalg
+   matfuncs
    specmat
    benchmarks
 

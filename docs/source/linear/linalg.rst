@@ -107,24 +107,6 @@ rq_ (a)                          RQ decomposition
 schur_ (a)                       Schur decomposition
 ================================ ============
 
-Matrix Functions
-^^^^^^^^^^^^^^^^
-
-================================ ============
-Method                           Description
-================================ ============
-expm_ (A)                        Exponential of a matrix
-logm_ (A)                        Logarithm of a matrix
-cosm_ (A)                        Cosine of a matrix
-sinm_ (A)                        Sine of a matrix
-tanm_ (A)                        Tangent function of a matrix
-coshm_ (A)                       Hyperbolic cosine of a matrix
-sinhm_ (A)                       Hyperbolic sine of a matrix
-tanhm_ (A)                       Hyperbolic tangent of a matrix
-signm_ (A)                       Sign of a matrix
-sqrtm_ (A)                       Square root of a matrix
-================================ ============
-
 Description
 -----------
 
@@ -1066,23 +1048,3 @@ Description
 .. _rq:
 
 .. _schur:
-
-.. _expm:
-
-.. _logm:
-
-.. _cosm:
-
-.. _sinm:
-
-.. _tanm:
-
-.. _coshm:
-
-.. _sinhm:
-
-.. _tanhm:
-
-.. _signm:
-
-.. _sqrtm:
