@@ -44,6 +44,7 @@ Description
     :return: AxesObject
 
     Produce a binned scatter plot using data ``x`` and ``y``.
+
 Examples
 --------
 
@@ -270,7 +271,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_6.svg
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_6.png
 
 7. Binned scatter plot of random normal distribution, in heatmap style.
 
@@ -285,4 +286,4 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_7.svg
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_7.png

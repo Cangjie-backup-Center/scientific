@@ -18,7 +18,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_1.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_1.png
     :align: center
     :width: 360
 
@@ -39,7 +39,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_2.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_2.png
     :align: center
     :width: 360
 
@@ -68,7 +68,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_3.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_3.png
     :align: center
     :width: 360
 
@@ -88,7 +88,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_4.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_4.png
     :align: center
     :width: 360
 
@@ -106,7 +106,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_5.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_5.png
     :align: center
     :width: 360
 
@@ -125,7 +125,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_6.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_6.png
     :align: center
     :width: 360
 
@@ -140,7 +140,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_7.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_7.png
     :align: center
     :width: 360
 
@@ -167,7 +167,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_8.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_8.png
     :align: center
     :width: 360
 
@@ -185,7 +185,7 @@ Result:
     zlabel("Duration")
     grid(true)
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_9.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_9.png
     :align: center
     :width: 360
 
@@ -200,7 +200,7 @@ Result:
     let p = plot3(xt, yt, zt, line_spec: "-o")
     p.marker_indices(vector<Int64>([200]))
 
-.. image:: ../../../tests/imgs/line_plot_3d/plot3d_10.svg
+.. image:: ../../../tests/imgs/line_plot_3d/plot3d_10.png
     :align: center
     :width: 360
 

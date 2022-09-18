@@ -22,7 +22,7 @@ Examples
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_1.svg
+.. image:: ../../../tests/imgs/line_plot/plot_1.png
     :align: center
     :width: 360
 
@@ -44,7 +44,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_2.svg
+.. image:: ../../../tests/imgs/line_plot/plot_2.png
     :align: center
     :width: 360
 
@@ -63,7 +63,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_3.svg
+.. image:: ../../../tests/imgs/line_plot/plot_3.png
     :align: center
     :width: 360
 
@@ -82,7 +82,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_4.svg
+.. image:: ../../../tests/imgs/line_plot/plot_4.png
     :align: center
     :width: 360
 
@@ -98,7 +98,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_5.svg
+.. image:: ../../../tests/imgs/line_plot/plot_5.png
     :align: center
     :width: 360
 
@@ -114,7 +114,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_6.svg
+.. image:: ../../../tests/imgs/line_plot/plot_6.png
     :align: center
     :width: 360
 
@@ -131,7 +131,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_7.svg
+.. image:: ../../../tests/imgs/line_plot/plot_7.png
     :align: center
     :width: 360
 
@@ -150,7 +150,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_8.svg
+.. image:: ../../../tests/imgs/line_plot/plot_8.png
     :align: center
     :width: 360
 
@@ -175,7 +175,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_9.svg
+.. image:: ../../../tests/imgs/line_plot/plot_9.png
     :align: center
     :width: 360
 
@@ -195,7 +195,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_10.svg
+.. image:: ../../../tests/imgs/line_plot/plot_10.png
     :align: center
     :width: 360
 
@@ -214,7 +214,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_11.svg
+.. image:: ../../../tests/imgs/line_plot/plot_11.png
     :align: center
     :width: 360
 
@@ -227,7 +227,7 @@ Result:
 
 Result:
 
-.. image:: ../../../tests/imgs/line_plot/plot_12.svg
+.. image:: ../../../tests/imgs/line_plot/plot_12.png
     :align: center
     :width: 360
 

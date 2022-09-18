@@ -9,7 +9,6 @@ Examples
 ::
 
     ezpolar("1 + cos(t)")
-    save("./tests/imgs/polar/polarFunction_1.svg", "svg")
 
 Result:
 
@@ -22,7 +21,6 @@ Result:
 ::
 
     ezpolar({t => 1.0 + cos(t)})
-    save("./tests/imgs/polar/polarFunction_2.svg", "svg")
 
 Result:
 

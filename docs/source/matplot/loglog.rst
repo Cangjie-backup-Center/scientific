@@ -15,7 +15,7 @@ Examples
     let y = x.apply({t => pow(2.0, t)})
     loglog(x, y)
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_1.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_1.png
     :align: center
     :width: 360
 
@@ -29,7 +29,7 @@ Examples
     let y2 = x.apply({t => 1.0 / pow(10.0, t)})
     loglog(x, y1, x, y2)
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_2.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_2.png
     :align: center
     :width: 360
 
@@ -46,7 +46,7 @@ Examples
     xlabel("x")
     ylabel("5+3 sin(x)")
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_3.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_3.png
     :align: center
     :width: 360
 
@@ -63,7 +63,7 @@ Examples
     xlabel("x")
     ylabel("10^x")
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_4.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_4.png
     :align: center
     :width: 360
 
@@ -79,7 +79,7 @@ Examples
     let l = loglog(x, y1, x, y2, line_spec: "--")
     axis(0.1, 100.0, 2.0, 8.0)
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_5.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_5.png
     :align: center
     :width: 360
 
@@ -90,7 +90,7 @@ Examples
     let y = vector<Float64>([0.001, 0.01, 0.1, 1.0, 10.0, 100.0])
     loglog(y)
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_6.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_6.png
     :align: center
     :width: 360
 
@@ -104,7 +104,7 @@ Examples
     let Y = matrix<Float64>(y_list)
     loglog(Y)
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_7.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_7.png
     :align: center
     :width: 360
 
@@ -124,7 +124,7 @@ Examples
     let y2 = x.apply({t => 1.0 / pow(10.0, t)})
     loglog(ax2, x, y2)
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_8.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_8.png
     :align: center
     :width: 360
 
@@ -138,7 +138,7 @@ Examples
     let y2 = x.apply({t => 1.0 / pow(10.0, t)})
     loglog(x, y1, x, y2)
 
-.. image:: ../../../tests/imgs/loglog_plot/loglog_9.svg
+.. image:: ../../../tests/imgs/loglog_plot/loglog_9.png
     :align: center
     :width: 360
 

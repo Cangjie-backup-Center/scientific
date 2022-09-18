@@ -77,7 +77,6 @@ Result:
     ps.marker("square")
     ps.marker_size(20.0)
     ps.marker_color(0.5, 1.0, 0.0)
-    save("./tests/imgs/polar_scatter/polarScatter_5.svg", "svg")
 
 Result:
 

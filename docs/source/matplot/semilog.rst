@@ -16,7 +16,7 @@ Examples
     let y = x.apply({t => log(t)})
     semilogx(x, y)
 
-.. image:: ../../../tests/imgs/semilog_plot/semilogx_1.svg
+.. image:: ../../../tests/imgs/semilog_plot/semilogx_1.png
     :align: center
     :width: 360
 
@@ -28,7 +28,7 @@ Examples
     let y = x.apply({t => exp(t)})
     semilogy(x, y)
 
-.. image:: ../../../tests/imgs/semilog_plot/semilogy_1.svg
+.. image:: ../../../tests/imgs/semilog_plot/semilogy_1.png
     :align: center
     :width: 360
 
