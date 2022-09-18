@@ -10,7 +10,10 @@ matrices.
    :caption: Contents:
 
    tensor
-   linalg
+   arraycreation
+   arrayoperation
+   solveequations
+   eigenvalue
    decompositions
    matfuncs
    specmat
@@ -110,10 +113,10 @@ eig                    :ref:`eig <eig>`
 eigvals                :ref:`eigvals <eigvals>`
 eigh                   :ref:`eigh <eigh>`
 eigvalsh               :ref:`eigvalsh <eigvalsh>`
-eig_banded             :ref:`eig_banded <eig_banded>`
-eigvals_banded         :ref:`eigvals_banded <eigvals_banded>`
-eigh_tridiagonal       :ref:`eigh_tridiagonal <eigh_tridiagonal>`
-eigvalsh_tridiagonal   :ref:`eigvalsh_tridiagonal <eigvalsh_tridiagonal>`
+eig_banded             :ref:`eigBanded <eigBanded>`
+eigvals_banded         :ref:`eigvalsBanded <eigvalsBanded>`
+eigh_tridiagonal       :ref:`eighTridiagonal <eighTridiagonal>`
+eigvalsh_tridiagonal   :ref:`eigvalshTridiagonal <eigvalshTridiagonal>`
 ====================== ===============================
 
 Decompositions (19/28)
