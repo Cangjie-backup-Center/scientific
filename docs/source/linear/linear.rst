@@ -6,11 +6,12 @@ The linear algebra part of the library contains definition of tensors
 matrices.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: Contents:
 
    tensor
    linalg
+   specmat
    benchmarks
 
 Coverage
@@ -177,10 +178,10 @@ Special Matrices (13/16)
 ========================== ===============================
 Python Function            Link
 ========================== ===============================
-block_diag                 :ref:`block_diag <block_diag>`
+block_diag                 :ref:`blockDiag <blockDiag>`
 circulant                  :ref:`circulant <circulant>`
 companion                  :ref:`companion <companion>`
-convolution_matrix         :ref:`convolution_matrix <convolution_matrix>`
+convolutionMatrix          :ref:`convolutionMatrix <convolutionMatrix>`
 dft                        :ref:`dft <dft>`
 fiedler                    :ref:`fiedler <fiedler>`
 fiedler_companion

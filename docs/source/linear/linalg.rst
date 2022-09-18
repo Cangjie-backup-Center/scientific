@@ -125,28 +125,6 @@ signm_ (A)                       Sign of a matrix
 sqrtm_ (A)                       Square root of a matrix
 ================================ ============
 
-Special Matrices
-^^^^^^^^^^^^^^^^
-
-=================================== ============
-Method                              Description
-=================================== ============
-vander_ (x, N)                      Vandermonde matrix
-block_diag_ (a)                     Block-diagonal marix
-circulant_ (x)                      Circulant matrix
-companion_ (x)                      Companion matrix
-convolution_matrix_ (a, n[, mode])  Convolution matrix
-dft_ (n)                            Discrete fourier transform matrix
-fiedler_ (x)                        Symmetric Fiedler matrix
-hadamard_ (n)                       Hadamard matrix
-hankel_ (x)                         Hankel matrix
-helmert_ (n)                        Helmert matrix
-hilbert_ (N)                        Hilbert matrix
-leslie_ (f, s)                      Leslie matrix
-pascal_ (n, kind)                   Pascal matrix
-toeplitz_ (c, r)                    Toeplitz matrix
-=================================== ============
-
 Description
 -----------
 
@@ -1108,31 +1086,3 @@ Description
 .. _signm:
 
 .. _sqrtm:
-
-.. _vander:
-
-.. _block_diag:
-
-.. _circulant:
-
-.. _companion:
-
-.. _convolution_matrix:
-
-.. _dft:
-
-.. _fiedler:
-
-.. _hadamard:
-
-.. _hankel:
-
-.. _helmert:
-
-.. _hilbert:
-
-.. _leslie:
-
-.. _pascal:
-
-.. _toeplitz:
