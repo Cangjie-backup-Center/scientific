@@ -52,7 +52,7 @@ import matplot.testPolarHist
 import matplot.testQuiver
 import matplot.testImageMatrix
 import matplot.testGraph
-import matplot.testGeoPlot
+
 
 import matplot.testTCDF
 /*
@@ -70,10 +70,6 @@ import stats.mcmc.mala.testMalaLinear
 
 func runUnitTests() {
 
-    testDgerqf()
-    testDorgrq()
-    testrq()
-    testrq2()
     //print("  + Test continuous distributions\n")
     // continuousPlot()
     // testHist()
