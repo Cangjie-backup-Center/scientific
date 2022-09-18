@@ -1536,9 +1536,28 @@ public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: N
     return res
 }
 
-// Reshape matrix to vector.
+/*
+ * Reshape matrix to vector.
+ */
 public func reshape<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
     return flatten(a)
+}
+
+/*
+ * Reshape vector to matrix.
+ */
+public func reshape<T>(a: Vector<T>, row: Int64, col: Int64): Matrix<T> where T <: Number<T> {
+    if (a.size() != row * col) {
+        throw IllegalArgumentException("reshape: number of elements in a is not row * col.")
+    }
+
+    let res = empty<T>(row, col)
+    for (i in 0..row) {
+        for (j in 0..col) {
+            res[i,j] = a[i*col+j]
+        }
+    }
+    return res
 }
 
 /*
@@ -1871,6 +1890,35 @@ public class TestTensor {
         @Assert(X == matrix<Int64>([
             [1, 2, 3], [4, 5, 6], [0, 8, 9], [0, 0, 12]
         ]))
+    }
+
+    @TestCase
+    func testTrace(): Unit {
+        let X = matrix<Int64>([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+        @Assert(trace(X) == 15)
+
+        let Y = matrix<Float64>([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]])
+        @Assert(approxEqual(trace(Y), 15.0))
+    }
+
+    @TestCase
+    func testReshape(): Unit {
+        let X = vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+        let expected_res = matrix<Float64>([
+            [1.0, 2.0, 3.0],
+            [4.0, 5.0, 6.0]
+        ])
+        @Assert(approxEqual(reshape(X, 2, 3), expected_res))
+    }
+
+    @TestCase
+    func testReshape2(): Unit {
+        let X = matrix<Float64>([
+            [1.0, 2.0, 3.0],
+            [4.0, 5.0, 6.0]
+        ])
+        let expected_res = vector<Float64>([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+        @Assert(approxEqual(reshape(X), expected_res))
     }
 
     @TestCase

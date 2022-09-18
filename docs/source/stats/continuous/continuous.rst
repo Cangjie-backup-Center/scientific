@@ -87,7 +87,6 @@ Continuous distributions
    truncweibull_min
    uniform
    vonmises
-   vonmises_line
    wald
    weibull_max
    weibull_min

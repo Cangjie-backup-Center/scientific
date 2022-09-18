@@ -2,7 +2,6 @@ package stats.summary
 
 import numbers.abs
 import numbers.Float
-import numbers.assertApproxEqual
 import linear.empty
 import linear.Vector
 

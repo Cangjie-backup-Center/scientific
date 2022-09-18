@@ -13,7 +13,6 @@ import numbers.log
 import numbers.exp
 import numbers.power
 import numbers.approxEqual
-import numbers.assertApproxEqual
 import linear.empty
 import linear.Vector
 import linear.max

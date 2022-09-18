@@ -4,8 +4,6 @@ from std import unittest.*
 from std import unittest.testmacro.*
 from std import math.*
 
-import numbers.assertApproxEqual
-
 /*
  * Log of Probability density function
  */

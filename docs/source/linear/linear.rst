@@ -19,7 +19,7 @@ Coverage
 The following tables show coverage with respect to ``numpy`` and
 ``scipy.linalg`` library.
 
-**Total**: 84/117 (target: 85 by September)
+**Total:** 89/117
 
 NumPy array creation (15/15)
 ****************************
@@ -44,7 +44,7 @@ triu                   :ref:`triu <triu>`
 vander                 :ref:`vander <vander>`
 ====================== ===============================
 
-NumPy array manipulation (8/15)
+NumPy array manipulation (9/15)
 *******************************
 
 ====================== ===============================
@@ -53,14 +53,14 @@ Python Function        Link
 shape                  :ref:`shape <shape>`
 dtype                  :ref:`dtype <dtype>`
 size                   :ref:`size <size>`
-reshape
+reshape                :ref:`reshape <reshape>`
 flatten                :ref:`flatten <flatten>`
 transpose              :ref:`transpose <transpose>`
 concatenate            :ref:`concat <concat>`
 stack
-vstack
+vstack                 :ref:`vstack <vstack>`
 hstack                 :ref:`hstack <hstack>`
-dstack                 :ref:`vstack <vstack>`
+dstack
 split
 dsplit
 hsplit
@@ -113,7 +113,7 @@ eigh_tridiagonal       :ref:`eigh_tridiagonal <eigh_tridiagonal>`
 eigvalsh_tridiagonal   :ref:`eigvalsh_tridiagonal <eigvalsh_tridiagonal>`
 ====================== ===============================
 
-Decompositions (18/28)
+Decompositions (19/28)
 **********************
 
 ====================== ===============================
@@ -137,7 +137,7 @@ polar                  :ref:`polar <polar>`
 qr                     :ref:`qr <qr>`
 qr_multiply            :ref:`qrMultiply <qrMultiply>`
 qr_update
-qr_delete
+qr_delete              :ref:`qrDelete <qrDelete>`
 qr_insert
 rq                     :ref:`rq <rq>`
 qz
@@ -149,22 +149,22 @@ cdf2rdf
 cossin
 ====================== ===============================
 
-Matrix Functions (7/14)
-***********************
+Matrix Functions (10/14)
+************************
 
 ========================== ===============================
 Python Function            Link
 ========================== ===============================
 expm                       :ref:`expm <expm>`
-logm
+logm                       :ref:`logm <logm>`
 cosm                       :ref:`cosm <cosm>`
 sinm                       :ref:`sinm <sinm>`
 tanm                       :ref:`tanm <tanm>`
 coshm                      :ref:`coshm <coshm>`
 sinhm                      :ref:`sinhm <sinhm>`
 tanhm                      :ref:`tanhm <tanhm>`
-signm
-sqrtm
+signm                      :ref:`signm <signm>`
+sqrtm                      :ref:`sqrtm <sqrtm>`
 funm
 expm_frechet
 expm_cond

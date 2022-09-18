@@ -5,8 +5,6 @@ import linear.max
 import linear.min
 import linear.Vector
 import linear.vector
-import numbers.assertApproxEqual
-import linear.assertApproxEqual
 
 public class CumfreqRes {
     public let cumcount: Vector<Float64>

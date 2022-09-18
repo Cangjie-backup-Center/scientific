@@ -1,7 +1,6 @@
 package stats.summary
 
 import numbers.Float
-import numbers.assertApproxEqual
 import linear.Vector
 
 public func skew<T>(a: Vector<T>, bias!: Bool = true): T where T <: Float<T> {

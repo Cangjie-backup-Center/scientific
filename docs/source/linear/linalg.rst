@@ -34,6 +34,7 @@ Array Operation
 Method                           Description
 ================================ ============
 trace_ (a)                       Trace of a matrix
+reshape_ *2 methods*             Reshaping a vector or matrix
 flatten_ (a[, order])            Flatten a matrix into a vector
 concat_ *2 methods*              Concatenation of vectors
 conjugate_ (a)                   Conjugate of a vector or matrix
@@ -101,6 +102,7 @@ cho_solve_banded_ (a, b)         Solve equations using Cholesky decomposition fo
 polar_ (a)                       Compute the polar decomposition
 qr_ (a)                          QR decomposition
 qrMultiply_ (a, c)               QR decomposition, with Q multiplied by a matrix
+qrDelete_ (q, r, k, p[, alter])  QR downdate on row or column deletions
 rq_ (a)                          RQ decomposition
 schur_ (a)                       Schur decomposition
 ================================ ============
@@ -112,12 +114,15 @@ Matrix Functions
 Method                           Description
 ================================ ============
 expm_ (A)                        Exponential of a matrix
+logm_ (A)                        Logarithm of a matrix
 cosm_ (A)                        Cosine of a matrix
 sinm_ (A)                        Sine of a matrix
 tanm_ (A)                        Tangent function of a matrix
 coshm_ (A)                       Hyperbolic cosine of a matrix
 sinhm_ (A)                       Hyperbolic sine of a matrix
 tanhm_ (A)                       Hyperbolic tangent of a matrix
+signm_ (A)                       Sign of a matrix
+sqrtm_ (A)                       Square root of a matrix
 ================================ ============
 
 Special Matrices
@@ -436,6 +441,8 @@ Description
     :return: T
 
     Return the trace of the matrix.
+
+.. _reshape:
 
 .. _flatten:
 
@@ -1076,11 +1083,15 @@ Description
     another matrix :math:`C` is returned. The two returned matrices are :math:`QC` and
     :math:`R`.
 
+.. _qrDelete:
+
 .. _rq:
 
 .. _schur:
 
 .. _expm:
+
+.. _logm:
 
 .. _cosm:
 
@@ -1093,6 +1104,10 @@ Description
 .. _sinhm:
 
 .. _tanhm:
+
+.. _signm:
+
+.. _sqrtm:
 
 .. _vander:
 

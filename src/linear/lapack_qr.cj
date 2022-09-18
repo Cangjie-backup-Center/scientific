@@ -80,16 +80,6 @@ public func cj_dgerqf(a: Matrix<Float64>): Vector<Float64> {
     return tau      
 }
 
-public func testDgerqf() {
-    var a = matrix<Float64>(
-        [[6.0, 2.0, 3.0],
-        [2.0, 3.0, 1.0]]
-    )
-    var tau = cj_dgerqf(a)
-    var expected_tau = vector<Float64>([1.824477, 1.267261])
-    assertApproxEqual(tau, expected_tau, atol:1e-6)
-    
-}
 public func rq(a: Matrix<Float64>) {
     let r = a.copy()
     var tau = cj_dgerqf(r)
@@ -133,55 +123,10 @@ public func rq(a: Matrix<Float64>) {
     return (r,q)
 }
 
-public func testrq() {
+func testDorgrq(): Unit {
     var a = matrix<Float64>(
         [[6.0, 2.0, 3.0],
-        [2.0, 3.0, 1.0]]
-    )
-    let (r, q) = rq(a)
-    var expected_r = matrix<Float64>(
-        [[0.000000, 4.183300, -5.612486],
-        [ 0.000000,  0.000000,  -3.741657]]
-    )
-    var expected_q = matrix<Float64>(
-        [[0.447214, 0.000000, -0.894427],
-        [0.717137, -0.597614, 0.358569],
-        [-0.534522, -0.801784, -0.267261]]
-    )
-    assertApproxEqual(r, expected_r, atol:1e-6)
-    assertApproxEqual(q, expected_q, atol:1e-6)
-}
-
-public func testrq2() {
-    var a = matrix<Float64>(
-        [[6.0, 2.0, 3.0],
-        [2.0, 3.0, 1.0],
-        [3.0, 4.0, 8.0],
-        [4.0, 7.0, 9.0]]
-    )
-    let (r, q) = rq(a)
-
-    var expected_r = matrix<Float64>(
-        [[4.478343, 0.078027, -5.379438],
-        [0.942809, -1.794631, -3.144902],
-        [0.000000, 1.755617, -9.269186],
-        [0.000000, 0.000000, -12.083046]]
-    )
-    var expected_q = matrix<Float64>(
-        [[0.942809, -0.235702, -0.235702],
-        [-0.039013, -0.780274,  0.624219],
-        [-0.331042, -0.579324, -0.744845]]
-    )
-  
-    assertApproxEqual(r, expected_r, atol:1e-6)
-    assertApproxEqual(q, expected_q, atol:1e-6)
-}
-
-
-public func testDorgrq() {
-    var a = matrix<Float64>(
-        [[6.0, 2.0, 3.0],
-        [2.0, 3.0, 1.0]]
+         [2.0, 3.0, 1.0]]
     )
     var tau = cj_dgerqf(a)
     var q = empty<Float64>(3, 3)
@@ -197,12 +142,12 @@ public func testDorgrq() {
     let k: Int64 = 2
     let info = unsafe {
         LAPACKE_dorgrq(IntNative(LAPACK_COL_MAJOR), IntNative(m), 
-            IntNative(n), IntNative(k), q.ptr, IntNative(lda), tau.ptr)
+                       IntNative(n), IntNative(k), q.ptr, IntNative(lda), tau.ptr)
     }
     var expected_q = matrix<Float64>(
         [[0.447214, 0.000000, -0.894427],
-        [0.717137, -0.597614, 0.358569],
-        [-0.534522, -0.801784, -0.267261]]
+         [0.717137, -0.597614, 0.358569],
+         [-0.534522, -0.801784, -0.267261]]
     )
     assertApproxEqual(q, expected_q, atol:1e-6)
 }
@@ -355,72 +300,40 @@ public func givensrotation(q1: Matrix<Float64>,r1: Matrix<Float64>,h: Int64, l: 
 
 
 public func givensrotation_qn(qn: Matrix<Float64>, q1: Matrix<Float64>, r1: Matrix<Float64>,  h: Int64, l: Int64): (Matrix<Float64>, Matrix<Float64>, Matrix<Float64>) {
-    // let n = r1.getCols()
     let (c, s) = givens(qn[h-1,l], qn[h,l])
 
-    var r1copy = r1.copy()
-    for(j in 0..qn.getCols()){
+    for(j in 0..qn.getCols()) {
         let tau1 = qn[h-1,j]
         let tau2 = qn[h,j]
         qn[h-1,j] = c*tau1 - s*tau2
-        println(qn[h-1,j])
         qn[h,j] = s*tau1 + c*tau2
-        print(c)
-        print(s)
-        print(tau1)
-        print(tau2)
-        println(qn[h,j])
-    }
-    print("qqqqqqqqqqqqqqqqnnnnnnnnnnnnnnnnn")
-    print(qn)
-    var qncopy = qn.copy()
-    var q1copy = q1.copy()
-    for(i in l..qncopy.getCols()) {
-        for(j in h-1..0:-1) {
-            print("6666666666")
-            print(qncopy[j,i])
-            print("7777777777")
-            var (qncopynew, q1new, r1new) = givensrotation_qn(qncopy, q1copy, r1copy, j, i)
-            qncopy = qncopynew
-            q1copy = q1new
-            r1copy = r1new
-
-        }
-            // print(qn[j,i])
-    }
-    
-    for(j in 0..r1copy.getRows()){
-        let tau1 = r1copy[j,h-1]
-        let tau2 = r1copy[j,h]
-        r1copy[j,h-1] = c*tau1 - s*tau2
-        r1copy[j,h] = s*tau1 + c*tau2
-    }
-    for(j in 0..q1copy.getCols()){
-        let tau1 = q1copy[h-1,j]
-        let tau2 = q1copy[h,j]
-        q1copy[h-1,j] = c*tau1 - s*tau2
-        q1copy[h,j] = s*tau1 + c*tau2
     }
 
+    for(j in 0..r1.getCols()) {
+        let tau1 = r1[h-1,j]
+        let tau2 = r1[h,j]
+        r1[h-1,j] = c*tau1 - s*tau2
+        r1[h,j] = s*tau1 + c*tau2
+    }
 
-    print("1111111111111")
-    print(qncopy)
-    print(q1copy)
-    print(r1copy)
-    return (qn, q1copy, r1copy)
+    for(j in 0..q1.getRows()) {
+        let tau1 = q1[j,h-1]
+        let tau2 = q1[j,h]
+        q1[j,h-1] = c*tau1 - s*tau2
+        q1[j,h] = s*tau1 + c*tau2
+    }
+
+    return (qn, q1, r1)
 }
 
 public func qrDelete(q: Matrix<Float64>, r: Matrix<Float64>, k: Int64, p: Int64, alter: String): (Matrix<Float64>, Matrix<Float64>) {
     let m1 = q.getRows()
     let n1 = q.getCols()
-
     var r2 = empty<Float64>(r.getRows(), r.getCols())
     var qn = empty<Float64>(q.getCols(), p)
     var q2 = q.copy()
-
     let m2 = r.getRows()
     let n2 = r.getCols()
-    print(q)
     
     if(alter == "col"){
         r2 = empty<Float64>(r.getRows(), r.getCols() - p)
@@ -432,13 +345,12 @@ public func qrDelete(q: Matrix<Float64>, r: Matrix<Float64>, k: Int64, p: Int64,
                 r2[i,j-p] = r[i,j]
             }
         }
-        q2 = q.copy()
 
+        q2 = q.copy()
         let m = r2.getRows()
         let n = r2.getCols()
         for (j in 0..n) {
-            for (f in m..0:-1) {
-                let i = f-1
+            for (i in m-1..0:-1) {
                 if(i>j && r2[i,j]!=0.000000){
                     var (q2new, r2new) = givensrotation(q2, r2, i, j)
                     q2 = q2new                
@@ -448,26 +360,92 @@ public func qrDelete(q: Matrix<Float64>, r: Matrix<Float64>, k: Int64, p: Int64,
         }
     }else if(alter == "row"){
         var qn = empty<Float64>(q.getCols(), p)
-        for(i in k..p) {
+        var q1 = q.copy()
+        for(i in 0..p) {
             for(j in 0..q.getCols()) {
                 qn[j,i] = q[i+k,j]
             }
         }
 
-        print(qn)
-        r2 = r.copy()
-        let (qnnew, q2new, r2new) = givensrotation_qn(qn, q2, r2, qn.getRows()-1, 0)
-        q2 = q2new
-        r2 = r2new
+        var r1 = r.copy()
+        for(i in 0..qn.getCols()) {
+            for(j in qn.getRows()-1..0:-1) {
+                var (qnnew, q1new, r1new) = givensrotation_qn(qn, q1, r1, j, i)
+                qn = qnnew
+                q1 = q1new
+                r1 = r1new
+            }   
+        }
+
+        q2 = empty<Float64>(q.getRows()-p, q.getCols()-p)
+        for(i in 0..k) {
+            for(j in p..q1.getCols()) {
+                q2[i,j-p] = q1[i,j]
+            }
+        }
+        for(i in k+p..q1.getRows()) {
+            for(j in p..q1.getCols()) {
+                q2[i-p,j-p] = q1[i,j]
+            }
+        }
+
+        r2 = empty<Float64>(r.getRows()-p, r.getCols())
+        for(i in 0..r1.getCols()) {
+            for(j in p..r1.getRows()) {
+                r2[j-p,i] = r1[j,i]
+            }
+
+        }
     }
-    print(q2)
-    print(r2)
+
     return (q2,r2)
 }
 
-// public func qrInsert(q: Matrix<Float64>, r: Matrix<Float64>, u: Matrix<Float64>, k: Int64, alter: String): (Matrix<Float64>, Matrix<Float64>) {
-    
-// }
+public func qrInsert(q: Matrix<Float64>, r: Matrix<Float64>, u: Matrix<Float64>, k: Int64, alter: String): (Matrix<Float64>, Matrix<Float64>) {
+    let m1 = q.getRows()
+    let n1 = q.getCols()
+    var r2 = empty<Float64>(r.getRows(), r.getCols())
+    var q2 = q.copy()
+    let m2 = r.getRows()
+    let n2 = r.getCols()
+    println(q)
+    println(r)
+    var qt = q.transpose()
+    println(qt)
+    var w = qt*u
+    println(w)
+    if(alter == "col"){
+        r2 = empty<Float64>(r.getRows(), r.getCols() + w.getCols())
+        for (i in 0..r.getRows()) {
+            for (j in 0..k) {
+                r2[i,j] = r[i,j]
+            }
+            for (j in k..k+w.getCols()) {
+                r2[i,j] = w[i,j-k]
+            }
+            for(j in k..r.getCols()) {
+                r2[i,j+w.getCols()] = r[i,j]
+            }
+        }
+        println(r2)
+        q2 = q.copy()
+        let m = r2.getRows()
+        let n = r2.getCols()
+        for (j in 0..n) {
+            for (i in m-1..0:-1) {
+                if(i>j && r2[i,j]!=0.000000){
+                    var (q2new, r2new) = givensrotation(q2, r2, i, j)
+                    q2 = q2new                
+                    r2 = r2new
+                }
+            }
+        }
+    }else if(alter == "row"){
+    }
+    println(q2)
+    println(r2)
+    return (q2,r2)
+}
 
 
 func testDormqr(): Unit {
@@ -652,7 +630,7 @@ public class TestQR {
              [ -3.0,  10.0,   1.0, 3.0]])
         
         let (q, r) = qr(a)
-        let (q1, r1) = qrDelete(q, r, 1, 2,"col")
+        let (q1, r1) = qrDelete(q, r, 1, 2, "col")
         var expected_q = matrix<Float64>(
             [[-0.408248, 0.182574, -0.894427],
             [-0.816497, 0.365148, 0.447214],
@@ -675,28 +653,182 @@ public class TestQR {
              [ -3.0,  10.0,   1.0, 3.0]])
         
         let (q, r) = qr(a)
-        let (q1, r1) = qrDelete(q, r, 0, 1,"col")
+        let (q1, r1) = qrDelete(q, r, 0, 1, "col")
         var expected_q = matrix<Float64>(
             [[-0.147043, 0.702303, -0.696526],
-            [-0.661693, 0.453571, 0.597022],
-            [0.735215, 0.548674, 0.398015]]
+             [-0.661693, 0.453571, 0.597022],
+             [0.735215, 0.548674, 0.398015]]
         )
         var expected_r = matrix<Float64>(
             [[13.601471, 3.014380, 0.735215],
-            [0.000000, -2.216645, 3.255468],
-            [0.000000, 0.000000, 1.691563]]
+             [0.000000, -2.216645, 3.255468],
+             [0.000000, 0.000000, 1.691563]]
         )
         @Assert(approxEqual(q1, expected_q, atol:1e-6))
         @Assert(approxEqual(r1, expected_r, atol:1e-6))
     }
+
     @TestCase
     func testQrDelete3(): Unit {
         var a = matrix<Float64>(
             [[  3.0,  -2.0,  -2.0, 1.0],
              [  6.0,  -9.0,  -3.0, 2.0],
-             [ -3.0,  10.0,   1.0, 3.0]])
+             [ -3.0,  10.0,   1.0, 3.0]]
+        )
         
         let (q, r) = qr(a)
-        let (q1, r1) = qrDelete(q, r, 0, 1,"row")
+        let (q1, r1) = qrDelete(q, r, 0, 1, "row")
+        var expected_q = matrix<Float64>(
+            [[-0.894427, 0.447214],
+             [0.447214, 0.894427]]
+        )
+        var expected_r = matrix<Float64>(
+            [[-6.708204, 12.521981, 3.130495, -0.447214],
+             [0.000000, 4.919350, -0.447214, 3.577709]]
+        )
+        @Assert(approxEqual(q1, expected_q, atol:1e-6))
+        @Assert(approxEqual(r1, expected_r, atol:1e-6))
+    }
+
+    @TestCase
+    func testQrDelete4(): Unit {
+        var a = matrix<Float64>(
+            [[  3.0,  -2.0,  -2.0, 1.0],
+             [  6.0,  -9.0,  -3.0, 2.0],
+             [ -3.0,  10.0,   1.0, 3.0]]
+        )
+        
+        let (q, r) = qr(a)
+        let (q1, r1) = qrDelete(q, r, 1, 2, "row")
+        var expected_q = matrix<Float64>(
+            [[1.000000]]
+        )
+        var expected_r = matrix<Float64>(
+            [[3.000000, -2.000000, -2.000000, 1.000000]]
+        )
+        @Assert(approxEqual(q1, expected_q, atol:1e-6))
+        @Assert(approxEqual(r1, expected_r, atol:1e-6))
+    }
+
+    @TestCase
+    func testDgerqf(): Unit {
+        var a = matrix<Float64>(
+            [[6.0, 2.0, 3.0],
+             [2.0, 3.0, 1.0]]
+        )
+        var tau = cj_dgerqf(a)
+        var expected_tau = vector<Float64>([1.824477, 1.267261])
+        @Assert(approxEqual(tau, expected_tau, atol:1e-6))
+    }
+
+    @TestCase
+    func testLapackDorgrq(): Unit {
+        testDorgrq()
+    }
+
+    @TestCase
+    func testrq(): Unit {
+        var a = matrix<Float64>(
+            [[6.0, 2.0, 3.0],
+             [2.0, 3.0, 1.0]]
+        )
+        let (r, q) = rq(a)
+        var expected_r = matrix<Float64>(
+            [[0.000000, 4.183300, -5.612486],
+             [0.000000, 0.000000, -3.741657]]
+        )
+        var expected_q = matrix<Float64>(
+            [[0.447214, 0.000000, -0.894427],
+             [0.717137, -0.597614, 0.358569],
+             [-0.534522, -0.801784, -0.267261]]
+        )
+        @Assert(approxEqual(r, expected_r, atol:1e-6))
+        @Assert(approxEqual(q, expected_q, atol:1e-6))
+    }
+
+    @TestCase
+    func testrq2(): Unit {
+        var a = matrix<Float64>(
+            [[6.0, 2.0, 3.0],
+             [2.0, 3.0, 1.0],
+             [3.0, 4.0, 8.0],
+             [4.0, 7.0, 9.0]]
+        )
+        let (r, q) = rq(a)
+
+        var expected_r = matrix<Float64>(
+            [[4.478343, 0.078027, -5.379438],
+             [0.942809, -1.794631, -3.144902],
+             [0.000000, 1.755617, -9.269186],
+             [0.000000, 0.000000, -12.083046]]
+        )
+        var expected_q = matrix<Float64>(
+            [[0.942809, -0.235702, -0.235702],
+             [-0.039013, -0.780274,  0.624219],
+             [-0.331042, -0.579324, -0.744845]]
+        )
+    
+        @Assert(approxEqual(r, expected_r, atol:1e-6))
+        @Assert(approxEqual(q, expected_q, atol:1e-6))
+    }
+
+    @TestCase
+    func testQrInsert1(): Unit {
+        var a = matrix<Float64>(
+            [[  3.0,  -2.0,  -2.0],
+             [  6.0,  -9.0,  -3.0],
+             [ -3.0,  10.0,   1.0]]
+        )
+        
+        var u = matrix<Float64>(
+            [[  6.0],
+             [ -3.0],
+             [  9.0]]
+        )
+
+        let (q, r) = qr(a)
+        let (q1, r1) = qrInsert(q, r, u, 1, "col")
+        var expected_q = matrix<Float64>(
+            [[-0.408248, 0.707107, -0.577350],
+            [-0.816497, 0.000000, 0.577350],
+            [0.408248, 0.707107, 0.577350]]
+        )
+        var expected_r = matrix<Float64>(
+            [[-7.348469, 3.674235, 12.247449, 3.674235],
+            [0.000000, 10.606602, 5.656854, -0.707107],
+            [0.000000, 0.000000, 1.732051, -0.000000]]
+        )
+        @Assert(approxEqual(q1, expected_q, atol:1e-6))
+        @Assert(approxEqual(r1, expected_r, atol:1e-6))
+    }
+
+    @TestCase
+    func testQrInsert2(): Unit {
+        var a = matrix<Float64>(
+            [[  3.0,  -2.0,  -2.0],
+             [  6.0,  -9.0,  -3.0],
+             [ -3.0,  10.0,   1.0]]
+        )
+        
+        var u = matrix<Float64>(
+            [[  1.0,  3.0],
+             [  2.0, -2.0],
+             [  3.0,  1.0]]
+        )
+
+        let (q, r) = qr(a)
+        let (q1, r1) = qrInsert(q, r, u, 2, "col")
+        var expected_q = matrix<Float64>(
+            [[-0.408248, 0.507093, -0.759072],
+            [-0.816497, 0.169031, 0.552052],
+            [0.408248, 0.845154, 0.345033]]
+        )
+        var expected_r = matrix<Float64>(
+            [[-7.348469, 12.247449, -0.816497, 0.816497, 3.674235],
+            [0.000000, 5.916080, 3.380617, 2.028370, -0.676123],
+            [0.000000, 0.000000, 1.380131, -3.036288, 0.207020]]
+        )
+        @Assert(approxEqual(q1, expected_q, atol:1e-6))
+        @Assert(approxEqual(r1, expected_r, atol:1e-6))
     }
 }

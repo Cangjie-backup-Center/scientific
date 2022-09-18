@@ -130,7 +130,7 @@ public class TestGenlogistic {
         @Assert(approxEqual(genlogisticLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0), -0.9481539683602133, atol:1e-13))
         @Assert(approxEqual(genlogisticPPF(0.2, 2.0, loc: 1.0, scale: 2.0),     0.5761292889993161, atol:1e-13))
         genlogisticMean(2.0, loc: 1.0, scale: 2.0)
-        // assertApproxEqual(genlogisticMean(2.0, loc: 1.0, scale: 2.0),             3.0,                    atol:1e-13)  
+        // @Assert(approxEqual(genlogisticMean(2.0, loc: 1.0, scale: 2.0),             3.0,                    atol:1e-13))
         @Assert(approxEqual(genlogisticVar(2.0, loc: 1.0, scale: 2.0),          9.159472534785813,  atol:1e-13))  
     }
 }

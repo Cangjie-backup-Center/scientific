@@ -3,7 +3,6 @@ package stats.continuous
 from std import unittest.*
 from std import unittest.testmacro.*
 
-import numbers.assertApproxEqual
 import stats.normal.normalCDF
 
 
