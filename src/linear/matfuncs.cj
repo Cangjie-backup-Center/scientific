@@ -360,6 +360,52 @@ public func getExp(a: Matrix<Complex64>): Matrix<Complex64> {
     return res
 }
 
+public func signm(A: Matrix<Float64>): Matrix<Float64> {
+    if (A.getRows() != A.getCols()) {
+        throw IllegalArgumentException("signm: input must be a square matrix.")
+    }
+
+    // Count number of steps
+    var i: Int64 = 0
+    var curA: Matrix<Float64> = A
+    while (i < 100) {
+        let nextA = 0.5 * (curA + inv(curA))
+        if (norm(nextA - curA, 'F') < 1e-9) {
+            return nextA
+        } else {
+            i += 1
+            curA = nextA
+        }
+    }
+    println("Warning: signm did not converge. Returned result should not be trusted.")
+    return curA
+}
+
+public func sqrtm(A: Matrix<Float64>): Matrix<Float64> {
+    if (A.getRows() != A.getCols()) {
+        throw IllegalArgumentException("sqrtm: input must be a square matrix.")
+    }
+
+    // Count number of steps
+    var i: Int64 = 0
+    let sz = A.getRows()
+    var X: Matrix<Float64> = A
+    var Y: Matrix<Float64> = eye(sz)
+    while (i < 100) {
+        let nextX = 0.5 * (X + inv(Y))
+        let nextY = 0.5 * (Y + inv(X))
+        if (norm(nextX - X, 'F') < 1e-9 && norm(nextY - Y, 'F') < 1e-9) {
+            return nextX
+        } else {
+            i += 1
+            X = nextX
+            Y = nextY
+        }
+    }
+    println("Warning: sqrtm did not converge. Returned result should not be trusted.")
+    return X
+}
+
 @Test
 public class TestMatFuncs {
     @TestCase
@@ -558,5 +604,35 @@ public class TestMatFuncs {
         )
         @Assert(approxEqual(t, expected_t, atol:1e-6))
         @Assert(approxEqual(sc, expected_t, atol:1e-6))
+    }
+
+    @TestCase
+    func testSignm(): Unit {
+        var a = matrix<Float64>([
+            [1.0, 2.0, 3.0],
+            [1.0, 2.0, 1.0],
+            [1.0, 1.0, 1.0]
+        ])
+        var expected_res = matrix<Float64>([
+            [-0.13127464,  0.15312833,  1.83967663],
+            [ 0.22292636,  0.96982489, -0.36252242],
+            [ 0.51565075, -0.06979803,  0.16144975]
+        ])
+        var res = signm(a)
+        @Assert(approxEqual(res, expected_res, atol:1e-7))
+    }
+
+    @TestCase
+    func testSqrtm(): Unit {
+        var a = matrix<Float64>([
+            [1.0, 3.0],
+            [1.0, 4.0]
+        ])
+        var expected_res = matrix<Float64>([
+            [ 0.75592895,  1.13389342],
+            [ 0.37796447,  1.88982237]
+        ])
+        var res = sqrtm(a)
+        @Assert(approxEqual(res, expected_res, atol:1e-7))
     }
 }
