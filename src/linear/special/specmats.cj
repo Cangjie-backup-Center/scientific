@@ -155,7 +155,7 @@ public func pascal(n: Int64, kind!:String="symmetric"): Matrix<Int64> {
     return res
 }
 
-public func dft(n: Int64) {
+public func dft(n: Int64): Matrix<Complex64> {
     var x = toComplex64(arange<Float64>(0.0, Float64(n), 1.0).toMatrix())
     let real: Float64 = PI64 * 1.0 / Float64(n)
     var tempj = Complex64(real, 0.0)
@@ -165,7 +165,7 @@ public func dft(n: Int64) {
     return result
 }
 
-public func block_diag(a: Array<Matrix<Int64>>): Matrix<Int64> {
+public func blockDiag<T>(a: Array<Matrix<T>>): Matrix<T> where T <: Number<T> {
     let size = a.size()
     var arr = zeros<Int64>(size, 2)
     var rowCount: Int64 = 0
@@ -176,7 +176,7 @@ public func block_diag(a: Array<Matrix<Int64>>): Matrix<Int64> {
         arr[i+1,0] = rowCount
         arr[i+1,1] = colCount
     }
-    var res = zeros<Int64>(rowCount+1, colCount+1)
+    var res = zeros<T>(rowCount+1, colCount+1)
     for (i in 0..size) {
         for (j in 0..a[i].getRows()) {
             for(k in 0..a[i].getCols()) {
@@ -187,10 +187,10 @@ public func block_diag(a: Array<Matrix<Int64>>): Matrix<Int64> {
     return res
 }
 
-public func toeplitz(c: Vector<Int64>, r: Vector<Int64>) {
+public func toeplitz<T>(c: Vector<T>, r: Vector<T>): Matrix<T> where T <: Number<T> {
     let row = c.size()
     let col = r.size()
-    var res = zeros<Int64>(row, col)
+    var res = zeros<T>(row, col)
     for (i in 0..row) {
         res[i,0] = c[i]
     }
@@ -214,7 +214,7 @@ public func toeplitz(c: Vector<Int64>, r: Vector<Int64>) {
     return res
 }
 
-public func convolution_matrix(a: Vector<Int64>, n: Int64, mode!:String="full") {
+public func convolutionMatrix<T>(a: Vector<T>, n: Int64, mode!:String="full"): Matrix<T> where T <: Number<T> {
     var m = a.size()
     var row: Int64 = 0
     if (mode == "full") {
@@ -225,18 +225,18 @@ public func convolution_matrix(a: Vector<Int64>, n: Int64, mode!:String="full") 
         row = max(m, n) - min(m, n) + 1
     }
     var col = n
-    var res = zeros<Int64>(row, col)
+    var res = zeros<T>(row, col)
     if (mode == "full") {
-        var cvector = zeros<Int64>(row)
-        var rvector = zeros<Int64>(col)
+        var cvector = zeros<T>(row)
+        var rvector = zeros<T>(col)
         for (i in 0..m) {
             cvector[i] = a[i]
         }
         rvector[0] = a[0]
         return toeplitz(cvector, rvector)
     } else if (mode == "same") {
-        var cvector = zeros<Int64>(row)
-        var rvector = zeros<Int64>(col)
+        var cvector = zeros<T>(row)
+        var rvector = zeros<T>(col)
         var mid = m / 2
         var temp = 0
         if (m % 2 == 0) {
@@ -252,8 +252,8 @@ public func convolution_matrix(a: Vector<Int64>, n: Int64, mode!:String="full") 
         }
         return toeplitz(cvector, rvector)
     } else {
-        var cvector = zeros<Int64>(row)
-        var rvector = zeros<Int64>(col)
+        var cvector = zeros<T>(row)
+        var rvector = zeros<T>(col)
         for (i in 0..m) {
             rvector[i] = a[m-i-1]
         }
@@ -262,8 +262,8 @@ public func convolution_matrix(a: Vector<Int64>, n: Int64, mode!:String="full") 
     }
 }
 
-public func hadamard(a: Int64) {
-    var H = matrix<Int64> ([[1]])
+public func hadamard(a: Int64): Matrix<Int64> {
+    var H = matrix<Int64>([[1]])
     var lg2 = Int64(log2(Float64(a)))
     for (i in 0..lg2) {
         var MH = H * (-1) 
@@ -274,7 +274,7 @@ public func hadamard(a: Int64) {
     return H
 }
 
-public func helmert(n: Int64) {
+public func helmert(n: Int64): Matrix<Float64> {
     var temp = zeros<Int64>(n, n)
     for (i in 0..n) {
         for (j in 0..n) {
@@ -334,7 +334,7 @@ public class TestSpecialMatrix {
              [0, 0, 0, 0, 0, 7]
         ])
         
-        @Assert(block_diag(arr) == expected_res)
+        @Assert(blockDiag(arr) == expected_res)
     }
 
     @TestCase
@@ -490,13 +490,13 @@ public class TestSpecialMatrix {
     @TestCase
     func testHelmert(): Unit {
         var res = helmert(5)
-        var expected_res = matrix<Float64>(
-            [[0.447214, 0.447214, 0.447214, 0.447214, 0.447214],
+        var expected_res = matrix<Float64>([
+            [0.447214, 0.447214, 0.447214, 0.447214, 0.447214],
             [0.707107, -0.707107, 0.000000, 0.000000, 0.000000],
             [0.408248, 0.408248, -0.816497, 0.000000, 0.000000],
             [0.288675, 0.288675, 0.288675, -0.866025, 0.000000],
-            [0.223607, 0.223607, 0.223607, 0.223607, -0.894427]]
-        )
+            [0.223607, 0.223607, 0.223607, 0.223607, -0.894427]
+        ])
         @Assert(approxEqual(res, expected_res, atol:1e-6))
     }
 
@@ -515,7 +515,7 @@ public class TestSpecialMatrix {
     @TestCase
     func testConvolutionMatrix(): Unit {
         let a = vector<Int64>([-1, 4, -2])
-        var res = convolution_matrix(a, 5)
+        var res = convolutionMatrix(a, 5)
         let expected_res = matrix<Int64>([
             [-1, 0, 0, 0, 0],
             [ 4, -1, 0, 0, 0],
@@ -531,7 +531,7 @@ public class TestSpecialMatrix {
     @TestCase
     func testConvolutionMatrixValid(): Unit {
         let a = vector<Int64>([-1, 4, -2])
-        var res = convolution_matrix(a, 5, mode:"valid")
+        var res = convolutionMatrix(a, 5, mode:"valid")
         let expected_res = matrix<Int64>([
             [-2, 4, -1, 0, 0],
             [ 0, -2, 4, -1, 0],
@@ -543,7 +543,7 @@ public class TestSpecialMatrix {
     @TestCase
     func testConvolutionMatrixSame(): Unit {
         let a = vector<Int64>([-1, 4, -2])
-        var res = convolution_matrix(a, 5, mode:"same")
+        var res = convolutionMatrix(a, 5, mode:"same")
         let expected_res = matrix<Int64>([
             [4, -1, 0, 0, 0],
             [-2, 4, -1, 0, 0],
