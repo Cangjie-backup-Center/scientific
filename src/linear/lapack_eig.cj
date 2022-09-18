@@ -183,7 +183,7 @@ func testDstemr() {
     assertApproxEqual(z, expected_z, atol:1e-6) 
 }
 
-public func eigh_tridiagonal(d: Vector<Float64>, e: Vector<Float64>, eigvals_only!:Bool = false):
+public func eighTridiagonal(d: Vector<Float64>, e: Vector<Float64>, eigvals_only!:Bool = false):
                              (Vector<Float64>, Matrix<Float64>) {
     let N: Int64 = d.size()
     var vl: Float64 = 0.0
@@ -206,11 +206,12 @@ public func eigh_tridiagonal(d: Vector<Float64>, e: Vector<Float64>, eigvals_onl
                         IntNative(N), d.ptr, e.ptr, vl, vu, IntNative(il), IntNative(iu), m.ptr,
                         w.ptr, z.ptr, IntNative(ldz), IntNative(nzc), isuppz.ptr, tryrac.ptr) }
     }
-    return(w, z)
+    return (w, z)
 }
 
-public func eigvalsh_tridiagonal(d: Vector<Float64>, e: Vector<Float64>) {
-    return eigh_tridiagonal(d, e, eigvals_only:true)
+public func eigvalshTridiagonal(d: Vector<Float64>, e: Vector<Float64>): Vector<Float64> {
+    let (w, z) = eighTridiagonal(d, e, eigvals_only:true)
+    return w
 }
 
 func testDsbevd() {
@@ -232,7 +233,7 @@ func testDsbevd() {
                         w.ptr,z.ptr, IntNative(ldz)) }
 }
 
-public func eig_banded(ab: Matrix<Float64>, eigvals_only!:Bool = false): (Vector<Float64>, Matrix<Float64>) {
+public func eigBanded(ab: Matrix<Float64>, eigvals_only!:Bool = false): (Vector<Float64>, Matrix<Float64>) {
     let N: Int64 = ab.getCols()
     let kd: Int64 = ab.getRows() - 1
     let ldab: Int64 = kd + 1
@@ -249,11 +250,12 @@ public func eig_banded(ab: Matrix<Float64>, eigvals_only!:Bool = false): (Vector
                         LAPACK_LOWER_TRIANGULAR, IntNative(N), IntNative(kd), ab.ptr, IntNative(ldab),                   
                         w.ptr,z.ptr, IntNative(ldz)) }
     }
-    return(w, z)
+    return (w, z)
 }
 
-public func eigvals_banded(ab: Matrix<Float64>) {
-    return eig_banded(ab, eigvals_only:true)
+public func eigvalsBanded(ab: Matrix<Float64>): Vector<Float64> {
+    let (w, z) = eigBanded(ab, eigvals_only:true)
+    return w
 }
 
 func testDsbevx() {
@@ -310,11 +312,12 @@ public func eigh(a: Matrix<Float64>, eigvals_only!:Bool = false): (Vector<Float6
                         vl, vu, IntNative(il), IntNative(iu), abstol, m.ptr, w.ptr,z.ptr,
                         IntNative(ldz), isuppz.ptr) }
     }
-    return(w, z)
+    return (w, z)
 }
 
-public func eigvalsh(a: Matrix<Float64>) {
-    return eigh(a, eigvals_only:true)
+public func eigvalsh(a: Matrix<Float64>): Vector<Float64> {
+    let (w, z) = eigh(a, eigvals_only:true)
+    return w
 }
 
 func testDsyevr() {
@@ -777,7 +780,7 @@ public class TestEig {
         var e = vector<Float64>(
             [-1.0, -1.0, -1.0, -1.0]
         )
-        var (w, z) = eigh_tridiagonal(d, e)
+        var (w, z) = eighTridiagonal(d, e)
         var expected_w = vector<Float64>(
             [1.381966, 2.381966, 3.618034, 4.618034]
         )
@@ -799,7 +802,7 @@ public class TestEig {
         var e = vector<Float64>(
             [-1.0, -1.0, -1.0, -1.0]
         )
-        var (w, z) = eigh_tridiagonal(d, e)
+        var (w, z) = eighTridiagonal(d, e)
         var expected_w = vector<Float64>(
             [1.381966, 2.381966, 3.618034, 4.618034]
         )
@@ -824,7 +827,7 @@ public class TestEig {
              [1.0, 5.0, 6.0, 2.0],
              [5.0, 1.0, 2.0, 2.0]]
         )
-        var (w, z) = eigvalsh(a)
+        var w = eigvalsh(a)
         var expected_w = vector<Float64>(
             [-3.74637491, -0.76263923, 6.08502336, 12.42399079]
         )
@@ -868,7 +871,7 @@ public class TestEig {
              [2.0, 2.0, 0.0, 0.0],
              [0.0, 0.0, 0.0, 0.0]]
         )
-        var (w, z) = eig_banded(ab)
+        var (w, z) = eigBanded(ab)
         var expected_w = vector<Float64>(
             [-4.262005, -2.229872, 3.952223, 12.539654]
         )
@@ -890,7 +893,7 @@ public class TestEig {
              [2.0, 2.0, 0.0, 0.0],
              [0.0, 0.0, 0.0, 0.0]]
         )
-        var (w, z) = eigvals_banded(ab)
+        var w = eigvalsBanded(ab)
         var expected_w = vector<Float64>(
             [-4.262005, -2.229872, 3.952223, 12.539654]
         )

@@ -314,7 +314,7 @@ public func testFeather1() {
     let u = apply2(rho, theta, {r:Float64, t:Float64 => r * cos(t)})
     let v = apply2(rho, theta, {r:Float64, t:Float64 => r * sin(t)})
 
-    feather(u,v)
+    feather(u, v)
     save("./tests/imgs/feather/feather_1.svg", "svg")
     clear()
 }
