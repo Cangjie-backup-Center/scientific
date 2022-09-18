@@ -38,6 +38,8 @@ flatten_ (a[, order])            Flatten a matrix into a vector
 concat_ *2 methods*              Concatenation of vectors
 conjugate_ (a)                   Conjugate of a vector or matrix
 htranspose_ (a)                  Hermitian transpose of a matrix
+hstack_ (a, b)                   Stack matrices horizontally
+vstack_ (a, b)                   Stack matrices vertically
 ================================ ============
 
 Solving Equations
@@ -70,6 +72,12 @@ Method                           Description
 ================================ ============
 eig_ (A)                         Eigenvalue and eigenvectors
 eigvals_ (A)                     Eigenvalues
+eigh_ (A)                        Eigenvalue and eigenvectors for hermitian/symmetric matrix
+eigvalsh_ (A)                    Eigenvalues for hermitian/symmetric matrix
+eig_banded_ (A)                  Eigenvalue and eigenvectors for banded matrix
+eigvals_banded_ (A)              Eigenvalues for banded matrix
+eigh_tridiagonal_ (d, e)         Eigenvalue and eigenvectors for tridiagonal matrix
+eigvalsh_tridiagonal_ (d, e)     Eigenvalues for tridiagonal matrix
 ================================ ============
 
 Decompositions
@@ -86,11 +94,14 @@ diagsvd_ (s, M, N)               Construct sigma matrix from singular values
 orth_ (a)                        Construct orthonormal basis for range of A using SVD
 nullSpace_ (a)                   Construct orthonormal basis for null space of A using SVD
 cholesky_ (a[, lower])           Cholesky decomposition
+cholesky_banded_ (a)             Cholesky decomposition for banded matrices
 choFactor_ (a[, lower])          Cholesky factor for solving equations
 choSolve_ (a, b[, lower])        Solve equations using Cholesky decomposition
+cho_solve_banded_ (a, b)         Solve equations using Cholesky decomposition for banded matrices
 polar_ (a)                       Compute the polar decomposition
 qr_ (a)                          QR decomposition
 qrMultiply_ (a, c)               QR decomposition, with Q multiplied by a matrix
+rq_ (a)                          RQ decomposition
 schur_ (a)                       Schur decomposition
 ================================ ============
 
@@ -112,18 +123,24 @@ tanhm_ (A)                       Hyperbolic tangent of a matrix
 Special Matrices
 ^^^^^^^^^^^^^^^^
 
-================================ ============
-Method                           Description
-================================ ============
-vander_ (x, N)                   Vandermonde matrix
-circulant_ (x)                   Circulant matrix
-companion_ (x)                   Companion matrix
-fiedler_ (x)                     Symmetric Fiedler matrix
-hankel_ (x)                      Hankel matrix
-hilbert_ (N)                     Hilbert matrix
-leslie_ (f, s)                   Leslie matrix
-pascal_ (n, kind)                Pascal matrix
-================================ ============
+=================================== ============
+Method                              Description
+=================================== ============
+vander_ (x, N)                      Vandermonde matrix
+block_diag_ (a)                     Block-diagonal marix
+circulant_ (x)                      Circulant matrix
+companion_ (x)                      Companion matrix
+convolution_matrix_ (a, n[, mode])  Convolution matrix
+dft_ (n)                            Discrete fourier transform matrix
+fiedler_ (x)                        Symmetric Fiedler matrix
+hadamard_ (n)                       Hadamard matrix
+hankel_ (x)                         Hankel matrix
+helmert_ (n)                        Helmert matrix
+hilbert_ (N)                        Hilbert matrix
+leslie_ (f, s)                      Leslie matrix
+pascal_ (n, kind)                   Pascal matrix
+toeplitz_ (c, r)                    Toeplitz matrix
+=================================== ============
 
 Description
 -----------
@@ -479,6 +496,10 @@ Description
 
     Compute the hermitian transpose of a matrix.
 
+.. _hstack:
+
+.. _vstack:
+
 .. _inv:
 
 .. function:: inv(a)
@@ -816,6 +837,18 @@ Description
     :param A: Matrix<Complex32>
     :return: Vector<Complex32>
 
+.. _eigh:
+
+.. _eigvalsh:
+
+.. _eig_banded:
+
+.. _eigvals_banded:
+
+.. _eigh_tridiagonal:
+
+.. _eigvalsh_tridiagonal:
+
 .. _lu:
 
 .. function:: lu(A)
@@ -939,6 +972,10 @@ Description
     matrix. If ``lower`` is true, the decomposition is :math:`A=LL^*`, Otherwise
     the decomposition is :math:`A=U^*U`.
 
+.. _cholesky_banded:
+
+.. function:: cholesky_banded(A)
+
 .. _choFactor:
 
 .. function:: choFactor(A[, lower])
@@ -968,6 +1005,10 @@ Description
     :return: Matrix<Float64>
 
     Solve equation :math:`Ax=b` using the Cholesky factor :math:`C` of :math:`A`.
+
+.. _cho_solve_banded:
+
+.. function:: cho_solve_banded(a, b)
 
 .. _polar:
 
@@ -1035,6 +1076,8 @@ Description
     another matrix :math:`C` is returned. The two returned matrices are :math:`QC` and
     :math:`R`.
 
+.. _rq:
+
 .. _schur:
 
 .. _expm:
@@ -1053,16 +1096,28 @@ Description
 
 .. _vander:
 
+.. _block_diag:
+
 .. _circulant:
 
 .. _companion:
 
+.. _convolution_matrix:
+
+.. _dft:
+
 .. _fiedler:
 
+.. _hadamard:
+
 .. _hankel:
+
+.. _helmert:
 
 .. _hilbert:
 
 .. _leslie:
 
 .. _pascal:
+
+.. _toeplitz:

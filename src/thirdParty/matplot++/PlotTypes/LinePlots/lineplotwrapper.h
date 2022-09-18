@@ -49,11 +49,15 @@ void c_axis(char* str);
 
 void c_view(double azimuth, double elevation);
 
+void c_view_dim(size_t dim);
+
 class matplot::line* c_marker_indices(class matplot::line* line_handle, size_t* marker_indices, size_t m_len);
 
 class matplot::line* c_color_str(class matplot::line* line_handle, char* c);
 
 class matplot::line* c_color_rgb(class matplot::line* line_handle, float r, float g, float b);
+
+class matplot::line* c_color_rgba(class matplot::line* line_handle, float r, float g, float b, float a);
 
 class matplot::line* c_line_width(class matplot::line* line_handle, float line_width);
 
@@ -91,11 +95,17 @@ void c_axes_ylabel(matplot::axes_type* axes, char* str);
 
 class matplot::axis_type* c_x_axis(class matplot::axes_type* ptr);
 
+class matplot::axis_type* c_y_axis(class matplot::axes_type* ptr);
+
 void c_legend(bool visible);
 
 float c_get_axes_x_origin(class matplot::axes_type* ptr);
 
 void c_axes_x_origin(class matplot::axes_type* ptr, float x);
+
+void c_axes_color_rgba(class matplot::axes_type* ptr, float r, float g, float b, float a);
+
+void c_axes_color_box_range(class matplot::axes_type* ptr, float cb_min, float cb_max);
 
 float c_get_axes_width(class matplot::axes_type* ptr);
 

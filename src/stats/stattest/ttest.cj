@@ -85,65 +85,64 @@ public func ttestRel<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-s
     return (t, prob)
 }
 
-public func testTTest1Samp() {
-    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
-    let (t1, prob1) = ttest1Samp(a1, 3.0)
-    assertApproxEqual(t1,    0.654654, atol:1e-6)
-    assertApproxEqual(prob1, 0.541605, atol:1e-6)
-    let (t2, prob2) = ttest1Samp(a1, 3.0, alternative:"less")
-    assertApproxEqual(t2,    0.654654, atol:1e-6)
-    assertApproxEqual(prob2, 0.729198, atol:1e-6)
-    let (t3, prob3) = ttest1Samp(a1, 3.0, alternative:"greater")
-    assertApproxEqual(t3,    0.654654, atol:1e-6)
-    assertApproxEqual(prob3, 0.270802, atol:1e-6)
-}
+@Test
+public class TestTTest {
+    @TestCase
+    func testTTest1Samp(): Unit {
+        let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+        let (t1, prob1) = ttest1Samp(a1, 3.0)
+        @Assert(approxEqual(t1,    0.654654, atol:1e-6))
+        @Assert(approxEqual(prob1, 0.541605, atol:1e-6))
+        let (t2, prob2) = ttest1Samp(a1, 3.0, alternative:"less")
+        @Assert(approxEqual(t2,    0.654654, atol:1e-6))
+        @Assert(approxEqual(prob2, 0.729198, atol:1e-6))
+        let (t3, prob3) = ttest1Samp(a1, 3.0, alternative:"greater")
+        @Assert(approxEqual(t3,    0.654654, atol:1e-6))
+        @Assert(approxEqual(prob3, 0.270802, atol:1e-6))
+    }
 
-public func testTTest1Samp2() {
-    let r = Random(0)
-    let a = randn(r, 100, 2.5, 4.0)
-    let (t1, prob1) = ttest1Samp(a, 2.5)
-    assertApproxEqual(t1,    -0.931961, atol:1e-6)
-    assertApproxEqual(prob1,  0.353624, atol:1e-6)
-    let (t2, prob2) = ttest1Samp(a, 3.0)
-    assertApproxEqual(t2,    -2.179624, atol:1e-6)
-    assertApproxEqual(prob2,  0.014160, atol:1e-6)
-}
+    @TestCase
+    func testTTest1Samp2(): Unit {
+        let r = Random(0)
+        let a = randn(r, 100, 2.5, 4.0)
+        let (t1, prob1) = ttest1Samp(a, 2.5)
+        @Assert(approxEqual(t1,    -0.931961, atol:1e-6))
+        @Assert(approxEqual(prob1,  0.353624, atol:1e-6))
+        let (t2, prob2) = ttest1Samp(a, 3.0)
+        @Assert(approxEqual(t2,    -2.179624, atol:1e-6))
+        @Assert(approxEqual(prob2,  0.031656, atol:1e-6))
+    }
 
-public func testTTestIndFromStats() {
-    // TODO: the value of prob2 is off, since we have rounded down df.
-    let (t1, prob1) = ttestIndFromStats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11)
-    assertApproxEqual(t1,    0.905136, atol:1e-6)
-    assertApproxEqual(prob1, 0.375200, atol:1e-6)
-    let (t2, prob2) = ttestIndFromStats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11, equal_var:false)
-    assertApproxEqual(t2,    0.935846, atol:1e-6)
-    assertApproxEqual(prob2, 0.360516, atol:1e-6)
-}
+    @TestCase
+    func testTTestIndFromStats(): Unit {
+        // TODO: the value of prob2 is off, since we have rounded down df.
+        let (t1, prob1) = ttestIndFromStats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11)
+        @Assert(approxEqual(t1,    0.905136, atol:1e-6))
+        @Assert(approxEqual(prob1, 0.375200, atol:1e-6))
+        let (t2, prob2) = ttestIndFromStats(15.0, sqrt(87.5), 13, 12.0, sqrt(39.0), 11, equal_var:false)
+        @Assert(approxEqual(t2,    0.935846, atol:1e-6))
+        @Assert(approxEqual(prob2, 0.360516, atol:1e-6))
+    }
 
-public func testTTestInd() {
-    // TODO: the value of prob2 is off, since we have rounded down df.
-    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
-    let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])
-    let (t1, prob1) = ttestInd(a1, a2)
-    assertApproxEqual(t1,    -0.831551, atol:1e-6)
-    assertApproxEqual(prob1,  0.421901, atol:1e-6)
-    let (t2, prob2) = ttestInd(a1, a2, equal_var:false)
-    assertApproxEqual(t2,    -0.866025, atol:1e-6)
-    assertApproxEqual(prob2,  0.404970, atol:1e-6)
-}
+    @TestCase
+    func testTTestInd(): Unit {
+        // TODO: the value of prob2 is off, since we have rounded down df.
+        let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+        let a2 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0])
+        let (t1, prob1) = ttestInd(a1, a2)
+        @Assert(approxEqual(t1,    -0.831551, atol:1e-6))
+        @Assert(approxEqual(prob1,  0.421901, atol:1e-6))
+        let (t2, prob2) = ttestInd(a1, a2, equal_var:false)
+        @Assert(approxEqual(t2,    -0.866025, atol:1e-6))
+        @Assert(approxEqual(prob2,  0.404970, atol:1e-6))
+    }
 
-public func testTTestRel() {
-    // TODO: the second result is completely wrong.
-    let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
-    let a2 = vector([2.0, 2.0, 4.0, 4.0, 6.0, 6.0])
-    let (t1, prob1) = ttestRel(a1, a2)
-    assertApproxEqual(t1,    -2.236068, atol:1e-6)
-    // assertApproxEqual(prob1,  0.075587, atol:1e-6)
-}
-
-public func testTTest() {
-    testTTest1Samp()
-    testTTest1Samp2()
-    testTTestIndFromStats()
-    testTTestInd()
-    testTTestRel()
+    @TestCase
+    func testTTestRel(): Unit {
+        let a1 = vector([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+        let a2 = vector([2.0, 2.0, 4.0, 4.0, 6.0, 6.0])
+        let (t1, prob1) = ttestRel(a1, a2)
+        @Assert(approxEqual(t1,    -2.236068, atol:1e-6))
+        @Assert(approxEqual(prob1,  0.075587, atol:1e-6))
+    }
 }

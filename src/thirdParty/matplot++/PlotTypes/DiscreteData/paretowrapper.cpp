@@ -2,7 +2,7 @@
 #include "paretowrapper.h"
 #include "../LinePlots/lineplotwrapper.h"
 #include "../LinePlots/areawrapper.h"
-#include "../../common.h"
+#include "../common.h"
 #include "barwrapper.h"
 
 using namespace std;

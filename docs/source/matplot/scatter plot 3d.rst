@@ -1,6 +1,8 @@
 Scatter Plot 3d
 ===============
 
+Produces 3-dimensional version of scatter plots.
+
 Examples
 --------
 
@@ -39,12 +41,11 @@ Result:
 Methods
 -------
 
-================================== ==============================================
-Method                             Description
-================================== ==============================================
-scatter3(x, y, z, line_spec)       Plot a 3d scatter line with x, y, z
-scatter3(x, y, z, sz, line_spec)   Plot a 3d scatter line with x, y, z with size
-================================== ==============================================
+=========================== ==============================================
+Method                      Description
+=========================== ==============================================
+scatter3  *2 methods*       Plot a 3d scatter line
+=========================== ==============================================
 
 Description
 -----------
@@ -56,7 +57,7 @@ Description
     :param z: Vector<Float64>
     :line_spec: String
 
-    Plot a 3d scatter line with x, y, z.
+    Plot a 3d scatter line with :math:`x`, :math:`y`, :math:`z`.
 
 .. function:: scatter3(x, y, z, sz, line_spec!)
 
@@ -66,4 +67,4 @@ Description
     :param sz: ector<Float64>
     :line_spec: String
 
-    Plot a 3d scatter line with x, y, z with size of every single point.
+    Plot a 3d scatter line with :math:`x`, :math:`y`, :math:`z` with size of every point.

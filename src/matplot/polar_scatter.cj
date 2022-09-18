@@ -31,7 +31,7 @@ public func polarscatter(theta: Vector<Float64>, rho: Vector<Float64>, sz: Vecto
 
 public func testPolarScatter1() {
     let theta = linspace(PI64/4.0, PI64*2.0, num:8)
-    let rho = vector<Float64>([19.0, 6.0, 12.0, 18.0, 16.0, 11.0, 15.0, 15.0])
+    let rho = vector([19.0, 6.0, 12.0, 18.0, 16.0, 11.0, 15.0, 15.0])
 
     polarscatter(theta, rho)
     save("./tests/imgs/polar_scatter/polarScatter_1.svg", "svg")

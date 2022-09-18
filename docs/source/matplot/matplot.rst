@@ -10,6 +10,7 @@ which is itself a wrapper of matplotlib in Python.
    :caption: Contents:
 
    general
+   classes
 
    line plot
    line plot 3d
@@ -38,6 +39,12 @@ which is itself a wrapper of matplotlib in Python.
    stem
    stem 3d
 
+   polar
+   polar scatter
+   polar histogram
+   compass
+   polar function
+
    surface
    surface contour
    mesh
@@ -53,15 +60,34 @@ which is itself a wrapper of matplotlib in Python.
    filled contour
    function contour
 
+   quiver
+   quiver 3d
+   feather
+
+   undirected graph
+   directed graph
+
    imshow
+   image matrix
+   scaled image
+
+   geoplot
+   geoscatter
+   geobubble
+   geodensity
+
+   differences
 
 Coverage
 --------
 
 The following tables keep track of current progress with respect to collection
-of examples in the matplot++ library, categorized by plot types.
+of examples in the matplot++ library, categorized by plot types. All examples
+in the pages below correspond directly to those in 
+`matplot++ library <https://alandefreitas.github.io/matplotplusplus/>`_.
+Differences in the plots produced are listed in :doc:`differences`.
 
-**Total:** plot types 49/55, examples 251/314 (target: finish by September)
+**Total:** plot types 55/55, examples 294/313
 
 Line Plots (11/11)
 ******************
@@ -86,15 +112,15 @@ Data Distribution (10/10)
 *************************
 
 ==================== ============ ===== ============
-Plot Type            Method       42/64 Link
+Plot Type            Method       56/64 Link
 ==================== ============ ===== ============
-Histogram            hist         3/15  :doc:`hist`
+Histogram            hist         12/15 :doc:`hist`
 Boxplot              boxplot      3/3   :doc:`box plot`
 Scatter Plot         scatter      8/8   :doc:`scatter plot`
-Scatter Plot 3D      scatter3     2/7   :doc:`scatter plot 3d`
+Scatter Plot 3D      scatter3     6/7   :doc:`scatter plot 3d`
 Binned Scatter Plots binscatter   7/7   :doc:`binned scatter`
 Plot Matrix          plotmatrix   3/4   :doc:`plotmatrix`
-Parallel Coordinates parallelplot 2/3   :doc:`parallelplot`
+Parallel Coordinates parallelplot 3/3   :doc:`parallelplot`
 Pie Chart            pie          6/6   :doc:`pie`
 Heatmap              heatmap      7/7   :doc:`heatmap`
 Word Cloud           wordcloud    1/4   :doc:`wordcloud`
@@ -123,38 +149,38 @@ Filled Contour   contourf  6/6    :doc:`filled contour`
 Function Contour fcontour  11/11  :doc:`function contour`
 ================ ========= ====== ============
 
-Geography (/4)
-**************
+Geography (4/4)
+***************
 
-================ ======
-Type             /12
-================ ======
-Geobubble        /2
-Geodensityplot   /1
-Geoplot          /7
-GeoScatter       /2
-================ ======
+================= ================ ====== =============
+Type              Method           9/12   Link
+================= ================ ====== =============
+Geobubble         geobubble        2/2    :doc:`geobubble`
+Geodensity Plot   geodensityplot   1/1    :doc:`geodensity`
+Geoplot           geoplot          4/7    :doc:`geoplot`
+Geoscatter        geoscatter       2/2    :doc:`geoscatter`
+================= ================ ====== =============
 
 
-Graphs (1/2)
+Graphs (2/2)
 ************
 
 ================ =========== ====== ==========
-Type             Method      1/9    Link
+Type             Method      6/8    Link
 ================ =========== ====== ==========
-Digraph                      /3
-Graph            graph       1/6
+Digraph          digraph     2/3    :doc:`directed graph`
+Graph            graph       4/5    :doc:`undirected graph`
 ================ =========== ====== ==========
 
 Images (3/3)
 ************
 
 ================ ========= ====== ==========
-Type             Method    9/20   Link
+Type             Method    20/20  Link
 ================ ========= ====== ==========
-Image Show       imshow    4/11   :doc:`imshow`
-Image Matrix     image     3/3
-Scaled Image     imagesc   2/6
+Image Show       imshow    11/11  :doc:`imshow`
+Image Matrix     image     5/5    :doc:`image matrix`
+Scaled Image     imagesc   4/4    :doc:`scaled image`
 ================ ========= ====== ==========
 
 Polar Plots (5/5)
@@ -163,11 +189,11 @@ Polar Plots (5/5)
 ==================== ============== ====== ==========
 Type                 Method         18/23  Link
 ==================== ============== ====== ==========
-Polar Line Plot      polarplot      6/8
-Polar Scatter Plot   polarscatter   5/6
-Polar Histogram      polarhistogram 4/5
-Compass              compass        1/2
-Polar Function       ezpolar        2/2
+Polar Line Plot      polarplot      6/8    :doc:`polar`
+Polar Scatter Plot   polarscatter   5/6    :doc:`polar scatter`
+Polar Histogram      polarhistogram 4/5    :doc:`polar histogram`
+Compass              compass        1/2    :doc:`compass`
+Polar Function       ezpolar        2/2    :doc:`polar function`
 ==================== ============== ====== ==========
 
 Surfaces (10/10)
@@ -188,13 +214,13 @@ Fence                fence     3/3    :doc:`fence`
 Ribbon               ribbon    4/4    :doc:`ribbon`
 ==================== ========= ====== ==========
 
-Vector Fields (2/3)
+Vector Fields (3/3)
 *******************
 
 ================ ============ ====== ==========
-Type             Method       4/9    Link
+Type             Method       8/9    Link
 ================ ============ ====== ==========
-Quiver           quiver       3/6
-Quiver 3D                     /2
-Feather          feather      1/1
+Quiver           quiver       5/6    :doc:`quiver`
+Quiver 3D        quiver3      2/2    :doc:`quiver 3d`
+Feather          feather      1/1    :doc:`feather`
 ================ ============ ====== ==========

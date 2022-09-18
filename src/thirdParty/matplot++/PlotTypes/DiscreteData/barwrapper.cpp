@@ -1,6 +1,6 @@
 #include <matplot/matplot.h>
 #include "barwrapper.h"
-#include "../../common.h"
+#include "../common.h"
 #include "../LinePlots/lineplotwrapper.h"
 
 using namespace std;

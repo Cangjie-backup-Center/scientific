@@ -4,19 +4,11 @@ from std import argopt.*
 from std import convert.*
 from encoding import json.*
 
-import stats.summary.testSkew
-import stats.summary.testKurtosis
-import stats.correlation.testPearsonR
-import stats.stattest.testChisquare
-import stats.stattest.testRanktest
-import stats.stattest.testTTest
-import stats.summary.testSummaryBasic
-import stats.summary.testSummaryOrder
 import linear.*
 import linear.benchmarks.*
-import matplot.testPlot
+import linear.special.*
 import matplot.testHist
-import matplot.testDistrib
+import matplot.testPlot
 import matplot.testPlot3d
 import matplot.testErrorBar
 import matplot.testScatterPlot
@@ -60,9 +52,9 @@ import matplot.testPolarHist
 import matplot.testQuiver
 import matplot.testImageMatrix
 import matplot.testGraph
+import matplot.testGeoPlot
 
 import matplot.testTCDF
-import ode.testOde
 /*
 import stats.mcmc.hmc.testHmcNorm
 import stats.mcmc.hmc.testHmcLinear
@@ -77,31 +69,21 @@ import stats.mcmc.mala.testMalaLinear
 */
 
 func runUnitTests() {
+
+    testDgerqf()
+    testDorgrq()
+    testrq()
+    testrq2()
     //print("  + Test continuous distributions\n")
     // continuousPlot()
-    // testDsyevr()
-    // testEigh()
-    // testEigvalsh()
-    // //testDsbevx()
-    // testDsbevd()
-    // testEigBanded()
-    // testEigvalsBanded()
-    // testDstemr()
-    // testEighTridiagonal()
-    // testEigvalshTridiagonal()
-    testZpbtrf()
-    testCholeskyBanded()
-    testZpbtrs()
-    testChoSolveBanded()
+    // testHist()
+    // testImageMatrix()
 /*
     print("* Test summary statistics\n")
     testSummaryBasic()
     testSummaryOrder()
     testSkew()
     testKurtosis()
-
-    print("* Test correlation functions\n")
-    testPearsonR() 
 
     print("* Test statistical tests\n")
     testChisquare()
@@ -200,8 +182,10 @@ func runUnitTests() {
     // testPolarHist()
     // testQuiver()
     // testImageMatrix()
-    testGraph()
-    print("* Test plotting functions over\n")
+*/
+    //testGeoPlot()
+    // testGraph()
+    //print("* Test plotting functions over\n")
     /*
     print("* Test mcmc\n")
     print("  + Test HMC\n")
@@ -218,9 +202,9 @@ func runUnitTests() {
     testMalaNorm()
     testMalaLinear()
     */
-    print("* Test ODE\n")
-    testOde()
-*/
+    // print("* Test ODE\n")
+    // testOde()
+
     return
 }
 

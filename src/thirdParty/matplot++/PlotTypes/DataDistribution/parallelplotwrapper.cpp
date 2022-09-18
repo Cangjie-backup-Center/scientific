@@ -2,7 +2,7 @@
 #include <matplot/matplot.h>
 #include <cmath>
 #include "parallelplotwrapper.h"
-#include "../../common.h"
+#include "../common.h"
 
 using namespace matplot;
 using namespace std;
@@ -68,6 +68,10 @@ class matplot::axis_type* c_zero_axis(class matplot::axis_type* ptr, bool zero_a
 
 class matplot::axis_type* c_axis_limits(class matplot::axis_type* ptr, double start ,double end) {
     return  &ptr->limits({start, end});
+}
+
+class matplot::axis_type* c_axis_reverse(class matplot::axis_type* ptr, bool reverse) {
+    return  &ptr->reverse(reverse);
 }
 
 #ifdef __cplusplus

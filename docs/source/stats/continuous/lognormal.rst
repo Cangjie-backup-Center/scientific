@@ -1,16 +1,19 @@
 Log normal distribution
 =======================
-
-A log normal continuous random variable.
-
-
-Notes
------
-
 The probability density function for `log normal distribution` is:
 
 .. math::
 
-    f(x)= \frac{1}{x\sqrt{2\pi}\sigma }\exp\left ( - \frac{(\ln x-\mu )^{2}}{2\sigma ^{2}} \right )
+    f(x, s)= \frac{1}{x\sqrt{2\pi}s }\exp\left ( - \frac{(\ln x-\mu )^{2}}{2s ^{2}} \right )
 
-for :math:`x>0` and :math:`\sigma > 0`.
+for :math:`x>0` and :math:`s > 0`.
+
+The following plots show the pdf and cdf:
+
+.. image:: ../../../../tests/imgs/stats/continuous/lognormal/lognormalpdf.png
+    :align: center
+    :width: 480
+
+.. image:: ../../../../tests/imgs/stats/continuous/lognormal/lognormalcdf.png
+    :align: center
+    :width: 480

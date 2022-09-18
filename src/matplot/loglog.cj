@@ -56,8 +56,6 @@ public func loglog(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_
 public func testLogLogPlot1() {
     print("    - testLogLogPlot1\n")
 
-    // let temp = linspace<Float64>(-1.0, 2.0, num: 50)
-    // let x = temp.apply({t => pow(10.0, t)})
     let x = logspace(-1.0, 2.0, num:50)
     let y = x.apply({t => pow(2.0, t)})
 

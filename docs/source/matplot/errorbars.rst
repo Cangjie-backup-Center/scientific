@@ -1,6 +1,11 @@
 Error Bars
 ==========
 
+Plot error bars given the center value, and size of error on the :math:`y`-axis
+(optionally on the :math:`x`-axis as well).
+
+Parameter ``errorbar_type`` is one of Vertical, Horizontal, and Both.
+
 Examples
 --------
 
@@ -172,3 +177,39 @@ Result:
 .. image:: ../../../tests/imgs/errorbar/errorbar_10.png
     :align: center
     :width: 360
+
+Methods
+-------
+
+====================== ====================================
+Method                 Description
+====================== ====================================
+errorbar *2 methods*   Plot error bars
+====================== ====================================
+
+Description
+-----------
+
+.. function:: errorbar(x, y, error, errorbar_type!, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param error: Vector<Float64>
+    :param errorbar_type: ErrorBarType
+    :param line_spec: String
+    :return: ErrorBar
+
+    Plot error bar with errors of the same size in each direction.
+
+.. function:: errorbar(x, y, yneg, ypos, xneg, xpos, line_spec!)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param yneg: Vector<Float64>
+    :param ypos: Vector<Float64>
+    :param xneg: Vector<Float64>
+    :param xpos: Vector<Float64>
+    :param line_spec: String
+    :return: ErrorBar
+
+    Plot error bar with different sizes of error in each direction.

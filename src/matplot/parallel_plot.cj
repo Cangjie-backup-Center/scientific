@@ -90,8 +90,30 @@ public func testParallelPlot2() {
     clear()
 }
 
+public func testParallelPlot3() {
+    let x = empty<Float64>(4, 100)
+    var r: Random = Random(0)
+    x[0] = randn(r, 100, 50.0, 200.0)
+    let p = rand(r, 100, -30.0, 30.0)
+    let p2 = rand(r, 100, -30.0, 30.0)
+    x[1] = x[0] + p
+    for (i in 0..100) {
+        if (x[0, i] > 50.0) {
+            x[2, i] = 1.0
+        } else {
+            x[2, i] = -1.0
+        }
+        x[3, i] = cos(p2[i])
+    }
+    let color = x[2]
+    parallelplot(x, color)
+    save("./tests/imgs/parallel_plot/parallel_plot3.svg", "svg")
+    clear()
+}
+
 public func testParallelPlot() {
     print("  + testParallelPlot\n")
     testParallelPlot1()
     testParallelPlot2()
+    testParallelPlot3()
 }

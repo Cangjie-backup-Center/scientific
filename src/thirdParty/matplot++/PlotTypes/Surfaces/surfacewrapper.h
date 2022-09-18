@@ -13,6 +13,8 @@ class matplot::axis_type* c_colorbar(bool b);
 
 void c_colormap(float r, float g, float b);
 
+void c_colormap_palette(char* palette_name, size_t param);
+
 /* Surface */
 class matplot::surface* c_surf(double* X, double* Y, double* Z, size_t row, size_t col);
 

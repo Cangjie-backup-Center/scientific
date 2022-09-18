@@ -58,3 +58,28 @@ Result:
 .. image:: ../../../tests/imgs/fimplicit_plot/fimplicit_plot4.png
     :align: center
     :width: 360
+
+Methods
+-------
+
+====================== ==========================================
+Method                 Description
+====================== ==========================================
+fimplicit  *1 method*  Plot implicit function
+====================== ==========================================
+
+Description
+-----------
+
+.. function:: fimplicit(f, startx!, endx!, starty!, endy!, mesh_density!, line_spec!)
+
+    :param f: (Float64, Float64)->Float64
+    :param startx: Float64 (optional, default -5.0)
+    :param endx: Float64 (optional, default 5.0)
+    :param starty: Float64 (optional, default -5.0)
+    :param endy: Float64 (optional, default 5.0)
+    :param mesh_density: Int64 (optional, default 100)
+    :param line_spec: String
+    :return: Line
+
+    Plot the given implicit function with the given boundaries and mesh density.

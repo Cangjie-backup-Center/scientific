@@ -36,6 +36,7 @@ foreign func c_yticks(ticks: CPointer<Float64>, len: Int64): Unit
 foreign func c_yticklabels(ticks: CPointer<CString>, len: Int64): Unit
 foreign func c_axis(str: CString): Unit
 foreign func c_view(azimuth: Float64, elevation: Float64): Unit
+foreign func c_view_dim(dim: Int64): Unit
 foreign func c_tiledlayout(rows: Int64, cols: Int64): Unit
 /* Return pointer to matplot::axes_type. */
 foreign func c_nexttile(): CPointer<Unit>
@@ -48,8 +49,11 @@ foreign func c_get_axes_width(axes: CPointer<Unit>): Float32
 foreign func c_axes_width(axes: CPointer<Unit>, w: Float32): Unit
 foreign func c_get_axes_x_origin(axes: CPointer<Unit>): Float32
 foreign func c_axes_x_origin(axes: CPointer<Unit>, f: Float32): Unit
+foreign func c_axes_color_rgba(axes: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): Unit
+foreign func c_axes_color_box_range(axes: CPointer<Unit>, cb_min: Float32, cb_max: Float32): Unit
 /* Return pointer to matplot::axis_type. */
 foreign func c_x_axis(ptr: CPointer<Unit>): CPointer<Unit>
+foreign func c_y_axis(ptr: CPointer<Unit>): CPointer<Unit>
 foreign func c_r_axis(ptr: CPointer<Unit>): CPointer<Unit>
 foreign func c_legend(visible: Bool): Unit
 foreign func c_axis_range(
@@ -61,8 +65,13 @@ foreign func c_axis_type_ticklabels(
     axis: CPointer<Unit>, ticklabels: CPointer<CString>, len: Int64): CPointer<Unit>
 foreign func c_zero_axis(ptr: CPointer<Unit>, zero_axis: Bool): CPointer<Unit>
 foreign func c_axis_limits(ptr: CPointer<Unit>, start: Float64, end: Float64): CPointer<Unit>
+foreign func c_axis_reverse(ptr: CPointer<Unit>, reverse: Bool): CPointer<Unit>
 foreign func c_figure(): Unit
 foreign func c_gca(): CPointer<Unit>
+
+/* Set color map */
+foreign func c_colormap(r: Float32, g: Float32, b: Float32): Unit
+foreign func c_colormap_palette(palette_name: CString, param: Int64): Unit
 
 public class AxesObject {
     var ptr: CPointer<Unit> = CPointer<Unit>()
@@ -102,6 +111,11 @@ public class AxisType {
 
     public func limits(start: Float64, end: Float64) {
         this.ptr = unsafe{ c_axis_limits(this.ptr, start, end) }
+        return this
+    }
+
+    public func reverse(reverse: Bool) {
+        this.ptr = unsafe { c_axis_reverse(this.ptr, reverse) }
         return this
     }
 }
@@ -168,6 +182,11 @@ public class AxesType {
         return AxisType(handle)
     }
 
+    public func y_axis(): AxisType {
+        let handle = unsafe { c_y_axis(this.ptr) }
+        return AxisType(handle)
+    }
+
     public func r_axis(): AxisType {
         let handle = unsafe { c_r_axis(this.ptr) }
         return AxisType(handle)
@@ -181,12 +200,20 @@ public class AxesType {
         unsafe { c_axes_x_origin(this.ptr, x) }
     }
 
+    public func color(r: Float32, g: Float32, b: Float32, a: Float32): Unit {
+        unsafe { c_axes_color_rgba(this.ptr, r, g, b, a) }
+    }
+
     public func width(): Float32 {
         return unsafe { c_get_axes_width(this.ptr) }
     }
 
     public func width(w: Float32): Unit {
         unsafe { c_axes_width(this.ptr, w) }
+    }
+
+    public func color_box_range(cb_min: Float32, cb_max: Float32): Unit {
+        unsafe { c_axes_color_box_range(this.ptr, cb_min, cb_max) }
     }
 }
 
@@ -299,6 +326,10 @@ public func view(azimuth: Float64, elevation: Float64) {
     unsafe { c_view(azimuth, elevation) }
 }
 
+public func view(dim: Int64) {
+    unsafe { c_view_dim(dim) }
+}
+
 public func tiledlayout(rows: Int64, cols: Int64): Unit {
     unsafe { c_tiledlayout(rows, cols) }
 }
@@ -335,4 +366,47 @@ public func figure() {
 public func gca(): AxesType {
     let handle = unsafe { c_gca() }
     return AxesType(handle)
+}
+
+public enum Palette {
+    | Blues
+    | Greens
+    | Jet
+    | DefaultMap
+    | DefaultColorsMap
+
+    func toString(): String {
+        return match (this) {
+            case Blues => "blues"
+            case Greens => "greens"
+            case Jet => "jet"
+            case DefaultMap => "default_map"
+            case DefaultColorsMap => "default_colors_map"
+        }
+    }
+
+    func defaultValue(): Int64 {
+        return match (this) {
+            case Blues => 8
+            case Greens => 8
+            case Jet => 64
+            case DefaultMap => 64
+            case DefaultColorsMap => 7
+        }
+    }
+}
+
+public func colormap(r: Float32, g: Float32, b: Float32): Unit {
+    unsafe { c_colormap(r, g, b) }
+}
+
+public func colormap(p: Palette, n!: Int64 = -1): Unit {
+    var str_palette = p.toString()
+    var param: Int64
+    if (n == -1) {
+        param = p.defaultValue()
+    } else {
+        param = n
+    }
+    unsafe { c_colormap_palette(CString(str_palette), param) }
 }

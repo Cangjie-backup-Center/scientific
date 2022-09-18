@@ -84,7 +84,7 @@ public func testPolarPlot5() {
     let theta = linspace(0.0, 2.0 * PI64)
     let rho = theta.apply(sin)
     polarplot(theta, rho)
-    gca().r_axis().limits(-1.0 ,1.0)
+    gca().r_axis().limits(-1.0, 1.0)
     save("./tests/imgs/polar/polarPlot_5.svg", "svg")
     clear()
 }
@@ -109,13 +109,13 @@ public func testCompass1() {
 }
 
 public func testPolarFunc1() {
-    ezpolar("1+cos(t)")
+    ezpolar("1 + cos(t)")
     save("./tests/imgs/polar/polarFunction_1.svg", "svg")
     clear()
 }
 
 public func testPolarFunc2() {
-    ezpolar({t=>(1.0+cos(t))})
+    ezpolar({t => 1.0 + cos(t)})
     save("./tests/imgs/polar/polarFunction_2.svg", "svg")
     clear()
 }

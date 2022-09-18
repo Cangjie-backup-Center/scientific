@@ -98,8 +98,7 @@ public func choSolve(a: Matrix<Float64>, b: Vector<Float64>, lower!:Bool = false
     return choSolve(a, b.toMatrix(), lower: lower).toVector()
 }
 
-public func testDpotrf() {
-    print("    - testDpotrf\n")
+func testDpotrf() {
     var a = matrix<Float64>(
         [[ 2.0, -1.0,  0.0,  0.0],
          [-1.0,  2.0, -1.0,  0.0],
@@ -121,9 +120,7 @@ public func testDpotrf() {
     assertApproxEqual(b, a, atol:1e-6)
 }
 
-public func testDpotrs() {
-    print("    - testDpotrs\n")
-
+func testDpotrs() {
     var a0 = matrix<Float64>(
         [[ 9.0, 3.0, 1.0, 5.0],
          [ 3.0, 7.0, 5.0, 1.0],
@@ -142,55 +139,6 @@ public func testDpotrs() {
     
     var ax = a0 * b
     assertApproxEqual(ax, bcopy, atol:1e-6)
-}
-
-public func testCholesky() {
-    print("    - testCholesky\n")
-    var a = matrix<Float64>(
-        [[ 2.0, -1.0,  0.0,  0.0],
-         [-1.0,  2.0, -1.0,  0.0],
-         [ 0.0, -1.0,  2.0, -1.0],
-         [ 0.0,  0.0, -1.0,  2.0]]
-    )
-    let b = cholesky(a, lower: false)
-    let c = b.transpose() * b 
-    assertApproxEqual(a, c, atol:1e-6)
-}
-
-public func testChoFactor() {
-    print("    - testChoFactor\n")
-    var a = matrix<Float64>(
-        [[ 2.0, -1.0,  0.0,  0.0],
-         [-1.0,  2.0, -1.0,  0.0],
-         [ 0.0, -1.0,  2.0, -1.0],
-         [ 0.0,  0.0, -1.0,  2.0]]
-    )
-    var b = choFactor(a, lower: false)
-    /* Zero out the lower diagonal. */
-    for (i in 1..4) {
-        for (j in 0..i) {
-            b[i,j] = 0.0
-        }
-    }
-    let c = b.transpose() * b 
-    assertApproxEqual(a, c, atol:1e-6)
-}
-
-public func testChoSolve() {
-    print("    - testChoSolve\n")
-    var a0 = matrix<Float64>(
-        [[ 9.0, 3.0, 1.0, 5.0],
-         [ 3.0, 7.0, 5.0, 1.0],
-         [ 1.0, 5.0, 9.0, 2.0],
-         [ 5.0, 1.0, 2.0, 6.0]]
-    )
-    var b = vector<Float64>(
-        [1.0, 1.0, 1.0, 1.0]
-    )
-    var a = choFactor(a0)
-    var x = choSolve(a, b)
-    var ax = a0 * x
-    assertApproxEqual(ax, b, atol:1e-6)
 }
 
 /*
@@ -221,45 +169,13 @@ foreign func LAPACKE_zpbtrs(
     ldb: IntNative           
 ): Int64
 
-public func cho_solve_banded(cb: Matrix<Complex64>, b: Matrix<Complex64>) {
-    let N: Int64 = cb.getCols()
-    let kd: Int64 = cb.getRows() - 1
-    let ldab: Int64 = cb.getRows()
-    var bcopy = b.copy()
-    let nrhs = b.getCols()
-    let ldb: Int64 = N
-    let info = unsafe { LAPACKE_zpbtrs(LAPACK_COL_MAJOR, LAPACK_UPPER_TRIANGULAR,
-                        IntNative(N), IntNative(kd), IntNative(nrhs), cb.ptr,
-                        IntNative(ldab), bcopy.ptr, IntNative(ldb)) }
-    return bcopy
-}
-
-public func testChoSolveBanded() {
-    print("    - testChoSolveBanded\n")
+func testZpbtrs() {
     var ab = matrix<Complex64>([
-            [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 1.0), Complex64(2.0, 0.0), Complex64(0.0, 3.0)],
-            [Complex64(0.0, 0.0), Complex64(-1.0, 0.0), Complex64(-2.0, 0.0), Complex64(3.0, 0.0), Complex64(4.0, 0.0)],
-            [Complex64(9.0, 0.0), Complex64(8.0, 0.0), Complex64(7.0, 0.0), Complex64(6.0, 0.0), Complex64(9.0, 0.0)]
-        ])
-    var b = matrix<Complex64>(
-        [[Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)]]
-    )    
-    let cb = cholesky_banded(ab)
-    let x = cho_solve_banded(cb, b)
-    var expected_x = matrix<Complex64>(
-        [[Complex64(0.152418, -0.069020)], [Complex64(0.440261, 0.013856)], [Complex64(0.635033, -0.068497)], 
-        [Complex64(-0.549804, -0.158431)], [Complex64(0.378301, 0.282092)]]
-    )
-    assertApproxEqualC(x, expected_x, atol:1e-6)
-}
+        [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 1.0), Complex64(2.0, 0.0), Complex64(0.0, 3.0)],
+        [Complex64(0.0, 0.0), Complex64(-1.0, 0.0), Complex64(-2.0, 0.0), Complex64(3.0, 0.0), Complex64(4.0, 0.0)],
+        [Complex64(9.0, 0.0), Complex64(8.0, 0.0), Complex64(7.0, 0.0), Complex64(6.0, 0.0), Complex64(9.0, 0.0)]
+    ])
 
-public func testZpbtrs() {
-    print("    - testZpbtrs\n")
-    var ab = matrix<Complex64>([
-            [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 1.0), Complex64(2.0, 0.0), Complex64(0.0, 3.0)],
-            [Complex64(0.0, 0.0), Complex64(-1.0, 0.0), Complex64(-2.0, 0.0), Complex64(3.0, 0.0), Complex64(4.0, 0.0)],
-            [Complex64(9.0, 0.0), Complex64(8.0, 0.0), Complex64(7.0, 0.0), Complex64(6.0, 0.0), Complex64(9.0, 0.0)]
-        ])
     var abcopy = ab.copy()
     let N: Int64 = ab.getCols()
     let kd: Int64 = 2
@@ -281,6 +197,39 @@ public func testZpbtrs() {
     assertApproxEqualC(bcopy, expected_x, atol:1e-6)
 }
 
+func testZpbtrf() {
+    var ab = matrix<Complex64>([
+        [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 1.0), Complex64(2.0, 0.0), Complex64(0.0, 3.0)],
+        [Complex64(0.0, 0.0), Complex64(-1.0, 0.0), Complex64(-2.0, 0.0), Complex64(3.0, 0.0), Complex64(4.0, 0.0)],
+        [Complex64(9.0, 0.0), Complex64(8.0, 0.0), Complex64(7.0, 0.0), Complex64(6.0, 0.0), Complex64(9.0, 0.0)]
+    ])
+
+    let N: Int64 = ab.getCols()
+    let kd: Int64 = 2
+    let ldab: Int64 = kd + 1
+    let info = unsafe { LAPACKE_zpbtrf(LAPACK_COL_MAJOR, LAPACK_UPPER_TRIANGULAR, IntNative(N), IntNative(kd), ab.ptr, IntNative(ldab)) }
+    var expected_ab = matrix<Complex64>([
+        [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 0.333333), Complex64(0.712069, 0.0), Complex64(0.0, 1.187685)],
+        [Complex64(0.0, 0.0), Complex64(-0.333333, 0.0), Complex64(-0.712069, 0.039559), Complex64(1.388421, 0.011152), Complex64(2.111458, -0.873344)],
+        [Complex64(3.0, 0.0), Complex64(2.808717, 0.0), Complex64(2.525922, 0.0), Complex64(1.888153, 0.0), Complex64(1.538968, 0.0)]
+    ])
+    
+    assertApproxEqualC(ab, expected_ab, atol:1e-6)
+}
+
+public func cho_solve_banded(cb: Matrix<Complex64>, b: Matrix<Complex64>) {
+    let N: Int64 = cb.getCols()
+    let kd: Int64 = cb.getRows() - 1
+    let ldab: Int64 = cb.getRows()
+    var bcopy = b.copy()
+    let nrhs = b.getCols()
+    let ldb: Int64 = N
+    let info = unsafe { LAPACKE_zpbtrs(LAPACK_COL_MAJOR, LAPACK_UPPER_TRIANGULAR,
+                        IntNative(N), IntNative(kd), IntNative(nrhs), cb.ptr,
+                        IntNative(ldab), bcopy.ptr, IntNative(ldb)) }
+    return bcopy
+}
+
 public func cholesky_banded(ab: Matrix<Complex64>) {
     let abcopy = ab.copy()
     let N: Int64 = ab.getCols()
@@ -289,52 +238,111 @@ public func cholesky_banded(ab: Matrix<Complex64>) {
     let info = unsafe { LAPACKE_zpbtrf(LAPACK_COL_MAJOR, LAPACK_UPPER_TRIANGULAR, 
                         IntNative(N), IntNative(kd), abcopy.ptr, IntNative(ldab)) }
     return abcopy
-    
 }
 
-public func testCholeskyBanded() {
-    print("    - testCholeskyBanded\n")
-    var ab = matrix<Complex64>([
+@Test
+public class TestCholesky {
+    @TestCase
+    func testLapackDpotrf(): Unit {
+        testDpotrf()
+    }
+
+    @TestCase
+    func testLapackDpotrs(): Unit {
+        testDpotrs()
+    }
+
+    @TestCase
+    func testLapackZpbtrs(): Unit {
+        testZpbtrs()
+    }
+
+    @TestCase
+    func testLapackZpbtrf(): Unit {
+        testZpbtrf()
+    }
+
+    @TestCase
+    func testCholesky(): Unit {
+        var a = matrix<Float64>(
+            [[ 2.0, -1.0,  0.0,  0.0],
+             [-1.0,  2.0, -1.0,  0.0],
+             [ 0.0, -1.0,  2.0, -1.0],
+             [ 0.0,  0.0, -1.0,  2.0]]
+        )
+        let b = cholesky(a, lower: false)
+        let c = b.transpose() * b 
+        @Assert(approxEqual(a, c, atol:1e-6))
+    }
+
+    @TestCase
+    func testChoFactor(): Unit {
+        var a = matrix<Float64>(
+            [[ 2.0, -1.0,  0.0,  0.0],
+             [-1.0,  2.0, -1.0,  0.0],
+             [ 0.0, -1.0,  2.0, -1.0],
+             [ 0.0,  0.0, -1.0,  2.0]]
+        )
+        var b = choFactor(a, lower: false)
+        /* Zero out the lower diagonal. */
+        for (i in 1..4) {
+            for (j in 0..i) {
+                b[i,j] = 0.0
+            }
+        }
+        let c = b.transpose() * b 
+        @Assert(approxEqual(a, c, atol:1e-6))
+    }
+
+    @TestCase
+    func testChoSolve(): Unit {
+        var a0 = matrix<Float64>(
+            [[ 9.0, 3.0, 1.0, 5.0],
+             [ 3.0, 7.0, 5.0, 1.0],
+             [ 1.0, 5.0, 9.0, 2.0],
+             [ 5.0, 1.0, 2.0, 6.0]]
+        )
+        var b = vector<Float64>(
+            [1.0, 1.0, 1.0, 1.0]
+        )
+        var a = choFactor(a0)
+        var x = choSolve(a, b)
+        var ax = a0 * x
+        @Assert(approxEqual(ax, b, atol:1e-6))
+    }
+
+    @TestCase
+    func testChoSolveBanded(): Unit {
+        var ab = matrix<Complex64>([
             [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 1.0), Complex64(2.0, 0.0), Complex64(0.0, 3.0)],
             [Complex64(0.0, 0.0), Complex64(-1.0, 0.0), Complex64(-2.0, 0.0), Complex64(3.0, 0.0), Complex64(4.0, 0.0)],
             [Complex64(9.0, 0.0), Complex64(8.0, 0.0), Complex64(7.0, 0.0), Complex64(6.0, 0.0), Complex64(9.0, 0.0)]
         ])
-    let result = cholesky_banded(ab)
-    var expected_ab = matrix<Complex64>([
-            [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 0.333333), Complex64(0.712069, 0.0), Complex64(0.0, 1.187685)],
-            [Complex64(0.0, 0.0), Complex64(-0.333333, 0.0), Complex64(-0.712069, 0.039559), Complex64(1.388421, 0.011152), Complex64(2.111458, -0.873344)],
-            [Complex64(3.0, 0.0), Complex64(2.808717, 0.0), Complex64(2.525922, 0.0), Complex64(1.888153, 0.0), Complex64(1.538968, 0.0)]
-        ])
-    
-    assertApproxEqualC(result, expected_ab, atol:1e-6)
-}
+        var b = matrix<Complex64>(
+            [[Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)]]
+        )    
+        let cb = cholesky_banded(ab)
+        let x = cho_solve_banded(cb, b)
+        var expected_x = matrix<Complex64>(
+            [[Complex64(0.152418, -0.069020)], [Complex64(0.440261, 0.013856)], [Complex64(0.635033, -0.068497)], 
+             [Complex64(-0.549804, -0.158431)], [Complex64(0.378301, 0.282092)]]
+        )
+        @Assert(approxEqualC(x, expected_x, atol:1e-6))
+    }
 
-public func testZpbtrf() {
-    print("    - testZpbtrf\n")
-    var ab = matrix<Complex64>([
+    @TestCase
+    func testCholeskyBanded(): Unit {
+        var ab = matrix<Complex64>([
             [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 1.0), Complex64(2.0, 0.0), Complex64(0.0, 3.0)],
             [Complex64(0.0, 0.0), Complex64(-1.0, 0.0), Complex64(-2.0, 0.0), Complex64(3.0, 0.0), Complex64(4.0, 0.0)],
             [Complex64(9.0, 0.0), Complex64(8.0, 0.0), Complex64(7.0, 0.0), Complex64(6.0, 0.0), Complex64(9.0, 0.0)]
         ])
-    let N: Int64 = ab.getCols()
-    let kd: Int64 = 2
-    let ldab: Int64 = kd + 1
-    let info = unsafe { LAPACKE_zpbtrf(LAPACK_COL_MAJOR, LAPACK_UPPER_TRIANGULAR, IntNative(N), IntNative(kd), ab.ptr, IntNative(ldab)) }
-    // print("info=${info}\n")
-    // print("ab:\n")
-    // for( i in 0..3) {
-    //     for (j in 0..5) {
-    //         print("${ab[i,j]} ")
-    //     }
-    //     print("\n")
-    // }
-    var expected_ab = matrix<Complex64>([
+        let result = cholesky_banded(ab)
+        var expected_ab = matrix<Complex64>([
             [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 0.333333), Complex64(0.712069, 0.0), Complex64(0.0, 1.187685)],
             [Complex64(0.0, 0.0), Complex64(-0.333333, 0.0), Complex64(-0.712069, 0.039559), Complex64(1.388421, 0.011152), Complex64(2.111458, -0.873344)],
             [Complex64(3.0, 0.0), Complex64(2.808717, 0.0), Complex64(2.525922, 0.0), Complex64(1.888153, 0.0), Complex64(1.538968, 0.0)]
-        ])
-    
-    assertApproxEqualC(ab, expected_ab, atol:1e-6)
-  
-
+        ])   
+        @Assert(approxEqualC(result, expected_ab, atol:1e-6))
+    }
 }

@@ -9,18 +9,12 @@ extern "C" {
 
 class matplot::line* c_scatter3(double* x, size_t x_len, double* y, size_t y_len, 
                                 double* z, size_t z_len, char* line_spec);
+
 class matplot::line* c_scatter3_with_size(double* x, size_t x_len, double* y, size_t y_len, 
-                                        double* z, size_t z_len, double* sz, size_t sz_len, char* line_spec)
+                                          double* z, size_t z_len, double* sz, size_t sz_len, char* line_spec);
 
-// class matplot::line* c_scatter_with_size(double* x, size_t x_len, double* y, size_t y_len, double* sz, size_t sz_len);
-
-// class matplot::line* c_scatter_with_size_and_color(double* x, double* y, double* sz, double* color, size_t len);
-
-// class matplot::line* c_scatter_with_Size_and_color(double* x, double* y, double sz, double* color, size_t len);
-
-// class matplot::line* c_scatter_with_Size(double* x, double* y, double sz, size_t len);
-
-// class matplot::line* c_axes_scatter(matplot::axes_type* axes, double* x, size_t x_len, double* y, size_t y_len);
+class matplot::line* c_scatter3_with_size_color(
+    double* x, double* y, double* z, double* sz, double* color, size_t len, char* line_spec);
 
 #ifdef __cplusplus
 }

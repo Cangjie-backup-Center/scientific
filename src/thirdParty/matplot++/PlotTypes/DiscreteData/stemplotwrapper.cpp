@@ -2,7 +2,7 @@
 #include "stemplotwrapper.h"
 #include "../LinePlots/lineplotwrapper.h"
 #include "../LinePlots/areawrapper.h"
-#include "../../common.h"
+#include "../common.h"
 
 using namespace std;
 using namespace matplot;

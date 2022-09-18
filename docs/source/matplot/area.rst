@@ -1,10 +1,44 @@
 Area
-==========
+====
+
+An area graph is a specialized form of the line graph, where instead of simply
+connecting our data points with a continuous line, we also fill in the region
+below that line with a solid color.
+
+The parameter ``x`` is a matrix of values. Each row of ``x`` correspond to
+one line in the graph.
+
+The optional parameter ``base`` specifies the minimum value on the
+y-axis (default to 0).
+
+The optional parameter ``stacked`` specifies whether the rows of ``x`` are
+stacked on top of each other (default value True) or drawn independently (False).
+
+Methods
+-------
+
+========================= =================================
+Function                  Description
+========================= =================================
+area(x, base, stacked)    Plot an area figure.
+========================= =================================
+
+
+Description
+^^^^^^^^^^^
+
+.. function:: area(x, base!, stacked!)
+    
+    :param x: Matrix<Float64>
+    :param base: Float64
+    :param stacked: Bool
+
+    Plot an area figure.
 
 Examples
 --------
 
-1. Basic area plot.
+1. Basic area plot, comparing stacked vs. not stacked settings.
 
 ::
 
@@ -79,7 +113,8 @@ Result:
 
 .. image:: ../../../tests/imgs/area/area_3.png
 
-4. This example shows the effect for a different set of data.
+4. This example shows the stacked vs. not stacked comparison for a
+different set of data.
 
 ::
 
@@ -101,64 +136,3 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/area/area_4.png
-
-Methods
--------
-
-========================= =================================
-Method                    Description
-========================= =================================
-area(x, base, stacked)    Plot an area figure.
-========================= =================================
-
-Class FigureType
-----------------
-
-Methods
-^^^^^^^
-
-==================== =================================
-Method               Description
-==================== =================================
-width()              Get width of the figure.
-width(w)             Set width of the figure.
-x_position(x)        Set position of x in figure.
-y_position(x)        Set position of y in figure.
-==================== =================================
-
-
-Description
-^^^^^^^^^^^
-
-.. function:: area(x, base!, stacked!)
-    
-    :param x: Matrix<Float64>
-    :param base: Float64
-    :param stacked: Bool
-
-    Plot an area figure.
-
-
-.. function:: FigureType.width()
-
-    :return: Int32
-
-    Get width of the figure.
-
-.. function:: FigureType.width(w)
-
-    :param w: UInt32
-
-    Set width of the figure.
-
-.. function:: FigureType.x_position(x)
-
-    :param x_position: UInt32
-
-    Set position of x in figure.
-
-.. function:: FigureType.y_position(x)
-
-    :param y_position: UInt32
-    
-    Set position of y in figure.

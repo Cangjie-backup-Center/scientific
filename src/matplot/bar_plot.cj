@@ -30,7 +30,8 @@ foreign func c_bar_face_colors(
     bars_handle: CPointer<Unit>, index: Int64,
     r: Float32, g: Float32, b: Float32, a: Float32): Unit
 
-public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>, labels: ArrayList<String>) {
+public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>,
+                 labels: ArrayList<String>): Unit {
     let vec_label_x = vector<Float64>(Array<Float64>(label_x))
     let vec_label_y = vector<Float64>(Array<Float64>(label_y))
 
@@ -42,6 +43,22 @@ public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>, label
     }
 
     unsafe { c_text(vec_label_x.ptr, vec_label_y.ptr, ptr, size) }
+}
+
+public func text(label_x: Vector<Float64>, label_y: Vector<Float64>,
+                 labels: ArrayList<String>): Unit {
+    let size = label_x.size()
+    var a = unsafe { malloc(UIntNative(8 * size)) }
+    var ptr = CPointer<CString>(a)
+    for (i in 0..size) {
+        unsafe { ptr.write(i, CString(labels[i])) }
+    }
+
+    unsafe { c_text(label_x.ptr, label_y.ptr, ptr, size) }
+}
+
+public func text(label_x: Float64, label_y: Float64, label: String): Unit {
+    text(ArrayList([label_x]), ArrayList([label_y]), ArrayList([label]))
 }
 
 public class Bars {

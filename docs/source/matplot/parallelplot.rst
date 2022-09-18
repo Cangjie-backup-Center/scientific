@@ -1,6 +1,10 @@
 Parallel Coordinates
 ====================
 
+Given a matrix of values, plot the connections between each pair of
+consecutive rows in the matrix. If there are :math:`n` rows in the matrix,
+then there are :math:`n-1` parts to the plot.
+
 Examples
 --------
 
@@ -56,3 +60,28 @@ Result:
 .. image:: ../../../tests/imgs/parallel_plot/parallel_plot2.png
     :align: center
     :width: 360
+
+Methods
+-------
+
+============================== ===============================
+Method                         Description
+============================== ===============================
+parallelplot  *2 methods*      Draw a parallelplot
+============================== ===============================
+
+Description
+-----------
+
+.. function:: parallelplot(x)
+
+    :param x: Matrix<Float64>
+
+    Draw a parallelplot with the given matrix.
+
+.. function:: parallelplot(x, color)
+
+    :param x: Matrix<Float64>
+    :param color: Vector<Float64>
+
+    Draw a parallelplot with the given matrix and setting of colors.

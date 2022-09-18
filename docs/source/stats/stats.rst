@@ -24,7 +24,7 @@ The following tables show coverage with respect to ``numpy`` and
 ``scipy.stat`` library. Functions in ``numpy`` are preceded by ``np.``.
 Other functions are from ``scipy.stat``.
 
-**Total**: 135/221 (target: 130 by September)
+**Total**: 141/221 (target: 130 by September)
 
 Continuous distributions (89/103)
 *********************************
@@ -185,7 +185,7 @@ zipfian
 ======================== ===============
 
 
-Summary statistics (18/31)
+Summary statistics (20/31)
 **************************
 
 ======================== ===============
@@ -195,11 +195,11 @@ np.mean                  :ref:`mean <mean>`
 np.variance              :ref:`variance <variance>`
 np.std                   :ref:`std <std>`
 np.covariance            :ref:`covariance <covariance>`
-describe
+describe                 :ref:`describe <describe>`
 gmean                    :ref:`gmean <gmean>`
 hmean                    :ref:`hmean <hmean>`
 kurtosis                 :ref:`kurtosis <kurtosis>`
-mode
+mode                     :ref:`mode <mode>`
 moment                   :ref:`moment <moment>`
 skew                     :ref:`skew <skew>`
 kstat                    :ref:`kstat <kstat>`
@@ -241,7 +241,7 @@ binned_statistic_dd
 ======================== ===============
 
 
-Correlation functions (1/12)
+Correlation functions (5/12)
 ****************************
 
 ======================== ===============
@@ -250,12 +250,12 @@ Python Function          Link
 f_oneway
 alexandergovern
 pearsonr                 :ref:`pearsonr <pearsonr>`
-spearmanr
-pointbiserialr
-kendalltau
+spearmanr                :ref:`spearmanr <spearmanr>`
+pointbiserialr           :ref:`pointbiserialr <pointbiserialr>`
+kendalltau               :ref:`kendalltau <kendalltau>`
 weightedtau
 somersd
-linregress
+linregress               :ref:`linregress <linregress>`
 siegelslopes
 theilslopes
 multiscale_graphcorr

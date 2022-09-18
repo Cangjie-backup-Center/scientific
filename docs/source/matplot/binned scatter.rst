@@ -5,6 +5,45 @@ Similar to a scattering plot, but with the size (or color) of each scattered
 point reflecting how much data is at that point. Suitable for scatter-plotting
 a large amount of data.
 
+The parameter ``binning_algorithm`` is one of: Automatic, Scott, FD, Integers,
+Sturges, Sqrt (same as for histogram).
+
+The parameter ``bin_scatter_style`` is one of: Automatic, Point_size, Point_alpha,
+Jitter, Point_colormap, Heatmap.
+
+Functions
+---------
+
+=============================== ===========================
+Function                        Description
+=============================== ===========================
+binscatter() *2 functions*      Plot a binned scatter plot.
+=============================== ===========================
+
+Description
+^^^^^^^^^^^
+
+.. function:: binscatter(x, y, binning_algorithm, bin_scatter_style)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param binning_algorithm: BinningAlgorithm, named parameter, default to Automatic.
+    :param bin_scatter_style: BinScatterStyle, named parameter, default to Automatic
+    :return: AxesObject
+
+    Produce a binned scatter plot using data ``x`` and ``y``.
+
+.. function:: binscatter(x, y, nbins_x, nbins_y, binning_algorithm, bin_scatter_style)
+
+    :param x: Vector<Float64>
+    :param y: Vector<Float64>
+    :param nbins_x: Int64
+    :param nbins_x: Int64
+    :param binning_algorithm: BinningAlgorithm, named parameter, default to Automatic.
+    :param bin_scatter_style: BinScatterStyle, named parameter, default to Automatic
+    :return: AxesObject
+
+    Produce a binned scatter plot using data ``x`` and ``y``.
 Examples
 --------
 
@@ -219,37 +258,31 @@ Result:
 
 .. image:: ../../../tests/imgs/bin_scatter/bin_scatter_5.png
 
+6. Binned scatter plot of random normal distribution.
 
-Methods
--------
+::
 
-======================================================== ===========================
-Method                                                                                                                                              Description
-======================================================== ===========================
-binscatter_ (x, y, binning_algorithm, bin_scatter_style) Plot a binned scatter plot.
-======================================================== ===========================
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
 
-Class AxesObject
-----------------
+    binscatter(x, y, bin_scatter_style: Point_colormap)
 
-====================================================== =================================
-Method                                                 Description
-====================================================== =================================
-init(ptr: CPointer<Unit>)                              Constructor
-====================================================== =================================
+Result:
 
-Description
------------
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_6.svg
 
-.. _binscatter:
+7. Binned scatter plot of random normal distribution, in heatmap style.
 
-.. function:: binscatter(x, y, binning_algorithm, bin_scatter_style)
+::
 
-    :module: matplot
-    :param x: Vector<Float64>
-    :param y: Vector<Float64>
-    :param binning_algorithm: BinningAlgorithm, named parameter, default to Automatic.
-    :param bin_scatter_style: BinScatterStyle, named parameter, default to Automatic
-    :return: AxesObject
+    var r: Random = Random(0)
+    let x: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
+    let y: Vector<Float64> = randn(r, 100000, 0.0, 1.0)
 
-    Produce a binned scatter plot using data ``x`` and ``y``.
+    binscatter(x, y, 20, 30, bin_scatter_style: Heatmap)
+    axis(Tight)
+
+Result:
+
+.. image:: ../../../tests/imgs/bin_scatter/bin_scatter_7.svg

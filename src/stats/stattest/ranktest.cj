@@ -14,6 +14,7 @@ import linear.Vector
 import linear.Matrix
 import linear.empty
 import linear.matrix
+import linear.approxEqual
 import numbers.sqrt
 import stats.random.Random
 import stats.normal.rand
@@ -248,177 +249,177 @@ public func mannwhitneyu<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "t
     return (U1, prob)
 }
 
-public func testRankdata() {
-    let a1 = vector<Int64>([0, 2, 3, 2])
-    let r1 = rankdata(a1)
-    assertApproxEqual(r1, vector<Float64>([1.0, 2.5, 4.0, 2.5]))
+@Test
+public class TestRanktest {
+    @TestCase
+    func testRankdata(): Unit {
+        let a1 = vector<Int64>([0, 2, 3, 2])
+        let r1 = rankdata(a1)
+        @Assert(approxEqual(r1, vector<Float64>([1.0, 2.5, 4.0, 2.5])))
 
-    let r2 = rankdata(a1, method: "min")
-    assertApproxEqual(r2, vector<Float64>([1.0, 2.0, 4.0, 2.0]))
+        let r2 = rankdata(a1, method: "min")
+        @Assert(approxEqual(r2, vector<Float64>([1.0, 2.0, 4.0, 2.0])))
 
-    let r3 = rankdata(a1, method: "max")
-    assertApproxEqual(r3, vector<Float64>([1.0, 3.0, 4.0, 3.0]))
+        let r3 = rankdata(a1, method: "max")
+        @Assert(approxEqual(r3, vector<Float64>([1.0, 3.0, 4.0, 3.0])))
 
-    let r4 = rankdata(a1, method: "dense")
-    assertApproxEqual(r4, vector<Float64>([1.0, 2.0, 3.0, 2.0]))
+        let r4 = rankdata(a1, method: "dense")
+        @Assert(approxEqual(r4, vector<Float64>([1.0, 2.0, 3.0, 2.0])))
 
-    let r5 = rankdata(a1, method: "ordinal")
-    assertApproxEqual(r5, vector<Float64>([1.0, 2.0, 4.0, 3.0]))
-}
+        let r5 = rankdata(a1, method: "ordinal")
+        @Assert(approxEqual(r5, vector<Float64>([1.0, 2.0, 4.0, 3.0])))
+    }
 
-public func testTieCorrect() {
-    let a1 = vector<Float64>([1.0, 2.5, 2.5, 4.0])
-    assertApproxEqual(tiecorrect(a1), 0.9)
+    @TestCase
+    func testTieCorrect(): Unit {
+        let a1 = vector<Float64>([1.0, 2.5, 2.5, 4.0])
+        @Assert(approxEqual(tiecorrect(a1), 0.9))
 
-    let a2 = vector<Int64>([1, 3, 2, 4, 5, 7, 2, 8, 4])
-    let r2 = rankdata(a2)
-    assertApproxEqual(tiecorrect(r2), 0.9833333333333333, atol:1e-10)
-}
+        let a2 = vector<Int64>([1, 3, 2, 4, 5, 7, 2, 8, 4])
+        let r2 = rankdata(a2)
+        @Assert(approxEqual(tiecorrect(r2), 0.9833333333333333, atol:1e-10))
+    }
 
-public func testKruskal1() {
-    let samples = [vector<Int64>([1, 3, 5, 7, 9]),
-                   vector<Int64>([2, 4, 6, 8, 10])]
-    let (stat, prob) = kruskal(samples)
-    assertApproxEqual(stat, 0.2727272727272734, atol:1e-10)
-    assertApproxEqual(prob, 0.6015081344405895, atol:1e-10)
-}
+    @TestCase
+    func testKruskal1(): Unit {
+        let samples = [vector<Int64>([1, 3, 5, 7, 9]),
+                       vector<Int64>([2, 4, 6, 8, 10])]
+        let (stat, prob) = kruskal(samples)
+        @Assert(approxEqual(stat, 0.2727272727272734, atol:1e-10))
+        @Assert(approxEqual(prob, 0.6015081344405895, atol:1e-10))
+    }
 
-public func testKruskal2() {
-    let samples = [vector<Int64>([1, 1, 1]),
-                   vector<Int64>([2, 2, 2]),
-                   vector<Int64>([2, 2])]
-    let (stat, prob) = kruskal(samples)
-    assertApproxEqual(stat, 7.0, atol:1e-10)
-    assertApproxEqual(prob, 0.0301973834223185, atol:1e-10)
-}
+    @TestCase
+    func testKruskal2(): Unit {
+        let samples = [vector<Int64>([1, 1, 1]),
+                       vector<Int64>([2, 2, 2]),
+                       vector<Int64>([2, 2])]
+        let (stat, prob) = kruskal(samples)
+        @Assert(approxEqual(stat, 7.0, atol:1e-10))
+        @Assert(approxEqual(prob, 0.0301973834223185, atol:1e-10))
+    }
 
-public func testRanksums() {
-    let r = Random(0)
-    let sample1 = rand(r, 200, -1.0, 1.0)
-    let sample2 = rand(r, 200, -0.5, 1.5)   // Shifted distribution
-    var (z, prob) = ranksums(sample1, sample2)
-    assertApproxEqual(z, -7.162609, atol:1e-5)
-    assertApproxEqual(prob, 0.0, atol:1e-10)
-    var (z2, prob2) = ranksums(sample1, sample2, alternative:"less")
-    assertApproxEqual(z2, -7.162609, atol:1e-5)
-    assertApproxEqual(prob2, 0.0, atol:1e-10)
-    var (z3, prob3) = ranksums(sample1, sample2, alternative:"greater")
-    assertApproxEqual(z3, -7.162609, atol:1e-5)
-    assertApproxEqual(prob3, 1.0, atol:1e-10)
-}
+    @TestCase
+    func testRanksums(): Unit {
+        let r = Random(0)
+        let sample1 = rand(r, 200, -1.0, 1.0)
+        let sample2 = rand(r, 200, -0.5, 1.5)   // Shifted distribution
+        var (z, prob) = ranksums(sample1, sample2)
+        @Assert(approxEqual(z, -7.162609, atol:1e-5))
+        @Assert(approxEqual(prob, 0.0, atol:1e-10))
+        var (z2, prob2) = ranksums(sample1, sample2, alternative:"less")
+        @Assert(approxEqual(z2, -7.162609, atol:1e-5))
+        @Assert(approxEqual(prob2, 0.0, atol:1e-10))
+        var (z3, prob3) = ranksums(sample1, sample2, alternative:"greater")
+        @Assert(approxEqual(z3, -7.162609, atol:1e-5))
+        @Assert(approxEqual(prob3, 1.0, atol:1e-10))
+    }
 
-public func testFriedmanChisquare() {
-    let samples = matrix<Int64>([
-        [1, 3, 5, 7, 9], [2, 4, 6, 8, 10], [1, 4, 7, 9, 10]
-    ])
-    var (chisq, prob) = friedmanchisquare(samples)
-    assertApproxEqual(chisq, 7.176470588235304, atol:1e-10)
-    assertApproxEqual(prob, 0.02764707635775853, atol:1e-10)
-}
+    @TestCase
+    func testFriedmanChisquare(): Unit {
+        let samples = matrix<Int64>([
+            [1, 3, 5, 7, 9], [2, 4, 6, 8, 10], [1, 4, 7, 9, 10]
+        ])
+        var (chisq, prob) = friedmanchisquare(samples)
+        @Assert(approxEqual(chisq, 7.176470588235304, atol:1e-10))
+        @Assert(approxEqual(prob, 0.02764707635775853, atol:1e-10))
+    }
 
-public func testWilcoxon() {
-    let d = vector<Int64>([
-        6, 8, 14, 16, 23, 24, 28, 29, 41, -48, 49, 56, 60, -67, 75
-    ])
-    var (T, prob) = wilcoxon(d)
-    assertApproxEqual(T, 24.0, atol:1e-10)
-    assertApproxEqual(prob, 0.0408881, atol:1e-6)
+    @TestCase
+    func testWilcoxon(): Unit {
+        let d = vector<Int64>([
+            6, 8, 14, 16, 23, 24, 28, 29, 41, -48, 49, 56, 60, -67, 75
+        ])
+        var (T, prob) = wilcoxon(d)
+        @Assert(approxEqual(T, 24.0, atol:1e-10))
+        @Assert(approxEqual(prob, 0.0408881, atol:1e-6))
 
-    var (T2, prob2) = wilcoxon(d, alternative:"greater")
-    assertApproxEqual(T2, 96.0, atol:1e-10)
-    assertApproxEqual(prob2, 0.0204441, atol:1e-6)
+        var (T2, prob2) = wilcoxon(d, alternative:"greater")
+        @Assert(approxEqual(T2, 96.0, atol:1e-10))
+        @Assert(approxEqual(prob2, 0.0204441, atol:1e-6))
 
-    var (T3, prob3) = wilcoxon(d, alternative:"less")
-    assertApproxEqual(T3, 96.0, atol:1e-10)
-    assertApproxEqual(prob3, 0.9795559, atol:1e-6)
-}
+        var (T3, prob3) = wilcoxon(d, alternative:"less")
+        @Assert(approxEqual(T3, 96.0, atol:1e-10))
+        @Assert(approxEqual(prob3, 0.9795559, atol:1e-6))
+    }
 
-public func testWilcoxon2() {
-    let d = vector<Int64>([
-        4, 2, 4, 0, -4, -6, -3, -3, 0, -3, -7
-    ])
-    var (T, prob) = wilcoxon(d)
-    assertApproxEqual(T, 13.0, atol:1e-10)
-    assertApproxEqual(prob, 0.2570274, atol:1e-6)
+    @TestCase
+    func testWilcoxon2(): Unit {
+        let d = vector<Int64>([
+            4, 2, 4, 0, -4, -6, -3, -3, 0, -3, -7
+        ])
+        var (T, prob) = wilcoxon(d)
+        @Assert(approxEqual(T, 13.0, atol:1e-10))
+        @Assert(approxEqual(prob, 0.2570274, atol:1e-6))
 
-    var (T2, prob2) = wilcoxon(d, alternative:"greater")
-    assertApproxEqual(T2, 13.0, atol:1e-10)
-    assertApproxEqual(prob2, 0.8714863, atol:1e-6)
+        var (T2, prob2) = wilcoxon(d, alternative:"greater")
+        @Assert(approxEqual(T2, 13.0, atol:1e-10))
+        @Assert(approxEqual(prob2, 0.8714863, atol:1e-6))
 
-    var (T3, prob3) = wilcoxon(d, alternative:"less")
-    assertApproxEqual(T3, 13.0, atol:1e-10)
-    assertApproxEqual(prob3, 0.1285137, atol:1e-6)
-}
+        var (T3, prob3) = wilcoxon(d, alternative:"less")
+        @Assert(approxEqual(T3, 13.0, atol:1e-10))
+        @Assert(approxEqual(prob3, 0.1285137, atol:1e-6))
+    }
 
-public func testWilcoxon3() {
-    let x = vector<Int64>([1, 6, 3, 5, 9, 11, 8])
-    let y = vector<Int64>([4, 7, 3, 6, 9, 14, 10])
-    var (T, prob) = wilcoxon(x, y)
-    assertApproxEqual(T, 0.0, atol:1e-10)
-    assertApproxEqual(prob, 0.0412268, atol:1e-6)
+    @TestCase
+    func testWilcoxon3(): Unit {
+        let x = vector<Int64>([1, 6, 3, 5, 9, 11, 8])
+        let y = vector<Int64>([4, 7, 3, 6, 9, 14, 10])
+        var (T, prob) = wilcoxon(x, y)
+        @Assert(approxEqual(T, 0.0, atol:1e-10))
+        @Assert(approxEqual(prob, 0.0412268, atol:1e-6))
 
-    var (T2, prob2) = wilcoxon(x, y, alternative:"greater")
-    assertApproxEqual(T2, 0.0, atol:1e-10)
-    assertApproxEqual(prob2, 0.9793866, atol:1e-6)
+        var (T2, prob2) = wilcoxon(x, y, alternative:"greater")
+        @Assert(approxEqual(T2, 0.0, atol:1e-10))
+        @Assert(approxEqual(prob2, 0.9793866, atol:1e-6))
 
-    var (T3, prob3) = wilcoxon(x, y, alternative:"less")
-    assertApproxEqual(T3, 0.0, atol:1e-10)
-    assertApproxEqual(prob3, 0.0206134, atol:1e-6)
-}
+        var (T3, prob3) = wilcoxon(x, y, alternative:"less")
+        @Assert(approxEqual(T3, 0.0, atol:1e-10))
+        @Assert(approxEqual(prob3, 0.0206134, atol:1e-6))
+    }
 
-public func testMannWhitneyU() {
-    let males = vector<Int64>([19, 22, 16, 29, 24])
-    let females = vector<Int64>([20, 11, 17, 12])
-    var (T, prob) = mannwhitneyu(males, females)
-    assertApproxEqual(T, 17.0, atol:1e-10)
-    assertApproxEqual(prob, 0.1113469, atol:1e-6)
-    var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater")
-    assertApproxEqual(T2, 17.0, atol:1e-10)
-    assertApproxEqual(prob2, 0.0556734, atol:1e-6)
-    var (T3, prob3) = mannwhitneyu(males, females, alternative:"less")
-    assertApproxEqual(T3, 17.0, atol:1e-10)
-    assertApproxEqual(prob3, 0.9669037, atol:1e-6)
-}
+    @TestCase
+    func testMannWhitneyU(): Unit {
+        let males = vector<Int64>([19, 22, 16, 29, 24])
+        let females = vector<Int64>([20, 11, 17, 12])
+        var (T, prob) = mannwhitneyu(males, females)
+        @Assert(approxEqual(T, 17.0, atol:1e-10))
+        @Assert(approxEqual(prob, 0.1113469, atol:1e-6))
+        var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater")
+        @Assert(approxEqual(T2, 17.0, atol:1e-10))
+        @Assert(approxEqual(prob2, 0.0556734, atol:1e-6))
+        var (T3, prob3) = mannwhitneyu(males, females, alternative:"less")
+        @Assert(approxEqual(T3, 17.0, atol:1e-10))
+        @Assert(approxEqual(prob3, 0.9669037, atol:1e-6))
+    }
 
-public func testMannWhitneyU2() {
-    let males = vector<Int64>([19, 22, 16, 29, 24])
-    let females = vector<Int64>([20, 11, 17, 12])
-    var (T, prob) = mannwhitneyu(males, females, continuity:false)
-    assertApproxEqual(T, 17.0, atol:1e-10)
-    assertApproxEqual(prob, 0.0864107, atol:1e-6)
-    var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater", continuity:false)
-    assertApproxEqual(T2, 17.0, atol:1e-10)
-    assertApproxEqual(prob2, 0.0432053, atol:1e-6)
-    var (T3, prob3) = mannwhitneyu(males, females, alternative:"less", continuity:false)
-    assertApproxEqual(T3, 17.0, atol:1e-10)
-    assertApproxEqual(prob3, 0.9567946, atol:1e-6)
-}
+    @TestCase
+    func testMannWhitneyU2(): Unit {
+        let males = vector<Int64>([19, 22, 16, 29, 24])
+        let females = vector<Int64>([20, 11, 17, 12])
+        var (T, prob) = mannwhitneyu(males, females, continuity:false)
+        @Assert(approxEqual(T, 17.0, atol:1e-10))
+        @Assert(approxEqual(prob, 0.0864107, atol:1e-6))
+        var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater", continuity:false)
+        @Assert(approxEqual(T2, 17.0, atol:1e-10))
+        @Assert(approxEqual(prob2, 0.0432053, atol:1e-6))
+        var (T3, prob3) = mannwhitneyu(males, females, alternative:"less", continuity:false)
+        @Assert(approxEqual(T3, 17.0, atol:1e-10))
+        @Assert(approxEqual(prob3, 0.9567946, atol:1e-6))
+    }
 
-public func testMannWhitneyU3() {
-    let males = vector<Int64>([19, 22, 16, 29, 24])
-    let females = vector<Int64>([20, 11, 17, 12, 16])
-    var (T, prob) = mannwhitneyu(males, females)
-    assertApproxEqual(T, 21.5, atol:1e-10)
-    assertApproxEqual(prob, 0.0749129, atol:1e-6)
-    var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater")
-    assertApproxEqual(T2, 21.5, atol:1e-10)
-    assertApproxEqual(prob2, 0.0374564, atol:1e-6)
-    var (T3, prob3) = mannwhitneyu(males, females, alternative:"less")
-    assertApproxEqual(T3, 21.5, atol:1e-10)
-    assertApproxEqual(prob3, 0.9767335, atol:1e-6)
-}
-
-public func testRanktest() {
-    testRankdata()
-    testTieCorrect()
-    testKruskal1()
-    testKruskal2()
-    testRanksums()
-    testFriedmanChisquare()
-    testWilcoxon()
-    testWilcoxon2()
-    testWilcoxon3()
-    testMannWhitneyU()
-    testMannWhitneyU2()
-    testMannWhitneyU3()
+    @TestCase
+    func testMannWhitneyU3(): Unit {
+        let males = vector<Int64>([19, 22, 16, 29, 24])
+        let females = vector<Int64>([20, 11, 17, 12, 16])
+        var (T, prob) = mannwhitneyu(males, females)
+        @Assert(approxEqual(T, 21.5, atol:1e-10))
+        @Assert(approxEqual(prob, 0.0749129, atol:1e-6))
+        var (T2, prob2) = mannwhitneyu(males, females, alternative:"greater")
+        @Assert(approxEqual(T2, 21.5, atol:1e-10))
+        @Assert(approxEqual(prob2, 0.0374564, atol:1e-6))
+        var (T3, prob3) = mannwhitneyu(males, females, alternative:"less")
+        @Assert(approxEqual(T3, 21.5, atol:1e-10))
+        @Assert(approxEqual(prob3, 0.9767335, atol:1e-6))
+    }
 }

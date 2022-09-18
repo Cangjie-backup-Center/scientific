@@ -15,6 +15,8 @@ mean_ (a)                          Mean
 variance_ (a[, ddof])              Variance
 std_ (a[, ddof])                   Standard deviation
 covariance_ (a, b)                 Covariance
+describe_ (a)                      Collection of summary statistics
+mode_ (a)                          Mode
 gmean_ (a[, b])                    Geometric mean
 hmean_ (a[, b])                    Harmonic mean
 tmean_ (a[, limits, inclusive])    Trimmed mean
@@ -78,6 +80,29 @@ Description
     :param b: Vector<T>
 
     Compute the covariance between two vectors.
+
+.. _describe:
+
+.. function:: describe(a)
+
+    :module: stats.summary
+    :param T: type parameter, implements Float
+    :param a: Vector<T>
+    :return: DescribeResult<T>
+
+    Return a collection of summary statistics.
+
+.. _mode:
+
+.. function:: mode(a)
+
+    :module: stats.summary
+    :param T: type parameter, implements Number, Hashable
+    :param a: Vector<T>
+    :return: (T, Int64)
+
+    Return a value that appears most frequently in ``a``, together with its
+    number of repetition.
 
 .. _gmean:
 
