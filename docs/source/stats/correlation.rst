@@ -10,6 +10,7 @@ Methods
 ================================== ===========
 Method                             Description
 ================================== ===========
+f_oneway_                          Perform one-way ANOVA
 pearsonr_ (x, y)                   Pearson correlation coefficient
 spearmanr_ (x, y, alternative)     Spearman correlation coefficient
 kendalltau_ (x, y, alternative)    Kendall's tau coefficient
@@ -19,6 +20,8 @@ linregress_ (x, y, alternative)    Linear regression with coefficient
 
 Description
 -----------
+
+.. _f_oneway:
 
 .. _pearsonr:
 

@@ -14,6 +14,7 @@ generation, probability distributions, and summary statistics.
    continuous/continuous
    discrete/discrete
    multivariate/multivariate
+   freqstat
    correlation
    stattest
 
@@ -24,9 +25,9 @@ The following tables show coverage with respect to ``numpy`` and
 ``scipy.stat`` library. Functions in ``numpy`` are preceded by ``np.``.
 Other functions are from ``scipy.stat``.
 
-**Total**: 141/221 (target: 130 by September)
+**Total:** 148/220
 
-Continuous distributions (89/103)
+Continuous distributions (88/102)
 *********************************
 
 ====================== ===============================
@@ -130,7 +131,7 @@ truncweibull_min       :doc:`continuous/truncweibull_min`
 tukeylambda
 uniform                :doc:`continuous/uniform`
 vonmises               :doc:`continuous/vonmises`
-vonmises_line          :doc:`continuous/vonmises_line`
+vonmises_line          similar to vonmises
 wald                   :doc:`continuous/wald`
 weibull_min            :doc:`continuous/weibull_min`
 weibull_max            :doc:`continuous/weibull_max`
@@ -224,30 +225,30 @@ median_abs_derivation
 bootstrap
 ======================== ===============
 
-Frequency statistics (/6)
-*************************
+Frequency statistics (4/6)
+**************************
 
 ======================== ===============
 Python Function          Link
 ======================== ===============
-cumfreq
+cumfreq                  :ref:`cumfreq <cumfreq>`
 itemfreq                 deprecated
-percentileofscore
+percentileofscore        :ref:`percentileofscore <percentileofscore>`
 scoreatpercentile        to be deprecated
-relfreq
-binned_statistic
+relfreq                  :ref:`relfreq <relfreq>`
+binned_statistic         :ref:`binned_statistic <binned_statistic>`
 binned_statistic_2d
 binned_statistic_dd
 ======================== ===============
 
 
-Correlation functions (5/12)
+Correlation functions (6/12)
 ****************************
 
 ======================== ===============
 Python Function          Link
 ======================== ===============
-f_oneway
+f_oneway                 :ref:`f_oneway <f_oneway>`
 alexandergovern
 pearsonr                 :ref:`pearsonr <pearsonr>`
 spearmanr                :ref:`spearmanr <spearmanr>`
@@ -261,7 +262,7 @@ theilslopes
 multiscale_graphcorr
 ======================== ===============
 
-Statistical tests (13/38)
+Statistical tests (16/38)
 *************************
 
 ======================== ===============
@@ -275,9 +276,9 @@ chisquare                :ref:`chisquare <chisquare>`
 cramervonmises
 cramervonmises_2samp
 power_divergence         :ref:`powerDivergence <powerDivergence>`
-kstest
-ks_1samp
-ks_2samp
+kstest                   :ref:`kstest <kstest>`
+ks_1samp                 :ref:`ks_1samp <ks_1samp>`
+ks_2samp                 :ref:`ks_2samp <ks_2samp>`
 epps_singleton_2samp
 mannwhitneyu             :ref:`mannwhitneyu <mannwhitneyu>`
 tiecorrect               :ref:`tiecorrect <tiecorrect>`

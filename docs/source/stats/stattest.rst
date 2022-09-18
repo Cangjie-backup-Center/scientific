@@ -15,6 +15,9 @@ ttestInd_ (a, b[, equal_var, alternative])        T-test on two independent samp
 ttestRel_ (a, b[, alternative])                   T-test on two related samples
 chisquare_ (f_obs[, f_exp, ddof]                  Chi-square test
 powerDivergence_ (f_obs[, f_exp, ddof, method])   Cressie-Read power divergence test
+kstest_                                           Perform Kolmogorov-Smirnov test
+ks_1samp_                                         Perform one-sample Kolmogorov-Smirnov test
+ks_2samp_                                         Perform two-sample Kolmogorov-Smirnov test
 rankdata_ (a[, method])                           Compute rank in data
 tiecorrect_ (a)                                   Compute adjustment due to ties
 kruskal_ (samples)                                Kruskal-Wallis H-test
@@ -166,6 +169,12 @@ Description
         )
 
     Result: stat = :math:`3.3281031458963746`, prob = :math:`0.6495419288047497`.
+
+.. _kstest:
+
+.. _ks_1samp:
+
+.. _ks_2samp:
 
 .. _rankdata:
 
