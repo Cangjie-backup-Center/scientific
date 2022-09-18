@@ -11,6 +11,7 @@ matrices.
 
    tensor
    linalg
+   decompositions
    matfuncs
    specmat
    benchmarks
@@ -131,10 +132,10 @@ orth                   :ref:`orth <orth>`
 null_space             :ref:`nullSpace <nullSpace>`
 ldl
 cholesky               :ref:`cholesky <cholesky>`
-cholesky_banded        :ref:`cholesky_banded <cholesky_banded>`
+cholesky_banded        :ref:`choleskyBanded <choleskyBanded>`
 cho_factor             :ref:`choFactor <choFactor>`
 cho_solve              :ref:`choSolve <choSolve>`
-choSolve_banded        :ref:`cho_solve_banded <cho_solve_banded>`
+choSolve_banded        :ref:`choSolveBanded <choSolveBanded>`
 polar                  :ref:`polar <polar>`
 qr                     :ref:`qr <qr>`
 qr_multiply            :ref:`qrMultiply <qrMultiply>`
