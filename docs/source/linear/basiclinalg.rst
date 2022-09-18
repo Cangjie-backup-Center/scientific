@@ -1,5 +1,5 @@
-Solving Equations
-=================
+Basic Linear Algebra
+====================
 
 Methods
 -------

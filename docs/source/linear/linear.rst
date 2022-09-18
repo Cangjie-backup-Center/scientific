@@ -12,7 +12,7 @@ matrices.
    tensor
    arraycreation
    arrayoperation
-   solveequations
+   basiclinalg
    eigenvalue
    decompositions
    matfuncs
