@@ -217,7 +217,7 @@ func testZpbtrf() {
     assertApproxEqualC(ab, expected_ab, atol:1e-6)
 }
 
-public func cho_solve_banded(cb: Matrix<Complex64>, b: Matrix<Complex64>) {
+public func choSolveBanded(cb: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex64> {
     let N: Int64 = cb.getCols()
     let kd: Int64 = cb.getRows() - 1
     let ldab: Int64 = cb.getRows()
@@ -230,7 +230,7 @@ public func cho_solve_banded(cb: Matrix<Complex64>, b: Matrix<Complex64>) {
     return bcopy
 }
 
-public func cholesky_banded(ab: Matrix<Complex64>) {
+public func choleskyBanded(ab: Matrix<Complex64>): Matrix<Complex64> {
     let abcopy = ab.copy()
     let N: Int64 = ab.getCols()
     let kd: Int64 = ab.getRows() - 1
@@ -321,8 +321,8 @@ public class TestCholesky {
         var b = matrix<Complex64>(
             [[Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)], [Complex64(1.0, 0.0)]]
         )    
-        let cb = cholesky_banded(ab)
-        let x = cho_solve_banded(cb, b)
+        let cb = choleskyBanded(ab)
+        let x = choSolveBanded(cb, b)
         var expected_x = matrix<Complex64>(
             [[Complex64(0.152418, -0.069020)], [Complex64(0.440261, 0.013856)], [Complex64(0.635033, -0.068497)], 
              [Complex64(-0.549804, -0.158431)], [Complex64(0.378301, 0.282092)]]
@@ -337,7 +337,7 @@ public class TestCholesky {
             [Complex64(0.0, 0.0), Complex64(-1.0, 0.0), Complex64(-2.0, 0.0), Complex64(3.0, 0.0), Complex64(4.0, 0.0)],
             [Complex64(9.0, 0.0), Complex64(8.0, 0.0), Complex64(7.0, 0.0), Complex64(6.0, 0.0), Complex64(9.0, 0.0)]
         ])
-        let result = cholesky_banded(ab)
+        let result = choleskyBanded(ab)
         var expected_ab = matrix<Complex64>([
             [Complex64(0.0, 0.0), Complex64(0.0, 0.0), Complex64(0.0, 0.333333), Complex64(0.712069, 0.0), Complex64(0.0, 1.187685)],
             [Complex64(0.0, 0.0), Complex64(-0.333333, 0.0), Complex64(-0.712069, 0.039559), Complex64(1.388421, 0.011152), Complex64(2.111458, -0.873344)],

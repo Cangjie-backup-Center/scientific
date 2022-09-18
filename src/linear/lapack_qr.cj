@@ -80,7 +80,7 @@ public func cj_dgerqf(a: Matrix<Float64>): Vector<Float64> {
     return tau      
 }
 
-public func rq(a: Matrix<Float64>) {
+public func rq(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     let r = a.copy()
     var tau = cj_dgerqf(r)
     let m = a.getRows()
