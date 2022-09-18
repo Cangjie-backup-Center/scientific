@@ -90,10 +90,14 @@ public func cumfreq(data: Vector<Float64>, weights: Vector<Float64>, numbins!: I
 }
 
 
-public func testCumfreq() {
-    let data = vector([1.0, 3.0, 27.0, 2.0, 5.0, 13.0])
-    let res = cumfreq(data, numbins: 4)
-    assertApproxEqual(res.cumcount,    vector<Float64>([ 4.0,  5.0,  5.0,  6.0]))
-    assertApproxEqual(res.lowerlimit,  -3.33333333333,    atol:1e-6)
-    assertApproxEqual(res.binsize,     8.66666666667,     atol:1e-6) 
+@Test
+public class TestCumFreq {
+    @TestCase
+    func testCumfreq(): Unit {
+        let data = vector([1.0, 3.0, 27.0, 2.0, 5.0, 13.0])
+        let res = cumfreq(data, numbins: 4)
+        @Assert(approxEqual(res.cumcount,    vector([4.0,  5.0,  5.0,  6.0])))
+        @Assert(approxEqual(res.lowerlimit,  -3.33333333333,    atol:1e-6))
+        @Assert(approxEqual(res.binsize,     8.66666666667,     atol:1e-6))
+    }
 }

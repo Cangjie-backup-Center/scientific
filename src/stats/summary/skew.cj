@@ -26,9 +26,11 @@ public func skew<T>(a: Vector<T>, bias!: Bool = true): T where T <: Float<T> {
     return res
 }
 
-
-public func testSkew() {
-    print("  + testSkew\n")
-    var a1 = vector<Float64>(10, { i => Float64(i) })
-    assertApproxEqual(skew(a1), 0.0, atol:1e-13)
+@Test
+public class TestSkew {
+    @TestCase
+    func testSkew(): Unit {
+        var a1 = vector<Float64>(10, { i => Float64(i) })
+        @Assert(approxEqual(skew(a1), 0.0, atol:1e-13))
+    }
 }

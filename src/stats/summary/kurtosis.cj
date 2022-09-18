@@ -22,11 +22,13 @@ public func kurtosis<T>(a: Vector<T>): T where T <: Float<T> {
     return (s / T.fromInt(len)) / (v * v) - T.fromInt(3)
 }
 
-// python的pandas库和stats库计算偏度与峰度的公式不同，pandas使用的样本无偏估计，
-// stats库使用的样本有偏估计，我们采用的stats有偏估计
-// 要修改为无偏估计的话，var()函数也需要修改。
-public func testKurtosis() {
-    print("  + testKurtosis\n")
-    var a1 = vector<Float64>(10, { i => Float64(i) })
-    assertApproxEqual(kurtosis(a1), -1.2242424242424244, atol:1e-13)
+@Test
+public class TestKurtosis {
+    // Python's pandas and stats compute skewness and kurtosis differently.
+    // We use the version in stats.
+    @TestCase
+    func testKurtosis(): Unit {
+        var a1 = vector<Float64>(10, { i => Float64(i) })
+        @Assert(approxEqual(kurtosis(a1), -1.2242424242424244, atol:1e-13))
+    }
 }
