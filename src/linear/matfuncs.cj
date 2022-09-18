@@ -377,8 +377,7 @@ public func signm(A: Matrix<Float64>): Matrix<Float64> {
             curA = nextA
         }
     }
-    println("Warning: signm did not converge. Returned result should not be trusted.")
-    return curA
+    throw IllegalArgumentException("signm: convergence failed.")
 }
 
 public func sqrtm(A: Matrix<Float64>): Matrix<Float64> {
@@ -402,8 +401,34 @@ public func sqrtm(A: Matrix<Float64>): Matrix<Float64> {
             Y = nextY
         }
     }
-    println("Warning: sqrtm did not converge. Returned result should not be trusted.")
-    return X
+    throw IllegalArgumentException("sqrtm: convergence failed.")
+}
+
+public func logm(A: Matrix<Float64>): Matrix<Float64> {
+    if (A.getRows() != A.getCols()) {
+        throw IllegalArgumentException("sqrtm: input must be a square matrix.")
+    }
+
+    var k: Int64 = 0
+    var curA: Matrix<Float64> = A
+    let I: Matrix<Float64> = eye(A.getRows())
+    while (k < 100) {
+        curA = sqrtm(curA)
+        k += 1
+        if (norm(curA - I, 'F') < 1e-2) {
+            break
+        }
+    }
+
+    // Use Pade approximation to compute log(curA)
+    let diff = curA - I
+    let diff2 = diff * diff
+    let diff3 = diff2 * diff
+    let D = 60.0 * I + 90.0 * diff + 36.0 * diff2 + 3.0 * diff3
+    let N = 60.0 * diff + 60.0 * diff2 + 11.0 * diff3
+    let logA_pade = inv(D) * N
+
+    return pow(2.0, Float64(k)) * logA_pade
 }
 
 @Test
@@ -633,6 +658,20 @@ public class TestMatFuncs {
             [ 0.37796447,  1.88982237]
         ])
         var res = sqrtm(a)
+        @Assert(approxEqual(res, expected_res, atol:1e-7))
+    }
+
+    @TestCase
+    func testLogm(): Unit {
+        var a = matrix<Float64>([
+            [1.0, 3.0],
+            [1.0, 4.0]
+        ])
+        var expected_res = matrix<Float64>([
+            [-1.02571087, 2.05142174],
+            [ 0.68380725, 1.02571087]
+        ])
+        var res = logm(a)
         @Assert(approxEqual(res, expected_res, atol:1e-7))
     }
 }
