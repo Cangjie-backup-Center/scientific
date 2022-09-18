@@ -12,7 +12,6 @@ import linear.sum
 import linear.power
 import numbers.Float
 import numbers.approxEqual
-import numbers.assertApproxEqual
 import stats.summary.mean
 import stats.continuous.chisqCDF
 

@@ -5,7 +5,6 @@ package stats.stattest
 from std import collection.*
 
 import numbers.Real
-import linear.assertApproxEqual
 import linear.sorted
 import linear.concat
 import linear.abs

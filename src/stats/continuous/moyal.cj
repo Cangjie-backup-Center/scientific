@@ -4,7 +4,6 @@ from std import unittest.*
 from std import unittest.testmacro.*
 from std import math.*
 
-import numbers.assertApproxEqual
 import numbers.Float
 import numbers.exp
 import numbers.log

@@ -1,7 +1,6 @@
 package stats.summary
 
 import numbers.Float
-import numbers.assertApproxEqual
 import linear.Vector
 import linear.vector
 

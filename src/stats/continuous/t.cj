@@ -3,8 +3,6 @@ package stats.continuous
 from std import unittest.*
 from std import unittest.testmacro.*
 
-import numbers.assertApproxEqual
-
 foreign func stdtr(k: Int32, t: Float64): Float64
 
 /*
