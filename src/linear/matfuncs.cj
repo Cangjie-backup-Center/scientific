@@ -1,7 +1,7 @@
 package linear
 from std import math.*
 
-public func expm(a: Matrix<Float64>) {
+public func expm(a: Matrix<Float64>): Matrix<Float64> {
     if (!a.isSquare()) {
         throw IllegalArgumentException("expm: matrix must be square")
     }
@@ -48,7 +48,7 @@ public func expm(a: Matrix<Float64>) {
     return r
 }
 
-public func expm(a: Matrix<Complex64>) {
+public func expm(a: Matrix<Complex64>): Matrix<Complex64> {
     if (!a.isSquare()) {
         throw IllegalArgumentException("expm: matrix must be square")
     }
@@ -119,7 +119,7 @@ public func pade3(a: Matrix<Complex64>): (Matrix<Complex64>, Matrix<Complex64>) 
     return (u,v)
 }
 
-public func pade5(a: Matrix<Float64>) {
+public func pade5(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     var b = vector<Float64> (
         [30240.0, 15120.0, 3360.0, 420.0, 30.0, 1.0]
     )    
@@ -131,7 +131,7 @@ public func pade5(a: Matrix<Float64>) {
     return (u,v)
 }
 
-public func pade5(a: Matrix<Complex64>) {
+public func pade5(a: Matrix<Complex64>): (Matrix<Complex64>, Matrix<Complex64>) {
     var b = vector<Complex64>([
         Complex64(30240.0, 0.0), Complex64(15120.0, 0.0), Complex64(3360.0, 0.0), Complex64(420.0, 0.0),
         Complex64(30.0, 0.0), Complex64(1.0, 0.0)
@@ -144,7 +144,7 @@ public func pade5(a: Matrix<Complex64>) {
     return (u,v)
 }
 
-public func pade7(a: Matrix<Float64>) {
+public func pade7(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     var b = vector<Float64> (
         [17297280.0, 8648640.0, 1995840.0, 277200.0, 25200.0, 1512.0, 56.0, 1.0]
     )    
@@ -157,7 +157,7 @@ public func pade7(a: Matrix<Float64>) {
     return (u,v)
 }
 
-public func pade7(a: Matrix<Complex64>) {
+public func pade7(a: Matrix<Complex64>): (Matrix<Complex64>, Matrix<Complex64>) {
     var b = vector<Complex64>([
         Complex64(17297280.0, 0.0), Complex64(8648640.0, 0.0), Complex64(1995840.0, 0.0), Complex64(277200.0, 0.0),
         Complex64(25200.0, 0.0), Complex64(1512.0, 0.0), Complex64(56.0, 0.0), Complex64(1.0, 0.0)
@@ -171,7 +171,7 @@ public func pade7(a: Matrix<Complex64>) {
     return (u,v)
 }
 
-public func pade9(a: Matrix<Float64>) {
+public func pade9(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     var b = vector<Float64> (
         [17643225600.0, 8821612800.0, 2075673600.0, 302702400.0, 30270240.0,
          2162160.0, 110880.0, 3690.0, 90.0, 1.0]
@@ -186,7 +186,7 @@ public func pade9(a: Matrix<Float64>) {
     return (u,v)
 }
 
-public func pade9(a: Matrix<Complex64>) {
+public func pade9(a: Matrix<Complex64>): (Matrix<Complex64>, Matrix<Complex64>) {
     var b = vector<Complex64>([
         Complex64(17643225600.0, 0.0), Complex64(8821612800.0, 0.0), Complex64(2075673600.0, 0.0), 
         Complex64(302702400.0, 0.0), Complex64(30270240.0, 0.0), Complex64(2162160.0, 0.0),
@@ -202,7 +202,7 @@ public func pade9(a: Matrix<Complex64>) {
     return (u,v)
 }
 
-public func pade13(a: Matrix<Float64>) {
+public func pade13(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
     var b = vector<Float64> (
         [64764752532480000.0, 32382376266240000.0, 7771770303897600.0, 
         1187353796428800.0, 129060195264000.0, 10559470521600.0, 670442572800.0,
@@ -217,7 +217,7 @@ public func pade13(a: Matrix<Float64>) {
     return (u,v)
 }
 
-public func pade13(a: Matrix<Complex64>) {
+public func pade13(a: Matrix<Complex64>): (Matrix<Complex64>, Matrix<Complex64>) {
     var b = vector<Complex64>([
         Complex64(64764752532480000.0, 0.0), Complex64(32382376266240000.0, 0.0), Complex64(7771770303897600.0, 0.0), 
         Complex64(1187353796428800.0, 0.0), Complex64(129060195264000.0, 0.0), Complex64(10559470521600.0, 0.0),
@@ -234,65 +234,65 @@ public func pade13(a: Matrix<Complex64>) {
     return (u,v)
 }
 
-public func cosm(a: Matrix<Complex64>) {
+public func cosm(a: Matrix<Complex64>): Matrix<Complex64> {
     return Complex64(0.5, 0.0) * (expm(Complex64(0.0, 1.0) * a ) + expm(Complex64(0.0, -1.0) * a))
 }
 
-public func cosm(a: Matrix<Float64>) {
+public func cosm(a: Matrix<Float64>): Matrix<Float64> {
     var temp = expm(Complex64(0.0, 1.0) * toComplex64(a))
     return getReal(temp)
 }
 
-public func sinm(a: Matrix<Complex64>) {
+public func sinm(a: Matrix<Complex64>): Matrix<Complex64> {
     return Complex64(0.0, -0.5) * (expm(Complex64(0.0, 1.0) * a ) - expm(Complex64(0.0, -1.0) * a))
 }
 
-public func sinm(a: Matrix<Float64>) {
+public func sinm(a: Matrix<Float64>): Matrix<Float64> {
     var temp = expm(Complex64(0.0, 1.0) * toComplex64(a))
     return getImag(temp)
 }
 
-public func tanm(a: Matrix<Float64>) {
+public func tanm(a: Matrix<Float64>): Matrix<Float64> {
     var result = solve(cosm(a), sinm(a))
     return result
 }
 
-public func tanm(a: Matrix<Complex64>) {
+public func tanm(a: Matrix<Complex64>): Matrix<Complex64> {
     var result = solve(cosm(a), sinm(a))
     return result
 }
 
-public func coshm(a: Matrix<Float64>) {
+public func coshm(a: Matrix<Float64>): Matrix<Float64> {
     var result = 0.5 * (expm(a) + expm(-1.0 * a))
     return result
 }
 
-public func coshm(a: Matrix<Complex64>) {
+public func coshm(a: Matrix<Complex64>): Matrix<Complex64> {
     var result = Complex64(0.5, 0.0) * (expm(a) + expm(Complex64(-1.0, 0.0) * a))
     return result
 }
 
-public func sinhm(a: Matrix<Float64>) {
+public func sinhm(a: Matrix<Float64>): Matrix<Float64> {
     var result = 0.5 * (expm(a) - expm(-1.0 * a))
     return result
 }
 
-public func sinhm(a: Matrix<Complex64>) {
+public func sinhm(a: Matrix<Complex64>): Matrix<Complex64> {
     var result = Complex64(0.5, 0.0) * (expm(a) - expm(Complex64(-1.0, 0.0) * a))
     return result
 }
 
-public func tanhm(a: Matrix<Float64>) {
+public func tanhm(a: Matrix<Float64>): Matrix<Float64> {
     var result = solve(coshm(a), sinhm(a))
     return result
 }
 
-public func tanhm(a: Matrix<Complex64>) {
+public func tanhm(a: Matrix<Complex64>): Matrix<Complex64> {
     var result = solve(coshm(a), sinhm(a))
     return result
 }
 
-public func toComplex64(a: Matrix<Float64>) {
+public func toComplex64(a: Matrix<Float64>): Matrix<Complex64> {
     let row = a.getRows()
     let col = a.getCols()
     var res = Matrix<Complex64>(row, col)
@@ -305,7 +305,7 @@ public func toComplex64(a: Matrix<Float64>) {
     return res
 }
 
-public func getReal(a: Matrix<Complex64>) {
+public func getReal(a: Matrix<Complex64>): Matrix<Float64> {
     let row = a.getRows()
     let col = a.getCols()
     var res = Matrix<Float64>(row, col)
@@ -318,7 +318,7 @@ public func getReal(a: Matrix<Complex64>) {
     return res
 }
 
-public func getImag(a: Matrix<Complex64>) {
+public func getImag(a: Matrix<Complex64>): Matrix<Float64> {
     let row = a.getRows()
     let col = a.getCols()
     var res = Matrix<Float64>(row, col)
