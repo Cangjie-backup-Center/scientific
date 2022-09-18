@@ -73,6 +73,8 @@ Examples
 Result:
 
 .. image:: ../../../tests/imgs/boxplot/boxchart_1.png
+    :align: center
+    :width: 360
 
 2. Boxplot with data separated into different groups.
 
@@ -113,6 +115,8 @@ Result:
 Result:
 
 .. image:: ../../../tests/imgs/boxplot/boxchart_2.png
+    :align: center
+    :width: 360
 
 3. This example demonstrate the case when the input is a matrix.
 Also compare different box styles.
@@ -132,3 +136,5 @@ Also compare different box styles.
 Result:
 
 .. image:: ../../../tests/imgs/boxplot/boxchart_3.png
+    :align: center
+    :width: 360

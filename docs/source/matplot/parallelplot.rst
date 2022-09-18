@@ -61,6 +61,33 @@ Result:
     :align: center
     :width: 360
 
+3. Setting color of each line according to its value.
+
+::
+
+    let x = empty<Float64>(4, 100)
+    var r: Random = Random(0)
+    x[0] = randn(r, 100, 50.0, 200.0)
+    let p = rand(r, 100, -30.0, 30.0)
+    let p2 = rand(r, 100, -30.0, 30.0)
+    x[1] = x[0] + p
+    for (i in 0..100) {
+        if (x[0, i] > 50.0) {
+            x[2, i] = 1.0
+        } else {
+            x[2, i] = -1.0
+        }
+        x[3, i] = cos(p2[i])
+    }
+    let color = x[2]
+    parallelplot(x, color)
+
+Result:
+
+.. image:: ../../../tests/imgs/parallel_plot/parallel_plot3.png
+    :align: center
+    :width: 360
+
 Methods
 -------
 

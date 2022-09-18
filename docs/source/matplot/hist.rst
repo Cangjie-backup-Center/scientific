@@ -98,6 +98,164 @@ Result:
     :align: center
     :width: 360
 
+4. Test for values and bin edges.
+
+::
+
+    var m: Random = Random(0)
+    let x = randn(m, 1000, 0.0, 1.0)
+    let num_bins = 25
+    let handle = hist(x, num_bins)
+    println(handle.values())
+    println(handle.bin_edges())
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_4.png
+    :align: center
+    :width: 360
+
+5. Query for the number of bins.
+
+::
+
+    var m: Random = Random(0)
+    let x = randn(m, 1000, 0.0, 1.0)
+    let handle = hist(x)
+    title(handle.num_bins().toString() + " bins")
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_5.png
+    :align: center
+    :width: 360
+
+6. Custom setting of bin edges.
+
+::
+
+    var m: Random = Random(0)
+    let x = randn(m, 10000, 0.0, 1.0)
+    let edges = vector<Float64>([
+        -10.0, -2.0, -1.75, -1.5, -1.25, -1.0,
+        -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75,
+        1.0, 1.25, 1.5, 1.75, 2.0, 10.0
+    ])
+    hist(x, edges).normalization(Normalization.CountDensity)
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_6.png
+    :align: center
+    :width: 360
+
+7. Plotting distribution of categories.
+
+::
+
+    let categories = [
+        "no", "no", "yes", "yes", "yes", "no", "no",
+        "no", "no", "undecided", "undecided", "yes", "no", "no",
+        "no", "yes", "no", "yes", "no", "yes", "no",
+        "no", "no", "yes", "yes", "yes", "yes"
+    ]
+    hist(categories).bar_width(Float32(0.5))
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_7.png
+    :align: center
+    :width: 360
+
+8. Illustration for probability mode.
+
+::
+
+    var m: Random = Random(0)
+    let x = randn(m, 10000, 0.0, 1.0)
+    let handle = hist(x, normalization_alg:Normalization.Probability)
+    println(sum(handle.values()))  // should be 1.0
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_8.png
+    :align: center
+    :width: 360
+
+9. Plotting two distributions (with different number of samples) in the
+probability mode.
+
+::
+
+    var m: Random = Random(0)
+    let x = randn(m, 2000, 0.0, 1.0)
+    let y = randn(m, 5000, 1.0, 1.0)
+    let handle1 = hist(x)
+    hold(true)
+    let handle2 = hist(y)
+    handle1.normalization(Normalization.Probability)
+    handle1.bin_width(0.25)
+    handle2.normalization(Normalization.Probability)
+    handle2.bin_width(0.25)
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_9.png
+    :align: center
+    :width: 360
+
+10. Customize face color and edge color.
+
+::
+
+    var m: Random = Random(0)
+    let x = randn(m, 1000, 0.0, 1.0)
+    let handle = hist(x)
+    handle.num_bins(15)
+    handle.bin_edges(vector([-3.0, -2.0, -1.0, 0.0, 1.0, 2.0, 3.0]))
+    handle.face_color(0.0, 0.0, 0.5, 0.5)
+    handle.edge_color("r")
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_10.png
+    :align: center
+    :width: 360
+
+11. Plotting pdf of a distribution along with a histogram of samples.
+
+::
+
+    var m: Random = Random(0)
+    let x = randn(m, 5000, 5.0, 2.0)
+    let handle = hist(x)
+    handle.normalization(Normalization.Pdf)
+    hold(true)
+
+    fplot({x => normalPDF(x, 5.0, 2.0)}, -5.0, 15.0).line_width(1.5)
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_11.png
+    :align: center
+    :width: 360
+
+12. Customize number of bins.
+
+::
+
+    var m: Random = Random(0)
+    let x = randn(m, 1000, 0.0, 1.0)
+    let handle = hist(x)
+    handle.num_bins(5)
+    title(handle.num_bins().toString() + " bins")
+
+Result:
+
+.. image:: ../../../tests/imgs/histogram/histogram_12.png
+    :align: center
+    :width: 360
+
 Methods
 -------
 

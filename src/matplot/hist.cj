@@ -509,7 +509,7 @@ public class TestHist {
 func testHist4(): Unit {
     var m: Random = Random(0)
     let x = randn(m, 1000, 0.0, 1.0)
-    let num_bins = 25;
+    let num_bins = 25
     let handle = hist(x, num_bins)
     let expected_values = vector<Float64>([
         1.0, 1.0, 4.0, 1.0, 16.0, 16.0, 35.0, 54.0, 65.0,
