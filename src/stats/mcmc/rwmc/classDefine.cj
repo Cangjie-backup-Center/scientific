@@ -212,7 +212,7 @@ class PoissonMcmcDist <: McmcDist {
 class GammaMcmcDist <: McmcDist {
 
     init() {
-        this.params = vector<Float64>([1.0, 1.0])
+        this.params = vector<Float64>([1.0])
     }
     
     init(params: Vector<Float64>) {
@@ -220,15 +220,15 @@ class GammaMcmcDist <: McmcDist {
     }
 
     override func density(x: Float64): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, params[0]))
     }
 
     override func density(x: Float64, params: Vector<Float64>): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, params[0]))
     }
 
     static func staticDensity(x: Float64, params: Vector<Float64>): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, params[0]))
     }
 
     // //prior(gamma) * likelihood(exponential) 指数分布的lambda的共轭先验分布为gamma分布

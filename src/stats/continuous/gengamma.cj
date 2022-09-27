@@ -4,7 +4,6 @@ from std import unittest.*
 from std import unittest.testmacro.*
 from std import math.*
 
-foreign func igam(a: Float64, b: Float64): Float64
 
 /*
  * Log of Probability density function
@@ -97,7 +96,7 @@ public func gengammaSample(r: Random, a: Float64, c: Float64, loc!: Float64 = 0.
         throw IllegalArgumentException("gengammaSample: shape parameter out of bound.")
     }
 
-    let r1 = gamSample(a, 1.0)
+    let r1 = gamSample(r, a)
     let r2 = pow(r1, 1.0 / c)
     return r2 * scale + loc
 }

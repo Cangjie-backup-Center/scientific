@@ -239,7 +239,7 @@ class PoissonMcmcDist <: McmcDist {
 class GammaMcmcDist <: McmcDist {
 
     init() {
-        this.params = vector<Float64>([1.0, 1.0])
+        this.params = vector<Float64>([1.0])
     }
     
     init(params: Vector<Float64>) {
@@ -247,23 +247,23 @@ class GammaMcmcDist <: McmcDist {
     }
 
     override func density(x: Float64): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, params[0]))
     }
 
     override func density(x: Float64, params: Vector<Float64>): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, params[0]))
     }
 
     override func logDensity(x: Float64): Float64 {
-        return this.params[0] * mylog(this.params[1]) - gammaLog(this.params[0]) + (this.params[0] - 1.0) * mylog(x) - this.params[1] * x
+        return - gammaLog(this.params[0]) + (this.params[0] - 1.0) * mylog(x) - x
     }
 
-    static func staticLogDensity(x: Float64, alpha: Float64, beta: Float64): Float64 {
-        return alpha * mylog(beta) - gammaLog(alpha) + (alpha - 1.0) * mylog(x) - beta * x
+    static func staticLogDensity(x: Float64, alpha: Float64): Float64 {
+        return - gammaLog(alpha) + (alpha - 1.0) * mylog(x) - x
     }
 
     static func staticDensity(x: Float64, params: Vector<Float64>): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, params[0]))
     }
 
     // //prior(gamma) * likelihood(exponential) 指数分布的lambda的共轭先验分布为gamma分布

@@ -393,10 +393,10 @@ public class TestHist {
 
         let x6 = empty<Float64>(10000)
         for (i in 0..10000) {
-            x6[i] = Float64(gamSample(7.5, 1.0))
+            x6[i] = Float64(gamSample(m, 7.5))
         }
         let pdfx6 = linspace<Float64>(0.0, 20.0)
-        let pdfy6 = pdfx6.apply({ x => gammaPDF(x, 7.5, 1.0) })
+        let pdfy6 = pdfx6.apply({ x => gammaPDF(x, 7.5) })
         subplot(2, 3, 5)
         hist(x6, normalization_alg:Pdf)
         hold(true)
@@ -449,7 +449,7 @@ public class TestHist {
 
         let x3 = empty<Float64>(10000)
         for (i in 0..10000) {
-            x3[i] = Float64(rayleighSample())
+            x3[i] = Float64(rayleighSample(m))
         }
         let pdfx3 = linspace<Float64>(0.0, 3.0)
         let pdfy3 = pdfx3.apply({ x => rayleighPDF(x) })

@@ -115,9 +115,9 @@ public func rayleighStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
 /*
  * sample
  */
-public func rayleighSample(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    let res = chiSample(2.0)
-    return res* scale + loc
+public func rayleighSample(r: Random, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+    let res = chiSample(r, 2.0)
+    return res * scale + loc
 }
 
 @Test

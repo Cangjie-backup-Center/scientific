@@ -40,7 +40,7 @@ public func dgammaSample(r: Random, a: Float64, loc!: Float64 = 0.0, scale!: Flo
     }
 
     let r1 = r.nextFloat64()
-    let r2 = gamSample(a, 1.0)
+    let r2 = gamSample(r, a)
 
     var res = 0.0
     if (r1 >= 0.5) {

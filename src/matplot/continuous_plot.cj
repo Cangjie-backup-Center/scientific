@@ -539,10 +539,10 @@ public func foldnormPlot() {
 
 public func gammaPlot() {
 
-    fplot({x => gammaPDF(x, 1.0, 1.0)}, 0.01, 10.0).display_name("a = 1.0, b = 1.0")
+    fplot({x => gammaPDF(x, 1.0)}, 0.01, 10.0).display_name("a = 1.0, b = 1.0")
     hold(true)
-    fplot({x => gammaPDF(x, 2.0, 1.0)}, 0.01, 10.0).display_name("a = 2.0, b = 1.0")
-    fplot({x => gammaPDF(x, 3.0, 1.0)}, 0.01, 10.0).display_name("a = 3.0, b = 1.0")
+    fplot({x => gammaPDF(x, 2.0)}, 0.01, 10.0).display_name("a = 2.0, b = 1.0")
+    fplot({x => gammaPDF(x, 3.0)}, 0.01, 10.0).display_name("a = 3.0, b = 1.0")
     hold(false)
     title("Gamma PDF Plot")
     xlabel("x")
@@ -551,10 +551,10 @@ public func gammaPlot() {
     save("./tests/imgs/stats/continuous/gamma/gammapdf.png", "png")
     clear()
 
-    fplot({x => gammaCDF(x, 1.0, 1.0)}, 0.01, 10.0).display_name("a = 1.0, b = 1.0")
+    fplot({x => gammaCDF(x, 1.0)}, 0.01, 10.0).display_name("a = 1.0, b = 1.0")
     hold(true)
-    fplot({x => gammaCDF(x, 2.0, 1.0)}, 0.01, 10.0).display_name("a = 2.0, b = 1.0")
-    fplot({x => gammaCDF(x, 3.0, 1.0)}, 0.01, 10.0).display_name("a = 3.0, b = 1.0")
+    fplot({x => gammaCDF(x, 2.0)}, 0.01, 10.0).display_name("a = 2.0, b = 1.0")
+    fplot({x => gammaCDF(x, 3.0)}, 0.01, 10.0).display_name("a = 3.0, b = 1.0")
     hold(false)
     title("Gamma CDF Plot")
     xlabel("x")

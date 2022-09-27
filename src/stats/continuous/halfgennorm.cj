@@ -4,7 +4,6 @@ from std import unittest.*
 from std import unittest.testmacro.*
 from std import math.*
 
-foreign func igami(a: Float64, b: Float64): Float64
 
 /*
  * Log of Probability density function

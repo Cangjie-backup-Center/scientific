@@ -7,7 +7,6 @@ from std import math.*
 import stats.normal.normalCDF
 
 foreign func igamc(t: Float64, k: Float64): Float64
-foreign func lgam(t: Float64): Float64
 
 /*
  * Log of Probability density function
@@ -84,7 +83,7 @@ public func gennormSample(r: Random, k: Float64, loc!: Float64 = 0.0, scale!: Fl
         throw IllegalArgumentException("gennormSample: shape parameter out of bound.")
     }
 
-    let r1 = gamSample(1.0 / k, 1.0)
+    let r1 = gamSample(r, 1.0 / k)
     let t = pow(r1, 1.0 / k)
     var r2 = r.nextFloat64()
     if (r2 < 0.5) {

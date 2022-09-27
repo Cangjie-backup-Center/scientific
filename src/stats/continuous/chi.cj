@@ -41,12 +41,12 @@ public func chiPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float64 
 /*
  * Sample
  */
-public func chiSample(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
+public func chiSample(r: Random, k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     if (k <= 0.0) {
         throw IllegalArgumentException("chiSample: shape parameter out of bound.")
     }
 
-    return sqrt(Float64(gamSample(Float32(k), 1.0))) * scale + loc
+    return sqrt(gamSample(r, k)) * scale + loc
 }
 
 /*

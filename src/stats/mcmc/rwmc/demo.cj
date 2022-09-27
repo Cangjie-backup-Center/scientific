@@ -223,8 +223,8 @@ public func testRwmcNorm() {
     // Prior for mean: normal distribution with mean 2.0 and std 1.0
     var pre_1: McmcDist = NormalMcmcDist(vector([2.0, 1.0]))
 
-    // Prior for std: gamma distribution with alpha 2.0 and beta 1.0
-    var pre_2: McmcDist = GammaMcmcDist(vector([2.0, 1.0]))
+    // Prior for std: gamma distribution with alpha 2.0
+    var pre_2: McmcDist = GammaMcmcDist(vector([2.0]))
 
     // Likelihood function: given data x and current parameters, the
     // likelihood is given by the pdf of normal distribution with params
@@ -279,8 +279,8 @@ public func testRwmcLinear() {
     var pre_2: McmcDist = NormalMcmcDist(vector([0.0, 1.0]))
 
     // Standard deviation of random error is a Gamma distribution with
-    // alpha 2.0 and beta 1.0
-    var pre_3: McmcDist = GammaMcmcDist(vector([2.0, 1.0]))
+    // alpha 2.0
+    var pre_3: McmcDist = GammaMcmcDist(vector([2.0]))
 
     // Likelihood function: compute the likelihood of x[1] if the
     // model is intercept + slope * x[0] + err.

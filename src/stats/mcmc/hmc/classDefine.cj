@@ -214,31 +214,29 @@ class PoissonMcmcDist <: McmcDist {
 
 class GammaMcmcDist <: McmcDist {
     var alpha: Float64
-    var beta: Float64
 
-    init(alpha: Float64, beta: Float64) {
+    init(alpha: Float64) {
         this.alpha = alpha
-	this.beta = beta
     }
     
     override func density(x: Float64): Float64 {
-        return Float64(gammaPDF(x, this.alpha, this.beta))
+        return Float64(gammaPDF(x, this.alpha))
     }
 
     override func density(x: Float64, params: Vector<Float64>): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, params[0]))
     }
 
     override func logDensity(x: Float64): Float64 {
-        return this.alpha * mylog(this.beta) - gammaLog(this.alpha) + (this.alpha - 1.0) * mylog(x) - this.beta * x
+        return - gammaLog(this.alpha) + (this.alpha - 1.0) * mylog(x) - x
     }
 
-    static func staticLogDensity(x: Float64, alpha: Float64, beta: Float64): Float64 {
-        return alpha * mylog(beta) - gammaLog(alpha) + (alpha - 1.0) * mylog(x) - beta * x
+    static func staticLogDensity(x: Float64, alpha: Float64): Float64 {
+        return gammaLog(alpha) + (alpha - 1.0) * mylog(x) - x
     }
 
     static func staticDensity(x: Float64, params: Vector<Float64>): Float64 {
-        return Float64(gammaPDF(x, params[0], params[1]))
+        return Float64(gammaPDF(x, params[0]))
     }
 
     // //prior(gamma) * likelihood(exponential) 指数分布的lambda的共轭先验分布为gamma分布

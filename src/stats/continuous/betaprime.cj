@@ -8,14 +8,13 @@ from std import math.*
  * Log of Probability density function
  */
 public func betaprimeLogPDF(x: Float64, a: Float64, b: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("betaprimeLogPDF: input value x out of bound.")
     }
 
-    if(a <= 0.0 || b <= 0.0) {
+    if (a <= 0.0 || b <= 0.0) {
         throw IllegalArgumentException("betaprimeLogPDF: shape parameter out of bound.")
     }
 
@@ -27,14 +26,13 @@ public func betaprimeLogPDF(x: Float64, a: Float64, b: Float64, loc!: Float64 = 
  * Probability density function
  */
 public func betaprimePDF(x: Float64, a: Float64, b: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-
     let y = (x - loc) / scale
 
-    if(y < 0.0) {
+    if (y < 0.0) {
         throw IllegalArgumentException("betaprimeLogPDF: input value x out of bound.")
     }
 
-    if(a <= 0.0 || b <= 0.0) {
+    if (a <= 0.0 || b <= 0.0) {
         throw IllegalArgumentException("betaprimeLogPDF: shape parameter out of bound.")
     }
 
@@ -45,14 +43,13 @@ public func betaprimePDF(x: Float64, a: Float64, b: Float64, loc!: Float64 = 0.0
 /*
  * Sample
  */
-public func betaprimeSample(a: Float64, b: Float64): Float64 {
-
-    if(a <= 0.0 || b <= 0.0) {
+public func betaprimeSample(r: Random, a: Float64, b: Float64): Float64 {
+    if (a <= 0.0 || b <= 0.0) {
         throw IllegalArgumentException("betaprimeLogPDF: shape parameter out of bound.")
     }
 
-    let r1 = gamSample(a, 1.0)
-    let r2 = gamSample(b, 1.0)
+    let r1 = gamSample(r, a)
+    let r2 = gamSample(r, b)
 
     return r1 / r2
 }
