@@ -319,7 +319,7 @@ public class TestHist {
 
         let x1 = empty<Float64>(10000)
         for (i in 0..10000) {
-            x1[i] = Float64(betaSample(2.0, 5.0))
+            x1[i] = Float64(betaSample(m, 2.0, 5.0))
         }
         let pdfx1 = linspace<Float64>(0.0, 1.0)
         let pdfy1 = pdfx1.apply({ x => betaPDF(x, 2.0, 5.0) })
@@ -351,7 +351,7 @@ public class TestHist {
 
         let x3 = empty<Float64>(10000)
         for (i in 0..10000) {
-            x3[i] = Float64(chisqSample(5.0))
+            x3[i] = Float64(chisqSample(m, 5.0))
             if (x3[i] > 20.0) {
                 x3[i] = 20.0
             }

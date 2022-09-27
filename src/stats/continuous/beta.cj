@@ -7,8 +7,7 @@ import numbers.approxEqual
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-foreign func genbet(aa: Float32, bb: Float32): Float32
-foreign func r8_beta_pdf(alpha: Float64, beta: Float64, rval: Float64): Float64
+foreign func beta(a: Float64, b: Float64): Float64
 foreign func cdfbet(which: CPointer<Int32>, p: CPointer<Float64>, q: CPointer<Float64>,
                     x: CPointer<Float64>, y: CPointer<Float64>, a: CPointer<Float64>,
                     b: CPointer<Float64>, status: CPointer<Int32>, bound: CPointer<Float64>): Float64
@@ -26,8 +25,8 @@ public func betaLog(alpha: Float64, beta: Float64): Float64 {
 /*
  * Probability density function for beta distribution
  */
-public func betaPDF(rval: Float64, alpha: Float64, beta: Float64): Float64 {
-    var ans: Float64 = unsafe {r8_beta_pdf(alpha, beta, rval)}
+public func betaPDF(x: Float64, a: Float64, b: Float64): Float64 {
+    let ans: Float64 = pow(1.0 - x, b - 1.0) * pow(x, a - 1.0) / unsafe {beta(a, b)}
     return ans
 }
 
@@ -159,14 +158,9 @@ public func betaPPF(pp: Float64, aa: Float64, bb: Float64): Float64 {
 /*
  * Sampling from the beta distribution
  */
-public func betaSample(aa: Float32, bb: Float32): Float32 {
-    var ans: Float32 = unsafe {genbet (aa, bb)}
-    return ans
-}
-
-public func betaSample(aa: Float64, bb: Float64): Float64 {
-    var ans = Float64(betaSample(Float64(aa), Float64(bb)))
-    return ans
+public func betaSample(r: Random, a: Float64, b: Float64): Float64 {
+    let x = r.nextFloat64()
+    return betaPPF(x, a, b)
 }
 
 @Test
