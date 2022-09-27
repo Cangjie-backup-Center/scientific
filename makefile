@@ -1,13 +1,4 @@
-all: rnglib ranlib pdflib cdflib besselj asa111 mt19937 pocketfft utils
-
-rnglib: src/thirdParty/rnglib/rnglib.c
-	gcc -O2 src/thirdParty/rnglib/rnglib.c -shared -fPIC -o src/thirdParty/solib/librng.so
-
-ranlib: rnglib src/thirdParty/ranlib/ranlib.c
-	gcc -O2 src/thirdParty/ranlib/ranlib.c -shared -fPIC -Irnglib -lrng -L./src/thirdParty/solib -o src/thirdParty/solib/libran.so
-
-pdflib: rnglib src/thirdParty/pdflib/pdflib.c
-	gcc -O2 src/thirdParty/pdflib/pdflib.c -shared -fPIC -Irnglib -lrng -L./src/thirdParty/solib -o src/thirdParty/solib/libpdf.so
+all: cdflib besselj asa111 mt19937 pocketfft utils
 
 cdflib: src/thirdParty/cdflib/cdflib.c
 	gcc -O2 src/thirdParty/cdflib/cdflib.c -shared -fPIC -o src/thirdParty/solib/libcdf.so
