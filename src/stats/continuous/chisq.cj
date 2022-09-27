@@ -2,16 +2,14 @@ package stats.continuous
 
 // foreign func malloc(size: UIntNative): CPointer<Unit>
 
-foreign func genchi(df: Float32): Float32
-foreign func r8_chi_pdf(df: Float64, rval: Float64): Float64
-foreign func cdfchi(which: CPointer<Int32>, p: CPointer<Float64>, q: CPointer<Float64>, x: CPointer<Float64>,
-                    df: CPointer<Float64>, status: CPointer<Int32>, bound: CPointer<Float64>): Float64
+foreign func chdtr(df: Float64, x: Float64): Float64
+foreign func chdtri(df: Float64, y: Float64): Float64
 
 /*
  * Probability density function for chi distribution
  */
-public func chisqPDF(rval: Float64, df: Float64): Float64 {
-    var ans: Float64 = unsafe {r8_chi_pdf(df, rval)}
+public func chisqPDF(x: Float64, df: Float64): Float64 {
+    let ans = pow(x, df / 2.0 - 1.0) * exp(-x / 2.0) / gamma(df / 2.0) / pow(2.0, df / 2.0)
     return ans
 }
 
@@ -19,83 +17,24 @@ public func chisqPDF(rval: Float64, df: Float64): Float64 {
  * Cumulative probability density function for chi distribution
  * 
  */
-public func chisqCDF(rval: Float64, dff: Float64): Float64 {
-    var t1 = unsafe {malloc(UIntNative(8))}
-    var df = unsafe { CPointer<Float64>(t1) }
-    unsafe {df.write(dff)}
-
-    var t2 = unsafe {malloc(UIntNative(8))}
-    var x = unsafe { CPointer<Float64>(t2) }
-    unsafe {x.write(rval)}
-
-    var t3 = unsafe {malloc(UIntNative(8))}
-    var which = unsafe { CPointer<Int32>(t3) }
-    unsafe {which.write(1)}
-
-    var t4 = unsafe {malloc(UIntNative(8))}
-    var p = unsafe { CPointer<Float64>(t4) }
-    unsafe {p.write(0.0)}
-
-    var t5 = unsafe {malloc(UIntNative(8))}
-    var q = unsafe { CPointer<Float64>(t5) }
-    unsafe {q.write(0.0)}
-
-    var t6 = unsafe {malloc(UIntNative(8))}
-    var status = unsafe { CPointer<Int32>(t6) }
-    unsafe {status.write(0)}
-
-    var t7 = unsafe {malloc(UIntNative(8))}
-    var bound = unsafe { CPointer<Float64>(t7) }
-    unsafe {bound.write(0.0)}
-
-    unsafe {cdfchi (which, p, q, x, df, status, bound)}
-
-    return unsafe {p.read()}
+public func chisqCDF(x: Float64, df: Float64): Float64 {
+    let ans: Float64 = unsafe { chdtr(df, x) }
+    return ans
 }
 
 
-public func chisqPPF(pp: Float64, dff: Float64): Float64 {
-    var t1 = unsafe {malloc(UIntNative(8))}
-    var df = unsafe { CPointer<Float64>(t1) }
-    unsafe {df.write(dff)}
-
-    var t2 = unsafe {malloc(UIntNative(8))}
-    var x = unsafe { CPointer<Float64>(t2) }
-    unsafe {x.write(0.0)}
-
-    var t3 = unsafe {malloc(UIntNative(8))}
-    var which = unsafe { CPointer<Int32>(t3) }
-    unsafe {which.write(2)}
-
-    var t4 = unsafe {malloc(UIntNative(8))}
-    var p = unsafe { CPointer<Float64>(t4) }
-    unsafe {p.write(pp)}
-
-    var t5 = unsafe {malloc(UIntNative(8))}
-    var q = unsafe { CPointer<Float64>(t5) }
-    unsafe {q.write(1.0 - pp)}
-
-    var t6 = unsafe {malloc(UIntNative(8))}
-    var status = unsafe { CPointer<Int32>(t6) }
-    unsafe {status.write(0)}
-
-    var t7 = unsafe {malloc(UIntNative(8))}
-    var bound = unsafe { CPointer<Float64>(t7) }
-    unsafe {bound.write(0.0)}
-
-    unsafe {cdfchi (which, p, q, x, df, status, bound)}
-
-    return unsafe {x.read()}
+public func chisqPPF(p: Float64, df: Float64): Float64 {
+    let ans: Float64 = unsafe { chdtri(df, 1.0 - p) }
+    return ans
 }
 
 
 /*
  * Sampling from the chi distribution
  */
-public func chisqSample(df:Float32): Float32
-{
-    var ans: Float32 = unsafe {genchi (df)}
-    return ans
+public func chisqSample(r: Random, df: Float64): Float64 {
+    let x: Float64 = r.nextFloat64()
+    return chisqPPF(x, df)
 }
 
 @Test
