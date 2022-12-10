@@ -8,7 +8,6 @@ import linear.concat
 
 from std import math.max
 from std import math.round
-from std import math.NaN64
 from std import math.sqrt
 from std import math.exp
 
@@ -63,8 +62,8 @@ public func ks_1samp(data_in: Vector<Float64>, cdf: (Float64) -> Float64, altern
     let n = data_in.size()
     let data = sorted(data_in) // increasing order
     let cdfvals = data.apply({x => cdf(x)})
-    var t = NaN64
-    var p = NaN64
+    var t = Float64.NaN
+    var p = Float64.NaN
 
     if (alternative == "less") {
         t = compute_dminus(cdfvals)
@@ -101,8 +100,8 @@ public func ks_2samp(a: Vector<Float64>, b: Vector<Float64>, alternative!:String
 
     var k1 = 0
     var k2 = 0
-    var res_t = NaN64
-    var res_p = NaN64
+    var res_t = Float64.NaN
+    var res_p = Float64.NaN
     let a_cdf = vector<Float64>(n, 0.0)
     let b_cdf = vector<Float64>(n, 0.0)
 
@@ -121,7 +120,7 @@ public func ks_2samp(a: Vector<Float64>, b: Vector<Float64>, alternative!:String
 
     let cddiffs = a_cdf - b_cdf
 
-    var min_s = NaN64
+    var min_s = Float64.NaN
     let min_t = -min(cddiffs)
     if (min_t <= 0.0) {
         min_s = 0.0

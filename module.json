@@ -9,5 +9,5 @@
     "foreign_requires": {
     },
     "output_type": "executable",
-    "command_option": "-enable-ad -L./src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lcephes -lpocketfft"
+    "command_option": "-L./src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lcephes -lpocketfft"
 }

@@ -3,16 +3,16 @@ package linear
 
 foreign func LAPACKE_dgees(
     matrix_layout: IntNative,  // row or column major
-    jobvs: UInt8,               // side to multiply Q ('l' or 'r')
-    sort: UInt8,              // whether to apply transpose ('n' or 't')
+    jobvs: UInt8,              // side to multiply Q ('l' or 'r')
+    sort: UInt8,               // whether to apply transpose ('n' or 't')
     select: Bool,              // number of rows in A
     n: IntNative,              // number of columns in A
-    a: CPointer<Float64>,      // the m-by-n matrix (output - elementary reflectors)
+    a: CPointer<Unit>,         // the m-by-n matrix (output - elementary reflectors, Float64)
     lda: IntNative,            // leading dimension of A
-    sdim: CPointer<Int64>,
-    wr: CPointer<Float64>,
-    wi: CPointer<Float64>,
-    vs: CPointer<Float64>,
+    sdim: CPointer<Unit>,      // Int64
+    wr: CPointer<Unit>,        // Float64
+    wi: CPointer<Unit>,        // Float64
+    vs: CPointer<Unit>,        // Float64
     ldvs: IntNative     // output - scalar factors of elementary reflectors
 ): Int64
 

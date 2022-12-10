@@ -6,12 +6,13 @@ from std import collection.*
 import numbers.Number
 import linear.Vector
 
+/* Type for latitude, longitude, sizes and colors: Float64 */
 foreign func c_geoplot_empty(): CPointer<Unit>
-foreign func c_geoplot(latitude: CPointer<Float64>, x_len: Int64, longitude: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
-foreign func c_geobubble(latitude: CPointer<Float64>, longitude: CPointer<Float64>, sizes: CPointer<Float64>, len: Int64): CPointer<Unit>
-foreign func c_geobubble_colors(latitude: CPointer<Float64>, longitude: CPointer<Float64>, sizes: CPointer<Float64>, colors: CPointer<Float64>, len: Int64): CPointer<Unit>
-foreign func c_geodensityplot(latitude: CPointer<Float64>, longitude: CPointer<Float64>, len: Int64): CPointer<Unit>
-foreign func c_geoscatter(latitude: CPointer<Float64>, longitude: CPointer<Float64>, sizes: CPointer<Float64>, colors: CPointer<Float64>, len: Int64): CPointer<Unit>
+foreign func c_geoplot(latitude: CPointer<Unit>, x_len: Int64, longitude: CPointer<Unit>, y_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_geobubble(latitude: CPointer<Unit>, longitude: CPointer<Unit>, sizes: CPointer<Unit>, len: Int64): CPointer<Unit>
+foreign func c_geobubble_colors(latitude: CPointer<Unit>, longitude: CPointer<Unit>, sizes: CPointer<Unit>, colors: CPointer<Unit>, len: Int64): CPointer<Unit>
+foreign func c_geodensityplot(latitude: CPointer<Unit>, longitude: CPointer<Unit>, len: Int64): CPointer<Unit>
+foreign func c_geoscatter(latitude: CPointer<Unit>, longitude: CPointer<Unit>, sizes: CPointer<Unit>, colors: CPointer<Unit>, len: Int64): CPointer<Unit>
 foreign func c_geolimits(latitude_min: Float64, latitude_max: Float64, longitude_min: Float64, longitude_max: Float64): Unit
 
 public class Circles {
@@ -226,7 +227,7 @@ func testGeoBubble2(): Unit {
         if (tsunami_cause_ints[i] > 0) {
             tsunami_cause[i] = Float64(tsunami_cause_ints[i])
         } else {
-            tsunami_cause[i] = NaN64
+            tsunami_cause[i] = Float64.NaN
         }
     }
     geobubble(tsunami_lat, tsunami_lon, log_tsunami_height, tsunami_cause)
@@ -243,7 +244,7 @@ func testGeodensityplot1(): Unit {
     }
     let lat = empty<Float64>(data.size())
     for (i in 0..data.size()) {
-        lat[i] = 50.0 * cos(3.0 * lon[i] / 180.0 * PI64) + 10.0 * r.nextFloat64()
+        lat[i] = 50.0 * cos(3.0 * lon[i] / 180.0 * Float64.PI) + 10.0 * r.nextFloat64()
     }
     geodensityplot(lat, lon)
     save("./tests/imgs/geography/geodensity1.png", "png")
@@ -252,9 +253,9 @@ func testGeodensityplot1(): Unit {
 
 func testGeoscatter1(): Unit {
     let lon = linspace(-170.0, 170.0, num:35)
-    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * PI64)})
-    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * PI64)) / 7.0})
-    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * PI64)})
+    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * Float64.PI)})
+    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * Float64.PI)) / 7.0})
+    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * Float64.PI)})
     geoscatter(lat, lon, A, C).marker(MarkerStyle.UpwardPointingTriangle)
     save("./tests/imgs/geography/geoscatter1.png", "png")
     clear()
@@ -262,9 +263,9 @@ func testGeoscatter1(): Unit {
 
 func testGeoscatter2(): Unit {
     let lon = linspace(-170.0, 170.0, num:35)
-    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * PI64)})
-    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * PI64)) / 7.0})
-    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * PI64)})
+    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * Float64.PI)})
+    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * Float64.PI)) / 7.0})
+    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * Float64.PI)})
     geoscatter(lat, lon, A, C).marker(MarkerStyle.UpwardPointingTriangle)
     geoplot().color(0.0, 0.71, 0.65, 0.59)
     gca().color(0.0, 0.4, 0.61, 0.76)

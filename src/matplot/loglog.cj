@@ -8,19 +8,20 @@ import linear.Matrix
 import linear.linspace
 import linear.logspace
 
+/* Type for x and y: Float64 */
 foreign func c_loglog(
-    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64, y: CPointer<Unit>, y_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_loglog_1(
-    y: CPointer<Float64>, y_len: Int64, line_spec: CString): Unit
+    y: CPointer<Unit>, y_len: Int64, line_spec: CString): Unit
 foreign func c_loglog_2(
-    x1: CPointer<Float64>, y1: CPointer<Float64>, len_1: Int64,
-    x2: CPointer<Float64>, y2: CPointer<Float64>, len_2: Int64, line_spec: CString): Unit
+    x1: CPointer<Unit>, y1: CPointer<Unit>, len_1: Int64,
+    x2: CPointer<Unit>, y2: CPointer<Unit>, len_2: Int64, line_spec: CString): Unit
 foreign func c_loglog_2d(
-    y: CPointer<Float64>, row: Int64, col: Int64, line_spec: CString): Unit
+    y: CPointer<Unit>, row: Int64, col: Int64, line_spec: CString): Unit
 
 foreign func c_axes_loglog(
-    axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
+    axes: CPointer<Unit>, x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
 public func loglog(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.size()

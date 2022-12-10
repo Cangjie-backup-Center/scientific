@@ -8,9 +8,11 @@ import linear.Matrix
 import linear.empty
 
 
-// Note: The same api and data generate different figures with original docs, maybe 'heatmap' api changed.
+/* Note: The same api and data generate different figures with original docs,
+   maybe 'heatmap' api changed. */
 
-foreign func c_heatmap(x: CPointer<Float64>, x_row: Int64, x_col: Int64): CPointer<Unit>
+/* Type for x: Float64 */
+foreign func c_heatmap(x: CPointer<Unit>, x_row: Int64, x_col: Int64): CPointer<Unit>
 foreign func c_normalization(ptr: CPointer<Unit>, str_color_normalization: CString): Unit
 
 public func heatmap(data: Matrix<Float64>): MatplotMatrix {

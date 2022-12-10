@@ -18,18 +18,19 @@ import stats.normal.randn_trunc
 import stats.continuous.*
 import stats.discrete.*
 
+/* Type for x, vals, edges: Float64 */
 foreign func c_hist(
-    x: CPointer<Float64>, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64, binning_algorithm: CString, normalization: CString): CPointer<Unit>
 foreign func c_hist_n_bins(
-    x: CPointer<Float64>, x_len: Int64, n_bins: Int64): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64, n_bins: Int64): CPointer<Unit>
 foreign func c_hist_edges(
-    x: CPointer<Float64>, x_len: Int64, edges: CPointer<Float64>, edges_len: Int64): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64, edges: CPointer<Unit>, edges_len: Int64): CPointer<Unit>
 foreign func c_hist_categories(
     data: CPointer<CString>, data_len: Int64): CPointer<Unit>
 
 foreign func c_hist_get_num_bins(ptr: CPointer<Unit>): Int64
-foreign func c_hist_get_values(ptr: CPointer<Unit>, vals: CPointer<Float64>): Unit
-foreign func c_hist_get_bin_edges(ptr: CPointer<Unit>, edges: CPointer<Float64>): Unit
+foreign func c_hist_get_values(ptr: CPointer<Unit>, vals: CPointer<Unit>): Unit
+foreign func c_hist_get_bin_edges(ptr: CPointer<Unit>, edges: CPointer<Unit>): Unit
 foreign func c_hist_face_color(ptr: CPointer<Unit>, fc: CString): CPointer<Unit>
 foreign func c_hist_face_color_c4(ptr: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): CPointer<Unit>
 foreign func c_hist_edge_color(ptr: CPointer<Unit>, fc: CString): CPointer<Unit>
@@ -39,7 +40,7 @@ foreign func c_hist_stairs_only(ptr: CPointer<Unit>, v: Bool): CPointer<Unit>
 foreign func c_hist_set_num_bins(ptr: CPointer<Unit>, n_bins: Int64): CPointer<Unit>
 foreign func c_hist_set_bin_width(ptr: CPointer<Unit>, width: Float64): CPointer<Unit>
 foreign func c_hist_set_bar_width(ptr: CPointer<Unit>, width: Float32): CPointer<Unit>
-foreign func c_hist_set_bin_edges(ptr: CPointer<Unit>, edges: CPointer<Float64>, edges_len: Int64): CPointer<Unit>
+foreign func c_hist_set_bin_edges(ptr: CPointer<Unit>, edges: CPointer<Unit>, edges_len: Int64): CPointer<Unit>
 foreign func c_hist_set_normalization(ptr: CPointer<Unit>, normalization: CString): CPointer<Unit>
 
 public class Histogram {
@@ -182,13 +183,12 @@ public func hist(x: Vector<Float64>, edges: Vector<Float64>) {
     return Histogram(handle)
 }
 
-public func hist(data: Array<String>) {
-    let size = data.size()
-    var data_ptr = unsafe { CPointer<CString>(malloc(UIntNative(8 * size))) }
-    for (i in 0..size) {
+public func hist_categories(data: Array<String>) {
+    var data_ptr = unsafe { CPointer<CString>(malloc(UIntNative(8 * data.size))) }
+    for (i in 0..data.size) {
         unsafe { data_ptr.write(i, CString(data[i])) }
     }
-    let handle = unsafe { c_hist_categories(data_ptr, size) }
+    let handle = unsafe { c_hist_categories(data_ptr, data.size) }
     return Histogram(handle)
 }
 
@@ -562,7 +562,7 @@ func testHist7(): Unit {
         "no", "yes", "no", "yes", "no", "yes", "no",
         "no", "no", "yes", "yes", "yes", "yes"
     ]
-    hist(categories).bar_width(Float32(0.5))
+    hist_categories(categories).bar_width(Float32(0.5))
 
     save("./tests/imgs/histogram/histogram_7.png", "png")
     clear()

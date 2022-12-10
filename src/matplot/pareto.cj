@@ -8,18 +8,19 @@ from std import collection.*
 import numbers.Number
 import linear.Vector
 
-/* Return pointer to pair<matplot::bars*, matplot::line*>. */
+/* Return pointer to pair<matplot::bars*, matplot::line*>.
+   Type for y: Float64 */
 foreign func c_pareto(
-    y: CPointer<Float64>, y_len: Int64, 
+    y: CPointer<Unit>, y_len: Int64, 
     names: CPointer<CString>, names_len: Int64,
     p_threshold: Float64, item_threshold: Int64): Unit
 foreign func c_pareto_y(
-    y: CPointer<Float64>, y_len: Int64): Unit
+    y: CPointer<Unit>, y_len: Int64): Unit
 foreign func c_pareto_y_name(
-    y: CPointer<Float64>, y_len: Int64, 
+    y: CPointer<Unit>, y_len: Int64, 
     names: CPointer<CString>, names_len: Int64): Unit
 foreign func c_pareto_y_name_p(
-    y: CPointer<Float64>, y_len: Int64, 
+    y: CPointer<Unit>, y_len: Int64, 
     names: CPointer<CString>, names_len: Int64,
     p_threshold: Float64): Unit
 
@@ -30,7 +31,7 @@ func pareto(y: Vector<Float64>) {
 
 func pareto(y: Vector<Float64>, names: Array<String>) {
     let y_len = y.size()
-    let names_len = names.size()
+    let names_len = names.size
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
     var names_ptr = CPointer<CString>(a)
     for (i in 0..names_len) {
@@ -41,7 +42,7 @@ func pareto(y: Vector<Float64>, names: Array<String>) {
 
 func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64) {
     let y_len = y.size()
-    let names_len = names.size()
+    let names_len = names.size
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
     var names_ptr = CPointer<CString>(a)
     for (i in 0..names_len) {
@@ -52,7 +53,7 @@ func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64) {
 
 func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64, item_threshold: Int64) {
     let y_len = y.size()
-    let names_len = names.size()
+    let names_len = names.size
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
     var names_ptr = CPointer<CString>(a)
     for (i in 0..names_len) {

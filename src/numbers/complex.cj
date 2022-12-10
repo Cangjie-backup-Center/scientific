@@ -3,12 +3,12 @@ package numbers
 from std import unittest.*
 from std import unittest.testmacro.*
 
-foreign func c_writeComplex64(ptr: Int64, real: Float64, imag: Float64): Unit
-foreign func c_getComplex64Real(ptr: Int64): Float64
-foreign func c_getComplex64Imag(ptr: Int64): Float64
-foreign func c_writeComplex32(ptr: Int64, real: Float32, imag: Float32): Unit
-foreign func c_getComplex32Real(ptr: Int64): Float32
-foreign func c_getComplex32Imag(ptr: Int64): Float32
+foreign func c_writeComplex64(ptr: CPointer<Unit>, real: Float64, imag: Float64): Unit
+foreign func c_getComplex64Real(ptr: CPointer<Unit>): Float64
+foreign func c_getComplex64Imag(ptr: CPointer<Unit>): Float64
+foreign func c_writeComplex32(ptr: CPointer<Unit>, real: Float32, imag: Float32): Unit
+foreign func c_getComplex32Real(ptr: CPointer<Unit>): Float32
+foreign func c_getComplex32Imag(ptr: CPointer<Unit>): Float32
 
 public interface Complex<T> <: Number<T> {
     func conjugate(): T
@@ -44,16 +44,16 @@ public struct Complex64 {
     public func norm(): Float64 {
         return sqrt(this.normsq())
     }
-}
 
-public func readComplex64(ptr: CPointer<Unit>): Complex64 {
-    let real = unsafe { c_getComplex64Real(ptr.getAddress()) }
-    let imag = unsafe { c_getComplex64Imag(ptr.getAddress()) }
-    return Complex64(real, imag)
-}
+    public static func read(ptr: CPointer<Unit>): Complex64 {
+        let real = unsafe { c_getComplex64Real(ptr) }
+        let imag = unsafe { c_getComplex64Imag(ptr) }
+        return Complex64(real, imag)
+    }
 
-public func writeComplex64(ptr: CPointer<Unit>, x: Complex64): Unit {
-    unsafe { c_writeComplex64(ptr.getAddress(), x.real, x.imag) }
+    public static func write(ptr: CPointer<Unit>, val: Complex64): Unit {
+        unsafe { c_writeComplex64(ptr, val.real, val.imag) }
+    }
 }
 
 extend Complex64 <: Complex<Complex64> {
@@ -61,7 +61,7 @@ extend Complex64 <: Complex<Complex64> {
         return Complex64(Float64(n), 0.0)
     }
 
-    public static func getSize(): UInt64 {
+    public static func getSize(): Int64 {
         return 16
     }
 
@@ -121,16 +121,16 @@ public struct Complex32 {
     public func norm(): Float32 {
         return sqrt(this.normsq())
     }
-}
 
-public func readComplex32(ptr: CPointer<Unit>): Complex32 {
-    let real = unsafe { c_getComplex32Real(ptr.getAddress()) }
-    let imag = unsafe { c_getComplex32Imag(ptr.getAddress()) }
-    return Complex32(real, imag)
-}
+    public static func read(ptr: CPointer<Unit>): Complex32 {
+        let real = unsafe { c_getComplex32Real(ptr) }
+        let imag = unsafe { c_getComplex32Imag(ptr) }
+        return Complex32(real, imag)
+    }
 
-public func writeComplex32(ptr: CPointer<Unit>, x: Complex32): Unit {
-    unsafe { c_writeComplex32(ptr.getAddress(), x.real, x.imag) }
+    public static func write(ptr: CPointer<Unit>, val: Complex32): Unit {
+        unsafe { c_writeComplex32(ptr, val.real, val.imag) }
+    }
 }
 
 extend Complex32 <: Complex<Complex32> {
@@ -138,7 +138,7 @@ extend Complex32 <: Complex<Complex32> {
         return Complex32(Float32(n), Float32(0.0))
     }
 
-    public static func getSize(): UInt64 {
+    public static func getSize(): Int64 {
         return 8
     }
 

@@ -10,11 +10,11 @@ from std import math.*
 public func cosineLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < -PI64 || y > PI64) {
+    if (y < -Float64.PI || y > Float64.PI) {
         throw IllegalArgumentException("cosineLogPDF: input value x out of bound.")
     }
 
-    return log((1.0 + cos(y)) / 2.0 / PI64)
+    return log((1.0 + cos(y)) / 2.0 / Float64.PI)
 }
 
 /*
@@ -23,11 +23,11 @@ public func cosineLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
 public func cosinePDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    if (y < -PI64 || y > PI64) {
+    if (y < -Float64.PI || y > Float64.PI) {
         throw IllegalArgumentException("cosinePDF: input value x out of bound.")
     }
 
-    return (1.0 + cos(y)) / 2.0 / PI64
+    return (1.0 + cos(y)) / 2.0 / Float64.PI
 }
 
 /*
@@ -41,7 +41,7 @@ public func cosineMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * Var
  */
 public func cosineVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    let temp = PI64 * PI64 / 3.0 - 2.0
+    let temp = Float64.PI * Float64.PI / 3.0 - 2.0
     return temp * scale * scale
 }
 

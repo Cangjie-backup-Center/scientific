@@ -11,8 +11,10 @@ import linear.logspace
 from std import convert.*
 from std import math.*
 
-//Digital filter frequency response
-public func freqz(b: Vector<Float64>, a: Vector<Float64>, worN!:Int64 = 512, whole!:Bool = false, fs!:Float64 = 2.0 * PI64): (Vector<Float64>, Vector<Complex64>) {
+// Digital filter frequency response
+public func freqz(b: Vector<Float64>, a: Vector<Float64>, worN!:Int64 = 512,
+                  whole!:Bool = false, fs!:Float64 = 2.0 * Float64.PI):
+        (Vector<Float64>, Vector<Complex64>) {
     let M = b.size()
     let N = a.size()
     var f_cal: Float64

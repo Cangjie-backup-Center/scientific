@@ -21,7 +21,7 @@ public func foldnormLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
 
     let kpy = k * y
     let temp = 0.5 * (exp(kpy) + exp(-kpy))
-    return 0.5 * (log(2.0) - log(PI64)) + log(temp) - 0.5 * (y * y + k * k) - log(scale)
+    return 0.5 * (log(2.0) - log(Float64.PI)) + log(temp) - 0.5 * (y * y + k * k) - log(scale)
 }
 
 /*
@@ -92,7 +92,7 @@ public func foldnormMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
     }
 
     let k2 = k * k
-    let temp = exp(-0.5 * k2) / sqrt(2.0 * PI64)
+    let temp = exp(-0.5 * k2) / sqrt(2.0 * Float64.PI)
     let t = unsafe{ erf(k / sqrt(2.0)) }
     return (2.0 * temp + k * t) * scale + loc
 }

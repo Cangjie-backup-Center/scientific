@@ -21,7 +21,7 @@ public func lognormalLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!:
         throw IllegalArgumentException("lognormalLogPDF: input value out of bound.")
     }
 
-    let res = -log(k) - log(y) - 0.5 * log(2.0 * PI64) - 0.5 * log(y) * log(y) / (k * k)
+    let res = -log(k) - log(y) - 0.5 * log(2.0 * Float64.PI) - 0.5 * log(y) * log(y) / (k * k)
     return res - log(scale)
 }
 

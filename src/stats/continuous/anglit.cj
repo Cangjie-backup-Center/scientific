@@ -11,7 +11,7 @@ public func anglitLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
 
     let y = (x - loc) / scale   
 
-    if(y < (-PI64 * 0.25) || y > PI64 * 0.25) {
+    if(y < (-Float64.PI * 0.25) || y > Float64.PI * 0.25) {
         throw IllegalArgumentException("anglitLogPDF: input value out of bound.")
     }
 
@@ -31,7 +31,7 @@ public func anglitPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
 
     let y = (x - loc) / scale
 
-    if(y < (-PI64 * 0.25) || y > PI64 * 0.25) {
+    if(y < (-Float64.PI * 0.25) || y > Float64.PI * 0.25) {
         throw IllegalArgumentException("anglitPDF: input value out of bound.")
     }
 
@@ -46,7 +46,7 @@ public func anglitCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
 
     let y = (x - loc) / scale
 
-    if(y < (-PI64 * 0.25) || y > PI64 * 0.25) {
+    if(y < (-Float64.PI * 0.25) || y > Float64.PI * 0.25) {
         throw IllegalArgumentException("anglitCDF: input value out of bound.")
     }
 
@@ -61,7 +61,7 @@ public func anglitLogCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
 
     let y = (x - loc) / scale
 
-    if(y < (-PI64 * 0.25) || y > PI64 * 0.25) {
+    if(y < (-Float64.PI * 0.25) || y > Float64.PI * 0.25) {
         throw IllegalArgumentException("anglitLogCDF: input value out of bound.")
     }
 
@@ -86,7 +86,7 @@ public func anglitMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the var
  */
 public func anglitVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return (PI64 * PI64 / 16.0 - 0.5) * scale * scale
+    return (Float64.PI * Float64.PI / 16.0 - 0.5) * scale * scale
 }
 
 /*

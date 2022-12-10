@@ -11,12 +11,12 @@ foreign func cblas_dgemv(
     m: Int64,               // number of rows of A
     n: Int64,               // number of columns of A
     alpha: Float64,         // scalar factor alpha
-    a: CPointer<Float64>,   // matrix A
+    a: CPointer<Unit>,      // matrix A (Float64)
     lda: Int64,             // leading dimension of A
-    x: CPointer<Float64>,   // vector x
+    x: CPointer<Unit>,      // vector x (Float64)
     incx: Int64,            // increment for elements of x
     beta: Float64,          // scalar factor beta
-    y: CPointer<Float64>,   // vector y
+    y: CPointer<Unit>,      // vector y (Float64)
     incy: Int64             // increment for elements of y
 ): Unit
 
@@ -27,12 +27,12 @@ foreign func cblas_sgemv(
     m: Int64,               // number of rows of A
     n: Int64,               // number of columns of A
     alpha: Float32,         // scalar factor alpha
-    a: CPointer<Float32>,   // matrix A
+    a: CPointer<Unit>,      // matrix A (Float32)
     lda: Int64,             // leading dimension of A
-    x: CPointer<Float32>,   // vector x
+    x: CPointer<Unit>,      // vector x (Float32)
     incx: Int64,            // increment for elements of x
     beta: Float32,          // scalar factor beta
-    y: CPointer<Float32>,   // vector y
+    y: CPointer<Unit>,      // vector y (Float32)
     incy: Int64             // increment for elements of y
 ): Unit
 
@@ -43,12 +43,12 @@ foreign func cblas_zgemv(
     m: Int64,               // number of rows of A
     n: Int64,               // number of columns of A
     alpha: CPointer<Unit>,  // scalar factor alpha
-    a: CPointer<Unit>,      // matrix A
+    a: CPointer<Unit>,      // matrix A (Complex64)
     lda: Int64,             // leading dimension of A
-    x: CPointer<Unit>,      // vector x
+    x: CPointer<Unit>,      // vector x (Complex64)
     incx: Int64,            // increment for elements of x
     beta: CPointer<Unit>,   // scalar factor beta
-    y: CPointer<Unit>,      // vector y
+    y: CPointer<Unit>,      // vector y (Complex64)
     incy: Int64             // increment for elements of y
 ): Unit
 
@@ -59,12 +59,12 @@ foreign func cblas_cgemv(
     m: Int64,               // number of rows of A
     n: Int64,               // number of columns of A
     alpha: CPointer<Unit>,  // scalar factor alpha
-    a: CPointer<Unit>,      // matrix A
+    a: CPointer<Unit>,      // matrix A (Complex32)
     lda: Int64,             // leading dimension of A
-    x: CPointer<Unit>,      // vector x
+    x: CPointer<Unit>,      // vector x (Complex32)
     incx: Int64,            // increment for elements of x
     beta: CPointer<Unit>,   // scalar factor beta
-    y: CPointer<Unit>,      // vector y
+    y: CPointer<Unit>,      // vector y (Complex32)
     incy: Int64             // increment for elements of y
 ): Unit
 
@@ -129,8 +129,8 @@ public func cj_zgemv(a: Matrix<Complex64>, x: Vector<Complex64>): Vector<Complex
     let lda = m
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    writeComplex64(alpha, Complex64(1.0, 0.0))
-    writeComplex64(beta, Complex64(0.0, 0.0))
+    Complex64.write(alpha, Complex64(1.0, 0.0))
+    Complex64.write(beta, Complex64(0.0, 0.0))
     let y = empty<Complex64>(m)
     unsafe { cblas_zgemv(CblasColMajor, CblasNoTrans, m, n, alpha, a.ptr, lda,
                          x.ptr, 1, beta, y.ptr, 1)}
@@ -148,8 +148,8 @@ public func cj_zgemv_trans(x: Vector<Complex64>, a: Matrix<Complex64>): Vector<C
     let lda = m
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    writeComplex64(alpha, Complex64(1.0, 0.0))
-    writeComplex64(beta, Complex64(0.0, 0.0))
+    Complex64.write(alpha, Complex64(1.0, 0.0))
+    Complex64.write(beta, Complex64(0.0, 0.0))
     let y = empty<Complex64>(n)
     unsafe { cblas_zgemv(CblasColMajor, CblasTrans, m, n, alpha, a.ptr, lda,
                          x.ptr, 1, beta, y.ptr, 1)}
@@ -167,8 +167,8 @@ public func cj_cgemv(a: Matrix<Complex32>, x: Vector<Complex32>): Vector<Complex
     let lda = m
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
-    writeComplex32(alpha, Complex32(1.0, 0.0))
-    writeComplex32(beta, Complex32(0.0, 0.0))
+    Complex32.write(alpha, Complex32(1.0, 0.0))
+    Complex32.write(beta, Complex32(0.0, 0.0))
     let y = empty<Complex32>(m)
     unsafe { cblas_cgemv(CblasColMajor, CblasNoTrans, m, n, alpha, a.ptr, lda,
                          x.ptr, 1, beta, y.ptr, 1)}
@@ -186,8 +186,8 @@ public func cj_cgemv_trans(x: Vector<Complex32>, a: Matrix<Complex32>): Vector<C
     let lda = m
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
-    writeComplex32(alpha, Complex32(1.0, 0.0))
-    writeComplex32(beta, Complex32(0.0, 0.0))
+    Complex32.write(alpha, Complex32(1.0, 0.0))
+    Complex32.write(beta, Complex32(0.0, 0.0))
     let y = empty<Complex32>(n)
     unsafe { cblas_cgemv(CblasColMajor, CblasTrans, m, n, alpha, a.ptr, lda,
                          x.ptr, 1, beta, y.ptr, 1)}

@@ -100,7 +100,7 @@ public func invgammaPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
  * Mean
  */
 public func invgammaMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    var res = Inf64
+    var res = Float64.Inf
     if (k > 1.0) {
         res = 1.0 / (k - 1.0)
         return res * scale + loc
@@ -112,7 +112,7 @@ public func invgammaMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
  * Var
  */
 public func invgammaVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    var res = Inf64
+    var res = Float64.Inf
     if (k > 2.0) {
         res = 1.0 / ((k - 1.0) * (k - 1.0) * (k - 2.0))
         return res * scale * scale
@@ -125,7 +125,7 @@ public func invgammaVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
  */
 public func invgammaStd(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     if (k <= 2.0) {
-        return Inf64
+        return Float64.Inf
     }
 
     let temp = invgammaVar(k, loc: loc, scale: scale)

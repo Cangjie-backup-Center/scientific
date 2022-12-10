@@ -99,7 +99,7 @@ open class OdeSolver {
         this.fun = fun
         this.t = t0
         this.t_bound = t_bound
-        this.n = y0.size()
+        this.n = y0.size
         if (t_bound > t0) {
             this.direction = 1.0
         } else {
@@ -107,7 +107,6 @@ open class OdeSolver {
         }
         this.y = y0
         this.step_size = 0.01
-        this.n = y0.size()
     }
 }
 
@@ -133,7 +132,7 @@ open class RungeKutta <: OdeSolver {
         super(fun, t0, y0, t_bound)
         this.rtol = rtol
         this.atol = atol
-        this.y_new = y0[..y0.size()]
+        this.y_new = y0[..y0.size]
         this.n_stages = n_stages
         this.h = this.step_size
         this.K = empty(n_stages, n)
@@ -209,7 +208,7 @@ open class RungeKutta <: OdeSolver {
             } 
         }
         h = h_try
-        y = y_new[..y_new.size()]
+        y = y_new[..y_new.size]
     }
 }
 
@@ -275,9 +274,12 @@ public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float
         throw IllegalArgumentException("solveIvp: no such method")
     }
 
-    let dim = y0.size()
+    let dim = y0.size
     var list_x = ArrayList<Float64>()
-    let list_y = Array<ArrayList<Float64>>(dim, {i => ArrayList<Float64>()})
+    let list_y = Array<ArrayList<Float64>>(dim, item: ArrayList<Float64>())
+    for (i in 0..dim) {
+        list_y[i] = ArrayList<Float64>()
+    }
 
     list_x.append(t0)
     for (i in 0..dim) {
@@ -294,7 +296,10 @@ public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float
     }
 
     let vec_x = vector(list_x.toArray())
-    let vec_y = Array<Vector<Float64>>(dim, {i => vector<Float64>(list_y[i].toArray())})
+    let vec_y = Array<Vector<Float64>>(dim, item: empty<Float64>(0))
+    for (i in 0..dim) {
+        vec_y[i] = vector<Float64>(list_y[i].toArray())
+    }
     return (vec_x, vec_y)
 }
 
@@ -339,7 +344,7 @@ public class TestRungeKutta {
     func testBM1(): Unit {
         let abstols = Array<Float64>([1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13])
         let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10])
-        var m = abstols.size()
+        var m = abstols.size
         print("testBM1\n")
         for (i in 0..m) {
             var start = Time.now()
@@ -357,7 +362,7 @@ public class TestRungeKutta {
     func testBM2(): Unit {
         let abstols = Array<Float64>([1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13])
         let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10])
-        var m = abstols.size()
+        var m = abstols.size
         print("testBM2\n")
         for (i in 0..m) {
             var start = Time.now()
@@ -375,7 +380,7 @@ public class TestRungeKutta {
     func testBM3(): Unit {
         let abstols = Array<Float64>([1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12])
         let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8])
-        var m = abstols.size()
+        var m = abstols.size
         print("testBM3\n")
         for (i in 0..m) {
             var start = Time.now()

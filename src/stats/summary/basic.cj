@@ -11,7 +11,6 @@ import numbers.sqrt
 import numbers.power
 import numbers.log
 import numbers.exp
-import numbers.power
 import numbers.approxEqual
 import linear.empty
 import linear.Vector
@@ -165,7 +164,7 @@ public func tmean<T>(a: Vector<T>): T where T <: Float<T> {
 }
 
 public func tmean<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
-    if (limits.size() != 2) {
+    if (limits.size != 2) {
         throw IllegalArgumentException("tmean: limits' size illegal.")
     }
 
@@ -190,7 +189,7 @@ public func tmean<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
 }
 
 public func tmean<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> {
-    if (limits.size() != 2) {
+    if (limits.size != 2) {
         throw IllegalArgumentException("tmean: limits' size illegal.")
     }
 

@@ -101,7 +101,7 @@ public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <:
     let ties: Float64 = tiecorrect(ranked)
     var ssbn: Float64 = 0.0
     var totaln: Int64 = 0
-    let num_sample = samples.size()
+    let num_sample = samples.size
     for (i in 0..num_sample) {
         var cursum: Float64 = 0.0
         let cursize = samples[i].size()

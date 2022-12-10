@@ -22,7 +22,7 @@ public func argusLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
         throw IllegalArgumentException("argusLogPDF: shape parameter k out of bound.")
     }
 
-    return 3.0 * log(k) - 0.5 * log(2.0 * PI64) - log(helpSF(k)) + log(y) + 0.5 * log(1.0 - y * y) 
+    return 3.0 * log(k) - 0.5 * log(2.0 * Float64.PI) - log(helpSF(k)) + log(y) + 0.5 * log(1.0 - y * y) 
             + (- 0.5 * k * k * (1.0 - y * y)) - log(scale)
 }
 

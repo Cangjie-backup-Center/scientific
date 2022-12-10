@@ -20,7 +20,7 @@ public func multiNormalLogPDF(x: Vector<Float64>, mean: Vector<Float64>, cov: Ma
     let cov_det = det(cov)
 
     let temp = x - mean
-    let c = 2.0 * PI64
+    let c = 2.0 * Float64.PI
     return - 0.5 * temp.dot(cov_inv * temp) - 0.5 * k * log(c) - 0.5 * log(cov_det)
 }
 

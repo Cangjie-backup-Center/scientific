@@ -8,12 +8,13 @@ import linear.Matrix
 import linear.empty
 import linear.linspace
 
+/* Type for x and y: Float64 */
 foreign func c_plotmatrix(
-    x: CPointer<Float64>, x_row: Int64, x_col: Int64,
-    y: CPointer<Float64>, y_row: Int64, y_col: Int64, line_spec: CString): Unit
+    x: CPointer<Unit>, x_row: Int64, x_col: Int64,
+    y: CPointer<Unit>, y_row: Int64, y_col: Int64, line_spec: CString): Unit
 
 foreign func c_plotmatrix_x(
-    x: CPointer<Float64>, x_row: Int64, x_col: Int64,line_spec: CString): Unit
+    x: CPointer<Unit>, x_row: Int64, x_col: Int64,line_spec: CString): Unit
 
 public func plotmatrix(x: Matrix<Float64>, y: Matrix<Float64>, line_spec!:String = "") {
     let x_row = x.getRows()

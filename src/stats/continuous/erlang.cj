@@ -10,7 +10,7 @@ public func erlangPDF(x: Float64, m: Int64, beta!:Float64 = 1.0): Float64 {
     if (x < 0.0) {
 		return 0.0
 	} else {
-	    return pow(beta, Float64(-m)) * pow(x, Float64(m - 1)) / Float64(fac(m - 1)) * pow(E64, - x / beta)
+	    return pow(beta, Float64(-m)) * pow(x, Float64(m - 1)) / Float64(fac(m - 1)) * pow(Float64.E, - x / beta)
 	}
 }
 

@@ -17,7 +17,7 @@ public func halfnormLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.
         throw IllegalArgumentException("halfnormLogPDF: input value out of bound.")
     }
 
-    let res = 0.5 * log(2.0) - 0.5 * log(PI64) - 0.5 * y * y 
+    let res = 0.5 * log(2.0) - 0.5 * log(Float64.PI) - 0.5 * y * y 
     return res - log(scale)
 }
 
@@ -96,7 +96,7 @@ public func halfnormSample(r: Random, loc!: Float64 = 0.0, scale!: Float64 = 1.0
  * compute the mean
  */
 public func halfnormMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return sqrt(2.0 / PI64) * scale + loc
+    return sqrt(2.0 / Float64.PI) * scale + loc
 }
 
 
@@ -104,7 +104,7 @@ public func halfnormMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the var
  */
 public func halfnormVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return  (1.0 - 2.0 / PI64) * scale * scale
+    return  (1.0 - 2.0 / Float64.PI) * scale * scale
 }
 
 /*

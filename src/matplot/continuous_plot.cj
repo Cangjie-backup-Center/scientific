@@ -44,14 +44,14 @@ public func alphaPlot() {
 }
 
 public func anglitPlot() {
-    fplot({x => anglitPDF(x)}, -PI64/4.0, PI64/4.0)
+    fplot({x => anglitPDF(x)}, -Float64.PI/4.0, Float64.PI/4.0)
     title("Anglit PDF plot")
     xlabel("x")
     ylabel("f(x)")
     save("./tests/imgs/stats/continuous/anglit/anglitpdf.png", "png")
     clear()
 
-    fplot({x => anglitCDF(x)}, -PI64/4.0, PI64/4.0)
+    fplot({x => anglitCDF(x)}, -Float64.PI/4.0, Float64.PI/4.0)
     title("Anglit CDF plot")
     xlabel("x")
     ylabel("F(x)")
@@ -252,7 +252,7 @@ public func chisqPlot() {
 }
 
 public func cosinePlot() {
-    fplot({x => cosinePDF(x)}, -PI64, PI64)
+    fplot({x => cosinePDF(x)}, -Float64.PI, Float64.PI)
     title("Cosine PDF plot")
     xlabel("x")
     ylabel("f(x)")

@@ -21,7 +21,7 @@ public class BinnedStatisticRes {
 
 func sup_statistic(list: ArrayList<Float64>, statistic_type: String): Float64 {
     var res = 0.0
-    let n = list.size()
+    let n = list.size
 
     let vec = vector<Float64>(list.toArray())
     if (statistic_type == "mean") {
@@ -88,8 +88,8 @@ public func binned_statistic(data: Vector<Float64>, values: Vector<Float64>, ran
     }
 
     for (i in 0..numbins) {
-        if (arrlist[i].size() == 0) {
-            statistic[i] = NaN64
+        if (arrlist[i].size == 0) {
+            statistic[i] = Float64.NaN
         }
         statistic[i] = sup_statistic(arrlist[i], statistic_type)
     }

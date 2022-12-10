@@ -10,14 +10,14 @@ foreign func LAPACKE_dgesvd(
     jobvt: UInt8,          // computing all or part of transpose(V) ('a' for all)
     m: IntNative,          // number of rows in A
     n: IntNative,          // number of columns in A
-    a: CPointer<Float64>,  // the m-by-n matrix.
+    a: CPointer<Unit>,     // the m-by-n matrix (Float64).
     lda: IntNative,        // leading dimension of A
-    s: CPointer<Float64>,  // output - singular values
-    u: CPointer<Float64>,  // output - matrix U
+    s: CPointer<Unit>,     // output - singular values (Float64)
+    u: CPointer<Unit>,     // output - matrix U (Float64)
     ldu: IntNative,        // leading dimension of U
-    vt: CPointer<Float64>, // output - matrix transpose(V)
+    vt: CPointer<Unit>,    // output - matrix transpose(V) (Float64)
     ldvt: IntNative,       // leading dimension of transpose(V)
-    superb: CPointer<Float64>):
+    superb: CPointer<Unit>):
     Int64
 
 /* High-level function. Given input matrix A, return the tuple

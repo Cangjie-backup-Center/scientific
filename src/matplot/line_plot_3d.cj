@@ -6,13 +6,14 @@ import numbers.Number
 import linear.Vector
 import linear.linspace
 
+/* Type for x, y and z: Float64 */
 foreign func c_plot3(
-    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64,
-    z: CPointer<Float64>, z_len: Int64, line_spec: CString): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64, y: CPointer<Unit>, y_len: Int64,
+    z: CPointer<Unit>, z_len: Int64, line_spec: CString): CPointer<Unit>
 
 foreign func c_axes_plot3(
-    axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64,
-    z: CPointer<Float64>, z_len: Int64, line_spec: CString): CPointer<Unit>
+    axes: CPointer<Unit>, x: CPointer<Unit>, x_len: Int64, y: CPointer<Unit>, y_len: Int64,
+    z: CPointer<Unit>, z_len: Int64, line_spec: CString): CPointer<Unit>
 
 
 public func plot3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = ""): Line {
@@ -29,7 +30,7 @@ public func plot3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, z: Vec
 }
 
 public func testPlot3d1() {
-    let t = linspace<Float64>(0.0, 10.0 * PI64, num: 500)
+    let t = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 500)
     let st = t.apply(sin)
     let ct = t.apply(cos)
     plot3(st, ct, t)
@@ -38,7 +39,7 @@ public func testPlot3d1() {
 }
 
 public func testPlot3d2() {
-    let t = linspace<Float64>(0.0, PI64, num: 500)
+    let t = linspace<Float64>(0.0, Float64.PI, num: 500)
     let xt1 = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     let yt1 = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
     let zt1 = t.apply(cos)
@@ -53,7 +54,7 @@ public func testPlot3d2() {
 }
 
 public func testPlot3d3() {
-    let t = linspace<Float64>(0.0, PI64, num: 500)
+    let t = linspace<Float64>(0.0, Float64.PI, num: 500)
 
     let X = empty<Float64>(3, 500)
     X[0] = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
@@ -76,7 +77,7 @@ public func testPlot3d3() {
 }
 
 public func testPlot3d4() {
-    let t = linspace<Float64>(0.0, 40.0 * PI64, num: 20000)
+    let t = linspace<Float64>(0.0, 40.0 * Float64.PI, num: 20000)
     let xt = t.apply({x: Float64 => (3.0 + cos(sqrt(32.0) * x)) * cos(x)})
     let yt = t.apply({x: Float64 => sin(sqrt(32.0) * x)})
     let zt = t.apply({x: Float64 => (3.0 + cos(sqrt(32.0) * x)) * sin(x)})
@@ -90,7 +91,7 @@ public func testPlot3d4() {
 }
 
 public func testPlot3d5() {
-    let t = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
+    let t = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 200)
     let xt = t.apply(sin)
     let yt = t.apply(cos)
     plot3(xt, yt, t, line_spec: "-ob").marker_size(10.0).marker_face_color("#D9FFFF")
@@ -102,7 +103,7 @@ public func testPlot3d5() {
 }
 
 public func testPlot3d6() {
-    let t = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
+    let t = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 200)
     let xt1 = t.apply(sin)
     let yt1 = t.apply(cos)
     let xt2 = t.apply({t => sin(2.0 * t)})
@@ -127,14 +128,14 @@ public func testPlot3d8() {
     tiledlayout(1, 2)
     let ax1 = nexttile()
 
-    let t1 = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
+    let t1 = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 200)
     let xt1 = t1.apply(sin)
     let yt1 = t1.apply(cos)
     plot3(ax1, xt1, yt1, t1)
     title(ax1, "Helix with 5 Turns")
 
     let ax2 = nexttile();
-    let t2 = linspace<Float64>(0.0, 10.0 * PI64, num: 200)
+    let t2 = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 200)
     let xt2 = t2.apply({x: Float64 => sin(2.0 * x)})
     let yt2 = t2.apply({x: Float64 => cos(2.0 * x)})
     plot3(ax2, xt2, yt2, t2);
@@ -159,7 +160,7 @@ public func testPlot3d9() {
 }
 
 public func testPlot3d10() {
-    let t = linspace<Float64>(0.0, PI64, num: 500)
+    let t = linspace<Float64>(0.0, Float64.PI, num: 500)
     let xt = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     let yt = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
     let zt = t.apply(cos)

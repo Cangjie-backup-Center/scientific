@@ -1,6 +1,6 @@
 package stats.frequencystat
 
-from std import math.NaN64
+from std import math.*
 
 public func percentileofscore(data: Vector<Float64>, score: Float64, kind!: String = "rank"): Float64 {
     var res = 0.0
@@ -10,7 +10,7 @@ public func percentileofscore(data: Vector<Float64>, score: Float64, kind!: Stri
     var m = 0.0
     
     if (n == 0) {
-        return NaN64
+        return Float64.NaN
     }
 
     for (i in 0..n) {
@@ -41,7 +41,7 @@ public func percentileofscore(data: Vector<Float64>, score: Vector<Float64>, kin
     var res = vector<Float64>(len, 0.0)
     
     if (data.size() == 0) {
-        return vector<Float64>(len, NaN64)
+        return vector<Float64>(len, Float64.NaN)
     }
 
     for (i in 0..len) {

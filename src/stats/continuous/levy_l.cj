@@ -18,7 +18,7 @@ public func levy_lLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
     }
 
     let y_ = abs(y)
-    let temp = 1.0 / y_ + log(2.0 * PI64) + 3.0 * log(y_)
+    let temp = 1.0 / y_ + log(2.0 * Float64.PI) + 3.0 * log(y_)
     let res = -0.5 * temp
     return res - log(scale)
 }
@@ -91,7 +91,7 @@ public func levy_lPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): F
  * compute the mean
  */
 public func levy_lMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return Inf64
+    return Float64.Inf
 }
 
 
@@ -99,14 +99,14 @@ public func levy_lMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the var
  */
 public func levy_lVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return  Inf64
+    return  Float64.Inf
 }
 
 /*
  * compute the std
  */
 public func levy_lStd(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return Inf64
+    return Float64.Inf
 }
 
 @Test

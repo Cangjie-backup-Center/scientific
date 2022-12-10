@@ -63,12 +63,12 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Address storing data.
      */
-    public var ptr: CPointer<T> = CPointer<T>()
+    public var ptr: CPointer<Unit> = CPointer<Unit>()
 
     /*
      * Initialization from a pointer.
      */
-    init(ptr: CPointer<T>, size: UIntNative) {
+    init(ptr: CPointer<Unit>, size: UIntNative) {
         this.ptr = ptr
         this.dims = [Int64(size)]
     }
@@ -82,7 +82,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = [size]
         if (size > 0) {
-            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * size)) }
         }
     }
 
@@ -95,7 +95,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = [size]
         if (size > 0) {
-            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * size)) }
             for (i in 0..size) {
                 this[i] = x
             }
@@ -111,7 +111,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = [size]
         if (size > 0) {
-            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * size)) }
             for (i in 0..size) {
                 this[i] = f(i)
             }
@@ -122,10 +122,10 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      * Constructor from an Array.
      */
     init(a: Array<T>) {
-        var size = a.size()
+        var size = a.size
         this.dims = [size]
         if (size > 0) {
-            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(size))) }
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * size)) }
             for (i in 0..size) {
                 this[i] = a[i]
             }
@@ -149,7 +149,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public operator func [](index: Int64): T {
         if (0 <= index && index < this.size()) {
-            return unsafe { this.ptr.read(index) }
+            return unsafe { T.read(this.ptr + (index * T.getSize())) }
         } else {
             throw IllegalArgumentException("Index out of range")
         }
@@ -160,7 +160,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public operator func [](index: Int64, value!: T): Unit {
         if (0 <= index && index < this.size()) {
-            unsafe { this.ptr.write(index, value) }
+            unsafe { T.write(this.ptr + (index * T.getSize()), value) }
         } else {
             throw IllegalArgumentException("Index out of range")
         }
@@ -332,7 +332,7 @@ public func vector<T>(a: Array<T>): Vector<T> where T <: Number<T> {
     return Vector<T>(a)
 }
 
-public func vector<T>(ptr: CPointer<T>, size: Int64): Vector<T> where T <: Number<T> {
+public func vector<T>(ptr: CPointer<Unit>, size: Int64): Vector<T> where T <: Number<T> {
     return Vector<T>(ptr, UIntNative(size))
 }
 
@@ -440,7 +440,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Address storing data.
      */
-    public var ptr: CPointer<T> = CPointer<T>()
+    public var ptr: CPointer<Unit> = CPointer<Unit>()
 
     /*
      * Constructor given number of rows and columns.
@@ -451,11 +451,11 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = [rows, cols]
         if (rows * cols > 0) {
-            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * rows * cols)) }
         }
     }
 
-    init(ptr: CPointer<T>, rows: UIntNative, cols: UIntNative) {
+    init(ptr: CPointer<Unit>, rows: UIntNative, cols: UIntNative) {
         this.ptr = ptr
         this.dims = [Int64(rows), Int64(cols)]
     }
@@ -469,7 +469,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = [rows, cols]
         if (rows * cols > 0) {
-            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * rows * cols)) }
         }
         for (i in 0..rows) {
             for (j in 0..cols) {
@@ -487,7 +487,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = [rows, cols]
         if (rows * cols > 0) {
-            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * rows * cols)) }
         }
         for (i in 0..rows) {
             for (j in 0..cols) {
@@ -500,21 +500,21 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      * Constructor from an array of arrays.
      */
     init(a: Array<Array<T>>) {
-        var rows = a.size()
+        var rows = a.size
         if (rows == 0) {
             throw IllegalArgumentException("init: empty matrix.")
         }
-        var cols = a[0].size()
+        var cols = a[0].size
         for (i in 1..rows) {
-            if (a[i].size() != cols) {
+            if (a[i].size != cols) {
                 throw IllegalArgumentException(
-                    "init: column size mismatch, ${cols} vs ${a[i].size()}.")
+                    "init: column size mismatch, ${cols} vs ${a[i].size}.")
             }
         }
 
         this.dims = [rows, cols]
         if (rows * cols > 0) {
-            this.ptr = unsafe { malloc(UIntNative(T.getSize() * UInt64(rows) * UInt64(cols))) }
+            this.ptr = unsafe { malloc(UIntNative(T.getSize() * rows * cols)) }
         }
         for (i in 0..rows) {
             for (j in 0..cols) {
@@ -564,7 +564,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public operator func [](r: Int64, c: Int64): T {
         if (0 <= r && r < this.getRows() && 0 <= c && c < this.getCols()) {
-            return unsafe { this.ptr.read(r + c * this.dims[0]) }
+            return unsafe { T.read(this.ptr + (r + c * this.dims[0]) * T.getSize()) }
         } else {
             throw IllegalArgumentException("Index out of range")
         }
@@ -575,7 +575,7 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
      */
     public operator func [](r: Int64, c: Int64, value!: T): Unit {
         if (0 <= r && r < this.getRows() && 0 <= c && c < this.getCols()) {
-            unsafe { this.ptr.write(r + c * this.dims[0], value) }
+            unsafe { T.write(this.ptr + (r + c * this.dims[0]) * T.getSize(), value) }
         } else {
             throw IllegalArgumentException("Index out of range")
         }
@@ -743,7 +743,7 @@ public func matrix<T>(a: Array<Array<T>>): Matrix<T> where T <: Number<T> {
     return Matrix<T>(a)
 }
 
-public func matrix<T>(ptr: CPointer<T>, rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
+public func matrix<T>(ptr: CPointer<Unit>, rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
     return Matrix<T>(ptr, UIntNative(rows), UIntNative(cols))
 }
 
@@ -807,7 +807,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     /*
      * Address storing data.
      */
-    public var ptr: CPointer<T> = CPointer<T>()
+    public var ptr: CPointer<Unit> = CPointer<Unit>()
 
     init(dims: Array<Int64>) {
         for (i in this.dims) {
@@ -817,12 +817,12 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = dims
         let size = this.size()
-        this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
+        this.ptr = unsafe { malloc(UIntNative(T.getSize() * size)) }
     }
 
-    init(ptr: CPointer<T>, dims: Array<UIntNative>) {
+    init(ptr: CPointer<Unit>, dims: Array<Int64>) {
         this.ptr = ptr
-        this.dims = Array<Int64>(dims.size(), {i => Int64(dims[i])})
+        this.dims = dims
     }
 
     init(dims: Array<Int64>, x: T) {
@@ -833,7 +833,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = dims
         let size = this.size()
-        this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
+        this.ptr = unsafe { malloc(UIntNative(T.getSize() * size)) }
         for (i in 0..size) {
             this.set(i, x)
         }
@@ -847,18 +847,18 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
         }
         this.dims = dims
         let size = this.size()
-        this.ptr = unsafe { malloc(UIntNative(T.getSize()) * UIntNative(size)) }
+        this.ptr = unsafe { malloc(UIntNative(T.getSize() * size)) }
         for (i in 0..size) {
             this.set(i, f(this.toIndex(i)))
         }
     }
 
     public func get(index: Int64): T {
-        return unsafe { this.ptr.read(index) }
+        return unsafe { T.read(this.ptr + index * T.getSize()) }
     }
 
     public func set(index: Int64, value: T): Unit {
-        unsafe { this.ptr.write(index, value) }
+        unsafe { T.write(this.ptr + index * T.getSize(), value) }
     }
 
     public func copy(): Tensor<T> {
@@ -871,7 +871,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 
     public func toIndex(i: Int64): Array<Int64> {
-        let d = this.dims.size()
+        let d = this.dims.size
         var index = Array<Int64>(d, item: 0)
         var cur_i: Int64 = i
         for (j in 0..d) {
@@ -882,10 +882,10 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     }
   
     public func fromIndex(index: Array<Int64>): Int64 {
-        if (this.dims.size() != index.size()) {
+        if (this.dims.size != index.size) {
             throw IllegalArgumentException()
         }
-        let d = index.size()
+        let d = index.size
         var i: Int64 = index[d-1]
         for (j in d-2..=0:-1) {
             i = i * this.dims[j] + index[j]
@@ -911,7 +911,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
      * Obtain the i'th subtensor.
      */
     public operator func [](index: Int64): Tensor<T> {
-        if (this.dims.size() == 1) {
+        if (this.dims.size == 1) {
             throw IllegalArgumentException("Calling subtensor on a tensor of dimension 1.")
         }
         var res = Tensor<T>(this.dims[1..])
@@ -926,7 +926,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
      * Convert an m-by-n tensor to a matrix
      */
     public func asMatrix(): Matrix<T> {
-        if (this.dims.size() != 2) {
+        if (this.dims.size != 2) {
             throw IllegalArgumentException("asMatrix: dimension is not 2.")
         }
 
@@ -973,8 +973,8 @@ public func tensor<T>(dims: Array<Int64>, f: (Array<Int64>) -> T): Tensor<T> whe
     return Tensor<T>(dims, f)
 }
 
-public func tensor<T>(ptr: CPointer<T>, dims: Array<Int64>): Tensor<T> where T <: Number<T> {
-    return Tensor<T>(ptr, Array<UIntNative>(dims.size(), {i => UIntNative(dims[i])}))
+public func tensor<T>(ptr: CPointer<Unit>, dims: Array<Int64>): Tensor<T> where T <: Number<T> {
+    return Tensor<T>(ptr, dims)
 }
 
 extend Tensor<T> where T <: Real<T> {
@@ -1408,12 +1408,12 @@ public func concat<T>(left: Vector<T>, right: Vector<T>): Vector<T> where T <: N
 
 public func concat<T>(a: Array<Vector<T>>): Vector<T> where T <: Number<T> {
     var size: Int64 = 0
-    for (i in 0..a.size()) {
+    for (i in 0..a.size) {
         size += a[i].size()
     }
     var res = Vector<T>(size)
     var pos: Int64 = 0
-    for (i in 0..a.size()) {
+    for (i in 0..a.size) {
         for (j in 0..a[i].size()) {
             res[pos] = a[i][j]
             pos++

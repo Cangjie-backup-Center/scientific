@@ -21,7 +21,7 @@ public func norminvgaussLogPDF(x: Float64, a: Float64, c: Float64, loc!: Float64
     
     let t = sqrt(1.0 + y * y)
     let temp = unsafe{ k1(a * t) }
-    let res = log(a) + log(temp) - log(PI64) - 0.5 * log(1.0 + y * y) + sqrt(a * a - c * c) + c * y
+    let res = log(a) + log(temp) - log(Float64.PI) - 0.5 * log(1.0 + y * y) + sqrt(a * a - c * c) + c * y
     return res - log(scale)
 }
 

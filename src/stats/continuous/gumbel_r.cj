@@ -61,7 +61,7 @@ public func gumbel_rMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * Var
  */
 public func gumbel_rVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return PI64 * PI64 / 6.0 * scale * scale
+    return Float64.PI * Float64.PI / 6.0 * scale * scale
 }
 
 /*

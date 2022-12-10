@@ -10,9 +10,10 @@ import linear.Matrix
 import linear.empty
 import linear.concat
 
-foreign func c_parallelplot(x: CPointer<Float64>, x_row: Int64, x_col: Int64): CPointer<Unit>
-foreign func c_parallelplot_color(x: CPointer<Float64>, x_row: Int64, x_col: Int64,
-                                  color: CPointer<Float64>, col_size: Int64): CPointer<Unit>
+/* Type for x and color: Float64 */
+foreign func c_parallelplot(x: CPointer<Unit>, x_row: Int64, x_col: Int64): CPointer<Unit>
+foreign func c_parallelplot_color(x: CPointer<Unit>, x_row: Int64, x_col: Int64,
+                                  color: CPointer<Unit>, col_size: Int64): CPointer<Unit>
 
 /* Input is ParallelLines, return an array of AxisType. */
 foreign func c_parallel_lines_axis(plines: CPointer<Unit>): CPointer<CPointer<Unit>>

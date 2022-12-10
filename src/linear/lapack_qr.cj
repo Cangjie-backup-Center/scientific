@@ -10,9 +10,9 @@ foreign func LAPACKE_dgeqrf(
     matrix_layout: IntNative,  // row or column major
     m: IntNative,              // number of rows in A
     n: IntNative,              // number of columns in A
-    a: CPointer<Float64>,      // the m-by-n matrix (output - elementary reflectors)
+    a: CPointer<Unit>,         // the m-by-n matrix (output - elementary reflectors, Float64)
     lda: IntNative,            // leading dimension of A
-    tau: CPointer<Float64>     // output - scalar factors of elementary reflectors
+    tau: CPointer<Unit>        // output - scalar factors of elementary reflectors, Float64
 ): Int64
 
 /* computes an RQ factorization of a real M-by-N matrix A:
@@ -22,9 +22,9 @@ foreign func LAPACKE_dgerqf(
     matrix_layout: IntNative,  // row or column major
     m: IntNative,              // number of rows in A
     n: IntNative,              // number of columns in A
-    a: CPointer<Float64>,      // the m-by-n matrix (output - elementary reflectors)
+    a: CPointer<Unit>,         // the m-by-n matrix (output - elementary reflectors, Float64)
     lda: IntNative,            // leading dimension of A
-    tau: CPointer<Float64>     // output - scalar factors of elementary reflectors
+    tau: CPointer<Unit>        // output - scalar factors of elementary reflectors, Float64
 ): Int64
 
 /* Applies the result of QR factorization from dgeqrf. */
@@ -35,10 +35,10 @@ foreign func LAPACKE_dormqr(
     m: IntNative,              // number of rows in C
     n: IntNative,              // number of columns in C
     k: IntNative,              // number of reflectors in Q
-    a: CPointer<Float64>,      // reflectors as returned from dgeqrf
+    a: CPointer<Unit>,         // reflectors as returned from dgeqrf (Float64)
     lda: IntNative,            // leading dimension of A
-    tau: CPointer<Float64>,    // scalar factors of elementary reflectors
-    c: CPointer<Float64>,      // the m-by-n matrix C (output - product of Q with C)
+    tau: CPointer<Unit>,       // scalar factors of elementary reflectors (Float64)
+    c: CPointer<Unit>,         // the m-by-n matrix C (output - product of Q with C, Float64)
     ldc: IntNative             // leading dimension of C
 ): Int64
 
@@ -48,9 +48,9 @@ foreign func LAPACKE_dorgrq(
     m: IntNative,              // number of rows in C
     n: IntNative,              // number of columns in C
     k: IntNative,              // number of reflectors in Q
-    a: CPointer<Float64>,      // reflectors as returned from dgeqrf
+    a: CPointer<Unit>,         // reflectors as returned from dgeqrf (Float64)
     lda: IntNative,            // leading dimension of A
-    tau: CPointer<Float64>    // scalar factors of elementary reflectors
+    tau: CPointer<Unit>        // scalar factors of elementary reflectors (Float64)
 ): Int64
 
 public func cj_dgeqrf(a: Matrix<Float64>): Vector<Float64> {

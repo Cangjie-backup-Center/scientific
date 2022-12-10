@@ -8,7 +8,7 @@ foreign func LAPACKE_dpotrf(
     matrix_layout: IntNative,  // row or column major
     uplo: UInt8,               // upper or lower triangular
     n: IntNative,              // size of A
-    a: CPointer<Float64>,      // matrix A
+    a: CPointer<Unit>,         // matrix A (Float64)
     lda: IntNative             // leading dimension of A
 ): Int64
 
@@ -69,9 +69,9 @@ foreign func LAPACKE_dpotrs(
     uplo: UInt8,               // upper or lower triangular
     n: IntNative,              // size of A
     nrhs: IntNative,           // number of right-hand sides
-    a: CPointer<Float64>,      // matrix A
+    a: CPointer<Unit>,         // matrix A (Float64)
     lda: IntNative,            // leading dimension of A
-    b: CPointer<Float64>,      // matrix B
+    b: CPointer<Unit>,         // matrix B (Float64)
     ldb: IntNative             // leading dimension of B
 ): Int64
 
@@ -148,8 +148,8 @@ foreign func LAPACKE_zpbtrf(
     matrix_layout: IntNative,  // row or column major
     uplo: UInt8,               // upper or lower triangular
     n: IntNative,              // size of A
-    kd: IntNative,           // number of right-hand sides
-    ab: CPointer<Unit>,      // matrix A
+    kd: IntNative,             // number of right-hand sides
+    ab: CPointer<Unit>,        // matrix A (Complex64)
     ldab: IntNative            // leading dimension of A
 ): Int64
 
@@ -163,9 +163,9 @@ foreign func LAPACKE_zpbtrs(
     n: IntNative,          
     kd: IntNative,           
     nrhs: IntNative,             
-    ab: CPointer<Unit>,     
+    ab: CPointer<Unit>,        // Complex64
     ldab: IntNative,           
-    b: CPointer<Unit>,    
+    b: CPointer<Unit>,         // Complex64
     ldb: IntNative           
 ): Int64
 

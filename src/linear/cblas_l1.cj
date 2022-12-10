@@ -2,8 +2,8 @@
 
 package linear
 
-foreign func cblas_sasum(n: Int64, a: CPointer<Float32>, incx: Int64): Float32
-foreign func cblas_dasum(n: Int64, a: CPointer<Float64>, incx: Int64): Float64
+foreign func cblas_sasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float32
+foreign func cblas_dasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float64
 foreign func cblas_scasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float32
 foreign func cblas_dzasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float64
 

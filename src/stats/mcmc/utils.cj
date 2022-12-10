@@ -66,18 +66,19 @@ public func logAdj(x: Float64): (Float64, (Float64) -> Float64) {
 //e为底
 @differentiable
 public func mypow(x: Float64): Float64 {
-    return pow(E64, x)
+    return pow(Float64.E, x)
 }
 
 @adjoint [primal: mypow]
 public func powAdj(x: Float64): (Float64, (Float64) -> Float64) {
-    let temp = pow(E64, x)
+    let temp = pow(Float64.E, x)
     return (
         temp,
         { dy: Float64 => return dy * temp }
     )
 }
 
+/*
 public func readDataIris(path: String): Matrix<Float64> {
 
     var fs: FileStream = FileStream(path)
@@ -147,6 +148,7 @@ public func readDataIris(path: String): Matrix<Float64> {
     fs.close()
     return data
 }
+*/
 
 public func plotTrace(draws: Matrix<Float64>, path: String) {
     let trace: Matrix<Float64> = draws.transpose()

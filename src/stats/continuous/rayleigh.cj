@@ -85,7 +85,7 @@ public func rayleighPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
  * compute the mean
  */
 public func rayleighMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    let res = sqrt(0.5 * PI64)
+    let res = sqrt(0.5 * Float64.PI)
     return res * scale + loc
 }
 
@@ -94,7 +94,7 @@ public func rayleighMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the var
  */
 public func rayleighVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    let res = 0.5 * (4.0 - PI64)
+    let res = 0.5 * (4.0 - Float64.PI)
     return res * scale * scale
 }
 

@@ -5,9 +5,9 @@ foreign func LAPACKE_dgetrf(
     matrix_layout: IntNative,  // row or column major
     m: IntNative,              // number of rows in A
     n: IntNative,              // number of columns in A
-    a: CPointer<Float64>,      // matrix A (overwritten)
+    a: CPointer<Unit>,         // matrix A (overwritten, Float64)
     lda: IntNative,            // leading dimension of A
-    ipiv: CPointer<Int32>      // pivot indices
+    ipiv: CPointer<Unit>      // pivot indices (Int32)
 ): Int64
 
 public func lu(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>, Matrix<Float64>) {
@@ -74,10 +74,10 @@ foreign func LAPACKE_dgetrs(
     trans: UInt8,              // whether to take transpose (hermitian transpose)
     n: IntNative,              // size of A
     nrhs: IntNative,           // number of right-hand sides
-    a: CPointer<Float64>,      // matrix A
+    a: CPointer<Unit>,         // matrix A (Float64)
     lda: IntNative,            // leading dimension of A
-    ipiv: CPointer<Int32>,     // ipiv as returned by ?getrf
-    b: CPointer<Float64>,      // right-side of the equation B
+    ipiv: CPointer<Unit>,      // ipiv as returned by ?getrf (Int32)
+    b: CPointer<Unit>,         // right-side of the equation B (Float64)
     ldb: IntNative             // leading dimension of B
 ): Int64
 
@@ -108,9 +108,9 @@ public func luSolve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Vector<Float64>)
 foreign func LAPACKE_dgetri(
     matrix_layout: IntNative,  // row or column major
     n: IntNative,              // size of A
-    a: CPointer<Float64>,      // matrix A
+    a: CPointer<Unit>,         // matrix A (Float64)
     lda: IntNative,            // leading dimension of A
-    ipiv: CPointer<Int32>      // ipiv array, as returned by ?getrf
+    ipiv: CPointer<Unit>       // ipiv array, as returned by ?getrf (Int32)
 ): Int64
 
 public func inv(a: Matrix<Float64>) {

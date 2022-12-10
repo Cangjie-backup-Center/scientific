@@ -33,7 +33,7 @@ public func arcsineLogPDF(x: Float64,  loc!: Float64 = 0.0, scale!: Float64 = 1.
         throw IllegalArgumentException("arcsineLogPDF: scale cannot be 0.")
     }
 
-    return - log(PI64) - 0.5 * log(y) - 0.5 * log(1.0 - y) - log(scale)
+    return - log(Float64.PI) - 0.5 * log(y) - 0.5 * log(1.0 - y) - log(scale)
 }
 
 /*
@@ -66,7 +66,7 @@ public func arcsineCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
         throw IllegalArgumentException("arcsineCDF: input value x out of bound.")
     }
 
-    return 2.0 / PI64 * asin(sqrt(y))
+    return 2.0 / Float64.PI * asin(sqrt(y))
 }
 
 /*
@@ -98,7 +98,7 @@ public func arcsinePPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
         throw IllegalArgumentException("arcsinePPF: ppf point q out of bound.")
     }
 
-    let temp = sin(PI64 * 0.5 * q)
+    let temp = sin(Float64.PI * 0.5 * q)
     return temp * temp * scale + loc
 }
 

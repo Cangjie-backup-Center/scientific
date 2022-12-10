@@ -2,14 +2,15 @@ package matplot
 
 import linear.arange
 
+/* x, y and errors have type Float64 */
 foreign func c_errorbar(
-    x: CPointer<Float64>, y: CPointer<Float64>, error: CPointer<Float64>,
+    x: CPointer<Unit>, y: CPointer<Unit>, error: CPointer<Unit>,
     len: Int64, errorbar_type: CString, line_spec: CString): CPointer<Unit>
 
 foreign func c_errorbar2(
-    x: CPointer<Float64>, y: CPointer<Float64>,
-    y_neg_delta: CPointer<Float64>, y_pos_delta: CPointer<Float64>,
-    x_neg_delta: CPointer<Float64>, x_pos_delta: CPointer<Float64>, len: Int64,
+    x: CPointer<Unit>, y: CPointer<Unit>,
+    y_neg_delta: CPointer<Unit>, y_pos_delta: CPointer<Unit>,
+    x_neg_delta: CPointer<Unit>, x_pos_delta: CPointer<Unit>, len: Int64,
     line_spec: CString): CPointer<Unit>
 
 /* Accept and return pointers to matplot::error_bar. */

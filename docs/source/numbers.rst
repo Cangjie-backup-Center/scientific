@@ -100,7 +100,6 @@ operator /(right)                Division
 Types implementing this interface
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* ``Float16`` <: ``Float``
 * ``Float32`` <: ``Float``
 * ``Float64`` <: ``Float``
 

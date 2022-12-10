@@ -8,26 +8,27 @@ import linear.Matrix
 import linear.linspace
 import linear.apply2
 
-foreign func c_quiver(x: CPointer<Float64>, y: CPointer<Float64>, 
-                      u: CPointer<Float64>, v: CPointer<Float64>,
+/* Type for x, y, u, v, m, z, w, c: Float64 */
+foreign func c_quiver(x: CPointer<Unit>, y: CPointer<Unit>, 
+                      u: CPointer<Unit>, v: CPointer<Unit>,
                       rows: Int64, cols: Int64, scale: Float64, line_spec: CString): CPointer<Unit>
 
-foreign func c_quiver_m(x: CPointer<Float64>, y: CPointer<Float64>, 
-                        u: CPointer<Float64>, v: CPointer<Float64>, m: CPointer<Float64>,
+foreign func c_quiver_m(x: CPointer<Unit>, y: CPointer<Unit>, 
+                        u: CPointer<Unit>, v: CPointer<Unit>, m: CPointer<Unit>,
                         rows: Int64, cols: Int64, scale: Float64, line_spec: CString): CPointer<Unit>
 
-foreign func c_quiver_3d(z: CPointer<Float64>, u: CPointer<Float64>, v: CPointer<Float64>,
-                         w: CPointer<Float64>, rows: Int64, cols: Int64, scale: Float64,
+foreign func c_quiver_3d(z: CPointer<Unit>, u: CPointer<Unit>, v: CPointer<Unit>,
+                         w: CPointer<Unit>, rows: Int64, cols: Int64, scale: Float64,
                          line_spec: CString): CPointer<Unit>
 
-foreign func c_quiver_3d_m(x: CPointer<Float64>, y: CPointer<Float64>, z: CPointer<Float64>,
-                           u: CPointer<Float64>, v: CPointer<Float64>, w: CPointer<Float64>,
-                           c: CPointer<Float64>, len: Int64, scale: Float64, line_spec: CString): CPointer<Unit>
+foreign func c_quiver_3d_m(x: CPointer<Unit>, y: CPointer<Unit>, z: CPointer<Unit>,
+                           u: CPointer<Unit>, v: CPointer<Unit>, w: CPointer<Unit>,
+                           c: CPointer<Unit>, len: Int64, scale: Float64, line_spec: CString): CPointer<Unit>
 
 foreign func c_vectors_normalize(ptr: CPointer<Unit>, b: Bool): CPointer<Unit>
 foreign func c_vectors_line_width(ptr: CPointer<Unit>, width: Float32): CPointer<Unit>
 
-foreign func c_feather(u: CPointer<Float64>, v: CPointer<Float64>, len: Int64): CPointer<Unit>
+foreign func c_feather(u: CPointer<Unit>, v: CPointer<Unit>, len: Int64): CPointer<Unit>
 
 public class Vectors {
     var ptr: CPointer<Unit> = CPointer<Unit>()
@@ -308,7 +309,7 @@ public func testQuiver3D2() {
 }
 
 public func testFeather1() {
-    let theta = linspace(-PI64/2.0, PI64*2.0, num:17)
+    let theta = linspace(-Float64.PI/2.0, Float64.PI*2.0, num:17)
     let rho = linspace(2.0, 2.0, num:17)
 
     let u = apply2(rho, theta, {r:Float64, t:Float64 => r * cos(t)})

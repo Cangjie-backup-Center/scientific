@@ -11,21 +11,22 @@ import linear.empty
 import linear.linspace
 import linear.apply2
 
-/* Return pointer to matplot::line. */
+/* Return pointer to matplot::line.
+   Type for x, y and z: Float64 */
 foreign func c_stemplot3(
-    x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, y_len: Int64,
-    z: CPointer<Float64>, z_len: Int64, line_spec: CString): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, y_len: Int64,
+    z: CPointer<Unit>, z_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_stemplot3_z(
-    z: CPointer<Float64>, z_len: Int64, line_spec: CString): CPointer<Unit>
+    z: CPointer<Unit>, z_len: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_stemplot3_zs(
-    z: CPointer<Float64>, row: Int64, col: Int64,
+    z: CPointer<Unit>, row: Int64, col: Int64,
     line_spec: CString): CPointer<Unit>
 foreign func c_axes_stemplot3(
     axes: CPointer<Unit>, 
-    x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, y_len: Int64,
-    z: CPointer<Float64>, z_len: Int64, line_spec: CString): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, y_len: Int64,
+    z: CPointer<Unit>, z_len: Int64, line_spec: CString): CPointer<Unit>
 
 
 public func stem3(x: Vector<Float64>, y: Vector<Float64>, 
@@ -64,7 +65,7 @@ public func stem3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>,
 }
 
 public func testStemPlot3d1() {
-    let x = linspace<Float64>(-PI64 / 2.0, PI64 / 2.0, num: 40)
+    let x = linspace<Float64>(-Float64.PI / 2.0, Float64.PI / 2.0, num: 40)
     let z = x.apply(cos)
 
     stem3(z)
@@ -74,7 +75,7 @@ public func testStemPlot3d1() {
 
 public func testStemPlot3d2() {
     let x = vector<Float64>(40, 1.0)
-    let y = linspace<Float64>(-PI64 / 2.0, PI64 / 2.0, num: 40)
+    let y = linspace<Float64>(-Float64.PI / 2.0, Float64.PI / 2.0, num: 40)
     let z = y.apply(cos)
 
     stem3(x, y, z)
@@ -83,7 +84,7 @@ public func testStemPlot3d2() {
 }
 
 public func testStemPlot3d3() {
-    let x = linspace<Float64>(-PI64 / 2.0, PI64 / 2.0, num: 40)
+    let x = linspace<Float64>(-Float64.PI / 2.0, Float64.PI / 2.0, num: 40)
 
     let Z = empty<Float64>(2, 40)
     Z[0] = x.apply(sin);
@@ -127,7 +128,7 @@ public func testStemPlot3d5() {
 }
 
 public func testStemPlot3d6() {
-    let x = linspace<Float64>(-PI64, PI64, num: 40)
+    let x = linspace<Float64>(-Float64.PI, Float64.PI, num: 40)
     let z = x.apply(cos)
 
     stem3(z, line_spec: "filled")
@@ -136,7 +137,7 @@ public func testStemPlot3d6() {
 }
 
 public func testStemPlot3d7() {
-    let x = linspace<Float64>(-PI64, PI64, num: 40)
+    let x = linspace<Float64>(-Float64.PI, Float64.PI, num: 40)
     let z = x.apply(cos)
 
     stem3(z, line_spec: "--*m")
@@ -145,7 +146,7 @@ public func testStemPlot3d7() {
 }
 
 public func testStemPlot3d8() {
-    let theta = linspace<Float64>(0.0, 2.0 * PI64)
+    let theta = linspace<Float64>(0.0, 2.0 * Float64.PI)
     let x = theta.apply(cos)
     let y = theta.apply(sin)
     let z = theta
@@ -156,7 +157,7 @@ public func testStemPlot3d8() {
 }
 
 public func testStemPlot3d9() {
-    let x = linspace<Float64>(-PI64, PI64, num: 40)
+    let x = linspace<Float64>(-Float64.PI, Float64.PI, num: 40)
     let z = x.apply(cos)
 
     stem3(z).marker("s").marker_color("m").marker_face_color("g")

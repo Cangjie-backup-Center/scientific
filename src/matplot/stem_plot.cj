@@ -10,23 +10,24 @@ import linear.Vector
 import linear.Matrix
 import linear.linspace
 
+/* Type for x and y: Float64 */
 foreign func c_stemplot(
-    x: CPointer<Float64>, x_len: Int64, 
-    y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64, 
+    y: CPointer<Unit>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
 foreign func c_stemplot_ys(
-    y: CPointer<Float64>, row: Int64, col: Int64,
+    y: CPointer<Unit>, row: Int64, col: Int64,
     line_spec: CString): CPointer<CPointer<Unit>>
 
 foreign func c_stemplot_x_ys(
-    x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, row: Int64, col: Int64,
+    x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, row: Int64, col: Int64,
     line_spec: CString): CPointer<CPointer<Unit>>
 
 foreign func c_axes_stemplot(
     axes: CPointer<Unit>,
-    x: CPointer<Float64>, x_len: Int64, 
-    y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64, 
+    y: CPointer<Unit>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
 public func stem(x: Vector<Float64>, y: Vector<Float64>, line_spec!: String = "-o"): Line {
     if (!(x.size() == y.size())) {
@@ -71,7 +72,7 @@ public func stem(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_sp
 }
 
 public func testStemPlot1() {
-    let x = linspace<Float64>(0.0, 2.0 * PI64, num: 50)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.PI, num: 50)
 
     let Y = empty<Float64>(2, 50);
     Y[0] = x.apply(cos);
@@ -83,7 +84,7 @@ public func testStemPlot1() {
 }
 
 public func testStemPlot2() {
-    let x = linspace(0.0, 2.0 * PI64, num: 50)
+    let x = linspace(0.0, 2.0 * Float64.PI, num: 50)
     let y = x.apply(cos)
 
     stem(x, y)
@@ -92,7 +93,7 @@ public func testStemPlot2() {
 }
 
 public func testStemPlot3() {
-    let x = linspace<Float64>(0.0, 2.0 * PI64, num: 50)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.PI, num: 50)
 
     let Y = empty<Float64>(2, 50);
     Y[0] = x.apply(cos);
@@ -104,10 +105,10 @@ public func testStemPlot3() {
 }
 
 public func testStemPlot4() {
-    let x1 = linspace(0.0, 2.0 * PI64, num: 50)
+    let x1 = linspace(0.0, 2.0 * Float64.PI, num: 50)
     let y1 = x1.apply(cos)
 
-    let x2 = linspace(PI64, 3.0 * PI64, num: 50)
+    let x2 = linspace(Float64.PI, 3.0 * Float64.PI, num: 50)
     let y2 = x2.apply(sin) * 0.5
 
     stem(x1, y1);
@@ -128,7 +129,7 @@ public func testStemPlot5() {
 }
 
 public func testStemPlot6() {
-    let x = linspace(0.0, 2.0 * PI64, num: 50)
+    let x = linspace(0.0, 2.0 * Float64.PI, num: 50)
     let y = x.apply({x: Float64 => exp(x) * sin(x)})
 
     stem(x, y, line_spec: ":dr");
@@ -137,7 +138,7 @@ public func testStemPlot6() {
 }
 
 public func testStemPlot7() {
-    let x = linspace(0.0, 2.0 * PI64, num: 25)
+    let x = linspace(0.0, 2.0 * Float64.PI, num: 25)
     let y = x.apply({x: Float64 => cos(2.0 * x)})
 
     stem(x, y).line_style("-.").marker_face_color("red").marker_color("green")
@@ -163,7 +164,7 @@ public func testStemPlot8() {
 }
 
 public func testStemPlot9() {
-    let x = linspace(0.0, 2.0 * PI64, num: 50)
+    let x = linspace(0.0, 2.0 * Float64.PI, num: 50)
     let y = x.apply({x: Float64 => exp(0.3 * x) * sin(3.0 * x)})
 
     stem(x, y)

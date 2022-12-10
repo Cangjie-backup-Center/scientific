@@ -8,24 +8,25 @@ import linear.linspace
 import stats.normal.rand
 import stats.random.Random
 
+/* Type for x, y, sz, color: Float64 */
 foreign func c_scatter(
-    x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, y_len: Int64): CPointer<Unit>
 foreign func c_scatter_with_size(
-    x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, y_len: Int64,
-    sz: CPointer<Float64>, sz_len: Int64): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, y_len: Int64,
+    sz: CPointer<Unit>, sz_len: Int64): CPointer<Unit>
 foreign func c_scatter_with_size_and_color(
-    x: CPointer<Float64>, y: CPointer<Float64>,
-    sz: CPointer<Float64>, color: CPointer<Float64>, len: Int64): CPointer<Unit>
+    x: CPointer<Unit>, y: CPointer<Unit>,
+    sz: CPointer<Unit>, color: CPointer<Unit>, len: Int64): CPointer<Unit>
 foreign func c_scatter_with_Size_and_color(
-    x: CPointer<Float64>, y: CPointer<Float64>, sz: Float64,
-    color: CPointer<Float64>, len: Int64): CPointer<Unit>
+    x: CPointer<Unit>, y: CPointer<Unit>, sz: Float64,
+    color: CPointer<Unit>, len: Int64): CPointer<Unit>
 foreign func c_scatter_with_Size(
-    x: CPointer<Float64>, y: CPointer<Float64>, sz: Float64, len: Int64): CPointer<Unit>
+    x: CPointer<Unit>, y: CPointer<Unit>, sz: Float64, len: Int64): CPointer<Unit>
 foreign func c_axes_scatter(
-    axes: CPointer<Unit>, x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
+    axes: CPointer<Unit>, x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, y_len: Int64): CPointer<Unit>
 
 public func scatter(x: Vector<Float64>, y: Vector<Float64>): Line {
     let size = x.size()
@@ -66,7 +67,7 @@ public func scatter(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>): Lin
 public func testScatterPlot1() {
     print("    - testScatterPlot1\n")
     var r : Random = Random(1)
-    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let x = linspace<Float64>(0.0, 3.0 * Float64.PI, num: 200)
     let y = x.apply(cos) + rand(r, 200)
     scatter(x, y)
     save("./tests/imgs/scatter_plot/scatterPlot_1.svg", "svg")
@@ -76,7 +77,7 @@ public func testScatterPlot1() {
 public func testScatterPlot2() {
     print("    - testScatterPlot2\n")
     var r : Random = Random(1)
-    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let x = linspace<Float64>(0.0, 3.0 * Float64.PI, num: 200)
     let y = x.apply(cos) + rand(r, 200)
     let c = linspace<Float64>(1.0, 10.0, num: 200)
     scatter(x, y, c)
@@ -87,7 +88,7 @@ public func testScatterPlot2() {
 public func testScatterPlot3() {
     print("    - testScatterPlot3\n")
     var r : Random = Random(1)
-    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let x = linspace<Float64>(0.0, 3.0 * Float64.PI, num: 200)
     let y = x.apply(cos) + rand(r, 200)
     let c = linspace<Float64>(1.0, 10.0, num: 200)
     scatter(x, y, 6.0, c)
@@ -98,7 +99,7 @@ public func testScatterPlot3() {
 public func testScatterPlot4() {
     print("    - testScatterPlot4\n")
     var r : Random = Random(1)
-    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let x = linspace<Float64>(0.0, 3.0 * Float64.PI, num: 200)
     let y = x.apply(cos) + rand(r, 200)
     let c = linspace<Float64>(1.0, 10.0, num: 200)
     let line = scatter(x, y, 6.0, c)
@@ -111,7 +112,7 @@ public func testScatterPlot4() {
 public func testScatterPlot5() {
     print("    - testScatterPlot5\n")
     var r : Random = Random(1)
-    let theta = linspace<Float64>(0.0, 2.0 * PI64, num: 150)
+    let theta = linspace<Float64>(0.0, 2.0 * Float64.PI, num: 150)
     let x = theta.apply(sin) + rand(r, 150) * 0.75
     let y = theta.apply(cos) + rand(r, 150) * 0.75
     let line = scatter(x, y, 23.0)
@@ -124,7 +125,7 @@ public func testScatterPlot5() {
 public func testScatterPlot6() {
     print("    - testScatterPlot6\n")
     var r : Random = Random(1)
-    let theta = linspace<Float64>(0.0, 2.0 * PI64, num: 150)
+    let theta = linspace<Float64>(0.0, 2.0 * Float64.PI, num: 150)
     let x = theta.apply(sin) + rand(r, 150) * 0.75
     let y = theta.apply(cos) + rand(r, 150) * 0.75
     let line = scatter(x, y, 6.0)
@@ -138,7 +139,7 @@ public func testScatterPlot6() {
 public func testScatterPlot7() {
     print("    - testScatterPlot7\n")
     var r : Random = Random(1)
-    let x = linspace<Float64>(0.0, 3.0 * PI64, num: 200)
+    let x = linspace<Float64>(0.0, 3.0 * Float64.PI, num: 200)
     let y = x.apply(cos) + rand(r, 200)
 
     tiledlayout(2, 1)

@@ -8,12 +8,12 @@ import linear.Matrix
 
 @c
 struct ImageInfo {
-    let data: CPointer<UInt8>
+    let data: CPointer<Unit>  /* Type: UInt8 */
     let nchannel: Int64
     let row: Int64
     let col: Int64
 
-    public init(data: CPointer<UInt8>, nchannel: Int64, row: Int64, col: Int64) {
+    public init(data: CPointer<Unit>, nchannel: Int64, row: Int64, col: Int64) {
         this.data = data
         this.nchannel = nchannel
         this.row = row
@@ -21,20 +21,22 @@ struct ImageInfo {
     }
 }
 
-/* Loading and displaying images */
+/* Loading and displaying images 
+   Type for C, r, g, b: Float64
+   Type for data: UInt8 */
 foreign func c_imread(filename: CString): ImageInfo
-foreign func c_imshow(data: CPointer<UInt8>, nchannel: Int64, row: Int64, col: Int64): Unit
-foreign func c_imshow_gray(data: CPointer<UInt8>, row: Int64, col: Int64): Unit
+foreign func c_imshow(data: CPointer<Unit>, nchannel: Int64, row: Int64, col: Int64): Unit
+foreign func c_imshow_gray(data: CPointer<Unit>, row: Int64, col: Int64): Unit
 foreign func c_imshow_file(filename: CString): Unit
-foreign func c_imvignette(data: CPointer<UInt8>, nchannel: Int64, row: Int64, col: Int64): ImageInfo
-foreign func c_imresize(data: CPointer<UInt8>, nchannel: Int64, row: Int64, col: Int64, scale: Float64, interpolation: CString): ImageInfo
-foreign func c_image(C: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
-foreign func c_image_3(r: CPointer<Float64>, g: CPointer<Float64>, b: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
-foreign func c_image_v(C: CPointer<Float64>, row: Int64, col: Int64, scaled_colorbar: Bool): CPointer<Unit>
-foreign func c_image_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_imvignette(data: CPointer<Unit>, nchannel: Int64, row: Int64, col: Int64): ImageInfo
+foreign func c_imresize(data: CPointer<Unit>, nchannel: Int64, row: Int64, col: Int64, scale: Float64, interpolation: CString): ImageInfo
+foreign func c_image(C: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_image_3(r: CPointer<Unit>, g: CPointer<Unit>, b: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_image_v(C: CPointer<Unit>, row: Int64, col: Int64, scaled_colorbar: Bool): CPointer<Unit>
+foreign func c_image_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
 foreign func c_matrix_alpha(ptr: CPointer<Unit>, alpha: Float64): CPointer<Unit>
-foreign func c_imagesc(C: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
-foreign func c_imagesc_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_imagesc(C: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_imagesc_range(x_min: Float64, x_max: Float64, y_min: Float64, y_max: Float64, C: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
 
 public enum ImageInterpolation {
     | Raw
@@ -81,7 +83,7 @@ public func imread(filename: String): Tensor<UInt8> {
 
 public func imshow(img: Tensor<UInt8>): Unit {
     let shape = img.shape()
-    if (shape.size() != 3) {
+    if (shape.size != 3) {
         throw IllegalArgumentException("imshow: tensor argument must have 3 dimensions")
     }
     unsafe { c_imshow(img.ptr, shape[0], shape[1], shape[2]) }
@@ -97,7 +99,7 @@ public func imshow(filename: String): Unit {
 
 public func imvignette(img: Tensor<UInt8>): Tensor<UInt8> {
     let shape = img.shape()
-    if (shape.size() != 3) {
+    if (shape.size != 3) {
         throw IllegalArgumentException("imvignette: tensor argument must have 3 dimensions")
     }
     let info: ImageInfo = unsafe { c_imvignette(img.ptr, shape[0], shape[1], shape[2]) }
@@ -108,7 +110,7 @@ public func imvignette(img: Tensor<UInt8>): Tensor<UInt8> {
 public func imresize(img: Tensor<UInt8>, scale: Float64,
                      interpolation!:ImageInterpolation = ImageInterpolation.Bicubic): Tensor<UInt8> {
     let shape = img.shape()
-    if (shape.size() != 3) {
+    if (shape.size != 3) {
         throw IllegalArgumentException("imresize: tensor argument must have 3 dimensions")
     }
     let info: ImageInfo = unsafe { c_imresize(img.ptr, shape[0], shape[1], shape[2], scale,

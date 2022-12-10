@@ -2,10 +2,6 @@
 
 package linear
 
-import numbers.readComplex64
-import numbers.writeComplex64
-import numbers.readComplex32
-import numbers.writeComplex32
 
 /* Compute the product of two matrices alpha * A * B and add the result
    to beta * C. Either of A or B may be taken transpose.
@@ -18,12 +14,12 @@ foreign func cblas_dgemm(
     n: Int64,               // number of columns of B (or transpose(B))
     k: Int64,               // number of columns of A (or transpose(A))
     alpha: Float64,         // scalar factor alpha
-    a: CPointer<Float64>,   // matrix A
+    a: CPointer<Unit>,      // matrix A (Float64)
     lda: Int64,             // leading dimension of A
-    b: CPointer<Float64>,   // matrix B
+    b: CPointer<Unit>,      // matrix B (Float64)
     ldb: Int64,             // leading dimension of B
     beta: Float64,          // scalar factor beta
-    c: CPointer<Float64>,   // matrix C
+    c: CPointer<Unit>,      // matrix C (Float64)
     ldc: Int64              // leading dimension of C
 ): Unit
 
@@ -36,12 +32,12 @@ foreign func cblas_sgemm(
     n: Int64,               // number of columns of B (or transpose(B))
     k: Int64,               // number of columns of A (or transpose(A))
     alpha: Float32,         // scalar factor alpha
-    a: CPointer<Float32>,   // matrix A
+    a: CPointer<Unit>,      // matrix A (Float32)
     lda: Int64,             // leading dimension of A
-    b: CPointer<Float32>,   // matrix B
+    b: CPointer<Unit>,      // matrix B (Float32)
     ldb: Int64,             // leading dimension of B
     beta: Float32,          // scalar factor beta
-    c: CPointer<Float32>,   // matrix C
+    c: CPointer<Unit>,      // matrix C (Float32)
     ldc: Int64              // leading dimension of C
 ): Unit
 
@@ -54,12 +50,12 @@ foreign func cblas_zgemm(
     n: Int64,               // number of columns of B (or transpose(B))
     k: Int64,               // number of columns of A (or transpose(A))
     alpha: CPointer<Unit>,  // scalar factor alpha
-    a: CPointer<Unit>,      // matrix A
+    a: CPointer<Unit>,      // matrix A (Complex64)
     lda: Int64,             // leading dimension of A
-    b: CPointer<Unit>,      // matrix B
+    b: CPointer<Unit>,      // matrix B (Complex64)
     ldb: Int64,             // leading dimension of B
     beta: CPointer<Unit>,   // scalar factor beta
-    c: CPointer<Unit>,      // matrix C
+    c: CPointer<Unit>,      // matrix C (Complex64)
     ldc: Int64              // leading dimension of C
 ): Unit
 
@@ -72,12 +68,12 @@ foreign func cblas_cgemm(
     n: Int64,               // number of columns of B (or transpose(B))
     k: Int64,               // number of columns of A (or transpose(A))
     alpha: CPointer<Unit>,  // scalar factor alpha
-    a: CPointer<Unit>,      // matrix A
+    a: CPointer<Unit>,      // matrix A (Complex32)
     lda: Int64,             // leading dimension of A
-    b: CPointer<Unit>,      // matrix B
+    b: CPointer<Unit>,      // matrix B (Complex32)
     ldb: Int64,             // leading dimension of B
     beta: CPointer<Unit>,   // scalar factor beta
-    c: CPointer<Unit>,      // matrix C
+    c: CPointer<Unit>,      // matrix C (Complex32)
     ldc: Int64              // leading dimension of C
 ): Unit
 
@@ -138,8 +134,8 @@ public func cj_zgemm(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex
     let k = a.getCols()
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    writeComplex64(alpha, Complex64(1.0, 0.0))
-    writeComplex64(beta, Complex64(0.0, 0.0))
+    Complex64.write(alpha, Complex64(1.0, 0.0))
+    Complex64.write(beta, Complex64(0.0, 0.0))
     let lda = m
     let ldb = k
     let ldc = m
@@ -164,8 +160,8 @@ public func cj_cgemm(a: Matrix<Complex32>, b: Matrix<Complex32>): Matrix<Complex
     let k = a.getCols()
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
-    writeComplex32(alpha, Complex32(1.0, 0.0))
-    writeComplex32(beta, Complex32(0.0, 0.0))
+    Complex32.write(alpha, Complex32(1.0, 0.0))
+    Complex32.write(beta, Complex32(0.0, 0.0))
     let lda = m
     let ldb = k
     let ldc = m

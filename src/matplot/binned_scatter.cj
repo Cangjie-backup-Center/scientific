@@ -7,14 +7,15 @@ import linear.Vector
 import linear.linspace
 import stats.random.*
 
+/* Type for x and y: Float64 */
 foreign func c_binscatter(
-    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
+    x: CPointer<Unit>, x_len: Int64, y: CPointer<Unit>, y_len: Int64): CPointer<Unit>
 foreign func c_binscatter_algo_style(
-    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, 
+    x: CPointer<Unit>, x_len: Int64, y: CPointer<Unit>, y_len: Int64, 
     binning_algorithm: CString, bin_scatter_style: CString, 
     normalization: CString): CPointer<Unit>
 foreign func c_binscatter_bins_style(
-    x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, 
+    x: CPointer<Unit>, x_len: Int64, y: CPointer<Unit>, y_len: Int64, 
     nbins_x: Int64, nbins_y: Int64,
     bin_scatter_style: CString, normalization: CString): CPointer<Unit>
 

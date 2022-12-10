@@ -16,7 +16,7 @@ public func recipinvgaussLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, sca
         throw IllegalArgumentException("recipinvgaussLogPDF: input value out of bound.")
     }
 
-    let res = -0.5 * (log(2.0) + log(PI64) + log(y)) - 0.5 * (1.0 - k * y) * (1.0 - k * y) / (k * k * y)
+    let res = -0.5 * (log(2.0) + log(Float64.PI) + log(y)) - 0.5 * (1.0 - k * y) * (1.0 - k * y) / (k * k * y)
     return res - log(scale)
 }
 

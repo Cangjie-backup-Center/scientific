@@ -15,7 +15,7 @@ import numbers.log
 public func moyalLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale   
 
-    let res = - 0.5 * (y + exp(-y)) - 0.5 * log(2.0 * PI64)
+    let res = - 0.5 * (y + exp(-y)) - 0.5 * log(2.0 * Float64.PI)
     return res - log(scale)
 }
 

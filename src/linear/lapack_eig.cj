@@ -8,13 +8,13 @@ foreign func LAPACKE_dgeev(
     jobvl: UInt8,              // whether to compute left eigenvectors
     jobvr: UInt8,              // whether to compute right eigenvectors
     n: IntNative,              // size of A
-    a: CPointer<Float64>,      // matrix A (over-written)
+    a: CPointer<Unit>,         // matrix A (over-written, Float64)
     lda: IntNative,            // leading dimension of A
-    wr: CPointer<Float64>,     // real part of eigenvalues
-    wi: CPointer<Float64>,     // imaginary part of eigenvalues
-    vl: CPointer<Float64>,     // left eigenvectors
+    wr: CPointer<Unit>,        // real part of eigenvalues, Float64
+    wi: CPointer<Unit>,        // imaginary part of eigenvalues, Float64
+    vl: CPointer<Unit>,        // left eigenvectors, Float64
     ldvl: IntNative,           // leading dimension of vl
-    vr: CPointer<Float64>,     // right eigenvectors
+    vr: CPointer<Unit>,        // right eigenvectors, Float64
     ldvr: IntNative            // leading dimension of vr
 ): Int64
 
@@ -24,13 +24,13 @@ foreign func LAPACKE_sgeev(
     jobvl: UInt8,              // whether to compute left eigenvectors
     jobvr: UInt8,              // whether to compute right eigenvectors
     n: IntNative,              // size of A
-    a: CPointer<Float32>,      // matrix A (over-written)
+    a: CPointer<Unit>,         // matrix A (over-written, Float32)
     lda: IntNative,            // leading dimension of A
-    wr: CPointer<Float32>,     // real part of eigenvalues
-    wi: CPointer<Float32>,     // imaginary part of eigenvalues
-    vl: CPointer<Float32>,     // left eigenvectors
+    wr: CPointer<Unit>,        // real part of eigenvalues, Float32
+    wi: CPointer<Unit>,        // imaginary part of eigenvalues, Float32
+    vl: CPointer<Unit>,        // left eigenvectors, Float32
     ldvl: IntNative,           // leading dimension of vl
-    vr: CPointer<Float32>,     // right eigenvectors
+    vr: CPointer<Unit>,        // right eigenvectors, Float32
     ldvr: IntNative            // leading dimension of vr
 ): Int64
 
@@ -40,12 +40,12 @@ foreign func LAPACKE_zgeev(
     jobvl: UInt8,              // whether to compute left eigenvectors
     jobvr: UInt8,              // whether to compute right eigenvectors
     n: IntNative,              // size of A
-    a: CPointer<Unit>,         // matrix A (over-written)
+    a: CPointer<Unit>,         // matrix A (over-written, Complex64)
     lda: IntNative,            // leading dimension of A
-    w: CPointer<Unit>,         // eigenvalues
-    vl: CPointer<Unit>,        // left eigenvectors
+    w: CPointer<Unit>,         // eigenvalues, Complex64
+    vl: CPointer<Unit>,        // left eigenvectors, Complex64
     ldvl: IntNative,           // leading dimension of vl
-    vr: CPointer<Unit>,        // right eigenvectors
+    vr: CPointer<Unit>,        // right eigenvectors, Complex64
     ldvr: IntNative            // leading dimension of vr
 ): Int64
 
@@ -55,35 +55,36 @@ foreign func LAPACKE_cgeev(
     jobvl: UInt8,              // whether to compute left eigenvectors
     jobvr: UInt8,              // whether to compute right eigenvectors
     n: IntNative,              // size of A
-    a: CPointer<Unit>,         // matrix A (over-written)
+    a: CPointer<Unit>,         // matrix A (over-written, Complex32)
     lda: IntNative,            // leading dimension of A
-    w: CPointer<Unit>,         // eigenvalues
-    vl: CPointer<Unit>,        // left eigenvectors
+    w: CPointer<Unit>,         // eigenvalues, Complex32
+    vl: CPointer<Unit>,        // left eigenvectors, Complex32
     ldvl: IntNative,           // leading dimension of vl
-    vr: CPointer<Unit>,        // right eigenvectors
+    vr: CPointer<Unit>,        // right eigenvectors, Complex32
     ldvr: IntNative            // leading dimension of vr
 ): Int64
 
 
-/* DSYEVR computes the eigenvalues and, optionally, the left and/or right eigenvectors for SY matrices */
+/* DSYEVR computes the eigenvalues and, optionally, the left and/or
+   right eigenvectors for SY matrices */
 foreign func LAPACKE_dsyevr(
     matrix_layout: IntNative,  
     jobz: UInt8,            
     range: UInt8,
     uplo: UInt8,              
     n: IntNative,              
-    a: CPointer<Float64>,      
+    a: CPointer<Unit>,    // Float64     
     lda: IntNative,           
     vl: Float64,
     vu: Float64,     
     il: IntNative,
     iu: IntNative,
     abstol: Float64,
-    m: CPointer<Int64>,
-    w: CPointer<Float64>,
-    z: CPointer<Float64>,
+    m: CPointer<Unit>,    // Int64
+    w: CPointer<Unit>,    // Float64
+    z: CPointer<Unit>,    // Float64
     ldz: IntNative,
-    isuppz: CPointer<Int64>                
+    isuppz: CPointer<Unit>  // Int64                
 ): Int64
 
 
@@ -93,15 +94,15 @@ foreign func LAPACKE_dsbevd(
     uplo: UInt8,              
     n: IntNative,
     kd: IntNative,              
-    ab: CPointer<Float64>,      
+    ab: CPointer<Unit>,  // Float64      
     ldab: IntNative,
-    w: CPointer<Float64>,
-    z: CPointer<Float64>,
+    w: CPointer<Unit>,   // Float64
+    z: CPointer<Unit>,   // Float64
     ldz: IntNative        
 ): Int64
 
 /* DSBEVX computes selected eigenvalues and, optionally, eigenvectors
- of a real symmetric band matrix A. */
+   of a real symmetric band matrix A. */
 foreign func LAPACKE_dsbevx(
     matrix_layout: IntNative,  
     jobz: UInt8,            
@@ -109,20 +110,20 @@ foreign func LAPACKE_dsbevx(
     uplo: UInt8,              
     n: IntNative,
     kd: IntNative,              
-    ab: CPointer<Float64>,      
+    ab: CPointer<Unit>,   // Float64      
     ldab: IntNative,
-    q: CPointer<Float64>,      
+    q: CPointer<Unit>,    // Float64
     ldq: IntNative,            
     vl: Float64,
     vu: Float64,     
     il: IntNative,
     iu: IntNative,
     abstol: Float64,
-    m: CPointer<Int64>,
-    w: CPointer<Float64>,
-    z: CPointer<Float64>,
+    m: CPointer<Unit>,    // Int64
+    w: CPointer<Unit>,    // Float64
+    z: CPointer<Unit>,    // Float64
     ldz: IntNative,
-    ifail: CPointer<Int64>
+    ifail: CPointer<Unit> // Int64
 ): Int64
 
 
@@ -133,19 +134,19 @@ foreign func LAPACKE_dstemr(
     jobz: UInt8,            
     range: UInt8,        
     n: IntNative,  
-    d: CPointer<Float64>,
-    e: CPointer<Float64>,
+    d: CPointer<Unit>,      // Float64
+    e: CPointer<Unit>,      // Float64
     vl: Float64,
     vu: Float64,     
     il: IntNative,
     iu: IntNative,
-    m: CPointer<Int64>,
-    w: CPointer<Float64>,
-    z: CPointer<Float64>,
+    m: CPointer<Unit>,      // Int64
+    w: CPointer<Unit>,      // Float64
+    z: CPointer<Unit>,      // Float64
     ldz: IntNative,
     nzc: IntNative,
-    isuppz: CPointer<Int64>,
-    tryrac: CPointer<Int64>
+    isuppz: CPointer<Unit>, // Int64
+    tryrac: CPointer<Unit>  // Int64
 ): Int64
 
 func testDstemr() {

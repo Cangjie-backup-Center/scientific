@@ -21,7 +21,7 @@ public func tLogPDF(x: Float64, df: Int64, loc!: Float64 = 0.0, scale!: Float64 
     
     let d = Float64(df)
 
-    return gammaLog((d + 1.0) * 0.5) - gammaLog(d * 0.5) - 0.5 * (log(PI64) + log(d)) - 0.5 * (d + 1.0) * log(1.0 + y * y / d) - log(scale)
+    return gammaLog((d + 1.0) * 0.5) - gammaLog(d * 0.5) - 0.5 * (log(Float64.PI) + log(d)) - 0.5 * (d + 1.0) * log(1.0 + y * y / d) - log(scale)
 }
 
 
@@ -55,7 +55,7 @@ public func tCDF(x: Float64, df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1
  */
 public func tMean(df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     if (df < 2 || scale == 0.0) {
-        return Inf64    // return infinite
+        return Float64.Inf    // return infinite
     }
 
     return loc
@@ -66,7 +66,7 @@ public func tMean(df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float6
  */
 public func tVar(df: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     if (df <= 2 || scale == 0.0) {
-        return Inf64    // return infinite
+        return Float64.Inf    // return infinite
     }
 
     let d = Float64(df)

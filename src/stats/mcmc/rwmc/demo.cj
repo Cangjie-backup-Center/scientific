@@ -82,7 +82,7 @@ func prior_dens(params: Vector<Float64>, data: Matrix<Float64>, module: McmcModu
 
     let pre: Array<McmcDist> = module.pre
     var res: Float64 = 0.0
-    let num = pre.size()
+    let num = pre.size
     if(num != params.size()) {
         throw IllegalArgumentException("prior_dens: pre_dist size incompatible with params size")
     }
@@ -178,7 +178,7 @@ class McmcSample {
             var alpha:Float64 = r.nextFloat64()
             var comp_val = min(0.0, new_llv - current_llv)
             
-            if(alpha < pow(E64, comp_val)) { 
+            if(alpha < pow(Float64.E, comp_val)) { 
                 //参数更新
                 current_draw = new_draw
                 current_llv = new_llv

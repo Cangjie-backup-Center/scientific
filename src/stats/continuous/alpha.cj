@@ -23,7 +23,7 @@ public func alphaLogPDF(x: Float64, a: Float64, loc!: Float64 = 0.0, scale!: Flo
 
     let t1 = normalCDF(a)
 
-    return - 2.0 * log(y) - log(t1) - 0.5 * log(2.0 * PI64) - 0.5 * (a - 1.0 / y) * (a - 1.0 / y) - log(scale)
+    return - 2.0 * log(y) - log(t1) - 0.5 * log(2.0 * Float64.PI) - 0.5 * (a - 1.0 / y) * (a - 1.0 / y) - log(scale)
 }
 
 

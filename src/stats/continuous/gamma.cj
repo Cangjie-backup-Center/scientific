@@ -25,7 +25,7 @@ public func gammaLog(x: Float64): Float64 {
  */
 public func multiGammaLog(rval: Float64, dim: Int64): Float64 {
     let d = Float64(dim)
-    let res1 = d * (d - 1.0) / 4.0 * log(PI64) 
+    let res1 = d * (d - 1.0) / 4.0 * log(Float64.PI) 
     var res2 = 0.0
     for (i in 0..dim) {
         res2 += gammaLog(rval - Float64(i) / 2.0)

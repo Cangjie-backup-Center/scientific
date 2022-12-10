@@ -7,16 +7,18 @@ import linear.Vector
 import linear.max
 import linear.Matrix
 
-foreign func c_graph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
-foreign func c_digraph(edges: CPointer<Int64>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
+/* Type for weights, x_data, y_data, z_data, line_widths: Float64
+   Type for edges: Int64 */
+foreign func c_graph(edges: CPointer<Unit>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_digraph(edges: CPointer<Unit>, row: Int64, col: Int64, line_spec: CString): CPointer<Unit>
 foreign func c_show_labels(netw: CPointer<Unit>, b: Bool): Unit
-foreign func c_edge_labels(netw: CPointer<Unit>, weights: CPointer<Float64>, len: Int64): Unit
+foreign func c_edge_labels(netw: CPointer<Unit>, weights: CPointer<Unit>, len: Int64): Unit
 foreign func c_edge_labels_str(netw: CPointer<Unit>, edge_labels: CPointer<CString>, len: Int64): Unit
 foreign func c_node_labels(netw: CPointer<Unit>, node_labels: CPointer<CString>, len: Int64): Unit
-foreign func c_x_data(netw: CPointer<Unit>, x_data: CPointer<Float64>, len: Int64): Unit
-foreign func c_y_data(netw: CPointer<Unit>, y_data: CPointer<Float64>, len: Int64): Unit
-foreign func c_z_data(netw: CPointer<Unit>, z_data: CPointer<Float64>, len: Int64): Unit
-foreign func c_line_widths(netw: CPointer<Unit>, line_widths: CPointer<Float64>, len: Int64): Unit
+foreign func c_x_data(netw: CPointer<Unit>, x_data: CPointer<Unit>, len: Int64): Unit
+foreign func c_y_data(netw: CPointer<Unit>, y_data: CPointer<Unit>, len: Int64): Unit
+foreign func c_z_data(netw: CPointer<Unit>, z_data: CPointer<Unit>, len: Int64): Unit
+foreign func c_line_widths(netw: CPointer<Unit>, line_widths: CPointer<Unit>, len: Int64): Unit
 
 public func graph(edges: Matrix<Int64>, line_spec!: String = "-o") {
     if (edges.getCols() != 2) {
@@ -62,7 +64,7 @@ public class Network {
     }
 
     public func edge_labels(edge_labels: Array<String>): Unit {
-        let size = edge_labels.size()
+        let size = edge_labels.size
         var a = unsafe { malloc(UIntNative(8 * size)) }
         var labels_ptr = CPointer<CString>(a)
         for (i in 0..size) {
@@ -72,7 +74,7 @@ public class Network {
     }
 
     public func node_labels(node_labels: Array<String>): Unit {
-        let size = node_labels.size()
+        let size = node_labels.size
         var a = unsafe { malloc(UIntNative(8 * size)) }
         var labels_ptr = CPointer<CString>(a)
         for (i in 0..size) {

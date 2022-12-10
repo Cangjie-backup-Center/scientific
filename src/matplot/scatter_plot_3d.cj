@@ -9,20 +9,21 @@ import linear.reshape
 import linear.concat
 import stats.random.*
 
+/* Type for x, y, z, size, color: Float64 */
 foreign func c_scatter3(
-    x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, y_len: Int64,
-    z: CPointer<Float64>, z_len: Int64,
+    x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, y_len: Int64,
+    z: CPointer<Unit>, z_len: Int64,
     line_spec: CString): CPointer<Unit>
 
 foreign func c_scatter3_with_size(
-    x: CPointer<Float64>, y: CPointer<Float64>,
-    z: CPointer<Float64>, size: CPointer<Float64>,
+    x: CPointer<Unit>, y: CPointer<Unit>,
+    z: CPointer<Unit>, size: CPointer<Unit>,
     len: Int64, line_spec: CString): CPointer<Unit>
 
 foreign func c_scatter3_with_size_color(
-    x: CPointer<Float64>, y: CPointer<Float64>, z: CPointer<Float64>,
-    size: CPointer<Float64>, color: CPointer<Float64>, len: Int64, line_spec: CString): CPointer<Unit>
+    x: CPointer<Unit>, y: CPointer<Unit>, z: CPointer<Unit>,
+    size: CPointer<Unit>, color: CPointer<Unit>, len: Int64, line_spec: CString): CPointer<Unit>
 
 
 public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>,
@@ -49,8 +50,8 @@ public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>,
 // The function below generates three concentric spheres
 func generate_data(): (Vector<Float64>, Vector<Float64>, Vector<Float64>) {
     let r = linspace(-16.0, 16.0, num:17)
-    let theta = r.apply({x => x / 16.0 * PI64})
-    let phi = r.apply({x => x / 16.0 * PI64 / 2.0})
+    let theta = r.apply({x => x / 16.0 * Float64.PI})
+    let phi = r.apply({x => x / 16.0 * Float64.PI / 2.0})
     let sinphi = phi.apply({x => sin(x)})
     let cosphi = phi.apply({x => cos(x)})
     cosphi[0] = 0.0
@@ -113,7 +114,7 @@ func testScatter3Plot3(): Unit {
 public func testScatter3Plot4() {
     print("    - testScatter3Plot4\n")
     let r: Random = Random(1)
-    let z = linspace(0.0, 4.0 * PI64, num: 250)
+    let z = linspace(0.0, 4.0 * Float64.PI, num: 250)
     let x = z.apply(cos) * 2.0 + rand(r, 250)
     let y = z.apply(sin) * 2.0 + rand(r, 250)
     scatter3(x, y, z, line_spec: "filled")
@@ -125,7 +126,7 @@ public func testScatter3Plot4() {
 public func testScatter3Plot5() {
     print("    - testScatter3Plot5\n")
     let r: Random = Random(1)
-    let z = linspace(0.0, 4.0 * PI64, num: 250)
+    let z = linspace(0.0, 4.0 * Float64.PI, num: 250)
     let x = z.apply(cos) * 2.0 + rand(r, 250)
     let y = z.apply(sin) * 2.0 + rand(r, 250)
     scatter3(x, y, z, line_spec: "*")

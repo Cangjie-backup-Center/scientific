@@ -13,7 +13,7 @@ import stats.normal.normalPPF
 public func gilbratLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    return -log(y) - 0.5 * log(2.0 * PI64) - 0.5 * log(y) * log(y) - log(scale)
+    return -log(y) - 0.5 * log(2.0 * Float64.PI) - 0.5 * log(y) * log(y) - log(scale)
 }
 
 /*
@@ -60,14 +60,14 @@ public func gilbratPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
  * Mean
  */
 public func gilbratMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return sqrt(E64) * scale + loc
+    return sqrt(Float64.E) * scale + loc
 }
 
 /*
  * Var
  */
 public func gilbratVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return E64 * (E64 - 1.0) * scale * scale
+    return Float64.E * (Float64.E - 1.0) * scale * scale
 }
 
 /*

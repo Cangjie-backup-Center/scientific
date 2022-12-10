@@ -1,14 +1,12 @@
 package utils
 
 public class AssertionException <: Exception {
-    var message: String
-
     public init() {
-        this.message = ""
+
     }
 
     public init(message: String) {
-        this.message = message
+
     }
 }
 

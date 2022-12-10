@@ -6,9 +6,10 @@ import numbers.Number
 import linear.Vector
 import linear.Matrix
 
-foreign func c_boxplot(x: CPointer<Float64>, x_len: Int64): CPointer<Unit>
-foreign func c_boxplot_2d(x: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
-foreign func c_boxplot_str(x: CPointer<Float64>, groups: CPointer<CString>, len: Int64): CPointer<Unit>
+/* Type for x: Float64 */
+foreign func c_boxplot(x: CPointer<Unit>, x_len: Int64): CPointer<Unit>
+foreign func c_boxplot_2d(x: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_boxplot_str(x: CPointer<Unit>, groups: CPointer<CString>, len: Int64): CPointer<Unit>
 foreign func c_box_style(box: CPointer<Unit>, style: CString): CPointer<Unit>
 
 public class BoxChart {
@@ -52,17 +53,16 @@ public func boxplot(x: Matrix<Float64>) {
 }
 
 public func boxplot(x: Vector<Float64>, groups: Array<String>) {
-    let size = x.size();
-    if (size != groups.size()) {
+    if (x.size() != groups.size) {
         throw IllegalArgumentException("boxplot: size of data and groups does not match")
     }
 
-    var a = unsafe { malloc(UIntNative(8 * size)) }
+    var a = unsafe { malloc(UIntNative(8 * x.size())) }
     var group_ptr = CPointer<CString>(a)
-    for (i in 0..size) {
+    for (i in 0..x.size()) {
         unsafe { group_ptr.write(i, CString(groups[i])) }
     }
-    let handle = unsafe { c_boxplot_str(x.ptr, group_ptr, size ) }
+    let handle = unsafe { c_boxplot_str(x.ptr, group_ptr, x.size() ) }
     return BoxChart(handle)
 }
 

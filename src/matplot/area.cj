@@ -8,7 +8,7 @@ import linear.matrix
 import linear.linspace
 
 foreign func c_area(
-    y: CPointer<Float64>, row: Int64, col: Int64, base: Float64, stacked: Bool): CPointer<CPointer<Unit>>
+    y: CPointer<Unit>, row: Int64, col: Int64, base: Float64, stacked: Bool): CPointer<CPointer<Unit>>
 foreign func c_face_color(
     area: CPointer<Unit>, r: Float32, g: Float32, b: Float32, a: Float32): CPointer<Unit>
 

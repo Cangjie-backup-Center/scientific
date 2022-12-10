@@ -7,7 +7,8 @@ import linear.Vector
 import linear.linspace
 import linear.apply2
 
-foreign func c_polarhistogram(theta: CPointer<Float64>, theta_len: Int64, nbins: Int64):CPointer<Unit>
+/* Type for theta: Float64 */
+foreign func c_polarhistogram(theta: CPointer<Unit>, theta_len: Int64, nbins: Int64):CPointer<Unit>
 
 public func polarhistogram(theta: Vector<Float64>, nbins: Int64) {
     let size = theta.size()

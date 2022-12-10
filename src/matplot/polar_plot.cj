@@ -6,14 +6,15 @@ import numbers.Number
 import linear.Vector
 import linear.linspace
 
+/* Type for theta, rho, x, y: Float64 */
 foreign func c_polarplot(
-    theta: CPointer<Float64>, theta_len: Int64,
-    rho: CPointer<Float64>, rho_len: Int64, line_spec: CString): CPointer<Unit>
+    theta: CPointer<Unit>, theta_len: Int64,
+    rho: CPointer<Unit>, rho_len: Int64, line_spec: CString): CPointer<Unit>
 
-foreign func c_polarplot_rho(rho: CPointer<Float64>, rho_len: Int64, line_spec: CString): CPointer<Unit>
+foreign func c_polarplot_rho(rho: CPointer<Unit>, rho_len: Int64, line_spec: CString): CPointer<Unit>
 
-foreign func c_compass(x: CPointer<Float64>, x_len: Int64,
-    y: CPointer<Float64>, y_len: Int64, line_spec: CString): Unit
+foreign func c_compass(x: CPointer<Unit>, x_len: Int64,
+    y: CPointer<Unit>, y_len: Int64, line_spec: CString): Unit
 
 foreign func c_ezpolar(f: CString): Unit
 
@@ -36,14 +37,14 @@ public func ezpolar(function: String) {
 }
 
 public func ezpolar(f: (Float64)->Float64) {
-    let theta = linspace(0.0, 2.0 * PI64, num: 628)
+    let theta = linspace(0.0, 2.0 * Float64.PI, num: 628)
     let rho = theta.apply(f)
 
     polarplot(theta, rho)
 }
 
 public func testPolarPlot1() {
-    let theta = linspace(0.0, 2.0 * PI64, num: 628)
+    let theta = linspace(0.0, 2.0 * Float64.PI, num: 628)
     let rho = theta.apply({t:Float64 => sin(2.0 * t) * cos(2.0 * t)})
 
     polarplot(theta, rho)
@@ -54,7 +55,7 @@ public func testPolarPlot1() {
 public func testPolarPlot2() {
     let theta_degree = linspace(0.0, 360.0, num: 50)
     let rho = theta_degree.apply({t => 0.0005 * t})
-    let theta_rad = theta_degree.apply({t => t * PI64 / 180.0})
+    let theta_rad = theta_degree.apply({t => t * Float64.PI / 180.0})
 
     polarplot(theta_rad, rho)
     save("./tests/imgs/polar/polarPlot_2.svg", "svg")
@@ -62,7 +63,7 @@ public func testPolarPlot2() {
 }
 
 public func testPolarPlot3() {
-    let theta = linspace(0.0, 6.0 * PI64)
+    let theta = linspace(0.0, 6.0 * Float64.PI)
     let rho1 = theta.apply({t => t / 10.0})
     let rho2 = theta.apply({t => t / 12.0})
 
@@ -81,7 +82,7 @@ public func testPolarPlot4() {
 }
 
 public func testPolarPlot5() {
-    let theta = linspace(0.0, 2.0 * PI64)
+    let theta = linspace(0.0, 2.0 * Float64.PI)
     let rho = theta.apply(sin)
     polarplot(theta, rho)
     gca().r_axis().limits(-1.0, 1.0)
@@ -90,7 +91,7 @@ public func testPolarPlot5() {
 }
 
 public func testPolarPlot6() {
-    let theta = linspace(0.0, 2.0 * PI64, num:25)
+    let theta = linspace(0.0, 2.0 * Float64.PI, num:25)
     let rho = theta.apply({t => t * 2.0})
     polarplot(theta, rho, line_spec:"r-o")
     save("./tests/imgs/polar/polarPlot_6.svg", "svg")

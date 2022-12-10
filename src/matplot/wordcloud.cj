@@ -22,7 +22,7 @@ struct Tokens{
 }
 
 public func wordcloud(text: String, black_list: Array<String>) {
-    let size = black_list.size()
+    let size = black_list.size
     var a = unsafe { malloc(UIntNative(8 * size)) }
     var b_list_ptr = CPointer<CString>(a)
     for (i in 0..size) {
@@ -61,20 +61,20 @@ public func tokenize(text: String): Array<String> {
 
 public func testWordCloud1() {
     let path = "./tests/imgs/wordcloud/shakespeare_sonnets.txt"
-    var fs: FileStream = FileStream(path)
-    fs.openFile()
-    var text = fs.readAllText()
+    var fs: File = File.openInReadOnly(path)
+    var reader: StringReader = StringReader(fs)
+    var text = reader.readToEnd()
     fs.close()
     var low_text = text.toAsciiLower()
 
     let black_path = "./tests/imgs/wordcloud/en_blacklist.txt"
-    var bfs: FileStream = FileStream(black_path)
-    bfs.openFile()
-    var bl_text = bfs.readAllText()
+    var bfs: File = File.openInReadOnly(black_path)
+    var bReader: StringReader = StringReader(bfs)
+    var bl_text = bReader.readToEnd()
     bfs.close()
     let bl_tokens = tokenize(bl_text)
 
-    wordcloud(low_text,bl_tokens)
+    wordcloud(low_text, bl_tokens)
     save("./tests/imgs/wordcloud/wordcloud_1.svg", "svg")
     clear()
 }

@@ -9,12 +9,14 @@ import linear.linspace
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-/* Return pointer to matplot::line. */
-foreign func c_plot(x: CPointer<Float64>, x_len: Int64, y: CPointer<Float64>, y_len: Int64, line_spec: CString): CPointer<Unit>
+/* Return pointer to matplot::line.
+   Type for x and y: Float64 */
+foreign func c_plot(x: CPointer<Unit>, x_len: Int64, y: CPointer<Unit>, y_len: Int64, line_spec: CString): CPointer<Unit>
 
 
-/* Return pointer to matplot::line. */
-foreign func c_marker_indices(line: CPointer<Unit>, indices: CPointer<Int64>, indices_len: Int64): CPointer<Unit>
+/* Return pointer to matplot::line.
+   Type for indices: Int64 */
+foreign func c_marker_indices(line: CPointer<Unit>, indices: CPointer<Unit>, indices_len: Int64): CPointer<Unit>
 /* Return pointer to matplot::line. */
 foreign func c_color_str(line: CPointer<Unit>, c: CString): CPointer<Unit>
 foreign func c_color_rgb(line: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
@@ -218,12 +220,12 @@ public func plot<T>(axes: AxesType, y: Vector<T>, line_spec!:String = ""): Line 
 
 public func testPlot1() {
     print("    - testPlot1\n")
-    let x = linspace<Float64>(0.0, 2.0 * PI64)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
     let y = x.apply(sin)
     plot(x, y, line_spec:"-o")
     hold(true)
     plot(x, y.apply({y => -y}), line_spec:"--xr")
-    plot(x, x.apply({x => x / PI64 - 1.0}), line_spec:"-:gs")
+    plot(x, x.apply({x => x / Float64.PI - 1.0}), line_spec:"-:gs")
     plot(vector([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
     save("./tests/imgs/line_plot/plot_1.svg", "svg")
     clear()
@@ -248,7 +250,7 @@ public func testPlot2() {
 
 public func testPlot3() {
     print("    - testPlot3\n")
-    let x = linspace<Float64>(0.0, 2.0 * PI64)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
     let y1 = x.apply(sin)
     let y2 = x.apply({x => sin(x - 0.25)})
     let y3 = x.apply({x => sin(x - 0.5)})
@@ -262,7 +264,7 @@ public func testPlot3() {
 
 public func testPlot4() {
     print("    - testPlot4\n")
-    let x = linspace<Float64>(0.0, 2.0 * PI64)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
     let y1 = x.apply(sin)
     let y2 = x.apply({x => sin(x - 0.25)})
     let y3 = x.apply({x => sin(x - 0.5)})
@@ -287,7 +289,7 @@ public func testPlot5() {
 
 public func testPlot6() {
     print("    - testPlot6\n")
-    let x = linspace<Float64>(-PI64, PI64, num:20)
+    let x = linspace<Float64>(-Float64.PI, Float64.PI, num:20)
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
     var line = plot(x, y, line_spec:"--gs").line_width(2.0)
         .marker_size(10.0).marker_color("b")
@@ -344,7 +346,7 @@ public func testPlot9() {
 
 public func testPlot10() {
     print("    - testPlot10\n")
-    let x = linspace<Float64>(-2.0 * PI64, 3.0)
+    let x = linspace<Float64>(-2.0 * Float64.PI, 3.0)
     let y1 = x.apply(sin)
     let y2 = x.apply(cos)
 
@@ -362,7 +364,7 @@ public func testPlot11() {
     let r: Float64 = 2.0
     let xc: Float64 = 4.0
     let yc: Float64 = 3.0
-    let theta = linspace<Float64>(0.0, 2.0 * PI64)
+    let theta = linspace<Float64>(0.0, 2.0 * Float64.PI)
     let x = theta.apply({theta => r * cos(theta) + xc})
     let y = theta.apply({theta => r * sin(theta) + yc})
     plot(x, y)

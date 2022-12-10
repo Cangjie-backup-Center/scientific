@@ -21,7 +21,7 @@ public func invgaussLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
     }
 
     let temp = -(y - k) * (y - k) / (2.0 * y * k * k)
-    return  temp - 0.5 * (log(2.0 * PI64) + 3.0 * log(y)) - log(scale)
+    return  temp - 0.5 * (log(2.0 * Float64.PI) + 3.0 * log(y)) - log(scale)
 }
 
 /*

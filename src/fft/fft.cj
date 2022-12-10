@@ -13,18 +13,18 @@ import linear.approxEqualC
 import linear.Matrix
 import linear.matrix
 
-/* Complex FFT */
+/* Complex FFT (data has type Float64) */
 foreign func make_cfft_plan(length: UIntNative): CPointer<Unit>
 foreign func destroy_cfft_plan(plan: CPointer<Unit>): Unit
-foreign func cfft_backward(plan: CPointer<Unit>, data: CPointer<Float64>, fct: Float64): Int64
-foreign func cfft_forward(plan: CPointer<Unit>, data: CPointer<Float64>, fct: Float64): Int64
+foreign func cfft_backward(plan: CPointer<Unit>, data: CPointer<Unit>, fct: Float64): Int64
+foreign func cfft_forward(plan: CPointer<Unit>, data: CPointer<Unit>, fct: Float64): Int64
 foreign func cfft_length(plan: CPointer<Unit>): UIntNative
 
-/* Real FFT */
+/* Real FFT (data has type Float64) */
 foreign func make_rfft_plan(length: UIntNative): CPointer<Unit>
 foreign func destroy_rfft_plan(plan: CPointer<Unit>): Unit
-foreign func rfft_backward(plan: CPointer<Unit>, data: CPointer<Float64>, fct: Float64): Int64
-foreign func rfft_forward(plan: CPointer<Unit>, data: CPointer<Float64>, fct: Float64): Int64
+foreign func rfft_backward(plan: CPointer<Unit>, data: CPointer<Unit>, fct: Float64): Int64
+foreign func rfft_forward(plan: CPointer<Unit>, data: CPointer<Unit>, fct: Float64): Int64
 foreign func rfft_length(plan: CPointer<Unit>): UIntNative
 
 

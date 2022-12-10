@@ -6,14 +6,15 @@ import numbers.Number
 import linear.Vector
 import linear.zeros
 
-foreign func c_pie_ex(x: CPointer<Float64>, explode: CPointer<Float64>, len: Int64): Unit
+/* Type for x and explode: Float64 */
+foreign func c_pie_ex(x: CPointer<Unit>, explode: CPointer<Unit>, len: Int64): Unit
 
-foreign func c_pie_ex_label(x: CPointer<Float64>, explode: CPointer<Float64>, labels: CPointer<CString>,
+foreign func c_pie_ex_label(x: CPointer<Unit>, explode: CPointer<Unit>, labels: CPointer<CString>,
                             len: Int64): Unit
 
 public func pie(x: Vector<Float64>, explode: Vector<Float64>, labels: Array<String>) {
     let size = x.size()
-    if (size != labels.size()) {
+    if (size != labels.size) {
         throw IllegalArgumentException("pie: size of data and labels does not match")
     }
         

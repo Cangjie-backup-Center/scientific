@@ -9,7 +9,7 @@ foreign func LAPACKE_dlange(
     norm: UInt8,               // type of norm, one of 'F', 'I', 'l', 'M'
     m: IntNative,              // number of rows in A
     n: IntNative,              // number of columns in A
-    a: CPointer<Float64>,      // matrix A
+    a: CPointer<Unit>,         // matrix A (Float64)
     lda: IntNative             // leading dimension of A
 ): Float64
 

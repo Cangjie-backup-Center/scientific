@@ -94,7 +94,7 @@ public func fLogCDF(x: Float64, dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, sca
  */
 public func fMean(dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     if (dfd <= 2 || scale == 0.0) {
-        return Inf64    //return infinite
+        return Float64.Inf    //return infinite
     }
 
     let df2 = Float64(dfd)
@@ -108,7 +108,7 @@ public func fMean(dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 =
  */
 public func fVar(dfn: Int64, dfd: Int64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     if (dfd <= 4) {
-        return Inf64    //return infinite
+        return Float64.Inf    //return infinite
     }
 
     let df1 = Float64(dfn)

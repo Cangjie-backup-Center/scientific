@@ -8,7 +8,7 @@ import linear.sum
 foreign func fdtrc(a: Int64, b: Int64, c: Float64): Float64
 
 public func f_oneway(data: Array<Vector<Float64>>): (Float64, Float64) {
-    let r = data.size()
+    let r = data.size
     var n = 0
     for (i in 0..r) {
         n += data[i].shape()[0]

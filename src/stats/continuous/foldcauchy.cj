@@ -42,8 +42,8 @@ public func foldcauchyPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
         throw IllegalArgumentException("foldcauchyPDF: shape parameter out of bound.")
     }
 
-    let t1 = 1.0 / (PI64 * (1.0 + (y - k) * (y - k)))
-    let t2 = 1.0 / (PI64 * (1.0 + (y + k) * (y + k)))
+    let t1 = 1.0 / (Float64.PI * (1.0 + (y - k) * (y - k)))
+    let t2 = 1.0 / (Float64.PI * (1.0 + (y + k) * (y + k)))
     return (t1 + t2) / scale
 }
 
@@ -76,7 +76,7 @@ public func foldcauchyCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
         throw IllegalArgumentException("foldcauchyCDF: shape parameter out of bound.")
     }
 
-    return 1.0 / PI64 * (atan(y - k) + atan(y + k))
+    return 1.0 / Float64.PI * (atan(y - k) + atan(y + k))
 }
 
 @Test

@@ -10,22 +10,23 @@ import linear.concat
 import stats.normal.randn
 import stats.normal.rand
 
-foreign func c_bar_y(y: CPointer<Float64>, y_len: Int64): CPointer<Unit>
-foreign func c_bar_x_y(x: CPointer<Float64>, y: CPointer<Float64>, len: Int64): CPointer<Unit>
-foreign func c_bar_y_num(y: CPointer<Float64>, y_len: Int64, numbers: Float64): CPointer<Unit>
-foreign func c_bar_ys(y: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
-foreign func c_bar_x_ys(x: CPointer<Float64>, len: Int64, y: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
-foreign func c_axes_bar_ys(axes: CPointer<Unit>, y: CPointer<Float64>, row: Int64, col: Int64): CPointer<Unit>
-foreign func c_barstacked_ys(y: CPointer<Float64>, row: Int64, col: Int64): Unit
-foreign func c_axes_barstacked_ys(axes: CPointer<Unit>, y: CPointer<Float64>, row: Int64, col: Int64): Unit
-foreign func c_barstacked_x_ys(x: CPointer<Float64>, len: Int64, y: CPointer<Float64>, row: Int64, col: Int64): Unit
+/* Type for x, y, label_x, label_y: Float64 */
+foreign func c_bar_y(y: CPointer<Unit>, y_len: Int64): CPointer<Unit>
+foreign func c_bar_x_y(x: CPointer<Unit>, y: CPointer<Unit>, len: Int64): CPointer<Unit>
+foreign func c_bar_y_num(y: CPointer<Unit>, y_len: Int64, numbers: Float64): CPointer<Unit>
+foreign func c_bar_ys(y: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_bar_x_ys(x: CPointer<Unit>, len: Int64, y: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_axes_bar_ys(axes: CPointer<Unit>, y: CPointer<Unit>, row: Int64, col: Int64): CPointer<Unit>
+foreign func c_barstacked_ys(y: CPointer<Unit>, row: Int64, col: Int64): Unit
+foreign func c_axes_barstacked_ys(axes: CPointer<Unit>, y: CPointer<Unit>, row: Int64, col: Int64): Unit
+foreign func c_barstacked_x_ys(x: CPointer<Unit>, len: Int64, y: CPointer<Unit>, row: Int64, col: Int64): Unit
 foreign func c_bar_face_color(bars_handle: CPointer<Unit>, color: CString): CPointer<Unit>
 foreign func c_bar_face_color_rgb(bars_handle: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_bar_edge_color_rgb(bars_handle: CPointer<Unit>, r: Float32, g: Float32, b: Float32): CPointer<Unit>
 foreign func c_bar_line_width(bars_handle: CPointer<Unit>, width: Float32): CPointer<Unit>
 foreign func c_x_end_point(bars_handle: CPointer<Unit>, cluster_index: Int64, index: Int64): Float64
 foreign func c_text(
-    label_x: CPointer<Float64>, label_y: CPointer<Float64>, labels: CPointer<CString>, len: Int64): Unit
+    label_x: CPointer<Unit>, label_y: CPointer<Unit>, labels: CPointer<CString>, len: Int64): Unit
 foreign func c_bar_face_colors(
     bars_handle: CPointer<Unit>, index: Int64,
     r: Float32, g: Float32, b: Float32, a: Float32): Unit
@@ -35,7 +36,7 @@ public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>,
     let vec_label_x = vector<Float64>(Array<Float64>(label_x))
     let vec_label_y = vector<Float64>(Array<Float64>(label_y))
 
-    let size = label_x.size()
+    let size = label_x.size
     var a = unsafe { malloc(UIntNative(8 * size)) }
     var ptr = CPointer<CString>(a)
     for (i in 0..size) {
@@ -47,14 +48,12 @@ public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>,
 
 public func text(label_x: Vector<Float64>, label_y: Vector<Float64>,
                  labels: ArrayList<String>): Unit {
-    let size = label_x.size()
-    var a = unsafe { malloc(UIntNative(8 * size)) }
-    var ptr = CPointer<CString>(a)
-    for (i in 0..size) {
+    var ptr = unsafe { CPointer<CString>(malloc(UIntNative(8 * label_x.size()))) }
+    for (i in 0..label_x.size()) {
         unsafe { ptr.write(i, CString(labels[i])) }
     }
 
-    unsafe { c_text(label_x.ptr, label_y.ptr, ptr, size) }
+    unsafe { c_text(label_x.ptr, label_y.ptr, ptr, label_x.size()) }
 }
 
 public func text(label_x: Float64, label_y: Float64, label: String): Unit {

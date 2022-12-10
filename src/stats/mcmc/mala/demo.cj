@@ -5,7 +5,7 @@ import linear.*
 import matplot.*
 import stats.mcmc.*
 
-
+/*
 class McmcModule {
 
     var pre: Array<McmcDist>
@@ -129,7 +129,7 @@ func post_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: M
 func multinorm(x: Vector<Float64>, mu: Vector<Float64>, step_size: Float64, sigma: Matrix<Float64>): Float64 {
     let n = x.size()
 
-    var const_term = - 0.5 * Float64(n) * log(2.0 * PI64)
+    var const_term = - 0.5 * Float64(n) * log(2.0 * Float64.PI)
 
     var temp = x - mu
     var res = const_term - 0.5 * (log(pow(step_size, 2.0*Float64(n))) +
@@ -198,8 +198,7 @@ func log_target_dens(params: Vector<Float64>, data: Matrix<Float64>, module: Mcm
         return post_dens_grad_3(params[0], params[1], params[2], data, module)
     }
 
-    return NaN64
-
+    return Float64.NaN
 }
 
 func printTensor(s: String, v: Vector<Float64>) {
@@ -265,7 +264,7 @@ class McmcSample {
             var comp_val = min(0.0, new_val - current_val + prop_adjustment(current_draw, new_draw, step_size, pre_matrix, data, module))
 
             // print("comp_val ${comp_val}\n")
-            if(alpha < pow(E64, comp_val)) { 
+            if(alpha < pow(Float64.E, comp_val)) { 
                 //参数更新
                 current_draw = new_draw
                 current_val = new_val
@@ -392,3 +391,4 @@ public func testMalaLinear() {
     plotTrace(draws_out, "mala/linear")
 
 }
+*/

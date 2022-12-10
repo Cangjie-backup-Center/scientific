@@ -5,10 +5,10 @@ foreign func LAPACKE_dgesv(
     matrix_layout: IntNative,  // row or column major
     n: IntNative,              // size of A
     nrhs: IntNative,           // number of right-hand sides
-    a: CPointer<Float64>,      // matrix A
+    a: CPointer<Unit>,         // matrix A (Float64)
     lda: IntNative,            // leading dimension of A
-    ipiv: CPointer<Int64>,     // pivot indices (output)
-    b: CPointer<Float64>,      // right side B
+    ipiv: CPointer<Unit>,      // pivot indices (output, Int64)
+    b: CPointer<Unit>,         // right side B (Float64)
     ldb: IntNative             // leading dimension of B
 ): Int64
 
@@ -17,10 +17,10 @@ foreign func LAPACKE_zgesv(
     matrix_layout: IntNative,  // row or column major
     n: IntNative,              // size of A
     nrhs: IntNative,           // number of right-hand sides
-    a: CPointer<Unit>,         // matrix A
+    a: CPointer<Unit>,         // matrix A (Complex64)
     lda: IntNative,            // leading dimension of A
-    ipiv: CPointer<Int64>,     // pivot indices (output)
-    b: CPointer<Unit>,         // right side B
+    ipiv: CPointer<Unit>,      // pivot indices (output, Int64)
+    b: CPointer<Unit>,         // right side B (Complex64)
     ldb: IntNative             // leading dimension of B
 ): Int64
 
@@ -70,9 +70,9 @@ foreign func LAPACKE_dtrtrs(
     diag: UInt8,               // whether diagonal is unit
     n: IntNative,              // size of A
     nrhs: IntNative,           // number of right-hand sides
-    a: CPointer<Float64>,      // matrix A
+    a: CPointer<Unit>,         // matrix A (Float64)
     lda: IntNative,            // leading dimension of A
-    b: CPointer<Float64>,      // matrix B
+    b: CPointer<Unit>,         // matrix B (Float64)
     ldb: IntNative             // leading dimension of B
 ): Int64
 
@@ -117,10 +117,10 @@ foreign func LAPACKE_dgbsv(
     kl: IntNative,             // number of subdiagonals
     ku: IntNative,             // number of superdiagonals
     nrhs: IntNative,           // number of right-hand sides
-    ab: CPointer<Float64>,     // matrix A (band storage)
+    ab: CPointer<Unit>,        // matrix A (band storage, Float64)
     ldab: IntNative,           // leading dimension of A (band storage)
-    ipiv: CPointer<Int64>,     // pivot indices (output)
-    b: CPointer<Float64>,      // right-side B (overwritten)
+    ipiv: CPointer<Unit>,      // pivot indices (output, Int64)
+    b: CPointer<Unit>,         // right-side B (overwritten, Float64)
     ldb: IntNative             // leading dimension of B
 ): Int64
 
@@ -154,9 +154,9 @@ foreign func LAPACKE_dpbsv(
     n: IntNative,              // size of A
     kd: IntNative,             // number of subdiagonals
     nrhs: IntNative,           // number of right-hand sides
-    ab: CPointer<Float64>,     // matrix A (band storage)
+    ab: CPointer<Unit>,        // matrix A (band storage, Float64)
     ldab: IntNative,           // leading dimension of A (band storage)
-    b: CPointer<Float64>,      // right-side B (overwritten)
+    b: CPointer<Unit>,         // right-side B (overwritten, Float64)
     ldb: IntNative             // leading dimension of B
 ): Int64
 

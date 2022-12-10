@@ -6,14 +6,14 @@ import stats.utils.*
  * Probability density function for cauchy distribution
  */
 public func cauchyPDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
-    return beta / (PI64 * (pow(beta, Float64(2)) + pow(x - alpha, Float64(2))))
+    return beta / (Float64.PI * (pow(beta, Float64(2)) + pow(x - alpha, Float64(2))))
 }
 
 /*
  * Cumulative density function for cauchy distribution
  */
 public func cauchyCDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
-    return 0.5 + 1.0 / PI64 * atan(x - alpha / beta)
+    return 0.5 + 1.0 / Float64.PI * atan(x - alpha / beta)
 }
 
 /*
@@ -21,7 +21,7 @@ public func cauchyCDF(x: Float64, alpha: Float64, beta: Float64): Float64 {
  */
 public func cauchySample(m: Random, alpha: Float64, beta: Float64): Float64 {
     var u: Float64 = m.nextFloat64()
-    var x = (alpha - beta) / tan(PI64 * u)
+    var x = (alpha - beta) / tan(Float64.PI * u)
     return x
 }
 
