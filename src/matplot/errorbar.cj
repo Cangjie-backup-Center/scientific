@@ -139,7 +139,7 @@ public func testErrorBar5() {
     let err = vector<Float64>([4.0, 3.0, 5.0, 3.0, 5.0, 3.0, 6.0, 4.0, 3.0, 3.0])
     errorbar(x, y, err, errorbar_type:ErrorBarType.Both)
     axis(0.0, 100.0, 0.0, 110.0)
-    axis(Equal)
+    axis(AxisStyle.Equal)
     save("./tests/imgs/errorbar/errorbar_5.svg", "svg")
     clear()
 }
@@ -150,7 +150,7 @@ public func testErrorBar6() {
     let err = vector<Float64>([4.0, 3.0, 5.0, 3.0, 5.0, 3.0, 6.0, 4.0, 3.0, 3.0])
     errorbar(x, y, err, errorbar_type:ErrorBarType.Both, line_spec:"o")
     axis(0.0, 100.0, 0.0, 100.0)
-    axis(Equal)
+    axis(AxisStyle.Equal)
     save("./tests/imgs/errorbar/errorbar_6.svg", "svg")
     clear()
 }

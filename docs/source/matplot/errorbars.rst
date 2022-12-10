@@ -84,7 +84,7 @@ we set axis to Equal in order to align horizontal and vertical lengths.
     let err = vector([4.0, 3.0, 5.0, 3.0, 5.0, 3.0, 6.0, 4.0, 3.0, 3.0])
     errorbar(x, y, err, errorbar_type:ErrorBarType.Both)
     axis(0.0, 100.0, 0.0, 110.0)
-    axis(Equal)
+    axis(AxisStyle.Equal)
 
 Result:
 
@@ -102,7 +102,7 @@ custom line style (circle).
     let err = vector([4.0, 3.0, 5.0, 3.0, 5.0, 3.0, 6.0, 4.0, 3.0, 3.0])
     errorbar(x, y, err, errorbar_type:ErrorBarType.Both, line_spec:"o")
     axis(0.0, 100.0, 0.0, 100.0)
-    axis(Equal)
+    axis(AxisStyle.Equal)
 
 Result:
 

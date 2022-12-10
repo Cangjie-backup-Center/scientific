@@ -210,7 +210,7 @@ Result:
     let x = theta.apply({theta => r * cos(theta) + xc})
     let y = theta.apply({theta => r * sin(theta) + yc})
     plot(x, y)
-    axis(Equal)
+    axis(AxisStyle.Equal)
 
 Result:
 

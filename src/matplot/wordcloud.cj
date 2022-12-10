@@ -4,6 +4,7 @@ from std import io.*
 from std import ffi.c.*
 from std import math.*
 from std import collection.*
+from std import fs.*
 
 import numbers.Number
 import linear.Vector
@@ -61,14 +62,14 @@ public func tokenize(text: String): Array<String> {
 
 public func testWordCloud1() {
     let path = "./tests/imgs/wordcloud/shakespeare_sonnets.txt"
-    var fs: File = File.openInReadOnly(path)
+    var fs: File = File.openRead(path)
     var reader: StringReader = StringReader(fs)
     var text = reader.readToEnd()
     fs.close()
     var low_text = text.toAsciiLower()
 
     let black_path = "./tests/imgs/wordcloud/en_blacklist.txt"
-    var bfs: File = File.openInReadOnly(black_path)
+    var bfs: File = File.openRead(black_path)
     var bReader: StringReader = StringReader(bfs)
     var bl_text = bReader.readToEnd()
     bfs.close()

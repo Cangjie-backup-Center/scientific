@@ -21,8 +21,8 @@ main() {
     let test: Option<String> = argOpt.getArg("--test")
     match (test) {
         case Some(v) =>
-            let size = parseInt64(argOpt.getArg("--size").getOrThrow()).getOrThrow()
-            let seed = parseInt64(argOpt.getArg("--seed").getOrThrow()).getOrThrow()
+            let size = Int64.tryParse(argOpt.getArg("--size").getOrThrow()).getOrThrow()
+            let seed = Int64.tryParse(argOpt.getArg("--seed").getOrThrow()).getOrThrow()
             var time: Float64 = 0.0
             if (test == "mult") {
                 time = multPerformance(size, seed)

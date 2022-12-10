@@ -82,7 +82,7 @@ public func testPlot3d4() {
     let yt = t.apply({x: Float64 => sin(sqrt(32.0) * x)})
     let zt = t.apply({x: Float64 => (3.0 + cos(sqrt(32.0) * x)) * sin(x)})
     plot3(xt, yt, zt)
-    axis(Equal)
+    axis(AxisStyle.Equal)
     xlabel("x(t)")
     ylabel("y(t)")
     zlabel("z(t)")

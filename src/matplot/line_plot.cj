@@ -368,7 +368,7 @@ public func testPlot11() {
     let x = theta.apply({theta => r * cos(theta) + xc})
     let y = theta.apply({theta => r * sin(theta) + yc})
     plot(x, y)
-    axis(Equal)
+    axis(AxisStyle.Equal)
     save("./tests/imgs/line_plot/plot_11.svg", "svg")
     clear()
 }
