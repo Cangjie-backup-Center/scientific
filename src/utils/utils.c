@@ -3,7 +3,7 @@
 
 void c_writeComplex64(double* ptr, double real, double imag) {
     *(ptr) = real;
-    *(ptr + 1) = imag;
+    *((double*)(((void *)ptr) + 8)) = imag;
 }
 
 double c_getComplex64Real(double* ptr) {
@@ -11,12 +11,12 @@ double c_getComplex64Real(double* ptr) {
 }
 
 double c_getComplex64Imag(double* ptr) {
-    return *(ptr + 1);
+    return *((double*)(((void *)ptr) + 8));
 }
 
-void c_writeComplex32(float* ptr, float real, double imag) {
+void c_writeComplex32(float* ptr, float real, float imag) {
     *(ptr) = real;
-    *(ptr + 1) = imag;
+    *((float*)(((void *)ptr) + 4)) = imag;
 }
 
 float c_getComplex32Real(float* ptr) {
@@ -24,7 +24,7 @@ float c_getComplex32Real(float* ptr) {
 }
 
 float c_getComplex32Imag(float* ptr) {
-    return *(ptr + 1);
+    return *((float*)(((void *)ptr) + 4));
 }
 
 float c_readFloat32(float* ptr) {
