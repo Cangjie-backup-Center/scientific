@@ -1,10 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.linspace
-import linear.apply2
 
 /* Type for theta: Float64 */
 foreign func c_polarhistogram(theta: CPointer<Unit>, theta_len: Int64, nbins: Int64):CPointer<Unit>

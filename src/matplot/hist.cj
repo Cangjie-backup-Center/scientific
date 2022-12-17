@@ -1,16 +1,5 @@
 package matplot
 
-from std import unittest.*
-from std import unittest.testmacro.*
-
-import numbers.Number
-import numbers.assertApproxEqual
-import linear.Vector
-import linear.empty
-import linear.zeros
-import linear.approxEqual
-import linear.assertApproxEqual
-import linear.sum
 import stats.random.Random
 import stats.normal.normalPDF
 import stats.normal.truncNormalPDF

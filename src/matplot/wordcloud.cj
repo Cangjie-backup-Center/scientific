@@ -1,12 +1,5 @@
 package matplot
 
-from std import io.*
-from std import math.*
-from std import collection.*
-from std import fs.*
-
-import numbers.Number
-import linear.Vector
 
 foreign func c_wordcloud(text: CString, black_list: CPointer<CString>, len: Int64): Unit
 foreign func c_tokenize(text: CString): Tokens

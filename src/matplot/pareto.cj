@@ -1,11 +1,5 @@
 package matplot
 
-from std import io.*
-from std import math.*
-from std import collection.*
-
-import numbers.Number
-import linear.Vector
 
 /* Return pointer to pair<matplot::bars*, matplot::line*>.
    Type for y: Float64 */

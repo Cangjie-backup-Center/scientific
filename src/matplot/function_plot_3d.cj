@@ -1,9 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.linspace
 
 public func fplot3(fx: (Float64)->Float64, fy: (Float64)->Float64, 
                    fz: (Float64)->Float64, line_spec!:String = "") {

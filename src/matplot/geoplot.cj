@@ -1,9 +1,5 @@
 package matplot
 
-from std import math.*
-from std import collection.*
-import numbers.Number
-import linear.Vector
 
 /* Type for latitude, longitude, sizes and colors: Float64 */
 foreign func c_geoplot_empty(): CPointer<Unit>

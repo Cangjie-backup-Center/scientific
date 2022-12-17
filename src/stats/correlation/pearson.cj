@@ -12,7 +12,6 @@ import linear.empty
 import numbers.Float
 import stats.random.Random
 import stats.normal.randn
-import stats.summary.mean
 import stats.continuous.betaCDF
 import numbers.approxEqual
 

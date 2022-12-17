@@ -1,11 +1,5 @@
 package stats.discrete
 
-from std import unittest.*
-from std import unittest.testmacro.*
-
-import stats.utils.*
-import numbers.approxEqual
-
 
 /*
  * Probability density function for geom distribution

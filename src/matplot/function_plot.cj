@@ -1,10 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Matrix
-import linear.linspace
-import linear.meshgrid
 
 /* x, y, z have type Float64 */
 foreign func c_fimplicit(

@@ -1,13 +1,5 @@
 package matplot
 
-from std import math.*
-from std import collection.*
-
-import numbers.Number
-import linear.Vector
-import linear.Matrix
-import linear.empty
-import linear.concat
 
 /* Type for x and color: Float64 */
 foreign func c_parallelplot(x: CPointer<Unit>, x_row: Int64, x_col: Int64): CPointer<Unit>

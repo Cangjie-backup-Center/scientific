@@ -1,13 +1,5 @@
 package matplot
 
-from std import io.*
-from std import math.*
-from std import collection.*
-
-import numbers.Number
-import linear.Vector
-import linear.Matrix
-import linear.linspace
 
 /* Type for x and y: Float64 */
 foreign func c_stemplot(

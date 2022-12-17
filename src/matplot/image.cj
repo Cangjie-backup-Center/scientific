@@ -1,10 +1,6 @@
 package matplot
 
 
-import linear.Tensor
-import linear.tensor
-import linear.Matrix
-
 @c
 struct ImageInfo {
     let data: CPointer<Unit>  /* Type: UInt8 */

@@ -1,8 +1,5 @@
 package matplot
 
-
-import linear.apply2
-import linear.gradient
 import stats.summary.mean
 
 /* Type for X, Y, Z, C: Float64 */

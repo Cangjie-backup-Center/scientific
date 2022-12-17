@@ -6,10 +6,7 @@ from std import math.*
 from std import unittest.*
 from std import unittest.testmacro.*
 
-import linear.Vector
-import linear.vector
-import linear.sum
-import linear.power
+import linear.*
 import numbers.Float
 import numbers.approxEqual
 import stats.summary.mean

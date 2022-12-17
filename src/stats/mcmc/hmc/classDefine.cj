@@ -1,5 +1,7 @@
 package stats.mcmc.hmc
 
+from std import collection.*
+
 import utils.*
 import numbers.*
 import stats.normal.*
@@ -7,8 +9,6 @@ import stats.continuous.*
 import stats.discrete.*
 import linear.Vector
 import stats.random.Random
-from std import collection.*
-from std import math.*
 import stats.mcmc.mylog
 
 

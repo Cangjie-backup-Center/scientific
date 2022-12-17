@@ -1,5 +1,4 @@
 package stats.mcmc.rwmc
-from std import math.*
 
 import linear.*
 import matplot.*

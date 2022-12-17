@@ -1,10 +1,5 @@
 package stats.discrete
 
-from std import unittest.*
-from std import unittest.testmacro.*
-
-import numbers.approxEqual
-import stats.utils.comb
 
 /*
  * Log of Probability density function

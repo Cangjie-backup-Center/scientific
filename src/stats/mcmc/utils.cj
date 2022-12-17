@@ -1,6 +1,5 @@
 package stats.mcmc
 
-from std import math.*
 import linear.*
 import matplot.*
 import stats.normal.*

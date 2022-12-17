@@ -1,11 +1,5 @@
 package stats.discrete
 
-from std import math.*
-from std import unittest.*
-from std import unittest.testmacro.*
-
-import numbers.approxEqual
-import stats.utils.*
 
 /*
  * Probability density function for poisson distribution

@@ -1,13 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.Matrix
-import linear.linspace
-import linear.concat
-import stats.normal.randn
-import stats.normal.rand
 
 /* Type for x, y, label_x, label_y: Float64 */
 foreign func c_bar_y(y: CPointer<Unit>, y_len: Int64): CPointer<Unit>

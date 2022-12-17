@@ -1,10 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Real
-import linear.Vector
-import linear.vector
-import linear.linspace
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 

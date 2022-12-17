@@ -1,6 +1,5 @@
 package matplot
 
-import linear.arange
 
 /* x, y and errors have type Float64 */
 foreign func c_errorbar(

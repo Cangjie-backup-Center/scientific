@@ -1,9 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.Matrix
 
 /* Type for x: Float64 */
 foreign func c_boxplot(x: CPointer<Unit>, x_len: Int64): CPointer<Unit>

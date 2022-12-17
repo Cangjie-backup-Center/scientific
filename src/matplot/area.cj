@@ -1,10 +1,16 @@
 package matplot
 
 from std import math.*
-import numbers.Number
-import linear.Matrix
-import linear.matrix
-import linear.linspace
+from std import collection.*
+from std import io.*
+from std import fs.*
+from std import unittest.*
+from std import unittest.testmacro.*
+
+import numbers.*
+import linear.*
+import stats.normal.randn
+import stats.normal.rand
 
 foreign func c_area(
     y: CPointer<Unit>, row: Int64, col: Int64, base: Float64, stacked: Bool): CPointer<CPointer<Unit>>

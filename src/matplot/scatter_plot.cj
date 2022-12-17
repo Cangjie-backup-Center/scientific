@@ -1,11 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.linspace
-import stats.normal.rand
-import stats.random.Random
 
 /* Type for x, y, sz, color: Float64 */
 foreign func c_scatter(

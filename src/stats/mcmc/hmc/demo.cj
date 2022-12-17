@@ -1,13 +1,11 @@
 package stats.mcmc.hmc
-from std import math.*
+
 from std import time.*
 
 import linear.*
 import matplot.*
-import stats.mcmc.plotTrace
-import utils.AssertionException
-
 import stats.mcmc.*
+
 /*
 import stats.mcmc.plotTrace
 import stats.mcmc.plotAcf

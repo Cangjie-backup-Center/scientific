@@ -1,9 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.linspace
 
 /* Type for x and y: Float64 */
 foreign func c_semilogx(

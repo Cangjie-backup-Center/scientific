@@ -1,14 +1,5 @@
 package matplot
 
-from std import math.*
-from std import collection.*
-
-import numbers.Number
-import linear.Vector
-import linear.Matrix
-import linear.empty
-import linear.linspace
-import linear.apply2
 
 /* Return pointer to matplot::line.
    Type for x, y and z: Float64 */

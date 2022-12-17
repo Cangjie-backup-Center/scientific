@@ -1,5 +1,4 @@
 package stats.mcmc.mala
-from std import math.*
 
 import linear.*
 import matplot.*

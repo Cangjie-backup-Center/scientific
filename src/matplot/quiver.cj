@@ -1,11 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.Matrix
-import linear.linspace
-import linear.apply2
 
 /* Type for x, y, u, v, m, z, w, c: Float64 */
 foreign func c_quiver(x: CPointer<Unit>, y: CPointer<Unit>, 

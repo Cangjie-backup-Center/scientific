@@ -1,12 +1,5 @@
 package matplot
 
-from std import math.*
-from std import collection.*
-
-import numbers.Number
-import linear.Vector
-import linear.empty
-import linear.linspace
 
 /* Type for x and y: Float64 */
 foreign func c_stairs_y(

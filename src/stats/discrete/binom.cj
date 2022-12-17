@@ -1,7 +1,6 @@
 package stats.discrete
 
 import stats.utils.*
-import numbers.approxEqual
 
 /*
  * Probability density function for binom distribution

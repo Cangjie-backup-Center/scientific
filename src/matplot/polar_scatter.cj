@@ -1,9 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.linspace
 
 /* Type for theta, rho, sz, colors: Float64 */
 foreign func c_polarscatter(theta: CPointer<Unit>, theta_len: Int64, rho: CPointer<Unit>, rho_len: Int64, line_spec: CString):CPointer<Unit>

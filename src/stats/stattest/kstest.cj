@@ -1,17 +1,5 @@
 package stats.stattest
 
-import linear.linspace
-import linear.max
-import linear.min
-import linear.sorted
-import linear.concat
-
-from std import math.max
-from std import math.round
-from std import math.sqrt
-from std import math.exp
-
-import stats.normal.normalCDF
 
 foreign func smirnov(a: Int64, b: Float64): Float64
 

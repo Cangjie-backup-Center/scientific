@@ -1,10 +1,5 @@
 package matplot
 
-from std import math.*
-import numbers.Number
-import linear.Vector
-import linear.max
-import linear.Matrix
 
 /* Type for weights, x_data, y_data, z_data, line_widths: Float64
    Type for edges: Int64 */

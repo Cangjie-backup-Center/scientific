@@ -1,11 +1,6 @@
 package stats.discrete
 
-from std import unittest.*
-from std import unittest.testmacro.*
-
-import numbers.approxEqual
 import stats.continuous.betaLog
-import stats.random.*
 import stats.utils.comb
 
 /*

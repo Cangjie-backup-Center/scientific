@@ -1,7 +1,6 @@
 package stats.stattest
 
 import stats.normal.randn
-import stats.summary.mean
 import stats.summary.variance
 
 /* Tests based on Student's t distribution */
