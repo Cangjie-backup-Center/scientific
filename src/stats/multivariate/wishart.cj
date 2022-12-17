@@ -1,9 +1,6 @@
 package stats.multivariate
 
 import stats.continuous.multiGammaLog
-import linear.Matrix
-import linear.Vector
-import linear.empty
 
 /*
  *  Probability density function.

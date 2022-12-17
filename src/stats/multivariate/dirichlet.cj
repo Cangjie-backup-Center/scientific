@@ -4,8 +4,6 @@ from std import unittest.*
 from std import unittest.testmacro.*
 
 import numbers.approxEqual
-import linear.Vector
-import linear.empty
 import stats.continuous.gammaLog
 
 

@@ -1,7 +1,5 @@
 package matplot
 
-from std import ffi.c.*
-
 /* Contour. x, y, z, levels have type Float64. */
 foreign func c_contour(
     x: CPointer<Unit>, y: CPointer<Unit>, z: CPointer<Unit>,

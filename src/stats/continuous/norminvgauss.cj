@@ -1,12 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
-
-import stats.normal.normalPDF
-import stats.normal.normalCDF
-import stats.normal.normalPPF
 
 foreign func k1(a: Float64): Float64
 

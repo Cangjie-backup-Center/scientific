@@ -1,7 +1,5 @@
 package stats.summary
 
-import numbers.Float
-import linear.Vector
 
 public func skew<T>(a: Vector<T>, bias!: Bool = true): T where T <: Float<T> {
     let len = a.size()

@@ -1,7 +1,5 @@
 package linear
 
-import utils.*
-
 public func orthogonalProcrustes(a: Matrix<Float64>, b: Matrix<Float64>): (Matrix<Float64>, Float64) {
     var (u, w, vt) = svd(a.transpose() * b)
     let R = u * vt

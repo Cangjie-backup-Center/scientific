@@ -1,11 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
-
-import stats.normal.normalCDF
-import stats.normal.normalSampleFloat64
 
 foreign func erf(t: Float64): Float64
 

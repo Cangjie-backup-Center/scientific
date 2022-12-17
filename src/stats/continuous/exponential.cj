@@ -1,7 +1,5 @@
 package stats.continuous
 
-from std import math.*
-import stats.utils.*
 
 /*
  * Probability density function for exponential distribution

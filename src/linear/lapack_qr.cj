@@ -1,8 +1,5 @@
 package linear
 
-from std import unittest.*
-from std import unittest.testmacro.*
-
 /* Compute the QR factorization of a matrix A. This functions returns
    information about elementary reflectors making up of Q.
 */

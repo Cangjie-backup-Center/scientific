@@ -1,9 +1,5 @@
 package stats.summary
 
-import numbers.abs
-import numbers.Float
-import linear.empty
-import linear.Vector
 
 func swap<T>(a: Vector<T>, i: Int64, j: Int64): Unit where T <: Float<T> {
     let tmp: T = a[i]

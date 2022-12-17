@@ -1,7 +1,5 @@
 package stats.multivariate
 
-import linear.Vector
-import linear.empty
 
 /*
  *  Probability density function.

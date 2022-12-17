@@ -4,7 +4,6 @@ from std import math.*
 
 import utils.*
 import linear.*
-import numbers.approxEqual
 import stats.random.*
 import stats.normal.randn
 

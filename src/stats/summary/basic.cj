@@ -5,17 +5,8 @@ from std import collection.*
 from std import unittest.*
 from std import unittest.testmacro.*
 
-import numbers.Float
-import numbers.Number
-import numbers.sqrt
-import numbers.power
-import numbers.log
-import numbers.exp
-import numbers.approxEqual
-import linear.empty
-import linear.Vector
-import linear.max
-import linear.min
+import numbers.*
+import linear.*
 import stats.random.Random
 
 public func mean<T>(a: Vector<T>): T where T <: Float<T> {

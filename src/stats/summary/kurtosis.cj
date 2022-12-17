@@ -1,8 +1,5 @@
 package stats.summary
 
-import numbers.Float
-import linear.Vector
-import linear.vector
 
 public func kurtosis<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.size()

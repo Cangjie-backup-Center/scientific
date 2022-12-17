@@ -2,8 +2,12 @@ package stats.continuous
 
 from std import unittest.*
 from std import unittest.testmacro.*
+from std import math.*
 
-import stats.normal.normalCDF
+import numbers.*
+import stats.normal.*
+import stats.utils.*
+import stats.random.Random
 
 
 /*

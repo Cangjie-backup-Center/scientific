@@ -1,8 +1,5 @@
 package numbers
 
-from std import unittest.*
-from std import unittest.testmacro.*
-
 foreign func c_writeComplex64(ptr: CPointer<Unit>, real: Float64, imag: Float64): Unit
 foreign func c_getComplex64Real(ptr: CPointer<Unit>): Float64
 foreign func c_getComplex64Imag(ptr: CPointer<Unit>): Float64

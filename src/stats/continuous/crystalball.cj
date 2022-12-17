@@ -1,10 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
-import stats.normal.normalCDF
-import stats.normal.normalPPF
 
 /*
  * Log of Probability density function

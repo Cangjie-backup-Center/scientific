@@ -1,6 +1,5 @@
 package matplot
 
-from std import ffi.c.*
 from std import math.*
 from std import collection.*
 import numbers.Number

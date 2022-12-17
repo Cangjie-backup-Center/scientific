@@ -1,9 +1,5 @@
 package stats.continuous
 
-from std import time.*
-import stats.random.*
-import stats.utils.*
-
 
 public func uniformPDF(x: Float64, start: Float64, end: Float64) {
     if (end <= start) {

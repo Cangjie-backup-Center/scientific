@@ -1,6 +1,5 @@
 package matplot
 
-from std import ffi.c.*
 
 import linear.apply2
 import linear.gradient

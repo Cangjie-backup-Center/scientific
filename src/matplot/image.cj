@@ -1,6 +1,5 @@
 package matplot
 
-from std import ffi.c.*
 
 import linear.Tensor
 import linear.tensor

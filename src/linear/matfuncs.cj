@@ -1,5 +1,4 @@
 package linear
-from std import math.*
 
 public func expm(a: Matrix<Float64>): Matrix<Float64> {
     if (!a.isSquare()) {

@@ -1,7 +1,5 @@
 package stats.continuous
 
-import stats.utils.*
-from std import math.*
 
 /*
  * Probability density function for erlang distribution

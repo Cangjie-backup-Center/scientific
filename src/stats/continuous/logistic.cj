@@ -1,12 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
-
-import numbers.Float
-import numbers.exp
-import numbers.log
 
 public func expit<T>(x: T): T where T <: Float<T> {
     return T.fromFloat(1.0) / (T.fromFloat(1.0) + exp(T.fromFloat(0.0) - x))

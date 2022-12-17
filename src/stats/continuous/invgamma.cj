@@ -1,8 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
 
 /*
  * Log of Probability density function

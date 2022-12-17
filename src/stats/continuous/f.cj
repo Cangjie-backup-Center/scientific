@@ -1,7 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
 
 foreign func fdtr(a: Int32, b: Int32, t: Float64): Float64
 

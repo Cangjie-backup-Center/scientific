@@ -1,6 +1,5 @@
 package matplot
 
-from std import ffi.c.*
 from std import math.*
 import numbers.Real
 import linear.Vector

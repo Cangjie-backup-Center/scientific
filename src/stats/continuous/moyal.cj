@@ -1,13 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
-
-import numbers.Float
-import numbers.exp
-import numbers.log
-
 
 /*
  * Log of Probability density function

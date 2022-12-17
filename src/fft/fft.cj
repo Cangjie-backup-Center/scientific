@@ -2,12 +2,14 @@ package fft
 
 from std import unittest.*
 from std import unittest.testmacro.*
+from std import math.*
 
 import numbers.Complex64
 import numbers.sqrt
 import linear.empty
 import linear.vector
 import linear.Vector
+import linear.logspace
 import linear.approxEqual
 import linear.approxEqualC
 import linear.Matrix

@@ -1,8 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
 
 public let EULER = 0.577215664901532860606512090082402431042
 

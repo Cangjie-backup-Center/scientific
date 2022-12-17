@@ -1,6 +1,5 @@
 package stats.continuous
 
-import stats.utils.*
 
 /*
  * Probability density function for laplace distribution

@@ -1,12 +1,9 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
 
-import stats.normal.normalCDF
 foreign func psi(t: Float64): Float64
 foreign func zeta(t: Float64, k: Float64): Float64
+
 /*
  * Log of Probability density function
  */

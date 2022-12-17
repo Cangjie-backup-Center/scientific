@@ -1,7 +1,5 @@
 package matplot
 
-from std import ffi.c.*
-
 foreign func c_gcf(): CPointer<Unit>
 foreign func c_figure_draw(figure: CPointer<Unit>): Unit
 foreign func c_get_figure_width(figure: CPointer<Unit>): UInt32

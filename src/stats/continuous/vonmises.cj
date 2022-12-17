@@ -1,8 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
 
 foreign func i0(a: Float64): Float64
 

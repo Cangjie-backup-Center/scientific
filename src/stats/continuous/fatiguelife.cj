@@ -1,10 +1,5 @@
 package stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
-
-import stats.normal.normalCDF
 
 foreign func ndtri(k: Float64): Float64
 
