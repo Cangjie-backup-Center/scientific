@@ -5,7 +5,7 @@ Installation
 ------------
 
 The current version of the library is compiled using Cangjie
-version 0.23.3 (2021-11-23).
+version 0.35.6 (2022-12-07).
 
 Within the ``scientific`` directory, use
 
