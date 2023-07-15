@@ -38,22 +38,30 @@ public class ErrorBar <: Line {
     }
 
     public override func marker_color(c: String): ErrorBar {
-        this.ptr = unsafe { c_marker_color_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_color_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
     public override func marker_face_color(c: String): ErrorBar {
-        this.ptr = unsafe { c_marker_face_color_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_face_color_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
     public override func marker(c: String): ErrorBar {
-        this.ptr = unsafe { c_marker_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
     public override func color(c: String): ErrorBar {
-        this.ptr = unsafe { c_color_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_color_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 }
@@ -75,10 +83,14 @@ public enum ErrorBarType {
 public func errorbar(x: Vector<Float64>, y: Vector<Float64>, error: Vector<Float64>,
                      errorbar_type!:ErrorBarType = Vertical, line_spec!:String = ""): ErrorBar {
     let len = x.size()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    var cstr_errorbar_type = unsafe { LibC.mallocCString(errorbar_type.toString()) }
     let handle = unsafe {
         c_errorbar(x.ptr, y.ptr, error.ptr, len,
-                   CString(errorbar_type.toString()), CString(line_spec))
+                   cstr_errorbar_type, cstr_line_spec)
     }
+    unsafe { LibC.free(cstr_line_spec) }
+    unsafe { LibC.free(cstr_errorbar_type) }
     return ErrorBar(handle)
 }
 
@@ -86,9 +98,11 @@ public func errorbar(x: Vector<Float64>, y: Vector<Float64>,
                      yneg: Vector<Float64>, ypos: Vector<Float64>,
                      xneg: Vector<Float64>, xpos: Vector<Float64>, line_spec!:String = ""): ErrorBar {
     let len = x.size()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
     let handle = unsafe {
-        c_errorbar2(x.ptr, y.ptr, yneg.ptr, ypos.ptr, xneg.ptr, xpos.ptr, len, CString(line_spec))
+        c_errorbar2(x.ptr, y.ptr, yneg.ptr, ypos.ptr, xneg.ptr, xpos.ptr, len, cstr_line_spec)
     }
+    unsafe { LibC.free(cstr_line_spec) }
     return ErrorBar(handle)
 }
 

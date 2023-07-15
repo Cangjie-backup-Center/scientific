@@ -20,11 +20,16 @@ public func binscatter(
     normalization_alg!: Normalization = Count): AxesObject
 {
     let size = x.size()
+    var cstr_binning_algorithm = unsafe { LibC.mallocCString(binning_algorithm.toString()) }
+    var cstr_bin_scatter_style = unsafe { LibC.mallocCString(bin_scatter_style.toString()) }
+    var cstr_normalization = unsafe { LibC.mallocCString(normalization_alg.toString()) }
     let handle = unsafe {
         c_binscatter_algo_style(x.ptr, size, y.ptr, size, 
-            CString(binning_algorithm.toString()), CString(bin_scatter_style.toString()),
-            CString(normalization_alg.toString()))
+            cstr_binning_algorithm, cstr_bin_scatter_style, cstr_normalization)
     }
+    unsafe { LibC.free(cstr_binning_algorithm) }
+    unsafe { LibC.free(cstr_bin_scatter_style) }
+    unsafe { LibC.free(cstr_normalization) }
     return AxesObject(handle)
 }
 
@@ -35,11 +40,14 @@ public func binscatter(
     normalization_alg!: Normalization = Count): AxesObject
 {
     let size = x.size()
+    var cstr_normalization = unsafe { LibC.mallocCString(normalization_alg.toString()) }
+    var cstr_bin_scatter_style = unsafe { LibC.mallocCString(bin_scatter_style.toString()) }
     let handle = unsafe {
         c_binscatter_bins_style(x.ptr, size, y.ptr, size, 
-            nbins_x, nbins_y, CString(bin_scatter_style.toString()),
-            CString(normalization_alg.toString()))
+            nbins_x, nbins_y, cstr_bin_scatter_style, cstr_normalization)
     }
+    unsafe { LibC.free(cstr_normalization) }
+    unsafe { LibC.free(cstr_bin_scatter_style) }
     return AxesObject(handle)
 }
 

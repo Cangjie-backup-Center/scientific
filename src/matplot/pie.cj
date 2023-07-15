@@ -16,7 +16,9 @@ public func pie(x: Vector<Float64>, explode: Vector<Float64>, labels: Array<Stri
     var a = unsafe { malloc(UIntNative(8 * size)) }
     var labels_ptr = CPointer<CString>(a)
     for (i in 0..size) {
-        unsafe { labels_ptr.write(i, CString(labels[i])) }
+        var cstr_label = unsafe { LibC.mallocCString(labels[i]) }
+        unsafe { labels_ptr.write(i, cstr_label) }
+        unsafe { LibC.free(cstr_label) }
     }
 
     unsafe{ c_pie_ex_label(x.ptr, explode.ptr, labels_ptr, size) }

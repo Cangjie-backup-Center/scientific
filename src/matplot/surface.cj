@@ -111,7 +111,9 @@ public class LineSpec {
     }
 
     public func color(c: String): Unit {
-        unsafe { c_line_spec_color(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        unsafe { c_line_spec_color(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
     }
 }
 
@@ -129,7 +131,9 @@ public class Surface {
     }
 
     public func edge_color(str: String): Surface {
-        this.ptr = unsafe { c_edge_color(this.ptr, CString(str)) }
+        var cstr = unsafe { LibC.mallocCString(str) }
+        this.ptr = unsafe { c_edge_color(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 

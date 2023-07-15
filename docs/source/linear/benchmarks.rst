@@ -18,7 +18,7 @@ Cangjie code:
     let A = randn(m, dim, dim, 0.0, 1.0)
     let B = randn(m, dim, dim, 0.0, 1.0)
 
-    let start = Time.now()
+    let start = DateTime.now()
     let X = A * B
     let exectime = Time.since(start)
     total_ms += Float64(exectime.microseconds()) / 1000.0
@@ -85,7 +85,7 @@ Cangjie code:
     let A = randn(m, dim, dim, 0.0, 1.0)
     let B = randn(m, dim, 0.0, 1.0)
 
-    let start = Time.now()
+    let start = DateTime.now()
     let X = solve(A, B)
     let exectime = Time.since(start)
     total_ms += Float64(exectime.microseconds()) / 1000.0

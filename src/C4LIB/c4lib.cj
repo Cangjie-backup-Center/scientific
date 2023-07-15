@@ -3,7 +3,7 @@ package C4LIB
 from std import math.*
 // from std import util.*
 
-@c
+@C
 foreign func atan2(y: Float64, x: Float64): Float64
 
 class FloatComplex {

@@ -91,7 +91,9 @@ public open class Line {
     }
 
     public open func color(c: String): Line {
-        this.ptr = unsafe { c_color_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_color_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
@@ -111,12 +113,16 @@ public open class Line {
     }
 
     public open func line_style(line_style: String): Line {
-        this.ptr = unsafe { c_line_style(this.ptr, CString(line_style)) }
+        var cstr_line_style = unsafe { LibC.mallocCString(line_style) }
+        this.ptr = unsafe { c_line_style(this.ptr, cstr_line_style) }
+        unsafe { LibC.free(cstr_line_style) }
         return this
     }
 
     public open func marker(c: String): Line {
-        this.ptr = unsafe { c_marker_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
     
@@ -130,7 +136,9 @@ public open class Line {
     }
 
     public open func marker_color(c: String): Line {
-        this.ptr = unsafe { c_marker_color_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_color_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
@@ -145,7 +153,9 @@ public open class Line {
     }
 
     public open func marker_face_color(c: String): Line {
-        this.ptr = unsafe { c_marker_face_color_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_face_color_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
@@ -155,7 +165,9 @@ public open class Line {
     }
 
     public func display_name(display_name: String): Unit {
-        unsafe { c_display_name(this.ptr, CString(display_name)) }
+        var cstr_display_name = unsafe { LibC.mallocCString(display_name) }
+        unsafe { c_display_name(this.ptr, cstr_display_name) }
+        unsafe { LibC.free(cstr_display_name) }
     }
 }
 
@@ -164,7 +176,9 @@ public func plot(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = "")
         throw IllegalArgumentException("plot: input are not vectors of the same size.")
     }
     let size = x.size()
-    let handle = unsafe { c_plot(x.ptr, size, y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_plot(x.ptr, size, y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
@@ -190,7 +204,9 @@ public func plot(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_sp
         throw IllegalArgumentException("plot: input are not vectors of the same size.")
     }
     let size = x.size()
-    let handle = unsafe { c_axes_plot(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_axes_plot(axes.ptr, x.ptr, size, y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 

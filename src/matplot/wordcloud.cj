@@ -4,7 +4,7 @@ package matplot
 foreign func c_wordcloud(text: CString, black_list: CPointer<CString>, len: Int64): Unit
 foreign func c_tokenize(text: CString): Tokens
 
-@c
+@C
 struct Tokens{
     var tokens: CPointer<CString>
     var size: Int64
@@ -19,13 +19,19 @@ public func wordcloud(text: String, black_list: Array<String>) {
     var a = unsafe { malloc(UIntNative(8 * size)) }
     var b_list_ptr = CPointer<CString>(a)
     for (i in 0..size) {
-        unsafe { b_list_ptr.write(i, CString(black_list[i])) }
+        var cstr_black = unsafe { LibC.mallocCString(black_list[i]) }
+        unsafe { b_list_ptr.write(i, cstr_black) }
+        unsafe { LibC.free(cstr_black) }
     }
-    unsafe{ c_wordcloud(CString(text), b_list_ptr, size) }
+    var cstr_text = unsafe { LibC.mallocCString(text) }
+    unsafe{ c_wordcloud(cstr_text, b_list_ptr, size) }
+    unsafe { LibC.free(cstr_text) }
 }
 
 public func tokenize(text: String): Array<String> {
-    let tokens: Tokens = unsafe { c_tokenize(CString(text)) }
+    var cstr_text = unsafe { LibC.mallocCString(text) }
+    let tokens: Tokens = unsafe { c_tokenize(cstr_text) }
+    unsafe { LibC.free(cstr_text) }
     let res = ArrayList<String>()
     for (i in 0..tokens.size) {
         res.append(unsafe{(tokens.tokens).read(i)}.toString())
@@ -38,17 +44,21 @@ public func tokenize(text: String): Array<String> {
 //     var a = unsafe { malloc(UIntNative(8 * size)) }
 //     var b_list_ptr = CPointer<CString>(a)
 //     for (i in 0..size) {
-//         unsafe { b_list_ptr.write(i, CString(black_list[i])) }
+//         var cstr_black = unsafe { LibC.mallocCString(black_list[i]) }
+//         unsafe { b_list_ptr.write(i, cstr_black) }
+//         unsafe { LibC.free(cstr_black) }
 //     }
 
-//     let tokens = unsafe{ c_wordcount_tokens(CString(text), b_list_ptr, size) }
+//     var cstr_text = unsafe { LibC.mallocCString(text) }
+//     let tokens = unsafe{ c_wordcount_tokens(cstr_text, b_list_ptr, size) }
 //     let tokens_arrlst = ArrayList<String>()
-//     let nums = unsafe{ c_wordcount_sz(CString(text), b_list_ptr, size) }
+//     let nums = unsafe{ c_wordcount_sz(cstr_text, b_list_ptr, size) }
 //     for (i in 0..nums) {
 //         tokens_arrlst.append(unsafe{tokens.read(i)}.toString())
 //     }
 //     let tokens_arr = tokens_arrlst.toArray()
-//     let count = vector<Int64>(unsafe{ c_wordcount_count(CString(text), b_list_ptr, size) })
+//     let count = vector<Int64>(unsafe{ c_wordcount_count(cstr_text, b_list_ptr, size) })
+//     unsafe { LibC.free(cstr_text) }
 //     return (tokens_arr, count)
 // }
 

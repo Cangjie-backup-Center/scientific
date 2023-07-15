@@ -31,7 +31,9 @@ public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>,
     var a = unsafe { malloc(UIntNative(8 * size)) }
     var ptr = CPointer<CString>(a)
     for (i in 0..size) {
-        unsafe { ptr.write(i, CString(labels[i])) }
+        var cstr_label = unsafe { LibC.mallocCString(labels[i]) }
+        unsafe { ptr.write(i, cstr_label) }
+        unsafe { LibC.free(cstr_label) }
     }
 
     unsafe { c_text(vec_label_x.ptr, vec_label_y.ptr, ptr, size) }
@@ -41,7 +43,9 @@ public func text(label_x: Vector<Float64>, label_y: Vector<Float64>,
                  labels: ArrayList<String>): Unit {
     var ptr = unsafe { CPointer<CString>(malloc(UIntNative(8 * label_x.size()))) }
     for (i in 0..label_x.size()) {
-        unsafe { ptr.write(i, CString(labels[i])) }
+        var cstr_label = unsafe { LibC.mallocCString(labels[i]) }
+        unsafe { ptr.write(i, cstr_label) }
+        unsafe { LibC.free(cstr_label) }
     }
 
     unsafe { c_text(label_x.ptr, label_y.ptr, ptr, label_x.size()) }
@@ -59,7 +63,9 @@ public class Bars {
     }
 
     public func face_color(color: String) {
-        this.ptr = unsafe { c_bar_face_color(this.ptr, CString(color)) }
+        var cstr_color = unsafe { LibC.mallocCString(color) }
+        this.ptr = unsafe { c_bar_face_color(this.ptr, cstr_color) }
+        unsafe { LibC.free(cstr_color) }
         return this
     }
 

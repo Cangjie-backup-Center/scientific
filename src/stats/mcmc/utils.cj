@@ -49,12 +49,12 @@ import stats.random.Random
 //     return res
 // }
 
-@differentiable
+@Differentiable
 public func mylog(x: Float64): Float64 {
     return log(x)
 }
 
-@adjoint [primal: mylog]
+@Adjoint [primal: mylog]
 public func logAdj(x: Float64): (Float64, (Float64) -> Float64) {
     return (
         log(x),
@@ -63,12 +63,12 @@ public func logAdj(x: Float64): (Float64, (Float64) -> Float64) {
 }
 
 //e为底
-@differentiable
+@Differentiable
 public func mypow(x: Float64): Float64 {
     return pow(Float64.E, x)
 }
 
-@adjoint [primal: mypow]
+@Adjoint [primal: mypow]
 public func powAdj(x: Float64): (Float64, (Float64) -> Float64) {
     let temp = pow(Float64.E, x)
     return (

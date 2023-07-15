@@ -1,4 +1,4 @@
-@c
+@C
 public struct Complex64 {
     public var real: Float64
     public var imag: Float64

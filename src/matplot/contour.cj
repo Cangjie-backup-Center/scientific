@@ -59,7 +59,9 @@ public class Contours {
     }
 
     public func line_style(style: String): Contours {
-        this.ptr = unsafe { c_contour_line_style(this.ptr, CString(style)) }
+        var cstr_style = unsafe { LibC.mallocCString(style) }
+        this.ptr = unsafe { c_contour_line_style(this.ptr, cstr_style) }
+        unsafe { LibC.free(cstr_style) }
         return this
     }
 
@@ -69,12 +71,16 @@ public class Contours {
     }
 
     public func font_color(color: String): Contours {
-        this.ptr = unsafe { c_contour_font_color(this.ptr, CString(color)) }
+        var cstr_color = unsafe { LibC.mallocCString(color) }
+        this.ptr = unsafe { c_contour_font_color(this.ptr, cstr_color) }
+        unsafe { LibC.free(cstr_color) }
         return this
     }
 
     public func font_weight(weight: String): Contours {
-        this.ptr = unsafe { c_contour_font_weight(this.ptr, CString(weight)) }
+        var cstr_weight = unsafe { LibC.mallocCString(weight) }
+        this.ptr = unsafe { c_contour_font_weight(this.ptr, cstr_weight) }
+        unsafe { LibC.free(cstr_weight) }
         return this
     }
 
@@ -106,8 +112,10 @@ public func contour(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>,
     }
     let row = x.getRows()
     let col = x.getCols()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
     let handle = unsafe { c_contour(
-        x.ptr, y.ptr, z.ptr, row, col, CString(line_spec)) }
+        x.ptr, y.ptr, z.ptr, row, col, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Contours(handle)
 }
 
@@ -118,8 +126,10 @@ public func contour(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>,
     }
     let row = x.getRows()
     let col = x.getCols()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
     let handle = unsafe { c_contour_nlevels(
-        x.ptr, y.ptr, z.ptr, row, col, n_levels, CString(line_spec)) }
+        x.ptr, y.ptr, z.ptr, row, col, n_levels, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Contours(handle)
 }
 
@@ -131,8 +141,10 @@ public func contour(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>,
     let row = x.getRows()
     let col = x.getCols()
     let n_levels = levels.size()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
     let handle = unsafe { c_contour_levels(
-        x.ptr, y.ptr, z.ptr, row, col, levels.ptr, n_levels, CString(line_spec)) }
+        x.ptr, y.ptr, z.ptr, row, col, levels.ptr, n_levels, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Contours(handle)
 }
 
@@ -143,8 +155,10 @@ public func contourf(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>,
     }
     let row = x.getRows()
     let col = x.getCols()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
     let handle = unsafe { c_contourf(
-        x.ptr, y.ptr, z.ptr, row, col, CString(line_spec)) }
+        x.ptr, y.ptr, z.ptr, row, col, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Contours(handle)
 }
 
@@ -155,8 +169,10 @@ public func contourf(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>,
     }
     let row = x.getRows()
     let col = x.getCols()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
     let handle = unsafe { c_contourf_nlevels(
-        x.ptr, y.ptr, z.ptr, row, col, n_levels, CString(line_spec)) }
+        x.ptr, y.ptr, z.ptr, row, col, n_levels, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Contours(handle)
 }
 
@@ -168,8 +184,10 @@ public func contourf(x: Matrix<Float64>, y: Matrix<Float64>, z: Matrix<Float64>,
     let row = x.getRows()
     let col = x.getCols()
     let n_levels = levels.size()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
     let handle = unsafe { c_contourf_levels(
-        x.ptr, y.ptr, z.ptr, row, col, levels.ptr, n_levels, CString(line_spec)) }
+        x.ptr, y.ptr, z.ptr, row, col, levels.ptr, n_levels, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Contours(handle)
 }
 

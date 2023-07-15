@@ -36,7 +36,9 @@ public class MatplotMatrix {
     }
 
     public func normalization (color_normalization: color_normalization): Unit {
-        unsafe { c_normalization(this.ptr, CString(color_normalization.toString())) }
+        var cstr_color_normalization = unsafe { LibC.mallocCString(color_normalization.toString()) }
+        unsafe { c_normalization(this.ptr, cstr_color_normalization) }
+        unsafe { LibC.free(cstr_color_normalization) }
     }
 }
 

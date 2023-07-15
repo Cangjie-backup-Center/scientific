@@ -15,20 +15,29 @@ foreign func c_ezpolar(f: CString): Unit
 
 public func polarplot(theta: Vector<Float64>, rho: Vector<Float64>, line_spec!: String=""):Line {
     let size = theta.size()
-    let handle = unsafe { c_polarplot(theta.ptr, size, rho.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_polarplot(theta.ptr, size, rho.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
 public func polarplot(rho: Vector<Float64>, line_spec!: String=""):Line {
-    return Line(unsafe{ c_polarplot_rho(rho.ptr, rho.size(), CString(line_spec)) })
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_polarplot_rho(rho.ptr, rho.size(), cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
+    return Line(handle)
 }
 
 public func compass(x: Vector<Float64>, y: Vector<Float64>, line_spec!: String="") {
-    unsafe { c_compass(x.ptr, x.size(), y.ptr, y.size(), CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    unsafe { c_compass(x.ptr, x.size(), y.ptr, y.size(), cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
 }
 
 public func ezpolar(function: String) {
-    unsafe { c_ezpolar(CString(function)) }
+    var cstr_function = unsafe { LibC.mallocCString(function) }
+    unsafe { c_ezpolar(cstr_function) }
+    unsafe { LibC.free(cstr_function) }
 }
 
 public func ezpolar(f: (Float64)->Float64) {

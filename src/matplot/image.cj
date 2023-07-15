@@ -1,7 +1,7 @@
 package matplot
 
 
-@c
+@C
 struct ImageInfo {
     let data: CPointer<Unit>  /* Type: UInt8 */
     let nchannel: Int64
@@ -71,8 +71,10 @@ public open class mat_matrix{
 }
 
 public func imread(filename: String): Tensor<UInt8> {
-    let info: ImageInfo = unsafe { c_imread(CString(filename)) }
+    var cstr_filename = unsafe { LibC.mallocCString(filename) }
+    let info: ImageInfo = unsafe { c_imread(cstr_filename) }
     let res = tensor<UInt8>(info.data, [info.nchannel, info.row, info.col])
+    unsafe { LibC.free(cstr_filename) }
     return res
 }
 
@@ -89,7 +91,9 @@ public func imshow(img: Matrix<UInt8>): Unit {
 }
 
 public func imshow(filename: String): Unit {
-    unsafe { c_imshow_file(CString(filename)) }
+    var cstr_filename = unsafe { LibC.mallocCString(filename) }
+    unsafe { c_imshow_file(cstr_filename) }
+    unsafe { LibC.free(cstr_filename) }
 }
 
 public func imvignette(img: Tensor<UInt8>): Tensor<UInt8> {
@@ -108,9 +112,11 @@ public func imresize(img: Tensor<UInt8>, scale: Float64,
     if (shape.size != 3) {
         throw IllegalArgumentException("imresize: tensor argument must have 3 dimensions")
     }
+    var cstr_interpolation = unsafe { LibC.mallocCString(interpolation.toString()) }
     let info: ImageInfo = unsafe { c_imresize(img.ptr, shape[0], shape[1], shape[2], scale,
-                                              CString(interpolation.toString())) }
+                                              cstr_interpolation) }
     let res = tensor<UInt8>(info.data, [info.nchannel, info.row, info.col])
+    unsafe { LibC.free(cstr_interpolation) }
     return res
 }
 

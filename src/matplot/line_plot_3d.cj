@@ -13,14 +13,18 @@ foreign func c_axes_plot3(
 
 public func plot3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.size()
-    let handle = unsafe { c_plot3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_plot3(x.ptr, size, y.ptr, size, z.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
 public func plot3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>, 
                   line_spec!:String = ""): Line {
     let size = x.size()
-    let handle = unsafe { c_axes_plot3(axes.ptr, x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_axes_plot3(axes.ptr, x.ptr, size, y.ptr, size, z.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 

@@ -26,18 +26,22 @@ public func stem(x: Vector<Float64>, y: Vector<Float64>, line_spec!: String = "-
     }
 
     let size = x.size()
-    let handle = unsafe{ c_stemplot(x.ptr, size, y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe{ c_stemplot(x.ptr, size, y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
 public func stem(y: Matrix<Float64>, line_spec!: String = "-o"): Array<Line> {
     let row = y.getRows()
     let col = y.getCols()
-    let handles = unsafe { c_stemplot_ys(y.ptr, row, col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handles = unsafe { c_stemplot_ys(y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Line>()
     for (i in 0..row) {
         res.append(Line(unsafe { handles.read(i) }))
     }
+    unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()
 }
 
@@ -45,11 +49,13 @@ public func stem(x: Vector<Float64>, y: Matrix<Float64>, line_spec!: String = "-
     let size = x.size()
     let row = y.getRows()
     let col = y.getCols()
-    let handles = unsafe { c_stemplot_x_ys(x.ptr, size, y.ptr, row, col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handles = unsafe { c_stemplot_x_ys(x.ptr, size, y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Line>()
     for (i in 0..row) {
         res.append(Line(unsafe {handles.read(i)}))
     }
+    unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()
 }
 
@@ -58,7 +64,9 @@ public func stem(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_sp
         throw IllegalArgumentException("stem plot: input are not vectors of the same size.")
     }
     let size = x.size()
-    let handle = unsafe { c_axes_stemplot(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_axes_stemplot(axes.ptr, x.ptr, size, y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 

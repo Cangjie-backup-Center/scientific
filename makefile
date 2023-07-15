@@ -17,3 +17,7 @@ pocketfft: src/thirdParty/pocketfft/pocketfft.c src/thirdParty/pocketfft/pocketf
 
 utils: src/utils/utils.c
 	gcc -O2 src/utils/utils.c -shared -fPIC -o src/thirdParty/solib/libutils.so
+
+.PHONY: clean
+clean:
+	rm src/thirdParty/solib/libcdf.so src/thirdParty/solib/libbesselj.so src/thirdParty/solib/libasa111.so src/thirdParty/solib/libmt19937.so src/thirdParty/solib/libpocketfft.so src/thirdParty/solib/libutils.so

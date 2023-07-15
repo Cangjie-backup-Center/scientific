@@ -41,7 +41,9 @@ public class Histogram {
     }
 
     public func face_color(fc: String): Histogram {
-        this.ptr = unsafe { c_hist_face_color(this.ptr, CString(fc)) }
+        var cstr_fc = unsafe { LibC.mallocCString(fc) }
+        this.ptr = unsafe { c_hist_face_color(this.ptr, cstr_fc) }
+        unsafe { LibC.free(cstr_fc) }
         return this
     }
 
@@ -51,7 +53,9 @@ public class Histogram {
     }
 
     public func edge_color(fc: String): Histogram {
-        this.ptr = unsafe { c_hist_edge_color(this.ptr, CString(fc)) }
+        var cstr_fc = unsafe { LibC.mallocCString(fc) }
+        this.ptr = unsafe { c_hist_edge_color(this.ptr, cstr_fc) }
+        unsafe { LibC.free(cstr_fc) }
         return this
     }
 
@@ -105,7 +109,9 @@ public class Histogram {
     }
 
     public func normalization(norm: Normalization): Histogram {
-        this.ptr = unsafe { c_hist_set_normalization(this.ptr, CString(norm.toString())) }
+        var cstr_norm = unsafe { LibC.mallocCString(norm.toString()) }
+        this.ptr = unsafe { c_hist_set_normalization(this.ptr, cstr_norm) }
+        unsafe { LibC.free(cstr_norm) }
         return this
     }
 }
@@ -154,8 +160,11 @@ public enum Normalization {
 public func hist(x: Vector<Float64>, algorithm!:BinningAlgorithm = Automatic,
                  normalization_alg!:Normalization = Count) {
     let size = x.size()
-    let handle = unsafe { c_hist(x.ptr, size, CString(algorithm.toString()),
-                                 CString(normalization_alg.toString())) }
+    var cstr_normalization = unsafe { LibC.mallocCString(normalization_alg.toString()) }
+    var cstr_alogorithm = unsafe { LibC.mallocCString(algorithm.toString()) }
+    let handle = unsafe { c_hist(x.ptr, size, cstr_alogorithm, cstr_normalization) }
+    unsafe { LibC.free(cstr_normalization) }
+    unsafe { LibC.free(cstr_alogorithm) }
     return Histogram(handle)
 }
 
@@ -175,7 +184,9 @@ public func hist(x: Vector<Float64>, edges: Vector<Float64>) {
 public func hist_categories(data: Array<String>) {
     var data_ptr = unsafe { CPointer<CString>(malloc(UIntNative(8 * data.size))) }
     for (i in 0..data.size) {
-        unsafe { data_ptr.write(i, CString(data[i])) }
+        var cstr_date = unsafe { LibC.mallocCString(data[i]) }
+        unsafe { data_ptr.write(i, cstr_date) }
+        unsafe { LibC.free(cstr_date)}
     }
     let handle = unsafe { c_hist_categories(data_ptr, data.size) }
     return Histogram(handle)

@@ -14,13 +14,17 @@ public func plotmatrix(x: Matrix<Float64>, y: Matrix<Float64>, line_spec!:String
     let x_col = x.getCols()
     let y_row = y.getRows()
     let y_col = y.getCols()
-    unsafe { c_plotmatrix(x.ptr, x_row, x_col, y.ptr, y_row, y_col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    unsafe { c_plotmatrix(x.ptr, x_row, x_col, y.ptr, y_row, y_col, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
 }
 
 public func plotmatrix(x: Matrix<Float64>, line_spec!:String = "") {
     let x_row = x.getRows()
     let x_col = x.getCols()
-    unsafe { c_plotmatrix_x(x.ptr, x_row, x_col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    unsafe { c_plotmatrix_x(x.ptr, x_row, x_col, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
 }
 
 public func testPlotMatrix1() {

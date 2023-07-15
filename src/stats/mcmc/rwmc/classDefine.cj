@@ -43,7 +43,7 @@ class NormalMcmcDist <: McmcDist {
         return normalPDF(x, params[0], params[1])
     }
 
-    @differentiable[except: [x]]
+    @Differentiable[except: [x]]
     static func staticDensity(x: Float64, mu: Float64, std: Float64): Float64 {
         return normalPDF(x, mu, std)
     }

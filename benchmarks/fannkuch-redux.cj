@@ -68,9 +68,9 @@ func fannkuchredux(n: Int64): Int64 {
 }
 
 func main() {
-  var start = Time.now()
+  var start = DateTime.now()
   var n: Int64 = 12
   print("Pfannkuchen(${ n }) = ${ fannkuchredux(n) }\n")
-  var end = Time.now()
+  var end = DateTime.now()
   print("time = ${ end - start }\n")
 }

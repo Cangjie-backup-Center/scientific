@@ -28,7 +28,9 @@ func pareto(y: Vector<Float64>, names: Array<String>) {
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
     var names_ptr = CPointer<CString>(a)
     for (i in 0..names_len) {
-        unsafe { names_ptr.write(i, CString(names[i])) }
+        var cstr_name = unsafe { LibC.mallocCString(names[i]) }
+        unsafe { names_ptr.write(i, cstr_name) }
+        unsafe { LibC.free(cstr_name) }
     }
     unsafe{ c_pareto_y_name(y.ptr, y_len, names_ptr, names_len) }
 }
@@ -39,7 +41,9 @@ func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64) {
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
     var names_ptr = CPointer<CString>(a)
     for (i in 0..names_len) {
-        unsafe { names_ptr.write(i, CString(names[i])) }
+        var cstr_name = unsafe { LibC.mallocCString(names[i]) }
+        unsafe { names_ptr.write(i, cstr_name) }
+        unsafe { LibC.free(cstr_name) }
     }
     unsafe{ c_pareto_y_name_p(y.ptr, y_len, names_ptr, names_len, p_threshold) }
 }
@@ -50,7 +54,9 @@ func pareto(y: Vector<Float64>, names: Array<String>, p_threshold: Float64, item
     var a = unsafe { malloc(UIntNative(8 * names_len)) }
     var names_ptr = CPointer<CString>(a)
     for (i in 0..names_len) {
-        unsafe { names_ptr.write(i, CString(names[i])) }
+        var cstr_name = unsafe { LibC.mallocCString(names[i]) }
+        unsafe { names_ptr.write(i, cstr_name) }
+        unsafe { LibC.free(cstr_name) }
     }
     unsafe{ c_pareto(y.ptr, y_len, names_ptr, names_len, p_threshold, item_threshold) }
 }

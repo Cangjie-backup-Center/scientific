@@ -39,7 +39,7 @@ class McmcModule<T> where T <: Likelihood {
         return 3
     }
 
-    @differentiable[except: [this, data, n]]
+    @Differentiable[except: [this, data, n]]
     func logDensity(param1: Float64, param2: Float64, param3: Float64, data: Array<Vector<Float64>>, n: Int64): Float64 {
         let n = Float64(n)  // Compiler crashes if this is replaced by data.size()
         var res: Float64 = 0.0
@@ -72,7 +72,7 @@ class McmcModule<T> where T <: Likelihood {
     }
 }
 
-@differentiable[except: [data, n, module]]
+@Differentiable[except: [data, n, module]]
 func logDensity<T>(param1: Float64, param2: Float64, param3: Float64, data: Array<Vector<Float64>>, n: Int64, module: McmcModule<T>) where T <: Likelihood {
     return module.logDensity(param1, param2, param3, data, n)
 }
@@ -202,7 +202,7 @@ class McmcSample<T> where T <: Likelihood {
 }
 
 class NormLikelihood <: Likelihood {
-    @differentiable[except: [this, x]]
+    @Differentiable[except: [this, x]]
     public func eval(param1: Float64, param2: Float64, param3: Float64, x: Vector<Float64>): Float64 {
         return NormalMcmcDist.staticLogDensity(x[0], param1, param2)
     }
@@ -262,7 +262,7 @@ public func testHmcNorm() {
 }
 
 class LinearLikelihood <: Likelihood {
-    @differentiable [except: [this, x]]
+    @Differentiable [except: [this, x]]
     public func eval(param1: Float64, param2: Float64, param3: Float64, x: Vector<Float64>) {
         return NormalMcmcDist.staticLogDensity(x[1], param1 + param2 * x[0], param3)
     }
@@ -319,7 +319,7 @@ public func testHmcLinear() {
 
     var mcmc_params: ModuleParams = ModuleParams(100, 10, 0.01, 10)
 
-    let time_pre = Time.now()
+    let time_pre = DateTime.now()
     var draws_out: Matrix<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
     print("hmc linear sample cost time(s): ${Time.since(time_pre).seconds()}\n")
@@ -358,7 +358,7 @@ public func testHmcLinear() {
 
 //     var mcmc_params: ModuleParams = ModuleParams(10000, 1000, 0.02, 20)
 
-//     let time_pre = Time.now()
+//     let time_pre = DateTime.now()
 //     var draws_out: Tensor<Float64> = McmcSample(module, init_val, input_data, mcmc_params).run(r)
 
 //     //时间消耗是不是应该用个返回结果class封装起来

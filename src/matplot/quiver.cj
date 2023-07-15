@@ -47,7 +47,9 @@ public func quiver(x: Matrix<Float64>, y: Matrix<Float64>,
                    scale!: Float64 = 1.0, line_spec!: String = ""): Vectors {
     let row = x.getRows()
     let col = x.getCols()
-    let handle = unsafe { c_quiver(x.ptr, y.ptr, u.ptr, v.ptr, row, col, scale, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_quiver(x.ptr, y.ptr, u.ptr, v.ptr, row, col, scale, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Vectors(handle)
 }
 
@@ -56,7 +58,9 @@ public func quiver(x: Matrix<Float64>, y: Matrix<Float64>,
                    scale!: Float64 = 1.0, line_spec!: String = ""): Vectors {
     let row = x.getRows()
     let col = x.getCols()
-    let handle = unsafe { c_quiver_m(x.ptr, y.ptr, u.ptr, v.ptr, m.ptr, row, col, scale, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_quiver_m(x.ptr, y.ptr, u.ptr, v.ptr, m.ptr, row, col, scale, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Vectors(handle)
 }
 
@@ -64,7 +68,9 @@ public func quiver3(z: Matrix<Float64>, u: Matrix<Float64>, v: Matrix<Float64>, 
                     scale!: Float64 = 1.0, line_spec!: String = ""): Vectors {
     let row = z.getRows()
     let col = z.getCols()
-    let handle = unsafe { c_quiver_3d(z.ptr, u.ptr, v.ptr, w.ptr, row, col, scale, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_quiver_3d(z.ptr, u.ptr, v.ptr, w.ptr, row, col, scale, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Vectors(handle)
 }
 
@@ -72,7 +78,9 @@ public func quiver3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>,
                     u: Vector<Float64>, v: Vector<Float64>, w: Vector<Float64>, c: Vector<Float64>,
                     scale!: Float64 = 1.0, line_spec!: String = ""): Vectors {
     let len = x.size()
-    let handle = unsafe { c_quiver_3d_m(x.ptr, y.ptr, z.ptr, u.ptr, v.ptr, w.ptr, c.ptr, len, scale, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_quiver_3d_m(x.ptr, y.ptr, z.ptr, u.ptr, v.ptr, w.ptr, c.ptr, len, scale, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Vectors(handle)
 }
 

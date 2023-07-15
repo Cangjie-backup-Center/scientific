@@ -18,7 +18,9 @@ public func graph(edges: Matrix<Int64>, line_spec!: String = "-o") {
     if (edges.getCols() != 2) {
         throw IllegalArgumentException("graph: input must be a matrix with 2 columns.")
     }
-    let handle = unsafe { c_graph(edges.ptr, edges.getRows(), edges.getCols(), CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_graph(edges.ptr, edges.getRows(), edges.getCols(), cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Network(handle)
 }
 
@@ -26,7 +28,9 @@ public func digraph(edges: Matrix<Int64>, line_spec!: String = "-o"): Network {
     if (edges.getCols() != 2) {
         throw IllegalArgumentException("digraph: input must be a matrix with 2 columns.")
     }
-    let handle = unsafe { c_digraph(edges.ptr, edges.getRows(), edges.getCols(), CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_digraph(edges.ptr, edges.getRows(), edges.getCols(), cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Network(handle)
 }
 
@@ -62,7 +66,9 @@ public class Network {
         var a = unsafe { malloc(UIntNative(8 * size)) }
         var labels_ptr = CPointer<CString>(a)
         for (i in 0..size) {
-            unsafe { labels_ptr.write(i, CString(edge_labels[i])) }
+            var cstr_edge_label = unsafe { LibC.mallocCString(edge_labels[i]) }
+            unsafe { labels_ptr.write(i, cstr_edge_label) }
+            unsafe { LibC.free(cstr_edge_label) }
         }
         unsafe { c_edge_labels_str(this.ptr, labels_ptr, size) }
     }
@@ -72,7 +78,9 @@ public class Network {
         var a = unsafe { malloc(UIntNative(8 * size)) }
         var labels_ptr = CPointer<CString>(a)
         for (i in 0..size) {
-            unsafe { labels_ptr.write(i, CString(node_labels[i])) }
+            var cstr_node_label = unsafe { LibC.mallocCString(node_labels[i]) }
+            unsafe { labels_ptr.write(i, cstr_node_label) }
+            unsafe { LibC.free(cstr_node_label) }
         }
         unsafe { c_node_labels(this.ptr, labels_ptr, size) }
     }

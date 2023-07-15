@@ -347,9 +347,9 @@ public class TestRungeKutta {
         var m = abstols.size
         print("testBM1\n")
         for (i in 0..m) {
-            var start = Time.now()
+            var start = DateTime.now()
             var (vec_x, vec_y) = solveIvp(BM_Func1, 0.0, 10.0, Array<Float64>([1.0, 1.0]), "RK23", abstols[i], reltols[i])
-            var end = Time.now()
+            var end = DateTime.now()
             var num = vec_x.size()
             var y0 = vec_y[0][num - 1]
             var test_sol: Float64 = 1.026344767572481
@@ -365,9 +365,9 @@ public class TestRungeKutta {
         var m = abstols.size
         print("testBM2\n")
         for (i in 0..m) {
-            var start = Time.now()
+            var start = DateTime.now()
             var (vec_x, vec_y) = solveIvp(BM_Func2, 0.0, 100.0, Array<Float64>([1.0, 0.0, 0.9]), "RK23", abstols[i], reltols[i])
-            var end = Time.now()
+            var end = DateTime.now()
             var num = vec_x.size()
             var y0 = vec_y[0][num - 1]
             var test_sol: Float64 =  0.900595217062476
@@ -383,9 +383,9 @@ public class TestRungeKutta {
         var m = abstols.size
         print("testBM3\n")
         for (i in 0..m) {
-            var start = Time.now()
+            var start = DateTime.now()
             var (vec_x, vec_y) = solveIvp(BM_Func3, 0.0, 1e5, Array<Float64>([1.0, 0.0, 0.0]), "RK45", abstols[i], reltols[i])
-            var end = Time.now()
+            var end = DateTime.now()
             var num = vec_x.size()
             var y0 = vec_y[0][num - 1]
             print("${y0}  ${end - start}\n")

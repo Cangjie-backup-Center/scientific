@@ -26,7 +26,9 @@ public func geoplot(): Line {
 
 public func geoplot(latitude: Vector<Float64>, longitude: Vector<Float64>, line_spec!: String = ""): Line {
     let size = latitude.size()
-    let handle = unsafe { c_geoplot(latitude.ptr, size, longitude.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_geoplot(latitude.ptr, size, longitude.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 

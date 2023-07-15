@@ -18,7 +18,9 @@ foreign func c_axes_loglog(
 
 public func loglog(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.size()
-    let handle = unsafe { c_loglog(x.ptr, size, y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_loglog(x.ptr, size, y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
@@ -26,24 +28,32 @@ public func loglog(x1: Vector<Float64>, y1: Vector<Float64>, x2: Vector<Float64>
                    y2: Vector<Float64>, line_spec!:String = "") {
     let size1 = x1.size()
     let size2 = x2.size()
-    unsafe { c_loglog_2(x1.ptr, y1.ptr, size1, x2.ptr, y2.ptr, size2, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    unsafe { c_loglog_2(x1.ptr, y1.ptr, size1, x2.ptr, y2.ptr, size2, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
 }
 
 //TODO: how to return many handles?
 public func loglog(y: Vector<Float64>, line_spec!:String = "") {
     let size = y.size()
-    unsafe { c_loglog_1(y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    unsafe { c_loglog_1(y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
 }
 
 public func loglog(y: Matrix<Float64>, line_spec!:String = "") {
     let row = y.getRows()
     let col = y.getCols()
-    unsafe { c_loglog_2d(y.ptr, row, col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    unsafe { c_loglog_2d(y.ptr, row, col, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
 }
 
 public func loglog(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Line {
     let size = x.size()
-    let handle = unsafe { c_axes_loglog(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_axes_loglog(axes.ptr, x.ptr, size, y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 

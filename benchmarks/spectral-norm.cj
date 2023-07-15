@@ -29,7 +29,7 @@ func eval_AtA_time_u(N: Int64, u: Array<Float64>, AtAu: Array<Float64>): Unit {
   eval_At_times_u(N, v, AtAu)
 }
 func main() {
-  var start = Time.now()
+  var start = DateTime.now()
   var N: Int64 = 5500
   var u = Array<Float64>(N, { i => Float64(1) })
   var v = Array<Float64>(N, { i => Float64(0) })
@@ -44,6 +44,6 @@ func main() {
     vv = vv + v[i] * v[i]
   }
   print("${ sqrt(vBv / vv) }\n")
-  var end = Time.now()
+  var end = DateTime.now()
   print("time = ${ end - start }\n")
 }

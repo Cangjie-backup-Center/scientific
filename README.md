@@ -10,7 +10,7 @@ Scientific is library for statistical analysis, linear algebra solver and data v
 - Add scientific so path to your environment.
 ```export LD_LIBRARY_PATH={path to scientific}/src/thirdParty/solib:$LD_LIBRARY_PATH```
 - `./run.sh` for matplot++ dependencies.
-- `cpm build` build entire module.
+- `cjpm build` build entire module.
 
 If the compilation is successful, the generated executable file is in `bin/`.
 `./bin/main` can run all tests.

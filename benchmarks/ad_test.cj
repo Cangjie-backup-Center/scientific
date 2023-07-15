@@ -1,12 +1,12 @@
 interface Expr {
-    @differentiable[except: [this]]
+    @Differentiable[except: [this]]
     func eval(param1: Float64, param2: Float64): Float64
 }
 
 class Var1 <: Expr {
     init() {}
 
-    @differentiable[except: [this]]
+    @Differentiable[except: [this]]
     public func eval(param1: Float64, param2: Float64): Float64 {
         return param1
     }
@@ -15,7 +15,7 @@ class Var1 <: Expr {
 class Var2 <: Expr {
     init() {}
 
-    @differentiable[except: [this]]
+    @Differentiable[except: [this]]
     public func eval(param1: Float64, param2: Float64): Float64 {
         return param2
     }
@@ -28,7 +28,7 @@ class Const <: Expr {
         this.val = val
     }
 
-    @differentiable[except: [this]]
+    @Differentiable[except: [this]]
     public func eval(param1: Float64, param2: Float64): Float64 {
         return param2
     }
@@ -43,7 +43,7 @@ class Plus <: Expr {
         this.e2 = e2
     }
 
-    @differentiable[except: [this]]
+    @Differentiable[except: [this]]
     public func eval(param1: Float64, param2: Float64): Float64 {
         return this.e1.eval(param1, param2) + this.e2.eval(param1, param2)
     }
@@ -58,13 +58,13 @@ class Times <: Expr {
         this.e2 = e2
     }
 
-    @differentiable[except: [this]]
+    @Differentiable[except: [this]]
     public func eval(param1: Float64, param2: Float64): Float64 {
         return this.e1.eval(param1, param2) + this.e2.eval(param1, param2)
     }
 }
 
-@differentiable[except: [e]]
+@Differentiable[except: [e]]
 func evalExpr(e: Expr, param1: Float64, param2: Float64) {
     return e.eval(param1, param2)
 }

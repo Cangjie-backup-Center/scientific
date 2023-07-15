@@ -16,12 +16,12 @@ from std import io.*
 
 // }
 
-// @differentiable
+// @Differentiable
 // func f(x: Float64, y: Float64) : Float64 {
 //     return x * x * y
 // }
 
-// @adjoint [primal: f]
+// @Adjoint [primal: f]
 // func g(x: Float64, y: Float64): (Float64)*((Float64) -> Float64 * Float64) {
 //     let x_squre = x * x
 //     return (
@@ -33,13 +33,13 @@ from std import io.*
 // }
 
 
-// @differentiable [except: [x]]
+// @Differentiable [except: [x]]
 // public func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
 //   let temp = 1.0 / sqrt(2.0 * Float64.PI) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
 //   return temp
 // }
 
-// @adjoint [primal: normalPDF]
+// @Adjoint [primal: normalPDF]
 // public func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64)*((Float64) -> Float64 * Float64) {
 //   let temp = 1.0 / sqrt(2.0 * Float64.PI) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
 //   return (

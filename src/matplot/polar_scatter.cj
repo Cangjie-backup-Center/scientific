@@ -8,19 +8,25 @@ foreign func c_polarscatter_SZ_COL(theta: CPointer<Unit>, rho: CPointer<Unit>, s
 
 public func polarscatter(theta: Vector<Float64>, rho: Vector<Float64>, line_spec!: String=""):Line {
     let size = theta.size()
-    let handle = unsafe { c_polarscatter(theta.ptr, size, rho.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_polarscatter(theta.ptr, size, rho.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
 public func polarscatter(theta: Vector<Float64>, rho: Vector<Float64>, point_sz: Float64, line_spec!: String="") {
     let size = theta.size()
-    let handle = unsafe { c_polarscatter_sz(theta.ptr, size, rho.ptr, size, point_sz, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_polarscatter_sz(theta.ptr, size, rho.ptr, size, point_sz, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
 public func polarscatter(theta: Vector<Float64>, rho: Vector<Float64>, sz: Vector<Float64>, color: Vector<Float64>, line_spec!: String="") {
     let size = theta.size()
-    let handle = unsafe { c_polarscatter_SZ_COL(theta.ptr, rho.ptr, sz.ptr, color.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_polarscatter_SZ_COL(theta.ptr, rho.ptr, sz.ptr, color.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 

@@ -29,7 +29,9 @@ public class Area <: Line {
     }
 
     public override func line_style(line_style: String): Area {
-        this.ptr = unsafe { c_line_style(this.ptr, CString(line_style)) }
+        var cstr_line_style = unsafe { LibC.mallocCString(line_style) }
+        this.ptr = unsafe { c_line_style(this.ptr, cstr_line_style) }
+        unsafe { LibC.free(cstr_line_style) }
         return this
     }
 }

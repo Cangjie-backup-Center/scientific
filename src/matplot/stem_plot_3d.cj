@@ -26,20 +26,26 @@ public func stem3(x: Vector<Float64>, y: Vector<Float64>,
     }
 
     let size = x.size()
-    let handle = unsafe{ c_stemplot3(x.ptr, size, y.ptr, size, z.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe{ c_stemplot3(x.ptr, size, y.ptr, size, z.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
 public func stem3(z: Vector<Float64>, line_spec!: String = "-o"): Line {
     let size = z.size()
-    let handle = unsafe{ c_stemplot3_z(z.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe{ c_stemplot3_z(z.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
 public func stem3(z: Matrix<Float64>, line_spec!: String = "-o"): Line {
     let row = z.getRows()
     let col = z.getCols()
-    let handle = unsafe { c_stemplot3_zs(z.ptr, row, col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_stemplot3_zs(z.ptr, row, col, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 
@@ -49,8 +55,10 @@ public func stem3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>,
         throw IllegalArgumentException("stem plot 3d: input are not vectors of the same size.")
     }
     let size = x.size()
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
     let handle = unsafe { c_axes_stemplot3(axes.ptr, x.ptr, size, y.ptr, size, 
-                        z.ptr, size, CString(line_spec)) }
+                        z.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 

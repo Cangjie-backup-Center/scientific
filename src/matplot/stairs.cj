@@ -29,7 +29,9 @@ public class Stair <: Line {
     }
 
     public func stair_style(style: StairStyle): Stair {
-        this.ptr = unsafe { c_stair_style(this.ptr, CString(style.toString())) }
+        var cstr_style = unsafe { LibC.mallocCString(style.toString()) }
+        this.ptr = unsafe { c_stair_style(this.ptr, cstr_style) }
+        unsafe { LibC.free(cstr_style) }
         return this
     }
 
@@ -39,12 +41,16 @@ public class Stair <: Line {
     }
 
     public override func marker(c: String): Stair {
-        this.ptr = unsafe { c_marker_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
     public override func marker_face_color(c: String): Stair {
-        this.ptr = unsafe { c_marker_face_color_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_face_color_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
@@ -58,7 +64,9 @@ public class Stair <: Line {
     }
 
     public override func marker_color(c: String): Stair {
-        this.ptr = unsafe { c_marker_color_str(this.ptr, CString(c)) }
+        var cstr = unsafe { LibC.mallocCString(c) }
+        this.ptr = unsafe { c_marker_color_str(this.ptr, cstr) }
+        unsafe { LibC.free(cstr) }
         return this
     }
 
@@ -86,19 +94,25 @@ public enum StairStyle {
 
 public func stairs(y: Vector<Float64>, line_spec!:String = ""): Stair {
     let size = y.size()
-    let handle = unsafe { c_stairs_y(y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_stairs_y(y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Stair(handle)
 }
 
 public func stairs(x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Stair {
     let size = x.size()
-    let handle = unsafe { c_stairs(x.ptr, size, y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_stairs(x.ptr, size, y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Stair(handle)
 }
 
 public func stairs(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_spec!:String = ""): Stair {
     let size = x.size()
-    let handle = unsafe { c_axes_stairs(axes.ptr, x.ptr, size, y.ptr, size, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_axes_stairs(axes.ptr, x.ptr, size, y.ptr, size, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Stair(handle)
 }
 
@@ -106,33 +120,39 @@ public func stairs(x: Vector<Float64>, y: Matrix<Float64>, line_spec!:String = "
     let size = x.size()
     let row = y.getRows()
     let col = y.getCols()
-    let handles = unsafe { c_stairs_x_ys(x.ptr, size, y.ptr, row, col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handles = unsafe { c_stairs_x_ys(x.ptr, size, y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Stair>()
     for (i in 0..row) {
         res.append(Stair(unsafe {handles.read(i)}))
     }
+    unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()
 }
 
 public func stairs(x: Matrix<Float64>, y: Matrix<Float64>, line_spec!:String = ""): Array<Stair> {
     let row = x.getRows()
     let col = x.getCols()
-    let handles = unsafe { c_stairs_xs_ys(x.ptr, y.ptr, row, col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handles = unsafe { c_stairs_xs_ys(x.ptr, y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Stair>()
     for (i in 0..row) {
         res.append(Stair(unsafe {handles.read(i)}))
     }
+    unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()
 }
 
 public func stairs(y: Matrix<Float64>, line_spec!:String = ""): Array<Stair> {
     let row = y.getRows()
     let col = y.getCols()
-    let handles = unsafe { c_stairs_ys(y.ptr, row, col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handles = unsafe { c_stairs_ys(y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Stair>()
     for (i in 0..row) {
         res.append(Stair(unsafe {handles.read(i)}))
     }
+    unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()
 }
 

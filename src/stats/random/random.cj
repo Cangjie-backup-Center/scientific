@@ -12,7 +12,7 @@ import linear.approxEqual
 let RK_STATE_LEN = 624
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
-@c
+@C
 public struct mt19937_state {
     var key: CPointer<UInt32>
     var pos: Int32
@@ -31,7 +31,7 @@ foreign func mt19937_next32(state: CPointer<mt19937_state>): UInt32
 foreign func mt19937_next_double(state: CPointer<mt19937_state>): Float64
 
 
-@c
+@C
 public struct Random {
     var pc: CPointer<mt19937_state>
 
@@ -52,8 +52,8 @@ public struct Random {
     }
 
     public func setSeed(): Unit {
-        var t = Time.now()
-        unsafe { mt19937_seed(pc, UInt32(t.nanosecond() % 10000)) }
+        var t = DateTime.now()
+        unsafe { mt19937_seed(pc, UInt32(t.nanosecond % 10000)) }
     }
 
     public func nextUInt64(): UInt64 {

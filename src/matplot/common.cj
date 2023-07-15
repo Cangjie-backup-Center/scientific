@@ -97,7 +97,9 @@ public class AxisType {
         var a = unsafe { malloc(UIntNative(8 * ticklabels.size)) }
         var labels_ptr = CPointer<CString>(a)
         for (i in 0..ticklabels.size) {
-            unsafe { labels_ptr.write(i, CString(ticklabels[i])) }
+            var cstr_ticklabel = unsafe { LibC.mallocCString(ticklabels[i]) }
+            unsafe { labels_ptr.write(i, cstr_ticklabel) }
+            unsafe { LibC.free(cstr_ticklabel) }
         }
         this.ptr = unsafe { c_axis_type_ticklabels(this.ptr, labels_ptr, ticklabels.size) }
         return this
@@ -222,11 +224,15 @@ public func gcf(): FigureType {
 }
 
 public func zlabel(str: String): Unit {
-    unsafe { c_zlabel(CString(str)) }
+    var cstr = unsafe { LibC.mallocCString(str) }
+    unsafe { c_zlabel(cstr) }
+    unsafe { LibC.free(cstr) }
 }
 
 public func zlabel(axes: AxesType, str: String): Unit {
-    unsafe { c_axes_zlabel(axes.ptr, CString(str)) }
+    var cstr = unsafe { LibC.mallocCString(str) }
+    unsafe { c_axes_zlabel(axes.ptr, cstr) }
+    unsafe { LibC.free(cstr) }
 }
 
 public func box(v: Bool) {
@@ -238,7 +244,12 @@ public func grid(v: Bool) {
 }
 
 public func save(filename: String, format: String): Bool {
-    return unsafe { c_save(CString(filename), CString(format)) }
+    var cstr_filename = unsafe { LibC.mallocCString(filename) }
+    var cstr_format = unsafe { LibC.mallocCString(format) }
+    let b = unsafe { c_save(cstr_filename, cstr_format) }
+    unsafe { LibC.free(cstr_filename) }
+    unsafe { LibC.free(cstr_format) }
+    return b
 }
 
 public func hold(v: Bool): Unit {
@@ -268,15 +279,21 @@ public func subplot(rows: Int64, cols: Int64, plot_id: Int64): AxesType {
 }
 
 public func title(str: String): Unit {
-    unsafe { c_title(CString(str)) }
+    var cstr = unsafe { LibC.mallocCString(str) }
+    unsafe { c_title(cstr) }
+    unsafe { LibC.free(cstr) }
 }
 
 public func xlabel(str: String): Unit {
-    unsafe { c_xlabel(CString(str)) }
+    var cstr = unsafe { LibC.mallocCString(str) }
+    unsafe { c_xlabel(cstr) }
+    unsafe { LibC.free(cstr) }
 }
 
 public func ylabel(str: String): Unit {
-    unsafe { c_ylabel(CString(str)) }
+    var cstr = unsafe { LibC.mallocCString(str) }
+    unsafe { c_ylabel(cstr) }
+    unsafe { LibC.free(cstr) }
 }
 
 public func xrange(start: Float64, end: Float64): Unit {
@@ -295,7 +312,9 @@ public func xticks(ticks: Vector<Float64>): Unit {
 public func xticklabels(ticks: Array<String>): Unit {
     var ptr = unsafe { CPointer<CString>(malloc(UIntNative(8 * ticks.size))) }
     for (i in 0..ticks.size) {
-        unsafe { ptr.write(i, CString(ticks[i])) }
+        var cstr_tick = unsafe { LibC.mallocCString(ticks[i]) }
+        unsafe { ptr.write(i, cstr_tick) }
+        unsafe { LibC.free(cstr_tick) }
     }
     unsafe { c_xticklabels(ptr, ticks.size) }
 }
@@ -308,13 +327,17 @@ public func yticklabels(ticks: Array<String>): Unit {
     var a = unsafe { malloc(UIntNative(8 * ticks.size)) }
     var ptr = CPointer<CString>(a)
     for (i in 0..ticks.size) {
-        unsafe { ptr.write(i, CString(ticks[i])) }
+        var cstr_tick = unsafe { LibC.mallocCString(ticks[i]) }
+        unsafe { ptr.write(i, cstr_tick) }
+        unsafe { LibC.free(cstr_tick) }
     }
     unsafe { c_yticklabels(ptr, ticks.size) }
 }
 
 public func axis(style: AxisStyle): Unit {
-    unsafe { c_axis(CString(style.toString())) }
+    var cstr_style = unsafe { LibC.mallocCString(style.toString()) }
+    unsafe { c_axis(cstr_style) }
+    unsafe { LibC.free(cstr_style) }
 }
 
 public func view(azimuth: Float64, elevation: Float64) {
@@ -335,15 +358,21 @@ public func nexttile(): AxesType {
 }
 
 public func title(axes: AxesType, str: String): Unit {
-    unsafe { c_axes_title(axes.ptr, CString(str)) }
+    var cstr = unsafe { LibC.mallocCString(str) }
+    unsafe { c_axes_title(axes.ptr, cstr) }
+    unsafe { LibC.free(cstr) }
 }
 
 public func xlabel(axes: AxesType, str: String): Unit {
-    unsafe { c_axes_xlabel(axes.ptr, CString(str)) }
+    var cstr = unsafe { LibC.mallocCString(str) }
+    unsafe { c_axes_xlabel(axes.ptr, cstr) }
+    unsafe { LibC.free(cstr) }
 }
 
 public func ylabel(axes: AxesType, str: String): Unit {
-    unsafe { c_axes_ylabel(axes.ptr, CString(str)) }
+    var cstr = unsafe { LibC.mallocCString(str) }
+    unsafe { c_axes_ylabel(axes.ptr, cstr) }
+    unsafe { LibC.free(cstr) }
 }
 
 public func legend(visible: Bool): Unit {
@@ -403,5 +432,7 @@ public func colormap(p: Palette, n!: Int64 = -1): Unit {
     } else {
         param = n
     }
-    unsafe { c_colormap_palette(CString(str_palette), param) }
+    var cstr_palette = unsafe { LibC.mallocCString(str_palette) }
+    unsafe { c_colormap_palette(cstr_palette, param) }
+    unsafe { LibC.free(cstr_palette) }
 }

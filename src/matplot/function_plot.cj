@@ -39,7 +39,9 @@ public func fimplicit(f: (Float64, Float64)->Float64, startx!:Float64 = -5.0, en
     let (X, Y, Z) = meshgrid(x, y, f)
     let row = X.getRows()
     let col = X.getCols()
-    let handle = unsafe { c_fimplicit(X.ptr, Y.ptr, Z.ptr, row, col, CString(line_spec)) }
+    var cstr_line_spec = unsafe { LibC.mallocCString(line_spec) }
+    let handle = unsafe { c_fimplicit(X.ptr, Y.ptr, Z.ptr, row, col, cstr_line_spec) }
+    unsafe { LibC.free(cstr_line_spec) }
     return Line(handle)
 }
 

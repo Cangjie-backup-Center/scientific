@@ -15,7 +15,9 @@ public class BoxChart {
     }
 
     public func box_style(style: BoxStyleOption) {
-        this.ptr = unsafe { c_box_style(this.ptr, CString(style.toString())) }
+        var cstr_style = unsafe { LibC.mallocCString(style.toString()) }
+        this.ptr = unsafe { c_box_style(this.ptr, cstr_style) }
+        unsafe { LibC.free(cstr_style) }
         return this
     }
 }
@@ -55,7 +57,9 @@ public func boxplot(x: Vector<Float64>, groups: Array<String>) {
     var a = unsafe { malloc(UIntNative(8 * x.size())) }
     var group_ptr = CPointer<CString>(a)
     for (i in 0..x.size()) {
-        unsafe { group_ptr.write(i, CString(groups[i])) }
+        var cstr_group = unsafe { LibC.mallocCString(groups[i]) }
+        unsafe { group_ptr.write(i, cstr_group) }
+        unsafe { LibC.free(cstr_group) }
     }
     let handle = unsafe { c_boxplot_str(x.ptr, group_ptr, x.size() ) }
     return BoxChart(handle)

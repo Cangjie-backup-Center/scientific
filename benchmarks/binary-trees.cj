@@ -36,7 +36,7 @@ class TreeNode {
 }
 
 func main() {
-  var start = Time.now()
+  var start = DateTime.now()
 
   let n: Int32 = 21
   let minDepth: Int32 = 4
@@ -67,6 +67,6 @@ func main() {
   }
   print("long lived tree of depth ${maxDepth}\t check: ${ longLivedTree.itemCheck() }\n")
 
-  var end = Time.now()
+  var end = DateTime.now()
   print("time = ${ end - start }\n")
 }
