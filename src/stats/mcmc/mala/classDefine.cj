@@ -28,20 +28,20 @@ open class McmcDist {
 
     var params = vector<Float64>([0.0, 1.0])
 
-    open func density(x: Float64): Float64 {
+    open public func density(x: Float64): Float64 {
         return 0.0
     }
 
-    open func density(x: Float64, params: Vector<Float64>): Float64 {
+    open public func density(x: Float64, params: Vector<Float64>): Float64 {
         return 0.0
     }
 
     @Differentiable[except: [this]]
-    open func logDensity(x: Float64): Float64 {
+    open public func logDensity(x: Float64): Float64 {
         return 0.0
     }
 
-    open func logDensity(x: Float64, params: Vector<Float64>): Float64 {
+    open public func logDensity(x: Float64, params: Vector<Float64>): Float64 {
         return 0.0
     }
 }
@@ -56,17 +56,17 @@ class NormalMcmcDist <: McmcDist {
         this.params = params
     }
 
-    override func density(x: Float64): Float64 {
+    override public func density(x: Float64): Float64 {
         return normalPDF(x, this.params[0], this.params[1])
     }
 
-    override func density(x: Float64, params: Vector<Float64>): Float64 {
+    override public func density(x: Float64, params: Vector<Float64>): Float64 {
         return normalPDF(x, params[0], params[1])
     }
 
     // We only need logDensity up to a constant
     @Differentiable[except: [this]]
-    override func logDensity(x: Float64): Float64 {
+    override public func logDensity(x: Float64): Float64 {
         return -mylog(this.params[1]) - ((x - this.params[0]) * (x - this.params[0])) / (2.0 * this.params[1] * this.params[1])
     }
 
@@ -92,7 +92,7 @@ class UniformMcmcDist <: McmcDist {
         this.params = params
     }
 
-    override func density(x: Float64): Float64 {
+    override public func density(x: Float64): Float64 {
         if(x < params[0]) {
             return 0.0
         } else if(x > params[1]) {
@@ -102,7 +102,7 @@ class UniformMcmcDist <: McmcDist {
         }
     }
 
-    override func density(x: Float64, params: Vector<Float64>): Float64 {
+    override public func density(x: Float64, params: Vector<Float64>): Float64 {
         if(x < params[0]) {
             return 0.0
         } else if(x > params[1]) {
@@ -124,11 +124,11 @@ class BinomialDist <: McmcDist {
         this.params = params
     }
 
-    override func density(x: Float64): Float64 {
+    override public func density(x: Float64): Float64 {
         return binomPDF(Int64(x), Int64(params[0]), params[1])
     }
 
-    override func density(x: Float64, params: Vector<Float64>): Float64 {
+    override public func density(x: Float64, params: Vector<Float64>): Float64 {
         return binomPDF(Int64(x), Int64(params[0]), params[1])
     }
 
@@ -148,11 +148,11 @@ class BetaMcmcDist <: McmcDist {
         this.params = params
     }
 
-    override func density(x: Float64): Float64 {
+    override public func density(x: Float64): Float64 {
         return Float64(betaPDF(x, params[0], params[1]))
     }
 
-    override func density(x: Float64, params: Vector<Float64>): Float64 {
+    override public func density(x: Float64, params: Vector<Float64>): Float64 {
         return Float64(betaPDF(x, params[0], params[1]))
     }
     
@@ -184,16 +184,16 @@ class ExponentialMcmcDist <: McmcDist {
         this.params = params
     }
 
-    override func density(x: Float64): Float64 {
+    override public func density(x: Float64): Float64 {
         return exponentialPDF(x, this.params[0])
     }
 
-    override func density(x: Float64, params: Vector<Float64>): Float64 {
+    override public func density(x: Float64, params: Vector<Float64>): Float64 {
         return exponentialPDF(x, params[0])
     }
     
     @Differentiable[except: [this]]
-    override func logDensity(x: Float64): Float64 {
+    override public func logDensity(x: Float64): Float64 {
         return mylog(this.params[0]) + (-this.params[0] * x)
     }
 
@@ -218,11 +218,11 @@ class PoissonMcmcDist <: McmcDist {
         this.params = params
     }
 
-    override func density(x: Float64): Float64 {
+    override public func density(x: Float64): Float64 {
         return poissonPDF(Int64(x), this.params[0])
     }
 
-    override func density(x: Float64, params: Vector<Float64>): Float64 {
+    override public func density(x: Float64, params: Vector<Float64>): Float64 {
         return poissonPDF(Int64(x), params[0])
     }
     
@@ -246,15 +246,15 @@ class GammaMcmcDist <: McmcDist {
         this.params = params
     }
 
-    override func density(x: Float64): Float64 {
+    override public func density(x: Float64): Float64 {
         return Float64(gammaPDF(x, params[0]))
     }
 
-    override func density(x: Float64, params: Vector<Float64>): Float64 {
+    override public func density(x: Float64, params: Vector<Float64>): Float64 {
         return Float64(gammaPDF(x, params[0]))
     }
 
-    override func logDensity(x: Float64): Float64 {
+    override public func logDensity(x: Float64): Float64 {
         return - gammaLog(this.params[0]) + (this.params[0] - 1.0) * mylog(x) - x
     }
 
