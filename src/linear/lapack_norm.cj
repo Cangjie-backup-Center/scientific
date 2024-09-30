@@ -1,4 +1,9 @@
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 /*
  * Compute the value of 1-norm, Frobenius norm, infinity-norm
@@ -26,7 +31,7 @@ foreign func LAPACKE_zlange(
     lda: IntNative             // leading dimension of A
 ): Float64
 
-public func norm(a: Matrix<Float64>, norm: Char): Float64 {
+public func norm(a: Matrix<Float64>, norm: Rune): Float64 {
     let LAPACK_COL_MAJOR: Int64 = 102
     let cnorm: UInt32 = UInt32(norm)
     let m = a.getRows()
@@ -38,7 +43,7 @@ public func norm(a: Matrix<Float64>, norm: Char): Float64 {
     return DLANGE
 }
 
-public func norm(a: Matrix<Complex64>, norm: Char): Float64 {
+public func norm(a: Matrix<Complex64>, norm: Rune): Float64 {
     let LAPACK_COL_MAJOR: Int64 = 102
     let cnorm: UInt32 = UInt32(norm)
     let m = a.getRows()
@@ -57,7 +62,7 @@ func testDlange() {
          [-1.0, 0.0, 1.0],
          [2.0, 3.0, 4.0]]
     )
-    let norm: Char = 'F'
+    let norm: Rune = r'F'
     let cnorm: UInt32 = UInt32(norm)
     let m = a.getRows()
     let n = a.getCols()
@@ -78,10 +83,10 @@ public class TestNorm {
              [-1.0, 0.0, 1.0],
              [2.0, 3.0, 4.0]]
         )
-        let frobenius_norm = norm(a, 'F')
-        let infinity_norm = norm(a, 'I')
-        let one_norm = norm(a, '1')
-        let max_norm = norm(a, 'M')
+        let frobenius_norm = norm(a, r'F')
+        let infinity_norm = norm(a, r'I')
+        let one_norm = norm(a, r'1')
+        let max_norm = norm(a, r'M')
 
         let expected_frobenius_norm = 7.745967
         let expected_infinity_norm = 9.0
@@ -100,10 +105,10 @@ public class TestNorm {
             [Complex64(0.0, -1.0), Complex64(0.0,  0.0), Complex64(0.0,  1.0)],
             [Complex64(0.0,  2.0), Complex64(0.0,  3.0), Complex64(0.0,  4.0)]
         ])
-        let frobenius_norm = norm(a, 'F')
-        let infinity_norm = norm(a, 'I')
-        let one_norm = norm(a, '1')
-        let max_norm = norm(a, 'M')
+        let frobenius_norm = norm(a, r'F')
+        let infinity_norm = norm(a, r'I')
+        let one_norm = norm(a, r'1')
+        let max_norm = norm(a, r'M')
 
         let expected_frobenius_norm = 7.745967
         let expected_infinity_norm = 9.0

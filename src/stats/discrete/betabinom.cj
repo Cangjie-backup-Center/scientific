@@ -1,7 +1,7 @@
-package stats.discrete
+package scientific.stats.discrete
 
-import stats.continuous.betaLog
-import stats.utils.comb
+import scientific.stats.continuous.betaLog
+import scientific.stats.utils.comb
 
 /*
  * Log of Probability density function

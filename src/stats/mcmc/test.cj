@@ -1,7 +1,7 @@
-package stats.mcmc
-from std import math.*
-from std import collection.*
-from std import io.*
+package scientific.stats.mcmc
+import std.math.*
+import std.collection.*
+import std.io.*
 
 // record Pair<T, U> {
 //     let x: T

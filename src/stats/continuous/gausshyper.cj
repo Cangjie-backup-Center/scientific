@@ -1,4 +1,4 @@
-package stats.continuous
+package scientific.stats.continuous
 
 
 foreign func hyp2f1(a: Float64, b: Float64, c: Float64, x: Float64): Float64

@@ -1,6 +1,6 @@
-package matplot
+package scientific.matplot
 
-import stats.summary.mean
+import scientific.stats.summary.mean
 
 /* Type for X, Y, Z, C: Float64 */
 

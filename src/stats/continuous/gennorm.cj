@@ -1,4 +1,4 @@
-package stats.continuous
+package scientific.stats.continuous
 
 
 foreign func igamc(t: Float64, k: Float64): Float64

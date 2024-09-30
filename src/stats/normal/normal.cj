@@ -1,14 +1,14 @@
-package stats.normal
+package scientific.stats.normal
 
-from std import math.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import stats.random.Random
-import linear.empty
-import linear.Vector
-import linear.Matrix
-import numbers.approxEqual
+import scientific.stats.random.Random
+import scientific.linear.empty
+import scientific.linear.Vector
+import scientific.linear.Matrix
+import scientific.numbers.approxEqual
 
 
 /*

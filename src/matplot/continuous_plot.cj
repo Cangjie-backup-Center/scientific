@@ -1,6 +1,6 @@
-package matplot
+package scientific.matplot
 
-import special.*
+import scientific.special.*
 
 public func besselJPlot() {
     fplot({x => besselJ(x, 0)}, 0.0, 10.0).display_name("n = 0")

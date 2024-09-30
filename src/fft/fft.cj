@@ -1,19 +1,19 @@
-package fft
+package scientific.fft
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import std.math.*
 
-import numbers.Complex64
-import numbers.sqrt
-import linear.empty
-import linear.vector
-import linear.Vector
-import linear.logspace
-import linear.approxEqual
-import linear.approxEqualC
-import linear.Matrix
-import linear.matrix
+import scientific.numbers.Complex64
+import scientific.numbers.sqrt
+import scientific.linear.empty
+import scientific.linear.vector
+import scientific.linear.Vector
+import scientific.linear.logspace
+import scientific.linear.approxEqual
+import scientific.linear.approxEqualC
+import scientific.linear.Matrix
+import scientific.linear.matrix
 
 /* Complex FFT (data has type Float64) */
 foreign func make_cfft_plan(length: UIntNative): CPointer<Unit>

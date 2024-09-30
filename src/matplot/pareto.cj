@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 
 /* Return pointer to pair<matplot::bars*, matplot::line*>.

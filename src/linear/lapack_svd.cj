@@ -1,5 +1,10 @@
-package linear
+package scientific.linear
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 /* Compute the singular value decomposition (SVD) of a real M-by-N
    matrix A.
@@ -28,11 +33,11 @@ public func svd(a: Matrix<Float64>, full_matrices!:Bool = true): (Matrix<Float64
     var jobu: UInt32
     var jobvt: UInt32
     if (full_matrices) {
-        jobu = UInt32('a')
-        jobvt = UInt32('a')
+        jobu = UInt32(r'a')
+        jobvt = UInt32(r'a')
     } else {
-        jobu = UInt32('s')
-        jobvt = UInt32('s')
+        jobu = UInt32(r's')
+        jobvt = UInt32(r's')
     }
     let acopy = a.copy()
     let m = acopy.getRows()
@@ -237,8 +242,8 @@ func testDgesvd() {
         [[1.0, 2.0, 3.0],
          [4.0, 5.0, 6.0]]
     )
-    let jobu: Char = 'a'
-    let jobvt: Char = 'a'
+    let jobu: Rune = r'a'
+    let jobvt: Rune = r'a'
     let cjobu: UInt32 = UInt32(jobu)
     let cjobvt: UInt32 = UInt32(jobvt)
     let m = a.getRows()

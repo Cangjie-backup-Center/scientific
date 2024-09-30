@@ -1,10 +1,10 @@
-package stats.multivariate
+package scientific.stats.multivariate
 
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import numbers.approxEqual
-import stats.continuous.gammaLog
+import scientific.numbers.approxEqual
+import scientific.stats.continuous.gammaLog
 
 
 /*

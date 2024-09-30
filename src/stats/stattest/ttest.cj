@@ -1,7 +1,7 @@
-package stats.stattest
+package scientific.stats.stattest
 
-import stats.normal.randn
-import stats.summary.variance
+import scientific.stats.normal.randn
+import scientific.stats.summary.variance
 
 /* Tests based on Student's t distribution */
 

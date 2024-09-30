@@ -1,4 +1,4 @@
-package stats.summary
+package scientific.stats.summary
 
 
 public func skew<T>(a: Vector<T>, bias!: Bool = true): T where T <: Float<T> {

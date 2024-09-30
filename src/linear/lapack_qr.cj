@@ -1,4 +1,9 @@
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 /* Compute the QR factorization of a matrix A. This functions returns
    information about elementary reflectors making up of Q.
@@ -151,8 +156,8 @@ func testDorgrq(): Unit {
 
 public func cj_dormqr(a: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
-    let side: Char = 'l'
-    let trans: Char = 'n'
+    let side: Rune = r'l'
+    let trans: Rune = r'n'
     let cside: UInt32 = UInt32(side)
     let ctrans: UInt32 = UInt32(trans)
     let m = a.getRows()
@@ -183,8 +188,8 @@ public func cj_dorgrq(a: Matrix<Float64>, tau: Vector<Float64>) {
 
 public func cj_dormqr_c(a: Matrix<Float64>, c: Matrix<Float64>, tau: Vector<Float64>): Matrix<Float64> {
     let LAPACK_COL_MAJOR: Int64 = 102
-    let side: Char = 'l'
-    let trans: Char = 'n'
+    let side: Rune = r'l'
+    let trans: Rune = r'n'
     let cside: UInt32 = UInt32(side)
     let ctrans: UInt32 = UInt32(trans)
     let m = a.getRows()
@@ -459,8 +464,8 @@ func testDormqr(): Unit {
     var cinfo = unsafe { LAPACKE_dgeqrf(LAPACK_COL_MAJOR, IntNative(m), IntNative(n),
                         a.ptr, IntNative(lda), tau.ptr) }
 
-    let side: Char = 'l'
-    let trans: Char = 'n'
+    let side: Rune = r'l'
+    let trans: Rune = r'n'
     let cside: UInt32 = UInt32(side)
     let ctrans: UInt32 = UInt32(trans)
 

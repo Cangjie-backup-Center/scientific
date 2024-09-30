@@ -1,6 +1,11 @@
 // LAPACK: functions for computing eigenvalues and eigenvectors.
 
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 /* Compute eigenvalue and eigenvectors of a general matrix. */
 foreign func LAPACKE_dgeev(

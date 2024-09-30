@@ -1,16 +1,16 @@
-package matplot
+package scientific.matplot
 
-from std import math.*
-from std import collection.*
-from std import io.*
-from std import fs.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.math.*
+import std.collection.*
+import std.io.*
+import std.fs.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import numbers.*
-import linear.*
-import stats.normal.randn
-import stats.normal.rand
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.normal.randn
+import scientific.stats.normal.rand
 
 foreign func c_area(
     y: CPointer<Unit>, row: Int64, col: Int64, base: Float64, stacked: Bool): CPointer<CPointer<Unit>>

@@ -1,5 +1,5 @@
-from std import math.*
-from std import time.*
+import std.math.*
+import std.time.*
 
 func fannkuchredux(n: Int64): Int64 {
   var perm = Array<Int64>(n, { i => 0 })

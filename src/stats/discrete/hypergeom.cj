@@ -1,4 +1,4 @@
-package stats.discrete
+package scientific.stats.discrete
 
 
 /*

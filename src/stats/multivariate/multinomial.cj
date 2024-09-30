@@ -1,4 +1,4 @@
-package stats.multivariate
+package scientific.stats.multivariate
 
 // TODO: case where X is a matrix, n is a vector.
 

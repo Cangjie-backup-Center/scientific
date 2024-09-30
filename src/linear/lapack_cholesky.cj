@@ -1,4 +1,9 @@
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 /* 
  * Computes the Cholesky decomposition of a symmetric

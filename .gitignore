@@ -19,3 +19,9 @@ _book
 
 testinfo.json
 testoutput.json
+
+*.errlog
+*.outlog
+*.bchir2
+target
+cjpm.lock

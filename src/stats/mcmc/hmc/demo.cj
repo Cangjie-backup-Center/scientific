@@ -1,18 +1,18 @@
-package stats.mcmc.hmc
+package scientific.stats.mcmc.hmc
 
-from std import time.*
+import std.time.*
 
-import linear.*
-import matplot.*
-import stats.mcmc.*
+import scientific.linear.*
+import scientific.matplot.*
+import scientific.stats.mcmc.*
 
 /*
-import stats.mcmc.plotTrace
-import stats.mcmc.plotAcf
-import stats.mcmc.ess
-import stats.mcmc.mmd
-import stats.mcmc.plotMmd_linear
-import stats.mcmc.readDataIris
+import scientific.stats.mcmc.plotTrace
+import scientific.stats.mcmc.plotAcf
+import scientific.stats.mcmc.ess
+import scientific.stats.mcmc.mmd
+import scientific.stats.mcmc.plotMmd_linear
+import scientific.stats.mcmc.readDataIris
 
 
 public interface Likelihood {

@@ -1,7 +1,7 @@
 package integral
 
-from std import math.*
-from std import util.*
+import std.math.*
+import std.util.*
 foreign func malloc(size: UIntNative) : CPointer<Unit>
 
 public func fun(x: Float64): Float64 {

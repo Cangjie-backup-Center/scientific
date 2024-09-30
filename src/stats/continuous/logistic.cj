@@ -1,4 +1,4 @@
-package stats.continuous
+package scientific.stats.continuous
 
 
 public func expit<T>(x: T): T where T <: Float<T> {

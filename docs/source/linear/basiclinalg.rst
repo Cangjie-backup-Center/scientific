@@ -94,7 +94,7 @@ Description
 .. function:: norm(A, norm)
 
     :param A: Matrix<Float64>
-    :param norm: Char, type of norm to compute. One of `F`, `I`, `1` and `M`.
+    :param norm: Rune, type of norm to compute. One of `F`, `I`, `1` and `M`.
     :return: Float64
 
     Compute the norm of a matrix.

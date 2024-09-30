@@ -1,11 +1,13 @@
-from std import io.*
-from std import os.*
-from std import argopt.*
-from std import convert.*
-from encoding import json.*
+package scientific
 
-import linear.benchmarks.*
-import matplot.testTCDF
+import std.io.*
+import std.os.*
+import std.argopt.*
+import std.convert.*
+import encoding.json.*
+
+import scientific.linear.benchmarks.*
+import scientific.matplot.testTCDF
 
 
 func runTests(): Unit {

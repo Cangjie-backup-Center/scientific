@@ -1,7 +1,7 @@
-package stats.stattest
+package scientific.stats.stattest
 
-import stats.normal.normalCDF
-import stats.continuous.tCDF
+import scientific.stats.normal.normalCDF
+import scientific.stats.continuous.tCDF
 
 public func norm_finish(z: Float64, alternative: String) {
     var prob: Float64

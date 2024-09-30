@@ -1,4 +1,4 @@
-package stats.summary
+package scientific.stats.summary
 
 
 func swap<T>(a: Vector<T>, i: Int64, j: Int64): Unit where T <: Float<T> {

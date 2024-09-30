@@ -1,4 +1,9 @@
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 /* Compute the LU factorization of a general m-by-n matrix. */
 foreign func LAPACKE_dgetrf(
@@ -92,7 +97,7 @@ public func luSolve(lu: Matrix<Float64>, piv: Vector<Int32>, b: Matrix<Float64>)
     let lda: Int64 = n
     let ldb: Int64 = n
     
-    let trans: Char = 'N'
+    let trans: Rune = r'N'
     let ctrans: UInt32 = UInt32(trans)
     var bcopy = b.copy()
     let info = unsafe { LAPACKE_dgetrs(IntNative(LAPACK_COL_MAJOR), UInt8(ctrans), IntNative(n), IntNative(nrhs),
@@ -226,7 +231,7 @@ func testDgetrs() {
     let lda: Int64 = n
     let ldb: Int64 = n
     var (lu_res, piv) = luFactor(a)
-    let trans: Char = 'N'
+    let trans: Rune = r'N'
     let ctrans: UInt32 = UInt32(trans)
     let info = unsafe { LAPACKE_dgetrs(IntNative(LAPACK_COL_MAJOR), UInt8(ctrans), IntNative(n), IntNative(nrhs), 
                         lu_res.ptr, IntNative(lda), piv.ptr, b.ptr, IntNative(ldb))}

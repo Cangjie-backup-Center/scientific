@@ -1,11 +1,11 @@
-package matplot
+package scientific.matplot
 
-import stats.random.Random
-import stats.normal.normalPDF
-import stats.normal.truncNormalPDF
-import stats.normal.randn_trunc
-import stats.continuous.*
-import stats.discrete.*
+import scientific.stats.random.Random
+import scientific.stats.normal.normalPDF
+import scientific.stats.normal.truncNormalPDF
+import scientific.stats.normal.randn_trunc
+import scientific.stats.continuous.*
+import scientific.stats.discrete.*
 
 /* Type for x, vals, edges: Float64 */
 foreign func c_hist(

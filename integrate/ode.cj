@@ -1,7 +1,7 @@
-package ode
+package scientific.ode
 
-from std import util.*
-from std import math.*
+import std.util.*
+import std.math.*
 
 public func fun1(x: Float64, y: Array<Float64>, j: Int64): Float64 {
   if (j == 1) {

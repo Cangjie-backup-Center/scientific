@@ -1,9 +1,9 @@
-package stats.correlation
+package scientific.stats.correlation
 
 /* F statistic and p-value */
 
-// from std import math.*
-import linear.sum
+// import std.math.*
+import scientific.linear.sum
 
 foreign func fdtrc(a: Int64, b: Int64, c: Float64): Float64
 

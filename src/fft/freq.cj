@@ -1,4 +1,4 @@
-package fft
+package scientific.fft
 
 // Digital filter frequency response
 public func freqz(b: Vector<Float64>, a: Vector<Float64>, worN!:Int64 = 512,

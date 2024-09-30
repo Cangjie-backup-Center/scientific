@@ -1,4 +1,4 @@
-package stats.test
+package scientific.stats.test
 
 foreign func gamma(t: Float64): Float64
 foreign func psi(t: Float64): Float64

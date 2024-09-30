@@ -1,11 +1,11 @@
-package stats.mcmc
+package scientific.stats.mcmc
 
-import linear.*
-import matplot.*
-import stats.normal.*
-import stats.continuous.*
-import stats.summary.*
-import stats.random.Random
+import scientific.linear.*
+import scientific.matplot.*
+import scientific.stats.normal.*
+import scientific.stats.continuous.*
+import scientific.stats.summary.*
+import scientific.stats.random.Random
 
 // foreign func malloc(size: UIntNative): CPointer<Unit>
 // foreign func genmn(param: CPointer<Float64>): CPointer<Float64>

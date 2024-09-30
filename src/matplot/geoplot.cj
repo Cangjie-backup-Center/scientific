@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 
 /* Type for latitude, longitude, sizes and colors: Float64 */

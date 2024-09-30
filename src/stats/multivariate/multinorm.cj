@@ -1,11 +1,11 @@
-package stats.multivariate
+package scientific.stats.multivariate
 
-from std import math.*
+import std.math.*
 
-import utils.*
-import linear.*
-import stats.random.*
-import stats.normal.randn
+import scientific.utils.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.randn
 
 /*
  *  Log of Probability density function.

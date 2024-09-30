@@ -1,6 +1,6 @@
-package stats.discrete
+package scientific.stats.discrete
 
-import stats.utils.*
+import scientific.stats.utils.*
 
 /*
  * Probability density function for binom distribution

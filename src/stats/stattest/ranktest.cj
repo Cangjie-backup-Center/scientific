@@ -1,13 +1,13 @@
-package stats.stattest
+package scientific.stats.stattest
 
 /* Rank tests and related functions. */
 
-from std import collection.*
+import std.collection.*
 
-import numbers.Real
-import numbers.sqrt
-import stats.random.Random
-import stats.normal.rand
+import scientific.numbers.Real
+import scientific.numbers.sqrt
+import scientific.stats.random.Random
+import scientific.stats.normal.rand
 
 public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float64> where T <: Real<T> & Hashable {
     let size = a.size()

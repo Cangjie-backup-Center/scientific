@@ -1,4 +1,4 @@
-package stats.summary
+package scientific.stats.summary
 
 
 public func kurtosis<T>(a: Vector<T>): T where T <: Float<T> {

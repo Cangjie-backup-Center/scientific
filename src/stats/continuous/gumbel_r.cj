@@ -1,4 +1,4 @@
-package stats.continuous
+package scientific.stats.continuous
 
 
 public let EULER = 0.577215664901532860606512090082402431042

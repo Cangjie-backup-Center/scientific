@@ -1,4 +1,7 @@
-package numbers
+package scientific.numbers
+
+import std.unittest.*
+import std.unittest.testmacro.*
 
 foreign func c_writeComplex64(ptr: CPointer<Unit>, real: Float64, imag: Float64): Unit
 foreign func c_getComplex64Real(ptr: CPointer<Unit>): Float64
@@ -21,7 +24,7 @@ public func assertApproxEqualC<T>(a: T, b: T, atol!:Float64 = 1e-7): Unit where 
         return ()
     } else {
         print("a = ${a}, b = ${b}\n")
-        throw AssertionException()
+        throw AssertException()
     }
 }
 

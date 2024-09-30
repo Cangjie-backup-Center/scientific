@@ -1,0 +1,8 @@
+[package]
+    cjc-version = "0.55.3"
+    name = "scientific"
+    description = "nothing here"
+    version = "0.1.0"
+    output-type = "executable"
+    compile-option = "-Woff unused"
+    command-option = "--enable-ad -L./src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lcephes -lpocketfft"

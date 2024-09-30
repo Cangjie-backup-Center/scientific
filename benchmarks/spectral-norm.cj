@@ -1,5 +1,5 @@
-from std import math.*
-from std import time.*
+import std.math.*
+import std.time.*
 
 func eval_A(i: Int64, j: Int64): Float64 {
   return Float64(1) / Float64(((i + j) * (i + j + 1) / 2 + i + 1))

@@ -1,17 +1,17 @@
-package numbers
+package scientific.numbers
 
-from std import math.abs as mabs
-from std import math.sqrt as msqrt
-from std import math.pow as mpow
-from std import math.log as mlog
-from std import math.log2 as mlog2
-from std import math.log10 as mlog10
-from std import math.exp as mexp
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.math.abs as mabs
+import std.math.sqrt as msqrt
+import std.math.pow as mpow
+import std.math.log as mlog
+import std.math.log2 as mlog2
+import std.math.log10 as mlog10
+import std.math.exp as mexp
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import utils.AssertionException
-import utils.assertEqual
+import scientific.utils.AssertionException
+import scientific.utils.assertEqual
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
@@ -53,6 +53,7 @@ public interface Number<T> <: Equatable<T> {
 public interface Real<T> <: Number<T> & Comparable<T> {
     static func abs(n: T): T
     func toFloat64(): Float64
+    operator func !=(other: T): Bool { this != other }
 }
 
 public func abs<T>(a: T): T where T <: Real<T> {
@@ -495,10 +496,10 @@ func sqrtsum<T>(a: Array<T>): T where T <: Float<T> {
 public class TestNumbers {
     @TestCase
     func testNumbers(): Unit {
-        let a1 = Array<Int32>([1, 2, 3, 4])
-        let a2 = Array<Int64>([1, 2, 3, 4])
-        let a3 = Array<Float32>([1.0, 2.0, 3.0, 4.0])
-        let a4 = Array<Float64>([1.0, 2.0, 3.0, 4.0])
+        let a1: Array<Int32> = [1, 2, 3, 4]
+        let a2: Array<Int64> = [1, 2, 3, 4]
+        let a3: Array<Float32> = [1.0, 2.0, 3.0, 4.0]
+        let a4: Array<Float64> = [1.0, 2.0, 3.0, 4.0]
         @Assert(approxEqual(sqrtsum(a3), Float32(6.14626), atol:1e-5))
         @Assert(approxEqual(sqrtsum(a4), Float64(6.14626), atol:1e-5))
     }    

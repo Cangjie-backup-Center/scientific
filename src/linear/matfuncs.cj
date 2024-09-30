@@ -1,10 +1,16 @@
-package linear
+package scientific.linear
+
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 public func expm(a: Matrix<Float64>): Matrix<Float64> {
     if (!a.isSquare()) {
         throw IllegalArgumentException("expm: matrix must be square")
     }
-    var A_L1 = norm(a,'1')
+    var A_L1 = norm(a, r'1')
     var e: Matrix<Float64> = eye(a.getRows(), a.getCols())
     var ucopy: Matrix<Float64> = e
     var vcopy: Matrix<Float64> = e
@@ -51,7 +57,7 @@ public func expm(a: Matrix<Complex64>): Matrix<Complex64> {
     if (!a.isSquare()) {
         throw IllegalArgumentException("expm: matrix must be square")
     }
-    var A_L1 = norm(a,'1')
+    var A_L1 = norm(a, r'1')
     var e: Matrix<Complex64> = eye(a.getRows(), a.getCols())
     var ucopy: Matrix<Complex64> = e
     var vcopy: Matrix<Complex64> = e
@@ -369,7 +375,7 @@ public func signm(A: Matrix<Float64>): Matrix<Float64> {
     var curA: Matrix<Float64> = A
     while (i < 100) {
         let nextA = 0.5 * (curA + inv(curA))
-        if (norm(nextA - curA, 'F') < 1e-9) {
+        if (norm(nextA - curA, r'F') < 1e-9) {
             return nextA
         } else {
             i += 1
@@ -392,7 +398,7 @@ public func sqrtm(A: Matrix<Float64>): Matrix<Float64> {
     while (i < 100) {
         let nextX = 0.5 * (X + inv(Y))
         let nextY = 0.5 * (Y + inv(X))
-        if (norm(nextX - X, 'F') < 1e-9 && norm(nextY - Y, 'F') < 1e-9) {
+        if (norm(nextX - X, r'F') < 1e-9 && norm(nextY - Y, r'F') < 1e-9) {
             return nextX
         } else {
             i += 1
@@ -414,7 +420,7 @@ public func logm(A: Matrix<Float64>): Matrix<Float64> {
     while (k < 100) {
         curA = sqrtm(curA)
         k += 1
-        if (norm(curA - I, 'F') < 1e-2) {
+        if (norm(curA - I, r'F') < 1e-2) {
             break
         }
     }

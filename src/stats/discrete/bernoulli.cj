@@ -1,11 +1,11 @@
-package stats.discrete
+package scientific.stats.discrete
 
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import numbers.approxEqual
-import stats.continuous.uniformSample
-import stats.random.*
+import scientific.numbers.approxEqual
+import scientific.stats.continuous.uniformSample
+import scientific.stats.random.*
 
 /*
  * Log of Probability density function

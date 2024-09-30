@@ -1,4 +1,4 @@
-package stats.continuous
+package scientific.stats.continuous
 
 
 foreign func k1(a: Float64): Float64

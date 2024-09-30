@@ -1,4 +1,9 @@
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 public func orthogonalProcrustes(a: Matrix<Float64>, b: Matrix<Float64>): (Matrix<Float64>, Float64) {
     var (u, w, vt) = svd(a.transpose() * b)

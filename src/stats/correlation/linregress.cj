@@ -1,8 +1,8 @@
-package stats.correlation
+package scientific.stats.correlation
 
-import stats.summary.mean
-import stats.summary.variance
-import stats.summary.covariance
+import scientific.stats.summary.mean
+import scientific.stats.summary.variance
+import scientific.stats.summary.covariance
 
 public struct LinregressResult {
     let slope: Float64

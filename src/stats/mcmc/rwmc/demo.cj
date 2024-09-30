@@ -1,11 +1,11 @@
-package stats.mcmc.rwmc
+package scientific.stats.mcmc.rwmc
 
-import linear.*
-import matplot.*
-import stats.mcmc.plotTrace
-import stats.mcmc.plotAcf
-import stats.mcmc.ess
-import stats.mcmc.mmd
+import scientific.linear.*
+import scientific.matplot.*
+import scientific.stats.mcmc.plotTrace
+import scientific.stats.mcmc.plotAcf
+import scientific.stats.mcmc.ess
+import scientific.stats.mcmc.mmd
 
 class McmcModule {
     // Prior distribution

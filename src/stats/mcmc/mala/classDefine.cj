@@ -1,15 +1,15 @@
-package stats.mcmc.mala
+package scientific.stats.mcmc.mala
 
-import utils.*
-import numbers.*
-import stats.normal.*
-import stats.continuous.*
-import stats.discrete.*
-import linear.Vector
-import stats.random.Random
-from std import collection.*
-from std import math.*
-import stats.mcmc.mylog
+import scientific.utils.*
+import scientific.numbers.*
+import scientific.stats.normal.*
+import scientific.stats.continuous.*
+import scientific.stats.discrete.*
+import scientific.linear.Vector
+import scientific.stats.random.Random
+import std.collection.*
+import std.math.*
+import scientific.stats.mcmc.mylog
 
 // @Differentiable
 // public func mylog(x: Float64): Float64 {

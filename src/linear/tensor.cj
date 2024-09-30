@@ -1,28 +1,29 @@
-package linear
+package scientific.linear
 
-from std import math.*
-from std import time.*
-from std import collection.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.math.*
+import std.time.*
+import std.collection.*
+import std.sort.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import numbers.Number
-import numbers.Real
-import numbers.Integer
-import numbers.Float
-import numbers.Complex
-import numbers.Complex32
-import numbers.Complex64
-import numbers.sqrt
-import numbers.power
-import numbers.abs
-import numbers.log10
-import numbers.approxEqual
-import numbers.approxEqualC
-import numbers.assertApproxEqual
-import numbers.assertApproxEqualC
-import utils.assertEqual
-import utils.AssertionException
+import scientific.numbers.Number
+import scientific.numbers.Real
+import scientific.numbers.Integer
+import scientific.numbers.Float
+import scientific.numbers.Complex
+import scientific.numbers.Complex32
+import scientific.numbers.Complex64
+import scientific.numbers.sqrt
+import scientific.numbers.power
+import scientific.numbers.abs
+import scientific.numbers.log10
+import scientific.numbers.approxEqual
+import scientific.numbers.approxEqualC
+import scientific.numbers.assertApproxEqual
+import scientific.numbers.assertApproxEqualC
+import scientific.utils.assertEqual
+import scientific.utils.AssertionException
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
@@ -336,7 +337,7 @@ public func vector<T>(ptr: CPointer<Unit>, size: Int64): Vector<T> where T <: Nu
     return Vector<T>(ptr, UIntNative(size))
 }
 
-extend Vector<T> <: ToString where T <: ToString {
+extend<T> Vector<T> <: ToString where T <: ToString {
     public func toString(): String {
         let builder = StringBuilder()
         builder.append("[")
@@ -352,7 +353,7 @@ extend Vector<T> <: ToString where T <: ToString {
     }
 }
 
-extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
+extend<T> Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
     public operator func ==(a: Vector<T>): Bool {
         var size = this.size()
         if (size != a.size()) {
@@ -371,7 +372,7 @@ extend Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
     }
 }
 
-extend Vector<T> where T <: Float<T> {
+extend<T> Vector<T> where T <: Float<T> {
     /*
      * Divide a vector by a scalar.
      */
@@ -398,7 +399,7 @@ extend Vector<T> where T <: Float<T> {
     }
 }
 
-extend Vector<T> where T <: Real<T> {
+extend<T> Vector<T> where T <: Real<T> {
     /*
      * Convert the vector to elements of type Float64.
      */
@@ -747,7 +748,7 @@ public func matrix<T>(ptr: CPointer<Unit>, rows: Int64, cols: Int64): Matrix<T> 
     return Matrix<T>(ptr, UIntNative(rows), UIntNative(cols))
 }
 
-extend Matrix<T> <: ToString where T <: ToString {
+extend<T> Matrix<T> <: ToString where T <: ToString {
     public func toString(): String {
         let builder = StringBuilder()
         builder.append("[")
@@ -764,7 +765,7 @@ extend Matrix<T> <: ToString where T <: ToString {
     }
 }
 
-extend Matrix<T> <: Equatable<Matrix<T>> where T <: Equatable<T> {
+extend<T> Matrix<T> <: Equatable<Matrix<T>> where T <: Equatable<T> {
     public operator func ==(a: Matrix<T>): Bool {
         if (this.shape() != a.shape()) {
             return false
@@ -786,7 +787,7 @@ extend Matrix<T> <: Equatable<Matrix<T>> where T <: Equatable<T> {
     }
 }
 
-extend Matrix<T> where T <: Real<T> {
+extend<T> Matrix<T> where T <: Real<T> {
     /*
      * Convert the matrix to elements of type Float64.
      */
@@ -872,7 +873,7 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
 
     public func toIndex(i: Int64): Array<Int64> {
         let d = this.dims.size
-        var index = Array<Int64>(d, item: 0)
+        var index = Array<Int64>(d, {_ => 0})
         var cur_i: Int64 = i
         for (j in 0..d) {
             index[j] = cur_i % this.dims[j]
@@ -977,7 +978,7 @@ public func tensor<T>(ptr: CPointer<Unit>, dims: Array<Int64>): Tensor<T> where 
     return Tensor<T>(ptr, dims)
 }
 
-extend Tensor<T> where T <: Real<T> {
+extend<T> Tensor<T> where T <: Real<T> {
     /*
      * Convert the tensor to elements of type Float64.
      */
@@ -1009,15 +1010,17 @@ public interface TensorOp<T> <: Number<T> where T <: Number<T> {
 
     /* Scalar-tensor multiplication */
     operator func *(a: Tensor<T>): Tensor<T>
+
+    operator func !=(other: T): Bool { this != other }
 }
 
-extend Vector<T> where T <: TensorOp<T> {
+extend<T> Vector<T> where T <: TensorOp<T> {
     public operator func *(right: Matrix<T>): Vector<T> {
         return T.vecmatprod(this, right)
     }
 }
 
-extend Matrix<T> where T <: TensorOp<T> {
+extend<T> Matrix<T> where T <: TensorOp<T> {
     public operator func *(right: Matrix<T>): Matrix<T> {
         return T.matprod(this, right)
     }

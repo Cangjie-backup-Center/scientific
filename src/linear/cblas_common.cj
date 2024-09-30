@@ -1,4 +1,4 @@
-package linear
+package scientific.linear
 
 let CblasRowMajor: Int64 = 101
 let CblasColMajor: Int64 = 102

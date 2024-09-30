@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 foreign func c_gcf(): CPointer<Unit>
 foreign func c_figure_draw(figure: CPointer<Unit>): Unit

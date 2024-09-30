@@ -1,4 +1,4 @@
-package stats.continuous
+package scientific.stats.continuous
 
 
 public func uniformPDF(x: Float64, start: Float64, end: Float64) {

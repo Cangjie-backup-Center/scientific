@@ -1,4 +1,4 @@
-package stats.continuous
+package scientific.stats.continuous
 
 
 foreign func erfc(a: Float64): Float64

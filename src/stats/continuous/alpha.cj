@@ -1,13 +1,13 @@
-package stats.continuous
+package scientific.stats.continuous
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import std.math.*
 
-import numbers.*
-import stats.normal.*
-import stats.utils.*
-import stats.random.Random
+import scientific.numbers.*
+import scientific.stats.normal.*
+import scientific.stats.utils.*
+import scientific.stats.random.Random
 
 
 /*

@@ -1,6 +1,11 @@
 // CBLAS Level 2 functions
 
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 /* Compute the product of a matrix and a vector alpha * A * x, and
    add the result to beta * y. The matrix A may be taken transpose.

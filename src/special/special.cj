@@ -1,10 +1,10 @@
-package special
+package scientific.special
 
-from std import math.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import numbers.approxEqual
+import scientific.numbers.approxEqual
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func rjbesl(x: Float64, alpha: Float64, nb: IntNative, b: CPointer<Float64>,

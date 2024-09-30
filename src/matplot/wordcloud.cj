@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 
 foreign func c_wordcloud(text: CString, black_list: CPointer<CString>, len: Int64): Unit

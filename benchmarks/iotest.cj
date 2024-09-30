@@ -1,5 +1,5 @@
-from std import io.*
-from std import convert.*
+import std.io.*
+import std.convert.*
 
 main(){
     Console.write("please input number:")

@@ -1,15 +1,15 @@
-package stats.mcmc.hmc
+package scientific.stats.mcmc.hmc
 
-from std import collection.*
+import std.collection.*
 
-import utils.*
-import numbers.*
-import stats.normal.*
-import stats.continuous.*
-import stats.discrete.*
-import linear.Vector
-import stats.random.Random
-import stats.mcmc.mylog
+import scientific.utils.*
+import scientific.numbers.*
+import scientific.stats.normal.*
+import scientific.stats.continuous.*
+import scientific.stats.discrete.*
+import scientific.linear.Vector
+import scientific.stats.random.Random
+import scientific.stats.mcmc.mylog
 
 
 open class McmcDist {

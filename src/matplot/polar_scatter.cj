@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 
 /* Type for theta, rho, sz, colors: Float64 */

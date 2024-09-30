@@ -1,13 +1,13 @@
-package stats.summary
+package scientific.stats.summary
 
-from std import math.*
-from std import collection.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.math.*
+import std.collection.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import numbers.*
-import linear.*
-import stats.random.Random
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.Random
 
 public func mean<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.size()

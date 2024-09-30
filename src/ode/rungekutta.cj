@@ -1,15 +1,15 @@
-package ode
+package scientific.ode
 
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-from std import math.*
-from std import collection.*
-from std import time.*
-from std import format.*
+import std.math.*
+import std.collection.*
+import std.time.*
+import std.format.*
 
-import matplot.*
-import linear.*
+import scientific.matplot.*
+import scientific.linear.*
 
 let MIN_FACTOR: Float64 = 0.2
 let MAX_FACTOR: Float64 = 10.0

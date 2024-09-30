@@ -1,4 +1,4 @@
-package stats.continuous
+package scientific.stats.continuous
 
 
 foreign func fdtr(a: Int32, b: Int32, t: Float64): Float64

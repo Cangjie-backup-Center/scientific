@@ -1,4 +1,4 @@
-package stats.multivariate
+package scientific.stats.multivariate
 
 
 /*

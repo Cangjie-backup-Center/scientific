@@ -1,5 +1,9 @@
-package linear
+package scientific.linear
 
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 foreign func LAPACKE_dgees(
     matrix_layout: IntNative,  // row or column major
@@ -17,8 +21,8 @@ foreign func LAPACKE_dgees(
 ): Int64
 
 public func schur(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
-    let jobvs: Char = 'v'
-    let sort: Char = 'n'
+    let jobvs: Rune = r'v'
+    let sort: Rune = r'n'
     let cjobvs: UInt32 = UInt32(jobvs)
     let csort: UInt32 = UInt32(sort)
     let select: Bool = false
@@ -37,8 +41,8 @@ public func schur(a: Matrix<Float64>): (Matrix<Float64>, Matrix<Float64>) {
 }
 
 func testDgees() {
-    let jobvs: Char = 'v'
-    let sort: Char = 'n'
+    let jobvs: Rune = r'v'
+    let sort: Rune = r'n'
     let cjobvs: UInt32 = UInt32(jobvs)
     let csort: UInt32 = UInt32(sort)
     let select: Bool = false

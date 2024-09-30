@@ -1,9 +1,9 @@
-package stats.correlation
+package scientific.stats.correlation
 
-import numbers.Real
-import linear.concat
-import stats.stattest.rankdata
-import stats.stattest.ttest_finish
+import scientific.numbers.Real
+import scientific.linear.concat
+import scientific.stats.stattest.rankdata
+import scientific.stats.stattest.ttest_finish
 
 public func spearmanr<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
         where T <: Real<T> & Hashable {

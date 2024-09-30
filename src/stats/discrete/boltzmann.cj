@@ -1,6 +1,6 @@
-package stats.discrete
+package scientific.stats.discrete
 
-from std import math.*
+import std.math.*
 
 /*
  * Log of Probability density function

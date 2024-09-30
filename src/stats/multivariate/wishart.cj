@@ -1,6 +1,6 @@
-package stats.multivariate
+package scientific.stats.multivariate
 
-import stats.continuous.multiGammaLog
+import scientific.stats.continuous.multiGammaLog
 
 /*
  *  Probability density function.

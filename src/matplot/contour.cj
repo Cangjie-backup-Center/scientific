@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 /* Contour. x, y, z, levels have type Float64. */
 foreign func c_contour(

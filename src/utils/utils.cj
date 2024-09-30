@@ -1,4 +1,4 @@
-package utils
+package scientific.utils
 
 public class AssertionException <: Exception {
     public init() {

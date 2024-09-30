@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 
 public func fplot3(fx: (Float64)->Float64, fy: (Float64)->Float64, 

@@ -1,7 +1,7 @@
-package C4LIB
+package scientific.C4LIB
 
-from std import math.*
-// from std import util.*
+import std.math.*
+// import std.util.*
 
 @C
 foreign func atan2(y: Float64, x: Float64): Float64
@@ -64,8 +64,7 @@ func c4_abs(c: FloatComplex): Float64 {
 */
 
   var value: Float64
-  value = sqrt ( pow ( creal ( c ), Float64(2) )
-	               + pow ( cimag ( c ), Float64(2) ) )
+  value = sqrt ( pow ( creal ( c ), Float64(2) ) + pow ( cimag ( c ), Float64(2) ) )
   
   return value
 }
@@ -389,8 +388,7 @@ func c4_mag(c: FloatComplex): Float64 {
 
 	var value: Float64
 
-	value = sqrt ( pow ( creal ( c ), 2.0 )
-	               + pow ( cimag ( c ), 2.0 ) )
+	value = sqrt ( pow ( creal ( c ), 2.0 ) + pow ( cimag ( c ), 2.0 ) )
 
 	return value
 }

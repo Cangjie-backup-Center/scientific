@@ -1,5 +1,5 @@
-from std import math.*
-from std import time.*
+import std.math.*
+import std.time.*
 
 class TreeNode {
   let left: Option<TreeNode>

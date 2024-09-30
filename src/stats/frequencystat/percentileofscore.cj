@@ -1,6 +1,6 @@
-package stats.frequencystat
+package scientific.stats.frequencystat
 
-from std import math.*
+import std.math.*
 
 public func percentileofscore(data: Vector<Float64>, score: Float64, kind!: String = "rank"): Float64 {
     var res = 0.0

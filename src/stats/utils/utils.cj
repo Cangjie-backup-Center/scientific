@@ -1,4 +1,4 @@
-package stats.utils
+package scientific.stats.utils
 
 // Calculating factorial
 public func fac(n: Int64): Int64 {

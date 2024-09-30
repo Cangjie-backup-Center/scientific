@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 
 /* Type for weights, x_data, y_data, z_data, line_widths: Float64

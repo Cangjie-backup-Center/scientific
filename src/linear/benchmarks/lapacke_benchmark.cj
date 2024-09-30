@@ -1,12 +1,12 @@
-package linear.benchmarks
+package scientific.linear.benchmarks
 
-from std import format.*
-from std import time.*
+import std.format.*
+import std.time.*
 
-import utils.assertEqual
-import stats.random.Random
-import stats.normal.randn
-import linear.*
+import scientific.utils.assertEqual
+import scientific.stats.random.Random
+import scientific.stats.normal.randn
+import scientific.linear.*
 
 public func multPerformance(dim: Int64, seed: Int64): Float64 {
     let m = Random(UInt32(seed))

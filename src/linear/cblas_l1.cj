@@ -1,6 +1,11 @@
 // CBLAS Level 1 functions
 
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 foreign func cblas_sasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float32
 foreign func cblas_dasum(n: Int64, a: CPointer<Unit>, incx: Int64): Float64

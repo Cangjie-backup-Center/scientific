@@ -1,19 +1,19 @@
-package stats.correlation
+package scientific.stats.correlation
 
 /* Pearson correlation coefficient and p-value */
 
-from std import math.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import linear.Vector
-import linear.vector
-import linear.empty
-import numbers.Float
-import stats.random.Random
-import stats.normal.randn
-import stats.continuous.betaCDF
-import numbers.approxEqual
+import scientific.linear.Vector
+import scientific.linear.vector
+import scientific.linear.empty
+import scientific.numbers.Float
+import scientific.stats.random.Random
+import scientific.stats.normal.randn
+import scientific.stats.continuous.betaCDF
+import scientific.numbers.approxEqual
 
 public func pearsonr<T>(x: Vector<T>, y: Vector<T>): (Float64, Float64) where T <: Float<T> {
     let n = x.size()

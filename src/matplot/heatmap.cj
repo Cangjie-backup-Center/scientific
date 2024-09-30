@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 
 /* Note: The same api and data generate different figures with original docs,

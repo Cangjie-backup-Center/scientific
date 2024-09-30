@@ -1,13 +1,13 @@
-package stats.random
+package scientific.stats.random
 
-from std import time.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.time.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import utils.assertEqual
-import linear.empty
-import linear.vector
-import linear.approxEqual
+import scientific.utils.assertEqual
+import scientific.linear.empty
+import scientific.linear.vector
+import scientific.linear.approxEqual
 
 let RK_STATE_LEN = 624
 foreign func malloc(size: UIntNative): CPointer<Unit>

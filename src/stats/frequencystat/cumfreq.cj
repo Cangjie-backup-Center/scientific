@@ -1,10 +1,10 @@
-package stats.frequencystat
+package scientific.stats.frequencystat
 
-import linear.linspace
-import linear.max
-import linear.min
-import linear.Vector
-import linear.vector
+import scientific.linear.linspace
+import scientific.linear.max
+import scientific.linear.min
+import scientific.linear.Vector
+import scientific.linear.vector
 
 public class CumfreqRes {
     public let cumcount: Vector<Float64>

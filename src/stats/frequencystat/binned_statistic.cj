@@ -1,10 +1,10 @@
-package stats.frequencystat
+package scientific.stats.frequencystat
 
-import stats.summary.variance
-import stats.summary.std
-import linear.sorted
-import linear.sum
-from std import collection.*
+import scientific.stats.summary.variance
+import scientific.stats.summary.std
+import scientific.linear.sorted
+import scientific.linear.sum
+import std.collection.*
 
 
 public class BinnedStatisticRes {

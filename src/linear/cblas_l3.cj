@@ -1,7 +1,11 @@
 // CBLAS Level 3 functions
 
-package linear
+package scientific.linear
 
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 
 /* Compute the product of two matrices alpha * A * B and add the result
    to beta * C. Either of A or B may be taken transpose.

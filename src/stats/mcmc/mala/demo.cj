@@ -1,8 +1,8 @@
-package stats.mcmc.mala
+package scientific.stats.mcmc.mala
 
-import linear.*
-import matplot.*
-import stats.mcmc.*
+import scientific.linear.*
+import scientific.matplot.*
+import scientific.stats.mcmc.*
 
 /*
 class McmcModule {

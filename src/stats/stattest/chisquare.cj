@@ -1,16 +1,16 @@
-package stats.stattest
+package scientific.stats.stattest
 
 /* Power-divergence and chi-square test. */
 
-from std import math.*
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import linear.*
-import numbers.Float
-import numbers.approxEqual
-import stats.summary.mean
-import stats.continuous.chisqCDF
+import scientific.linear.*
+import scientific.numbers.Float
+import scientific.numbers.approxEqual
+import scientific.stats.summary.mean
+import scientific.stats.continuous.chisqCDF
 
 /*
  * Cressie-Read power divergence statistic and goodness of fit.

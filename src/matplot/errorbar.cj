@@ -1,4 +1,4 @@
-package matplot
+package scientific.matplot
 
 
 /* x, y and errors have type Float64 */

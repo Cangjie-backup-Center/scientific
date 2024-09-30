@@ -1,6 +1,6 @@
-package stats.correlation
+package scientific.stats.correlation
 
-import stats.stattest.norm_finish
+import scientific.stats.stattest.norm_finish
 
 public func kendalltau<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
         where T <: Real<T> {

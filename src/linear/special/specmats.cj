@@ -1,33 +1,33 @@
 /* Special matrices */
 
-package linear.special
+package scientific.linear.special
 
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+import std.math.*
 
-import numbers.Number
-import numbers.Float
-import numbers.Real
-import numbers.power
-import numbers.Complex64
-import numbers.approxEqualC
-import linear.Vector
-import linear.vector
-import linear.zeros
-import linear.Matrix
-import linear.matrix
-import linear.empty
-import linear.approxEqual
-import linear.arange
-import linear.diag
-import linear.toComplex64
-import linear.expm
-import linear.hstack
-import linear.vstack
-import linear.*
-import stats.utils.comb
-import utils.AssertionException
+import scientific.numbers.Number
+import scientific.numbers.Float
+import scientific.numbers.Real
+import scientific.numbers.power
+import scientific.numbers.Complex64
+import scientific.numbers.approxEqualC
+import scientific.linear.Vector
+import scientific.linear.vector
+import scientific.linear.zeros
+import scientific.linear.Matrix
+import scientific.linear.matrix
+import scientific.linear.empty
+import scientific.linear.approxEqual
+import scientific.linear.arange
+import scientific.linear.diag
+import scientific.linear.toComplex64
+import scientific.linear.expm
+import scientific.linear.hstack
+import scientific.linear.vstack
+import scientific.linear.*
+import scientific.stats.utils.comb
+import scientific.utils.AssertionException
 
 
 public func vander<T>(x: Vector<T>, N: Int64, increasing!:Bool = false): Matrix<T> where T <: Float<T> {

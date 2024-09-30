@@ -1,4 +1,4 @@
-package stats.stattest
+package scientific.stats.stattest
 
 
 foreign func smirnov(a: Int64, b: Float64): Float64

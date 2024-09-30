@@ -1,4 +1,10 @@
-package linear
+package scientific.linear
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.utils.assertEqual
 
 /* Solve a system of linear equations for general matrix. */
 foreign func LAPACKE_dgesv(
@@ -86,14 +92,14 @@ public func solveTriangular(a: Matrix<Float64>, b: Matrix<Float64>, lower: Bool)
     let lda = N
     let ldb = N
     let nrhs: Int64 = b.getCols()
-    var uplo: Char = 'U'
+    var uplo: Rune = r'U'
     if (lower) {
         uplo = 'L'
     } else {
         uplo = 'U'
     }
-    let trans: Char = 'N'
-    let diag: Char = 'N'
+    let trans: Rune = r'N'
+    let diag: Rune = r'N'
     let cuplo: UInt32 = UInt32(uplo)
     let ctrans: UInt32 = UInt32(trans)
     let cdiag: UInt32 = UInt32(diag)
@@ -261,9 +267,9 @@ func testDtrtrs() {
     let lda = N
     let ldb = N
     let nrhs: Int64 = 1
-    let uplo: Char = 'L'
-    let trans: Char = 'N'
-    let diag: Char = 'N'
+    let uplo: Rune = r'L'
+    let trans: Rune = r'N'
+    let diag: Rune = r'N'
     let cuplo: UInt32 = UInt32(uplo)
     let ctrans: UInt32 = UInt32(trans)
     let cdiag: UInt32 = UInt32(diag)
