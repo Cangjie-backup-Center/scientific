@@ -1010,8 +1010,6 @@ public interface TensorOp<T> <: Number<T> where T <: Number<T> {
 
     /* Scalar-tensor multiplication */
     operator func *(a: Tensor<T>): Tensor<T>
-
-    operator func !=(other: T): Bool { this != other }
 }
 
 extend<T> Vector<T> where T <: TensorOp<T> {

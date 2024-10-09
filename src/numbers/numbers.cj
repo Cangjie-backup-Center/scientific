@@ -39,7 +39,7 @@ foreign func c_writeFloat32(ptr: CPointer<Unit>, val: Float32): Unit
 foreign func c_writeFloat64(ptr: CPointer<Unit>, val: Float64): Unit
 
 
-public interface Number<T> <: Equatable<T> {
+public interface Number<T> where T <: Equatable<T> {
     static func fromInt(n: Int64): T
     static func getSize(): Int64
     static func getType(): String
@@ -50,23 +50,22 @@ public interface Number<T> <: Equatable<T> {
     operator func *(right: T): T
 }
 
-public interface Real<T> <: Number<T> & Comparable<T> {
+public interface Real<T> <: Number<T> & Comparable<T> where T <: Equatable<T> {
     static func abs(n: T): T
     func toFloat64(): Float64
-    operator func !=(other: T): Bool { this != other }
 }
 
 public func abs<T>(a: T): T where T <: Real<T> {
     return T.abs(a)
 }
 
-public interface Integer<T> <: Real<T> {
+public interface Integer<T> <: Real<T> where T <: Equatable<T> {
 }
 
-public interface UnsignedInteger<T> <: Integer<T> {
+public interface UnsignedInteger<T> <: Integer<T> where T <: Equatable<T> {
 }
 
-public interface SignedInteger<T> <: Integer<T> {
+public interface SignedInteger<T> <: Integer<T> where T <: Equatable<T> {
 }
 
 extend Int8 <: SignedInteger<Int8> {
@@ -309,7 +308,7 @@ extend UInt64 <: SignedInteger<UInt64> {
     }
 }
 
-public interface Float<T> <: Real<T> {
+public interface Float<T> <: Real<T> where T <: Equatable<T> {
     static func fromFloat(a: Float64): T
     static func sqrt(n: T): T
     static func power(base: T, exponent: T): T
