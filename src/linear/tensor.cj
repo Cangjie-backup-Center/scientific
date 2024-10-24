@@ -1765,7 +1765,7 @@ public class TestTensor {
         var ls1 = vector<Float64>(
             [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
         )
-        var ls2 = ls1.apply(sin)
+        var ls2 = ls1.apply({t => sin(t)})
         @Assert(approxEqual(ls2, vector<Float64>(
             [0.000000, 0.099833, 0.198669, 0.295520, 0.389418, 0.479426,
             0.564642, 0.644218, 0.717356, 0.783327, 0.841471]

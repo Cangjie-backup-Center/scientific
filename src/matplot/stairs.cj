@@ -1,5 +1,14 @@
 package scientific.matplot
 
+import std.collection.*
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for x and y: Float64 */
 foreign func c_stairs_y(
@@ -158,7 +167,7 @@ public func stairs(y: Matrix<Float64>, line_spec!:String = ""): Array<Stair> {
 
 public func testStairs1() {
     let x = linspace(0.0, 4.0 * Float64.PI, num: 40);
-    let y = x.apply(sin)
+    let y = x.apply({t => sin(t)})
     figure();
     stairs(y);
 
@@ -180,7 +189,7 @@ public func testStairs2() {
 
 public func testStairs3() {
     let x = linspace(0.0, 4.0 * Float64.PI, num: 40)
-    let y = x.apply(sin)
+    let y = x.apply({t => sin(t)})
 
     figure()
     stairs(x, y)
@@ -218,7 +227,7 @@ public func testStairs5() {
 
 public func testStairs6() {
     let x = linspace(0.0, 4.0 * Float64.PI, num: 20)
-    let y = x.apply(sin)
+    let y = x.apply({t => sin(t)})
 
     figure()
     stairs(x, y, line_spec: "-.or")
@@ -228,7 +237,7 @@ public func testStairs6() {
 
 public func testStairs7() {
     let x = linspace(0.0, 4.0 * Float64.PI, num: 20)
-    let y = x.apply(sin)
+    let y = x.apply({t => sin(t)})
     stairs(x, y).line_width(2.0).marker("d").marker_face_color("c")
     save("./tests/imgs/stairs/stairs_7.svg", "svg")
     clear()

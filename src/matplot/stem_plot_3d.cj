@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Return pointer to matplot::line.
    Type for x, y and z: Float64 */
@@ -64,7 +72,7 @@ public func stem3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>,
 
 public func testStemPlot3d1() {
     let x = linspace<Float64>(-Float64.PI / 2.0, Float64.PI / 2.0, num: 40)
-    let z = x.apply(cos)
+    let z = x.apply({t => cos(t)})
 
     stem3(z)
     save("./tests/imgs/stem_plot_3d/stem_plot_3d_1.svg", "svg")
@@ -74,7 +82,7 @@ public func testStemPlot3d1() {
 public func testStemPlot3d2() {
     let x = vector<Float64>(40, 1.0)
     let y = linspace<Float64>(-Float64.PI / 2.0, Float64.PI / 2.0, num: 40)
-    let z = y.apply(cos)
+    let z = y.apply({t => cos(t)})
 
     stem3(x, y, z)
     save("./tests/imgs/stem_plot_3d/stem_plot_3d_2.svg", "svg")
@@ -85,8 +93,8 @@ public func testStemPlot3d3() {
     let x = linspace<Float64>(-Float64.PI / 2.0, Float64.PI / 2.0, num: 40)
 
     let Z = empty<Float64>(2, 40)
-    Z[0] = x.apply(sin);
-    Z[1] = x.apply(cos);
+    Z[0] = x.apply({t => sin(t)});
+    Z[1] = x.apply({t => cos(t)});
 
     stem3(Z)
     save("./tests/imgs/stem_plot_3d/stem_plot_3d_3.svg", "svg")
@@ -95,7 +103,7 @@ public func testStemPlot3d3() {
 
 public func testStemPlot3d4() {
     let x = linspace<Float64>(-5.0, 5.0, num: 60)
-    let y = x.apply(cos)
+    let y = x.apply({t => cos(t)})
     let z = x.apply({x => pow(x, 2.0)})
     
     stem3(x, y, z)
@@ -127,7 +135,7 @@ public func testStemPlot3d5() {
 
 public func testStemPlot3d6() {
     let x = linspace<Float64>(-Float64.PI, Float64.PI, num: 40)
-    let z = x.apply(cos)
+    let z = x.apply({t => cos(t)})
 
     stem3(z, line_spec: "filled")
     save("./tests/imgs/stem_plot_3d/stem_plot_3d_6.svg", "svg")
@@ -136,7 +144,7 @@ public func testStemPlot3d6() {
 
 public func testStemPlot3d7() {
     let x = linspace<Float64>(-Float64.PI, Float64.PI, num: 40)
-    let z = x.apply(cos)
+    let z = x.apply({t => cos(t)})
 
     stem3(z, line_spec: "--*m")
     save("./tests/imgs/stem_plot_3d/stem_plot_3d_7.svg", "svg")
@@ -145,8 +153,8 @@ public func testStemPlot3d7() {
 
 public func testStemPlot3d8() {
     let theta = linspace<Float64>(0.0, 2.0 * Float64.PI)
-    let x = theta.apply(cos)
-    let y = theta.apply(sin)
+    let x = theta.apply({t => cos(t)})
+    let y = theta.apply({t => sin(t)})
     let z = theta
 
     stem3(x, y, z, line_spec: ":*m")
@@ -156,7 +164,7 @@ public func testStemPlot3d8() {
 
 public func testStemPlot3d9() {
     let x = linspace<Float64>(-Float64.PI, Float64.PI, num: 40)
-    let z = x.apply(cos)
+    let z = x.apply({t => cos(t)})
 
     stem3(z).marker("s").marker_color("m").marker_face_color("g")
     save("./tests/imgs/stem_plot_3d/stem_plot_3d_9.svg", "svg")

@@ -1,5 +1,10 @@
 package scientific.stats.summary
 
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
 
 func swap<T>(a: Vector<T>, i: Int64, j: Int64): Unit where T <: Float<T> {
     let tmp: T = a[i]

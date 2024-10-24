@@ -1,7 +1,7 @@
 package scientific
 
 import std.io.*
-import std.os.*
+import std.process.*
 import std.argopt.*
 import std.convert.*
 import encoding.json.*
@@ -18,7 +18,7 @@ func runTests(): Unit {
 
 main() {
     // Check for system arguments
-    let args = os.getArgs()
+    let args = Process.arguments
     let argOpt = ArgOpt(args, "", Array<String>(["size=", "seed=", "test="]))
     let test: Option<String> = argOpt.getArg("--test")
     match (test) {

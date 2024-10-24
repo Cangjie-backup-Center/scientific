@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for x and explode: Float64 */
 foreign func c_pie_ex(x: CPointer<Unit>, explode: CPointer<Unit>, len: Int64): Unit

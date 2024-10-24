@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for x, y and z: Float64 */
 foreign func c_plot3(
@@ -30,8 +38,8 @@ public func plot3(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, z: Vec
 
 public func testPlot3d1() {
     let t = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 500)
-    let st = t.apply(sin)
-    let ct = t.apply(cos)
+    let st = t.apply({t => sin(t)})
+    let ct = t.apply({t => cos(t)})
     plot3(st, ct, t)
     save("./tests/imgs/line_plot_3d/plot3d_1.svg", "svg")
     clear()
@@ -41,12 +49,12 @@ public func testPlot3d2() {
     let t = linspace<Float64>(0.0, Float64.PI, num: 500)
     let xt1 = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     let yt1 = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
-    let zt1 = t.apply(cos)
+    let zt1 = t.apply({t => cos(t)})
     plot3(xt1, yt1, zt1)
     hold(true)
     let xt2 = t.apply({x: Float64 => sin(x) * cos(12.0 * x)})
     let yt2 = t.apply({x: Float64 => sin(x) * sin(12.0 * x)})
-    let zt2 = t.apply(cos)
+    let zt2 = t.apply({t => cos(t)})
     plot3(xt2, yt2, zt2)
     save("./tests/imgs/line_plot_3d/plot3d_2.svg", "svg")
     clear()   
@@ -65,7 +73,7 @@ public func testPlot3d3() {
     Y[1] = t.apply({x: Float64 => sin(x) * sin(12.0 * x)})
     Y[2] = t.apply({x: Float64 => sin(x) * sin(20.0 * x)})
 
-    let z = t.apply(cos)
+    let z = t.apply({t => cos(t)})
 
     plot3(X[0], Y[0], z)
     hold(true)
@@ -91,8 +99,8 @@ public func testPlot3d4() {
 
 public func testPlot3d5() {
     let t = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 200)
-    let xt = t.apply(sin)
-    let yt = t.apply(cos)
+    let xt = t.apply({t => sin(t)})
+    let yt = t.apply({t => cos(t)})
     plot3(xt, yt, t, line_spec: "-ob").marker_size(10.0).marker_face_color("#D9FFFF")
     xlabel("x(t)")
     ylabel("y(t)")
@@ -103,8 +111,8 @@ public func testPlot3d5() {
 
 public func testPlot3d6() {
     let t = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 200)
-    let xt1 = t.apply(sin)
-    let yt1 = t.apply(cos)
+    let xt1 = t.apply({t => sin(t)})
+    let yt1 = t.apply({t => cos(t)})
     let xt2 = t.apply({t => sin(2.0 * t)})
     let yt2 = t.apply({t => cos(2.0 * t)})
     plot3(xt1, yt1, t, line_spec: "--")
@@ -128,8 +136,8 @@ public func testPlot3d8() {
     let ax1 = nexttile()
 
     let t1 = linspace<Float64>(0.0, 10.0 * Float64.PI, num: 200)
-    let xt1 = t1.apply(sin)
-    let yt1 = t1.apply(cos)
+    let xt1 = t1.apply({t => sin(t)})
+    let yt1 = t1.apply({t => cos(t)})
     plot3(ax1, xt1, yt1, t1)
     title(ax1, "Helix with 5 Turns")
 
@@ -162,7 +170,7 @@ public func testPlot3d10() {
     let t = linspace<Float64>(0.0, Float64.PI, num: 500)
     let xt = t.apply({x: Float64 => sin(x) * cos(10.0 * x)})
     let yt = t.apply({x: Float64 => sin(x) * sin(10.0 * x)})
-    let zt = t.apply(cos)
+    let zt = t.apply({t => cos(t)})
     let p = plot3(xt, yt, zt, line_spec: "-o")
     p.marker_indices(vector<Int64>([200]))
     save("./tests/imgs/line_plot_3d/plot3d_10.svg", "svg")

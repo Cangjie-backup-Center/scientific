@@ -3,8 +3,8 @@ package scientific.stats.frequencystat
 import std.unittest.*
 import std.unittest.testmacro.*
 
-import scientific.linear.approxEqual
-import scientific.numbers.approxEqual
+import scientific.numbers.*
+import scientific.linear.*
 
 public class RelfreqRes {
     public let frequency: Vector<Float64>

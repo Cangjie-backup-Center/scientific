@@ -1,5 +1,12 @@
 package scientific.stats.continuous
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.utils.*
+import scientific.stats.random.*
 
 /*
  * Probability density function for erlang distribution

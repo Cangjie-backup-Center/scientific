@@ -1,11 +1,13 @@
 package scientific.stats.frequencystat
 
+import std.collection.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
 import scientific.stats.summary.variance
 import scientific.stats.summary.std
-import scientific.linear.sorted
-import scientific.linear.sum
-import std.collection.*
-
+import scientific.numbers.*
+import scientific.linear.*
 
 public class BinnedStatisticRes {
     let statistic: Vector<Float64>
@@ -77,7 +79,7 @@ public func binned_statistic(data: Vector<Float64>, values: Vector<Float64>, ran
 
     let statistic = vector<Float64>(numbins, 0.0)
 
-    let arrlist = Array<ArrayList<Float64>>(numbins, item: ArrayList<Float64>()) 
+    let arrlist = Array<ArrayList<Float64>>(numbins, {_ => ArrayList<Float64>()}) 
     for (i in 0..numbins) {
         arrlist[i] = ArrayList<Float64>()
     }

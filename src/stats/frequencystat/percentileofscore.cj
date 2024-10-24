@@ -1,6 +1,11 @@
 package scientific.stats.frequencystat
 
 import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
 
 public func percentileofscore(data: Vector<Float64>, score: Float64, kind!: String = "rank"): Float64 {
     var res = 0.0
@@ -22,13 +27,13 @@ public func percentileofscore(data: Vector<Float64>, score: Float64, kind!: Stri
         }
     }
 
-    if (kind.equals("rank")) {
+    if (kind == "rank") {
         m = Float64(m2 + 1 + m1) * 0.5
-    } else if (kind.equals("weak")) {
+    } else if (kind == "weak") {
         m = Float64(m1)
-    } else if (kind.equals("strict")) {
+    } else if (kind == "strict") {
         m = Float64(m2)
-    } else if (kind.equals("mean")) {
+    } else if (kind == "mean") {
         m = Float64(m2 + m1) * 0.5
     } 
 

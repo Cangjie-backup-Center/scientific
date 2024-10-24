@@ -1,6 +1,15 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
 import scientific.special.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
+import scientific.stats.continuous.*
 
 public func besselJPlot() {
     fplot({x => besselJ(x, 0)}, 0.0, 10.0).display_name("n = 0")

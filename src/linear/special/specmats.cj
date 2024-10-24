@@ -324,8 +324,8 @@ public class TestSpecialMatrix {
         var C = matrix<Int64>(
             [[7]]
         )
-        var arr = Array<Matrix<Int64>>([A, B, C])
-        
+        var arr = [A, B, C]
+
         let expected_res = matrix<Int64>(
             [[1, 0, 0, 0, 0, 0],
              [0, 1, 0, 0, 0, 0],

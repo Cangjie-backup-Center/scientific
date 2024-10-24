@@ -1,9 +1,15 @@
 package scientific.stats.correlation
 
-import scientific.numbers.Real
-import scientific.linear.concat
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.linear.*
+import scientific.numbers.*
+import scientific.stats.random.*
 import scientific.stats.stattest.rankdata
 import scientific.stats.stattest.ttest_finish
+import scientific.stats.summary.*
 
 public func spearmanr<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
         where T <: Real<T> & Hashable {

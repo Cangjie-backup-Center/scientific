@@ -1,5 +1,14 @@
 package scientific.matplot
 
+import std.collection.*
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for x and y: Float64 */
 foreign func c_stemplot(
@@ -74,7 +83,7 @@ public func testStemPlot1() {
     let x = linspace<Float64>(0.0, 2.0 * Float64.PI, num: 50)
 
     let Y = empty<Float64>(2, 50);
-    Y[0] = x.apply(cos);
+    Y[0] = x.apply({t => cos(t)});
     Y[1] = x.apply({x => 0.5 * sin(x)})
 
     stem(Y, line_spec: "-o")
@@ -84,7 +93,7 @@ public func testStemPlot1() {
 
 public func testStemPlot2() {
     let x = linspace(0.0, 2.0 * Float64.PI, num: 50)
-    let y = x.apply(cos)
+    let y = x.apply({t => cos(t)})
 
     stem(x, y)
     save("./tests/imgs/stem_plot/stem_plot_2.svg", "svg")
@@ -95,7 +104,7 @@ public func testStemPlot3() {
     let x = linspace<Float64>(0.0, 2.0 * Float64.PI, num: 50)
 
     let Y = empty<Float64>(2, 50);
-    Y[0] = x.apply(cos);
+    Y[0] = x.apply({t => cos(t)});
     Y[1] = x.apply({x => 0.5 * sin(x)})
 
     stem(x, Y)
@@ -105,10 +114,10 @@ public func testStemPlot3() {
 
 public func testStemPlot4() {
     let x1 = linspace(0.0, 2.0 * Float64.PI, num: 50)
-    let y1 = x1.apply(cos)
+    let y1 = x1.apply({t => cos(t)})
 
     let x2 = linspace(Float64.PI, 3.0 * Float64.PI, num: 50)
-    let y2 = x2.apply(sin) * 0.5
+    let y2 = x2.apply({t => sin(t)}) * 0.5
 
     stem(x1, y1);
     hold(true);

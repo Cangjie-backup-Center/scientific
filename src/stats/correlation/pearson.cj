@@ -6,14 +6,12 @@ import std.math.*
 import std.unittest.*
 import std.unittest.testmacro.*
 
-import scientific.linear.Vector
-import scientific.linear.vector
-import scientific.linear.empty
-import scientific.numbers.Float
+import scientific.linear.*
+import scientific.numbers.*
 import scientific.stats.random.Random
 import scientific.stats.normal.randn
 import scientific.stats.continuous.betaCDF
-import scientific.numbers.approxEqual
+import scientific.stats.summary.*
 
 public func pearsonr<T>(x: Vector<T>, y: Vector<T>): (Float64, Float64) where T <: Float<T> {
     let n = x.size()

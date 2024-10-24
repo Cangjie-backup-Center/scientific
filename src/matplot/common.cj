@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
+
 foreign func c_gcf(): CPointer<Unit>
 foreign func c_figure_draw(figure: CPointer<Unit>): Unit
 foreign func c_get_figure_width(figure: CPointer<Unit>): UInt32

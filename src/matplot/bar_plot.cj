@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.collection.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for x, y, label_x, label_y: Float64 */
 foreign func c_bar_y(y: CPointer<Unit>, y_len: Int64): CPointer<Unit>
@@ -24,8 +32,8 @@ foreign func c_bar_face_colors(
 
 public func text(label_x: ArrayList<Float64>, label_y: ArrayList<Float64>,
                  labels: ArrayList<String>): Unit {
-    let vec_label_x = vector<Float64>(Array<Float64>(label_x))
-    let vec_label_y = vector<Float64>(Array<Float64>(label_y))
+    let vec_label_x = vector<Float64>(label_x.toArray())
+    let vec_label_y = vector<Float64>(label_y.toArray())
 
     let size = label_x.size
     var a = unsafe { malloc(UIntNative(8 * size)) }

@@ -1,9 +1,10 @@
 package scientific.stats.discrete
 
+import std.math.*
 import std.unittest.*
 import std.unittest.testmacro.*
 
-import scientific.numbers.approxEqual
+import scientific.numbers.*
 import scientific.stats.continuous.uniformSample
 import scientific.stats.random.*
 

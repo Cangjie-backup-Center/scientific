@@ -1,5 +1,11 @@
 package scientific.stats.continuous
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.random.*
 
 foreign func i0(a: Float64): Float64
 

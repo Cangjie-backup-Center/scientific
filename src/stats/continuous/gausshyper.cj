@@ -1,5 +1,11 @@
 package scientific.stats.continuous
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.random.*
 
 foreign func hyp2f1(a: Float64, b: Float64, c: Float64, x: Float64): Float64
 

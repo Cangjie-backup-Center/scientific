@@ -59,13 +59,11 @@ public func normalSampleFloat64(m: Random): Float64 {
 /*
  * Probability density function for general normal distribution
  */
-@Differentiable [except: [x]]
 public func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
     let temp = 1.0 / sqrt(2.0 * Float64.PI) / std * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
     return temp
 }
 
-@Adjoint [primal: normalPDF]
 public func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64, (Float64) -> (Float64, Float64)) {
     let temp = 1.0 / sqrt(2.0 * Float64.PI) / std * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
     return (

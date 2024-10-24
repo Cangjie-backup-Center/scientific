@@ -1,6 +1,14 @@
 package scientific.matplot
 
 
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
+
 /* Type for x and y: Float64 */
 foreign func c_binscatter(
     x: CPointer<Unit>, x_len: Int64, y: CPointer<Unit>, y_len: Int64): CPointer<Unit>

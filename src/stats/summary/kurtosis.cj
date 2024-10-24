@@ -1,5 +1,10 @@
 package scientific.stats.summary
 
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
 
 public func kurtosis<T>(a: Vector<T>): T where T <: Float<T> {
     let len = a.size()

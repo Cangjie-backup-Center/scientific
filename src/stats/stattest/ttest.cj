@@ -1,7 +1,14 @@
 package scientific.stats.stattest
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.linear.*
+import scientific.numbers.*
+import scientific.stats.random.*
 import scientific.stats.normal.randn
-import scientific.stats.summary.variance
+import scientific.stats.summary.*
 
 /* Tests based on Student's t distribution */
 

@@ -1,5 +1,12 @@
 package scientific.stats.continuous
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.normal.*
+import scientific.stats.random.*
 
 /*
  * Log of Probability density function
@@ -8,16 +15,16 @@ public func argusLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
 
     let y = (x - loc) / scale
 
-    if(y <= 0.0 || y >= 1.0) {
+    if (y <= 0.0 || y >= 1.0) {
         throw IllegalArgumentException("argusLogPDF: input value x out of bound.")
     }
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("argusLogPDF: shape parameter k out of bound.")
     }
 
-    return 3.0 * log(k) - 0.5 * log(2.0 * Float64.PI) - log(helpSF(k)) + log(y) + 0.5 * log(1.0 - y * y) 
-            + (- 0.5 * k * k * (1.0 - y * y)) - log(scale)
+    return (3.0 * log(k) - 0.5 * log(2.0 * Float64.PI) -
+            log(helpSF(k)) + log(y) + 0.5 * log(1.0 - y * y) + (- 0.5 * k * k * (1.0 - y * y)) - log(scale))
 }
 
 
@@ -46,16 +53,16 @@ public func argusPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float6
  */
 public func argusSF(x: Float64, k: Float64): Float64 {
 
-    if(x <= 0.0 || x >= 1.0) {
+    if (x <= 0.0 || x >= 1.0) {
         throw IllegalArgumentException("argusLogPDF: input value x out of bound.")
     }
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("argusLogPDF: shape parameter k out of bound.")
     }
 
     let temp = k * sqrt(1.0 - x * x)
-    return  helpSF(temp) / helpSF(k)
+    return helpSF(temp) / helpSF(k)
 }
 
 
@@ -71,15 +78,15 @@ public func argusCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Float6
 
     let y = (x - loc) / scale
 
-    if(y <= 0.0 || y >= 1.0) {
+    if (y <= 0.0 || y >= 1.0) {
         throw IllegalArgumentException("argusCDF: input value x out of bound.")
     }
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("argusCDF: shape parameter k out of bound.")
     }
 
-    return  1.0 - argusSF(y, k)
+    return 1.0 - argusSF(y, k)
 }
 
 
@@ -90,17 +97,17 @@ public func argusLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
 
     let y = (x - loc) / scale
 
-    if(y <= 0.0 || y >= 1.0) {
+    if (y <= 0.0 || y >= 1.0) {
         throw IllegalArgumentException("argusLogCDF: input value x out of bound.")
     }
 
-    if(k <= 0.0) {
+    if (k <= 0.0) {
         throw IllegalArgumentException("argusLogCDF: shape parameter k out of bound.")
     }
 
     let temp = argusCDF(x, k, loc: loc, scale: scale)
 
-    if(temp < 0.000001) {
+    if (temp < 0.000001) {
         throw IllegalArgumentException("argusLogCDF: return-value too small.")
     }
 

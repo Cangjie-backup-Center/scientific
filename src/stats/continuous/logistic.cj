@@ -1,5 +1,11 @@
 package scientific.stats.continuous
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.random.*
 
 public func expit<T>(x: T): T where T <: Float<T> {
     return T.fromFloat(1.0) / (T.fromFloat(1.0) + exp(T.fromFloat(0.0) - x))

@@ -1,6 +1,11 @@
 package scientific.stats.continuous
 
-// foreign func malloc(size: UIntNative): CPointer<Unit>
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.random.*
 
 foreign func chdtr(df: Float64, x: Float64): Float64
 foreign func chdtri(df: Float64, y: Float64): Float64

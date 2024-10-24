@@ -1,5 +1,11 @@
 package scientific.stats.continuous
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.random.*
 
 public let EULER = 0.577215664901532860606512090082402431042
 

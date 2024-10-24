@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for weights, x_data, y_data, z_data, line_widths: Float64
    Type for edges: Int64 */

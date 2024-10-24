@@ -1,5 +1,12 @@
 package scientific.matplot
 
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for x: Float64 */
 foreign func c_boxplot(x: CPointer<Unit>, x_len: Int64): CPointer<Unit>

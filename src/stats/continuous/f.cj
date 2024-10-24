@@ -1,5 +1,11 @@
 package scientific.stats.continuous
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.random.*
 
 foreign func fdtr(a: Int32, b: Int32, t: Float64): Float64
 

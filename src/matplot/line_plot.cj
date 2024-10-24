@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 
@@ -231,7 +239,7 @@ public func plot<T>(axes: AxesType, y: Vector<T>, line_spec!:String = ""): Line 
 public func testPlot1() {
     print("    - testPlot1\n")
     let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
-    let y = x.apply(sin)
+    let y = x.apply({t => sin(t)})
     plot(x, y, line_spec:"-o")
     hold(true)
     plot(x, y.apply({y => -y}), line_spec:"--xr")
@@ -261,7 +269,7 @@ public func testPlot2() {
 public func testPlot3() {
     print("    - testPlot3\n")
     let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
-    let y1 = x.apply(sin)
+    let y1 = x.apply({t => sin(t)})
     let y2 = x.apply({x => sin(x - 0.25)})
     let y3 = x.apply({x => sin(x - 0.5)})
     plot(x, y1)
@@ -275,7 +283,7 @@ public func testPlot3() {
 public func testPlot4() {
     print("    - testPlot4\n")
     let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
-    let y1 = x.apply(sin)
+    let y1 = x.apply({t => sin(t)})
     let y2 = x.apply({x => sin(x - 0.25)})
     let y3 = x.apply({x => sin(x - 0.5)})
     plot(x, y1, line_spec:"g")
@@ -289,7 +297,7 @@ public func testPlot4() {
 public func testPlot5() {
     print("    - testPlot5\n")
     let x = linspace<Float64>(0.0, 10.0)
-    let y = x.apply(sin)
+    let y = x.apply({t => sin(t)})
     plot(x, y, line_spec:"-o").marker_indices(vector<Int64>(
         [0, 5, 10, 15, 20, 25, 30, 35, 40, 45,
          50, 55, 60, 65, 70, 75, 80, 85, 90, 95]))
@@ -329,7 +337,7 @@ public func testPlot8() {
     xlabel("Time")
     yrange(0.0, 1.0)
     xticks(vector<Float64>([0.0, 30.0, 60.0, 90.0, 120.0, 150.0, 180.0]))
-    xticklabels(Array<String>(["00:00s", "00:30", "01:00", "01:30", "02:00", "02:30", "03:00"]))
+    xticklabels(["00:00s", "00:30", "01:00", "01:30", "02:00", "02:30", "03:00"])
     save("./tests/imgs/line_plot/plot_8.svg", "svg")
     clear()
 }
@@ -357,8 +365,8 @@ public func testPlot9() {
 public func testPlot10() {
     print("    - testPlot10\n")
     let x = linspace<Float64>(-2.0 * Float64.PI, 3.0)
-    let y1 = x.apply(sin)
-    let y2 = x.apply(cos)
+    let y1 = x.apply({t => sin(t)})
+    let y2 = x.apply({t => cos(t)})
 
     let line1 = plot(x, y1)
     hold(true)

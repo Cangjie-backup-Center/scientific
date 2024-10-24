@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for theta, rho, x, y: Float64 */
 foreign func c_polarplot(
@@ -87,7 +95,7 @@ public func testPolarPlot4() {
 
 public func testPolarPlot5() {
     let theta = linspace(0.0, 2.0 * Float64.PI)
-    let rho = theta.apply(sin)
+    let rho = theta.apply({t => sin(t)})
     polarplot(theta, rho)
     gca().r_axis().limits(-1.0, 1.0)
     save("./tests/imgs/polar/polarPlot_5.svg", "svg")

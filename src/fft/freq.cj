@@ -1,5 +1,12 @@
 package scientific.fft
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+
 // Digital filter frequency response
 public func freqz(b: Vector<Float64>, a: Vector<Float64>, worN!:Int64 = 512,
                   whole!:Bool = false, fs!:Float64 = 2.0 * Float64.PI):

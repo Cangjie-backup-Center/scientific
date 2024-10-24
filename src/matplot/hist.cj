@@ -1,9 +1,16 @@
 package scientific.matplot
 
+import std.io.*
+import std.fs.*
+
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
 import scientific.stats.random.Random
-import scientific.stats.normal.normalPDF
-import scientific.stats.normal.truncNormalPDF
-import scientific.stats.normal.randn_trunc
+import scientific.stats.normal.*
 import scientific.stats.continuous.*
 import scientific.stats.discrete.*
 

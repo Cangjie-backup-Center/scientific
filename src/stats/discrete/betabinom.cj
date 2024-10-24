@@ -1,7 +1,13 @@
 package scientific.stats.discrete
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
 import scientific.stats.continuous.betaLog
 import scientific.stats.utils.comb
+import scientific.stats.random.*
 
 /*
  * Log of Probability density function

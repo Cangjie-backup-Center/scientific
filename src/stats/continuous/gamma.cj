@@ -1,5 +1,12 @@
 package scientific.stats.continuous
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.stats.random.*
+
 foreign func igam(a: Float64, x: Float64): Float64
 foreign func igami(a: Float64, p: Float64): Float64
 foreign func lgam(x: Float64): Float64

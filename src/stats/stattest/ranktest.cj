@@ -2,12 +2,16 @@ package scientific.stats.stattest
 
 /* Rank tests and related functions. */
 
+import std.math.*
 import std.collection.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
-import scientific.numbers.Real
-import scientific.numbers.sqrt
+import scientific.linear.*
+import scientific.numbers.*
+import scientific.stats.continuous.chisqCDF
 import scientific.stats.random.Random
-import scientific.stats.normal.rand
+import scientific.stats.normal.*
 
 public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float64> where T <: Real<T> & Hashable {
     let size = a.size()

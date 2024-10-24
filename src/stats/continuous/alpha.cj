@@ -1,8 +1,8 @@
 package scientific.stats.continuous
 
+import std.math.*
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.math.*
 
 import scientific.numbers.*
 import scientific.stats.normal.*

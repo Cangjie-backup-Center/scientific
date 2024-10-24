@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Return pointer to pair<matplot::bars*, matplot::line*>.
    Type for y: Float64 */
@@ -71,8 +79,8 @@ public func testPareto1() {
 
 public func testPareto2() {
     let codelines = vector<Float64>([200.0, 120.0, 555.0, 608.0, 1024.0, 101.0, 57.0, 687.0])
-    let coders = Array<String>(["Fred", "Ginger", "Norman", "Max", 
-                                "Julia", "Wally", "Heidi", "Pat"])
+    let coders = ["Fred", "Ginger", "Norman", "Max", "Julia", "Wally",
+                  "Heidi", "Pat"]
 
     pareto(codelines, coders)
     title("Lines of Code by Programmer")
@@ -83,7 +91,7 @@ public func testPareto2() {
 
 public func testPareto3() {
     let votes = vector<Float64>([35.0, 50.0, 30.0, 5.0, 80.0])
-    let pies = Array<String>(["Chocolate", "Apple", "Pecan", "Cherry", "Pumpkin"])
+    let pies = ["Chocolate", "Apple", "Pecan", "Cherry", "Pumpkin"]
 
     pareto(votes, pies, 1.0)
     ylabel("Votes")

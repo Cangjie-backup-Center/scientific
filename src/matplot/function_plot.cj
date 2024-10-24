@@ -1,5 +1,14 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
+import scientific.stats.continuous.tCDF
 
 /* x, y, z have type Float64 */
 foreign func c_fimplicit(

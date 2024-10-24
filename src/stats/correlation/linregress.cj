@@ -1,8 +1,13 @@
 package scientific.stats.correlation
 
-import scientific.stats.summary.mean
-import scientific.stats.summary.variance
-import scientific.stats.summary.covariance
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.linear.*
+import scientific.numbers.*
+import scientific.stats.random.*
+import scientific.stats.summary.*
+import scientific.stats.stattest.ttest_finish
 
 public struct LinregressResult {
     let slope: Float64

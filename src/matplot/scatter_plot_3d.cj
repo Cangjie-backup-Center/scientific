@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 /* Type for x, y, z, size, color: Float64 */
 foreign func c_scatter3(
@@ -112,8 +120,8 @@ public func testScatter3Plot4() {
     print("    - testScatter3Plot4\n")
     let r: Random = Random(1)
     let z = linspace(0.0, 4.0 * Float64.PI, num: 250)
-    let x = z.apply(cos) * 2.0 + rand(r, 250)
-    let y = z.apply(sin) * 2.0 + rand(r, 250)
+    let x = z.apply({t => cos(t)}) * 2.0 + rand(r, 250)
+    let y = z.apply({t => sin(t)}) * 2.0 + rand(r, 250)
     scatter3(x, y, z, line_spec: "filled")
 
     save("./tests/imgs/scatter3_plot/scatter3Plot_4.svg", "svg")
@@ -124,8 +132,8 @@ public func testScatter3Plot5() {
     print("    - testScatter3Plot5\n")
     let r: Random = Random(1)
     let z = linspace(0.0, 4.0 * Float64.PI, num: 250)
-    let x = z.apply(cos) * 2.0 + rand(r, 250)
-    let y = z.apply(sin) * 2.0 + rand(r, 250)
+    let x = z.apply({t => cos(t)}) * 2.0 + rand(r, 250)
+    let y = z.apply({t => sin(t)}) * 2.0 + rand(r, 250)
     scatter3(x, y, z, line_spec: "*")
 
     save("./tests/imgs/scatter3_plot/scatter3Plot_5.svg", "svg")

@@ -1,5 +1,13 @@
 package scientific.matplot
 
+import std.math.*
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 
 public func fplot3(fx: (Float64)->Float64, fy: (Float64)->Float64, 
                    fz: (Float64)->Float64, line_spec!:String = "") {

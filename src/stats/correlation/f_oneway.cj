@@ -2,8 +2,13 @@ package scientific.stats.correlation
 
 /* F statistic and p-value */
 
-// import std.math.*
-import scientific.linear.sum
+import std.unittest.*
+import std.unittest.testmacro.*
+
+import scientific.linear.*
+import scientific.numbers.*
+import scientific.stats.random.*
+import scientific.stats.summary.*
 
 foreign func fdtrc(a: Int64, b: Int64, c: Float64): Float64
 
