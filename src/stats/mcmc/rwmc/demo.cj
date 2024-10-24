@@ -1,7 +1,13 @@
 package scientific.stats.mcmc.rwmc
 
+import std.math.*
+
 import scientific.linear.*
 import scientific.matplot.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
+import scientific.stats.continuous.uniformSample
+import scientific.stats.discrete.poissonSample
 import scientific.stats.mcmc.plotTrace
 import scientific.stats.mcmc.plotAcf
 import scientific.stats.mcmc.ess

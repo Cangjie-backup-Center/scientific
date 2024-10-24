@@ -4,10 +4,10 @@ import std.collection.*
 
 import scientific.utils.*
 import scientific.numbers.*
+import scientific.linear.*
 import scientific.stats.normal.*
 import scientific.stats.continuous.*
 import scientific.stats.discrete.*
-import scientific.linear.Vector
 import scientific.stats.random.Random
 import scientific.stats.mcmc.mylog
 
@@ -22,7 +22,6 @@ open class McmcDist {
         return 0.0
     }
 
-    @Differentiable[except: [this]]
     open public func logDensity(x: Float64): Float64 {
         return 0.0
     }
@@ -50,17 +49,14 @@ class NormalMcmcDist <: McmcDist {
     }
 
     // We only need logDensity up to a constant
-    @Differentiable[except: [this]]
     override public func logDensity(x: Float64): Float64 {
         return -mylog(this.std) - ((x - this.mu) * (x - this.mu)) / (2.0 * this.std * this.std)
     }
 
-    @Differentiable
     static func staticLogDensity(x: Float64, mu: Float64, std: Float64): Float64 {
         return -mylog(std) - ((x - mu) * (x - mu)) / (2.0 * std * std) - 0.5 * mylog(2.0 * 3.14159)
     }
 
-    @Differentiable[except: [x]]
     static func staticDensity(x: Float64, mu: Float64, std: Float64): Float64 {
         return normalPDF(x, mu, std)
     }
@@ -171,7 +167,6 @@ class ExponentialMcmcDist <: McmcDist {
         return exponentialPDF(x, params[0])
     }
     
-    @Differentiable[except: [this]]
     override public func logDensity(x: Float64): Float64 {
         return mylog(this.lambda) + (-this.lambda * x)
     }
@@ -180,7 +175,6 @@ class ExponentialMcmcDist <: McmcDist {
         return exponentialPDF(x, params[0])
     }
 
-    @Differentiable
     static func staticLogDensity(x: Float64, lambda: Float64): Float64 {
         return mylog(lambda) + (-lambda * x)
     }

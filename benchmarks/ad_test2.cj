@@ -3,20 +3,17 @@ public interface Evaluable {
 }
 
 struct Func <: Evaluable {
-    @Differentiable[except: [this]]
     public func eval(x: Float64): Float64 {
         return x
     }
 }
 
 struct Func2 <: Evaluable {
-    @Differentiable[except: [this]]
     public func eval(x: Float64): Float64 {
         return x * x
     }
 }
 
-@Differentiable[except: [ev]]
 func eval<T>(ev: T, x: Float64): Float64 where T <: Evaluable {
     return ev.eval(x)
 }

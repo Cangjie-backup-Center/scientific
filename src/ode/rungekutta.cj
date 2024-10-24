@@ -276,7 +276,7 @@ public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float
 
     let dim = y0.size
     var list_x = ArrayList<Float64>()
-    let list_y = Array<ArrayList<Float64>>(dim, item: ArrayList<Float64>())
+    let list_y = Array<ArrayList<Float64>>(dim, {_ => ArrayList<Float64>()})
     for (i in 0..dim) {
         list_y[i] = ArrayList<Float64>()
     }
@@ -296,7 +296,7 @@ public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float
     }
 
     let vec_x = vector(list_x.toArray())
-    let vec_y = Array<Vector<Float64>>(dim, item: empty<Float64>(0))
+    let vec_y = Array<Vector<Float64>>(dim, {_ => empty<Float64>(0)})
     for (i in 0..dim) {
         vec_y[i] = vector<Float64>(list_y[i].toArray())
     }
@@ -307,7 +307,7 @@ public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float
 public class TestRungeKutta {
     // @TestCase
     func testOde1(): Unit {
-        var (vec_x, vec_y) = solveIvp(Fun3, 0.0, 100.0, Array<Float64>([0.2]), "RK45", 1e-3, 1e-6)
+        var (vec_x, vec_y) = solveIvp(Fun3, 0.0, 100.0, [0.2], "RK45", 1e-3, 1e-6)
         plot(vec_x, vec_y[0])
         xlabel("t")
         ylabel("y(t)")
@@ -318,7 +318,7 @@ public class TestRungeKutta {
 
     // @TestCase
     func testOde2(): Unit {
-        var (vec_x, vec_y) = solveIvp(Fun3, 0.0, 100.0, Array<Float64>([0.2]), "RK23", 1e-3, 1e-6)
+        var (vec_x, vec_y) = solveIvp(Fun3, 0.0, 100.0, [0.2], "RK23", 1e-3, 1e-6)
         plot(vec_x, vec_y[0])
         xlabel("t")
         ylabel("y(t)")
@@ -329,7 +329,7 @@ public class TestRungeKutta {
 
     // @TestCase
     func testOde3(): Unit {
-        var (vec_x, vec_y) = solveIvp(Fun1, 0.0, 2.0, Array<Float64>([1.0, 0.0]), "RK45", 1e-3, 1e-6)
+        var (vec_x, vec_y) = solveIvp(Fun1, 0.0, 2.0, [1.0, 0.0], "RK45", 1e-3, 1e-6)
         plot(vec_x, vec_y[0])
         hold(true)
         plot(vec_x, vec_y[1])
@@ -342,13 +342,13 @@ public class TestRungeKutta {
 
     // @TestCase
     func testBM1(): Unit {
-        let abstols = Array<Float64>([1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13])
-        let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10])
+        let abstols = [1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13]
+        let reltols = [1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10]
         var m = abstols.size
         print("testBM1\n")
         for (i in 0..m) {
             var start = DateTime.now()
-            var (vec_x, vec_y) = solveIvp(BM_Func1, 0.0, 10.0, Array<Float64>([1.0, 1.0]), "RK23", abstols[i], reltols[i])
+            var (vec_x, vec_y) = solveIvp(BM_Func1, 0.0, 10.0, [1.0, 1.0], "RK23", abstols[i], reltols[i])
             var end = DateTime.now()
             var num = vec_x.size()
             var y0 = vec_y[0][num - 1]
@@ -360,13 +360,13 @@ public class TestRungeKutta {
 
     // @TestCase
     func testBM2(): Unit {
-        let abstols = Array<Float64>([1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13])
-        let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10])
+        let abstols = [1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12, 1e-13]
+        let reltols = [1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10]
         var m = abstols.size
         print("testBM2\n")
         for (i in 0..m) {
             var start = DateTime.now()
-            var (vec_x, vec_y) = solveIvp(BM_Func2, 0.0, 100.0, Array<Float64>([1.0, 0.0, 0.9]), "RK23", abstols[i], reltols[i])
+            var (vec_x, vec_y) = solveIvp(BM_Func2, 0.0, 100.0, [1.0, 0.0, 0.9], "RK23", abstols[i], reltols[i])
             var end = DateTime.now()
             var num = vec_x.size()
             var y0 = vec_y[0][num - 1]
@@ -378,13 +378,13 @@ public class TestRungeKutta {
 
     // @TestCase
     func testBM3(): Unit {
-        let abstols = Array<Float64>([1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12])
-        let reltols = Array<Float64>([1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8])
+        let abstols = [1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12]
+        let reltols = [1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8]
         var m = abstols.size
         print("testBM3\n")
         for (i in 0..m) {
             var start = DateTime.now()
-            var (vec_x, vec_y) = solveIvp(BM_Func3, 0.0, 1e5, Array<Float64>([1.0, 0.0, 0.0]), "RK45", abstols[i], reltols[i])
+            var (vec_x, vec_y) = solveIvp(BM_Func3, 0.0, 1e5, [1.0, 0.0, 0.0], "RK45", abstols[i], reltols[i])
             var end = DateTime.now()
             var num = vec_x.size()
             var y0 = vec_y[0][num - 1]

@@ -18,8 +18,8 @@ func runTests(): Unit {
 
 main() {
     // Check for system arguments
-    let args = Process.arguments
-    let argOpt = ArgOpt(args, "", Array<String>(["size=", "seed=", "test="]))
+    let args = Process.current.arguments
+    let argOpt = ArgOpt(args, "", ["size=", "seed=", "test="])
     let test: Option<String> = argOpt.getArg("--test")
     match (test) {
         case Some(v) =>

@@ -1,5 +1,7 @@
 package scientific.stats.mcmc
 
+import std.math.*
+
 import scientific.linear.*
 import scientific.matplot.*
 import scientific.stats.normal.*
@@ -49,12 +51,10 @@ import scientific.stats.random.Random
 //     return res
 // }
 
-@Differentiable
 public func mylog(x: Float64): Float64 {
     return log(x)
 }
 
-@Adjoint [primal: mylog]
 public func logAdj(x: Float64): (Float64, (Float64) -> Float64) {
     return (
         log(x),
@@ -62,13 +62,10 @@ public func logAdj(x: Float64): (Float64, (Float64) -> Float64) {
     )
 }
 
-//e为底
-@Differentiable
 public func mypow(x: Float64): Float64 {
     return pow(Float64.E, x)
 }
 
-@Adjoint [primal: mypow]
 public func powAdj(x: Float64): (Float64, (Float64) -> Float64) {
     let temp = pow(Float64.E, x)
     return (

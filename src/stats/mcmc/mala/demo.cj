@@ -1,7 +1,11 @@
 package scientific.stats.mcmc.mala
 
+import std.math.*
+
 import scientific.linear.*
 import scientific.matplot.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 import scientific.stats.mcmc.*
 
 /*
@@ -33,7 +37,6 @@ class ModuleParams {
 
 }
 
-@Differentiable[except: [data, module]]
 func post_dens_grad_1(param1: Float64, data: Matrix<Float64>, module: McmcModule):Float64 {
 
     let x: Matrix<Float64> = data
@@ -63,7 +66,6 @@ func post_dens_grad_1(param1: Float64, data: Matrix<Float64>, module: McmcModule
 }
 
 
-@Differentiable[except: [data, module]]
 func post_dens_grad_2(param1: Float64, param2: Float64, data: Matrix<Float64>, module: McmcModule):Float64 {
 
     let x: Matrix<Float64> = data
@@ -93,7 +95,6 @@ func post_dens_grad_2(param1: Float64, param2: Float64, data: Matrix<Float64>, m
 }
 
 
-@Differentiable[except: [data, module]]
 func post_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: Matrix<Float64>, module: McmcModule):Float64 {
     let x: Matrix<Float64> = data
     let n = Float64(x.getRows())

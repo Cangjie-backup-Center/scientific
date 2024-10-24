@@ -1,15 +1,15 @@
 package scientific.stats.mcmc.rwmc
 
-import scientific.utils.*
-import scientific.numbers.*
-import scientific.stats.normal.*
-import scientific.stats.continuous.*
-import scientific.stats.discrete.*
-import scientific.linear.Vector
-import scientific.stats.random.Random
 import std.collection.*
 import std.math.*
 
+import scientific.utils.*
+import scientific.numbers.*
+import scientific.linear.*
+import scientific.stats.normal.*
+import scientific.stats.continuous.*
+import scientific.stats.discrete.*
+import scientific.stats.random.Random
 
 open class McmcDist {
 
@@ -43,7 +43,6 @@ class NormalMcmcDist <: McmcDist {
         return normalPDF(x, params[0], params[1])
     }
 
-    @Differentiable[except: [x]]
     static func staticDensity(x: Float64, mu: Float64, std: Float64): Float64 {
         return normalPDF(x, mu, std)
     }

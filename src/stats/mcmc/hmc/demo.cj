@@ -1,9 +1,12 @@
 package scientific.stats.mcmc.hmc
 
+import std.math.*
 import std.time.*
 
 import scientific.linear.*
 import scientific.matplot.*
+import scientific.stats.random.*
+import scientific.stats.normal.*
 import scientific.stats.mcmc.*
 
 /*
@@ -39,7 +42,6 @@ class McmcModule<T> where T <: Likelihood {
         return 3
     }
 
-    @Differentiable[except: [this, data, n]]
     func logDensity(param1: Float64, param2: Float64, param3: Float64, data: Array<Vector<Float64>>, n: Int64): Float64 {
         let n = Float64(n)  // Compiler crashes if this is replaced by data.size()
         var res: Float64 = 0.0
@@ -72,7 +74,6 @@ class McmcModule<T> where T <: Likelihood {
     }
 }
 
-@Differentiable[except: [data, n, module]]
 func logDensity<T>(param1: Float64, param2: Float64, param3: Float64, data: Array<Vector<Float64>>, n: Int64, module: McmcModule<T>) where T <: Likelihood {
     return module.logDensity(param1, param2, param3, data, n)
 }
@@ -202,7 +203,6 @@ class McmcSample<T> where T <: Likelihood {
 }
 
 class NormLikelihood <: Likelihood {
-    @Differentiable[except: [this, x]]
     public func eval(param1: Float64, param2: Float64, param3: Float64, x: Vector<Float64>): Float64 {
         return NormalMcmcDist.staticLogDensity(x[0], param1, param2)
     }
@@ -262,7 +262,6 @@ public func testHmcNorm() {
 }
 
 class LinearLikelihood <: Likelihood {
-    @Differentiable [except: [this, x]]
     public func eval(param1: Float64, param2: Float64, param3: Float64, x: Vector<Float64>) {
         return NormalMcmcDist.staticLogDensity(x[1], param1 + param2 * x[0], param3)
     }

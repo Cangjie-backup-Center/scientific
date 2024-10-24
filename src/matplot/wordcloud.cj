@@ -76,14 +76,14 @@ public func tokenize(text: String): Array<String> {
 public func testWordCloud1() {
     let path = "./tests/imgs/wordcloud/shakespeare_sonnets.txt"
     var fs: File = File.openRead(path)
-    var reader: StringReader = StringReader(fs)
+    var reader: StringReader<File> = StringReader(fs)
     var text = reader.readToEnd()
     fs.close()
     var low_text = text.toAsciiLower()
 
     let black_path = "./tests/imgs/wordcloud/en_blacklist.txt"
     var bfs: File = File.openRead(black_path)
-    var bReader: StringReader = StringReader(bfs)
+    var bReader: StringReader<File> = StringReader(bfs)
     var bl_text = bReader.readToEnd()
     bfs.close()
     let bl_tokens = tokenize(bl_text)
