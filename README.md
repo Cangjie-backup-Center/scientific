@@ -6,14 +6,31 @@ Scientific is library for statistical analysis, linear algebra solver and data v
 
 ## How To Build
 
+### Prerequisites
+
+- cmake version at least 3.15, e.g. `sudo apt install cmake`
+- Fortran compiler, e.g. `sudo apt install gfortran`
+
+### Build steps
+
 - `make all` for all C dependencies.
 - Add scientific so path to your environment.
 ```export LD_LIBRARY_PATH={path to scientific}/src/thirdParty/solib:$LD_LIBRARY_PATH```
 - `./run.sh` for matplot++ dependencies.
 - `cjpm build` build entire module.
 
-If the compilation is successful, the generated executable file is in `bin/`.
-`./bin/main` can run all tests.
+If the compilation is successful, the generated executable file is located at
+`./target/release/bin/main`. For example, to run benchmarks on multiplication,
+use
+
+```
+./target/release/bin/main --test mult --size 1000 --seed 1
+```
+
+## Unit tests
+
+To run unit tests, use the same build step as above, but running
+`cjpm test` at the end.
 
 ## Codebase Structure Overview
 
