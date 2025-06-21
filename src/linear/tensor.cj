@@ -136,7 +136,7 @@ public class Vector<T> <: AbstractTensor<T> & Equatable<Vector<T>> where T <: CN
      */
     public operator func [](index: Int64): T {
         if (0 <= index && index < this.size()) {
-            return unsafe { T.read(this.ptr + (index * T.getSize())) }
+            return unsafe { T.read(this.ptr, index) }
         } else {
             throw IllegalArgumentException("Index out of range")
         }
@@ -147,7 +147,7 @@ public class Vector<T> <: AbstractTensor<T> & Equatable<Vector<T>> where T <: CN
      */
     public operator func [](index: Int64, value!: T): Unit {
         if (0 <= index && index < this.size()) {
-            unsafe { T.write(this.ptr + (index * T.getSize()), value) }
+            unsafe { T.write(this.ptr, value, index) }
         } else {
             throw IllegalArgumentException("Index out of range")
         }
@@ -551,7 +551,7 @@ public class Matrix<T> <: AbstractTensor<T> & Equatable<Matrix<T>> where T <: CN
      */
     public operator func [](r: Int64, c: Int64): T {
         if (0 <= r && r < this.getRows() && 0 <= c && c < this.getCols()) {
-            return unsafe { T.read(this.ptr + (r + c * this.dims[0]) * T.getSize()) }
+            return unsafe { T.read(this.ptr, r + c * this.dims[0]) }
         } else {
             throw IllegalArgumentException("Index out of range")
         }
@@ -562,7 +562,7 @@ public class Matrix<T> <: AbstractTensor<T> & Equatable<Matrix<T>> where T <: CN
      */
     public operator func [](r: Int64, c: Int64, value!: T): Unit {
         if (0 <= r && r < this.getRows() && 0 <= c && c < this.getCols()) {
-            unsafe { T.write(this.ptr + (r + c * this.dims[0]) * T.getSize(), value) }
+            unsafe { T.write(this.ptr, value, r + c * this.dims[0]) }
         } else {
             throw IllegalArgumentException("Index out of range")
         }
@@ -839,11 +839,11 @@ public class Tensor<T> <: AbstractTensor<T> where T <: CNumber<T> {
     }
 
     public func get(index: Int64): T {
-        return unsafe { T.read(this.ptr + index * T.getSize()) }
+        return unsafe { T.read(this.ptr, index) }
     }
 
     public func set(index: Int64, value: T): Unit {
-        unsafe { T.write(this.ptr + index * T.getSize(), value) }
+        unsafe { T.write(this.ptr, value, index) }
     }
 
     public func copy(): Tensor<T> {

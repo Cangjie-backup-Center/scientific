@@ -134,8 +134,8 @@ public func cj_zgemv(a: Matrix<Complex64>, x: Vector<Complex64>): Vector<Complex
     let lda = m
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    Complex64.write(alpha, Complex64(1.0, 0.0))
-    Complex64.write(beta, Complex64(0.0, 0.0))
+    Complex64.write(alpha, Complex64(1.0, 0.0), 0)
+    Complex64.write(beta, Complex64(0.0, 0.0), 0)
     let y = empty<Complex64>(m)
     unsafe { cblas_zgemv(CblasColMajor, CblasNoTrans, m, n, alpha, a.ptr, lda,
                          x.ptr, 1, beta, y.ptr, 1)}
@@ -153,8 +153,8 @@ public func cj_zgemv_trans(x: Vector<Complex64>, a: Matrix<Complex64>): Vector<C
     let lda = m
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    Complex64.write(alpha, Complex64(1.0, 0.0))
-    Complex64.write(beta, Complex64(0.0, 0.0))
+    Complex64.write(alpha, Complex64(1.0, 0.0), 0)
+    Complex64.write(beta, Complex64(0.0, 0.0), 0)
     let y = empty<Complex64>(n)
     unsafe { cblas_zgemv(CblasColMajor, CblasTrans, m, n, alpha, a.ptr, lda,
                          x.ptr, 1, beta, y.ptr, 1)}
@@ -172,8 +172,8 @@ public func cj_cgemv(a: Matrix<Complex32>, x: Vector<Complex32>): Vector<Complex
     let lda = m
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
-    Complex32.write(alpha, Complex32(1.0, 0.0))
-    Complex32.write(beta, Complex32(0.0, 0.0))
+    Complex32.write(alpha, Complex32(1.0, 0.0), 0)
+    Complex32.write(beta, Complex32(0.0, 0.0), 0)
     let y = empty<Complex32>(m)
     unsafe { cblas_cgemv(CblasColMajor, CblasNoTrans, m, n, alpha, a.ptr, lda,
                          x.ptr, 1, beta, y.ptr, 1)}
@@ -191,8 +191,8 @@ public func cj_cgemv_trans(x: Vector<Complex32>, a: Matrix<Complex32>): Vector<C
     let lda = m
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
-    Complex32.write(alpha, Complex32(1.0, 0.0))
-    Complex32.write(beta, Complex32(0.0, 0.0))
+    Complex32.write(alpha, Complex32(1.0, 0.0), 0)
+    Complex32.write(beta, Complex32(0.0, 0.0), 0)
     let y = empty<Complex32>(n)
     unsafe { cblas_cgemv(CblasColMajor, CblasTrans, m, n, alpha, a.ptr, lda,
                          x.ptr, 1, beta, y.ptr, 1)}

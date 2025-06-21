@@ -3,12 +3,12 @@ package scientific.numbers
 import std.unittest.*
 import std.unittest.testmacro.*
 
-foreign func c_writeComplex64(ptr: CPointer<Unit>, real: Float64, imag: Float64): Unit
-foreign func c_getComplex64Real(ptr: CPointer<Unit>): Float64
-foreign func c_getComplex64Imag(ptr: CPointer<Unit>): Float64
-foreign func c_writeComplex32(ptr: CPointer<Unit>, real: Float32, imag: Float32): Unit
-foreign func c_getComplex32Real(ptr: CPointer<Unit>): Float32
-foreign func c_getComplex32Imag(ptr: CPointer<Unit>): Float32
+foreign func c_writeComplex64(ptr: CPointer<Unit>, real: Float64, imag: Float64, offset: UIntNative): Unit
+foreign func c_getComplex64Real(ptr: CPointer<Unit>, offset: UIntNative): Float64
+foreign func c_getComplex64Imag(ptr: CPointer<Unit>, offset: UIntNative): Float64
+foreign func c_writeComplex32(ptr: CPointer<Unit>, real: Float32, imag: Float32, offset: UIntNative): Unit
+foreign func c_getComplex32Real(ptr: CPointer<Unit>, offset: UIntNative): Float32
+foreign func c_getComplex32Imag(ptr: CPointer<Unit>, offset: UIntNative): Float32
 
 public interface Complex<T> <: CNumber<T> where T <: Equatable<T> {
     func conjugate(): T
@@ -45,14 +45,14 @@ public struct Complex64 {
         return sqrt(this.normsq())
     }
 
-    public static func read(ptr: CPointer<Unit>): Complex64 {
-        let real = unsafe { c_getComplex64Real(ptr) }
-        let imag = unsafe { c_getComplex64Imag(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): Complex64 {
+        let real = unsafe { c_getComplex64Real(ptr, UIntNative(offset)) }
+        let imag = unsafe { c_getComplex64Imag(ptr, UIntNative(offset)) }
         return Complex64(real, imag)
     }
 
-    public static func write(ptr: CPointer<Unit>, val: Complex64): Unit {
-        unsafe { c_writeComplex64(ptr, val.real, val.imag) }
+    public static func write(ptr: CPointer<Unit>, val: Complex64, offset: Int64): Unit {
+        unsafe { c_writeComplex64(ptr, val.real, val.imag, UIntNative(offset)) }
     }
 }
 
@@ -134,14 +134,14 @@ public struct Complex32 {
         return sqrt(this.normsq())
     }
 
-    public static func read(ptr: CPointer<Unit>): Complex32 {
-        let real = unsafe { c_getComplex32Real(ptr) }
-        let imag = unsafe { c_getComplex32Imag(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): Complex32 {
+        let real = unsafe { c_getComplex32Real(ptr, UIntNative(offset)) }
+        let imag = unsafe { c_getComplex32Imag(ptr, UIntNative(offset)) }
         return Complex32(real, imag)
     }
 
-    public static func write(ptr: CPointer<Unit>, val: Complex32): Unit {
-        unsafe { c_writeComplex32(ptr, val.real, val.imag) }
+    public static func write(ptr: CPointer<Unit>, val: Complex32, offset: Int64): Unit {
+        unsafe { c_writeComplex32(ptr, val.real, val.imag, UIntNative(offset)) }
     }
 }
 

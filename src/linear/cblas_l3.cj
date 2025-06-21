@@ -138,8 +138,8 @@ public func cj_zgemm(a: Matrix<Complex64>, b: Matrix<Complex64>): Matrix<Complex
     let k = a.getCols()
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(16))}
-    Complex64.write(alpha, Complex64(1.0, 0.0))
-    Complex64.write(beta, Complex64(0.0, 0.0))
+    Complex64.write(alpha, Complex64(1.0, 0.0), 0)
+    Complex64.write(beta, Complex64(0.0, 0.0), 0)
     let lda = m
     let ldb = k
     let ldc = m
@@ -164,8 +164,8 @@ public func cj_cgemm(a: Matrix<Complex32>, b: Matrix<Complex32>): Matrix<Complex
     let k = a.getCols()
     var alpha: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
     var beta: CPointer<Unit> = unsafe {malloc(UIntNative(8))}
-    Complex32.write(alpha, Complex32(1.0, 0.0))
-    Complex32.write(beta, Complex32(0.0, 0.0))
+    Complex32.write(alpha, Complex32(1.0, 0.0), 0)
+    Complex32.write(beta, Complex32(0.0, 0.0), 0)
     let lda = m
     let ldb = k
     let ldc = m

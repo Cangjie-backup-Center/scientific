@@ -17,35 +17,35 @@ import scientific.utils.assertEqual
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
 
-foreign func c_readInt8(ptr: CPointer<Unit>): Int8
-foreign func c_readInt16(ptr: CPointer<Unit>): Int16
-foreign func c_readInt32(ptr: CPointer<Unit>): Int32
-foreign func c_readInt64(ptr: CPointer<Unit>): Int64
-foreign func c_readUInt8(ptr: CPointer<Unit>): UInt8
-foreign func c_readUInt16(ptr: CPointer<Unit>): UInt16
-foreign func c_readUInt32(ptr: CPointer<Unit>): UInt32
-foreign func c_readUInt64(ptr: CPointer<Unit>): UInt64
-foreign func c_readFloat32(ptr: CPointer<Unit>): Float32
-foreign func c_readFloat64(ptr: CPointer<Unit>): Float64
+foreign func c_readInt8(ptr: CPointer<Unit>, offset: UIntNative): Int8
+foreign func c_readInt16(ptr: CPointer<Unit>, offset: UIntNative): Int16
+foreign func c_readInt32(ptr: CPointer<Unit>, offset: UIntNative): Int32
+foreign func c_readInt64(ptr: CPointer<Unit>, offset: UIntNative): Int64
+foreign func c_readUInt8(ptr: CPointer<Unit>, offset: UIntNative): UInt8
+foreign func c_readUInt16(ptr: CPointer<Unit>, offset: UIntNative): UInt16
+foreign func c_readUInt32(ptr: CPointer<Unit>, offset: UIntNative): UInt32
+foreign func c_readUInt64(ptr: CPointer<Unit>, offset: UIntNative): UInt64
+foreign func c_readFloat32(ptr: CPointer<Unit>, offset: UIntNative): Float32
+foreign func c_readFloat64(ptr: CPointer<Unit>, offset: UIntNative): Float64
 
-foreign func c_writeInt8(ptr: CPointer<Unit>, val: Int8): Unit
-foreign func c_writeInt16(ptr: CPointer<Unit>, val: Int16): Unit
-foreign func c_writeInt32(ptr: CPointer<Unit>, val: Int32): Unit
-foreign func c_writeInt64(ptr: CPointer<Unit>, val: Int64): Unit
-foreign func c_writeUInt8(ptr: CPointer<Unit>, val: UInt8): Unit
-foreign func c_writeUInt16(ptr: CPointer<Unit>, val: UInt16): Unit
-foreign func c_writeUInt32(ptr: CPointer<Unit>, val: UInt32): Unit
-foreign func c_writeUInt64(ptr: CPointer<Unit>, val: UInt64): Unit
-foreign func c_writeFloat32(ptr: CPointer<Unit>, val: Float32): Unit
-foreign func c_writeFloat64(ptr: CPointer<Unit>, val: Float64): Unit
+foreign func c_writeInt8(ptr: CPointer<Unit>, val: Int8, offset: UIntNative): Unit
+foreign func c_writeInt16(ptr: CPointer<Unit>, val: Int16, offset: UIntNative): Unit
+foreign func c_writeInt32(ptr: CPointer<Unit>, val: Int32, offset: UIntNative): Unit
+foreign func c_writeInt64(ptr: CPointer<Unit>, val: Int64, offset: UIntNative): Unit
+foreign func c_writeUInt8(ptr: CPointer<Unit>, val: UInt8, offset: UIntNative): Unit
+foreign func c_writeUInt16(ptr: CPointer<Unit>, val: UInt16, offset: UIntNative): Unit
+foreign func c_writeUInt32(ptr: CPointer<Unit>, val: UInt32, offset: UIntNative): Unit
+foreign func c_writeUInt64(ptr: CPointer<Unit>, val: UInt64, offset: UIntNative): Unit
+foreign func c_writeFloat32(ptr: CPointer<Unit>, val: Float32, offset: UIntNative): Unit
+foreign func c_writeFloat64(ptr: CPointer<Unit>, val: Float64, offset: UIntNative): Unit
 
 
-public interface CNumber<T> <: Number<T> where T <: Equatable<T> {
+public interface CNumber<T> <: Number<T> & ToString where T <: Equatable<T> {
     static func fromInt(n: Int64): T
     static func getSize(): Int64
     static func getType(): String
-    static func read(ptr: CPointer<Unit>): T
-    static func write(ptr: CPointer<Unit>, val: T): Unit
+    static func read(ptr: CPointer<Unit>, offset: Int64): T
+    static func write(ptr: CPointer<Unit>, val: T, offset: Int64): Unit
 }
 
 public interface Real<T> <: CNumber<T> where T <: Equatable<T> {
@@ -83,12 +83,12 @@ extend Int8 <: SignedInteger<Int8> {
         return "Int8"
     }
 
-    public static func read(ptr: CPointer<Unit>): Int8 {
-        return unsafe { c_readInt8(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): Int8 {
+        return unsafe { c_readInt8(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: Int8): Unit {
-        unsafe { c_writeInt8(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: Int8, offset: Int64): Unit {
+        unsafe { c_writeInt8(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(n: Int8): Int8 {
@@ -113,12 +113,12 @@ extend Int16 <: SignedInteger<Int16> {
         return "Int16"
     }
 
-    public static func read(ptr: CPointer<Unit>): Int16 {
-        return unsafe { c_readInt16(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): Int16 {
+        return unsafe { c_readInt16(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: Int16): Unit {
-        unsafe { c_writeInt16(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: Int16, offset: Int64): Unit {
+        unsafe { c_writeInt16(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(n: Int16): Int16 {
@@ -143,12 +143,12 @@ extend Int32 <: SignedInteger<Int32> {
         return "Int32"
     }
 
-    public static func read(ptr: CPointer<Unit>): Int32 {
-        return unsafe { c_readInt32(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): Int32 {
+        return unsafe { c_readInt32(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: Int32): Unit {
-        unsafe { c_writeInt32(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: Int32, offset: Int64): Unit {
+        unsafe { c_writeInt32(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(n: Int32): Int32 {
@@ -173,12 +173,12 @@ extend Int64 <: SignedInteger<Int64> {
         return "Int64"
     }
 
-    public static func read(ptr: CPointer<Unit>): Int64 {
-        return unsafe { c_readInt64(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): Int64 {
+        return unsafe { c_readInt64(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: Int64): Unit {
-        unsafe { c_writeInt64(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: Int64, offset: Int64): Unit {
+        unsafe { c_writeInt64(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(n: Int64): Int64 {
@@ -203,12 +203,12 @@ extend UInt8 <: UnsignedInteger<UInt8> {
         return "UInt8"
     }
 
-    public static func read(ptr: CPointer<Unit>): UInt8 {
-        return unsafe { c_readUInt8(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): UInt8 {
+        return unsafe { c_readUInt8(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: UInt8): Unit {
-        unsafe { c_writeUInt8(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: UInt8, offset: Int64): Unit {
+        unsafe { c_writeUInt8(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(n: UInt8): UInt8 {
@@ -233,12 +233,12 @@ extend UInt16 <: UnsignedInteger<UInt16> {
         return "UInt16"
     }
 
-    public static func read(ptr: CPointer<Unit>): UInt16 {
-        return unsafe { c_readUInt16(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): UInt16 {
+        return unsafe { c_readUInt16(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: UInt16): Unit {
-        unsafe { c_writeUInt16(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: UInt16, offset: Int64): Unit {
+        unsafe { c_writeUInt16(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(n: UInt16): UInt16 {
@@ -263,12 +263,12 @@ extend UInt32 <: UnsignedInteger<UInt32> {
         return "UInt32"
     }
 
-    public static func read(ptr: CPointer<Unit>): UInt32 {
-        return unsafe { c_readUInt32(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): UInt32 {
+        return unsafe { c_readUInt32(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: UInt32): Unit {
-        unsafe { c_writeUInt32(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: UInt32, offset: Int64): Unit {
+        unsafe { c_writeUInt32(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(n: UInt32): UInt32 {
@@ -293,12 +293,12 @@ extend UInt64 <: SignedInteger<UInt64> {
         return "UInt64"
     }
 
-    public static func read(ptr: CPointer<Unit>): UInt64 {
-        return unsafe { c_readUInt64(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): UInt64 {
+        return unsafe { c_readUInt64(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: UInt64): Unit {
-        unsafe { c_writeUInt64(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: UInt64, offset: Int64): Unit {
+        unsafe { c_writeUInt64(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(n: UInt64): UInt64 {
@@ -355,12 +355,12 @@ extend Float32 <: CNumber<Float32> {
         return "Float32"
     }
 
-    public static func read(ptr: CPointer<Unit>): Float32 {
-        return unsafe { c_readFloat32(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): Float32 {
+        return unsafe { c_readFloat32(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: Float32): Unit {
-        unsafe { c_writeFloat32(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: Float32, offset: Int64): Unit {
+        unsafe { c_writeFloat32(ptr, val, UIntNative(offset)) }
     }
 }
 
@@ -422,12 +422,12 @@ extend Float64 <: Float<Float64> {
         return a
     }
 
-    public static func read(ptr: CPointer<Unit>): Float64 {
-        return unsafe { c_readFloat64(ptr) }
+    public static func read(ptr: CPointer<Unit>, offset: Int64): Float64 {
+        return unsafe { c_readFloat64(ptr, UIntNative(offset)) }
     }
 
-    public static func write(ptr: CPointer<Unit>, val: Float64): Unit {
-        unsafe { c_writeFloat64(ptr, val) }
+    public static func write(ptr: CPointer<Unit>, val: Float64, offset: Int64): Unit {
+        unsafe { c_writeFloat64(ptr, val, UIntNative(offset)) }
     }
 
     public static func abs(a: Float64): Float64 {
