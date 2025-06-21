@@ -4,6 +4,7 @@ import std.math.*
 import std.unittest.*
 import std.unittest.testmacro.*
 
+import scientific.linear.*
 import scientific.numbers.*
 import scientific.stats.random.*
 
@@ -16,7 +17,15 @@ foreign func lgam(x: Float64): Float64
  * Cephes's gamma returns strange results
  */
 public func gamma(x: Float64): Float64 {
-    return exp(gammaLog(x))
+    if (x > 0.0) {
+        return exp(gammaLog(x))
+    } else {
+        if (Int64(floor(x)) % 2 == 0) {
+            return exp(gammaLog(x))
+        } else {
+            return -exp(gammaLog(x))
+        }
+    }
 }
 
 /*
@@ -49,7 +58,7 @@ public func gammaPDF(x: Float64, alpha: Float64): Float64 {
 }
 
 /*
- * Cumulative probability density function for chi distribution
+ * Cumulative probability density function for gamma distribution
  */
 public func gammaCDF(x: Float64, alpha: Float64): Float64 {
     let ans: Float64 = unsafe { igam(alpha, x) }
@@ -73,6 +82,45 @@ public func gamSample(r: Random, alpha: Float64): Float64 {
 
 @Test
 public class TestGamma {
+    @TestCase
+    func testGammaInteger(): Unit {
+        @Assert(approxEqual(gamma(1.0), 1.0,  atol:1e-13))
+        @Assert(approxEqual(gamma(2.0), 1.0,  atol:1e-13))
+        @Assert(approxEqual(gamma(3.0), 2.0,  atol:1e-13))
+        @Assert(approxEqual(gamma(4.0), 6.0,  atol:1e-13))
+        @Assert(approxEqual(gamma(5.0), 24.0, atol:1e-13))
+    }
+
+    @TestCase
+    func testGammaPosHalfInteger(): Unit {
+        @Assert(approxEqual(gamma(0.5), 1.7724538509055159, atol:1e-13))
+        @Assert(approxEqual(gamma(1.5), 0.886226925452758,  atol:1e-13))
+        @Assert(approxEqual(gamma(2.5), 1.3293403881791372, atol:1e-13))
+        @Assert(approxEqual(gamma(3.5), 3.323350970447842,  atol:1e-13))
+        @Assert(approxEqual(gamma(4.5), 11.631728396567446, atol:1e-13))
+    }
+
+    @TestCase
+    func testGammaNegHalfInteger(): Unit {
+        @Assert(approxEqual(gamma(-0.5), -3.544907701811032, atol:1e-13))
+        @Assert(approxEqual(gamma(-1.5), 2.3632718012073544, atol:1e-13))
+        @Assert(approxEqual(gamma(-2.5), -0.9453087204829417, atol:1e-13))
+        @Assert(approxEqual(gamma(-3.5), 0.27008820585226917, atol:1e-13))
+        @Assert(approxEqual(gamma(-4.5), -0.06001960130050425, atol:1e-13))
+    }
+
+    @TestCase
+    func testGammaReflection(): Unit {
+        let values: Vector<Float64> = linspace(0.5, 9.5, num: 10)
+        for (i in 0..values.size()) {
+            @Assert(approxEqual(
+                gamma(values[i]) * gamma(1.0 - values[i]),
+                Float64.PI / sin(Float64.PI * values[i]),
+                atol: 1e-12
+            ))
+        }
+    }
+
     @TestCase
     func testGammaPDF(): Unit {
         @Assert(approxEqual(gammaPDF(1.0, 4.0), 0.06131324019524039,  atol:1e-13))
