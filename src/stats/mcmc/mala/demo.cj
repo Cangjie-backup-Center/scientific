@@ -264,7 +264,7 @@ class McmcSample {
             var comp_val = min(0.0, new_val - current_val + prop_adjustment(current_draw, new_draw, step_size, pre_matrix, data, module))
 
             // print("comp_val ${comp_val}\n")
-            if(alpha < pow(Float64.E, comp_val)) { 
+            if(alpha < pow(Float64.getE(), comp_val)) { 
                 //参数更新
                 current_draw = new_draw
                 current_val = new_val

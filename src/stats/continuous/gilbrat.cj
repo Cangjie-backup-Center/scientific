@@ -61,14 +61,14 @@ public func gilbratPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
  * Mean
  */
 public func gilbratMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return sqrt(Float64.E) * scale + loc
+    return sqrt(Float64.getE()) * scale + loc
 }
 
 /*
  * Var
  */
 public func gilbratVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return Float64.E * (Float64.E - 1.0) * scale * scale
+    return Float64.getE() * (Float64.getE() - 1.0) * scale * scale
 }
 
 /*

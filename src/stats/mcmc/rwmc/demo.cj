@@ -183,7 +183,7 @@ class McmcSample {
             var alpha:Float64 = r.nextFloat64()
             var comp_val = min(0.0, new_llv - current_llv)
             
-            if(alpha < pow(Float64.E, comp_val)) { 
+            if(alpha < pow(Float64.getE(), comp_val)) { 
                 //参数更新
                 current_draw = new_draw
                 current_llv = new_llv

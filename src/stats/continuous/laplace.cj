@@ -11,7 +11,7 @@ import scientific.stats.random.*
  * Probability density function for laplace distribution
  */
 public func laplacePDF(x: Float64, lambda: Float64, mu: Float64): Float64 {
-    return 1.0 / (2.0 * lambda) * pow(Float64.E, -abs(x - mu) / lambda)
+    return 1.0 / (2.0 * lambda) * pow(Float64.getE(), -abs(x - mu) / lambda)
 }
 
 

@@ -12,7 +12,7 @@ func swap<T>(a: Vector<T>, i: Int64, j: Int64): Unit where T <: Float<T> {
     a[j] = tmp
 }
 
-func insertionSort<T>(a: Vector<T>, begin: Int64, end: Int64): Unit where T <: Float<T>{
+func insertionSort<T>(a: Vector<T>, begin: Int64, end: Int64): Unit where T <: Float<T> & Comparable<T> {
     if (begin >= end) {
         return
     }
@@ -31,7 +31,7 @@ func insertionSort<T>(a: Vector<T>, begin: Int64, end: Int64): Unit where T <: F
     }
 }
 
-func partition<T>(a: Vector<T>, begin: Int64, end: Int64, pivot: T): (Int64, Int64) where T <: Float<T> {
+func partition<T>(a: Vector<T>, begin: Int64, end: Int64, pivot: T): (Int64, Int64) where T <: Float<T> & Comparable<T> {
     var L = begin - 1
     var R = end + 1
     var cur = begin
@@ -51,14 +51,14 @@ func partition<T>(a: Vector<T>, begin: Int64, end: Int64, pivot: T): (Int64, Int
     return (L+1, R-1)
 }
 
-func getMedian<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+func getMedian<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> & Comparable<T> {
     insertionSort(a, begin, end);
     let sum = end + begin
     let mid = (sum / 2) + (sum % 2)
     return a[mid]
 }
 
-func medianOfMedians<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+func medianOfMedians<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> & Comparable<T> {
     let num: Int64 = end - begin + 1
     let offset: Int64
     if (num % 5 == 0) {
@@ -76,7 +76,7 @@ func medianOfMedians<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Fl
     return BFPRT(medians, 0, medians_length - 1, medians_length / 2)
 }
 
-func BFPRT<T>(a: Vector<T>, begin: Int64, end: Int64, i: Int64): T where T <: Float<T> {
+func BFPRT<T>(a: Vector<T>, begin: Int64, end: Int64, i: Int64): T where T <: Float<T> & Comparable<T> {
     if (begin == end) {
         return a[begin]
     }
@@ -91,7 +91,7 @@ func BFPRT<T>(a: Vector<T>, begin: Int64, end: Int64, i: Int64): T where T <: Fl
     }
 } 
 
-func middle<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> {
+func middle<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> & Comparable<T> {
     let num = end - begin + 1
     if (num % 2 == 1){
         return BFPRT(a, begin, end, (begin + end) / 2)
@@ -102,7 +102,7 @@ func middle<T>(a: Vector<T>, begin: Int64, end: Int64): T where T <: Float<T> {
     }
 }
 
-func percentile<T>(a: Vector<T>, percent: T): T where T <: Float<T> {
+func percentile<T>(a: Vector<T>, percent: T): T where T <: Float<T> & Comparable<T> {
     let len = a.size()
     let n = T.fromInt(len)
     var id: Int64 = 1

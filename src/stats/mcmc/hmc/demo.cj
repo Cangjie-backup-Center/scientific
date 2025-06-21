@@ -179,7 +179,7 @@ class McmcSample<T> where T <: Likelihood {
             var alpha:Float64 = r.nextFloat64()
             var comp_val = min(0.0, - prop_K + prev_K - prop_U + prev_U)
             // print("${prop_K}, ${prop_U}, ${prev_K}, ${prev_U}, ${comp_val}\n")
-            if(alpha < pow(Float64.E, comp_val)) { 
+            if(alpha < pow(Float64.getE(), comp_val)) { 
                 //参数更新
                 current_draw = new_draw
                 prev_U = prop_U

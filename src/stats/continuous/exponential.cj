@@ -11,7 +11,7 @@ import scientific.stats.random.*
  * Probability density function for exponential distribution
  */
 public func exponentialPDF(x: Float64, lambda: Float64): Float64 {
-    return lambda * pow(Float64.E, -lambda * x)
+    return lambda * pow(Float64.getE(), -lambda * x)
 }
 
 /*
@@ -22,7 +22,7 @@ public func exponentialCDF(x: Float64, lambda: Float64): Float64 {
         return 0.0
     }
 
-    return 1.0 - pow(Float64.E, -lambda * x)
+    return 1.0 - pow(Float64.getE(), -lambda * x)
 }
 
 /*

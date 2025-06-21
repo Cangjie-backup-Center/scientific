@@ -1,7 +1,7 @@
 package scientific.stats.summary
 
 import std.math.*
-import std.collection.*
+import std.collection.HashMap
 import std.unittest.*
 import std.unittest.testmacro.*
 
@@ -72,7 +72,7 @@ public struct DescribeResult<T> {
     }
 }
 
-public func describe<T>(a: Vector<T>): DescribeResult<T> where T <: Float<T> {
+public func describe<T>(a: Vector<T>): DescribeResult<T> where T <: Float<T> & Comparable<T> {
     return DescribeResult<T>(a.size(), min(a), max(a), mean(a), variance(a, ddof:1), skew(a), kurtosis(a))
 }
 
@@ -154,7 +154,7 @@ public func tmean<T>(a: Vector<T>): T where T <: Float<T> {
     return mean(a)
 }
 
-public func tmean<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
+public func tmean<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> & Comparable<T> {
     if (limits.size != 2) {
         throw IllegalArgumentException("tmean: limits' size illegal.")
     }
@@ -179,7 +179,7 @@ public func tmean<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
     return res / m 
 }
 
-public func tmean<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> {
+public func tmean<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> & Comparable<T> {
     if (limits.size != 2) {
         throw IllegalArgumentException("tmean: limits' size illegal.")
     }
@@ -275,7 +275,7 @@ public func kstatvar<T>(a: Vector<T>, k: Int64): T where T <: Float<T> {
 /*
  * Compute the trimmed minimum.
  */
-public func tmin<T>(a: Vector<T>, lowerlimit: T, inclusive: Bool): T where T <: Float<T> { 
+public func tmin<T>(a: Vector<T>, lowerlimit: T, inclusive: Bool): T where T <: Float<T> & Comparable<T> {
     var k = 0
 
     let n = a.size()
@@ -302,11 +302,11 @@ public func tmin<T>(a: Vector<T>, lowerlimit: T, inclusive: Bool): T where T <: 
     return min(temp)
 }
 
-public func tmin<T>(a: Vector<T>, lowerlimit: T): T where T <: Float<T> {
+public func tmin<T>(a: Vector<T>, lowerlimit: T): T where T <: Float<T> & Comparable<T> {
     return tmin(a, lowerlimit, true)
 }
 
-public func tmin<T>(a: Vector<T>): T where T <: Float<T> {
+public func tmin<T>(a: Vector<T>): T where T <: Float<T> & Comparable<T> {
     return min(a)
 }
 
@@ -315,7 +315,7 @@ public func tmin<T>(a: Vector<T>): T where T <: Float<T> {
  *  Compute the trimmed maximum.
  */
 
-public func tmax<T>(a: Vector<T>, upperlimit: T, inclusive: Bool): T where T <: Float<T> { 
+public func tmax<T>(a: Vector<T>, upperlimit: T, inclusive: Bool): T where T <: Float<T> & Comparable<T> {
     var k = 0
 
     let n = a.size()
@@ -342,11 +342,11 @@ public func tmax<T>(a: Vector<T>, upperlimit: T, inclusive: Bool): T where T <: 
     return max(temp)
 }
 
-public func tmax<T>(a: Vector<T>, upperlimit: T): T where T <: Float<T> { 
+public func tmax<T>(a: Vector<T>, upperlimit: T): T where T <: Float<T> & Comparable<T> { 
     return tmax(a, upperlimit, true)
 }
 
-public func tmax<T>(a: Vector<T>): T where T <: Float<T> { 
+public func tmax<T>(a: Vector<T>): T where T <: Float<T> & Comparable<T> {
     return max(a)
 }
 
@@ -358,7 +358,7 @@ public func tvar<T>(a: Vector<T>): T where T <: Float<T> {
     return variance(a, ddof:1)
 }
 
-public func tvar<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> { 
+public func tvar<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> & Comparable<T> { 
     let lower = limits[0]
     let upper = limits[1]
     if (lower > upper) {
@@ -386,7 +386,7 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> {
     return variance(temp, ddof:1)
 }
 
-public func tvar<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> { 
+public func tvar<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> & Comparable<T> { 
     let lower = limits[0]
     let upper = limits[1]
     if (lower > upper) {
@@ -426,27 +426,27 @@ public func tvar<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
 /*
  *  Compute the trimmed sample standard deviation.
  */
-public func tstd<T>(a: Vector<T>): T where T <: Float<T>  { 
+public func tstd<T>(a: Vector<T>): T where T <: Float<T> & Comparable<T> { 
     return sqrt(tvar(a))
 }
 
-public func tstd<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> { 
+public func tstd<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> & Comparable<T> {
     return sqrt(tvar(a, limits))
 }   
 
-public func tstd<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> { 
+public func tstd<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> & Comparable<T> {
     return sqrt(tvar(a, limits, inclusive))
 }   
 
 /*
  * Compute the trimmed standard error of the mean.
  */
-public func tsem<T>(a: Vector<T>): T where T <: Float<T>  { 
+public func tsem<T>(a: Vector<T>): T where T <: Float<T> & Comparable<T> {
     let n = a.size()
     return tstd(a) / sqrt(T.fromInt(n))
 }
 
-public func tsem<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T>  { 
+public func tsem<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T> & Comparable<T> {
     let n = a.size()
     let lower = limits[0]
     let upper = limits[1]
@@ -464,7 +464,7 @@ public func tsem<T>(a: Vector<T>, limits: Array<T>): T where T <: Float<T>  {
     return tstd(a, limits) / sqrt(T.fromInt(k))
 }
 
-public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T>  { 
+public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T where T <: Float<T> & Comparable<T> {
     let n = a.size()
     let lower = limits[0]
     let upper = limits[1]
@@ -491,7 +491,7 @@ public func tsem<T>(a: Vector<T>, limits: Array<T>, inclusive: Array<Bool>): T w
     return tstd(a, limits, inclusive) / sqrt(T.fromInt(k))
 }
 
-public func variation<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> {
+public func variation<T>(a: Vector<T>, ddof!:Int64 = 0): T where T <: Float<T> & Comparable<T> {
     return std(a, ddof:ddof) / mean(a)
 }
 

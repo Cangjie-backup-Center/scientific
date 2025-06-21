@@ -109,7 +109,7 @@ public func weibull_minSample(r: Random, c: Float64, loc!: Float64 = 0.0, scale!
     let r1 = r.nextFloat64()
     let temp = log(-log(1.0 - r1)) / c
 
-    return pow(Float64.E, temp) * scale + loc
+    return pow(Float64.getE(), temp) * scale + loc
 }
 
 @Test

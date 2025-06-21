@@ -63,11 +63,11 @@ public func logAdj(x: Float64): (Float64, (Float64) -> Float64) {
 }
 
 public func mypow(x: Float64): Float64 {
-    return pow(Float64.E, x)
+    return pow(Float64.getE(), x)
 }
 
 public func powAdj(x: Float64): (Float64, (Float64) -> Float64) {
-    let temp = pow(Float64.E, x)
+    let temp = pow(Float64.getE(), x)
     return (
         temp,
         { dy: Float64 => return dy * temp }

@@ -9,7 +9,7 @@ import scientific.linear.*
 
 // Digital filter frequency response
 public func freqz(b: Vector<Float64>, a: Vector<Float64>, worN!:Int64 = 512,
-                  whole!:Bool = false, fs!:Float64 = 2.0 * Float64.PI):
+                  whole!:Bool = false, fs!:Float64 = 2.0 * Float64.getPI()):
         (Vector<Float64>, Vector<Complex64>) {
     let M = b.size()
     let N = a.size()

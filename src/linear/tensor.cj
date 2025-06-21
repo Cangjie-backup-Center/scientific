@@ -28,7 +28,7 @@ import scientific.utils.AssertionException
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
 
-public abstract class AbstractTensor<T> where T <: CNumber<T> {
+public abstract class AbstractTensor<T> where T <: CNumber<T> & Equatable<T> {
     /*
      * List of dimensions of the tensor.
      */
@@ -60,7 +60,7 @@ public abstract class AbstractTensor<T> where T <: CNumber<T> {
     }
 }
 
-public class Vector<T> <: AbstractTensor<T> where T <: CNumber<T> {
+public class Vector<T> <: AbstractTensor<T> & Equatable<Vector<T>> where T <: CNumber<T> & Equatable<T> {
     /*
      * Address storing data.
      */
@@ -208,6 +208,23 @@ public class Vector<T> <: AbstractTensor<T> where T <: CNumber<T> {
         return Vector<T>(a.toArray())
     }
 
+    public operator func ==(a: Vector<T>): Bool {
+        var size = this.size()
+        if (size != a.size()) {
+            return false
+        }
+        for (i in 0..size) {
+            if (this[i] != a[i]) {
+                return false
+            }
+        }
+        return true
+    }
+
+    public operator func !=(a: Vector<T>): Bool {
+        return !(this == a)
+    }
+
     /*
      * Add two vectors element-wise.
      */
@@ -353,25 +370,6 @@ extend<T> Vector<T> <: ToString where T <: ToString {
     }
 }
 
-extend<T> Vector<T> <: Equatable<Vector<T>> where T <: Equatable<T> {
-    public operator func ==(a: Vector<T>): Bool {
-        var size = this.size()
-        if (size != a.size()) {
-            return false
-        }
-        for (i in 0..size) {
-            if (this[i] != a[i]) {
-                return false
-            }
-        }
-        return true
-    }
-
-    public operator func !=(a: Vector<T>): Bool {
-        return !(this == a)
-    }
-}
-
 extend<T> Vector<T> where T <: Float<T> {
     /*
      * Divide a vector by a scalar.
@@ -437,7 +435,7 @@ public func power<T>(base: Vector<T>, exp: T): Vector<T> where T <: Float<T> {
     return Vector<T>(size, {i => power(base[i], exp)})
 }
 
-public class Matrix<T> <: AbstractTensor<T> where T <: CNumber<T> {
+public class Matrix<T> <: AbstractTensor<T> & Equatable<Matrix<T>> where T <: CNumber<T> & Equatable<T> {
     /*
      * Address storing data.
      */
@@ -638,6 +636,26 @@ public class Matrix<T> <: AbstractTensor<T> where T <: CNumber<T> {
         }
     }
 
+    public operator func ==(a: Matrix<T>): Bool {
+        if (this.shape() != a.shape()) {
+            return false
+        }
+        let r = this.getRows()
+        let c = this.getCols()
+        for (i in 0..r) {
+            for (j in 0..c) {
+                if (this[i,j] != a[i,j]) {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    public operator func !=(a: Matrix<T>): Bool {
+        return !(this == a)
+    }
+
     /*
      * Add two matrices element-wise.
      */
@@ -762,28 +780,6 @@ extend<T> Matrix<T> <: ToString where T <: ToString {
         }
         builder.append("]")
         return builder.toString()
-    }
-}
-
-extend<T> Matrix<T> <: Equatable<Matrix<T>> where T <: Equatable<T> {
-    public operator func ==(a: Matrix<T>): Bool {
-        if (this.shape() != a.shape()) {
-            return false
-        }
-        let r = this.getRows()
-        let c = this.getCols()
-        for (i in 0..r) {
-            for (j in 0..c) {
-                if (this[i,j] != a[i,j]) {
-                    return false
-                }
-            }
-        }
-        return true
-    }
-
-    public operator func !=(a: Matrix<T>): Bool {
-        return !(this == a)
     }
 }
 
