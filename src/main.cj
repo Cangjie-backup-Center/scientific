@@ -4,7 +4,6 @@ import std.io.*
 import std.process.*
 import std.argopt.*
 import std.convert.*
-import encoding.json.*
 
 import scientific.linear.benchmarks.*
 import scientific.matplot.testTCDF

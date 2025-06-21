@@ -48,7 +48,7 @@ public func stem(y: Matrix<Float64>, line_spec!: String = "-o"): Array<Line> {
     let handles = unsafe { c_stemplot_ys(y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Line>()
     for (i in 0..row) {
-        res.append(Line(unsafe { handles.read(i) }))
+        res.add(Line(unsafe { handles.read(i) }))
     }
     unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()
@@ -62,7 +62,7 @@ public func stem(x: Vector<Float64>, y: Matrix<Float64>, line_spec!: String = "-
     let handles = unsafe { c_stemplot_x_ys(x.ptr, size, y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Line>()
     for (i in 0..row) {
-        res.append(Line(unsafe {handles.read(i)}))
+        res.add(Line(unsafe {handles.read(i)}))
     }
     unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()

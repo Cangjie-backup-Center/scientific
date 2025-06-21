@@ -45,7 +45,7 @@ public func tokenize(text: String): Array<String> {
     unsafe { LibC.free(cstr_text) }
     let res = ArrayList<String>()
     for (i in 0..tokens.size) {
-        res.append(unsafe{(tokens.tokens).read(i)}.toString())
+        res.add(unsafe{(tokens.tokens).read(i)}.toString())
     }
     return res.toArray()
 }

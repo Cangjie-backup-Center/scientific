@@ -76,7 +76,7 @@ public func describe<T>(a: Vector<T>): DescribeResult<T> where T <: Float<T> {
     return DescribeResult<T>(a.size(), min(a), max(a), mean(a), variance(a, ddof:1), skew(a), kurtosis(a))
 }
 
-public func mode<T>(a: Vector<T>): (T, Int64) where T <: Number<T> & Hashable {
+public func mode<T>(a: Vector<T>): (T, Int64) where T <: CNumber<T> & Hashable {
     if (a.size() == 0) {
         throw IllegalArgumentException("mode: input is empty")
     }

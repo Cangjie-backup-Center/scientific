@@ -76,7 +76,7 @@ public func repeatCounts(a: Vector<Float64>): Vector<Int64> {
             id2++
         }
         if (id2 - id > 1) {
-            ranges.append(id2 - id)
+            ranges.add(id2 - id)
         }
         id = id2
     }

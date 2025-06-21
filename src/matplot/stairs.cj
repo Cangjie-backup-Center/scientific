@@ -133,7 +133,7 @@ public func stairs(x: Vector<Float64>, y: Matrix<Float64>, line_spec!:String = "
     let handles = unsafe { c_stairs_x_ys(x.ptr, size, y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Stair>()
     for (i in 0..row) {
-        res.append(Stair(unsafe {handles.read(i)}))
+        res.add(Stair(unsafe {handles.read(i)}))
     }
     unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()
@@ -146,7 +146,7 @@ public func stairs(x: Matrix<Float64>, y: Matrix<Float64>, line_spec!:String = "
     let handles = unsafe { c_stairs_xs_ys(x.ptr, y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Stair>()
     for (i in 0..row) {
-        res.append(Stair(unsafe {handles.read(i)}))
+        res.add(Stair(unsafe {handles.read(i)}))
     }
     unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()
@@ -159,7 +159,7 @@ public func stairs(y: Matrix<Float64>, line_spec!:String = ""): Array<Stair> {
     let handles = unsafe { c_stairs_ys(y.ptr, row, col, cstr_line_spec) }
     let res = ArrayList<Stair>()
     for (i in 0..row) {
-        res.append(Stair(unsafe {handles.read(i)}))
+        res.add(Stair(unsafe {handles.read(i)}))
     }
     unsafe { LibC.free(cstr_line_spec) }
     return res.toArray()

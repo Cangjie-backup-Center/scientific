@@ -223,9 +223,9 @@ public func testBar8() {
     let y_size = y.getRows()
     for (i in 0..y_size) {
         for (j in 0..x_size) {
-            label_x.append(b.x_end_point(i, j))
-            label_y.append(y[i, j] + 1.0)
-            labels.append(y[i, j].toString())
+            label_x.add(b.x_end_point(i, j))
+            label_y.add(y[i, j] + 1.0)
+            labels.add(y[i, j].toString())
         }
     }
 

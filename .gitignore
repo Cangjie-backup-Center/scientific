@@ -3,6 +3,7 @@
 *~
 *.opt.bc
 *.a
+*.macrocall
 .ipynb_checkpoints
 settings.json
 
@@ -20,6 +21,7 @@ _book
 testinfo.json
 testoutput.json
 
+.cache
 *.errlog
 *.outlog
 *.bchir2

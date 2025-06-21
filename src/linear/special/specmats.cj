@@ -6,7 +6,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import std.math.*
 
-import scientific.numbers.Number
+import scientific.numbers.CNumber
 import scientific.numbers.Float
 import scientific.numbers.Real
 import scientific.numbers.power
@@ -45,7 +45,7 @@ public func vander<T>(x: Vector<T>, N: Int64, increasing!:Bool = false): Matrix<
     return res
 }
 
-public func circulant<T>(x: Vector<T>): Matrix<T> where T <: Number<T> {
+public func circulant<T>(x: Vector<T>): Matrix<T> where T <: CNumber<T> {
     let sz = x.size()
     let res = empty<T>(sz, sz)
     for (i in 0..sz) {
@@ -83,7 +83,7 @@ public func fiedler<T>(x: Vector<T>): Matrix<T> where T <: Real<T> {
     return res
 }
 
-public func hankel<T>(x: Vector<T>): Matrix<T> where T <: Number<T> {
+public func hankel<T>(x: Vector<T>): Matrix<T> where T <: CNumber<T> {
     let sz = x.size()
     let res = zeros<T>(sz, sz)
     for (i in 0..sz) {
@@ -94,7 +94,7 @@ public func hankel<T>(x: Vector<T>): Matrix<T> where T <: Number<T> {
     return res
 }
 
-public func hankel<T>(x: Vector<T>, y: Vector<T>): Matrix<T> where T <: Number<T> {
+public func hankel<T>(x: Vector<T>, y: Vector<T>): Matrix<T> where T <: CNumber<T> {
     let sx = x.size()
     let sy = y.size()
     let res = empty<T>(sx, sy)
@@ -121,7 +121,7 @@ public func hilbert<T>(N: Int64): Matrix<T> where T <: Float<T> {
     return res
 }
 
-public func leslie<T>(f: Vector<T>, s: Vector<T>): Matrix<T> where T <: Number<T> {
+public func leslie<T>(f: Vector<T>, s: Vector<T>): Matrix<T> where T <: CNumber<T> {
     let sz = f.size()
     if (s.size() != sz - 1) {
         throw AssertionException("leslie: size of vectors does not match")
@@ -165,7 +165,7 @@ public func dft(n: Int64): Matrix<Complex64> {
     return result
 }
 
-public func blockDiag<T>(a: Array<Matrix<T>>): Matrix<T> where T <: Number<T> {
+public func blockDiag<T>(a: Array<Matrix<T>>): Matrix<T> where T <: CNumber<T> {
     let size = a.size
     var arr = zeros<Int64>(size, 2)
     var rowCount: Int64 = 0
@@ -187,7 +187,7 @@ public func blockDiag<T>(a: Array<Matrix<T>>): Matrix<T> where T <: Number<T> {
     return res
 }
 
-public func toeplitz<T>(c: Vector<T>, r: Vector<T>): Matrix<T> where T <: Number<T> {
+public func toeplitz<T>(c: Vector<T>, r: Vector<T>): Matrix<T> where T <: CNumber<T> {
     let row = c.size()
     let col = r.size()
     var res = zeros<T>(row, col)
@@ -214,7 +214,7 @@ public func toeplitz<T>(c: Vector<T>, r: Vector<T>): Matrix<T> where T <: Number
     return res
 }
 
-public func convolutionMatrix<T>(a: Vector<T>, n: Int64, mode!:String="full"): Matrix<T> where T <: Number<T> {
+public func convolutionMatrix<T>(a: Vector<T>, n: Int64, mode!:String="full"): Matrix<T> where T <: CNumber<T> {
     var m = a.size()
     var row: Int64 = 0
     if (mode == "full") {

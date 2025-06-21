@@ -6,7 +6,6 @@ import std.unittest.testmacro.*
 import std.math.*
 import std.collection.*
 import std.time.*
-import std.format.*
 
 import scientific.matplot.*
 import scientific.linear.*
@@ -281,16 +280,16 @@ public func solveIvp(fun: (Float64, Array<Float64>, Int64) -> Float64, t0: Float
         list_y[i] = ArrayList<Float64>()
     }
 
-    list_x.append(t0)
+    list_x.add(t0)
     for (i in 0..dim) {
-        list_y[i].append(y0[i])            
+        list_y[i].add(y0[i])            
     }
     var num = 0
     while (solver.t != t_bound) {
         solver.step()
-        list_x.append(solver.t)
+        list_x.add(solver.t)
         for (i in 0..dim) {
-            list_y[i].append(solver.y[i])
+            list_y[i].add(solver.y[i])
         }
         num = num + 1
     }
@@ -353,7 +352,7 @@ public class TestRungeKutta {
             var num = vec_x.size()
             var y0 = vec_y[0][num - 1]
             var test_sol: Float64 = 1.026344767572481
-            var error = abs(test_sol- y0).format("20.20")
+            var error = abs(test_sol- y0)
             print("${y0}  ${end - start}\n")
         }
     }
@@ -371,7 +370,7 @@ public class TestRungeKutta {
             var num = vec_x.size()
             var y0 = vec_y[0][num - 1]
             var test_sol: Float64 =  0.900595217062476
-            var error = abs(test_sol- y0).format("20.20")
+            var error = abs(test_sol- y0)
             print("${y0}  ${end - start}\n")
         }
     }

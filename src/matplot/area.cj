@@ -42,7 +42,7 @@ public func area(x: Matrix<Float64>, base!: Float64 = 0.0, stacked!: Bool = true
     let handles = unsafe { c_area(x.ptr, row, col, base, stacked) }
     let res = ArrayList<Area>()
     for (i in 0..row) {
-        res.append(Area(unsafe {handles.read(i)}))
+        res.add(Area(unsafe {handles.read(i)}))
     }
     return res.toArray()
 }

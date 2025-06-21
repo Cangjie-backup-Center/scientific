@@ -7,6 +7,7 @@ import std.math.log as mlog
 import std.math.log2 as mlog2
 import std.math.log10 as mlog10
 import std.math.exp as mexp
+import std.math.Number
 import std.unittest.*
 import std.unittest.testmacro.*
 
@@ -39,7 +40,7 @@ foreign func c_writeFloat32(ptr: CPointer<Unit>, val: Float32): Unit
 foreign func c_writeFloat64(ptr: CPointer<Unit>, val: Float64): Unit
 
 
-public interface Number<T> where T <: Equatable<T> {
+public interface CNumber<T> where T <: Equatable<T> {
     static func fromInt(n: Int64): T
     static func getSize(): Int64
     static func getType(): String
@@ -50,7 +51,7 @@ public interface Number<T> where T <: Equatable<T> {
     operator func *(right: T): T
 }
 
-public interface Real<T> <: Number<T> & Comparable<T> where T <: Equatable<T> {
+public interface Real<T> <: CNumber<T> & Comparable<T> where T <: Equatable<T> {
     static func abs(n: T): T
     func toFloat64(): Float64
 }
@@ -59,13 +60,13 @@ public func abs<T>(a: T): T where T <: Real<T> {
     return T.abs(a)
 }
 
-public interface Integer<T> <: Real<T> where T <: Equatable<T> {
+public interface CInteger<T> <: Real<T> where T <: Equatable<T> {
 }
 
-public interface UnsignedInteger<T> <: Integer<T> where T <: Equatable<T> {
+public interface UnsignedInteger<T> <: CInteger<T> where T <: Equatable<T> {
 }
 
-public interface SignedInteger<T> <: Integer<T> where T <: Equatable<T> {
+public interface SignedInteger<T> <: CInteger<T> where T <: Equatable<T> {
 }
 
 extend Int8 <: SignedInteger<Int8> {

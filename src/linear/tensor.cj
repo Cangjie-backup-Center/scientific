@@ -7,9 +7,9 @@ import std.sort.*
 import std.unittest.*
 import std.unittest.testmacro.*
 
-import scientific.numbers.Number
+import scientific.numbers.CNumber
 import scientific.numbers.Real
-import scientific.numbers.Integer
+import scientific.numbers.CInteger
 import scientific.numbers.Float
 import scientific.numbers.Complex
 import scientific.numbers.Complex32
@@ -28,7 +28,7 @@ import scientific.utils.AssertionException
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
 
-public abstract class AbstractTensor<T> where T <: Number<T> {
+public abstract class AbstractTensor<T> where T <: CNumber<T> {
     /*
      * List of dimensions of the tensor.
      */
@@ -60,7 +60,7 @@ public abstract class AbstractTensor<T> where T <: Number<T> {
     }
 }
 
-public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
+public class Vector<T> <: AbstractTensor<T> where T <: CNumber<T> {
     /*
      * Address storing data.
      */
@@ -177,7 +177,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
             if (i >= size) {
                 break
             }
-            a.append(this[i])
+            a.add(this[i])
         }
         return Vector<T>(a.toArray())
     }
@@ -202,7 +202,7 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
         var size = this.size()
         for (i in 0..size) {
             if (f(this[i])) {
-                a.append(this[i])
+                a.add(this[i])
             }
         }
         return Vector<T>(a.toArray())
@@ -313,27 +313,27 @@ public class Vector<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 }
 
-public func empty<T>(size: Int64): Vector<T> where T <: Number<T> {
+public func empty<T>(size: Int64): Vector<T> where T <: CNumber<T> {
     return Vector<T>(size)
 }
 
-public func zeros<T>(size: Int64): Vector<T> where T <: Number<T> {
+public func zeros<T>(size: Int64): Vector<T> where T <: CNumber<T> {
     return Vector<T>(size, T.fromInt(0))
 }
 
-public func vector<T>(size: Int64, x: T): Vector<T> where T <: Number<T> {
+public func vector<T>(size: Int64, x: T): Vector<T> where T <: CNumber<T> {
     return Vector<T>(size, x)
 }
 
-public func vector<T>(size: Int64, f: (Int64) -> T): Vector<T> where T <: Number<T> {
+public func vector<T>(size: Int64, f: (Int64) -> T): Vector<T> where T <: CNumber<T> {
     return Vector<T>(size, f)
 }
 
-public func vector<T>(a: Array<T>): Vector<T> where T <: Number<T> {
+public func vector<T>(a: Array<T>): Vector<T> where T <: CNumber<T> {
     return Vector<T>(a)
 }
 
-public func vector<T>(ptr: CPointer<Unit>, size: Int64): Vector<T> where T <: Number<T> {
+public func vector<T>(ptr: CPointer<Unit>, size: Int64): Vector<T> where T <: CNumber<T> {
     return Vector<T>(ptr, UIntNative(size))
 }
 
@@ -437,7 +437,7 @@ public func power<T>(base: Vector<T>, exp: T): Vector<T> where T <: Float<T> {
     return Vector<T>(size, {i => power(base[i], exp)})
 }
 
-public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
+public class Matrix<T> <: AbstractTensor<T> where T <: CNumber<T> {
     /*
      * Address storing data.
      */
@@ -724,27 +724,27 @@ public class Matrix<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 }
 
-public func empty<T>(rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
+public func empty<T>(rows: Int64, cols: Int64): Matrix<T> where T <: CNumber<T> {
     return Matrix<T>(rows, cols)
 }
 
-public func zeros<T>(rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
+public func zeros<T>(rows: Int64, cols: Int64): Matrix<T> where T <: CNumber<T> {
     return Matrix<T>(rows, cols, T.fromInt(0))
 }
 
-public func matrix<T>(rows: Int64, cols: Int64, x: T): Matrix<T> where T <: Number<T> {
+public func matrix<T>(rows: Int64, cols: Int64, x: T): Matrix<T> where T <: CNumber<T> {
     return Matrix<T>(rows, cols, x)
 }
 
-public func matrix<T>(rows: Int64, cols: Int64, f: (Int64, Int64) -> T): Matrix<T> where T <: Number<T> {
+public func matrix<T>(rows: Int64, cols: Int64, f: (Int64, Int64) -> T): Matrix<T> where T <: CNumber<T> {
     return Matrix<T>(rows, cols, f)
 }
 
-public func matrix<T>(a: Array<Array<T>>): Matrix<T> where T <: Number<T> {
+public func matrix<T>(a: Array<Array<T>>): Matrix<T> where T <: CNumber<T> {
     return Matrix<T>(a)
 }
 
-public func matrix<T>(ptr: CPointer<Unit>, rows: Int64, cols: Int64): Matrix<T> where T <: Number<T> {
+public func matrix<T>(ptr: CPointer<Unit>, rows: Int64, cols: Int64): Matrix<T> where T <: CNumber<T> {
     return Matrix<T>(ptr, UIntNative(rows), UIntNative(cols))
 }
 
@@ -804,7 +804,7 @@ extend<T> Matrix<T> where T <: Real<T> {
     }
 }
 
-public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
+public class Tensor<T> <: AbstractTensor<T> where T <: CNumber<T> {
     /*
      * Address storing data.
      */
@@ -958,23 +958,23 @@ public class Tensor<T> <: AbstractTensor<T> where T <: Number<T> {
     }
 }
 
-public func empty<T>(dims: Array<Int64>): Tensor<T> where T <: Number<T> {
+public func empty<T>(dims: Array<Int64>): Tensor<T> where T <: CNumber<T> {
     return Tensor<T>(dims)
 }
 
-public func zeros<T>(dims: Array<Int64>): Tensor<T> where T <: Number<T> {
+public func zeros<T>(dims: Array<Int64>): Tensor<T> where T <: CNumber<T> {
     return Tensor<T>(dims, T.fromInt(0))
 }
 
-public func tensor<T>(dims: Array<Int64>, x: T): Tensor<T> where T <: Number<T> {
+public func tensor<T>(dims: Array<Int64>, x: T): Tensor<T> where T <: CNumber<T> {
     return Tensor<T>(dims, x)
 }
 
-public func tensor<T>(dims: Array<Int64>, f: (Array<Int64>) -> T): Tensor<T> where T <: Number<T> {
+public func tensor<T>(dims: Array<Int64>, f: (Array<Int64>) -> T): Tensor<T> where T <: CNumber<T> {
     return Tensor<T>(dims, f)
 }
 
-public func tensor<T>(ptr: CPointer<Unit>, dims: Array<Int64>): Tensor<T> where T <: Number<T> {
+public func tensor<T>(ptr: CPointer<Unit>, dims: Array<Int64>): Tensor<T> where T <: CNumber<T> {
     return Tensor<T>(ptr, dims)
 }
 
@@ -992,7 +992,7 @@ extend<T> Tensor<T> where T <: Real<T> {
     }
 }
 
-public interface TensorOp<T> <: Number<T> where T <: Number<T> {
+public interface TensorOp<T> <: CNumber<T> where T <: CNumber<T> {
     /* Matrix-matrix multiplication */
     static func matprod(a: Matrix<T>, b: Matrix<T>): Matrix<T>
 
@@ -1194,7 +1194,7 @@ public func approxEqual<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e-7): Bo
     return true
 }
 
-public func assertEqual<T>(a: Matrix<T>, b: Matrix<T>): Unit where T <: Integer<T> & ToString {
+public func assertEqual<T>(a: Matrix<T>, b: Matrix<T>): Unit where T <: CInteger<T> & ToString {
     if (a.getRows() != b.getRows() || a.getCols() != b.getCols()) {
         throw AssertionException("assertApproxEqual: matrix dimension is not same.")
     }
@@ -1253,7 +1253,7 @@ public func arange<T>(start: T, stop: T, step: T): Vector<T> where T <: Real<T> 
     var res = ArrayList<T>()
     var x: T = start
     while (x < stop) {
-        res.append(x)
+        res.add(x)
         x = x + step
     }
     return Vector<T>(res.toArray())
@@ -1278,7 +1278,7 @@ public func geomspace<T>(start: T, stop: T, num!:Int64 = 50): Vector<T> where T 
     return res.apply({x => power(T.fromInt(10), x)})
 }
 
-public func meshgrid<T>(x: Vector<T>, y: Vector<T>): (Matrix<T>, Matrix<T>) where T <: Number<T> {
+public func meshgrid<T>(x: Vector<T>, y: Vector<T>): (Matrix<T>, Matrix<T>) where T <: CNumber<T> {
     let row = y.size()
     let col = x.size()
     let X = Matrix<T>(row, col)
@@ -1293,7 +1293,7 @@ public func meshgrid<T>(x: Vector<T>, y: Vector<T>): (Matrix<T>, Matrix<T>) wher
 }
 
 public func meshgrid<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T):
-    (Matrix<T>, Matrix<T>, Matrix<T>) where T <: Number<T> {
+    (Matrix<T>, Matrix<T>, Matrix<T>) where T <: CNumber<T> {
     let row = y.size()
     let col = x.size()
     let X = Matrix<T>(row, col)
@@ -1309,7 +1309,7 @@ public func meshgrid<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T):
     return (X, Y, Z)
 }
 
-public func apply2<T>(x: Matrix<T>, y: Matrix<T>, f: (T, T) -> T): Matrix<T> where T <: Number<T> {
+public func apply2<T>(x: Matrix<T>, y: Matrix<T>, f: (T, T) -> T): Matrix<T> where T <: CNumber<T> {
     if (x.shape() != y.shape()) {
         throw IllegalArgumentException("apply2: dimension mismatch")
     }
@@ -1325,7 +1325,7 @@ public func apply2<T>(x: Matrix<T>, y: Matrix<T>, f: (T, T) -> T): Matrix<T> whe
     return res
 }
 
-public func apply2<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T): Vector<T> where T <: Number<T> {
+public func apply2<T>(x: Vector<T>, y: Vector<T>, f: (T, T) -> T): Vector<T> where T <: CNumber<T> {
     if (x.size() != y.size()) {
         throw IllegalArgumentException("apply2: dimension mismatch")
     }
@@ -1381,17 +1381,17 @@ public func gradient<T>(m: Matrix<T>, spacing_x!: T, spacing_y!: T): (Matrix<T>,
 
 public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> {
     let a: Array<T> = v.toArray()
-    a.sort()
+    sort(a)
     return Vector<T>(a)
 }
 
 public func sortedDescending<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> {
     let a: Array<T> = v.toArray()
-    a.sortDescending()
+    sort(a, descending: true)
     return Vector<T>(a)
 }
 
-public func concat<T>(left: Vector<T>, right: Vector<T>): Vector<T> where T <: Number<T> {
+public func concat<T>(left: Vector<T>, right: Vector<T>): Vector<T> where T <: CNumber<T> {
     let lsz = left.size()
     let rsz = right.size()
     let sz = lsz + rsz
@@ -1407,7 +1407,7 @@ public func concat<T>(left: Vector<T>, right: Vector<T>): Vector<T> where T <: N
     return x
 }
 
-public func concat<T>(a: Array<Vector<T>>): Vector<T> where T <: Number<T> {
+public func concat<T>(a: Array<Vector<T>>): Vector<T> where T <: CNumber<T> {
     var size: Int64 = 0
     for (i in 0..a.size) {
         size += a[i].size()
@@ -1423,7 +1423,7 @@ public func concat<T>(a: Array<Vector<T>>): Vector<T> where T <: Number<T> {
     return res
 }
 
-public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
+public func eye<T>(size: Int64): Matrix<T> where T <: CNumber<T> {
     let res = zeros<T>(size, size)
     for (i in 0..size) {
         res[i,i] = T.fromInt(1) 
@@ -1431,7 +1431,7 @@ public func eye<T>(size: Int64): Matrix<T> where T <: Number<T> {
     return res
 }
 
-public func eye<T>(row: Int64, col: Int64): Matrix<T> where T <: Number<T> {
+public func eye<T>(row: Int64, col: Int64): Matrix<T> where T <: CNumber<T> {
     let res = zeros<T>(row, col)
     for (i in 0..min(row, col)) {
         res[i,i] = T.fromInt(1)
@@ -1439,7 +1439,7 @@ public func eye<T>(row: Int64, col: Int64): Matrix<T> where T <: Number<T> {
     return res
 }
 
-public func diag<T>(a: Vector<T>): Matrix<T> where T <: Number<T> {
+public func diag<T>(a: Vector<T>): Matrix<T> where T <: CNumber<T> {
     let n = a.size()
     let res = zeros<T>(n, n)
     for (i in 0..n) {
@@ -1448,7 +1448,7 @@ public func diag<T>(a: Vector<T>): Matrix<T> where T <: Number<T> {
     return res
 }
 
-public func diag<T>(a: Vector<T>, m: Int64, n: Int64): Matrix<T> where T <: Number<T> {
+public func diag<T>(a: Vector<T>, m: Int64, n: Int64): Matrix<T> where T <: CNumber<T> {
     let res = zeros<T>(m, n)
     for (i in 0..m) {
         for (j in 0..n) {
@@ -1458,7 +1458,7 @@ public func diag<T>(a: Vector<T>, m: Int64, n: Int64): Matrix<T> where T <: Numb
     return res
 }
 
-public func tri<T>(rows: Int64, cols: Int64, k!:Int64 = 0): Matrix<T> where T <: Number<T> {
+public func tri<T>(rows: Int64, cols: Int64, k!:Int64 = 0): Matrix<T> where T <: CNumber<T> {
     let res = zeros<T>(rows, cols)
     for (i in 0..rows) {
         for (j in 0..cols) {
@@ -1470,7 +1470,7 @@ public func tri<T>(rows: Int64, cols: Int64, k!:Int64 = 0): Matrix<T> where T <:
     return res
 }
 
-public func tril<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: Number<T> {
+public func tril<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: CNumber<T> {
     let rows = a.getRows()
     let cols = a.getCols()
     let res = zeros<T>(rows, cols)
@@ -1484,7 +1484,7 @@ public func tril<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: Number<T>
     return res
 }
 
-public func triu<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: Number<T> {
+public func triu<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: CNumber<T> {
     let rows = a.getRows()
     let cols = a.getCols()
     let res = zeros<T>(rows, cols)
@@ -1498,7 +1498,7 @@ public func triu<T>(a: Matrix<T>, k!: Int64 = 0): Matrix<T> where T <: Number<T>
     return res
 }
 
-public func trace<T>(a: Matrix<T>): T where T <: Number<T> {
+public func trace<T>(a: Matrix<T>): T where T <: CNumber<T> {
     if (a.getRows() != a.getCols()) {
         throw IllegalArgumentException("trace: dimension mismatch")
     }
@@ -1514,7 +1514,7 @@ public func trace<T>(a: Matrix<T>): T where T <: Number<T> {
 /*
  * Flatten a matrix by row if order = true, by column if order = false.
  */
-public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: Number<T> {
+public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: CNumber<T> {
     let n = a.size()
     let res = zeros<T>(n)
     let row = a.getRows()
@@ -1540,14 +1540,14 @@ public func flatten<T>(a: Matrix<T>, order!:Bool = true): Vector<T> where T <: N
 /*
  * Reshape matrix to vector.
  */
-public func reshape<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
+public func reshape<T>(a: Matrix<T>): Vector<T> where T <: CNumber<T> {
     return flatten(a)
 }
 
 /*
  * Reshape vector to matrix.
  */
-public func reshape<T>(a: Vector<T>, row: Int64, col: Int64): Matrix<T> where T <: Number<T> {
+public func reshape<T>(a: Vector<T>, row: Int64, col: Int64): Matrix<T> where T <: CNumber<T> {
     if (a.size() != row * col) {
         throw IllegalArgumentException("reshape: number of elements in a is not row * col.")
     }
@@ -1564,7 +1564,7 @@ public func reshape<T>(a: Vector<T>, row: Int64, col: Int64): Matrix<T> where T 
 /*
  * Compute the Kronecker product
  */
-public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
+public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: CNumber<T> {
     let row_a = a.dims[0]
     let col_a = a.dims[1]
     let row_b = b.dims[0]
@@ -1583,7 +1583,7 @@ public func kron<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> 
     return res
 }
 
-public func sum<T>(a: Vector<T>): T where T <: Number<T> {
+public func sum<T>(a: Vector<T>): T where T <: CNumber<T> {
     let size = a.size()
     var res = T.fromInt(0)
     for (i in 0..size) {
@@ -1592,7 +1592,7 @@ public func sum<T>(a: Vector<T>): T where T <: Number<T> {
     return res
 }
 
-public func sumRow<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
+public func sumRow<T>(a: Matrix<T>): Vector<T> where T <: CNumber<T> {
     let row = a.getRows()
     let col = a.getCols()
     var res = zeros<T>(row)
@@ -1604,7 +1604,7 @@ public func sumRow<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
     return res
 }
 
-public func sumCol<T>(a: Matrix<T>): Vector<T> where T <: Number<T> {
+public func sumCol<T>(a: Matrix<T>): Vector<T> where T <: CNumber<T> {
     let row = a.getRows()
     let col = a.getCols()
     var res = zeros<T>(col)
@@ -1658,7 +1658,7 @@ public func htranspose<T>(a: Matrix<T>): Matrix<T> where T <: Complex<T> {
     return matrix<T>(c, r, {i:Int64, j:Int64 => a[j,i].conjugate()})
 }
 
-public func hstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
+public func hstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: CNumber<T> {
     let row_a = a.getRows()
     let col_a = a.getCols()
     let row_b = b.getRows()
@@ -1678,7 +1678,7 @@ public func hstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T
     return res
 }
 
-public func vstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: Number<T> {
+public func vstack<T>(a: Matrix<T>, b: Matrix<T>): Matrix<T> where T <: CNumber<T> {
     let row_a = a.getRows()
     let col_a = a.getCols()
     let row_b = b.getRows()

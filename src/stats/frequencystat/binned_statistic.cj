@@ -86,7 +86,7 @@ public func binned_statistic(data: Vector<Float64>, values: Vector<Float64>, ran
 
     for (i in 0..n) {
         let arr_index = binnumber[i] - 1
-        arrlist[arr_index].append(values[i])
+        arrlist[arr_index].add(values[i])
     }
 
     for (i in 0..numbins) {

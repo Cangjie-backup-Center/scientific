@@ -10,7 +10,7 @@ foreign func c_writeComplex32(ptr: CPointer<Unit>, real: Float32, imag: Float32)
 foreign func c_getComplex32Real(ptr: CPointer<Unit>): Float32
 foreign func c_getComplex32Imag(ptr: CPointer<Unit>): Float32
 
-public interface Complex<T> <: Number<T> where T <: Equatable<T> {
+public interface Complex<T> <: CNumber<T> where T <: Equatable<T> {
     func conjugate(): T
     func approxEqual(right: T, atol: Float64): Bool
 }
@@ -92,6 +92,16 @@ extend Complex64 <: Complex<Complex64> {
                          this.real * x.imag + this.imag * x.real)
     }
 
+    public operator func /(x: Complex64): Complex64 {
+        let denom = x.real * x.real + x.imag * x.imag
+        return Complex64((this.real * x.real + this.imag * x.imag) / denom,
+                         (this.imag * x.real - this.real * x.imag) / denom)
+    }
+
+    public operator func -(): Complex64 {
+        return Complex64(-this.real, -this.imag)
+    }
+
     public func conjugate(): Complex64 {
         return Complex64(this.real, -this.imag)
     }
@@ -169,6 +179,16 @@ extend Complex32 <: Complex<Complex32> {
     public operator func *(x: Complex32): Complex32 {
         return Complex32(this.real * x.real - this.imag * x.imag,
                          this.real * x.imag + this.imag * x.real)
+    }
+
+    public operator func /(x: Complex32): Complex32 {
+        let denom = x.real * x.real + x.imag * x.imag
+        return Complex32((this.real * x.real + this.imag * x.imag) / denom,
+                         (this.imag * x.real - this.real * x.imag) / denom)
+    }
+
+    public operator func -(): Complex32 {
+        return Complex32(-this.real, -this.imag)
     }
 
     public func conjugate(): Complex32 {

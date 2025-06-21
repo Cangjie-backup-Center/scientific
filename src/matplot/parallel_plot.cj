@@ -44,7 +44,7 @@ public class ParallelLines {
         let handles = unsafe { c_parallel_lines_axis(ptr) }
         let res = ArrayList<AxisType>()
         for (i in 0..num_axis) {
-            res.append(AxisType(unsafe {handles.read(i)}))
+            res.add(AxisType(unsafe {handles.read(i)}))
         }
         return res.toArray()
     }
