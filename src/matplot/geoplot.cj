@@ -249,7 +249,7 @@ func testGeodensityplot1(): Unit {
     }
     let lat = empty<Float64>(data.size())
     for (i in 0..data.size()) {
-        lat[i] = 50.0 * cos(3.0 * lon[i] / 180.0 * Float64.PI) + 10.0 * r.nextFloat64()
+        lat[i] = 50.0 * cos(3.0 * lon[i] / 180.0 * Float64.getPI()) + 10.0 * r.nextFloat64()
     }
     geodensityplot(lat, lon)
     save("./tests/imgs/geography/geodensity1.png", "png")
@@ -258,9 +258,9 @@ func testGeodensityplot1(): Unit {
 
 func testGeoscatter1(): Unit {
     let lon = linspace(-170.0, 170.0, num:35)
-    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * Float64.PI)})
-    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * Float64.PI)) / 7.0})
-    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * Float64.PI)})
+    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * Float64.getPI())})
+    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * Float64.getPI())) / 7.0})
+    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * Float64.getPI())})
     geoscatter(lat, lon, A, C).marker(MarkerStyle.UpwardPointingTriangle)
     save("./tests/imgs/geography/geoscatter1.png", "png")
     clear()
@@ -268,9 +268,9 @@ func testGeoscatter1(): Unit {
 
 func testGeoscatter2(): Unit {
     let lon = linspace(-170.0, 170.0, num:35)
-    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * Float64.PI)})
-    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * Float64.PI)) / 7.0})
-    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * Float64.PI)})
+    let lat = lon.apply({x: Float64 => 50.0 * cos(3.0 * x / 180.0 * Float64.getPI())})
+    let A = lon.apply({x: Float64 => (101.0 + 100.0 * sin(2.0 * x / 180.0 * Float64.getPI())) / 7.0})
+    let C = lon.apply({x: Float64 => cos(4.0 * x / 180.0 * Float64.getPI())})
     geoscatter(lat, lon, A, C).marker(MarkerStyle.UpwardPointingTriangle)
     geoplot().color(0.0, 0.71, 0.65, 0.59)
     gca().color(0.0, 0.4, 0.61, 0.76)

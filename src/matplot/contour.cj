@@ -231,8 +231,8 @@ public func fcontour(
 }
 
 public func testContour1() {
-    let x = linspace(-2.0 * Float64.PI, 2.0 * Float64.PI)
-    let y = linspace(0.0, 4.0 * Float64.PI)
+    let x = linspace(-2.0 * Float64.getPI(), 2.0 * Float64.getPI())
+    let y = linspace(0.0, 4.0 * Float64.getPI())
     let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 => sin(x) + cos(y)})
     contour(X, Y, Z)
     save("./tests/imgs/contour/contour_1.svg", "svg")
@@ -313,8 +313,8 @@ public func testFilledContour1() {
 }
 
 public func testFilledContour2() {
-    let x = linspace(-2.0 * Float64.PI, 2.0 * Float64.PI, num: 50)
-    let y = linspace(0.0, 4.0 * Float64.PI, num: 50)
+    let x = linspace(-2.0 * Float64.getPI(), 2.0 * Float64.getPI(), num: 50)
+    let y = linspace(0.0, 4.0 * Float64.getPI(), num: 50)
     let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 => sin(x) + cos(y)})
     contourf(X, Y, Z, 10)
     save("./tests/imgs/contourf/contourf_2.svg", "svg")
@@ -428,8 +428,8 @@ public func testFunctionContour8() {
 
 public func testFunctionContour9() {
     let rastrigin = {x: Float64, y: Float64 =>
-        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * Float64.PI * x) + pow(y, 2.0) -
-        10.0 * cos(2.0 * Float64.PI * y)
+        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * Float64.getPI() * x) + pow(y, 2.0) -
+        10.0 * cos(2.0 * Float64.getPI() * y)
     }
     fcontour(rastrigin).filled(true)
     save("./tests/imgs/fcontour/fcontour_9.svg", "svg")
@@ -439,7 +439,7 @@ public func testFunctionContour9() {
 public func testFunctionContour10() {
     let ackley = {x: Float64, y: Float64 =>
         -20.0 * exp(-0.2 * sqrt(0.5 * (pow(x, 2.0) + pow(y, 2.0)))) -
-        exp(0.5 * (cos(2.0 * Float64.PI * x) + cos(2.0 * Float64.PI * y))) + exp(1.0) + 20.0
+        exp(0.5 * (cos(2.0 * Float64.getPI() * x) + cos(2.0 * Float64.getPI() * y))) + exp(1.0) + 20.0
     }
     fcontour(ackley).n_levels(10).filled(true)
     save("./tests/imgs/fcontour/fcontour_10.svg", "svg")

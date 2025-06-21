@@ -20,7 +20,7 @@ import scientific.numbers.approxEqual
  * Probability density function for normal distribution
  */
 public func normalPDF(x: Float64): Float64 {
-    return 1.0 / sqrt(2.0*Float64.PI) * exp(-x*x/2.0)
+    return 1.0 / sqrt(2.0*Float64.getPI()) * exp(-x*x/2.0)
 }
 
 /*
@@ -60,12 +60,12 @@ public func normalSampleFloat64(m: Random): Float64 {
  * Probability density function for general normal distribution
  */
 public func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
-    let temp = 1.0 / sqrt(2.0 * Float64.PI) / std * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
+    let temp = 1.0 / sqrt(2.0 * Float64.getPI()) / std * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
     return temp
 }
 
 public func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64, (Float64) -> (Float64, Float64)) {
-    let temp = 1.0 / sqrt(2.0 * Float64.PI) / std * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
+    let temp = 1.0 / sqrt(2.0 * Float64.getPI()) / std * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
     return (
     temp, 
         { dy: Float64 =>

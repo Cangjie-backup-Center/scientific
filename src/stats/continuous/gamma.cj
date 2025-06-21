@@ -41,7 +41,7 @@ public func gammaLog(x: Float64): Float64 {
  */
 public func multiGammaLog(rval: Float64, dim: Int64): Float64 {
     let d = Float64(dim)
-    let res1 = d * (d - 1.0) / 4.0 * log(Float64.PI) 
+    let res1 = d * (d - 1.0) / 4.0 * log(Float64.getPI()) 
     var res2 = 0.0
     for (i in 0..dim) {
         res2 += gammaLog(rval - Float64(i) / 2.0)
@@ -115,7 +115,7 @@ public class TestGamma {
         for (i in 0..values.size()) {
             @Assert(approxEqual(
                 gamma(values[i]) * gamma(1.0 - values[i]),
-                Float64.PI / sin(Float64.PI * values[i]),
+                Float64.getPI() / sin(Float64.getPI() * values[i]),
                 atol: 1e-12
             ))
         }

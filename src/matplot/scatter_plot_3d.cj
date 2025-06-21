@@ -55,8 +55,8 @@ public func scatter3(x: Vector<Float64>, y: Vector<Float64>, z: Vector<Float64>,
 // The function below generates three concentric spheres
 func generate_data(): (Vector<Float64>, Vector<Float64>, Vector<Float64>) {
     let r = linspace(-16.0, 16.0, num:17)
-    let theta = r.apply({x => x / 16.0 * Float64.PI})
-    let phi = r.apply({x => x / 16.0 * Float64.PI / 2.0})
+    let theta = r.apply({x => x / 16.0 * Float64.getPI()})
+    let phi = r.apply({x => x / 16.0 * Float64.getPI() / 2.0})
     let sinphi = phi.apply({x => sin(x)})
     let cosphi = phi.apply({x => cos(x)})
     cosphi[0] = 0.0
@@ -119,7 +119,7 @@ func testScatter3Plot3(): Unit {
 public func testScatter3Plot4() {
     print("    - testScatter3Plot4\n")
     let r: Random = Random(1)
-    let z = linspace(0.0, 4.0 * Float64.PI, num: 250)
+    let z = linspace(0.0, 4.0 * Float64.getPI(), num: 250)
     let x = z.apply({t => cos(t)}) * 2.0 + rand(r, 250)
     let y = z.apply({t => sin(t)}) * 2.0 + rand(r, 250)
     scatter3(x, y, z, line_spec: "filled")
@@ -131,7 +131,7 @@ public func testScatter3Plot4() {
 public func testScatter3Plot5() {
     print("    - testScatter3Plot5\n")
     let r: Random = Random(1)
-    let z = linspace(0.0, 4.0 * Float64.PI, num: 250)
+    let z = linspace(0.0, 4.0 * Float64.getPI(), num: 250)
     let x = z.apply({t => cos(t)}) * 2.0 + rand(r, 250)
     let y = z.apply({t => sin(t)}) * 2.0 + rand(r, 250)
     scatter3(x, y, z, line_spec: "*")

@@ -109,7 +109,7 @@ public func genlogisticVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.
         throw IllegalArgumentException("genlogisticVar: shape parameter out of bound.")
     }
 
-    let va = Float64.PI * Float64.PI / 6.0 + unsafe{ zeta(2.0, k) }
+    let va = Float64.getPI() * Float64.getPI() / 6.0 + unsafe{ zeta(2.0, k) }
     return va * scale * scale
 }
 

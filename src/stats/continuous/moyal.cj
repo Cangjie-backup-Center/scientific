@@ -13,7 +13,7 @@ import scientific.stats.random.*
 public func moyalLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale   
 
-    let res = - 0.5 * (y + exp(-y)) - 0.5 * log(2.0 * Float64.PI)
+    let res = - 0.5 * (y + exp(-y)) - 0.5 * log(2.0 * Float64.getPI())
     return res - log(scale)
 }
 

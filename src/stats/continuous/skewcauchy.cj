@@ -41,7 +41,7 @@ public func skewcauchyPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
         t = -1.0
     }
 
-    let res = 1.0 / Float64.PI / (1.0 + y * y / pow(k * t + 1.0, 2.0))
+    let res = 1.0 / Float64.getPI() / (1.0 + y * y / pow(k * t + 1.0, 2.0))
     return res / scale
 }
 
@@ -57,9 +57,9 @@ public func skewcauchyCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
 
     var res = 0.0
     if (y <= 0.0) {
-        res = 0.5 * (1.0 - k) + (1.0 - k) / Float64.PI * atan(y / (1.0 - k))
+        res = 0.5 * (1.0 - k) + (1.0 - k) / Float64.getPI() * atan(y / (1.0 - k))
     } else {
-        res = 0.5 * (1.0 - k) + (1.0 + k) / Float64.PI * atan(y / (1.0 + k))
+        res = 0.5 * (1.0 - k) + (1.0 + k) / Float64.getPI() * atan(y / (1.0 + k))
     }
     return res
 }
@@ -97,9 +97,9 @@ public func skewcauchyPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
 
     var res = 0.0
     if (q < skewcauchyCDF(0.0, k)) {
-        res = tan(Float64.PI / (1.0 - k) * (q - 0.5 * (1.0 - k))) * (1.0 - k)
+        res = tan(Float64.getPI() / (1.0 - k) * (q - 0.5 * (1.0 - k))) * (1.0 - k)
     } else {
-        res = tan(Float64.PI / (1.0 + k) * (q - 0.5 * (1.0 - k))) * (1.0 + k)
+        res = tan(Float64.getPI() / (1.0 + k) * (q - 0.5 * (1.0 - k))) * (1.0 + k)
     }
     return res * scale + loc
 }

@@ -129,7 +129,7 @@ func post_dens_grad_3(param1: Float64, param2: Float64, param3: Float64, data: M
 func multinorm(x: Vector<Float64>, mu: Vector<Float64>, step_size: Float64, sigma: Matrix<Float64>): Float64 {
     let n = x.size()
 
-    var const_term = - 0.5 * Float64(n) * log(2.0 * Float64.PI)
+    var const_term = - 0.5 * Float64(n) * log(2.0 * Float64.getPI())
 
     var temp = x - mu
     var res = const_term - 0.5 * (log(pow(step_size, 2.0*Float64(n))) +

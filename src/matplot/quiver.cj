@@ -318,7 +318,7 @@ public func testQuiver3D2() {
 }
 
 public func testFeather1() {
-    let theta = linspace(-Float64.PI/2.0, Float64.PI*2.0, num:17)
+    let theta = linspace(-Float64.getPI()/2.0, Float64.getPI()*2.0, num:17)
     let rho = linspace(2.0, 2.0, num:17)
 
     let u = apply2(rho, theta, {r:Float64, t:Float64 => r * cos(t)})

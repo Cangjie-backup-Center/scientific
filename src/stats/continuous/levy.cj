@@ -19,7 +19,7 @@ public func levyLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
         throw IllegalArgumentException("levyLogPDF: input value out of bound.")
     }
 
-    let temp = 1.0 / y + log(2.0 * Float64.PI) + 3.0 * log(y)
+    let temp = 1.0 / y + log(2.0 * Float64.getPI()) + 3.0 * log(y)
     let res = -0.5 * temp
     return res - log(scale)
 }

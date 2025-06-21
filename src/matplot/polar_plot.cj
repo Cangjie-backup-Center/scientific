@@ -49,14 +49,14 @@ public func ezpolar(function: String) {
 }
 
 public func ezpolar(f: (Float64)->Float64) {
-    let theta = linspace(0.0, 2.0 * Float64.PI, num: 628)
+    let theta = linspace(0.0, 2.0 * Float64.getPI(), num: 628)
     let rho = theta.apply(f)
 
     polarplot(theta, rho)
 }
 
 public func testPolarPlot1() {
-    let theta = linspace(0.0, 2.0 * Float64.PI, num: 628)
+    let theta = linspace(0.0, 2.0 * Float64.getPI(), num: 628)
     let rho = theta.apply({t:Float64 => sin(2.0 * t) * cos(2.0 * t)})
 
     polarplot(theta, rho)
@@ -67,7 +67,7 @@ public func testPolarPlot1() {
 public func testPolarPlot2() {
     let theta_degree = linspace(0.0, 360.0, num: 50)
     let rho = theta_degree.apply({t => 0.0005 * t})
-    let theta_rad = theta_degree.apply({t => t * Float64.PI / 180.0})
+    let theta_rad = theta_degree.apply({t => t * Float64.getPI() / 180.0})
 
     polarplot(theta_rad, rho)
     save("./tests/imgs/polar/polarPlot_2.svg", "svg")
@@ -75,7 +75,7 @@ public func testPolarPlot2() {
 }
 
 public func testPolarPlot3() {
-    let theta = linspace(0.0, 6.0 * Float64.PI)
+    let theta = linspace(0.0, 6.0 * Float64.getPI())
     let rho1 = theta.apply({t => t / 10.0})
     let rho2 = theta.apply({t => t / 12.0})
 
@@ -94,7 +94,7 @@ public func testPolarPlot4() {
 }
 
 public func testPolarPlot5() {
-    let theta = linspace(0.0, 2.0 * Float64.PI)
+    let theta = linspace(0.0, 2.0 * Float64.getPI())
     let rho = theta.apply({t => sin(t)})
     polarplot(theta, rho)
     gca().r_axis().limits(-1.0, 1.0)
@@ -103,7 +103,7 @@ public func testPolarPlot5() {
 }
 
 public func testPolarPlot6() {
-    let theta = linspace(0.0, 2.0 * Float64.PI, num:25)
+    let theta = linspace(0.0, 2.0 * Float64.getPI(), num:25)
     let rho = theta.apply({t => t * 2.0})
     polarplot(theta, rho, line_spec:"r-o")
     save("./tests/imgs/polar/polarPlot_6.svg", "svg")

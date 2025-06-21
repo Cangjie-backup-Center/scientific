@@ -80,7 +80,7 @@ public func stem(axes: AxesType, x: Vector<Float64>, y: Vector<Float64>, line_sp
 }
 
 public func testStemPlot1() {
-    let x = linspace<Float64>(0.0, 2.0 * Float64.PI, num: 50)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.getPI(), num: 50)
 
     let Y = empty<Float64>(2, 50);
     Y[0] = x.apply({t => cos(t)});
@@ -92,7 +92,7 @@ public func testStemPlot1() {
 }
 
 public func testStemPlot2() {
-    let x = linspace(0.0, 2.0 * Float64.PI, num: 50)
+    let x = linspace(0.0, 2.0 * Float64.getPI(), num: 50)
     let y = x.apply({t => cos(t)})
 
     stem(x, y)
@@ -101,7 +101,7 @@ public func testStemPlot2() {
 }
 
 public func testStemPlot3() {
-    let x = linspace<Float64>(0.0, 2.0 * Float64.PI, num: 50)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.getPI(), num: 50)
 
     let Y = empty<Float64>(2, 50);
     Y[0] = x.apply({t => cos(t)});
@@ -113,10 +113,10 @@ public func testStemPlot3() {
 }
 
 public func testStemPlot4() {
-    let x1 = linspace(0.0, 2.0 * Float64.PI, num: 50)
+    let x1 = linspace(0.0, 2.0 * Float64.getPI(), num: 50)
     let y1 = x1.apply({t => cos(t)})
 
-    let x2 = linspace(Float64.PI, 3.0 * Float64.PI, num: 50)
+    let x2 = linspace(Float64.getPI(), 3.0 * Float64.getPI(), num: 50)
     let y2 = x2.apply({t => sin(t)}) * 0.5
 
     stem(x1, y1);
@@ -137,7 +137,7 @@ public func testStemPlot5() {
 }
 
 public func testStemPlot6() {
-    let x = linspace(0.0, 2.0 * Float64.PI, num: 50)
+    let x = linspace(0.0, 2.0 * Float64.getPI(), num: 50)
     let y = x.apply({x: Float64 => exp(x) * sin(x)})
 
     stem(x, y, line_spec: ":dr");
@@ -146,7 +146,7 @@ public func testStemPlot6() {
 }
 
 public func testStemPlot7() {
-    let x = linspace(0.0, 2.0 * Float64.PI, num: 25)
+    let x = linspace(0.0, 2.0 * Float64.getPI(), num: 25)
     let y = x.apply({x: Float64 => cos(2.0 * x)})
 
     stem(x, y).line_style("-.").marker_face_color("red").marker_color("green")
@@ -172,7 +172,7 @@ public func testStemPlot8() {
 }
 
 public func testStemPlot9() {
-    let x = linspace(0.0, 2.0 * Float64.PI, num: 50)
+    let x = linspace(0.0, 2.0 * Float64.getPI(), num: 50)
     let y = x.apply({x: Float64 => exp(0.3 * x) * sin(3.0 * x)})
 
     stem(x, y)

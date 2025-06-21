@@ -28,7 +28,7 @@ public func hypsecantLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1
 public func hypsecantPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    return 1.0 / Float64.PI / cosh(y)
+    return 1.0 / Float64.getPI() / cosh(y)
 }
 
 
@@ -38,7 +38,7 @@ public func hypsecantPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
 public func hypsecantCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    return 2.0 / Float64.PI * atan(exp(y))
+    return 2.0 / Float64.getPI() * atan(exp(y))
 }
 
 
@@ -66,7 +66,7 @@ public func hypsecantPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
         throw IllegalArgumentException("hypsecantPPF: quantile out of bound.")
     }
 
-    let temp = tan(0.5 * Float64.PI * q)
+    let temp = tan(0.5 * Float64.getPI() * q)
     let res = log(temp)
     return res * scale + loc
 }
@@ -84,7 +84,7 @@ public func hypsecantMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the var
  */
 public func hypsecantVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return  Float64.PI * Float64.PI / 4.0 * scale * scale
+    return  Float64.getPI() * Float64.getPI() / 4.0 * scale * scale
 }
 
 /*

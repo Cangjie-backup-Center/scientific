@@ -40,7 +40,7 @@ public func polarscatter(theta: Vector<Float64>, rho: Vector<Float64>, sz: Vecto
 
 
 public func testPolarScatter1() {
-    let theta = linspace(Float64.PI/4.0, Float64.PI*2.0, num:8)
+    let theta = linspace(Float64.getPI()/4.0, Float64.getPI()*2.0, num:8)
     let rho = vector([19.0, 6.0, 12.0, 18.0, 16.0, 11.0, 15.0, 15.0])
 
     polarscatter(theta, rho)
@@ -49,7 +49,7 @@ public func testPolarScatter1() {
 }
 
 public func testPolarScatter2() {
-    let theta = linspace(0.0, 2.0 * Float64.PI, num:20)
+    let theta = linspace(0.0, 2.0 * Float64.getPI(), num:20)
     var m: Random = Random(0)
     let rho = randn(m, 20, 0.0, 1.0)
     let size = 10.0
@@ -60,7 +60,7 @@ public func testPolarScatter2() {
 }
 
 public func testPolarScatter3() {
-    let theta = linspace(Float64.PI / 4.0, 2.0 * Float64.PI, num: 8)
+    let theta = linspace(Float64.getPI() / 4.0, 2.0 * Float64.getPI(), num: 8)
     let rho = linspace(10.0, 20.0, num:8)
     let sz = linspace(10.0, 30.0, num:8)
     let colors = vector<Float64>([1.0, 2.0, 1.0, 2.0, 1.0, 2.0, 1.0, 2.0])
@@ -73,7 +73,7 @@ public func testPolarScatter3() {
 public func testPolarScatter4() {
     let theta = linspace(0.0, 360.0, num:50)
     let rho_deg = theta.apply({t => 0.0005 * t})
-    let rho_rad = rho_deg.apply({t => t * Float64.PI / 180.0})
+    let rho_rad = rho_deg.apply({t => t * Float64.getPI() / 180.0})
 
     polarscatter(theta, rho_rad)
     save("./tests/imgs/polar_scatter/polarScatter_4.svg", "svg")
@@ -81,7 +81,7 @@ public func testPolarScatter4() {
 }
 
 public func testPolarScatter5() {
-    let theta = linspace(Float64.PI / 6.0, 2.0 * Float64.PI, num:12)
+    let theta = linspace(Float64.getPI() / 6.0, 2.0 * Float64.getPI(), num:12)
     var m: Random = Random(0)
     let rho = randn(m, 12, 0.0, 1.0)
     let ps = polarscatter(theta, rho, line_spec:"filled")

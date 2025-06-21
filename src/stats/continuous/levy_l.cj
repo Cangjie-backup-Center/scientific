@@ -19,7 +19,7 @@ public func levy_lLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0)
     }
 
     let y_ = abs(y)
-    let temp = 1.0 / y_ + log(2.0 * Float64.PI) + 3.0 * log(y_)
+    let temp = 1.0 / y_ + log(2.0 * Float64.getPI()) + 3.0 * log(y_)
     let res = -0.5 * temp
     return res - log(scale)
 }

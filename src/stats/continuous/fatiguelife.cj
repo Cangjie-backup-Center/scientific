@@ -25,7 +25,7 @@ public func fatiguelifeLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale
     }
 
     let temp = -(y - 1.0) * (y - 1.0) / (2.0 * y * k * k)
-    return log(1.0 + y) - log(2.0 * k) - 0.5 * log(2.0 * Float64.PI) - 1.5 * log(y) + temp - log(scale)
+    return log(1.0 + y) - log(2.0 * k) - 0.5 * log(2.0 * Float64.getPI()) - 1.5 * log(y) + temp - log(scale)
 }
 
 /*

@@ -399,7 +399,7 @@ extend<T> Vector<T> where T <: Float<T> {
     }
 }
 
-extend<T> Vector<T> where T <: Real<T> {
+extend<T> Vector<T> where T <: Real<T> & Comparable<T> {
     /*
      * Convert the vector to elements of type Float64.
      */
@@ -1249,7 +1249,7 @@ public func assertApproxEqualC<T>(a: Matrix<T>, b: Matrix<T>, atol!:Float64 = 1e
     }
 }
 
-public func arange<T>(start: T, stop: T, step: T): Vector<T> where T <: Real<T> {
+public func arange<T>(start: T, stop: T, step: T): Vector<T> where T <: Real<T> & Comparable<T> {
     var res = ArrayList<T>()
     var x: T = start
     while (x < stop) {
@@ -1379,13 +1379,13 @@ public func gradient<T>(m: Matrix<T>, spacing_x!: T, spacing_y!: T): (Matrix<T>,
     return (dx, dy)
 }
 
-public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> {
+public func sorted<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
     let a: Array<T> = v.toArray()
     sort(a)
     return Vector<T>(a)
 }
 
-public func sortedDescending<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> {
+public func sortedDescending<T>(v: Vector<T>, stable!:Bool = false): Vector<T> where T <: Real<T> & Comparable<T> {
     let a: Array<T> = v.toArray()
     sort(a, descending: true)
     return Vector<T>(a)
@@ -1619,7 +1619,7 @@ public func sumCol<T>(a: Matrix<T>): Vector<T> where T <: CNumber<T> {
 /*
  *  Compute the minimum.
  */
-public func min<T>(a: Vector<T>): T where T <: Real<T> {
+public func min<T>(a: Vector<T>): T where T <: Real<T> & Comparable<T> {
     var res = a[0]
     let n = a.size()
     for (i in 1..n) {
@@ -1633,7 +1633,7 @@ public func min<T>(a: Vector<T>): T where T <: Real<T> {
 /*
  *  Compute the maximum.
  */
-public func max<T>(a: Vector<T>): T where T <: Real<T> {
+public func max<T>(a: Vector<T>): T where T <: Real<T> & Comparable<T> {
     var res = a[0]
     let n = a.size()
     for (i in 1..n) {

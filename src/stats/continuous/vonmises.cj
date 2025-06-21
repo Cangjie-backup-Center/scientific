@@ -22,7 +22,7 @@ public func vonmisesLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
     }
 
     let t = unsafe{ i0(k) }
-    let res = k * cos(y) - log(2.0 * Float64.PI) - log(t)
+    let res = k * cos(y) - log(2.0 * Float64.getPI()) - log(t)
     return res - log(scale)
 }
 

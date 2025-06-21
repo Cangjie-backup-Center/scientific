@@ -80,10 +80,10 @@ public func testFuncPlot3() {
 }
 
 public func testFuncPlot4() {
-    let line1 = fplot({x => sin(x + Float64.PI / 5.0)})
+    let line1 = fplot({x => sin(x + Float64.getPI() / 5.0)})
     line1.line_width(2.0)
     hold(true)
-    fplot({x => sin(x - Float64.PI / 5.0)}, line_spec: "--or")
+    fplot({x => sin(x - Float64.getPI() / 5.0)}, line_spec: "--or")
     fplot({x => sin(x)}, line_spec: "-.*c")
     save("./tests/imgs/func_plot/func_plot4.svg", "svg")
     hold(false)
@@ -101,12 +101,12 @@ public func testFuncPlot5() {
 }
 
 public func testFuncPlot6() {
-    fplot({x => sin(x)}, -2.0 * Float64.PI, 2.0 * Float64.PI)
+    fplot({x => sin(x)}, -2.0 * Float64.getPI(), 2.0 * Float64.getPI())
     grid(true)
     title("sin(x) from -2π to 2π")
     xlabel("x")
     ylabel("y")
-    xticks(linspace(-2.0 * Float64.PI, 2.0 * Float64.PI, num: 9))
+    xticks(linspace(-2.0 * Float64.getPI(), 2.0 * Float64.getPI(), num: 9))
     xticklabels(["-2π", "-3π/2", "-π", "-π/2", "0", "π/2", "π", "3π/2", "2π"])
     save("./tests/imgs/func_plot/func_plot6.svg", "svg")
     clear()

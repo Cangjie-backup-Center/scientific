@@ -238,12 +238,12 @@ public func plot<T>(axes: AxesType, y: Vector<T>, line_spec!:String = ""): Line 
 
 public func testPlot1() {
     print("    - testPlot1\n")
-    let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.getPI())
     let y = x.apply({t => sin(t)})
     plot(x, y, line_spec:"-o")
     hold(true)
     plot(x, y.apply({y => -y}), line_spec:"--xr")
-    plot(x, x.apply({x => x / Float64.PI - 1.0}), line_spec:"-:gs")
+    plot(x, x.apply({x => x / Float64.getPI() - 1.0}), line_spec:"-:gs")
     plot(vector([1.0, 0.7, 0.4, 0.0, -0.4, -0.7, -1.0]), line_spec:"k")
     save("./tests/imgs/line_plot/plot_1.svg", "svg")
     clear()
@@ -268,7 +268,7 @@ public func testPlot2() {
 
 public func testPlot3() {
     print("    - testPlot3\n")
-    let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.getPI())
     let y1 = x.apply({t => sin(t)})
     let y2 = x.apply({x => sin(x - 0.25)})
     let y3 = x.apply({x => sin(x - 0.5)})
@@ -282,7 +282,7 @@ public func testPlot3() {
 
 public func testPlot4() {
     print("    - testPlot4\n")
-    let x = linspace<Float64>(0.0, 2.0 * Float64.PI)
+    let x = linspace<Float64>(0.0, 2.0 * Float64.getPI())
     let y1 = x.apply({t => sin(t)})
     let y2 = x.apply({x => sin(x - 0.25)})
     let y3 = x.apply({x => sin(x - 0.5)})
@@ -307,7 +307,7 @@ public func testPlot5() {
 
 public func testPlot6() {
     print("    - testPlot6\n")
-    let x = linspace<Float64>(-Float64.PI, Float64.PI, num:20)
+    let x = linspace<Float64>(-Float64.getPI(), Float64.getPI(), num:20)
     let y = x.apply({x => tan(sin(x)) - sin(tan(x))})
     var line = plot(x, y, line_spec:"--gs").line_width(2.0)
         .marker_size(10.0).marker_color("b")
@@ -364,7 +364,7 @@ public func testPlot9() {
 
 public func testPlot10() {
     print("    - testPlot10\n")
-    let x = linspace<Float64>(-2.0 * Float64.PI, 3.0)
+    let x = linspace<Float64>(-2.0 * Float64.getPI(), 3.0)
     let y1 = x.apply({t => sin(t)})
     let y2 = x.apply({t => cos(t)})
 
@@ -382,7 +382,7 @@ public func testPlot11() {
     let r: Float64 = 2.0
     let xc: Float64 = 4.0
     let yc: Float64 = 3.0
-    let theta = linspace<Float64>(0.0, 2.0 * Float64.PI)
+    let theta = linspace<Float64>(0.0, 2.0 * Float64.getPI())
     let x = theta.apply({theta => r * cos(theta) + xc})
     let y = theta.apply({theta => r * sin(theta) + yc})
     plot(x, y)

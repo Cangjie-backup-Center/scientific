@@ -87,7 +87,7 @@ public func logisticMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the var
  */
 public func logisticVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    return Float64.PI * Float64.PI / 3.0 * scale * scale
+    return Float64.getPI() * Float64.getPI() / 3.0 * scale * scale
 }
 
 /*

@@ -17,7 +17,7 @@ public func halfcauchyLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 
         throw IllegalArgumentException("halfcauchyLogPDF: input value out of bound.")
     }
 
-    let res = log(2.0) - log(Float64.PI) - log(1.0 + y * y)
+    let res = log(2.0) - log(Float64.getPI()) - log(1.0 + y * y)
     return res - log(scale)
 }
 
@@ -45,7 +45,7 @@ public func halfcauchyCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0
         throw IllegalArgumentException("halfcauchyPDF: input value out of bound.")
     }
 
-    return 2.0 / Float64.PI * atan(y)
+    return 2.0 / Float64.getPI() * atan(y)
 }
 
 
@@ -77,7 +77,7 @@ public func halfcauchyPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0
         throw IllegalArgumentException("halfcauchyPPF: quantile out of bound.")
     }
 
-    let temp = 0.5 * Float64.PI * q
+    let temp = 0.5 * Float64.getPI() * q
     let res = tan(temp)
     return res * scale + loc
 }

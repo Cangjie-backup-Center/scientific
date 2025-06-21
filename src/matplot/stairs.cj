@@ -166,7 +166,7 @@ public func stairs(y: Matrix<Float64>, line_spec!:String = ""): Array<Stair> {
 }
 
 public func testStairs1() {
-    let x = linspace(0.0, 4.0 * Float64.PI, num: 40);
+    let x = linspace(0.0, 4.0 * Float64.getPI(), num: 40);
     let y = x.apply({t => sin(t)})
     figure();
     stairs(y);
@@ -176,7 +176,7 @@ public func testStairs1() {
 }
 
 public func testStairs2() {
-    let x = linspace(0.0, 4.0 * Float64.PI, num: 40)
+    let x = linspace(0.0, 4.0 * Float64.getPI(), num: 40)
     let Y = empty<Float64>(2, 40)
     Y[0] = x.apply({x => 0.5 * cos(x)})
     Y[1] = x.apply({x => 2.0 * cos(x)})
@@ -188,7 +188,7 @@ public func testStairs2() {
 }
 
 public func testStairs3() {
-    let x = linspace(0.0, 4.0 * Float64.PI, num: 40)
+    let x = linspace(0.0, 4.0 * Float64.getPI(), num: 40)
     let y = x.apply({t => sin(t)})
 
     figure()
@@ -198,7 +198,7 @@ public func testStairs3() {
 }
 
 public func testStairs4() {
-    let x = linspace(0.0, 4.0 * Float64.PI, num: 50)
+    let x = linspace(0.0, 4.0 * Float64.getPI(), num: 50)
     let Y = empty<Float64>(2, 50)
     Y[0] = x.apply({x => 0.5 * cos(x)})
     Y[1] = x.apply({x => 2.0 * cos(x)})
@@ -212,8 +212,8 @@ public func testStairs4() {
 
 public func testStairs5() {
     let X = empty<Float64>(2, 100)
-    X[0] = linspace(0.0, 2.0 * Float64.PI)
-    X[1] = linspace(0.0, Float64.PI)
+    X[0] = linspace(0.0, 2.0 * Float64.getPI())
+    X[1] = linspace(0.0, Float64.getPI())
 
     let Y = empty<Float64>(2, 100)
     Y[0] = X[0].apply({x => sin(5.0 * x)})
@@ -226,7 +226,7 @@ public func testStairs5() {
 }
 
 public func testStairs6() {
-    let x = linspace(0.0, 4.0 * Float64.PI, num: 20)
+    let x = linspace(0.0, 4.0 * Float64.getPI(), num: 20)
     let y = x.apply({t => sin(t)})
 
     figure()
@@ -236,7 +236,7 @@ public func testStairs6() {
 }
 
 public func testStairs7() {
-    let x = linspace(0.0, 4.0 * Float64.PI, num: 20)
+    let x = linspace(0.0, 4.0 * Float64.getPI(), num: 20)
     let y = x.apply({t => sin(t)})
     stairs(x, y).line_width(2.0).marker("d").marker_face_color("c")
     save("./tests/imgs/stairs/stairs_7.svg", "svg")
@@ -244,7 +244,7 @@ public func testStairs7() {
 }
 
 public func testStairs8() {
-    let x = linspace(0.0, 2.0 * Float64.PI)
+    let x = linspace(0.0, 2.0 * Float64.getPI())
     let y1 = x.apply({ x => 5.0 * sin(x) })
     let y2 = x.apply({ x => sin(5.0 * x) })
     tiledlayout(2, 1)

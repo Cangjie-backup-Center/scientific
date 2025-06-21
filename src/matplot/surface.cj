@@ -391,8 +391,8 @@ public func testSurface1() {
     let x = linspace(-5.0, 5.0, num: 40)
     let y = linspace(-5.0, 5.0, num: 40)
     let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 =>
-        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * Float64.PI * x) +
-               pow(y, 2.0) - 10.0 * cos(2.0 * Float64.PI * y)})
+        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * Float64.getPI() * x) +
+               pow(y, 2.0) - 10.0 * cos(2.0 * Float64.getPI() * y)})
     surf(X, Y, Z)
     save("./tests/imgs/surface/surface_1.svg", "svg")
     clear()
@@ -457,8 +457,8 @@ public func testSurfaceContour1() {
     let x = linspace(-5.0, 5.0, num: 70)
     let y = linspace(-5.0, 5.0, num: 70)
     let (X, Y, Z) = meshgrid(x, y, {x: Float64, y: Float64 =>
-        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * Float64.PI * x) +
-               pow(y, 2.0) - 10.0 * cos(2.0 * Float64.PI * y)})
+        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * Float64.getPI() * x) +
+               pow(y, 2.0) - 10.0 * cos(2.0 * Float64.getPI() * y)})
     surfc(X, Y, Z)
     save("./tests/imgs/surface_contour/surface_contour_1.svg", "svg")
     clear()
@@ -615,22 +615,22 @@ public func testFunctionSurface3() {
     let fx = {u: Float64, v: Float64 => r(u, v) * cos(u) * sin(v)}
     let fy = {u: Float64, v: Float64 => r(u, v) * sin(u) * sin(v)}
     let fz = {u: Float64, v: Float64 => r(u, v) * cos(v)}
-    fsurf(fx, fy, fz, smin: 0.0, smax: 2.0 * Float64.PI, tmin: 0.0, tmax: Float64.PI).lighting(true)
+    fsurf(fx, fy, fz, smin: 0.0, smax: 2.0 * Float64.getPI(), tmin: 0.0, tmax: Float64.getPI()).lighting(true)
     save("./tests/imgs/function_surface/function_surface_3.svg", "svg")
     clear()
 }
 
 public func testFunctionSurface4() {
-    fsurf({x, y => y * sin(x) - x * cos(y)}, xmin:-2.0*Float64.PI, xmax:2.0*Float64.PI, ymin:-2.0*Float64.PI, ymax:2.0*Float64.PI)
+    fsurf({x, y => y * sin(x) - x * cos(y)}, xmin:-2.0*Float64.getPI(), xmax:2.0*Float64.getPI(), ymin:-2.0*Float64.getPI(), ymax:2.0*Float64.getPI())
     title("ysin(x) - xcos(y) for x and y in [-2π,2π]")
     xlabel("x")
     ylabel("y")
     zlabel("z")
     box(true)
 
-    xticks(linspace(-2.0 * Float64.PI, 2.0 * Float64.PI, num: 9))
+    xticks(linspace(-2.0 * Float64.getPI(), 2.0 * Float64.getPI(), num: 9))
     xticklabels(["-2π", "-3π/2", "-π", "-π/2", "0", "π/2", "π", "3π/2", "2π"])
-    yticks(linspace(-2.0 * Float64.PI, 2.0 * Float64.PI, num: 9))
+    yticks(linspace(-2.0 * Float64.getPI(), 2.0 * Float64.getPI(), num: 9))
     yticklabels(["-2π", "-3π/2", "-π", "-π/2", "0", "π/2", "π", "3π/2", "2π"])
     save("./tests/imgs/function_surface/function_surface_4.svg", "svg")
     clear()
@@ -692,7 +692,7 @@ public func testFunctionMesh2() {
     let fx = {u: Float64, v: Float64 => r(u, v) * cos(u) * sin(v)}
     let fy = {u: Float64, v: Float64 => r(u, v) * sin(u) * sin(v)}
     let fz = {u: Float64, v: Float64 => r(u, v) * cos(v)}
-    fmesh(fx, fy, fz, smin: 0.0, smax: 2.0 * Float64.PI, tmin: 0.0, tmax: Float64.PI)
+    fmesh(fx, fy, fz, smin: 0.0, smax: 2.0 * Float64.getPI(), tmin: 0.0, tmax: Float64.getPI())
     save("./tests/imgs/function_mesh/function_mesh_2.svg", "svg")
     clear()
 }
@@ -794,8 +794,8 @@ public func testRibbon3() {
 
 public func testRibbon4() {
     let rastrigin = {x: Float64, y: Float64 =>
-        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * Float64.PI * x) +
-               pow(y, 2.0) - 10.0 * cos(2.0 * Float64.PI * y)}
+        20.0 + pow(x, 2.0) - 10.0 * cos(2.0 * Float64.getPI() * x) +
+               pow(y, 2.0) - 10.0 * cos(2.0 * Float64.getPI() * y)}
     let x = linspace(-5.0, 5.0, num:11)
     let y = linspace(-5.0, 5.0, num:40)
     let (X, Y, Z) = meshgrid(x, y, rastrigin)

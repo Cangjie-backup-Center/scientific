@@ -14,7 +14,7 @@ import scientific.stats.random.*
 public func gilbratLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
     let y = (x - loc) / scale
 
-    return -log(y) - 0.5 * log(2.0 * Float64.PI) - 0.5 * log(y) * log(y) - log(scale)
+    return -log(y) - 0.5 * log(2.0 * Float64.getPI()) - 0.5 * log(y) * log(y) - log(scale)
 }
 
 /*

@@ -17,7 +17,7 @@ public func semicircularLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 
         throw IllegalArgumentException("semicircularLogPDF: input value out of bound.")
     }
 
-    let res = log(2.0) - log(Float64.PI) + 0.5 * log(1.0 - y * y)
+    let res = log(2.0) - log(Float64.getPI()) + 0.5 * log(1.0 - y * y)
     return res - log(scale)
 }
 
@@ -46,7 +46,7 @@ public func semicircularCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1
         throw IllegalArgumentException("semicircularCDF: input value out of bound.")
     }
 
-    let res = 0.5 + 1.0 / Float64.PI * (y * sqrt(1.0 - y * y) + asin(y))
+    let res = 0.5 + 1.0 / Float64.getPI() * (y * sqrt(1.0 - y * y) + asin(y))
     return res
 }
 

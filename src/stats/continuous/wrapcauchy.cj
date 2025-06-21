@@ -15,7 +15,7 @@ public func wrapcauchyLogPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!
     if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyLogPDF: shape parameter out of bound.")
     }
-    if (y < 0.0 || y > 2.0 * Float64.PI) {
+    if (y < 0.0 || y > 2.0 * Float64.getPI()) {
         throw IllegalArgumentException("wrapcauchyLogPDF: input value out of bound.")
     }
 
@@ -35,11 +35,11 @@ public func wrapcauchyPDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
     if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyPDF: shape parameter out of bound.")
     }
-    if (y < 0.0 || y > 2.0 * Float64.PI) {
+    if (y < 0.0 || y > 2.0 * Float64.getPI()) {
         throw IllegalArgumentException("wrapcauchyLogPDF: input value out of bound.")
     }
 
-    let res = (1.0 - k * k) / (2.0 * Float64.PI * (1.0 + k * k - 2.0 * k * cos(y)))
+    let res = (1.0 - k * k) / (2.0 * Float64.getPI() * (1.0 + k * k - 2.0 * k * cos(y)))
     return res / scale
 }
 
@@ -52,16 +52,16 @@ public func wrapcauchyCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
     if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyCDF: shape parameter out of bound.")
     }
-    if (y < 0.0 || y > 2.0 * Float64.PI) {
+    if (y < 0.0 || y > 2.0 * Float64.getPI()) {
         throw IllegalArgumentException("wrapcauchyLogPDF: input value out of bound.")
     }
 
     var res = 0.0
     let t = (1.0 + k) / (1.0 - k)
-    if (y < Float64.PI) {
-        res = 1.0 / Float64.PI * atan(t * tan(0.5 * y))
+    if (y < Float64.getPI()) {
+        res = 1.0 / Float64.getPI() * atan(t * tan(0.5 * y))
     } else {
-        res = 1.0 - 1.0 / Float64.PI * atan(t * tan((2.0 * Float64.PI - y) / 2.0))
+        res = 1.0 - 1.0 / Float64.getPI() * atan(t * tan((2.0 * Float64.getPI() - y) / 2.0))
     }
     return res
 }
@@ -75,7 +75,7 @@ public func wrapcauchyLogCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!
     if (k <= 0.0 || k >= 1.0) {
         throw IllegalArgumentException("wrapcauchyLogCDF: shape parameter out of bound.")
     }
-    if (y < 0.0 || y > 2.0 * Float64.PI) {
+    if (y < 0.0 || y > 2.0 * Float64.getPI()) {
         throw IllegalArgumentException("wrapcauchyLogPDF: input value out of bound.")
     }
 
@@ -102,9 +102,9 @@ public func wrapcauchyPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: F
     var res = 0.0
     let t = (1.0 - k) / (1.0 + k)
     if (q < 0.5) {
-        res = 2.0 * atan(t * tan(Float64.PI * q))
+        res = 2.0 * atan(t * tan(Float64.getPI() * q))
     } else {
-        res = 2.0 * Float64.PI - 2.0 * atan(t * tan(Float64.PI * (1.0 - q)))
+        res = 2.0 * Float64.getPI() - 2.0 * atan(t * tan(Float64.getPI() * (1.0 - q)))
     }
 
     return res * scale + loc

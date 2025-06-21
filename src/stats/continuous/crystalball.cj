@@ -18,7 +18,7 @@ public func crystalballLogPDF(x: Float64, beta: Float64, m: Float64, loc!: Float
         throw IllegalArgumentException("crystalballLogPDF: shape parameter out of bound.")
     } 
 
-    let N = 1.0 / (m / beta / (m - 1.0) * exp(- 0.5 * beta * beta) + sqrt(2.0 * Float64.PI) * normalCDF(beta))
+    let N = 1.0 / (m / beta / (m - 1.0) * exp(- 0.5 * beta * beta) + sqrt(2.0 * Float64.getPI()) * normalCDF(beta))
     var res = log(N)
 
     if (y > -beta) {
@@ -54,11 +54,11 @@ public func crystalballCDF(x: Float64, beta: Float64, m: Float64, loc!: Float64 
         throw IllegalArgumentException("crystalballCDF: shape parameter out of bound.")
     } 
     
-    let N = 1.0 / (m / beta / (m - 1.0) * exp(- 0.5 * beta * beta) + sqrt(2.0 * Float64.PI) * normalCDF(beta))
+    let N = 1.0 / (m / beta / (m - 1.0) * exp(- 0.5 * beta * beta) + sqrt(2.0 * Float64.getPI()) * normalCDF(beta))
     var res = N
 
     if (y > -beta) {
-        res *= ((m / beta) * exp(- beta * beta * 0.5) / (m - 1.0) + sqrt(2.0 * Float64.PI) * (normalCDF(y) - normalCDF(-beta)))
+        res *= ((m / beta) * exp(- beta * beta * 0.5) / (m - 1.0) + sqrt(2.0 * Float64.getPI()) * (normalCDF(y) - normalCDF(-beta)))
     } else {
         let temp = m / beta
         res *= (pow(temp , m) * exp(- beta * beta * 0.5) * pow(temp - beta - y, - m + 1.0) / (m - 1.0))
@@ -99,19 +99,19 @@ public func crystalballPPF(q: Float64, beta: Float64, m: Float64, loc!: Float64 
         throw IllegalArgumentException("crystalballPPF: shape parameter out of bound.")
     } 
     let temp = - 0.5 * beta * beta
-    var N = 1.0 / (m / beta / (m - 1.0) * exp(temp) + sqrt(2.0 * Float64.PI) * normalCDF(beta))
+    var N = 1.0 / (m / beta / (m - 1.0) * exp(temp) + sqrt(2.0 * Float64.getPI()) * normalCDF(beta))
     let pbeta = N *  (m / beta) * exp(temp) / (m - 1.0)
 
     var res = 0.0
     let eb2 = exp(temp)
     let C = (m / beta) * eb2 / (m - 1.0)
-    N = 1.0 / (C + sqrt(2.0 * Float64.PI) * normalCDF(beta))
+    N = 1.0 / (C + sqrt(2.0 * Float64.getPI()) * normalCDF(beta))
 
     if (q < pbeta) {
         let t = (m - 1.0) * pow(m / beta, -m)/ eb2 * q / N
         res = m / beta - beta - pow(t, 1.0/(1.0 - m))
     } else {
-        res = normalPPF(normalCDF(-beta) + (1.0 / sqrt(2.0 * Float64.PI)) * (q / N - C))
+        res = normalPPF(normalCDF(-beta) + (1.0 / sqrt(2.0 * Float64.getPI())) * (q / N - C))
     }
 
     return res * scale + loc

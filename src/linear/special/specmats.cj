@@ -157,7 +157,7 @@ public func pascal(n: Int64, kind!:String="symmetric"): Matrix<Int64> {
 
 public func dft(n: Int64): Matrix<Complex64> {
     var x = toComplex64(arange<Float64>(0.0, Float64(n), 1.0).toMatrix())
-    let real: Float64 = Float64.PI * 1.0 / Float64(n)
+    let real: Float64 = Float64.getPI() * 1.0 / Float64(n)
     var tempj = Complex64(real, 0.0)
     var temp: Matrix<Complex64> = Complex64(0.0, -2.0) * (tempj * x)
     var omegas = matExp(temp)

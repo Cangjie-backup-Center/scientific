@@ -17,7 +17,7 @@ public func maxwellLogPDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0
         throw IllegalArgumentException("maxwellLogPDF: input value out of bound.")
     }
 
-    let res = 0.5 * (log(2.0) - log(Float64.PI)) + 2.0 * log(y) - 0.5 * y * y
+    let res = 0.5 * (log(2.0) - log(Float64.getPI())) + 2.0 * log(y) - 0.5 * y * y
     return res - log(scale)
 }
 
@@ -88,7 +88,7 @@ public func maxwellPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
  * compute the mean
  */
 public func maxwellMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    let res = 2.0 * sqrt(2.0 / Float64.PI)
+    let res = 2.0 * sqrt(2.0 / Float64.getPI())
     return res * scale + loc
 }
 
@@ -97,7 +97,7 @@ public func maxwellMean(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
  * compute the var
  */
 public func maxwellVar(loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    let res = 3.0 - 8.0 / Float64.PI
+    let res = 3.0 - 8.0 / Float64.getPI()
     return res * scale * scale
 }
 

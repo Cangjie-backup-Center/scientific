@@ -51,7 +51,7 @@ public interface CNumber<T> where T <: Equatable<T> {
     operator func *(right: T): T
 }
 
-public interface Real<T> <: CNumber<T> & Comparable<T> where T <: Equatable<T> {
+public interface Real<T> <: CNumber<T> where T <: Equatable<T> {
     static func abs(n: T): T
     func toFloat64(): Float64
 }

@@ -25,7 +25,7 @@ public func tLogPDF(x: Float64, df: Int64, loc!: Float64 = 0.0, scale!: Float64 
     
     let d = Float64(df)
 
-    return gammaLog((d + 1.0) * 0.5) - gammaLog(d * 0.5) - 0.5 * (log(Float64.PI) + log(d)) - 0.5 * (d + 1.0) * log(1.0 + y * y / d) - log(scale)
+    return gammaLog((d + 1.0) * 0.5) - gammaLog(d * 0.5) - 0.5 * (log(Float64.getPI()) + log(d)) - 0.5 * (d + 1.0) * log(1.0 + y * y / d) - log(scale)
 }
 
 

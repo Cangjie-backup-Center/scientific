@@ -35,13 +35,13 @@ import std.io.*
 
 // @Differentiable [except: [x]]
 // public func normalPDF(x: Float64, mean: Float64, std: Float64): Float64 {
-//   let temp = 1.0 / sqrt(2.0 * Float64.PI) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
+//   let temp = 1.0 / sqrt(2.0 * Float64.getPI()) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
 //   return temp
 // }
 
 // @Adjoint [primal: normalPDF]
 // public func normalPDFAcc(x: Float64, mean: Float64, std: Float64): (Float64)*((Float64) -> Float64 * Float64) {
-//   let temp = 1.0 / sqrt(2.0 * Float64.PI) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
+//   let temp = 1.0 / sqrt(2.0 * Float64.getPI()) * exp(-pow(x - mean, 2.0) / (2.0 * pow(std, 2.0)))
 //   return (
 //   temp,
 //   { dy: Float64 =>
