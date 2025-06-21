@@ -7,28 +7,14 @@ import std.sort.*
 import std.unittest.*
 import std.unittest.testmacro.*
 
-import scientific.numbers.CNumber
-import scientific.numbers.Real
-import scientific.numbers.CInteger
-import scientific.numbers.Float
-import scientific.numbers.Complex
-import scientific.numbers.Complex32
-import scientific.numbers.Complex64
-import scientific.numbers.sqrt
-import scientific.numbers.power
-import scientific.numbers.abs
-import scientific.numbers.log10
-import scientific.numbers.approxEqual
-import scientific.numbers.approxEqualC
-import scientific.numbers.assertApproxEqual
-import scientific.numbers.assertApproxEqualC
+import scientific.numbers.*
 import scientific.utils.assertEqual
 import scientific.utils.AssertionException
 
 foreign func malloc(size: UIntNative): CPointer<Unit>
 foreign func free(ptr: CPointer<Unit>): Unit
 
-public abstract class AbstractTensor<T> where T <: CNumber<T> & Equatable<T> {
+public abstract class AbstractTensor<T> where T <: CNumber<T> {
     /*
      * List of dimensions of the tensor.
      */
@@ -60,7 +46,7 @@ public abstract class AbstractTensor<T> where T <: CNumber<T> & Equatable<T> {
     }
 }
 
-public class Vector<T> <: AbstractTensor<T> & Equatable<Vector<T>> where T <: CNumber<T> & Equatable<T> {
+public class Vector<T> <: AbstractTensor<T> & Equatable<Vector<T>> where T <: CNumber<T> {
     /*
      * Address storing data.
      */
@@ -292,6 +278,24 @@ public class Vector<T> <: AbstractTensor<T> & Equatable<Vector<T>> where T <: CN
     }
 
     /*
+     * Divide a vector by a scalar.
+     */
+    public operator func /(a: T): Vector<T> {
+        return this.apply({x => x / a})
+    }
+
+    /*
+     * Divide a vector by a vector.
+     */
+    public operator func /(a: Vector<T>): Vector<T> {
+        let size = this.size()
+        if (size != a.size()) {
+            throw IllegalArgumentException("divides: size do not match")
+        }
+        return Vector<T>(size, {i => this[i] / a[i]})
+    }
+
+    /*
      * Dot product.
      */
     public func dot(a: Vector<T>): T {
@@ -372,24 +376,6 @@ extend<T> Vector<T> <: ToString where T <: ToString {
 
 extend<T> Vector<T> where T <: Float<T> {
     /*
-     * Divide a vector by a scalar.
-     */
-    public operator func /(a: T): Vector<T> {
-        return this.apply({x => x / a})
-    }
-
-    /*
-     * Divide a vector by a vector.
-     */
-    public operator func /(a: Vector<T>): Vector<T> {
-        let size = this.size()
-        if (size != a.size()) {
-            throw IllegalArgumentException("divides: size do not match")
-        }
-        return Vector<T>(size, {i => this[i] / a[i]})
-    }
-
-    /*
      * Norm of a vector.
      */
     public func norm(): T {
@@ -397,7 +383,7 @@ extend<T> Vector<T> where T <: Float<T> {
     }
 }
 
-extend<T> Vector<T> where T <: Real<T> & Comparable<T> {
+extend<T> Vector<T> where T <: Real<T> {
     /*
      * Convert the vector to elements of type Float64.
      */
@@ -405,7 +391,9 @@ extend<T> Vector<T> where T <: Real<T> & Comparable<T> {
         let size = this.size()
         return Vector<Float64>(size, {i => this[i].toFloat64()})
     }
+}
 
+extend<T> Vector<T> where T <: Comparable<T> {
     /*
      * Clip content of a vector.
      */
@@ -435,7 +423,7 @@ public func power<T>(base: Vector<T>, exp: T): Vector<T> where T <: Float<T> {
     return Vector<T>(size, {i => power(base[i], exp)})
 }
 
-public class Matrix<T> <: AbstractTensor<T> & Equatable<Matrix<T>> where T <: CNumber<T> & Equatable<T> {
+public class Matrix<T> <: AbstractTensor<T> & Equatable<Matrix<T>> where T <: CNumber<T> {
     /*
      * Address storing data.
      */
@@ -988,7 +976,7 @@ extend<T> Tensor<T> where T <: Real<T> {
     }
 }
 
-public interface TensorOp<T> <: CNumber<T> where T <: CNumber<T> {
+public interface TensorOp<T> where T <: CNumber<T> {
     /* Matrix-matrix multiplication */
     static func matprod(a: Matrix<T>, b: Matrix<T>): Matrix<T>
 

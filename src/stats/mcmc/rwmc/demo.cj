@@ -175,7 +175,7 @@ class McmcSample {
 
         for (i in 0..(n_draws + n_warmup)) {
             // print("new_draw pre......\n")
-            new_draw = current_draw + cov_mat * randn(r, n_params, 0.0, 1.0)
+            new_draw = current_draw + Float64.matvecprod(cov_mat, randn(r, n_params, 0.0, 1.0))
 
             // print("new_llv pre......\n")
             new_llv = target_prob(new_draw, data, module)

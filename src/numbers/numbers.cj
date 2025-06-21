@@ -40,15 +40,12 @@ foreign func c_writeFloat32(ptr: CPointer<Unit>, val: Float32): Unit
 foreign func c_writeFloat64(ptr: CPointer<Unit>, val: Float64): Unit
 
 
-public interface CNumber<T> where T <: Equatable<T> {
+public interface CNumber<T> <: Number<T> where T <: Equatable<T> {
     static func fromInt(n: Int64): T
     static func getSize(): Int64
     static func getType(): String
     static func read(ptr: CPointer<Unit>): T
     static func write(ptr: CPointer<Unit>, val: T): Unit
-    operator func +(right: T): T
-    operator func -(right: T): T
-    operator func *(right: T): T
 }
 
 public interface Real<T> <: CNumber<T> where T <: Equatable<T> {
@@ -345,17 +342,17 @@ public func exp<T>(a: T): T where T <: Float<T> {
     return T.exp(a)
 }
 
-extend Float32 <: Float<Float32> {
+extend Float32 <: CNumber<Float32> {
     public static func fromInt(n: Int64): Float32 {
         return Float32(n)
     }
 
-    public func toFloat64(): Float64 {
-        return Float64(this)
+    public static func getSize(): Int64 {
+        return 4
     }
 
-    public static func fromFloat(a: Float64): Float32 {
-        return Float32(a)
+    public static func getType(): String {
+        return "Float32"
     }
 
     public static func read(ptr: CPointer<Unit>): Float32 {
@@ -365,9 +362,21 @@ extend Float32 <: Float<Float32> {
     public static func write(ptr: CPointer<Unit>, val: Float32): Unit {
         unsafe { c_writeFloat32(ptr, val) }
     }
+}
 
+extend Float32 <: Real<Float32> {
     public static func abs(a: Float32): Float32 {
         return mabs(a)
+    }
+
+    public func toFloat64(): Float64 {
+        return Float64(this)
+    }
+}
+
+extend Float32 <: Float<Float32> {
+    public static func fromFloat(a: Float64): Float32 {
+        return Float32(a)
     }
 
     public static func sqrt(a: Float32): Float32 {
@@ -398,13 +407,6 @@ extend Float32 <: Float<Float32> {
         return Float32(1.1920929e-07)
     }
 
-    public static func getSize(): Int64 {
-        return 4
-    }
-
-    public static func getType(): String {
-        return "Float32"
-    }
 }
 
 extend Float64 <: Float<Float64> {

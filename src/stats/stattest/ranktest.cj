@@ -13,7 +13,8 @@ import scientific.stats.continuous.chisqCDF
 import scientific.stats.random.Random
 import scientific.stats.normal.*
 
-public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float64> where T <: Real<T> & Hashable {
+public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float64>
+                        where T <: Real<T> & Comparable<T> & Hashable {
     let size = a.size()
 
     let rank_map = HashMap<T, Float64>()
@@ -45,7 +46,7 @@ public func rankdata<T>(a: Vector<T>, method!:String = "average"): Vector<Float6
         } else {
             throw IllegalArgumentException("rankdata: unknown method")
         }
-        rank_map.put(sorted_a[id], cur_rank)
+        rank_map[sorted_a[id]] = cur_rank
         range_count++
         id = id2
     }
@@ -89,7 +90,8 @@ public func tiecorrect(a: Vector<Float64>): Float64 {
     return 1.0 - sum(power(cnt, 3.0) - cnt) / Float64(size * (size * size - 1))
 }
 
-public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <: Real<T> & Hashable {
+public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64)
+                        where T <: Real<T> & Comparable<T> & Hashable {
     let alldata = concat(samples)
     let ranked = rankdata(alldata)
     let ties: Float64 = tiecorrect(ranked)
@@ -113,7 +115,8 @@ public func kruskal<T>(samples: Array<Vector<T>>): (Float64, Float64) where T <:
     return (h, 1.0 - chisqCDF(h, Float64(df)))
 }
 
-public func ranksums<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64) where T <: Real<T> & Hashable {
+public func ranksums<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
+                        where T <: Real<T> & Comparable<T> & Hashable {
     let alldata = concat(a, b)
     let ranked = rankdata(alldata)
     let n1 = a.size()
@@ -128,7 +131,8 @@ public func ranksums<T>(a: Vector<T>, b: Vector<T>, alternative!:String = "two-s
     return (z, prob)
 }
 
-public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64) where T <: Real<T> & Hashable {
+public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64)
+                        where T <: Real<T> & Comparable<T> & Hashable {
     let k = samples.getRows()
     if (k < 3) {
         throw IllegalArgumentException("friedmanchisquare: must have at least 3 samples")
@@ -163,7 +167,7 @@ public func friedmanchisquare<T>(samples: Matrix<T>): (Float64, Float64) where T
  * dealing with zeros.
  */
 public func wilcoxon<T>(d: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
-    where T <: Real<T> & Hashable {
+                        where T <: Real<T> & Comparable<T> & Hashable {
     // First, remove all zeros from d
     let d2 = d.filter({x => x != T.fromInt(0)})
     let r = rankdata(abs(d2))
@@ -198,13 +202,13 @@ public func wilcoxon<T>(d: Vector<T>, alternative!:String = "two-sided"): (Float
 }
 
 public func wilcoxon<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
-    where T <: Real<T> & Hashable {
+                        where T <: Real<T> & Comparable<T> & Hashable {
     return wilcoxon(x - y, alternative:alternative)
 }
 
 public func mannwhitneyu<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided",
                             continuity!:Bool = true): (Float64, Float64)
-    where T <: Real<T> & Hashable {
+                        where T <: Real<T> & Comparable<T> & Hashable {
     let xy = concat(x, y)
     let ranks = rankdata(xy)
     let n1 = x.size()

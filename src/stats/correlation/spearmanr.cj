@@ -12,7 +12,7 @@ import scientific.stats.stattest.ttest_finish
 import scientific.stats.summary.*
 
 public func spearmanr<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
-        where T <: Real<T> & Hashable {
+                        where T <: Real<T> & Comparable<T> & Hashable {
     if (x.size() != y.size()) {
         throw IllegalArgumentException("spearmanr: two input vectors should have same size")
     }

@@ -12,11 +12,11 @@ public func multPerformance(dim: Int64, seed: Int64): Float64 {
     print("Testing multiplication with dimension ${dim} and seed ${seed}:\n")
 
     var total_ms = 0.0
-    let A = randn(m, dim, dim, 0.0, 1.0)
-    let B = randn(m, dim, dim, 0.0, 1.0)
+    let A: Matrix<Float64> = randn(m, dim, dim, 0.0, 1.0)
+    let B: Matrix<Float64> = randn(m, dim, dim, 0.0, 1.0)
 
     let start = DateTime.now()
-    let X = A * B
+    let X = Float64.matprod(A, B)
     let end = DateTime.now()
     let exectime = end - start
     total_ms += Float64(exectime.toMicroseconds()) / 1000.0

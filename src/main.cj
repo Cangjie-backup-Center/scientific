@@ -1,8 +1,7 @@
 package scientific
 
 import std.io.*
-import std.process.*
-import std.argopt.*
+import std.env.*
 import std.convert.*
 
 import scientific.linear.benchmarks.*
@@ -17,13 +16,11 @@ func runTests(): Unit {
 
 main() {
     // Check for system arguments
-    let args = Process.current.arguments
-    let argOpt = ArgOpt(args, "", ["size=", "seed=", "test="])
-    let test: Option<String> = argOpt.getArg("--test")
+    let test: Option<String> = getVariable("--test")
     match (test) {
         case Some(v) =>
-            let size = Int64.tryParse(argOpt.getArg("--size").getOrThrow()).getOrThrow()
-            let seed = Int64.tryParse(argOpt.getArg("--seed").getOrThrow()).getOrThrow()
+            let size = Int64.tryParse(getVariable("--size").getOrThrow()).getOrThrow()
+            let seed = Int64.tryParse(getVariable("--seed").getOrThrow()).getOrThrow()
             var time: Float64 = 0.0
             if (test == "mult") {
                 time = multPerformance(size, seed)

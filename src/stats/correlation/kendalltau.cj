@@ -10,7 +10,7 @@ import scientific.stats.stattest.norm_finish
 import scientific.stats.summary.*
 
 public func kendalltau<T>(x: Vector<T>, y: Vector<T>, alternative!:String = "two-sided"): (Float64, Float64)
-        where T <: Real<T> {
+                        where T <: Real<T> & Comparable<T> {
     if (x.size() != y.size()) {
         throw IllegalArgumentException("kendalltau: two input vectors should have same size")
     }
