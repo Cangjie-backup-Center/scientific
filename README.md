@@ -10,6 +10,7 @@ Scientific is library for statistical analysis, linear algebra solver and data v
 
 - cmake version at least 3.15, e.g. `sudo apt install cmake`
 - Fortran compiler, e.g. `sudo apt install gfortran`
+- For viewing plots, make sure gnuplot is installed, e.g. `sudo apt install gnuplot`
 
 ### Build steps
 
@@ -84,6 +85,24 @@ main(): Int64 {
     var a1: Vector<Float32> = empty(10)
     println(a1.dtype())
     println(a1.size())
+    return 0
+}
+```
+
+The following demonstrates simple plotting (make sure `gnuplot` is installed):
+
+```cangjie
+package test
+
+import std.math.*
+import scientific.linear.*
+import scientific.matplot.*
+
+main(): Int64 {
+    let x = linspace<Float64>(0.0, 2.0 * Float64.getPI())
+    let y = x.apply({t => sin(t)})
+    plot(x, y, line_spec:"-o")
+    show()
     return 0
 }
 ```
