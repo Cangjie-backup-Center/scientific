@@ -57,7 +57,7 @@ For example, if your scientific library is under `/home`, then a sample `cjpm.to
 
 ```toml
 [package]
-  cjc-version = "0.60.5"
+  cjc-version = "1.0.0"
   name = "test"
   description = "nothing here"
   version = "1.0.0"
