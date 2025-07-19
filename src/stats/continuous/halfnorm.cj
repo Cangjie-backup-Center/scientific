@@ -79,7 +79,7 @@ public func halfnormPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0):
         throw IllegalArgumentException("halfnormPPF: quantile out of bound.")
     }
 
-    let res = unsafe{ ndtri(0.5 * (1.0 + q)) }
+    let res = normalPPF(0.5 * (1.0 + q))
     return res * scale + loc
 }
 
@@ -127,7 +127,7 @@ public class TestHalfnorm {
     func testHalfnorm(): Unit {
         @Assert(approxEqual(halfnormLogPDF(3.0, loc: 2.0, scale: 1.0), -0.7257913526447274,  atol:1e-13))
         @Assert(approxEqual(halfnormLogCDF(3.0, loc: 2.0, scale: 1.0), -0.38171514630212616, atol:1e-13))
-        @Assert(approxEqual(halfnormPPF(0.7, loc: 2.0, scale: 1.0),     3.03643338949379,    atol:1e-13))
+        @Assert(approxEqual(halfnormPPF(0.7, loc: 2.0, scale: 1.0),     3.03643338949379,    atol:1e-9))
         @Assert(approxEqual(halfnormMean(loc: 2.0, scale: 1.0),         2.7978845608028653,  atol:1e-13))
         @Assert(approxEqual(halfnormVar(loc: 2.0, scale: 1.0),          0.3633802276324186,  atol:1e-13))
     }

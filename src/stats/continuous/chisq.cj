@@ -7,8 +7,13 @@ import std.unittest.testmacro.*
 import scientific.numbers.*
 import scientific.stats.random.*
 
-foreign func chdtr(df: Float64, x: Float64): Float64
-foreign func chdtri(df: Float64, y: Float64): Float64
+public func chdtr(df: Float64, x: Float64): Float64 {
+    return igam(df / 2.0, x / 2.0)
+}
+
+public func chdtri(df: Float64, y: Float64): Float64 {
+    return 2.0 * igami(0.5 * df, y)
+}
 
 /*
  * Probability density function for chi distribution
