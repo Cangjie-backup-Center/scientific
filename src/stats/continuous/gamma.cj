@@ -12,29 +12,54 @@ foreign func igam(a: Float64, x: Float64): Float64
 foreign func igami(a: Float64, p: Float64): Float64
 foreign func lgam(x: Float64): Float64
 
+/* For evaluation of Gamma function */
+let _lanczos_g = 7
+let _lanczos_n = 9
+let _lanczos_p = [
+    0.99999999999980993,
+    676.5203681218851,
+    -1259.1392167224028,
+    771.32342877765313,
+    -176.61502916214059,
+    12.507343278686905,
+    -0.13857109526572012,
+    9.9843695780195716e-6,
+    1.5056327351493116e-7
+]
+
 /*
- * Use lgam to evaluate gamma for now.
- * Cephes's gamma returns strange results
+ * Simple implementation using Lanczos approximation
  */
 public func gamma(x: Float64): Float64 {
-    if (x > 0.0) {
-        return exp(gammaLog(x))
-    } else {
-        if (Int64(floor(x)) % 2 == 0) {
-            return exp(gammaLog(x))
-        } else {
-            return -exp(gammaLog(x))
-        }
+    if (x < 0.5) {
+        // Reflection formula
+        return Float64.getPI() / (sin(Float64.getPI() * x) * gamma(1.0 - x))  
     }
+    let z = x - 1.0
+    var res = _lanczos_p[0]
+    for (i in 1.._lanczos_p.size) {
+        res += _lanczos_p[i] / (z + Float64(i))
+    }
+    let t = x - 1.0 + Float64(_lanczos_g) + 0.5
+    return sqrt(2.0 * Float64.getPI()) * (t ** (x - 0.5)) * exp(-t) * res
 }
 
 /*
  * log gamma value
  */
 public func gammaLog(x: Float64): Float64 {
-    let ans: Float64 = unsafe { lgam(x) }
-    return ans
-} 
+    if (x < 0.5) {
+        // Reflection formula
+        return log(Float64.getPI()) - log(abs(sin(Float64.getPI() * x))) - gammaLog(1.0 - x)  
+    }
+    let z = x - 1.0
+    var res = _lanczos_p[0]
+    for (i in 1.._lanczos_p.size) {
+        res += _lanczos_p[i] / (z + Float64(i))
+    }
+    let t = x - 1.0 + Float64(_lanczos_g) + 0.5
+    return log(sqrt(2.0 * Float64.getPI())) + log(t) * (x - 0.5) - t + log(res)
+}
 
 /*
  * log multigamma value
@@ -119,6 +144,15 @@ public class TestGamma {
                 atol: 1e-12
             ))
         }
+    }
+
+    @TestCase
+    func testGammaLog(): Unit {
+        @Assert(approxEqual(gammaLog(0.5), 0.5723649429247, atol:1e-13))
+        @Assert(approxEqual(gammaLog(1.5), -0.12078223763524526, atol:1e-13))
+        @Assert(approxEqual(gammaLog(2.5), 0.2846828704729192, atol:1e-13))
+        @Assert(approxEqual(gammaLog(3.5), 1.2009736023470743, atol:1e-13))
+        @Assert(approxEqual(gammaLog(4.5), 2.4537365708424423, atol:1e-13))
     }
 
     @TestCase

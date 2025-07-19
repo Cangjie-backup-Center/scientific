@@ -113,7 +113,11 @@ extend Complex64 <: Complex<Complex64> {
 
 extend Complex64 <: ToString {
     public func toString(): String {
-        return this.real.toString() + "+" + this.imag.toString() + "i"
+        if (this.imag < 0.0) {
+            return this.real.toString() + "-" + (-this.imag).toString() + "i"
+        } else {
+            return this.real.toString() + "+" + this.imag.toString() + "i"
+        }
     }
 }
 
@@ -203,7 +207,11 @@ extend Complex32 <: Complex<Complex32> {
 
 extend Complex32 <: ToString {
     public func toString(): String {
-        return this.real.toString() + "+" + this.imag.toString() + "i"
+        if (this.imag < 0.0) {
+            return this.real.toString() + "-" + (-this.imag).toString() + "i"
+        } else {
+            return this.real.toString() + "+" + this.imag.toString() + "i"
+        }
     }
 }
 
