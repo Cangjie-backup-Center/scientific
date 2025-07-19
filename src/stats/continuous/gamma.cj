@@ -8,10 +8,6 @@ import scientific.linear.*
 import scientific.numbers.*
 import scientific.stats.random.*
 
-foreign func igam(a: Float64, x: Float64): Float64
-foreign func igami(a: Float64, p: Float64): Float64
-foreign func lgam(x: Float64): Float64
-
 /* For evaluation of Gamma function */
 let _lanczos_g = 7
 let _lanczos_n = 9
@@ -85,17 +81,86 @@ public func gammaPDF(x: Float64, alpha: Float64): Float64 {
 /*
  * Cumulative probability density function for gamma distribution
  */
-public func gammaCDF(x: Float64, alpha: Float64): Float64 {
-    let ans: Float64 = unsafe { igam(alpha, x) }
-    return ans
+public func igam(a: Float64, x: Float64, max_iter!: Int64 = 100, tol!: Float64 = 1.0e-14): Float64 {
+    var result = 0.0
+    var term = 1.0 / a
+    for (n in 1..max_iter+1) {
+        result += term
+        term *= x / (a + Float64(n))
+        if (abs(term) < tol) {
+            break
+        }
+    }
+    return result * (x**a) * exp(-x) / gamma(a)
 }
 
-
-public func gammaPPF(pp: Float64, alpha: Float64): Float64 {
-    let ans: Float64 = unsafe { igami(alpha, 1.0 - pp) }
-    return ans
+public func gammaCDF(x_scaled: Float64, k: Float64): Float64 {
+    if (x_scaled < 0.0) {
+        return 0.0
+    }
+    return igam(k, x_scaled)
 }
 
+public func gammaPPF(pp: Float64, alpha: Float64, max_iter!: Int64 = 100, tol!: Float64 = 1e-14): Float64 {
+    // Handle edge cases
+    if (pp <= 0.0) {
+        return 0.0
+    }
+    if (pp >= 1.0) {
+        return Float64.Inf
+    }
+
+    // Initial guess (Wilson-Hilferty approximation)
+    var x = alpha * (1.0 - 1.0/(3.0*alpha))
+    var cdf = 0.0
+    var pdf = 0.0
+
+    // Newton-Raphson iteration
+    for (_ in 0..max_iter) {
+        // Calculate CDF and PDF at current x
+        // Safely compute CDF and PDF
+        if (x <= 0.0) {
+            cdf = 0.0
+            pdf = if (alpha < 1.0) { Float64.Inf } else { 0.0 }
+        } else {
+            cdf = gammaCDF(x, alpha)
+            pdf = gammaPDF(x, alpha)
+        }
+
+        // Avoid division by zero
+        if (pdf < 1e-100) {
+            if (cdf < pp) {
+                x *= 2.0  // Move right if we're below target
+            } else {
+                x /= 2.0  // Move left if we're above
+            }
+            continue
+        }
+            
+        // Newton step
+        let delta = (cdf - pp) / pdf
+        var new_x = x - delta
+        
+        // Safeguard: keep x positive and finite
+        if (new_x <= 0.0) {
+            new_x = x * 0.5  // Back off more conservatively
+        } else if (new_x == Float64.Inf) {
+            new_x = if (cdf <= pp) { x * 2.0 } else { x * 0.5 }
+        }
+
+        // Check convergence
+        if (abs(new_x - x) < tol * (1.0 + abs(x))) {
+            return new_x
+        }
+        x = new_x
+    }
+
+    return x
+}
+
+public func igami(a: Float64, p: Float64): Float64 {
+    return gammaPPF(1.0 - p, a)
+}
 
 /*
  * Sampling from the gamma distribution

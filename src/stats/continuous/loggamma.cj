@@ -44,7 +44,7 @@ public func loggammaCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
         throw IllegalArgumentException("loggammaCDF: shape parameter out of bound.")
     }
 
-    let res = unsafe { igam(k, exp(y)) }
+    let res = igam(k, exp(y))
     return res
 }
 
@@ -79,7 +79,7 @@ public func loggammaPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
         throw IllegalArgumentException("loggammaPPF: shape parameter out of bound.")
     }
 
-    let t = unsafe { igami(k, 1.0 - q) }
+    let t = igami(k, 1.0 - q)
     let res = log(t)
     return res * scale + loc
 }

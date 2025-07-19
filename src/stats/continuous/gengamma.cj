@@ -56,8 +56,8 @@ public func gengammaCDF(x: Float64, a: Float64, c: Float64, loc!: Float64 = 0.0,
     }
     
     let t = pow(y, c)
-    let val1 = unsafe{ igam(a, t) }
-    let val2 = unsafe{ igamc(a, t) }
+    let val1 = igam(a, t)
+    let val2 = 1.0 - igam(a, t)
     var res = 0.0
     if (c > 0.0) {
         res = val1

@@ -7,8 +7,6 @@ import std.unittest.testmacro.*
 import scientific.numbers.*
 import scientific.stats.random.*
 
-foreign func igamc(t: Float64, k: Float64): Float64
-
 /*
  * Log of Probability density function
  */
@@ -71,7 +69,7 @@ public func gennormCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Floa
         t = 0.0
     }
 
-    let temp = 0.5 + t - t * unsafe { igamc(1.0 / k, pow(abs(y), k)) }
+    let temp = 0.5 + t - t * (1.0 - igam(1.0 / k, pow(abs(y), k)))
     return temp
 }
 
@@ -114,8 +112,8 @@ public func gennormVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
         throw IllegalArgumentException("gennormVar: shape parameter out of bound.")
     }
 
-    let t1 = unsafe{ lgam(1.0 / k) }
-    let t3 = unsafe{ lgam(3.0 / k) }
+    let t1 = gammaLog(1.0 / k)
+    let t3 = gammaLog(3.0 / k)
     return exp(t3 - t1) * scale * scale
 }
 

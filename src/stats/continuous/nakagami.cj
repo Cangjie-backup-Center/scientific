@@ -55,7 +55,7 @@ public func nakagamiCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
         throw IllegalArgumentException("nakagamiCDF: input value out of bound.")
     }
 
-    let res = unsafe{ igam(k, k * y * y) }
+    let res = igam(k, k * y * y)
     return res
 }
 
@@ -93,7 +93,7 @@ public func nakagamiPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
         throw IllegalArgumentException("nakagamiPPF: shape parameter out of bound.")
     }
 
-    let t = unsafe{ igami(k, 1.0 - q) }
+    let t = igami(k, 1.0 - q)
     let res = sqrt(1.0 / k * t)
     return res * scale + loc
 }

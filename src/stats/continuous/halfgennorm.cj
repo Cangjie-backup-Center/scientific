@@ -44,8 +44,7 @@ public func halfgennormCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
         throw IllegalArgumentException("halfgennormCDF: input value out of bound.")
     }
 
-    let temp = unsafe{ igam(1.0 / k, pow(y, k)) }
-    return temp
+    return igam(1.0 / k, pow(y, k))
 }
 
 /*
@@ -76,7 +75,7 @@ public func halfgennormPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
         throw IllegalArgumentException("halfgennormPPF: quantile out of bound.")
     }
 
-    let temp = unsafe{ igami(1.0 / k, 1.0 - q) }
+    let temp = igami(1.0 / k, 1.0 - q)
     let res = pow(temp, 1.0 / k)
     return res * scale + loc
 }

@@ -46,7 +46,7 @@ public func maxwellCDF(x: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
         throw IllegalArgumentException("maxwellCDF: input value out of bound.")
     }
 
-    let res = unsafe{ igam(1.5, 0.5 * y * y) }
+    let res = igam(1.5, 0.5 * y * y)
     return res
 }
 
@@ -78,7 +78,7 @@ public func maxwellPPF(q: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): 
         throw IllegalArgumentException("maxwellPPF: quantile out of bound.")
     }
 
-    let temp = unsafe{ igami(1.5, 1.0 - q) }
+    let temp = igami(1.5, 1.0 - q)
     let res = sqrt(2.0 * temp)
     return res * scale + loc
 }

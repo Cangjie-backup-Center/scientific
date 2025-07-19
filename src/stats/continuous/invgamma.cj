@@ -55,7 +55,7 @@ public func invgammaCDF(x: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
         throw IllegalArgumentException("invgammaCDF: input value out of bound.")
     }
 
-    let res = unsafe { igamc(k, 1.0 / y) }
+    let res = 1.0 - igam(k, 1.0 / y)
     return res
 }
 
@@ -94,7 +94,7 @@ public func invgammaPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: Flo
         throw IllegalArgumentException("invgammaPPF: shape parameter out of bound.")
     }
 
-    let temp = unsafe { igami(k, q) }
+    let temp = igami(k, q)
     let res = 1.0 / temp
     return res * scale + loc
 }
