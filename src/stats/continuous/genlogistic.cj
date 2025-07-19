@@ -8,7 +8,6 @@ import scientific.numbers.*
 import scientific.stats.random.*
 
 foreign func psi(t: Float64): Float64
-foreign func zeta(t: Float64, k: Float64): Float64
 
 /*
  * Log of Probability density function
@@ -84,47 +83,6 @@ public func genlogisticPPF(q: Float64, k: Float64, loc!: Float64 = 0.0, scale!: 
 }
 
 
-/*
- * Mean
- */
-public func genlogisticMean(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    if (k <= 0.0) {
-        throw IllegalArgumentException("genlogisticMean: shape parameter out of bound.")
-    }
-
-    //euler constant:0.5772156649015
-    //return -inf?
-    print("psi(2.0): ${ unsafe{ psi(2.0) }}\n")
-    let mu = 0.5772156649015 + unsafe{ psi(k) }
-
-    return mu * scale + loc
-}
-
-
-/*
- * Var
- */
-public func genlogisticVar(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    if (k <= 0.0) {
-        throw IllegalArgumentException("genlogisticVar: shape parameter out of bound.")
-    }
-
-    let va = Float64.getPI() * Float64.getPI() / 6.0 + unsafe{ zeta(2.0, k) }
-    return va * scale * scale
-}
-
-/*
- * Std
- */
-public func genlogisticStd(k: Float64, loc!: Float64 = 0.0, scale!: Float64 = 1.0): Float64 {
-    if (k <= 0.0) {
-        throw IllegalArgumentException("genlogisticVar: shape parameter out of bound.")
-    }
-
-    let temp = genlogisticVar(k ,loc: loc, scale: scale)
-    return sqrt(temp)
-}
-
 @Test
 public class TestGenlogistic {
     @TestCase
@@ -132,8 +90,5 @@ public class TestGenlogistic {
         @Assert(approxEqual(genlogisticLogPDF(2.0, 2.0, loc: 1.0, scale: 2.0), -1.9222309525403203, atol:1e-13))
         @Assert(approxEqual(genlogisticLogCDF(2.0, 2.0, loc: 1.0, scale: 2.0), -0.9481539683602133, atol:1e-13))
         @Assert(approxEqual(genlogisticPPF(0.2, 2.0, loc: 1.0, scale: 2.0),     0.5761292889993161, atol:1e-13))
-        genlogisticMean(2.0, loc: 1.0, scale: 2.0)
-        // @Assert(approxEqual(genlogisticMean(2.0, loc: 1.0, scale: 2.0),             3.0,                    atol:1e-13))
-        @Assert(approxEqual(genlogisticVar(2.0, loc: 1.0, scale: 2.0),          9.159472534785813,  atol:1e-13))  
     }
 }

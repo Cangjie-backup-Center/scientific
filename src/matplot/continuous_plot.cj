@@ -574,21 +574,6 @@ public func gammaPlot() {
 }
 
 
-public func gausshyperPlot() {
-
-    fplot({x => gausshyperPDF(x, 10.0, 3.0, 2.0, 5.0)}, 0.01, 0.99).display_name("a=10, b=3, c=2, z=5")
-    hold(true)
-    fplot({x => gausshyperPDF(x, 5.0, 5.0, 5.0, 5.0)}, 0.01, 0.99).display_name("a=5, b=5, c=5, z=5")
-    hold(false)
-    title("Gausshyper PDF Plot")
-    xlabel("x")
-    ylabel("f(x)")
-    legend(true)
-    save("./tests/imgs/stats/continuous/gausshyper/gausshyperpdf.png", "png")
-    clear()
-
-}
-
 public func genlogisticPlot() {
 
     fplot({x => genlogisticPDF(x, 5.0)}, 0.01, 6.0).display_name("c = 5.0")
@@ -1462,22 +1447,6 @@ public func nakagamiPlot() {
 }
 
 
-public func norminvgaussPlot() {
-
-    fplot({x => norminvgaussPDF(x, 1.0, 1.0)}, -2.0, 4.0).display_name("a=b=1")
-    hold(true)
-    fplot({x => norminvgaussPDF(x, 3.0, 3.0)}, -2.0, 4.0).display_name("a=b=3")
-    fplot({x => norminvgaussPDF(x, 5.0, 5.0)}, -2.0, 4.0).display_name("a=b=5")
-    hold(false)
-    title("norminvgauss PDF Plot")
-    xlabel("x")
-    ylabel("f(x)")
-    legend(true)
-    save("./tests/imgs/stats/continuous/norminvgauss/norminvgausspdf.png", "png")
-    clear()
-}
-
-
 public func paretoPlot() {
 
     fplot({x => paretoPDF(x, 1.0)}, 1.01, 2.5).display_name("k=1.0")
@@ -1795,22 +1764,6 @@ public func truncweibull_minPlot() {
     ylabel("F(x)")
     // legend(true)
     save("./tests/imgs/stats/continuous/truncweibull_min/truncweibull_mincdf.png", "png")
-    clear()
-}
-
-
-public func vonmisesPlot() {
-
-    fplot({x => vonmisesPDF(x, 1.0)}, -3.1, 3.1).display_name("k=1")
-    hold(true)
-    fplot({x => vonmisesPDF(x, 3.0)}, -3.1, 3.1).display_name("k=3")
-    fplot({x => vonmisesPDF(x, 5.0)}, -3.1, 3.1).display_name("k=5")
-    hold(false)
-    title("vonmises PDF Plot")
-    xlabel("x")
-    ylabel("f(x)")
-    legend(true)
-    save("./tests/imgs/stats/continuous/vonmises/vonmisespdf.png", "png")
     clear()
 }
 
