@@ -4,4 +4,4 @@
     description = "nothing here"
     version = "0.1.0"
     output-type = "executable"
-    compile-option = "-Woff unused -L./src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lcephes -lpocketfft"
+    compile-option = "-Woff unused -L./src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lpocketfft"

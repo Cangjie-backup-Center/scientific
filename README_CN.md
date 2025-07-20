@@ -40,7 +40,7 @@
 在 `cjpm.toml` 文件中，在 `[package]` 下的 `compile-option` 添加以下内容：
 
 ```
--Woff unused -L{path_to_scientific}/src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lcephes -lpocketfft"
+-Woff unused -L{path_to_scientific}/src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lpocketfft"
 ```
 
 同时，在根级别添加以下二进制依赖：
@@ -62,7 +62,7 @@
   target-dir = ""
   src-dir = ""
   output-type = "executable"
-  compile-option = "-Woff unused -L/home/scientific/src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lcephes -lpocketfft"
+  compile-option = "-Woff unused -L/home/scientific/src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lpocketfft"
   override-compile-option = ""
   link-option = ""
   package-configuration = {}

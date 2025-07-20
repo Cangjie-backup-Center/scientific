@@ -44,7 +44,7 @@ To run unit tests, use the same build step as above, but running
 In `cjpm.toml`, add the following to `compile-option` under `[package]`:
 
 ```
--Woff unused -L{path_to_scientific}/src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lcephes -lpocketfft
+-Woff unused -L{path_to_scientific}/src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lpocketfft
 ```
 
 Also, add the following binary dependency at root level:
@@ -66,7 +66,7 @@ For example, if your scientific library is under `/home`, then a sample `cjpm.to
   target-dir = ""
   src-dir = ""
   output-type = "executable"
-  compile-option = "-Woff unused -L/home/scientific/src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lcephes -lpocketfft"
+  compile-option = "-Woff unused -L/home/scientific/src/thirdParty/solib/ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lpocketfft"
   override-compile-option = ""
   link-option = ""
   package-configuration = {}
