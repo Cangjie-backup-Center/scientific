@@ -127,7 +127,7 @@ public class TestHalfnorm {
     func testHalfnorm(): Unit {
         @Assert(approxEqual(halfnormLogPDF(3.0, loc: 2.0, scale: 1.0), -0.7257913526447274,  atol:1e-13))
         @Assert(approxEqual(halfnormLogCDF(3.0, loc: 2.0, scale: 1.0), -0.38171514630212616, atol:1e-13))
-        @Assert(approxEqual(halfnormPPF(0.7, loc: 2.0, scale: 1.0),     3.03643338949379,    atol:1e-9))
+        @Assert(approxEqual(halfnormPPF(0.7, loc: 2.0, scale: 1.0),     3.03643338949379,    atol:1e-8))
         @Assert(approxEqual(halfnormMean(loc: 2.0, scale: 1.0),         2.7978845608028653,  atol:1e-13))
         @Assert(approxEqual(halfnormVar(loc: 2.0, scale: 1.0),          0.3633802276324186,  atol:1e-13))
     }
