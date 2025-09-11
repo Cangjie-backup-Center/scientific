@@ -2,9 +2,9 @@
 #include <math.h>
 #include <stdint.h>
 
-#ifdef _WIN32
-#define inline __forceinline
-#endif
+// #ifdef _WIN32
+// #define inline __forceinline
+// #endif
 
 #define RK_STATE_LEN 624
 
