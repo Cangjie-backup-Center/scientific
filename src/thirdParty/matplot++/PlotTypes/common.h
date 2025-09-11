@@ -3,7 +3,6 @@
 
 #include <vector>
 #include <stdint.h>
-typedef unsigned long size_t;
 
 #ifdef __cplusplus
 extern "C" {

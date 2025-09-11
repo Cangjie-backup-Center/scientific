@@ -1,8 +1,6 @@
 #ifndef _STEM_PLOT_WRAPPER_H_
 #define _STEM_PLOT_WRAPPER_H_
 
-typedef unsigned long size_t;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

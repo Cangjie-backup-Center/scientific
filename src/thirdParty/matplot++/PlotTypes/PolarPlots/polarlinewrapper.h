@@ -1,8 +1,6 @@
 #ifndef _POLARLINE_WRAPPER_H
 #define _POLARLINE_WRAPPER_H
 
-typedef unsigned long size_t;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

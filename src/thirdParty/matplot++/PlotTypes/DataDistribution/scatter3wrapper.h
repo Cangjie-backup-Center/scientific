@@ -1,8 +1,6 @@
 #ifndef _SCATTER_3D_WRAPPER_H_
 #define _SCATTER_3D_WRAPPER_H_
 
-typedef unsigned long size_t;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -3,7 +3,6 @@
 
 #include <stdbool.h>
 #include <vector>
-typedef unsigned long size_t;
 
 #ifdef __cplusplus
 extern "C" {

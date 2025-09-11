@@ -1,8 +1,6 @@
 #ifndef _WORD_CLOUD_H_
 #define _WORD_CLOUD_H_
 
-typedef unsigned long size_t;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

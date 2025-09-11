@@ -1,8 +1,6 @@
 #ifndef _GEOPLOT_WRAPPER_H
 #define _GEOPLOT_WRAPPER_H
 
-typedef unsigned long size_t;
-
 #ifdef __cplusplus
 extern "C" {
 #endif

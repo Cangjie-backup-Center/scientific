@@ -2,7 +2,6 @@
 #define _BINSCATTER_WRAPPER_H_
 
 #include <stdbool.h>
-typedef unsigned long size_t;
 
 #ifdef __cplusplus
 extern "C" {

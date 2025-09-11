@@ -1,8 +1,6 @@
 #ifndef _IMAGE_WRAPPER_H
 #define _IMAGE_WRAPPER_H
 
-typedef unsigned long size_t;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
