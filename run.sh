@@ -12,15 +12,15 @@ cd ../../../..
 
 # openblas
 cd src/thirdParty
-if [ ! -d "./open-blas" ]
+if [ ! -d "./OpenBlas" ]
 then
-    git clone https://gitee.com/wxyMoscow/open-blas.git
-    cd open-blas
-    make
+    git clone https://gitcode.com/gh_mirrors/ope/OpenBLAS.git
+    cd OpenBlas
+    make -j4
 else
-    cd open-blas
+    cd OpenBlas
     git pull
-    make
+    make -j4
 fi
 cp libopenblas.so ../solib/libopenblas.so
 cp libopenblas.so.0 ../solib/libopenblas.so.0

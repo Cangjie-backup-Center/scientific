@@ -3,7 +3,7 @@ project(CJ_MATPLOT CXX C)
 
 include(FetchContent)
 FetchContent_Declare(matplotplusplus
-        GIT_REPOSITORY https://gitee.com/megumin-h/matplotplusplus
+        GIT_REPOSITORY https://gitcode.com/bhzhan/matplotplusplus
         GIT_TAG origin/master)
 
 set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC -O2")
