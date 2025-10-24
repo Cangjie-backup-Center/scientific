@@ -11,7 +11,7 @@ mv libcjmat.dll ../../solib
 cd ../../../..
 
 # openblas
-cd src/thirdParty
+cd src/thirdParty/OpenBlas
 if [ ! -d "./OpenBlas" ]
 then
     git clone https://gitcode.com/gh_mirrors/ope/OpenBLAS.git
@@ -22,5 +22,5 @@ else
     git pull
     mingw32-make -j4
 fi
-cp libopenblas.dll ../solib/libopenblas.dll
-cd ../../..
+cp libopenblas.dll ../../solib/libopenblas.dll
+cd ../../../..

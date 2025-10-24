@@ -10,7 +10,7 @@ settings.json
 module-resolve.json
 
 src/thirdParty/solib
-src/thirdParty/open-blas
+src/thirdParty/OpenBlas/OpenBlas
 .vscode
 bin
 build

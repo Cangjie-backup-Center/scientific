@@ -11,7 +11,7 @@ mv libcjmat.so ../../solib
 cd ../../../..
 
 # openblas
-cd src/thirdParty
+cd src/thirdParty/OpenBlas
 if [ ! -d "./OpenBlas" ]
 then
     git clone https://gitcode.com/gh_mirrors/ope/OpenBLAS.git
@@ -22,6 +22,7 @@ else
     git pull
     make -j4
 fi
-cp libopenblas.so ../solib/libopenblas.so
-cp libopenblas.so.0 ../solib/libopenblas.so.0
-cd ../../..
+cp libopenblas.so ../../solib/libopenblas.so
+cp libopenblas.so.0 ../../solib/libopenblas.so.0
+cd ../../../..
+
