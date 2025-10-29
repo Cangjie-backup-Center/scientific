@@ -6,7 +6,7 @@
 data visualization in Cangjie. We are interested in some other areas related
 with scientific computing as well, which could be features we develop in the future.
 
-## How To Build
+## How to Build (Linux)
 
 ### Prerequisites
 
@@ -34,10 +34,42 @@ use
 ./target/release/bin/main --test mult --size 1000 --seed 1
 ```
 
-## Unit tests
+### Unit tests
 
 To run unit tests, use the same build step as above, but running
 `cjpm test` at the end.
+
+## How to Build (Windows)
+
+### Prerequisites
+
+We suggest using MSYS2 (download from https://www.msys2.org/, then install to e.g. `C:\msys64`).
+
+After installing MSYS2, update package database and install MinGW-w64 toolchain:
+
+```bash
+pacman -Syu  # close terminal when prompted, then reopen
+pacman -S --needed base-devel mingw-w64-x86_64-toolchain
+```
+
+Then add `C:\msys64\mingw64\bin` to PATH (*important*: add it as first entry of PATH,
+so its libraries are looked up first).
+
+Install openblas directly using MSYS2: in the MINGW64 terminal:
+
+```bash
+pacman -S mingw-w64-x86_64-openblas
+```
+
+Then compile the remaining dependencies, also in the MINGW64 terminal:
+
+```bash
+./run_win.sh
+make all
+```
+
+Finally, run `cjpm build` to build the entire module. The remaining parts
+are the same as in Linux.
 
 ## Using `scientific` in your code
 
