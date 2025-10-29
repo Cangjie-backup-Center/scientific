@@ -9,13 +9,13 @@ import scientific.stats.random.*
 import scientific.stats.summary.*
 import scientific.stats.stattest.ttest_finish
 
-public struct LinregressResult {
-    let slope: Float64
-    let intercept: Float64
-    let rvalue: Float64
-    let pvalue: Float64
-    let stderr: Float64
-    let intercept_stderr: Float64
+public struct LinregressResult <: ToString {
+    public let slope: Float64
+    public let intercept: Float64
+    public let rvalue: Float64
+    public let pvalue: Float64
+    public let stderr: Float64
+    public let intercept_stderr: Float64
 
     public init(slope: Float64, intercept: Float64, rvalue: Float64, pvalue: Float64,
                 stderr: Float64, intercept_stderr: Float64) {
@@ -25,6 +25,17 @@ public struct LinregressResult {
         this.pvalue = pvalue
         this.stderr = stderr
         this.intercept_stderr = intercept_stderr
+    }
+
+    public func toString(): String {
+        let builder = StringBuilder()
+        builder.append("slope = ${slope}\n")
+        builder.append("intercept = ${intercept}\n")
+        builder.append("rvalue = ${rvalue}\n")
+        builder.append("pvalue = ${pvalue}\n")
+        builder.append("stderr = ${stderr}\n")
+        builder.append("intercept_stderr = ${intercept_stderr}")
+        return builder.toString()
     }
 }
 

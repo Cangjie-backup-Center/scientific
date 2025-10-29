@@ -52,14 +52,14 @@ public func covariance<T>(a: Vector<T>, b: Vector<T>, ddof!:Int64 = 0): T where 
     return sab / n - (sa / n) * (sb / n)
 }
 
-public struct DescribeResult<T> {
-    let nobs: Int64
-    let min: T
-    let max: T
-    let mean: T
-    let variance: T
-    let skewness: T
-    let kurtosis: T
+public struct DescribeResult<T> <: ToString where T <: ToString {
+    public let nobs: Int64
+    public let min: T
+    public let max: T
+    public let mean: T
+    public let variance: T
+    public let skewness: T
+    public let kurtosis: T
 
     public init(nobs: Int64, min: T, max: T, mean: T, variance: T, skewness: T, kurtosis: T) {
         this.nobs = nobs
@@ -69,6 +69,18 @@ public struct DescribeResult<T> {
         this.variance = variance
         this.skewness = skewness
         this.kurtosis = kurtosis
+    }
+
+    public func toString(): String {
+        let builder = StringBuilder()
+        builder.append("nobs = ${nobs}")
+        builder.append("min = ${min}")
+        builder.append("max = ${max}")
+        builder.append("mean = ${mean}")
+        builder.append("variance = ${variance}")
+        builder.append("skewness = ${skewness}")
+        builder.append("kurtosis = ${kurtosis}")
+        return builder.toString()
     }
 }
 

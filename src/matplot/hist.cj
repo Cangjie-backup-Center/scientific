@@ -175,13 +175,13 @@ public func hist(x: Vector<Float64>, algorithm!:BinningAlgorithm = Automatic,
     return Histogram(handle)
 }
 
-public func hist(x: Vector<Float64>, n_bins: Int64) {
+public func hist(x: Vector<Float64>, n_bins!: Int64) {
     let size = x.size()
     let handle = unsafe { c_hist_n_bins(x.ptr, size, n_bins) }
     return Histogram(handle)
 }
 
-public func hist(x: Vector<Float64>, edges: Vector<Float64>) {
+public func hist(x: Vector<Float64>, edges!: Vector<Float64>) {
     let x_len = x.size()
     let edges_len = edges.size()
     let handle = unsafe { c_hist_edges(x.ptr, x_len, edges.ptr, edges_len) }
@@ -517,7 +517,7 @@ func testHist4(): Unit {
     var m: Random = Random(0)
     let x = randn(m, 1000, 0.0, 1.0)
     let num_bins = 25
-    let handle = hist(x, num_bins)
+    let handle = hist(x, n_bins: num_bins)
     let expected_values = vector<Float64>([
         1.0, 1.0, 4.0, 1.0, 16.0, 16.0, 35.0, 54.0, 65.0,
         85.0, 112.0, 113.0, 106.0, 97.0, 80.0, 57.0, 59.0,
@@ -556,7 +556,7 @@ func testHist6(): Unit {
         -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75,
         1.0, 1.25, 1.5, 1.75, 2.0, 10.0
     ])
-    hist(x, edges).normalization(Normalization.CountDensity)
+    hist(x, edges: edges).normalization(Normalization.CountDensity)
 
     save("./tests/imgs/histogram/histogram_6.png", "png")
     clear()
