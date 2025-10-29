@@ -10,6 +10,7 @@ with scientific computing as well, which could be features we develop in the fut
 
 ### Prerequisites
 
+- Cangjie version 1.0.0 or above (download from https://cangjie-lang.cn/download/1.0.0)
 - cmake version at least 3.15, e.g. `sudo apt install cmake`
 - Fortran compiler, e.g. `sudo apt install gfortran`
 - For viewing plots, make sure gnuplot is installed, e.g. `sudo apt install gnuplot`
@@ -43,33 +44,38 @@ To run unit tests, use the same build step as above, but running
 
 ### Prerequisites
 
+Download and install Cangjie from https://cangjie-lang.cn/download/1.0.0.
+
 We suggest using MSYS2 (download from https://www.msys2.org/, then install to e.g. `C:\msys64`).
 
-After installing MSYS2, update package database and install MinGW-w64 toolchain:
+After installing MSYS2, update package database and install MinGW-w64 toolchain (run the following in MSYS2 MSYS):
 
 ```bash
 pacman -Syu  # close terminal when prompted, then reopen
-pacman -S --needed base-devel mingw-w64-x86_64-toolchain
+pacman -S --needed base-devel mingw-w64-x86_64-toolchain  # install all by default
+pacman -S mingw-w64-x86_64-cmake
 ```
 
 Then add `C:\msys64\mingw64\bin` to PATH (*important*: add it as first entry of PATH,
 so its libraries are looked up first).
 
-Install openblas directly using MSYS2: in the MINGW64 terminal:
+Add `{{path to scientific}}/src/thirdParty/solib` to PATH.
+
+Install openblas directly using MSYS2 (run the following in MSYS MINGW64):
 
 ```bash
 pacman -S mingw-w64-x86_64-openblas
 ```
 
-Then compile the remaining dependencies, also in the MINGW64 terminal:
+Then compile the remaining dependencies (run the following in MSYS MINGW64):
 
 ```bash
 ./run_win.sh
 make all
 ```
 
-Finally, run `cjpm build` to build the entire module. The remaining parts
-are the same as in Linux.
+Finally, run `cjpm build` to build the entire module (this can be done
+in Windows `cmd`). The remaining parts are the same as in Linux.
 
 ## Using `scientific` in your code
 
