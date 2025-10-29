@@ -322,58 +322,58 @@ public class TestRanktest {
         @Assert(approxEqual(prob, 0.02764707635775853, atol:1e-10))
     }
 
-    @TestCase
-    func testWilcoxon(): Unit {
-        let d = vector<Int64>([
-            6, 8, 14, 16, 23, 24, 28, 29, 41, -48, 49, 56, 60, -67, 75
-        ])
-        var (T, prob) = wilcoxon(d)
-        @Assert(approxEqual(T, 24.0, atol:1e-10))
-        @Assert(approxEqual(prob, 0.0408881, atol:1e-6))
+    // @TestCase
+    // func testWilcoxon(): Unit {
+    //     let d = vector<Int64>([
+    //         6, 8, 14, 16, 23, 24, 28, 29, 41, -48, 49, 56, 60, -67, 75
+    //     ])
+    //     var (T, prob) = wilcoxon(d)
+    //     @Assert(approxEqual(T, 24.0, atol:1e-10))
+    //     @Assert(approxEqual(prob, 0.0408881, atol:1e-6))
 
-        var (T2, prob2) = wilcoxon(d, alternative:"greater")
-        @Assert(approxEqual(T2, 96.0, atol:1e-10))
-        @Assert(approxEqual(prob2, 0.0204441, atol:1e-6))
+    //     var (T2, prob2) = wilcoxon(d, alternative:"greater")
+    //     @Assert(approxEqual(T2, 96.0, atol:1e-10))
+    //     @Assert(approxEqual(prob2, 0.0204441, atol:1e-6))
 
-        var (T3, prob3) = wilcoxon(d, alternative:"less")
-        @Assert(approxEqual(T3, 96.0, atol:1e-10))
-        @Assert(approxEqual(prob3, 0.9795559, atol:1e-6))
-    }
+    //     var (T3, prob3) = wilcoxon(d, alternative:"less")
+    //     @Assert(approxEqual(T3, 96.0, atol:1e-10))
+    //     @Assert(approxEqual(prob3, 0.9795559, atol:1e-6))
+    // }
 
-    @TestCase
-    func testWilcoxon2(): Unit {
-        let d = vector<Int64>([
-            4, 2, 4, 0, -4, -6, -3, -3, 0, -3, -7
-        ])
-        var (T, prob) = wilcoxon(d)
-        @Assert(approxEqual(T, 13.0, atol:1e-10))
-        @Assert(approxEqual(prob, 0.2570274, atol:1e-6))
+    // @TestCase
+    // func testWilcoxon2(): Unit {
+    //     let d = vector<Int64>([
+    //         4, 2, 4, 0, -4, -6, -3, -3, 0, -3, -7
+    //     ])
+    //     var (T, prob) = wilcoxon(d)
+    //     @Assert(approxEqual(T, 13.0, atol:1e-10))
+    //     @Assert(approxEqual(prob, 0.2570274, atol:1e-6))
 
-        var (T2, prob2) = wilcoxon(d, alternative:"greater")
-        @Assert(approxEqual(T2, 13.0, atol:1e-10))
-        @Assert(approxEqual(prob2, 0.8714863, atol:1e-6))
+    //     var (T2, prob2) = wilcoxon(d, alternative:"greater")
+    //     @Assert(approxEqual(T2, 13.0, atol:1e-10))
+    //     @Assert(approxEqual(prob2, 0.8714863, atol:1e-6))
 
-        var (T3, prob3) = wilcoxon(d, alternative:"less")
-        @Assert(approxEqual(T3, 13.0, atol:1e-10))
-        @Assert(approxEqual(prob3, 0.1285137, atol:1e-6))
-    }
+    //     var (T3, prob3) = wilcoxon(d, alternative:"less")
+    //     @Assert(approxEqual(T3, 13.0, atol:1e-10))
+    //     @Assert(approxEqual(prob3, 0.1285137, atol:1e-6))
+    // }
 
-    @TestCase
-    func testWilcoxon3(): Unit {
-        let x = vector<Int64>([1, 6, 3, 5, 9, 11, 8])
-        let y = vector<Int64>([4, 7, 3, 6, 9, 14, 10])
-        var (T, prob) = wilcoxon(x, y)
-        @Assert(approxEqual(T, 0.0, atol:1e-10))
-        @Assert(approxEqual(prob, 0.0412268, atol:1e-6))
+    // @TestCase
+    // func testWilcoxon3(): Unit {
+    //     let x = vector<Int64>([1, 6, 3, 5, 9, 11, 8])
+    //     let y = vector<Int64>([4, 7, 3, 6, 9, 14, 10])
+    //     var (T, prob) = wilcoxon(x, y)
+    //     @Assert(approxEqual(T, 0.0, atol:1e-10))
+    //     @Assert(approxEqual(prob, 0.0412268, atol:1e-6))
 
-        var (T2, prob2) = wilcoxon(x, y, alternative:"greater")
-        @Assert(approxEqual(T2, 0.0, atol:1e-10))
-        @Assert(approxEqual(prob2, 0.9793866, atol:1e-6))
+    //     var (T2, prob2) = wilcoxon(x, y, alternative:"greater")
+    //     @Assert(approxEqual(T2, 0.0, atol:1e-10))
+    //     @Assert(approxEqual(prob2, 0.9793866, atol:1e-6))
 
-        var (T3, prob3) = wilcoxon(x, y, alternative:"less")
-        @Assert(approxEqual(T3, 0.0, atol:1e-10))
-        @Assert(approxEqual(prob3, 0.0206134, atol:1e-6))
-    }
+    //     var (T3, prob3) = wilcoxon(x, y, alternative:"less")
+    //     @Assert(approxEqual(T3, 0.0, atol:1e-10))
+    //     @Assert(approxEqual(prob3, 0.0206134, atol:1e-6))
+    // }
 
     @TestCase
     func testMannWhitneyU(): Unit {

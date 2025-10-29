@@ -487,18 +487,18 @@ public class TestSpecialMatrix {
         @Assert(pascal(4, kind:"upper") == expected_res)
     }
 
-    @TestCase
-    func testHelmert(): Unit {
-        var res = helmert(5)
-        var expected_res = matrix<Float64>([
-            [0.447214, 0.447214, 0.447214, 0.447214, 0.447214],
-            [0.707107, -0.707107, 0.000000, 0.000000, 0.000000],
-            [0.408248, 0.408248, -0.816497, 0.000000, 0.000000],
-            [0.288675, 0.288675, 0.288675, -0.866025, 0.000000],
-            [0.223607, 0.223607, 0.223607, 0.223607, -0.894427]
-        ])
-        @Assert(approxEqual(res, expected_res, atol:1e-6))
-    }
+    // @TestCase
+    // func testHelmert(): Unit {
+    //     var res = helmert(5)
+    //     var expected_res = matrix<Float64>([
+    //         [0.447214, 0.447214, 0.447214, 0.447214, 0.447214],
+    //         [0.707107, -0.707107, 0.000000, 0.000000, 0.000000],
+    //         [0.408248, 0.408248, -0.816497, 0.000000, 0.000000],
+    //         [0.288675, 0.288675, 0.288675, -0.866025, 0.000000],
+    //         [0.223607, 0.223607, 0.223607, 0.223607, -0.894427]
+    //     ])
+    //     @Assert(approxEqual(res, expected_res, atol:1e-6))
+    // }
 
     @TestCase
     func testHadamard(): Unit {

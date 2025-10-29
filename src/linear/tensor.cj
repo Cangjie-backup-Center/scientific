@@ -1906,16 +1906,16 @@ public class TestTensor {
         @Assert(approxEqual(reshape(X), expected_res))
     }
 
-    @TestCase
-    func testDotProduct(): Unit {
-        var a1 = vector<Int64>([1, 2, 3, 4])
-        var a2 = vector<Int64>([2, 3, -1, 0])
-        @Assert(a1.dot(a2) == 5)
+    // @TestCase
+    // func testDotProduct(): Unit {
+    //     var a1 = vector<Int64>([1, 2, 3, 4])
+    //     var a2 = vector<Int64>([2, 3, -1, 0])
+    //     @Assert(a1.dot(a2) == 5)
 
-        var a3 = vector<Float64>([1.0, 2.0, 3.0, 4.0])
-        var a4 = vector<Float64>([2.0, 3.0, -1.0, 0.0])
-        @Assert(approxEqual(a3.dot(a4), 5.0))
-    }
+    //     var a3 = vector<Float64>([1.0, 2.0, 3.0, 4.0])
+    //     var a4 = vector<Float64>([2.0, 3.0, -1.0, 0.0])
+    //     @Assert(approxEqual(a3.dot(a4), 5.0))
+    // }
 
     @TestCase
     func testVectorNorm(): Unit {

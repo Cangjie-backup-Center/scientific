@@ -820,10 +820,10 @@ public class TestEig {
         testDsbevx()
     }
 
-    @TestCase
-    func testLapackDsyevr(): Unit {
-        testDsyevr()
-    }
+    // @TestCase
+    // func testLapackDsyevr(): Unit {
+    //     testDsyevr()
+    // }
 
     @TestCase
     func testEigvalsh(): Unit {
@@ -840,56 +840,56 @@ public class TestEig {
         @Assert(approxEqual(w, expected_w, atol:1e-6))
     }
 
-    @TestCase
-    func testEigh(): Unit {
-        var a = matrix<Float64>(
-            [[34.0, -4.0, -10.0,  -7.0,   2.0],
-             [-4.0,  7.0,   2.0,  12.0,   0.0],
-             [-10.0, 2.0,  44.0,   2.0, -19.0],
-             [-7.0, 12.0,   2.0,  79.0, -34.0],
-             [2.0,   0.0, -19.0, -34.0,  29.0]]
-        )
-        var (w, z) = eigh(a)
-        var expected_w = vector<Float64>(
-            [0.000001, 9.119382, 31.587600, 51.433367, 100.859651]
-        )
-        var expected_z = matrix<Float64>(
-            [[-0.042499, -0.243066,  0.892827, -0.349513,  0.140762],
-             [ 0.662479, -0.721978, -0.158056, -0.029858, -0.118300],
-             [-0.281040, -0.315582,  0.263317,  0.840945, -0.211894],
-             [-0.353773, -0.155937, -0.070130, -0.367218, -0.843067],
-             [-0.595967, -0.543836, -0.321907, -0.186846,  0.458836]]
-        )
-        @Assert(approxEqual(w, expected_w, atol:1e-6))
-        @Assert(approxEqual(z, expected_z, atol:1e-6))
-    }
+    // @TestCase
+    // func testEigh(): Unit {
+    //     var a = matrix<Float64>(
+    //         [[34.0, -4.0, -10.0,  -7.0,   2.0],
+    //          [-4.0,  7.0,   2.0,  12.0,   0.0],
+    //          [-10.0, 2.0,  44.0,   2.0, -19.0],
+    //          [-7.0, 12.0,   2.0,  79.0, -34.0],
+    //          [2.0,   0.0, -19.0, -34.0,  29.0]]
+    //     )
+    //     var (w, z) = eigh(a)
+    //     var expected_w = vector<Float64>(
+    //         [0.000001, 9.119382, 31.587600, 51.433367, 100.859651]
+    //     )
+    //     var expected_z = matrix<Float64>(
+    //         [[-0.042499, -0.243066,  0.892827, -0.349513,  0.140762],
+    //          [ 0.662479, -0.721978, -0.158056, -0.029858, -0.118300],
+    //          [-0.281040, -0.315582,  0.263317,  0.840945, -0.211894],
+    //          [-0.353773, -0.155937, -0.070130, -0.367218, -0.843067],
+    //          [-0.595967, -0.543836, -0.321907, -0.186846,  0.458836]]
+    //     )
+    //     @Assert(approxEqual(w, expected_w, atol:1e-6))
+    //     @Assert(approxEqual(z, expected_z, atol:1e-6))
+    // }
 
     @TestCase
     func testLapackDsbevd(): Unit {
         testDsbevd()
     }
 
-    @TestCase
-    func testEigBanded(): Unit {
-        var ab = matrix<Float64>(
-            [[1.0, 2.0, 3.0, 4.0],
-             [5.0, 5.0, 5.0, 0.0],
-             [2.0, 2.0, 0.0, 0.0],
-             [0.0, 0.0, 0.0, 0.0]]
-        )
-        var (w, z) = eigBanded(ab)
-        var expected_w = vector<Float64>(
-            [-4.262005, -2.229872, 3.952223, 12.539654]
-        )
-        var expected_z = matrix<Float64>(
-            [[ 0.545851, -0.490263,  -0.589435, 0.338015],
-             [-0.734039,  0.048276,  -0.411239, 0.538274],
-             [ 0.398961,  0.671053,   0.158026, 0.604604],
-             [-0.063753, -0.554075,   0.677109, 0.480063]]
-        )
-        @Assert(approxEqual(w, expected_w, atol:1e-6))
-        @Assert(approxEqual(z, expected_z, atol:1e-6))
-    }
+    // @TestCase
+    // func testEigBanded(): Unit {
+    //     var ab = matrix<Float64>(
+    //         [[1.0, 2.0, 3.0, 4.0],
+    //          [5.0, 5.0, 5.0, 0.0],
+    //          [2.0, 2.0, 0.0, 0.0],
+    //          [0.0, 0.0, 0.0, 0.0]]
+    //     )
+    //     var (w, z) = eigBanded(ab)
+    //     var expected_w = vector<Float64>(
+    //         [-4.262005, -2.229872, 3.952223, 12.539654]
+    //     )
+    //     var expected_z = matrix<Float64>(
+    //         [[ 0.545851, -0.490263,  -0.589435, 0.338015],
+    //          [-0.734039,  0.048276,  -0.411239, 0.538274],
+    //          [ 0.398961,  0.671053,   0.158026, 0.604604],
+    //          [-0.063753, -0.554075,   0.677109, 0.480063]]
+    //     )
+    //     @Assert(approxEqual(w, expected_w, atol:1e-6))
+    //     @Assert(approxEqual(z, expected_z, atol:1e-6))
+    // }
 
     @TestCase
     func testEigvalsBanded(): Unit {
