@@ -54,6 +54,7 @@ After installing MSYS2, update package database and install MinGW-w64 toolchain 
 pacman -Syu  # close terminal when prompted, then reopen
 pacman -S --needed base-devel mingw-w64-x86_64-toolchain  # install all by default
 pacman -S mingw-w64-x86_64-cmake
+pacman -S mingw-w64-x86_64-gnuplot  # for viewing plots
 ```
 
 Then add `C:\msys64\mingw64\bin` to PATH (*important*: add it as first entry of PATH,
