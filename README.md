@@ -114,6 +114,27 @@ For example, if your scientific library is under `/home`, then a sample `cjpm.to
     path-option = ["/home/scientific/target/release/scientific"]
 ```
 
+For Windows (suppose your scientific library is in `D:\`):
+
+```toml
+[package]
+  cjc-version = "1.0.0"
+  name = "test"
+  description = "nothing here"
+  version = "1.0.0"
+  target-dir = ""
+  src-dir = ""
+  output-type = "executable"
+  compile-option = "-Woff unused -LD:\\scientific\\src\\thirdParty\\solib\\ -lcdf -lbesselj -lcjmat -lasa111 -lmt19937 -lutils -lopenblas -lpocketfft"
+  override-compile-option = ""
+  link-option = ""
+  package-configuration = {}
+
+[target.x86_64-w64-mingw32]
+  [target.x86_64-w64-mingw32.bin-dependencies]
+    path-option = ["D:\\scientific\\target\\release\\scientific"]
+```
+
 Then, your can import the appropriate packages under `scientific`. Below is a simple test program:
 
 ```cangjie
