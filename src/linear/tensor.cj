@@ -342,6 +342,10 @@ public func zeros<T>(size: Int64): Vector<T> where T <: CNumber<T> {
     return Vector<T>(size, T.fromInt(0))
 }
 
+public func ones<T>(size: Int64): Vector<T> where T <: CNumber<T> {
+    return Vector<T>(size, T.fromInt(1))
+}
+
 public func vector<T>(size: Int64, x: T): Vector<T> where T <: CNumber<T> {
     return Vector<T>(size, x)
 }
@@ -738,6 +742,10 @@ public func zeros<T>(rows: Int64, cols: Int64): Matrix<T> where T <: CNumber<T> 
     return Matrix<T>(rows, cols, T.fromInt(0))
 }
 
+public func ones<T>(rows: Int64, cols: Int64): Matrix<T> where T <: CNumber<T> {
+    return Matrix<T>(rows, cols, T.fromInt(1))
+}
+
 public func matrix<T>(rows: Int64, cols: Int64, x: T): Matrix<T> where T <: CNumber<T> {
     return Matrix<T>(rows, cols, x)
 }
@@ -948,6 +956,10 @@ public func empty<T>(dims: Array<Int64>): Tensor<T> where T <: CNumber<T> {
 
 public func zeros<T>(dims: Array<Int64>): Tensor<T> where T <: CNumber<T> {
     return Tensor<T>(dims, T.fromInt(0))
+}
+
+public func ones<T>(dims: Array<Int64>): Tensor<T> where T <: CNumber<T> {
+    return Tensor<T>(dims, T.fromInt(1))
 }
 
 public func tensor<T>(dims: Array<Int64>, x: T): Tensor<T> where T <: CNumber<T> {
