@@ -24,7 +24,7 @@ with scientific computing as well, which could be features we develop in the fut
   export LD_LIBRARY_PATH={{path to scientific}}/src/thirdParty/solib:$LD_LIBRARY_PATH
   ```
 
-- `./run.sh` for matplot++ and openBlas dependencies.
+- `./run.sh` for matplot++ and OpenBlas dependencies.
 - `cjpm build` build entire module.
 
 If the compilation is successful, the generated executable file is located at
