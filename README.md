@@ -1,10 +1,24 @@
-# scientific
+# Cangjie Scientific Library
 
 ## Introduction
 
-`scientific` is library for statistical analysis, linear algebra solver and
-data visualization in Cangjie. We are interested in some other areas related
-with scientific computing as well, which could be features we develop in the future.
+The Cangjie Scientific Library provides a comprehensive scientific computing toolkit for the Cangjie language, featuring core modules for linear algebra, statistical analysis, and data visualization. The project draws design inspiration from established libraries in the Python ecosystem, such as NumPy, SciPy, and Matplotlib, while leveraging Cangjie's type system to deliver enhanced type safety at compile time.
+
+## Core Features
+
+### 📊 Functional Modules
+- **Linear Algebra**: Offers vector, matrix, and tensor operations, including array creation, reshaping, concatenation, decomposition, and various matrix computations, with interfaces compatible with NumPy/SciPy.
+- **Statistical Analysis**: Includes approximately 80 continuous and discrete probability distributions, covering common statistical functions, hypothesis testing, correlation analysis, and regression models.
+- **Data Visualization**: Wraps the C++ library matplot++ to support 55 types of plots, such as line charts, 3D graphs, histograms, and surface plots, providing a familiar Matplotlib-like interface.
+
+### 🛡️ Type-Safe Numerical Computing
+All numerical types (e.g., `Real`, `Float`, `Complex`) and multidimensional arrays (e.g., `Vector`, `Matrix`, `Tensor`) are built upon Cangjie's strong type system. Compile-time checks ensure type compatibility and dimensional consistency, preventing common runtime array operation errors.
+
+### ⚡ Optimized Computational Performance
+Leveraging OpenBLAS for acceleration, the library achieves performance comparable to mainstream scientific computing libraries in dense operations such as matrix multiplication and linear solving.
+
+### 🔄 Seamless Ecosystem Migration
+The interface design follows naming conventions and usage patterns from the Python/MATLAB scientific computing stack, enabling developers familiar with these ecosystems to quickly adapt while benefiting from the robustness of a statically typed language.
 
 ## How to Build (Linux)
 
@@ -178,3 +192,10 @@ main(): Int64 {
 - `src/special`- compute special functions, such as Bessel functions.
 - `src/matplot`- data visualization, an encapsulation of matplot++.
 - `src/thridParty`- all 3rd party dependency.
+
+## Contributing
+
+The Cangjie Scientific Library is developed under an open-source model. We welcome developers interested in scientific computing, system modeling, or high-performance computing to join the project.
+
+---
+*Star ⭐ the repository to stay updated. Your contributions and feedback are highly appreciated!*
